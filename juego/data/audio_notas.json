@@ -1,0 +1,159 @@
+{
+ "nota": "Perfiles sonoros por planeta (Entrada 012). Escalas en semitonos; 7 grados = teclas 1-7.",
+ "escalas": {
+  "menor_pentatonica": [
+   0,
+   3,
+   5,
+   7,
+   10,
+   12,
+   15
+  ],
+  "dorica": [
+   0,
+   2,
+   3,
+   5,
+   7,
+   9,
+   10
+  ],
+  "lidia": [
+   0,
+   2,
+   4,
+   6,
+   7,
+   9,
+   11
+  ],
+  "frigia": [
+   0,
+   1,
+   3,
+   5,
+   7,
+   8,
+   10
+  ],
+  "mayor_pentatonica": [
+   0,
+   2,
+   4,
+   7,
+   9,
+   12,
+   14
+  ],
+  "tonos_enteros": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12
+  ]
+ },
+ "perfiles": {
+  "oryos": {
+   "escala": "lidia",
+   "raiz_hz": 98.0,
+   "bpm": 58,
+   "timbre": {
+    "nombre": "oceano y viento",
+    "onda": "seno",
+    "ganancia_pad": 0.075,
+    "vibrato": 0.4,
+    "ambiente": 1,
+    "ganancia_ambiente": 1.2,
+    "acorde": [
+     0,
+     2,
+     4,
+     7
+    ]
+   }
+  },
+  "iriion": {
+   "escala": "menor_pentatonica",
+   "raiz_hz": 110.0,
+   "bpm": 50,
+   "timbre": {
+    "nombre": "hielo y cristal",
+    "onda": "triangulo",
+    "ganancia_pad": 0.05,
+    "vibrato": 0.0,
+    "ambiente": 2,
+    "ganancia_ambiente": 1.3,
+    "acorde": [
+     0,
+     3,
+     4,
+     7
+    ]
+   }
+  },
+  "velos": {
+   "escala": "frigia",
+   "raiz_hz": 82.4,
+   "bpm": 72,
+   "timbre": {
+    "nombre": "drone toxico",
+    "onda": "diente",
+    "ganancia_pad": 0.065,
+    "vibrato": 1.0,
+    "ambiente": 3,
+    "ganancia_ambiente": 1.0,
+    "acorde": [
+     0,
+     1,
+     3,
+     4
+    ]
+   }
+  },
+  "zarion": {
+   "escala": "dorica",
+   "raiz_hz": 87.3,
+   "bpm": 66,
+   "timbre": {
+    "nombre": "desierto seco",
+    "onda": "cuadrada",
+    "ganancia_pad": 0.055,
+    "vibrato": 0.2,
+    "ambiente": 4,
+    "ganancia_ambiente": 1.2,
+    "acorde": [
+     0,
+     2,
+     4,
+     5
+    ]
+   }
+  },
+  "oryeth": {
+   "escala": "mayor_pentatonica",
+   "raiz_hz": 104.8,
+   "bpm": 62,
+   "timbre": {
+    "nombre": "bosque luminoso",
+    "onda": "seno",
+    "ganancia_pad": 0.08,
+    "vibrato": 0.8,
+    "ambiente": 1,
+    "ganancia_ambiente": 0.8,
+    "acorde": [
+     0,
+     2,
+     5,
+     7
+    ]
+   }
+  }
+ },
+ "escala_por_defecto": "menor_pentatonica",
+ "raiz_por_defecto": 110.0,
+ "bpm_por_defecto": 60
+}

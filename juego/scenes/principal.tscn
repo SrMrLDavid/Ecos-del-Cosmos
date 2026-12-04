@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dh130sgty4has"]
+
+[ext_resource type="PackedScene" uid="uid://84ph0fmgb7n3" path="res://scenes/fondo_espacial.tscn" id="1_1k33c"]
+[ext_resource type="Script" uid="uid://cj502hu624ulp" path="res://scenes/principal.gd" id="1_xlwcq"]
+[ext_resource type="Script" uid="uid://necpreg58kbu" path="res://scenes/nave_jugador.gd" id="3_6f3be"]
+[ext_resource type="Script" uid="uid://d30xb7jftbu82" path="res://scenes/planeta_procedural.gd" id="4_j5742"]
+[ext_resource type="PackedScene" uid="uid://bfvwd13nu25vn" path="res://scenes/panel_planeta.tscn" id="5_jccv5"]
+
+[node name="Principal(Node)" type="Node2D" unique_id=721303457]
+script = ExtResource("1_xlwcq")
+
+[node name="FondoEspacial(SubNode)" parent="." unique_id=105310245 instance=ExtResource("1_1k33c")]
+
+[node name="NaveJugador(SubNode)" type="Node2D" parent="." unique_id=322398440]
+script = ExtResource("3_6f3be")
+
+[node name="CamaraExploracion" type="Camera2D" parent="NaveJugador(SubNode)" unique_id=1457522321]
+
+[node name="PlanetaInicial(SubNode)" type="Node2D" parent="." unique_id=628386158]
+position = Vector2(650, -180)
+script = ExtResource("4_j5742")
+
+[node name="Planeta2(SubNode)" type="Node2D" parent="." unique_id=897050970]
+position = Vector2(-850, 400)
+script = ExtResource("4_j5742")
+semilla = 2048
+
+[node name="Planeta3(SubNode)" type="Node2D" parent="." unique_id=844646560]
+position = Vector2(1300, 600)
+script = ExtResource("4_j5742")
+semilla = 3107
+
+[node name="Planeta4(SubNode)" type="Node2D" parent="." unique_id=167786141]
+position = Vector2(-1600, -500)
+script = ExtResource("4_j5742")
+semilla = 4201
+
+[node name="Planeta5(SubNode)" type="Node2D" parent="." unique_id=75763499]
+position = Vector2(300, 1100)
+script = ExtResource("4_j5742")
+semilla = 5932
+
+[node name="Interfaz" type="CanvasLayer" parent="." unique_id=2083236887]
+
+[node name="PanelPlaneta(Control)" parent="Interfaz" unique_id=864992735 instance=ExtResource("5_jccv5")]

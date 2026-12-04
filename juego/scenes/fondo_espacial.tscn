@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://84ph0fmgb7n3"]
+
+[ext_resource type="Script" uid="uid://bm7x8r22bm4cw" path="res://scenes/fondo_espacial.gd" id="1_p5odj"]
+
+[node name="Node2D(FondoEspacial)" type="Node2D" unique_id=105310245]
+script = ExtResource("1_p5odj")
+
+[node name="Sprite2D(FondoEspacial)" type="Sprite2D" parent="." unique_id=1303243496]
+
+[node name="Polygon2D(FondoEspacial)" type="Polygon2D" parent="." unique_id=212430315]
+visible = false
+position = Vector2(-33, 53)
+color = Color(1, 1, 0.3764706, 1)
+polygon = PackedVector2Array(346, -40, 338, -15, 310, -13, 338, -3, 326, 22, 346, 5, 371, 20, 355, -2, 378, -14, 354, -16)
+uv = PackedVector2Array(345, -78, 325, -34, 268, -34, 327, -1, 306, 47, 352, 9, 377, 43, 369, -1, 418, -20, 369, -33)

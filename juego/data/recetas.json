@@ -1,0 +1,129 @@
+{
+  "nota": "Recetas de fabricacion de prueba (Entrada 014). Abstracciones de videojuego, no procesos industriales reales.",
+  "nombres_items": {
+    "lingote_hierro": "Lingote de hierro",
+    "cobre": "Lingote de cobre",
+    "vidrio": "Vidrio",
+    "diapason": "Diapason resonante",
+    "rama": "Rama",
+    "tronco": "Tronco",
+    "fibra": "Fibra vegetal",
+    "hoja": "Hoja",
+    "piedra": "Piedra",
+    "arcilla": "Arcilla",
+    "tierra": "Tierra",
+    "arena": "Arena",
+    "nieve": "Nieve o hielo fragmentado",
+    "hacha_piedra": "Hacha de piedra",
+    "refugio_ramas": "Cobertizo de ramas",
+    "refugio_troncos": "Cabaña de troncos",
+    "refugio_mamposteria": "Casa de piedra y adobe",
+    "refugio_sellado": "Modulo de habitat sellado",
+    "grava": "Grava"
+  },
+  "recetas": [
+    {
+      "id": "lingote_hierro_directo",
+      "nombre": "Lingote de hierro (fundicion directa)",
+      "entradas": {
+        "hematita": 3
+      },
+      "salidas": {
+        "lingote_hierro": 1
+      },
+      "requiere_tecnologia": "refinado_basico"
+    },
+    {
+      "id": "lingote_hierro_azufre",
+      "nombre": "Lingote de hierro (con fundente de azufre)",
+      "entradas": {
+        "hematita": 2,
+        "azufre": 1
+      },
+      "salidas": {
+        "lingote_hierro": 1
+      },
+      "requiere_tecnologia": "refinado_basico"
+    },
+    {
+      "id": "lingote_hierro_magnetita",
+      "nombre": "Lingote de hierro (magnetita)",
+      "entradas": {
+        "magnetita": 2
+      },
+      "salidas": {
+        "lingote_hierro": 1
+      },
+      "requiere_tecnologia": "refinado_basico"
+    },
+    {
+      "id": "cobre",
+      "nombre": "Lingote de cobre",
+      "entradas": {
+        "calcopirita": 2,
+        "azufre": 1
+      },
+      "salidas": {
+        "cobre": 1
+      },
+      "requiere_tecnologia": "refinado_basico"
+    },
+    {
+      "id": "cobre_directo",
+      "nombre": "Lingote de cobre (sin azufre, rinde menos)",
+      "entradas": {
+        "calcopirita": 3
+      },
+      "salidas": {
+        "cobre": 1
+      },
+      "requiere_tecnologia": "refinado_basico"
+    },
+    {
+      "id": "vidrio_cuarzo",
+      "nombre": "Vidrio (cuarzo)",
+      "entradas": {
+        "cuarzo": 2
+      },
+      "salidas": {
+        "vidrio": 1
+      },
+      "requiere_tecnologia": "refinado_basico"
+    },
+    {
+      "id": "vidrio_volcanico",
+      "nombre": "Vidrio (obsidiana)",
+      "entradas": {
+        "obsidiana": 2
+      },
+      "salidas": {
+        "vidrio": 1
+      },
+      "requiere_tecnologia": "refinado_basico"
+    },
+    {
+      "id": "diapason",
+      "nombre": "Diapason resonante",
+      "entradas": {
+        "cobre": 1,
+        "resonita": 1
+      },
+      "salidas": {
+        "diapason": 1
+      },
+      "requiere_tecnologia": "refinado_basico"
+    },
+    {
+      "id": "hacha_piedra",
+      "nombre": "Hacha de piedra (herramienta primitiva)",
+      "entradas": {
+        "piedra": 3,
+        "rama": 2
+      },
+      "salidas": {
+        "hacha_piedra": 1
+      },
+      "requiere_tecnologia": ""
+    }
+  ]
+}

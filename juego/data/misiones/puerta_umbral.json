@@ -1,0 +1,86 @@
+{
+  "id": "expedicion_puerta_umbral_01",
+  "titulo": "EXPEDICIÓN 01 — PROTOCOLO DE UMBRAL",
+  "subtitulo": "Simulacro de acceso al Hábitat Umbral. Todos los datos son ficticios.",
+  "reglas": [
+    "Los sensores aportan indicios; no deciden por sí solos.",
+    "Una discrepancia de rostro o placa exige una comprobación adicional.",
+    "No confundas una alerta con una prueba de delito.",
+    "Registra la decisión y deja constancia de las observaciones."
+  ],
+  "casos": [
+    {
+      "id": "UM-01",
+      "titulo": "Regreso de una residente",
+      "nombre_declarado": "Aren Voss",
+      "rol_declarado": "Residente registrada",
+      "destino": "Módulo residencial A-07",
+      "placa_capturada": "UMB-071",
+      "resultado_rostro": "Coincidencia alta (simulada)",
+      "resultado_placa": "Coincide con vehículo autorizado",
+      "motivo": "Regresa a su unidad al terminar su turno.",
+      "estado_autorizacion": "Residencia activa; no aparecen alertas pendientes.",
+      "verificaciones_requeridas": [],
+      "decision_si_verificado": "AUTORIZAR",
+      "decision_si_pendiente": "AUTORIZAR",
+      "verificaciones": [],
+      "explicacion_correcta": "La identidad, la placa y la autorización local coinciden en este expediente simulado."
+    },
+    {
+      "id": "UM-02",
+      "titulo": "Técnica con vehículo temporal",
+      "nombre_declarado": "Mira Sen",
+      "rol_declarado": "Personal técnico",
+      "destino": "Regulador térmico — sector C",
+      "placa_capturada": "PLT-204",
+      "resultado_rostro": "No concluyente: visor reflectante",
+      "resultado_placa": "No coincide con la placa habitual de la orden",
+      "motivo": "Mantenimiento programado del regulador térmico.",
+      "estado_autorizacion": "Existe una orden de trabajo; faltan dos comprobaciones para resolver la discrepancia.",
+      "verificaciones_requeridas": ["orden_laboral", "placa_temporal"],
+      "decision_si_verificado": "AUTORIZAR",
+      "decision_si_pendiente": "REVISION",
+      "verificaciones": [
+        {
+          "id": "orden_laboral",
+          "boton": "Consultar orden de trabajo",
+          "resultado": "La orden OT-204 existe y corresponde al mantenimiento de hoy. La credencial laboral está vigente."
+        },
+        {
+          "id": "placa_temporal",
+          "boton": "Confirmar vehículo temporal",
+          "resultado": "El supervisor confirma que PLT-204 sustituye al vehículo habitual hasta las 18:00. Debe quedar una observación en el registro."
+        }
+      ],
+      "explicacion_correcta": "Solo después de validar la orden y la placa temporal se puede autorizar con una observación. Sin ambas comprobaciones, corresponde mantener la revisión manual."
+    },
+    {
+      "id": "UM-03",
+      "titulo": "Entrega sin confirmación",
+      "nombre_declarado": "Salen Rho",
+      "rol_declarado": "Visitante / mensajería (declarado)",
+      "destino": "Módulo residencial C-12",
+      "placa_capturada": "QX-990",
+      "resultado_rostro": "Coincidencia no disponible",
+      "resultado_placa": "No se encuentra una asociación local para esta placa",
+      "motivo": "Dice traer una pieza de repuesto para la unidad C-12.",
+      "estado_autorizacion": "No hay preautorización registrada. Se requiere validar el motivo y contactar a la unidad.",
+      "verificaciones_requeridas": ["motivo", "contacto_unidad"],
+      "decision_si_verificado": "REVISION",
+      "decision_si_pendiente": "REVISION",
+      "verificaciones": [
+        {
+          "id": "motivo",
+          "boton": "Preguntar motivo de visita",
+          "resultado": "La persona declara transportar una pieza de repuesto. La explicación es plausible, pero no acredita por sí sola el permiso de entrada."
+        },
+        {
+          "id": "contacto_unidad",
+          "boton": "Contactar con la unidad C-12",
+          "resultado": "No se consigue confirmación por el intercomunicador. No hay autorización verificada: mantener el vehículo en espera y registrar el intento, sin etiquetar a la persona como delincuente."
+        }
+      ],
+      "explicacion_correcta": "Las verificaciones no confirmaron el permiso de entrada. Mantén el expediente en revisión; la discrepancia no demuestra por sí sola una conducta delictiva."
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "nota": "Perfiles ilustrativos para la escena de prueba 3D. Valores de humedad y temperatura son parametros de generacion, no mediciones cientificas.",
+  "planetas": [
+    {
+      "id": "oryos",
+      "nombre": "Oryos",
+      "semilla": 731,
+      "gravedad": 9.2,
+      "humedad": 0.28,
+      "temperatura": 0.08,
+      "nivel_oceano": -2.1,
+      "relieve": 1.0,
+      "descripcion": "Litoral abisal",
+      "recursos": [
+        {
+          "id": "hematita",
+          "nombre_local": "Ocre de Oryos",
+          "abundancia": 0.8,
+          "profundidad": 5,
+          "color": "#b65e47"
+        },
+        {
+          "id": "cuarzo",
+          "nombre_local": "Silice de marea",
+          "abundancia": 0.7,
+          "profundidad": 8,
+          "color": "#a6dbec"
+        },
+        {
+          "id": "resonita",
+          "nombre_local": "Resonita azul",
+          "abundancia": 0.2,
+          "profundidad": 12,
+          "color": "#62eaff"
+        },
+        {
+          "id": "azufre",
+          "nombre_local": "Azufre salino",
+          "abundancia": 0.25,
+          "profundidad": 6,
+          "color": "#eadb68"
+        }
+      ],
+      "gases": [
+        {
+          "id": "nitrogeno",
+          "formula": "N2",
+          "proporcion_relativa": 69
+        },
+        {
+          "id": "oxigeno",
+          "formula": "O2",
+          "proporcion_relativa": 20
+        },
+        {
+          "id": "argon",
+          "formula": "Ar",
+          "proporcion_relativa": 4
+        },
+        {
+          "id": "dioxido_carbono",
+          "formula": "CO2",
+          "proporcion_relativa": 4
+        },
+        {
+          "id": "vapor_agua",
+          "formula": "H2O",
+          "proporcion_relativa": 3
+        }
+      ],
+      "abundancia_elemental_relativa": {
+        "Fe": 0.55,
+        "Si": 0.75,
+        "O": 0.91,
+        "S": 0.35,
+        "Cu": 0.22,
+        "C": 0.41
+      }
+    },
+    {
+      "id": "iriion",
+      "nombre": "Iriion",
+      "semilla": 2048,
+      "gravedad": 7.4,
+      "humedad": 0.08,
+      "temperatura": -0.72,
+      "nivel_oceano": -3.5,
+      "relieve": 1.1,
+      "descripcion": "Taiga criogenica",
+      "recursos": [
+        {
+          "id": "magnetita",
+          "nombre_local": "Hierro polar",
+          "abundancia": 0.7,
+          "profundidad": 9,
+          "color": "#475166"
+        },
+        {
+          "id": "cuarzo",
+          "nombre_local": "Cristal de escarcha",
+          "abundancia": 0.55,
+          "profundidad": 6,
+          "color": "#b9eaff"
+        },
+        {
+          "id": "criomita",
+          "nombre_local": "Criomita pálida",
+          "abundancia": 0.16,
+          "profundidad": 13,
+          "color": "#8ff7ff"
+        },
+        {
+          "id": "azufre",
+          "nombre_local": "Azufre oscuro",
+          "abundancia": 0.18,
+          "profundidad": 10,
+          "color": "#b9ad56"
+        }
+      ],
+      "gases": [
+        {
+          "id": "nitrogeno",
+          "formula": "N2",
+          "proporcion_relativa": 73
+        },
+        {
+          "id": "argon",
+          "formula": "Ar",
+          "proporcion_relativa": 12
+        },
+        {
+          "id": "dioxido_carbono",
+          "formula": "CO2",
+          "proporcion_relativa": 10
+        },
+        {
+          "id": "hidrogeno",
+          "formula": "H2",
+          "proporcion_relativa": 3
+        },
+        {
+          "id": "vapor_agua",
+          "formula": "H2O",
+          "proporcion_relativa": 2
+        }
+      ],
+      "abundancia_elemental_relativa": {
+        "Fe": 0.72,
+        "Si": 0.82,
+        "O": 0.74,
+        "S": 0.38,
+        "Ni": 0.42,
+        "C": 0.22
+      }
+    },
+    {
+      "id": "velos",
+      "nombre": "Velos",
+      "semilla": 1883,
+      "gravedad": 11.4,
+      "humedad": -0.12,
+      "temperatura": 0.65,
+      "nivel_oceano": -4.0,
+      "relieve": 1.35,
+      "descripcion": "Tierras de ceniza",
+      "recursos": [
+        {
+          "id": "azufre",
+          "nombre_local": "Azufre de fumarola",
+          "abundancia": 0.8,
+          "profundidad": 3,
+          "color": "#f0cf45"
+        },
+        {
+          "id": "obsidiana",
+          "nombre_local": "Vidrio de Velos",
+          "abundancia": 0.62,
+          "profundidad": 7,
+          "color": "#463d4b"
+        },
+        {
+          "id": "calcopirita",
+          "nombre_local": "Sulfuro cobrizo",
+          "abundancia": 0.34,
+          "profundidad": 11,
+          "color": "#c28b4b"
+        },
+        {
+          "id": "resonita",
+          "nombre_local": "Resonita de ceniza",
+          "abundancia": 0.12,
+          "profundidad": 17,
+          "color": "#da79ff"
+        }
+      ],
+      "gases": [
+        {
+          "id": "dioxido_carbono",
+          "formula": "CO2",
+          "proporcion_relativa": 56
+        },
+        {
+          "id": "nitrogeno",
+          "formula": "N2",
+          "proporcion_relativa": 16
+        },
+        {
+          "id": "dioxido_azufre",
+          "formula": "SO2",
+          "proporcion_relativa": 15
+        },
+        {
+          "id": "argon",
+          "formula": "Ar",
+          "proporcion_relativa": 8
+        },
+        {
+          "id": "vapor_agua",
+          "formula": "H2O",
+          "proporcion_relativa": 5
+        }
+      ],
+      "abundancia_elemental_relativa": {
+        "Fe": 0.48,
+        "Si": 0.63,
+        "O": 0.52,
+        "S": 0.89,
+        "Cu": 0.36,
+        "C": 0.18
+      }
+    },
+    {
+      "id": "zarion",
+      "nombre": "Zarion",
+      "semilla": 4201,
+      "gravedad": 10.7,
+      "humedad": -0.58,
+      "temperatura": 0.48,
+      "nivel_oceano": -5.0,
+      "relieve": 1.25,
+      "descripcion": "Desierto ferruginoso",
+      "recursos": [
+        {
+          "id": "hematita",
+          "nombre_local": "Ferrita solar",
+          "abundancia": 0.9,
+          "profundidad": 4,
+          "color": "#a84632"
+        },
+        {
+          "id": "yeso",
+          "nombre_local": "Yeso salino",
+          "abundancia": 0.48,
+          "profundidad": 5,
+          "color": "#d9cda9"
+        },
+        {
+          "id": "calcopirita",
+          "nombre_local": "Cobre de escoria",
+          "abundancia": 0.22,
+          "profundidad": 12,
+          "color": "#c17a42"
+        },
+        {
+          "id": "resonita",
+          "nombre_local": "Resonita vitrificada",
+          "abundancia": 0.08,
+          "profundidad": 18,
+          "color": "#62f4d8"
+        }
+      ],
+      "gases": [
+        {
+          "id": "dioxido_carbono",
+          "formula": "CO2",
+          "proporcion_relativa": 72
+        },
+        {
+          "id": "nitrogeno",
+          "formula": "N2",
+          "proporcion_relativa": 20
+        },
+        {
+          "id": "argon",
+          "formula": "Ar",
+          "proporcion_relativa": 5
+        },
+        {
+          "id": "vapor_agua",
+          "formula": "H2O",
+          "proporcion_relativa": 3
+        }
+      ],
+      "abundancia_elemental_relativa": {
+        "Fe": 0.91,
+        "Si": 0.64,
+        "O": 0.61,
+        "S": 0.29,
+        "Cu": 0.25,
+        "C": 0.12
+      }
+    },
+    {
+      "id": "oryeth",
+      "nombre": "Oryeth",
+      "semilla": 5932,
+      "gravedad": 8.6,
+      "humedad": 0.52,
+      "temperatura": 0.18,
+      "nivel_oceano": -1.7,
+      "relieve": 0.92,
+      "descripcion": "Bosque de bruma",
+      "recursos": [
+        {
+          "id": "cuarzo",
+          "nombre_local": "Cuarzo de bruma",
+          "abundancia": 0.45,
+          "profundidad": 7,
+          "color": "#a4e3df"
+        },
+        {
+          "id": "calcopirita",
+          "nombre_local": "Cobre de raiz",
+          "abundancia": 0.38,
+          "profundidad": 9,
+          "color": "#c88658"
+        },
+        {
+          "id": "magnetita",
+          "nombre_local": "Hierro musgoso",
+          "abundancia": 0.35,
+          "profundidad": 6,
+          "color": "#56615f"
+        },
+        {
+          "id": "resonita",
+          "nombre_local": "Resonita bioluminiscente",
+          "abundancia": 0.21,
+          "profundidad": 11,
+          "color": "#8cffbf"
+        }
+      ],
+      "gases": [
+        {
+          "id": "nitrogeno",
+          "formula": "N2",
+          "proporcion_relativa": 62
+        },
+        {
+          "id": "oxigeno",
+          "formula": "O2",
+          "proporcion_relativa": 25
+        },
+        {
+          "id": "vapor_agua",
+          "formula": "H2O",
+          "proporcion_relativa": 8
+        },
+        {
+          "id": "dioxido_carbono",
+          "formula": "CO2",
+          "proporcion_relativa": 3
+        },
+        {
+          "id": "argon",
+          "formula": "Ar",
+          "proporcion_relativa": 2
+        }
+      ],
+      "abundancia_elemental_relativa": {
+        "Fe": 0.38,
+        "Si": 0.77,
+        "O": 0.93,
+        "S": 0.31,
+        "Cu": 0.42,
+        "C": 0.67
+      }
+    }
+  ]
+}

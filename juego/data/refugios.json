@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "nota": "Refugios por nivel para el prototipo. Los efectos son abstracciones de jugabilidad y deben equilibrarse mediante pruebas.",
+  "refugios": [
+    {"id": "refugio_ramas", "nombre": "Cobertizo de ramas", "nivel": 1, "costes": {"rama": 6, "fibra": 4}, "requiere_tecnologia": "", "requiere_herramienta": "", "regeneracion": 0.35, "proteccion_termica": 0.12, "sella_oxigeno": false, "tamano": [2.2, 1.5, 2.2]},
+    {"id": "refugio_troncos", "nombre": "Cabaña de troncos", "nivel": 2, "costes": {"tronco": 8, "rama": 6, "fibra": 6}, "requiere_tecnologia": "", "requiere_herramienta": "hacha_piedra", "regeneracion": 0.8, "proteccion_termica": 0.32, "sella_oxigeno": false, "tamano": [2.5, 1.9, 2.5]},
+    {"id": "refugio_mamposteria", "nombre": "Casa de piedra y adobe", "nivel": 3, "costes": {"piedra": 8, "arcilla": 6, "tronco": 4}, "requiere_tecnologia": "mamposteria", "requiere_herramienta": "", "regeneracion": 1.25, "proteccion_termica": 0.62, "sella_oxigeno": false, "tamano": [2.7, 2.1, 2.7]},
+    {"id": "refugio_sellado", "nombre": "Modulo de habitat sellado", "nivel": 4, "costes": {"lingote_hierro": 6, "vidrio": 4, "cobre": 3}, "requiere_tecnologia": "habitat_sellado", "requiere_herramienta": "", "regeneracion": 1.7, "proteccion_termica": 0.9, "sella_oxigeno": true, "tamano": [2.5, 2.2, 2.5]}
+  ]
+}

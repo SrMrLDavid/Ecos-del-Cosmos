@@ -1,0 +1,169 @@
+{
+  "nota": "Arbol tecnologico de prueba (Entrada 014). Los efectos son sumas aditivas leidas por nombre.",
+  "tecnologias": [
+    {
+      "id": "refinado_basico",
+      "nombre": "Refinado basico",
+      "descripcion": "Permite fundir minerales en bruto y fabricar lingotes, vidrio y cobre.",
+      "coste_rp": 2,
+      "coste_items": {},
+      "requiere": [],
+      "efectos": {}
+    },
+    {
+      "id": "optica_precision",
+      "nombre": "Optica de precision",
+      "descripcion": "El escaner llega mas lejos (+35% de radio).",
+      "coste_rp": 5,
+      "coste_items": {
+        "vidrio": 2
+      },
+      "requiere": [
+        "refinado_basico"
+      ],
+      "efectos": {
+        "radio_escaner": 0.35
+      }
+    },
+    {
+      "id": "cimentacion_reforzada",
+      "nombre": "Cimentacion reforzada",
+      "descripcion": "Al desmontar piezas recuperas el 75% del coste.",
+      "coste_rp": 5,
+      "coste_items": {
+        "lingote_hierro": 2
+      },
+      "requiere": [
+        "refinado_basico"
+      ],
+      "efectos": {
+        "devolucion": 0.25
+      }
+    },
+    {
+      "id": "pico_resonante",
+      "nombre": "Pico resonante",
+      "descripcion": "25% de probabilidad de extraer un recurso adicional.",
+      "coste_rp": 8,
+      "coste_items": {
+        "lingote_hierro": 3,
+        "cobre": 1
+      },
+      "requiere": [
+        "cimentacion_reforzada"
+      ],
+      "efectos": {
+        "extra_recurso": 0.25
+      }
+    },
+    {
+      "id": "traje_sellado",
+      "nombre": "Traje sellado",
+      "descripcion": "+50% de oxigeno maximo y +50% de resistencia termica.",
+      "coste_rp": 10,
+      "coste_items": {
+        "lingote_hierro": 3,
+        "vidrio": 2
+      },
+      "requiere": [
+        "refinado_basico"
+      ],
+      "efectos": {
+        "oxigeno_max": 0.5,
+        "resistencia_termica": 0.5
+      }
+    },
+    {
+      "id": "decodificador",
+      "nombre": "Decodificador de cantos",
+      "descripcion": "Muestra de forma permanente el patron de nota de cada Eco.",
+      "coste_rp": 6,
+      "coste_items": {
+        "cobre": 1,
+        "vidrio": 1
+      },
+      "requiere": [
+        "refinado_basico"
+      ],
+      "efectos": {
+        "decodificador": 1.0
+      }
+    },
+    {
+      "id": "diapason_estatica",
+      "nombre": "Diapason de Estatica",
+      "descripcion": "Las zonas de Estatica disueltas son un 60% mas amplias.",
+      "coste_rp": 9,
+      "coste_items": {
+        "diapason": 1
+      },
+      "requiere": [
+        "decodificador"
+      ],
+      "efectos": {
+        "radio_disolucion": 0.6
+      }
+    },
+    {
+      "id": "lampara_expedicion",
+      "nombre": "Lampara de expedicion",
+      "descripcion": "Tu lampara es mas potente (+60%).",
+      "coste_rp": 4,
+      "coste_items": {
+        "vidrio": 1
+      },
+      "requiere": [
+        "refinado_basico"
+      ],
+      "efectos": {
+        "luz": 0.6
+      }
+    },
+    {
+      "id": "incubadora",
+      "nombre": "Camara de incubacion",
+      "descripcion": "Los huevos eclosionan un 40% mas rapido.",
+      "coste_rp": 7,
+      "coste_items": {
+        "vidrio": 2,
+        "lingote_hierro": 1
+      },
+      "requiere": [
+        "refinado_basico"
+      ],
+      "efectos": {
+        "cria_rapida": 0.4
+      }
+    },
+    {
+      "id": "mamposteria",
+      "nombre": "Mamposteria y adobe",
+      "descripcion": "Permite construir refugios duraderos de piedra y arcilla.",
+      "coste_rp": 4,
+      "coste_items": {
+        "piedra": 4,
+        "arcilla": 2
+      },
+      "requiere": [],
+      "efectos": {}
+    },
+    {
+      "id": "habitat_sellado",
+      "nombre": "Habitats sellados",
+      "descripcion": "Permite construir un modulo de refugio que mantiene oxigeno y regula el ambiente interior.",
+      "coste_rp": 8,
+      "coste_items": {
+        "lingote_hierro": 3,
+        "vidrio": 2,
+        "cobre": 1
+      },
+      "requiere": [
+        "refinado_basico",
+        "mamposteria"
+      ],
+      "efectos": {
+        "resistencia_termica": 0.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "nota": "Catalogo inicial de prueba, no contiene todavia los 118 elementos. Los elementos reales mantienen la misma identidad quimica en todos los planetas.",
+  "elementos": [
+    {
+      "numero_atomico": 1,
+      "simbolo": "H",
+      "nombre": "Hidrogeno",
+      "clase": "no metal"
+    },
+    {
+      "numero_atomico": 6,
+      "simbolo": "C",
+      "nombre": "Carbono",
+      "clase": "no metal"
+    },
+    {
+      "numero_atomico": 7,
+      "simbolo": "N",
+      "nombre": "Nitrogeno",
+      "clase": "no metal"
+    },
+    {
+      "numero_atomico": 8,
+      "simbolo": "O",
+      "nombre": "Oxigeno",
+      "clase": "no metal"
+    },
+    {
+      "numero_atomico": 11,
+      "simbolo": "Na",
+      "nombre": "Sodio",
+      "clase": "metal alcalino"
+    },
+    {
+      "numero_atomico": 12,
+      "simbolo": "Mg",
+      "nombre": "Magnesio",
+      "clase": "metal alcalinoterreo"
+    },
+    {
+      "numero_atomico": 13,
+      "simbolo": "Al",
+      "nombre": "Aluminio",
+      "clase": "metal"
+    },
+    {
+      "numero_atomico": 14,
+      "simbolo": "Si",
+      "nombre": "Silicio",
+      "clase": "metaloide"
+    },
+    {
+      "numero_atomico": 15,
+      "simbolo": "P",
+      "nombre": "Fosforo",
+      "clase": "no metal"
+    },
+    {
+      "numero_atomico": 16,
+      "simbolo": "S",
+      "nombre": "Azufre",
+      "clase": "no metal"
+    },
+    {
+      "numero_atomico": 17,
+      "simbolo": "Cl",
+      "nombre": "Cloro",
+      "clase": "halogeno"
+    },
+    {
+      "numero_atomico": 18,
+      "simbolo": "Ar",
+      "nombre": "Argon",
+      "clase": "gas noble"
+    },
+    {
+      "numero_atomico": 19,
+      "simbolo": "K",
+      "nombre": "Potasio",
+      "clase": "metal alcalino"
+    },
+    {
+      "numero_atomico": 20,
+      "simbolo": "Ca",
+      "nombre": "Calcio",
+      "clase": "metal alcalinoterreo"
+    },
+    {
+      "numero_atomico": 22,
+      "simbolo": "Ti",
+      "nombre": "Titanio",
+      "clase": "metal de transicion"
+    },
+    {
+      "numero_atomico": 26,
+      "simbolo": "Fe",
+      "nombre": "Hierro",
+      "clase": "metal de transicion"
+    },
+    {
+      "numero_atomico": 28,
+      "simbolo": "Ni",
+      "nombre": "Niquel",
+      "clase": "metal de transicion"
+    },
+    {
+      "numero_atomico": 29,
+      "simbolo": "Cu",
+      "nombre": "Cobre",
+      "clase": "metal de transicion"
+    },
+    {
+      "numero_atomico": 30,
+      "simbolo": "Zn",
+      "nombre": "Zinc",
+      "clase": "metal de transicion"
+    },
+    {
+      "numero_atomico": 82,
+      "simbolo": "Pb",
+      "nombre": "Plomo",
+      "clase": "metal de transicion"
+    },
+    {
+      "numero_atomico": 92,
+      "simbolo": "U",
+      "nombre": "Uranio",
+      "clase": "actinido"
+    }
+  ]
+}

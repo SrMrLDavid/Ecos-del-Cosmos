@@ -1,0 +1,207 @@
+{
+ "nota": "Especies de Ecos de prueba (Entrada 013). Patrones = indices de nota 1-7 (se guardan como 0-6). Datos puros: portables a otros motores.",
+ "especies": [
+  {
+   "id": "luminar",
+   "nombre": "Luminar",
+   "color": "#7fe3ff",
+   "forma": "esfera",
+   "tamano": 0.45,
+   "patron": [
+    0,
+    2,
+    4
+   ],
+   "rareza": 1.0,
+   "timido": false,
+   "habitat": {
+    "temp_min": -1.0,
+    "temp_max": 0.7,
+    "hum_min": -1.0,
+    "hum_max": 1.0
+   },
+   "rasgo": "Su luz suave amplia el alcance de tu lampara.",
+   "efectos": {
+    "luz": 0.35
+   },
+   "descripcion": "Esfera de cristal vivo que vibra como una campana pequena."
+  },
+  {
+   "id": "quelo",
+   "nombre": "Quelo del lecho",
+   "color": "#c9a66b",
+   "forma": "capsula",
+   "tamano": 0.5,
+   "patron": [
+    1,
+    1,
+    3
+   ],
+   "rareza": 0.9,
+   "timido": false,
+   "habitat": {
+    "temp_min": -0.3,
+    "temp_max": 0.8,
+    "hum_min": 0.15,
+    "hum_max": 1.0
+   },
+   "rasgo": "Remueve el suelo: probabilidad de extraer un recurso extra.",
+   "efectos": {
+    "extra_recurso": 0.12
+   },
+   "descripcion": "Criatura de caparazon blando que cava en sedimentos humedos."
+  },
+  {
+   "id": "nimbo",
+   "nombre": "Nimbo",
+   "color": "#e8f0ff",
+   "forma": "esfera",
+   "tamano": 0.6,
+   "patron": [
+    4,
+    2,
+    0
+   ],
+   "rareza": 0.8,
+   "timido": true,
+   "habitat": {
+    "temp_min": -1.0,
+    "temp_max": 0.3,
+    "hum_min": -0.3,
+    "hum_max": 1.0
+   },
+   "rasgo": "Aislamiento termico: reduce el dano por temperatura extrema.",
+   "efectos": {
+    "resistencia_termica": 0.25
+   },
+   "descripcion": "Nube compacta de fibras que conserva el calor corporal."
+  },
+  {
+   "id": "cinder",
+   "nombre": "Cinder",
+   "color": "#ff7a45",
+   "forma": "cono",
+   "tamano": 0.5,
+   "patron": [
+    6,
+    5,
+    6
+   ],
+   "rareza": 0.8,
+   "timido": false,
+   "habitat": {
+    "temp_min": 0.2,
+    "temp_max": 1.0,
+    "hum_min": -1.0,
+    "hum_max": 0.5
+   },
+   "rasgo": "Calor resonante: ralentiza el gasto de energia.",
+   "efectos": {
+    "energia_regen": 0.06
+   },
+   "descripcion": "Cono tibio que vibra con una nota grave cerca de zonas volcanicas."
+  },
+  {
+   "id": "sylvo",
+   "nombre": "Sylvo",
+   "color": "#77d08a",
+   "forma": "capsula",
+   "tamano": 0.5,
+   "patron": [
+    2,
+    4,
+    6
+   ],
+   "rareza": 0.9,
+   "timido": true,
+   "habitat": {
+    "temp_min": -0.5,
+    "temp_max": 0.8,
+    "hum_min": 0.1,
+    "hum_max": 1.0
+   },
+   "rasgo": "Oxigenador: reduce el gasto de oxigeno del traje.",
+   "efectos": {
+    "oxigeno_regen": 0.18
+   },
+   "descripcion": "Organismo fotosintetico movil; exhala gases ricos en oxigeno."
+  },
+  {
+   "id": "dunar",
+   "nombre": "Dunar",
+   "color": "#e0c27a",
+   "forma": "cubo",
+   "tamano": 0.45,
+   "patron": [
+    3,
+    3,
+    0
+   ],
+   "rareza": 0.9,
+   "timido": false,
+   "habitat": {
+    "temp_min": -0.2,
+    "temp_max": 1.0,
+    "hum_min": -1.0,
+    "hum_max": 0.35
+   },
+   "rasgo": "Sensor de arena: amplia el radio del escaner.",
+   "efectos": {
+    "radio_escaner": 0.25
+   },
+   "descripcion": "Bloque rodante cubierto de granos que detecta vibraciones del subsuelo."
+  },
+  {
+   "id": "prisma",
+   "nombre": "Prisma",
+   "color": "#c58cff",
+   "forma": "cubo",
+   "tamano": 0.4,
+   "patron": [
+    0,
+    4,
+    1,
+    5
+   ],
+   "rareza": 0.3,
+   "timido": true,
+   "habitat": {
+    "temp_min": -1.0,
+    "temp_max": 1.0,
+    "hum_min": -1.0,
+    "hum_max": 1.0
+   },
+   "rasgo": "Armonico raro: facilita sintonizar con otros Ecos pese a la Estatica.",
+   "efectos": {
+    "estatica_resistencia": 1.0
+   },
+   "descripcion": "Cristal de cuatro notas; muy escaso."
+  },
+  {
+   "id": "umbra",
+   "nombre": "Umbra",
+   "color": "#4b5a8f",
+   "forma": "esfera",
+   "tamano": 0.5,
+   "patron": [
+    5,
+    3,
+    1
+   ],
+   "rareza": 0.7,
+   "timido": true,
+   "habitat": {
+    "temp_min": -1.0,
+    "temp_max": 0.5,
+    "hum_min": -1.0,
+    "hum_max": 1.0
+   },
+   "rasgo": "Vision nocturna: aumenta tu luz de expedicion.",
+   "efectos": {
+    "luz": 0.25,
+    "resistencia_termica": 0.05
+   },
+   "descripcion": "Esfera oscura que absorbe luz y la devuelve como un leve resplandor azul."
+  }
+ ]
+}

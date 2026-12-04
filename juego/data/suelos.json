@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "nota": "Modelo de juego simplificado. Cohesion, angulo de reposo, peso y flujo son parametros relativos, no una simulacion geotecnica real. El bloque 13 se genera como parche de grava sobre regiones arenosas. Lodo se aplica dinamicamente a sedimento humedo; polvo cristalino y gel criogenico quedan definidos como perfiles ficticios reservados para biomas futuros. Entrada 018: los limites de luz de rocas coherentes son mas conservadores; un tunel corto no debe hacer caer roca solo por minar un bloque. Los derrumbes siguen siendo una aproximacion y requieren una cavidad larga sin soporte.",
+  "tipos": {
+    "roca_fondo": {
+      "nombre": "roca de fondo",
+      "cohesion": 1.0,
+      "suelto": false,
+      "angulo_reposo": 90.0,
+      "acepta_soportes": true,
+      "peso": 1.6,
+      "flujo": 0.0,
+      "limite_luz": 99
+    },
+    "cubierta_biologica": {
+      "nombre": "cubierta biologica",
+      "cohesion": 0.65,
+      "suelto": false,
+      "angulo_reposo": 42.0,
+      "acepta_soportes": true,
+      "peso": 0.7,
+      "flujo": 0.0,
+      "limite_luz": 2
+    },
+    "suelo_organico": {
+      "nombre": "suelo organico",
+      "cohesion": 0.4,
+      "suelto": false,
+      "angulo_reposo": 35.0,
+      "acepta_soportes": true,
+      "peso": 0.65,
+      "flujo": 0.08,
+      "limite_luz": 1
+    },
+    "sedimento": {
+      "nombre": "sedimento",
+      "cohesion": 0.5,
+      "suelto": false,
+      "angulo_reposo": 32.0,
+      "acepta_soportes": true,
+      "peso": 0.8,
+      "flujo": 0.2,
+      "limite_luz": 2
+    },
+    "roca_comun": {
+      "nombre": "roca comun",
+      "cohesion": 0.9,
+      "suelto": false,
+      "angulo_reposo": 75.0,
+      "acepta_soportes": true,
+      "peso": 1.0,
+      "flujo": 0.0,
+      "limite_luz": 6
+    },
+    "roca_profunda": {
+      "nombre": "roca profunda",
+      "cohesion": 0.96,
+      "suelto": false,
+      "angulo_reposo": 80.0,
+      "acepta_soportes": true,
+      "peso": 1.25,
+      "flujo": 0.0,
+      "limite_luz": 8
+    },
+    "roca_geotermica": {
+      "nombre": "roca geotermica",
+      "cohesion": 0.78,
+      "suelto": false,
+      "angulo_reposo": 65.0,
+      "acepta_soportes": true,
+      "peso": 1.1,
+      "flujo": 0.0,
+      "limite_luz": 5
+    },
+    "magma": {
+      "nombre": "magma",
+      "cohesion": 0.1,
+      "suelto": true,
+      "angulo_reposo": 5.0,
+      "acepta_soportes": false,
+      "peso": 1.2,
+      "flujo": 1.0,
+      "limite_luz": 0
+    },
+    "arena": {
+      "nombre": "arena",
+      "cohesion": 0.12,
+      "suelto": true,
+      "angulo_reposo": 30.0,
+      "acepta_soportes": false,
+      "peso": 0.85,
+      "flujo": 1.0,
+      "limite_luz": 0
+    },
+    "ceniza": {
+      "nombre": "ceniza suelta",
+      "cohesion": 0.22,
+      "suelto": true,
+      "angulo_reposo": 28.0,
+      "acepta_soportes": false,
+      "peso": 0.6,
+      "flujo": 0.75,
+      "limite_luz": 0
+    },
+    "nieve": {
+      "nombre": "nieve o hielo fragmentado",
+      "cohesion": 0.25,
+      "suelto": true,
+      "angulo_reposo": 25.0,
+      "acepta_soportes": false,
+      "peso": 0.5,
+      "flujo": 0.6,
+      "limite_luz": 0
+    },
+    "roca_expuesta": {
+      "nombre": "roca expuesta",
+      "cohesion": 0.86,
+      "suelto": false,
+      "angulo_reposo": 72.0,
+      "acepta_soportes": true,
+      "peso": 1.0,
+      "flujo": 0.0,
+      "limite_luz": 6
+    },
+    "grava": {
+      "nombre": "grava superficial",
+      "cohesion": 0.16,
+      "suelto": true,
+      "angulo_reposo": 31.0,
+      "acepta_soportes": false,
+      "peso": 0.82,
+      "flujo": 0.9,
+      "limite_luz": 0
+    },
+    "lodo": {
+      "nombre": "lodo",
+      "cohesion": 0.08,
+      "suelto": true,
+      "angulo_reposo": 8.0,
+      "acepta_soportes": false,
+      "peso": 1.15,
+      "flujo": 1.0,
+      "limite_luz": 0
+    },
+    "polvo_cristalino": {
+      "nombre": "polvo cristalino",
+      "cohesion": 0.1,
+      "suelto": true,
+      "angulo_reposo": 18.0,
+      "acepta_soportes": false,
+      "peso": 0.7,
+      "flujo": 0.85,
+      "limite_luz": 0
+    },
+    "gel_criogenico": {
+      "nombre": "gel criogenico",
+      "cohesion": 0.18,
+      "suelto": true,
+      "angulo_reposo": 12.0,
+      "acepta_soportes": false,
+      "peso": 0.9,
+      "flujo": 0.45,
+      "limite_luz": 0
+    }
+  },
+  "bloques": {
+    "1": {
+      "suelo": "roca_fondo",
+      "drops": {}
+    },
+    "2": {
+      "suelo": "cubierta_biologica",
+      "drops": {
+        "tierra": 1
+      }
+    },
+    "3": {
+      "suelo": "suelo_organico",
+      "drops": {
+        "tierra": 1
+      }
+    },
+    "4": {
+      "suelo": "sedimento",
+      "drops": {
+        "tierra": 1
+      },
+      "drops_condicionales": [
+        {
+          "id": "arcilla",
+          "cantidad": 1,
+          "humedad_min": 0.18,
+          "probabilidad": 0.28
+        }
+      ]
+    },
+    "5": {
+      "suelo": "roca_comun",
+      "drops": {
+        "piedra": 1
+      }
+    },
+    "6": {
+      "suelo": "roca_profunda",
+      "drops": {
+        "piedra": 1
+      }
+    },
+    "7": {
+      "suelo": "roca_geotermica",
+      "drops": {
+        "piedra": 1
+      }
+    },
+    "8": {
+      "suelo": "magma",
+      "drops": {}
+    },
+    "9": {
+      "suelo": "arena",
+      "drops": {
+        "arena": 1
+      }
+    },
+    "10": {
+      "suelo": "ceniza",
+      "drops": {
+        "tierra": 1
+      }
+    },
+    "11": {
+      "suelo": "nieve",
+      "drops": {
+        "nieve": 1
+      }
+    },
+    "12": {
+      "suelo": "roca_expuesta",
+      "drops": {
+        "piedra": 1
+      }
+    },
+    "13": {
+      "suelo": "grava",
+      "drops": {
+        "grava": 1
+      }
+    }
+  }
+}

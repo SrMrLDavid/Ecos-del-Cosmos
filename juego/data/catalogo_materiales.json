@@ -1,0 +1,204 @@
+{
+  "nota": "Catalogo jugable de prueba. Las funciones industriales son abstracciones de videojuego y no representan una receta real de fabricacion.",
+  "materiales": {
+    "hematita": {
+      "nombre_cientifico": "Hematita",
+      "formula": "Fe2O3",
+      "elementos": [
+        "Fe",
+        "O"
+      ],
+      "real": true,
+      "categoria": "mineral de hierro",
+      "funcion_juego": "Puede procesarse para obtener hierro.",
+      "nota_cientifica": "Oxido de hierro; su apariencia natural suele ser rojiza, parda o gris segun forma e impurezas."
+    },
+    "magnetita": {
+      "nombre_cientifico": "Magnetita",
+      "formula": "Fe3O4",
+      "elementos": [
+        "Fe",
+        "O"
+      ],
+      "real": true,
+      "categoria": "mineral de hierro",
+      "funcion_juego": "Fuente alternativa de hierro; algunas vetas responden a sensores magneticos.",
+      "nota_cientifica": "Oxido de hierro con propiedades magneticas; suele verse negro."
+    },
+    "cuarzo": {
+      "nombre_cientifico": "Cuarzo",
+      "formula": "SiO2",
+      "elementos": [
+        "Si",
+        "O"
+      ],
+      "real": true,
+      "categoria": "silicato",
+      "funcion_juego": "Material para vidrio, componentes opticos y herramientas de precision, si se procesa.",
+      "nota_cientifica": "Mineral comun; los colores dependen de impurezas y defectos de su estructura."
+    },
+    "calcopirita": {
+      "nombre_cientifico": "Calcopirita",
+      "formula": "CuFeS2",
+      "elementos": [
+        "Cu",
+        "Fe",
+        "S"
+      ],
+      "real": true,
+      "categoria": "mineral de cobre",
+      "funcion_juego": "Puede ser una fuente de cobre tras procesamiento.",
+      "nota_cientifica": "Sulfuro de cobre y hierro, comunmente de tono latonico."
+    },
+    "azufre": {
+      "nombre_cientifico": "Azufre nativo",
+      "formula": "S",
+      "elementos": [
+        "S"
+      ],
+      "real": true,
+      "categoria": "elemento nativo",
+      "funcion_juego": "Ingrediente de cadenas quimicas simuladas y estudios geologicos.",
+      "nota_cientifica": "Elemento real que puede encontrarse en entornos volcanicos y otros contextos geologicos."
+    },
+    "yeso": {
+      "nombre_cientifico": "Yeso",
+      "formula": "CaSO4·2H2O",
+      "elementos": [
+        "Ca",
+        "S",
+        "O",
+        "H"
+      ],
+      "real": true,
+      "categoria": "sulfato",
+      "funcion_juego": "Fuente de compuestos de calcio y sulfato para procesos de construccion simulados.",
+      "nota_cientifica": "Sulfato de calcio hidratado."
+    },
+    "obsidiana": {
+      "nombre_cientifico": "Obsidiana",
+      "formula": "Composicion variable rica en silicatos",
+      "elementos": [
+        "Si",
+        "O",
+        "Al",
+        "Na",
+        "K"
+      ],
+      "real": true,
+      "categoria": "vidrio volcanico",
+      "funcion_juego": "Material volcanico para herramientas y estudio geologico.",
+      "nota_cientifica": "Vidrio natural formado por enfriamiento rapido de lava; no tiene una formula quimica unica."
+    },
+    "resonita": {
+      "nombre_cientifico": "Resonita",
+      "formula": "Desconocida; material ficticio",
+      "elementos": [],
+      "real": false,
+      "categoria": "material anomalo",
+      "funcion_juego": "Investigar su respuesta a frecuencias y su relacion con los Ecos.",
+      "nota_cientifica": "Material original del universo de Ecos del Cosmos. Su composicion y limites deberan descubrirse en la ficcion."
+    },
+    "criomita": {
+      "nombre_cientifico": "Criomita",
+      "formula": "Desconocida; material ficticio",
+      "elementos": [],
+      "real": false,
+      "categoria": "mineral anomalamente frio",
+      "funcion_juego": "Material ficticio de mundos frios, util como pista para futuras tecnologias termicas.",
+      "nota_cientifica": "Hipotesis ficticia: cristal que intercambia energia termica de una manera aun no comprendida. No es un elemento real."
+    },
+    "nitrogeno": {
+      "nombre_cientifico": "Nitrogeno molecular",
+      "formula": "N2",
+      "elementos": [
+        "N"
+      ],
+      "real": true,
+      "categoria": "gas atmosferico",
+      "funcion_juego": "Gas mayoritario o diluyente en algunos perfiles de atmosfera.",
+      "nota_cientifica": "Molecula diatomica de nitrogeno."
+    },
+    "oxigeno": {
+      "nombre_cientifico": "Oxigeno molecular",
+      "formula": "O2",
+      "elementos": [
+        "O"
+      ],
+      "real": true,
+      "categoria": "gas atmosferico",
+      "funcion_juego": "Su disponibilidad influye en que organismos pueden respirar sin proteccion.",
+      "nota_cientifica": "Molecula diatomica de oxigeno."
+    },
+    "dioxido_carbono": {
+      "nombre_cientifico": "Dioxido de carbono",
+      "formula": "CO2",
+      "elementos": [
+        "C",
+        "O"
+      ],
+      "real": true,
+      "categoria": "gas atmosferico",
+      "funcion_juego": "Gas de efecto invernadero en el modelo ambiental del juego.",
+      "nota_cientifica": "Compuesto real; sus efectos dependen de la concentracion y las condiciones."
+    },
+    "argon": {
+      "nombre_cientifico": "Argon",
+      "formula": "Ar",
+      "elementos": [
+        "Ar"
+      ],
+      "real": true,
+      "categoria": "gas noble",
+      "funcion_juego": "Componente de atmosfera, generalmente inerte en la simulacion.",
+      "nota_cientifica": "Gas noble."
+    },
+    "vapor_agua": {
+      "nombre_cientifico": "Vapor de agua",
+      "formula": "H2O (gas)",
+      "elementos": [
+        "H",
+        "O"
+      ],
+      "real": true,
+      "categoria": "vapor atmosferico",
+      "funcion_juego": "Afecta la humedad y los procesos climaticos abstractos.",
+      "nota_cientifica": "Agua en estado gaseoso."
+    },
+    "metano": {
+      "nombre_cientifico": "Metano",
+      "formula": "CH4",
+      "elementos": [
+        "C",
+        "H"
+      ],
+      "real": true,
+      "categoria": "gas atmosferico",
+      "funcion_juego": "Puede ser un recurso quimico o un indicador de procesos geologicos/biologicos ficticios.",
+      "nota_cientifica": "Hidrocarburo simple; no implica por si solo que exista vida."
+    },
+    "dioxido_azufre": {
+      "nombre_cientifico": "Dioxido de azufre",
+      "formula": "SO2",
+      "elementos": [
+        "S",
+        "O"
+      ],
+      "real": true,
+      "categoria": "gas volcanico",
+      "funcion_juego": "Marca una atmosfera potencialmente corrosiva o peligrosa en la simulacion.",
+      "nota_cientifica": "Gas real que puede aparecer en emisiones volcanicas."
+    },
+    "hidrogeno": {
+      "nombre_cientifico": "Hidrogeno molecular",
+      "formula": "H2",
+      "elementos": [
+        "H"
+      ],
+      "real": true,
+      "categoria": "gas atmosferico",
+      "funcion_juego": "Componente posible de atmosferas reductoras y recurso para futuras cadenas quimicas.",
+      "nota_cientifica": "Molecula diatomica de hidrogeno."
+    }
+  }
+}

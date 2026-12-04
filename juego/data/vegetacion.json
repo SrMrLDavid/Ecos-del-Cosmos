@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "nota": "Reglas de recoleccion para el prototipo 3D. Las cantidades son parametros de jugabilidad y los nodos se distribuyen por semilla planetaria.",
+  "nodos_por_planeta": 42,
+  "nodos": [
+    {"id": "rama", "nombre": "Ramas secas", "item": "rama", "cantidad_min": 1, "cantidad_max": 3, "herramienta": "", "rebrote_segundos": 300.0},
+    {"id": "tronco", "nombre": "Tronco aprovechable", "item": "tronco", "cantidad_min": 1, "cantidad_max": 2, "herramienta": "hacha_piedra", "rebrote_segundos": 1200.0},
+    {"id": "fibra", "nombre": "Fibra vegetal", "item": "fibra", "cantidad_min": 1, "cantidad_max": 3, "herramienta": "", "rebrote_segundos": 240.0},
+    {"id": "hoja", "nombre": "Hojas anchas", "item": "hoja", "cantidad_min": 1, "cantidad_max": 3, "herramienta": "", "rebrote_segundos": 180.0},
+    {"id": "piedra", "nombre": "Piedras sueltas", "item": "piedra", "cantidad_min": 1, "cantidad_max": 2, "herramienta": "", "rebrote_segundos": 0.0},
+    {"id": "arcilla", "nombre": "Arcilla superficial", "item": "arcilla", "cantidad_min": 1, "cantidad_max": 2, "herramienta": "", "rebrote_segundos": 600.0}
+  ]
+}

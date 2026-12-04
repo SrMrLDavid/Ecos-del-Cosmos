@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bfvwd13nu25vn"]
+
+[ext_resource type="Script" uid="uid://bc01jbgmeger4" path="res://scenes/panel_planeta.gd" id="1_7u15h"]
+
+[node name="PanelPlaneta(Control)" type="Control" unique_id=749627736]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_7u15h")
