@@ -1,27 +1,22 @@
 # Ecos del Cosmos
 
-Juego de supervivencia, evolución, exploración espacial y ecología sonora hecho en Godot 4.7.2 (renderizador Compatibility), pensado para equipos muy modestos (alrededor de 2 GB de RAM) y una instalación liviana. La visión central es un único juego que se mueve en todas las dimensiones (2D, 2.5D y 3D) con las mismas funciones, sonidos y contenido en cada una.
+Juego de supervivencia, evolución, exploración espacial y ecología sonora hecho en Godot 4.7.2 (renderizador Compatibility), pensado para equipos muy modestos. Un único juego que combina 2D, 2.5D y 3D, y que empieza con un universo procedural.
 
 Este repositorio es independiente del proyecto universitario CISPPH.
 
-## Contenido
+## Estado
+
+Reiniciado desde cero. Entrada 001: universo procedural y cinemática de inicio (el Eco). Ver `PROGRESO.md`.
+
+## Carpetas
 
 | Carpeta | Qué tiene |
 |---|---|
-| `juego/` | Proyecto de Godot en su versión más reciente disponible aquí (Entrada 023). Se abre con Godot 4.7.2 desde `juego/project.godot`. |
-| `docs/` | Concepto completo del juego, Registro Maestro de entradas 001–023 y Registro de Desarrollo 001. |
-| `referencias_cispph/` | Scripts de Godot del simulador CISPPH que pueden servir como base para el juego (audio, filtro VHS, personas y vehículos 3D, ajustes, monitor de cámaras). Son material de referencia: no están conectados al proyecto. |
-| `PROGRESO.md` | Bitácora de avance, una entrada por cambio. |
+| `juego/` | Proyecto nuevo de Godot. Se abre desde `juego/project.godot`. |
+| `docs/` | Concepto completo, diseño del origen (el Eco) y capturas. |
+| `archivo/` | Material anterior: proyecto Ecos Entrada 023, registro maestro 001-023 y scripts de referencia de CISPPH. |
 
 ## Cómo probar
 
-1. Instala Godot 4.7.2.
-2. Abre `juego/project.godot`.
-3. Ejecuta la escena principal y revisa la consola.
-
-## Reglas de trabajo
-
-- Una entrada a la vez, con su informe: qué funciona, qué es código sin probar y qué no está hecho.
-- Una función no se da por validada hasta probarla en Godot real.
-- No se sobrescribe el proyecto 2D que ya funciona.
-- Las funciones de 2D y 3D deben existir en ambas.
+1. Abre `juego/project.godot` con Godot 4.7.2 y ejecuta. La cinemática empieza sola; Espacio la salta.
+2. Pruebas del generador: `godot --headless --path juego --script res://pruebas/prueba_universo.gd`.
