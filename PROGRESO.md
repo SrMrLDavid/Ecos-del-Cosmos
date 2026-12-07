@@ -34,3 +34,17 @@ El juego se reinició desde cero. Lo anterior (Ecos 023 y los scripts de referen
 **Funciona (probado)**: pruebas headless 0 fallos; render completo con xvfb sin errores de script; capturas revisadas.
 **Sin probar**: el audio no lo he escuchado (solo espectrograma); el montaje de salto y los botones no se probaron con toque real; rendimiento en tu PC/teléfono sin medir.
 **No hecho**: modo de juego real (Entrada 003). El planeta final se ve algo oscuro/pequeño; a pulir.
+
+## Entrada 003 — Primer mundo jugable
+**Qué hay**
+- Al terminar (o saltar) la cinemática se pasa con la transición al mundo jugable (`escenas/juego.tscn`).
+- Caminas por un mundo esférico a escala reducida (radio 90 u) con montañas y valles (`terreno.gd`), gravedad hacia el centro según la g real del planeta, salto (con menos g se salta más alto) y pendientes máximas de ~42° (`jugador.gd`, sin motor de física).
+- Ciclo día/noche (160 s reales = 1 día del planeta), cielo según atmósfera, estrellas de noche, sol y las lunas de la formación orbitando.
+- Tres balizas de Eco con sonido espacial 3D (se oyen más fuerte al acercarte), flecha y distancia en pantalla; al recogerlas suena el acorde de eco y aparece la siguiente.
+- Controles táctiles (stick izquierdo, arrastrar a la derecha para mirar, botón Saltar) y de PC (WASD, clic izquierdo + ratón, Espacio).
+- Audio nuevo sintetizado: `baliza_eco.ogg`, `eco_recogido.ogg` (`herramientas/componer_sonidos_mundo.py`).
+
+**Funciona (probado)**: pruebas headless 0 fallos (terreno determinista, el jugador no se hunde ni flota tras 50 s caminando, salto y gravedad); render con xvfb sin errores; recorrido automático que recoge las 3 balizas.
+**Sin probar**: controles táctiles reales y botón en tu teléfono, el sonido (nunca lo he oído), rendimiento en tu equipo, el paso cinemática→juego fuera de xvfb.
+**A pulir**: relieve y colores aún simples (sin vegetación ni agua), sol y lunas se ven poco en las capturas, el fondo del cielo es plano.
+**No hecho**: recursos, criaturas, construcción, evolución (siguientes entradas).

@@ -513,9 +513,11 @@ func _terminar() -> void:
 	if tween_texto: tween_texto.kill()
 	etiqueta.modulate.a = 0.0
 	boton_saltar.visible = false
-	etiqueta_modo.text = "Modo de juego\n(el despertar se construye en la Entrada 003)"
 	_mostrar_fase(4)
-	if captura: _capturar_final()
+	if captura:
+		_capturar_final()
+		return
+	transicion.salto(camara, func(): get_tree().change_scene_to_file("res://escenas/juego.tscn"))
 
 func _capturar() -> void:
 	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 25.0, 26.0, 28.0, 31.5, 36.0]:
