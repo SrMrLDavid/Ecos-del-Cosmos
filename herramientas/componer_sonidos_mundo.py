@@ -35,3 +35,28 @@ y = np.zeros(int(SR * 4.5))
 for k, m in enumerate([62, 69, 74, 78, 81]):
     c = campana(nota(m), 3.0, 0.8); i = int(0.12 * k * SR); y[i:i + len(c)] += c
 guardar(reverb(y), "eco_recogido", carpeta)
+# ---- Fase de origen de la vida ----
+from scipy.signal import butter, sosfilt
+def lpf(x, fc): return sosfilt(butter(2, fc, 'low', fs=SR, output='sos'), x)
+# Pulso del Eco: golpe grave y una campana lejana, muy suave.
+n = int(SR * 4.0); t = np.arange(n) / SR
+gol = np.sin(2 * np.pi * (46 + 30 * np.exp(-t * 7)) * t) * np.exp(-t * 2.2)
+ruido = lpf(rng.standard_normal(n), 140) * np.exp(-t * 3.0) * 4.0
+camp = np.zeros(n); c = campana(nota(50), 3.2, 0.25); camp[int(0.25 * SR): int(0.25 * SR) + len(c)] += c[: n - int(0.25 * SR)]
+guardar(reverb(gol + ruido * 0.5 + camp), "pulso_eco", carpeta)
+# Burbuja: chirrido corto ascendente.
+n = int(SR * 0.22); t = np.arange(n) / SR
+f = 380 + 900 * (t / 0.22) ** 1.5
+b = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 14) * np.minimum(1, t / 0.004)
+guardar(b, "burbuja", carpeta)
+# Ambiente: zumbido grave, rumor del agua y burbujas esporádicas; bucle de 24 s.
+D = 24.0; n = int(SR * D); t = np.arange(n) / SR
+dron = 0.5 * np.sin(2 * np.pi * 55 * t + 0.4 * np.sin(2 * np.pi * 0.11 * t)) + 0.35 * np.sin(2 * np.pi * 82.6 * t) + 0.18 * np.sin(2 * np.pi * 110.3 * t)
+dron *= 0.7 + 0.3 * np.sin(2 * np.pi * t / D * 2)      # ciclos enteros: el bucle no se corta
+rum = lpf(rng.standard_normal(n), 260) * (0.6 + 0.4 * np.sin(2 * np.pi * t / D * 3))
+amb = dron * 0.6 + rum * 2.0
+for _ in range(26):
+    i = rng.integers(0, n - int(SR * 0.3)); k = int(SR * rng.uniform(0.08, 0.2)); tt = np.arange(k) / SR
+    ff = rng.uniform(300, 700) + 1200 * (tt / 0.2) ** 1.4
+    amb[i:i + k] += 0.09 * np.sin(2 * np.pi * np.cumsum(ff) / SR) * np.exp(-tt * 18)
+guardar(amb, "ambiente_origen", carpeta)

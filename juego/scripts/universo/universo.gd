@@ -247,9 +247,9 @@ func formacion_mundo(g: int, s: int, k: int) -> Dictionary:
 		lista.append({"radio_rel": r.randf_range(0.06, 0.28) if i > 0 else r.randf_range(0.18, 0.32), "orbita_rel": 2.0 + float(i) * r.randf_range(0.7, 1.1), "sentido": 1.0 if r.randf() < 0.9 else -1.0})
 	return {"cuerpos": n, "masas": masas, "escombros": escombros, "lunas": lunas, "datos_lunas": lista}
 
-## Primer sistema habitable para empezar el juego: busca de forma determinista.
-func buscar_mundo_inicial(g: int, intentos: int = 4000) -> Dictionary:
-	for s in intentos:
+## Primer sistema habitable para empezar una partida. `desde` desplaza la búsqueda: cada partida usa uno distinto.
+func buscar_mundo_inicial(g: int, intentos: int = 4000, desde: int = 0) -> Dictionary:
+	for s in range(desde, desde + intentos):
 		var sis := sistema(g, s)
 		if sis["estrella"]["etapa"] != "secuencia_principal": continue
 		if sis["estrella"]["masa_msol"] < 0.6 or sis["estrella"]["masa_msol"] > 1.3: continue
@@ -257,3 +257,22 @@ func buscar_mundo_inicial(g: int, intentos: int = 4000) -> Dictionary:
 			if p["en_zona_habitable"] and p["familia"] in ["rocoso", "oceanico"] and p["forma"] != "irregular" and p["gravedad_g"] > 0.4 and p["gravedad_g"] < 2.0 and p["atmosfera"] == "nitrogeno_oxigeno" and p["temperatura_k"] > 230.0 and p["temperatura_k"] < 320.0:
 				return {"galaxia": g, "sistema": s, "planeta": p["indice"], "datos_sistema": sis}
 	return {}
+
+## Dónde pudo empezar la vida en este mundo. Basado en hipótesis reales de abiogénesis:
+## chimeneas hidrotermales (fondos marinos), pozas de marea o termales (charcos con ciclos), océano bajo hielo.
+## "gotas_atmosfericas" es una variante ficticia para mundos sin agua líquida estable.
+func entorno_origen(p: Dictionary, lunas: int) -> Dictionary:
+	var fam: String = p["familia"]
+	var tipo := "gotas_atmosfericas"
+	if fam == "oceanico": tipo = "fumarola_hidrotermal"
+	elif fam == "helado": tipo = "oceano_bajo_hielo"
+	elif fam == "rocoso":
+		tipo = "poza_de_marea" if lunas > 0 else "poza_termal"
+	var textos := {
+		"fumarola_hidrotermal": ["Una chimenea hidrotermal en el fondo del océano", "El agua caliente cargada de minerales sale del suelo y crea gradientes de energía y química: una de las hipótesis más sólidas para el origen de la vida."],
+		"poza_de_marea": ["Una poza de marea en la costa", "Las lunas de este mundo suben y bajan el agua; los charcos se secan y se llenan una y otra vez y concentran las moléculas orgánicas."],
+		"poza_termal": ["Una poza termal junto a un volcán", "Sin lunas que muevan las mareas, el calor de la tierra mantiene charcos tibios donde las moléculas se concentran."],
+		"oceano_bajo_hielo": ["Un océano oculto bajo el hielo", "La superficie está helada, pero abajo hay agua líquida y una grieta caliente donde puede surgir la química de la vida."],
+		"gotas_atmosfericas": ["Gotas suspendidas en una atmósfera tormentosa", "Variante ficticia: sin agua estable, las moléculas se reúnen dentro de gotas de aerosol golpeadas por rayos."],
+	}
+	return {"tipo": tipo, "titulo": textos[tipo][0], "razon": textos[tipo][1]}

@@ -45,11 +45,10 @@ var s_recoger: AudioStreamPlayer
 
 func _ready() -> void:
 	captura = "--captura" in OS.get_cmdline_user_args()
-	universo = Universo.new(SEMILLA)
-	mundo = universo.buscar_mundo_inicial(0)
-	planeta = mundo["datos_sistema"]["planetas"][mundo["planeta"]]
-	formacion = universo.formacion_mundo(mundo["galaxia"], mundo["sistema"], mundo["planeta"])
-	terreno = Terreno.new(SEMILLA + 3, RADIO, 11.0, planeta["familia"] == "oceanico")
+	Partida.asegurar()
+	var pm := Partida.mundo()
+	universo = pm["universo"]; mundo = pm["mundo"]; planeta = pm["planeta"]; formacion = pm["formacion"]
+	terreno = Terreno.new(Partida.semilla + 3, RADIO, 11.0, planeta["familia"] == "oceanico")
 	_crear_mundo()
 	_crear_cielo()
 	_crear_lunas()
@@ -102,7 +101,7 @@ func _crear_lunas() -> void:
 		lunas.append(mi); i += 1
 
 func _crear_balizas() -> void:
-	var rng := RandomNumberGenerator.new(); rng.seed = SEMILLA + 21
+	var rng := RandomNumberGenerator.new(); rng.seed = Partida.semilla + 21
 	var sh := Shader.new()
 	sh.code = "shader_type spatial; render_mode unshaded, blend_add, cull_disabled, depth_draw_never;\nuniform float alfa = 0.5;\nvoid fragment(){ float f = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 2.0); ALBEDO = vec3(0.6,0.85,1.0); ALPHA = clamp(f*alfa,0.0,1.0); }"
 	for i in N_BALIZAS:

@@ -4,10 +4,10 @@ extends Node3D
 ## Fases: 0 universo, 1 galaxia, 2 sistema joven, 3 colisión, 4 mundo. Cada cambio usa la transición de salto.
 
 const SEMILLA := 20261206
-const T_FASES := [0.0, 7.0, 13.0, 20.5, 30.0]
+const T_FASES := [0.0, 7.0, 13.0, 20.5, 30.0, 34.2]
 const T_PRIMER_CHOQUE := 24.5   # debe coincidir con tools/componer_tema.py
 const T_ENTRE_CHOQUES := 1.1
-const DURACION := 39.0
+const DURACION := 40.5
 const FRASES := [
 	[0.3, "Antes de que hubiera nombres, hubo un silencio."],
 	[3.6, "Y en el silencio, algo comenzó a llamar."],
@@ -16,13 +16,16 @@ const FRASES := [
 	[17.4, "La señal los alcanza…"],
 	[21.0, "Cuando los mundos chocan, el silencio se rompe."],
 	[30.6, "Millones de años después, de los restos nacen un mundo y sus lunas."],
-	[35.0, "Y alguien, por fin, escucha."],
+	[34.8, "En la oscuridad del agua, algo diminuto siente un pulso."],
 ]
 const RESUMEN := "Antes de ti hubo un silencio.\nY en el silencio, una señal: antigua, sin dueño, que recorre las galaxias.\nCuando alcanza un sistema joven, los mundos aún no son mundos. Chocan, se funden, y de sus restos nacen un planeta y sus lunas.\nEntonces, por primera vez, alguien escucha."
 
 var universo: Universo
 var mundo: Dictionary
 var formacion: Dictionary
+var entorno: Dictionary
+var env: Environment
+var titulo: Label
 var camara: Camera3D
 var etiqueta: Label
 var boton_saltar: Button
@@ -57,22 +60,23 @@ var planetas_sistema: Array = []
 
 func _ready() -> void:
 	captura = "--captura" in OS.get_cmdline_user_args()
-	universo = Universo.new(SEMILLA)
-	mundo = universo.buscar_mundo_inicial(0)
-	formacion = universo.formacion_mundo(mundo["galaxia"], mundo["sistema"], mundo["planeta"])
+	Partida.asegurar()
+	var pm := Partida.mundo()
+	universo = pm["universo"]; mundo = pm["mundo"]; formacion = pm["formacion"]; entorno = pm["entorno"]
 	mundo["datos_sistema"]["planetas"][mundo["planeta"]]["lunas"] = formacion["lunas"]
 	_crear_ambiente()
 	_crear_universo()
 	_crear_galaxia()
 	_crear_sistema_joven()
 	_crear_colision()
+	_crear_origen()
 	_crear_ui()
 	_crear_audio()
 	_mostrar_fase(0)
 
 # ------------------------------------------------------------------ construcción
 func _crear_ambiente() -> void:
-	var env := Environment.new()
+	env = Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.008, 0.01, 0.02)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -190,7 +194,7 @@ func _crear_sistema_joven() -> void:
 	est.material_override = me; r.add_child(est)
 	r.add_child(_luz_suave(e["color"], rad * 9.0, 0.9))
 	# Disco de polvo y gas del que nacen los mundos.
-	var rng := RandomNumberGenerator.new(); rng.seed = SEMILLA + 5
+	var rng := RandomNumberGenerator.new(); rng.seed = Partida.semilla + 5
 	var pos := PackedVector3Array(); var col := PackedColorArray()
 	for i in 2600:
 		var d := rng.randf_range(8.0, 60.0)
@@ -215,7 +219,7 @@ func _crear_sistema_joven() -> void:
 func _crear_colision() -> void:
 	var r := Node3D.new(); add_child(r); raices[3] = r
 	var p: Dictionary = mundo["datos_sistema"]["planetas"][mundo["planeta"]]
-	cuerpo_central = FormasPlaneta.construir(p, SEMILLA + 99)
+	cuerpo_central = FormasPlaneta.construir(p, Partida.semilla + 99)
 	cuerpo_central.scale = Vector3.ONE * 0.7 * 2.6
 	r.add_child(cuerpo_central)
 	# Capa de roca fundida que se enfría.
@@ -224,7 +228,7 @@ func _crear_colision() -> void:
 	capa_fundida.material_override = mf; capa_fundida.scale = Vector3.ONE * 2.6 * 1.02; r.add_child(capa_fundida)
 	luz_choque = OmniLight3D.new(); luz_choque.light_color = Color(1.0, 0.6, 0.3); luz_choque.omni_range = 60.0; luz_choque.light_energy = 0.0; r.add_child(luz_choque)
 	# Impactores: llegan con trayectorias desiguales, no todos de frente.
-	var rng := RandomNumberGenerator.new(); rng.seed = SEMILLA + 11
+	var rng := RandomNumberGenerator.new(); rng.seed = Partida.semilla + 11
 	for i in range(1, formacion["cuerpos"]):
 		var rad_p: float = 0.35 + 0.55 * sqrt(formacion["masas"][i])
 		var nodo := MeshInstance3D.new(); var s := SphereMesh.new(); s.radius = rad_p; s.height = rad_p * 2.0; nodo.mesh = s
@@ -239,6 +243,38 @@ func _crear_colision() -> void:
 	var c := Node3D.new(); c.name = "Fuente"; c.position = Vector3(-90, 12, -40); r.add_child(c)
 	for i in 3:
 		var s2 := _concha_onda(Color(0.6, 0.85, 1.0)); s2.name = "Onda%d" % i; c.add_child(s2)
+
+const FONDO_ORIGEN := {
+	"fumarola_hidrotermal": Color(0.01, 0.03, 0.07), "poza_de_marea": Color(0.05, 0.09, 0.08), "poza_termal": Color(0.07, 0.06, 0.04),
+	"oceano_bajo_hielo": Color(0.02, 0.05, 0.1), "gotas_atmosfericas": Color(0.14, 0.09, 0.05)}
+var celula_cin: MeshInstance3D
+var onda_origen: MeshInstance3D
+
+func _crear_origen() -> void:
+	# Escena final: en el agua oscura, junto a una fuente de calor, una célula siente el primer pulso.
+	var r := Node3D.new(); add_child(r); raices[5] = r
+	var rng := RandomNumberGenerator.new(); rng.seed = Partida.semilla + 31
+	var fuente := MeshInstance3D.new(); var cm := CylinderMesh.new(); cm.top_radius = 0.5; cm.bottom_radius = 2.2; cm.height = 4.0; fuente.mesh = cm
+	var mf := StandardMaterial3D.new(); mf.albedo_color = Color(0.07, 0.05, 0.06); mf.roughness = 1.0; fuente.material_override = mf
+	fuente.position = Vector3(2.5, -3.6, -1.0); r.add_child(fuente)
+	var brillo := _luz_suave(Color(1.0, 0.55, 0.2), 9.0, 0.7); brillo.position = Vector3(2.5, -1.4, -1.2); r.add_child(brillo)
+	var luz_f := OmniLight3D.new(); luz_f.light_color = Color(1.0, 0.6, 0.3); luz_f.light_energy = 2.4; luz_f.omni_range = 14.0; luz_f.position = Vector3(2.5, -1.2, -0.5); r.add_child(luz_f)
+	var pos := PackedVector3Array(); var col := PackedColorArray()
+	for i in 260:
+		pos.append(Vector3(rng.randfn(0, 7), rng.randfn(0, 3.5), rng.randfn(-2, 5)))
+		var k := rng.randi() % 3
+		col.append([Color(1.0, 0.85, 0.3), Color(0.5, 0.95, 0.5), Color(1.0, 0.55, 0.75)][k] * rng.randf_range(0.4, 0.9))
+	r.add_child(_puntos(pos, col, 3.0))
+	celula_cin = MeshInstance3D.new(); var sm := SphereMesh.new(); sm.radius = 0.32; sm.height = 0.64; celula_cin.mesh = sm
+	var mc := StandardMaterial3D.new(); mc.albedo_color = Color(0.45, 0.9, 0.95, 0.35); mc.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mc.emission_enabled = true; mc.emission = Color(0.3, 0.8, 0.85); mc.emission_energy_multiplier = 0.7; celula_cin.material_override = mc
+	celula_cin.position = Vector3(-0.4, 0.2, 3.0); r.add_child(celula_cin)
+	for i in 3:
+		var n := MeshInstance3D.new(); var s2 := SphereMesh.new(); s2.radius = 0.05; s2.height = 0.1; n.mesh = s2
+		var mm := StandardMaterial3D.new(); mm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mm.albedo_color = [Color(1.0, 0.85, 0.3), Color(0.5, 0.95, 0.5), Color(1.0, 0.55, 0.75)][i]
+		n.material_override = mm; n.position = Vector3(cos(i * 2.1) * 0.12, sin(i * 2.1) * 0.12, 0.0); celula_cin.add_child(n)
+	onda_origen = _concha_onda(Color(0.6, 0.9, 1.0)); onda_origen.position = Vector3(-40.0, 0.0, -10.0); r.add_child(onda_origen)
 
 func _crear_ui() -> void:
 	var cl := CanvasLayer.new(); cl.layer = 60; add_child(cl)
@@ -272,6 +308,10 @@ func _crear_ui() -> void:
 	var b_cont := _boton("Continuar"); b_cont.pressed.connect(_continuar_resumen)
 	panel_resumen.get_child(0).add_child(b_cont)
 	panel_resumen.visible = false
+	titulo = Label.new(); titulo.text = "E C O S   D E L   C O S M O S"; titulo.set_anchors_preset(Control.PRESET_CENTER)
+	titulo.offset_left = -560.0; titulo.offset_right = 560.0; titulo.offset_top = -200.0; titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo.add_theme_font_size_override("font_size", 54); titulo.add_theme_color_override("font_color", Color(0.8, 0.95, 1.0))
+	titulo.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9)); titulo.modulate.a = 0.0; cl.add_child(titulo)
 	etiqueta_modo = Label.new(); etiqueta_modo.text = ""
 	etiqueta_modo.set_anchors_preset(Control.PRESET_CENTER); etiqueta_modo.offset_left = -400.0; etiqueta_modo.offset_right = 400.0
 	etiqueta_modo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -310,7 +350,8 @@ func _mostrar_fase(i: int) -> void:
 	fase = i
 	for k in raices: raices[k].visible = (k == i or (i == 4 and k == 3))
 	get_node("LuzEstrella").visible = (i == 2)
-	get_node("LuzSol").visible = (i >= 3)
+	get_node("LuzSol").visible = (i == 3 or i == 4)
+	env.background_color = FONDO_ORIGEN[entorno["tipo"]] if i == 5 else Color(0.008, 0.01, 0.02)
 	if i == 4:
 		_enfriar_mundo()
 
@@ -344,6 +385,7 @@ func _process(delta: float) -> void:
 	_animar_ondas()
 	_animar_sistema(delta)
 	_animar_colision(delta)
+	_animar_origen()
 	_mover_camara()
 	for n in lunas_nodos:
 		var a: float = n.get_meta("ang") + delta * 0.6 * n.get_meta("sent") / sqrt(n.get_meta("orb") / 4.0)
@@ -389,6 +431,24 @@ func _animar_ondas() -> void:
 			var a: float = clampf(14.0 / (radio * 0.18 + 6.0), 0.0, 0.7)
 			a *= clampf((360.0 - radio) / 80.0, 0.0, 1.0)
 			(ch.material_override as ShaderMaterial).set_shader_parameter("alfa", a)
+
+func _animar_origen() -> void:
+	if fase != 5: return
+	var u := t - 34.2
+	celula_cin.position.y = 0.2 + sin(t * 1.3) * 0.05
+	# El pulso nace lejos y cruza la escena; al pasar por la célula, ésta se estremece.
+	var radio := maxf(t - 35.2, 0.0) * 34.0
+	onda_origen.scale = Vector3.ONE * maxf(radio, 0.1)
+	var dist := onda_origen.position.distance_to(celula_cin.position)
+	var a := clampf(1.0 - radio / 140.0, 0.0, 1.0) * 0.8 if radio > 0.0 else 0.0
+	(onda_origen.material_override as ShaderMaterial).set_shader_parameter("alfa", a)
+	var sacudida := clampf(1.0 - absf(radio - dist) / 3.0, 0.0, 1.0)
+	celula_cin.scale = Vector3.ONE * (1.0 + 0.22 * sacudida * sin(t * 50.0))
+	celula_cin.position.x = -0.4 + 0.05 * sacudida * sin(t * 70.0)
+	if t > 37.4: titulo.modulate.a = clampf((t - 37.4) / 1.6, 0.0, 1.0)
+	_u_unused(u)
+
+func _u_unused(_u: float) -> void: pass
 
 func _animar_sistema(delta: float) -> void:
 	if fase != 2: return
@@ -462,6 +522,10 @@ func _mover_camara() -> void:
 			u = clampf((t - 20.5) / 9.5, 0.0, 1.0)
 			camara.position = Vector3(0, 9, 30).lerp(Vector3(-3, 5, 15), u)
 			camara.look_at(Vector3.ZERO)
+		5:
+			u = clampf((t - 34.2) / 6.0, 0.0, 1.0)
+			camara.position = Vector3(-0.2, 0.5, 6.2).lerp(Vector3(-0.35, 0.3, 4.6), u)
+			camara.look_at(Vector3(-0.4, 0.2, 3.0))
 		_:
 			u = clampf((t - 30.0) / 9.0, 0.0, 1.0)
 			camara.position = Vector3(-6, 3, 17).lerp(Vector3(-3.5, 1.5, 11), u)
@@ -492,7 +556,7 @@ func _continuar_resumen() -> void:
 func _montaje_rapido() -> void:
 	en_montaje = true
 	if sting.stream: sting.play()
-	var cortes := [0, 1, 3, 4]
+	var cortes := [0, 1, 3, 5]
 	for c in cortes:
 		var destino: int = c
 		transicion.salto(camara, func():
@@ -501,7 +565,7 @@ func _montaje_rapido() -> void:
 				t = T_PRIMER_CHOQUE + 0.2
 				for p in proyectiles:
 					p["hecho"] = false
-			if destino == 4: _enfriar_mundo(),
+			if destino == 5: t = 36.0; titulo.modulate.a = 1.0,
 			true)
 		await get_tree().create_timer(1.05).timeout
 	await get_tree().create_timer(0.4).timeout
@@ -513,14 +577,15 @@ func _terminar() -> void:
 	if tween_texto: tween_texto.kill()
 	etiqueta.modulate.a = 0.0
 	boton_saltar.visible = false
-	_mostrar_fase(4)
+	_mostrar_fase(5)
 	if captura:
 		_capturar_final()
 		return
-	transicion.salto(camara, func(): get_tree().change_scene_to_file("res://escenas/juego.tscn"))
+	await get_tree().create_timer(1.2).timeout
+	transicion.salto(camara, func(): get_tree().change_scene_to_file("res://escenas/origen.tscn"))
 
 func _capturar() -> void:
-	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 25.0, 26.0, 28.0, 31.5, 36.0]:
+	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:
 		if t >= ts and not capturas_hechas.has(ts):
 			capturas_hechas[ts] = true
 			get_viewport().get_texture().get_image().save_png("/tmp/claude-0/cap_%s.png" % str(ts).replace(".", "_"))

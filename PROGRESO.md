@@ -48,3 +48,15 @@ El juego se reinició desde cero. Lo anterior (Ecos 023 y los scripts de referen
 **Sin probar**: controles táctiles reales y botón en tu teléfono, el sonido (nunca lo he oído), rendimiento en tu equipo, el paso cinemática→juego fuera de xvfb.
 **A pulir**: relieve y colores aún simples (sin vegetación ni agua), sol y lunas se ven poco en las capturas, el fondo del cielo es plano.
 **No hecho**: recursos, criaturas, construcción, evolución (siguientes entradas).
+
+## Entrada 004 — Partidas, origen de la vida y cinemática que termina en la célula
+**Qué hay**
+- Menú (Nueva partida / Continuar). El universo es fijo; cada partida nueva tiene semilla propia y mundo distinto (59 semillas de prueba → 58 mundos distintos). Se guarda en `user://partida.json`.
+- La cinemática ahora termina en el agua oscura: una célula siente el primer pulso del Eco y aparece el título. Los choques, lunas y ondas cambian con la partida.
+- Etapa de origen de la vida jugable (2D ligera): lugar de origen según el planeta (chimenea hidrotermal, poza de marea, poza termal, océano bajo hielo, gotas atmosféricas), recoger moléculas, evitar peligros, dividirse, sentir tres pulsos.
+- Audio nuevo: ambiente, pulso del Eco, burbuja (`herramientas/componer_sonidos_mundo.py`).
+- Documento de diseño: `docs/DISENO_Origen_Vida.md`.
+
+**Funciona (probado)**: pruebas headless sin fallos (universo, mundo jugable, origen/partidas/guardado); render completo de la cinemática y de la etapa de origen sin errores; flujo automático química → división → 3 pulsos.
+**Sin probar**: controles táctiles de la etapa de origen y el menú en tu teléfono, sonidos (no oídos), el paso cinemática→origen fuera de mi entorno, dificultad/equilibrio real, rendimiento.
+**No hecho**: planetas de tamaño y gravedad variables (propuesta Entrada 005), evolución, rediseño de la historia. La superficie jugable de la Entrada 003 sigue siendo una demo accesible desde el final de la etapa de origen.
