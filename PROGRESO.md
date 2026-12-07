@@ -21,3 +21,16 @@ El juego se reinició desde cero. Lo anterior (Ecos 023 y los scripts de referen
 - Que el jugador pueda mirar o mover la cámara durante la cinemática.
 - El despertar de la criatura y la superficie del planeta (siguiente entrada).
 - Mezcla 2D/2.5D/3D: esta entrada es solo 3D de cámara.
+
+## Entrada 002 — Cinemática revisada (según tus comentarios)
+**Cambios**
+- Historia más corta (39 s) y más misteriosa: señal antigua → sistema joven → protoplanetas chocan → mundo con lunas → "alguien escucha".
+- Transiciones de salto (zoom radial, aberración cromática, destello, FOV) entre fases (`transicion.gd`).
+- Música nueva espacial y nostálgica compuesta offline (`herramientas/componer_tema.py`), sin el beat repetitivo.
+- Ondas como frentes esféricos con brillo en el borde, amplitud ~1/r (ya no anillos planos).
+- Origen por colisión: 2–5 cuerpos; los escombros definen cuántas lunas (0–5 en la muestra). Mundo y lunas finales coinciden con `formacion_mundo`.
+- Botón "Saltar" → confirmación "¿seguro?" → resumen sin spoilers → montaje rápido (~4 s) → modo de juego (marcador).
+
+**Funciona (probado)**: pruebas headless 0 fallos; render completo con xvfb sin errores de script; capturas revisadas.
+**Sin probar**: el audio no lo he escuchado (solo espectrograma); el montaje de salto y los botones no se probaron con toque real; rendimiento en tu PC/teléfono sin medir.
+**No hecho**: modo de juego real (Entrada 003). El planeta final se ve algo oscuro/pequeño; a pulir.

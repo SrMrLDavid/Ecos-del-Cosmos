@@ -224,6 +224,29 @@ func nombre(r: RandomNumberGenerator, pref: String) -> String:
 	for i in n: s += silabas[r.randi() % silabas.size()]
 	return pref + "-" + s.capitalize() + "-" + str(r.randi_range(1, 99))
 
+## Formación del mundo por colisiones de protoplanetas (hipótesis del gran impacto, generalizada).
+## El cuerpo mayor recibe n-1 impactores; los escombros de cada choque pueden formar lunas.
+## Más choques y más masa implican más escombros y más lunas probables (de 0 a 8).
+func formacion_mundo(g: int, s: int, k: int) -> Dictionary:
+	var r := _rng(5, g, s, k)
+	var u := r.randf()
+	var n := 2
+	if u > 0.45: n = 3
+	if u > 0.75: n = 4
+	if u > 0.90: n = 5
+	var masas: Array = [1.0]
+	var escombros := 0.0
+	for i in n - 1:
+		var m := r.randf_range(0.08, 0.7)
+		masas.append(m)
+		var oblicuidad := r.randf_range(0.2, 1.0) # los impactos rasantes dejan más escombros
+		escombros += 0.06 * minf(m, 1.0) * oblicuidad
+	var lunas := clampi(int(round(r.randfn(escombros * 45.0, 1.0))), 0, 8)
+	var lista: Array = []
+	for i in lunas:
+		lista.append({"radio_rel": r.randf_range(0.06, 0.28) if i > 0 else r.randf_range(0.18, 0.32), "orbita_rel": 2.0 + float(i) * r.randf_range(0.7, 1.1), "sentido": 1.0 if r.randf() < 0.9 else -1.0})
+	return {"cuerpos": n, "masas": masas, "escombros": escombros, "lunas": lunas, "datos_lunas": lista}
+
 ## Primer sistema habitable para empezar el juego: busca de forma determinista.
 func buscar_mundo_inicial(g: int, intentos: int = 4000) -> Dictionary:
 	for s in intentos:

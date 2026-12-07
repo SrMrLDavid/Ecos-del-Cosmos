@@ -59,5 +59,20 @@ func _init() -> void:
 	if not m.is_empty():
 		var p: Dictionary = m["datos_sistema"]["planetas"][m["planeta"]]
 		print("Mundo inicial: ", p["nombre"], " familia=", p["familia"], " forma=", p["forma"], " g=", snappedf(p["gravedad_g"], 0.01), " T=", snappedf(p["temperatura_k"], 1.0), " atm=", p["atmosfera"])
+	# Formación del mundo por colisiones
+	var f1 := u1.formacion_mundo(0, 12, 3)
+	_check(f1 == u2.formacion_mundo(0, 12, 3), "la formación del mundo es determinista")
+	var ok_f := true
+	var cuerpos := {}
+	var lunas_tot := {}
+	for s in 400:
+		var f := u1.formacion_mundo(0, s, 1)
+		cuerpos[f["cuerpos"]] = cuerpos.get(f["cuerpos"], 0) + 1
+		lunas_tot[f["lunas"]] = lunas_tot.get(f["lunas"], 0) + 1
+		ok_f = ok_f and f["cuerpos"] >= 2 and f["cuerpos"] <= 5 and f["lunas"] >= 0 and f["lunas"] <= 8 and f["datos_lunas"].size() == f["lunas"] and f["masas"].size() == f["cuerpos"]
+	_check(ok_f, "formación válida: 2-5 cuerpos, 0-8 lunas, datos coherentes")
+	print("Cuerpos por mundo: ", cuerpos, " Lunas: ", lunas_tot)
+	_check(cuerpos.has(2) and cuerpos.has(5), "ocurren choques de 2 y de 5 cuerpos")
+	_check(lunas_tot.size() >= 4, "hay variedad en el número de lunas")
 	print("Fallos: ", fallos)
 	quit(1 if fallos > 0 else 0)
