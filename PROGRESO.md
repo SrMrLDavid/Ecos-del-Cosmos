@@ -80,3 +80,14 @@ El juego se reinició desde cero. Lo anterior (Ecos 023 y los scripts de referen
 - 006: planetas de tamaño y gravedad variables en superficie (esfera por trozos con nivel de detalle), vuelo de nave y salida del planeta.
 - 007: rehacer la cinemática y el universo con el estilo visual de ese juego (cielos, nebulosas volumétricas, transiciones).
 - 008: etapas siguientes (criatura multicelular, editor de partes más rico), con el HUD actual como base.
+
+## Entrada 006 — Pantallas de carga, menú nuevo y calidad
+**Funciona (probado en xvfb/llvmpipe y pruebas automáticas, 0 fallos en las 4 suites):**
+- Pantalla de carga al abrir (con "Toca para empezar") y al continuar/crear partida, barra de progreso real, consejos rotativos (20), precalentado del mundo en hilo.
+- Transiciones con fundido a negro (sin desaparición brusca).
+- Menú nuevo: escena 3D viva con la célula, logo con brillo, botones de vidrio con icono, tarjeta de novedades, confirmación de nueva partida, Opciones (calidad y volúmenes guardados).
+- Brillo y ojo caricaturescos en la criatura.
+
+**Sin probar:** rendimiento en tu celular y PC viejo; el audio (nunca lo he escuchado); el toque en pantalla real; la transición completa menú→juego se probó solo por partes.
+**No hecho:** calidad aplicada a todas las escenas, port a Roblox, planetas de distinto tamaño/gravedad (siguiente).
+Detalle: docs/ESTILO_Y_PORTABILIDAD.md. Capturas: docs/capturas/006_*.png.

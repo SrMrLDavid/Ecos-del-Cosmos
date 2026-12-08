@@ -1,0 +1,47 @@
+extends Node
+## Autoload "Cargador": cambia de escena con fundidos suaves y pantalla de carga con consejos.
+## Nada desaparece de golpe: fundido a negro → carga (progreso real) → fundido de entrada.
+
+const ESCENA_CARGA := "res://escenas/carga.tscn"
+var destino := "res://escenas/menu.tscn"
+var tipo_carga := "arranque"      # arranque | partida
+var cambiando := false
+var capa: CanvasLayer
+var velo: ColorRect
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	capa = CanvasLayer.new(); capa.layer = 100; add_child(capa)
+	velo = ColorRect.new(); velo.color = Color(0.01, 0.02, 0.04, 1.0); velo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	velo.set_anchors_preset(Control.PRESET_FULL_RECT); capa.add_child(velo)
+	Ajustes.preparar_buses()
+
+func fundir_a(alfa: float, seg: float) -> void:
+	var tw := create_tween(); tw.tween_property(velo, "color:a", alfa, seg).set_trans(Tween.TRANS_SINE)
+	await tw.finished
+
+## Cambia de escena. Con `con_carga` pasa por la pantalla de carga (progreso real y consejos).
+func ir_a(ruta: String, con_carga: bool = true, tipo: String = "partida") -> void:
+	if cambiando: return
+	cambiando = true
+	await fundir_a(1.0, 0.35)
+	if con_carga:
+		destino = ruta; tipo_carga = tipo
+		get_tree().change_scene_to_file(ESCENA_CARGA)
+	else:
+		get_tree().change_scene_to_file(ruta)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await fundir_a(0.0, 0.5)
+	cambiando = false
+
+## La escena de carga lo llama al terminar.
+func entrar(escena: PackedScene) -> void:
+	if cambiando: return
+	cambiando = true
+	await fundir_a(1.0, 0.45)
+	get_tree().change_scene_to_packed(escena)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await fundir_a(0.0, 0.7)
+	cambiando = false

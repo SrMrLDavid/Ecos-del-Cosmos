@@ -8,6 +8,8 @@ const RUTA := "user://partida.json"
 static var semilla := 0
 static var etapa := "origen"     # origen | origen_completo
 static var pulsos := 0
+static var _cache: Dictionary = {}
+static var _cache_sem := -1
 
 static func hay_guardada() -> bool:
 	return FileAccess.file_exists(RUTA)
@@ -43,6 +45,7 @@ static func asegurar() -> void:
 
 ## Mundo de esta partida: todo derivado de forma determinista de la semilla.
 static func mundo(sem: int = -1) -> Dictionary:
+	if sem < 0 and _cache_sem == semilla and not _cache.is_empty(): return _cache
 	var s := semilla if sem < 0 else sem
 	var u := Universo.new(UNIVERSO)
 	var m := u.buscar_mundo_inicial(0, 4000, s % 100000)
@@ -50,3 +53,9 @@ static func mundo(sem: int = -1) -> Dictionary:
 	var f := u.formacion_mundo(m["galaxia"], m["sistema"], m["planeta"])
 	p["lunas"] = f["lunas"]
 	return {"universo": u, "mundo": m, "planeta": p, "formacion": f, "entorno": u.entorno_origen(p, f["lunas"])}
+
+## Calcula el mundo de la partida por adelantado (la pantalla de carga lo hace en un hilo).
+static func precalentar() -> void:
+	asegurar()
+	var m := mundo()
+	_cache = m; _cache_sem = semilla

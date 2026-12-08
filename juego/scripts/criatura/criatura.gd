@@ -21,6 +21,8 @@ void fragment() {
 	ALBEDO = color.rgb;
 	EMISSION = color.rgb * 0.55 + vec3(0.75, 1.0, 1.0) * f * 0.8;
 	ALPHA = clamp(0.26 + f * 0.7, 0.0, 1.0);
+	float brillo = smoothstep(0.90, 0.94, dot(NORMAL, normalize(vec3(-0.45, 0.65, 0.6))));
+	EMISSION += vec3(1.0) * brillo * 0.85;
 	ROUGHNESS = 0.25;
 	SPECULAR = 0.8;
 }
@@ -68,7 +70,10 @@ func _organelos(g: Dictionary) -> void:
 	for i in 3:
 		var v := _esfera(0.1, col_mol[i]); v.position = Vector3(cos(i * 2.1 + 0.5) * 0.45, sin(i * 2.1 + 0.5) * 0.35, 0.1 + 0.25 * sin(i * 3.0)); organelos.add_child(v)
 	if Genoma.tiene(g, "fotorreceptor"):
-		var o := _esfera(0.12, Color(1.0, 1.0, 0.8)); o.position = Vector3(0, g["ry"] * 0.6, -g["rz"] * 0.7); organelos.add_child(o)
+		# Ojo estilo dibujo: esclerótica, pupila y un destello (realismo orgánico con alma de caricatura).
+		var o := _esfera(0.17, Color(1.0, 1.0, 0.95)); o.position = Vector3(0, g["ry"] * 0.6, -g["rz"] * 0.62); organelos.add_child(o)
+		var pu := _esfera(0.09, Color(0.05, 0.08, 0.12)); pu.position = Vector3(0, 0, -0.11); o.add_child(pu)
+		var br := _esfera(0.03, Color.WHITE); br.position = Vector3(0.035, 0.04, -0.17); o.add_child(br)
 
 func _esfera(r: float, c: Color) -> MeshInstance3D:
 	var mi := MeshInstance3D.new(); var s := SphereMesh.new(); s.radius = r; s.height = r * 2.0; s.radial_segments = 16; s.rings = 8; mi.mesh = s
@@ -80,7 +85,7 @@ func _siguiente() -> void:
 	var job: Array = pendientes.pop_front()
 	ocupado = true
 	hilo = Thread.new()
-	var paso := 0.22 if pendientes.size() > 0 else 0.15
+	var paso := Ajustes.paso_modelado(pendientes.size() > 0)
 	hilo.start(func() -> ArrayMesh: return Genoma.malla(job[0], job[1], paso))
 
 func _process(_d: float) -> void:

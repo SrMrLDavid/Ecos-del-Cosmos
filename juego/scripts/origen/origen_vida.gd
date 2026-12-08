@@ -68,6 +68,7 @@ func _ready() -> void:
 	planeta = m["planeta"]; entorno = m["entorno"]
 	sim = SimOrigen.new(entorno["tipo"], Partida.semilla)
 	genoma = Genoma.inicial(Partida.semilla)
+	if Ajustes.nivel() >= 2: get_viewport().msaa_3d = Viewport.MSAA_2X
 	_crear_mundo()
 	_crear_moleculas()
 	criatura = Criatura.new(); add_child(criatura); criatura.aplicar(genoma)
@@ -111,7 +112,7 @@ func _suelo(tipo: String) -> void:
 	var mi := MeshInstance3D.new(); mi.mesh = st.commit()
 	var mat := StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true; mat.roughness = 1.0; mi.material_override = mat; add_child(mi)
 
-func _chimenea(tipo: String) -> void:
+func _chimenea(_tipo: String) -> void:
 	var f := sim.fuente
 	var cono := MeshInstance3D.new(); var cm := CylinderMesh.new(); cm.top_radius = 1.4; cm.bottom_radius = 7.5; cm.height = 9.0; cono.mesh = cm
 	var mr := StandardMaterial3D.new(); mr.albedo_color = Color(0.08, 0.06, 0.07); mr.roughness = 1.0; cono.material_override = mr
@@ -120,7 +121,7 @@ func _chimenea(tipo: String) -> void:
 	var mp := StandardMaterial3D.new(); mp.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mp.albedo_color = Color(1.0, 0.6, 0.25); punta.material_override = mp
 	punta.position = f + Vector3(0, 7.8, 0); add_child(punta)
 	luz_vent = OmniLight3D.new(); luz_vent.light_color = Color(1.0, 0.6, 0.3); luz_vent.light_energy = 2.6; luz_vent.omni_range = 55.0; luz_vent.position = f + Vector3(0, 9, 0); add_child(luz_vent)
-	var pen := CPUParticles3D.new(); pen.amount = 140; pen.lifetime = 7.0; pen.preprocess = 7.0; pen.position = f + Vector3(0, 8.5, 0)
+	var pen := CPUParticles3D.new(); pen.amount = int(140 * Ajustes.factor_particulas()); pen.lifetime = 7.0; pen.preprocess = 7.0; pen.position = f + Vector3(0, 8.5, 0)
 	pen.direction = Vector3.UP; pen.spread = 14.0; pen.initial_velocity_min = 3.0; pen.initial_velocity_max = 7.0; pen.gravity = Vector3.ZERO
 	pen.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE; pen.emission_sphere_radius = 1.2; pen.scale_amount_min = 0.5; pen.scale_amount_max = 1.8
 	var pm := SphereMesh.new(); pm.radius = 0.25; pm.height = 0.5; pm.radial_segments = 6; pm.rings = 3
@@ -147,7 +148,7 @@ func _gotas() -> void:
 
 var nieve: CPUParticles3D
 func _nieve_marina() -> void:
-	nieve = CPUParticles3D.new(); nieve.amount = 220; nieve.lifetime = 12.0; nieve.preprocess = 12.0; nieve.local_coords = false
+	nieve = CPUParticles3D.new(); nieve.amount = int(220 * Ajustes.factor_particulas()); nieve.lifetime = 12.0; nieve.preprocess = 12.0; nieve.local_coords = false
 	nieve.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX; nieve.emission_box_extents = Vector3(40, 25, 40)
 	nieve.direction = Vector3.UP; nieve.spread = 180.0; nieve.initial_velocity_min = 0.2; nieve.initial_velocity_max = 0.9; nieve.gravity = Vector3.ZERO
 	var sm := SphereMesh.new(); sm.radius = 0.07; sm.height = 0.14; sm.radial_segments = 6; sm.rings = 3
@@ -227,16 +228,16 @@ func _crear_ui() -> void:
 	var lf := TemaHud.etiqueta("Hay vida.\nDos células donde antes no había ninguna, y algo que vibra a lo lejos y que aún no entienden.\n\nSigue nadando y evolucionando: la siguiente etapa llegará en próximas entradas.", 20)
 	lf.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; lf.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; lf.custom_minimum_size = Vector2(740, 0); vf.add_child(lf)
 	var b1 := TemaHud.boton("Seguir nadando", 20); b1.pressed.connect(func(): panel_fin.visible = false); vf.add_child(b1)
-	var b2 := TemaHud.boton("Explorar la superficie (demo)", 20); b2.pressed.connect(func(): get_tree().change_scene_to_file("res://escenas/juego.tscn")); vf.add_child(b2)
-	var b3 := TemaHud.boton("Volver al menú", 20); b3.pressed.connect(func(): get_tree().change_scene_to_file("res://escenas/menu.tscn")); vf.add_child(b3)
+	var b2 := TemaHud.boton("Explorar la superficie (demo)", 20); b2.pressed.connect(func(): Cargador.ir_a("res://escenas/juego.tscn", true)); vf.add_child(b2)
+	var b3 := TemaHud.boton("Volver al menú", 20); b3.pressed.connect(func(): Cargador.ir_a("res://escenas/menu.tscn", false)); vf.add_child(b3)
 	panel_fin.visible = false; cl.add_child(panel_fin)
 
 func _crear_audio() -> void:
 	snd_amb = AudioStreamPlayer.new(); var a = load("res://audio/ambiente_origen.ogg"); if a: a.loop = true; snd_amb.stream = a
-	snd_amb.volume_db = -8.0; add_child(snd_amb); snd_amb.play()
-	snd_pulso = AudioStreamPlayer.new(); snd_pulso.stream = load("res://audio/pulso_eco.ogg"); snd_pulso.volume_db = -10.0; add_child(snd_pulso)
-	snd_burb = AudioStreamPlayer.new(); snd_burb.stream = load("res://audio/burbuja.ogg"); snd_burb.volume_db = -14.0; add_child(snd_burb)
-	snd_evo = AudioStreamPlayer.new(); snd_evo.stream = load("res://audio/eco_recogido.ogg"); snd_evo.volume_db = -8.0; add_child(snd_evo)
+	snd_amb.volume_db = -8.0; snd_amb.bus = &"Musica"; add_child(snd_amb); snd_amb.play()
+	snd_pulso = AudioStreamPlayer.new(); snd_pulso.stream = load("res://audio/pulso_eco.ogg"); snd_pulso.bus = &"Efectos"; snd_pulso.volume_db = -10.0; add_child(snd_pulso)
+	snd_burb = AudioStreamPlayer.new(); snd_burb.stream = load("res://audio/burbuja.ogg"); snd_burb.bus = &"Efectos"; snd_burb.volume_db = -14.0; add_child(snd_burb)
+	snd_evo = AudioStreamPlayer.new(); snd_evo.stream = load("res://audio/eco_recogido.ogg"); snd_evo.bus = &"Efectos"; snd_evo.volume_db = -8.0; add_child(snd_evo)
 
 func _aviso(texto: String, seg: float) -> void:
 	l_aviso.text = texto

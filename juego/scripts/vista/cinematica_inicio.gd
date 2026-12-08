@@ -336,7 +336,7 @@ func _crear_audio() -> void:
 	var m = load("res://audio/tema_cinematica.ogg"); var s = load("res://audio/sting_salto.ogg")
 	if m: musica.stream = m
 	if s: sting.stream = s
-	add_child(musica); add_child(sting)
+	musica.bus = &"Musica"; sting.bus = &"Efectos"; add_child(musica); add_child(sting)
 	if musica.stream: musica.play()
 
 # ------------------------------------------------------------------ control de fases
@@ -577,7 +577,7 @@ func _terminar() -> void:
 		_capturar_final()
 		return
 	await get_tree().create_timer(1.2).timeout
-	transicion.salto(camara, func(): get_tree().change_scene_to_file("res://escenas/origen.tscn"))
+	transicion.salto(camara, func(): Cargador.ir_a("res://escenas/origen.tscn", false))
 
 func _capturar() -> void:
 	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:

@@ -193,7 +193,7 @@ func planeta(g: int, s: int, k: int, e: Dictionary, a_ua: float) -> Dictionary:
 
 ## Forma del planeta. Reglas reales: lo pequeño es irregular, lo que gira rápido se achata.
 ## Las formas cúbica y toroidal son ficticias (materiales cristalinos o megaestructuras) y muy raras.
-func forma_de(r: RandomNumberGenerator, radio: float, rot_h: float, masa: float, familia: String) -> String:
+func forma_de(r: RandomNumberGenerator, radio: float, rot_h: float, _masa: float, familia: String) -> String:
 	if radio < Ciencia.RADIO_MINIMO_REDONDO:
 		return "irregular"
 	var u := r.randf()

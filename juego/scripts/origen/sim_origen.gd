@@ -137,7 +137,7 @@ func _rayos(dt: float) -> void:
 
 func _romper() -> void:
 	roturas += 1
-	for k in 3: carga[k] = carga[k] / 2
+	for k in 3: carga[k] = int(carga[k] * 0.5)
 	membrana = 100.0
 	pos = inicio; vel = Vector3.ZERO
 	if fase == "lista": fase = "quimica"
