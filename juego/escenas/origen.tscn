@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://scripts/origen/origen_vida.gd" id="1"]
 
-[node name="Origen" type="Node2D"]
+[node name="Origen" type="Node3D"]
 script = ExtResource("1")

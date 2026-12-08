@@ -247,7 +247,7 @@ func _crear_colision() -> void:
 const FONDO_ORIGEN := {
 	"fumarola_hidrotermal": Color(0.01, 0.03, 0.07), "poza_de_marea": Color(0.05, 0.09, 0.08), "poza_termal": Color(0.07, 0.06, 0.04),
 	"oceano_bajo_hielo": Color(0.02, 0.05, 0.1), "gotas_atmosfericas": Color(0.14, 0.09, 0.05)}
-var celula_cin: MeshInstance3D
+var celula_cin: Node3D
 var onda_origen: MeshInstance3D
 
 func _crear_origen() -> void:
@@ -265,15 +265,9 @@ func _crear_origen() -> void:
 		var k := rng.randi() % 3
 		col.append([Color(1.0, 0.85, 0.3), Color(0.5, 0.95, 0.5), Color(1.0, 0.55, 0.75)][k] * rng.randf_range(0.4, 0.9))
 	r.add_child(_puntos(pos, col, 3.0))
-	celula_cin = MeshInstance3D.new(); var sm := SphereMesh.new(); sm.radius = 0.32; sm.height = 0.64; celula_cin.mesh = sm
-	var mc := StandardMaterial3D.new(); mc.albedo_color = Color(0.45, 0.9, 0.95, 0.35); mc.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mc.emission_enabled = true; mc.emission = Color(0.3, 0.8, 0.85); mc.emission_energy_multiplier = 0.7; celula_cin.material_override = mc
+	var cel := Criatura.new(); cel.aplicar_ahora(Genoma.inicial(Partida.semilla))
+	celula_cin = cel; celula_cin.scale = Vector3.ONE * 0.4
 	celula_cin.position = Vector3(-0.4, 0.2, 3.0); r.add_child(celula_cin)
-	for i in 3:
-		var n := MeshInstance3D.new(); var s2 := SphereMesh.new(); s2.radius = 0.05; s2.height = 0.1; n.mesh = s2
-		var mm := StandardMaterial3D.new(); mm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mm.albedo_color = [Color(1.0, 0.85, 0.3), Color(0.5, 0.95, 0.5), Color(1.0, 0.55, 0.75)][i]
-		n.material_override = mm; n.position = Vector3(cos(i * 2.1) * 0.12, sin(i * 2.1) * 0.12, 0.0); celula_cin.add_child(n)
 	onda_origen = _concha_onda(Color(0.6, 0.9, 1.0)); onda_origen.position = Vector3(-40.0, 0.0, -10.0); r.add_child(onda_origen)
 
 func _crear_ui() -> void:
@@ -443,7 +437,8 @@ func _animar_origen() -> void:
 	var a := clampf(1.0 - radio / 140.0, 0.0, 1.0) * 0.8 if radio > 0.0 else 0.0
 	(onda_origen.material_override as ShaderMaterial).set_shader_parameter("alfa", a)
 	var sacudida := clampf(1.0 - absf(radio - dist) / 3.0, 0.0, 1.0)
-	celula_cin.scale = Vector3.ONE * (1.0 + 0.22 * sacudida * sin(t * 50.0))
+	celula_cin.scale = Vector3.ONE * 0.4 * (1.0 + 0.2 * sacudida * sin(t * 50.0))
+	(celula_cin as Criatura).estrem = sacudida
 	celula_cin.position.x = -0.4 + 0.05 * sacudida * sin(t * 70.0)
 	if t > 37.4: titulo.modulate.a = clampf((t - 37.4) / 1.6, 0.0, 1.0)
 	_u_unused(u)

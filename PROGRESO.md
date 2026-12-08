@@ -60,3 +60,23 @@ El juego se reinició desde cero. Lo anterior (Ecos 023 y los scripts de referen
 **Funciona (probado)**: pruebas headless sin fallos (universo, mundo jugable, origen/partidas/guardado); render completo de la cinemática y de la etapa de origen sin errores; flujo automático química → división → 3 pulsos.
 **Sin probar**: controles táctiles de la etapa de origen y el menú en tu teléfono, sonidos (no oídos), el paso cinemática→origen fuera de mi entorno, dificultad/equilibrio real, rendimiento.
 **No hecho**: planetas de tamaño y gravedad variables (propuesta Entrada 005), evolución, rediseño de la historia. La superficie jugable de la Entrada 003 sigue siendo una demo accesible desde el final de la etapa de origen.
+
+## Entrada 005 — Célula 3D volumétrica, modelado procedural y HUD nuevo
+**Qué hay**
+- La etapa de origen pasó de 2D a **3D**: la célula nada en todas direcciones (stick + botones ▲▼ o WASD + Q/E), cámara en tercera persona con niebla y partículas para dar profundidad. Moléculas, chimenea, suelo, techo de hielo/luz y rayos son 3D. El pulso del Eco es ahora una esfera que se expande.
+- **Modelado procedural suave** de la célula (`scripts/criatura/`): campo de distancia + surface nets, membrana translúcida, flagelo que ondula, 5 partes evolutivas que crecen en 4 pasos. El mismo modelo aparece al final de la cinemática.
+- **Evolución**: panel con costes en ADN; las mejoras tienen efecto real en la simulación (velocidad, daño, detección del pulso).
+- **HUD nuevo** (`scripts/ui/tema_hud.gd`): paneles de vidrio oscuro, barras finas de color por molécula, contador de ADN y pulsos, botón circular de acción, brújula del pulso.
+- Hijas: tras dividirse, dos células más acompañan a la tuya.
+- Código 2D anterior archivado en `archivo/entrada_004_origen_2d/`.
+
+**Funciona (probado)**: pruebas headless sin fallos (universo, mundo jugable, simulación 3D, modelado: malla cerrada, determinista, crece con las partes); render completo con xvfb sin errores; recorrido automático: recoger → dividir → evolucionar las 5 partes → pulsos.
+**Sin probar**: controles táctiles 3D (stick, mirar, ▲▼) y el panel de evolución en tu teléfono; sonidos; rendimiento (el modelado tarda ~0,2–1 s por parte en un hilo, en tu móvil no lo sé); equilibrio (la química se completa en ~1 min con un bot, con una persona será más).
+**Limitaciones honestas**
+- El **desenfoque de profundidad real** (DOF) no existe en el renderizador Compatibility; la profundidad se da con niebla, partículas y tamaño.
+- El modelado es un primer paso: aún hay pequeños agujeros/ruido en la membrana en partes finas y las espinas son simples.
+
+**No hecho — hoja de ruta propuesta hacia "estilo Spore / No Man's Sky"** (cada entrada aparte, para no mezclar):
+- 006: planetas de tamaño y gravedad variables en superficie (esfera por trozos con nivel de detalle), vuelo de nave y salida del planeta.
+- 007: rehacer la cinemática y el universo con el estilo visual de ese juego (cielos, nebulosas volumétricas, transiciones).
+- 008: etapas siguientes (criatura multicelular, editor de partes más rico), con el HUD actual como base.
