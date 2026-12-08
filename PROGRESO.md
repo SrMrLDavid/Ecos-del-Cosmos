@@ -91,3 +91,8 @@ El juego se reinició desde cero. Lo anterior (Ecos 023 y los scripts de referen
 **Sin probar:** rendimiento en tu celular y PC viejo; el audio (nunca lo he escuchado); el toque en pantalla real; la transición completa menú→juego se probó solo por partes.
 **No hecho:** calidad aplicada a todas las escenas, port a Roblox, planetas de distinto tamaño/gravedad (siguiente).
 Detalle: docs/ESTILO_Y_PORTABILIDAD.md. Capturas: docs/capturas/006_*.png.
+
+## Entrada 006b — Arranque, láminas y protección contra cierres
+**Funciona (xvfb):** secuencia aviso (logo del estudio + advertencias, saltable) → carga automática → menú; en la carga de partida sí se pide tocar. Láminas cambiantes (célula, planeta, galaxia, microbios) con orden y detalles al azar. El fondo del menú se crea por etapas protegidas: si el juego se cierra en una, la siguiente vez se omite sola (Opciones lo avisa y permite restaurar); registro en user://registro.txt.
+**Sin probar:** que esto resuelva el cierre en el celular (causa real aún no identificada; sospechosos: criatura/malla, partículas con textura, MultiMesh).
+**Pendiente:** nombre del estudio (ESTUDIO en aviso.gd), arte propio para las láminas.

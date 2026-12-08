@@ -58,3 +58,44 @@ static func factor_particulas() -> float: return [0.35, 0.7, 1.0][nivel()]
 static func paso_modelado(intermedio: bool) -> float:
 	var n := nivel()
 	return [0.28, 0.22, 0.2][n] if intermedio else [0.22, 0.17, 0.14][n]
+
+# ---- Etapas protegidas: si el juego se cierra a mitad de una etapa gráfica, la próxima vez esa etapa se omite sola.
+const RUTA_ETAPAS := "user://etapas.json"
+static var etapas_off: Array = []
+static var etapa_pendiente := ""
+static var etapas_leidas := false
+
+static func _leer_etapas() -> void:
+	if etapas_leidas: return
+	etapas_leidas = true
+	if not FileAccess.file_exists(RUTA_ETAPAS): return
+	var f := FileAccess.open(RUTA_ETAPAS, FileAccess.READ)
+	if f == null: return
+	var d: Variant = JSON.parse_string(f.get_as_text())
+	if typeof(d) != TYPE_DICTIONARY: return
+	etapas_off = d.get("off", []); etapa_pendiente = str(d.get("pendiente", ""))
+	if etapa_pendiente != "":
+		if not etapa_pendiente in etapas_off: etapas_off.append(etapa_pendiente)
+		registro("Cierre inesperado durante la etapa '%s': se omitirá." % etapa_pendiente)
+		etapa_pendiente = ""; _guardar_etapas()
+
+static func _guardar_etapas() -> void:
+	var f := FileAccess.open(RUTA_ETAPAS, FileAccess.WRITE)
+	if f: f.store_string(JSON.stringify({"off": etapas_off, "pendiente": etapa_pendiente})); f.flush()
+
+static func etapa_activa(n: String) -> bool:
+	_leer_etapas(); return not n in etapas_off
+
+static func etapa_inicio(n: String) -> void:
+	_leer_etapas(); etapa_pendiente = n; _guardar_etapas(); registro("etapa inicio: " + n)
+
+static func etapa_fin(n: String) -> void:
+	etapa_pendiente = ""; _guardar_etapas(); registro("etapa ok: " + n)
+
+static func reiniciar_etapas() -> void:
+	etapas_off = []; etapa_pendiente = ""; _guardar_etapas()
+
+static func registro(msg: String) -> void:
+	var f := FileAccess.open("user://registro.txt", FileAccess.READ_WRITE if FileAccess.file_exists("user://registro.txt") else FileAccess.WRITE)
+	if f == null: return
+	f.seek_end(); f.store_line("%s  %s" % [Time.get_time_string_from_system(), msg]); f.flush()

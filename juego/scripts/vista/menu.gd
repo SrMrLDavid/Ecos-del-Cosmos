@@ -40,6 +40,7 @@ var panel_opc: PanelContainer
 var panel_conf: PanelContainer
 var botones_calidad := {}
 var l_detectado: Label
+var boton_restaurar: Button
 var tarjeta: PanelContainer
 
 func _ready() -> void:
@@ -55,20 +56,44 @@ func _ready() -> void:
 func _crear_escena() -> void:
 	env = Environment.new(); env.background_mode = Environment.BG_COLOR; env.background_color = Color(0.015, 0.1, 0.16)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; env.ambient_light_color = Color(0.35, 0.6, 0.7); env.ambient_light_energy = 0.9
-	env.fog_enabled = true; env.fog_light_color = Color(0.02, 0.16, 0.24); env.fog_density = 0.035
 	var we := WorldEnvironment.new(); we.environment = env; add_child(we)
+	camara = Camera3D.new(); camara.fov = 62.0; camara.far = 300.0; add_child(camara); camara.position = Vector3(0, 0.4, 7.0); camara.h_offset = -2.4
+	_etapas()
+
+## Cada pieza del fondo se crea por separado, con la interfaz ya visible. Si el dispositivo se cierra durante una,
+## la próxima vez se omite sola (ver Ajustes.etapa_*), así el menú siempre abre.
+func _etapas() -> void:
+	await get_tree().create_timer(0.4).timeout
+	var lista := [["niebla", _et_niebla], ["luz", _et_luz], ["particulas", _et_nieve], ["moleculas", _et_moleculas], ["destellos", _et_luces], ["criatura", _et_criatura]]
+	for e in lista:
+		var n: String = e[0]
+		if not Ajustes.etapa_activa(n): continue
+		Ajustes.etapa_inicio(n)
+		(e[1] as Callable).call()
+		for i in 6: await get_tree().process_frame
+		Ajustes.etapa_fin(n)
+		await get_tree().create_timer(0.15).timeout
+
+func _et_niebla() -> void:
+	env.fog_enabled = true; env.fog_light_color = Color(0.02, 0.16, 0.24); env.fog_density = 0.035
+
+func _et_luz() -> void:
 	var sol := DirectionalLight3D.new(); sol.rotation_degrees = Vector3(-55, 25, 0); sol.light_energy = 0.9; sol.light_color = Color(0.75, 0.95, 1.0); add_child(sol)
+
+func _et_criatura() -> void:
 	var g := Genoma.inicial(Partida.semilla if Partida.semilla != 0 else 4242)
 	for p in ["flagelo", "fotorreceptor", "mecanorreceptor"]: g = Genoma.con_parte(g, p)
 	criatura = Criatura.new(); add_child(criatura); criatura.aplicar(g)
-	camara = Camera3D.new(); camara.fov = 62.0; camara.far = 300.0; add_child(camara); camara.position = Vector3(0, 0.4, 7.0); camara.h_offset = -2.4
+
+func _et_nieve() -> void:
 	nieve = CPUParticles3D.new(); nieve.amount = int(160 * Ajustes.factor_particulas()); nieve.lifetime = 10.0; nieve.preprocess = 10.0
 	nieve.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX; nieve.emission_box_extents = Vector3(14, 8, 12); nieve.direction = Vector3.UP; nieve.spread = 180.0
 	nieve.initial_velocity_min = 0.1; nieve.initial_velocity_max = 0.5; nieve.gravity = Vector3.ZERO
 	var sm := SphereMesh.new(); sm.radius = 0.04; sm.height = 0.08; sm.radial_segments = 6; sm.rings = 3
 	var mt := StandardMaterial3D.new(); mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mt.albedo_color = Color(0.85, 1.0, 1.0, 0.4); mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	sm.material = mt; nieve.mesh = sm; add_child(nieve)
-	# burbujas de luz (desenfoque tipo cámara)
+
+func _et_luces() -> void:
 	luces = CPUParticles3D.new(); luces.amount = int(26 * Ajustes.factor_particulas()) + 4; luces.lifetime = 14.0; luces.preprocess = 14.0
 	luces.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX; luces.emission_box_extents = Vector3(12, 6, 8); luces.position = Vector3(0, 0, -4)
 	luces.direction = Vector3.UP; luces.spread = 20.0; luces.initial_velocity_min = 0.3; luces.initial_velocity_max = 0.8; luces.gravity = Vector3.ZERO
@@ -78,23 +103,24 @@ func _crear_escena() -> void:
 	var gr := Gradient.new(); gr.colors = PackedColorArray([Color(0.7, 1.0, 1.0, 0.35), Color(0.7, 1.0, 1.0, 0.0)]); gt.gradient = gr
 	var mq := StandardMaterial3D.new(); mq.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mq.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mq.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	mq.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED; mq.albedo_texture = gt; q.material = mq; luces.mesh = q; add_child(luces)
-	# moléculas flotando
+
+func _et_moleculas() -> void:
 	var cm := CapsuleMesh.new(); cm.radius = 0.08; cm.height = 0.32
 	var mat := StandardMaterial3D.new(); mat.albedo_color = Color(1.0, 0.85, 0.3); mat.emission_enabled = true; mat.emission = Color(1.0, 0.8, 0.3); mat.emission_energy_multiplier = 1.2; cm.material = mat
 	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = cm; mm.instance_count = 40
-	multi = MultiMeshInstance3D.new(); multi.multimesh = mm; add_child(multi)
 	for i in 40: mols.append({"c": Vector3(rng.randf_range(-7, 7), rng.randf_range(-3.5, 3.5), rng.randf_range(-6, 3)), "f": rng.randf() * TAU, "v": rng.randf_range(0.2, 0.6)})
+	multi = MultiMeshInstance3D.new(); multi.multimesh = mm; add_child(multi)
 
 func _process(delta: float) -> void:
 	t += delta
 	# la célula recorre una trayectoria suave; la cámara respira con un pequeño paralaje
 	var tp := Vector3(sin(t * 0.37) * 1.6, sin(t * 0.53) * 0.9, cos(t * 0.29) * 1.2)
 	var dir := Vector3(cos(t * 0.37) * 1.6 * 0.37, cos(t * 0.53) * 0.9 * 0.53, -sin(t * 0.29) * 1.2 * 0.29).normalized()
-	criatura.global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP), tp)
+	if criatura: criatura.global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP), tp)
 	var m := get_viewport().get_mouse_position() / Vector2(get_viewport().get_visible_rect().size) - Vector2(0.5, 0.5)
 	camara.position = Vector3(m.x * 0.8, 0.4 - m.y * 0.5, 7.0 + sin(t * 0.2) * 0.3)
 	camara.look_at(Vector3(0, 0.1, 0) + Vector3(-m.x * 0.3, 0, 0))
-	for i in mols.size():
+	for i in (mols.size() if multi else 0):
 		var d: Dictionary = mols[i]; var c: Vector3 = d["c"]
 		var p := c + Vector3(sin(t * d["v"] + d["f"]) * 0.5, sin(t * d["v"] * 1.3 + d["f"]) * 0.4, 0)
 		multi.multimesh.set_instance_transform(i, Transform3D(Basis.from_euler(Vector3(t * d["v"], d["f"], t * 0.3)), p))
@@ -158,6 +184,7 @@ func _crear_opciones(padre: Control) -> void:
 	l_detectado = TemaHud.etiqueta("", 14, TemaHud.TENUE); l_detectado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l_detectado.custom_minimum_size = Vector2(600, 0); v.add_child(l_detectado)
 	v.add_child(_deslizador("Música", Ajustes.musica, func(x: float): Ajustes.musica = x; Ajustes.aplicar_volumen()))
 	v.add_child(_deslizador("Efectos", Ajustes.efectos, func(x: float): Ajustes.efectos = x; Ajustes.aplicar_volumen(); _sonido(1.0)))
+	var br := TemaHud.boton("Restaurar efectos de fondo desactivados por fallo", 16); br.pressed.connect(func(): Ajustes.reiniciar_etapas(); _refrescar_calidad()); v.add_child(br); boton_restaurar = br
 	var bc := TemaHud.boton("Cerrar", 20); bc.pressed.connect(func(): Ajustes.guardar(); panel_opc.visible = false); v.add_child(bc)
 	panel_opc.visible = false; _refrescar_calidad()
 
@@ -169,8 +196,10 @@ func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:
 
 func _refrescar_calidad() -> void:
 	for k in botones_calidad: (botones_calidad[k] as Button).modulate = Color(1, 1, 1, 1) if k == Ajustes.calidad else Color(1, 1, 1, 0.45)
+	if boton_restaurar: boton_restaurar.visible = not Ajustes.etapas_off.is_empty()
 	var nombres := ["Baja", "Media", "Alta"]
 	l_detectado.text = "En uso: %s. Dispositivo: %s (%d núcleos). Si el juego va lento, baja la calidad." % [nombres[Ajustes.nivel()], RenderingServer.get_video_adapter_name(), OS.get_processor_count()]
+	if not Ajustes.etapas_off.is_empty(): l_detectado.text += "\nEfectos omitidos porque el juego se cerró al crearlos: " + ", ".join(Ajustes.etapas_off)
 
 func _crear_confirmacion(padre: Control) -> void:
 	panel_conf = TemaHud.panel(0.92); panel_conf.set_anchors_preset(Control.PRESET_CENTER)
