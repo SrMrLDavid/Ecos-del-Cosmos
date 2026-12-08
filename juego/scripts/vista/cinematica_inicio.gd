@@ -105,18 +105,12 @@ func _puntos(posiciones: PackedVector3Array, colores: PackedColorArray, tam: flo
 
 func _luz_suave(color: Color, tam: float, alfa: float) -> MeshInstance3D:
 	var q := QuadMesh.new(); q.size = Vector2(tam, tam)
-	var g := GradientTexture2D.new()
-	g.fill = GradientTexture2D.FILL_RADIAL
-	g.fill_from = Vector2(0.5, 0.5); g.fill_to = Vector2(1.0, 0.5)
-	var gr := Gradient.new()
-	gr.colors = PackedColorArray([Color(color.r, color.g, color.b, alfa), Color(color.r, color.g, color.b, 0.0)])
-	g.gradient = gr; g.width = 128; g.height = 128
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	mat.albedo_texture = g
+	mat.albedo_texture = TemaHud.brillo(color, alfa, 96)
 	var mi := MeshInstance3D.new(); mi.mesh = q; mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi

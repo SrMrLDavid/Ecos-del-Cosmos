@@ -96,3 +96,5 @@ Detalle: docs/ESTILO_Y_PORTABILIDAD.md. Capturas: docs/capturas/006_*.png.
 **Funciona (xvfb):** secuencia aviso (logo del estudio + advertencias, saltable) → carga automática → menú; en la carga de partida sí se pide tocar. Láminas cambiantes (célula, planeta, galaxia, microbios) con orden y detalles al azar. El fondo del menú se crea por etapas protegidas: si el juego se cierra en una, la siguiente vez se omite sola (Opciones lo avisa y permite restaurar); registro en user://registro.txt.
 **Sin probar:** que esto resuelva el cierre en el celular (causa real aún no identificada; sospechosos: criatura/malla, partículas con textura, MultiMesh).
 **Pendiente:** nombre del estudio (ESTUDIO en aviso.gd), arte propio para las láminas.
+
+**006c:** el aviso "RGBAFloat not supported" venia de GradientTexture2D (textura float) en menu y cinematica; reemplazado por TemaHud.brillo() en RGBA8. Sin confirmar en celular si era la causa del cierre.

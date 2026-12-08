@@ -73,3 +73,13 @@ static func _pildora(fondo: Color, borde: Color) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new(); s.bg_color = fondo; s.set_corner_radius_all(999); s.set_border_width_all(2); s.border_color = borde
 	s.shadow_color = Color(0, 0.1, 0.15, 0.45); s.shadow_size = 10; s.content_margin_left = 84; s.content_margin_right = 20
 	return s
+
+## Textura de brillo radial en RGBA8 (GradientTexture2D usa float y algunos móviles no lo soportan).
+static func brillo(color: Color, alfa: float, tam: int = 64) -> ImageTexture:
+	var img := Image.create(tam, tam, false, Image.FORMAT_RGBA8)
+	var c := (tam - 1) * 0.5
+	for y in tam:
+		for x in tam:
+			var d := clampf(Vector2(x - c, y - c).length() / c, 0.0, 1.0)
+			img.set_pixel(x, y, Color(color.r, color.g, color.b, alfa * pow(1.0 - d, 1.5)))
+	return ImageTexture.create_from_image(img)

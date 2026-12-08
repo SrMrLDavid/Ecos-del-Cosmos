@@ -99,10 +99,8 @@ func _et_luces() -> void:
 	luces.direction = Vector3.UP; luces.spread = 20.0; luces.initial_velocity_min = 0.3; luces.initial_velocity_max = 0.8; luces.gravity = Vector3.ZERO
 	luces.scale_amount_min = 0.5; luces.scale_amount_max = 2.2
 	var q := QuadMesh.new(); q.size = Vector2(1.0, 1.0)
-	var gt := GradientTexture2D.new(); gt.fill = GradientTexture2D.FILL_RADIAL; gt.fill_from = Vector2(0.5, 0.5); gt.fill_to = Vector2(1.0, 0.5); gt.width = 64; gt.height = 64
-	var gr := Gradient.new(); gr.colors = PackedColorArray([Color(0.7, 1.0, 1.0, 0.35), Color(0.7, 1.0, 1.0, 0.0)]); gt.gradient = gr
 	var mq := StandardMaterial3D.new(); mq.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mq.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mq.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	mq.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED; mq.albedo_texture = gt; q.material = mq; luces.mesh = q; add_child(luces)
+	mq.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED; mq.albedo_texture = TemaHud.brillo(Color(0.7, 1.0, 1.0), 0.35); q.material = mq; luces.mesh = q; add_child(luces)
 
 func _et_moleculas() -> void:
 	var cm := CapsuleMesh.new(); cm.radius = 0.08; cm.height = 0.32
