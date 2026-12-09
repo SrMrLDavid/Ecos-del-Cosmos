@@ -98,3 +98,5 @@ Detalle: docs/ESTILO_Y_PORTABILIDAD.md. Capturas: docs/capturas/006_*.png.
 **Pendiente:** nombre del estudio (ESTUDIO en aviso.gd), arte propio para las láminas.
 
 **006c:** el aviso "RGBAFloat not supported" venia de GradientTexture2D (textura float) en menu y cinematica; reemplazado por TemaHud.brillo() en RGBA8. Sin confirmar en celular si era la causa del cierre.
+
+**006d:** el menu usaba MultiMesh (en Compatibility usa textura float -> aviso RGBAFloat en PowerVR); reemplazado por nodos MeshInstance3D sueltos. Sin confirmar en celular. La escena de origen aun usa MultiMesh.

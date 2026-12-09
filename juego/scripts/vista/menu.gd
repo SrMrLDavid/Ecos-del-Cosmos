@@ -21,7 +21,6 @@ var camara: Camera3D
 var criatura: Criatura
 var nieve: CPUParticles3D
 var luces: CPUParticles3D
-var multi: MultiMeshInstance3D
 var mols: Array = []
 var t := 0.0
 var captura := false
@@ -105,9 +104,11 @@ func _et_luces() -> void:
 func _et_moleculas() -> void:
 	var cm := CapsuleMesh.new(); cm.radius = 0.08; cm.height = 0.32
 	var mat := StandardMaterial3D.new(); mat.albedo_color = Color(1.0, 0.85, 0.3); mat.emission_enabled = true; mat.emission = Color(1.0, 0.8, 0.3); mat.emission_energy_multiplier = 1.2; cm.material = mat
-	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = cm; mm.instance_count = 40
-	for i in 40: mols.append({"c": Vector3(rng.randf_range(-7, 7), rng.randf_range(-3.5, 3.5), rng.randf_range(-6, 3)), "f": rng.randf() * TAU, "v": rng.randf_range(0.2, 0.6)})
-	multi = MultiMeshInstance3D.new(); multi.multimesh = mm; add_child(multi)
+	# Nodos sueltos en vez de MultiMesh: en el modo Compatibility el MultiMesh usa una textura float que algunos móviles no soportan.
+	var n := int(24 * Ajustes.factor_particulas()) + 6
+	for i in n:
+		var mi := MeshInstance3D.new(); mi.mesh = cm; add_child(mi)
+		mols.append({"n": mi, "c": Vector3(rng.randf_range(-7, 7), rng.randf_range(-3.5, 3.5), rng.randf_range(-6, 3)), "f": rng.randf() * TAU, "v": rng.randf_range(0.2, 0.6)})
 
 func _process(delta: float) -> void:
 	t += delta
@@ -118,10 +119,10 @@ func _process(delta: float) -> void:
 	var m := get_viewport().get_mouse_position() / Vector2(get_viewport().get_visible_rect().size) - Vector2(0.5, 0.5)
 	camara.position = Vector3(m.x * 0.8, 0.4 - m.y * 0.5, 7.0 + sin(t * 0.2) * 0.3)
 	camara.look_at(Vector3(0, 0.1, 0) + Vector3(-m.x * 0.3, 0, 0))
-	for i in (mols.size() if multi else 0):
+	for i in mols.size():
 		var d: Dictionary = mols[i]; var c: Vector3 = d["c"]
 		var p := c + Vector3(sin(t * d["v"] + d["f"]) * 0.5, sin(t * d["v"] * 1.3 + d["f"]) * 0.4, 0)
-		multi.multimesh.set_instance_transform(i, Transform3D(Basis.from_euler(Vector3(t * d["v"], d["f"], t * 0.3)), p))
+		(d["n"] as Node3D).transform = Transform3D(Basis.from_euler(Vector3(t * d["v"], d["f"], t * 0.3)), p)
 	logo_b.position.y = 18.0 + sin(t * 1.2) * 3.0; logo_a.position.y = logo_b.position.y
 	logo_d.position.y = 118.0 + sin(t * 1.2) * 3.0; logo_c.position.y = logo_d.position.y
 	prox_eco -= delta
