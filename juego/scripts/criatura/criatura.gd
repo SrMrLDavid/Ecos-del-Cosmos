@@ -33,6 +33,10 @@ var malla_inst: MeshInstance3D
 var material: ShaderMaterial
 var organelos: Node3D
 var hilo: Thread
+var material_seguro: StandardMaterial3D
+static var malla_ok := false      # la malla SDF ya se probó sin cierres en este arranque
+static var sombra_ok := false     # el shader de membrana ya se probó
+var validando := false
 var pendientes: Array = []    # [genoma, crec]
 var ocupado := false
 var listo := false
@@ -46,15 +50,15 @@ func _init() -> void:
 	malla_inst = MeshInstance3D.new(); add_child(malla_inst)
 	malla_inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var sh := Shader.new(); sh.code = SOMBRA
-	material = ShaderMaterial.new(); material.shader = sh; malla_inst.material_override = material
-	organelos = Node3D.new(); add_child(organelos)
+	material = ShaderMaterial.new(); material.shader = sh; 	organelos = Node3D.new(); add_child(organelos)
+	material_seguro = StandardMaterial3D.new(); material_seguro.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material_seguro.emission_enabled = true; material_seguro.emission_energy_multiplier = 0.6
+	malla_inst.material_override = material_seguro
 
 ## Cambia el genoma. Con `animar`, la última parte crece en `pasos` etapas.
 func aplicar(g: Dictionary, animar: bool = false, pasos: int = 4) -> void:
 	genoma = g
-	material.set_shader_parameter("color", Genoma.color(g))
-	material.set_shader_parameter("cola", 1.0 if Genoma.tiene(g, "flagelo") else 0.0)
-	material.set_shader_parameter("cilios", 1.0 if Genoma.tiene(g, "cilios") else 0.0)
+	_aplicar_color(g)
 	_organelos(g)
 	pendientes.clear()
 	if animar and g["partes"].size() > 0:
@@ -62,6 +66,39 @@ func aplicar(g: Dictionary, animar: bool = false, pasos: int = 4) -> void:
 	else:
 		pendientes.append([g, 1.0])
 	_siguiente()
+
+func _aplicar_color(g: Dictionary) -> void:
+	var c: Color = Genoma.color(g)
+	material.set_shader_parameter("color", c)
+	material.set_shader_parameter("cola", 1.0 if Genoma.tiene(g, "flagelo") else 0.0)
+	material.set_shader_parameter("cilios", 1.0 if Genoma.tiene(g, "cilios") else 0.0)
+	material_seguro.albedo_color = Color(c.r, c.g, c.b, 0.55); material_seguro.emission = c
+
+## Modo seguro: si la malla volumétrica cerró el juego antes, se usa un elipsoide simple.
+func _elipsoide(g: Dictionary) -> Mesh:
+	var s := SphereMesh.new(); s.radius = 1.0; s.height = 2.0; s.radial_segments = 24; s.rings = 12
+	malla_inst.scale = Vector3(float(g.get("rx", 1.2)), float(g.get("ry", 1.0)), float(g.get("rz", 1.0)))
+	return s
+
+## Asigna la malla y comprueba, paso a paso, que el dispositivo la soporta (ver Ajustes.etapa_*).
+func _poner_malla(m: Mesh) -> void:
+	malla_inst.mesh = m
+	if not validando and not (malla_ok and sombra_ok): _validar()
+	elif sombra_ok and Ajustes.etapa_activa("sombra"): malla_inst.material_override = material
+
+func _validar() -> void:
+	validando = true
+	if not malla_ok:
+		for i in 8: await get_tree().process_frame
+		if Ajustes.etapa_activa("malla"): Ajustes.etapa_fin("malla")
+		malla_ok = true
+	if not sombra_ok and Ajustes.etapa_activa("sombra"):
+		Ajustes.etapa_inicio("sombra")
+		malla_inst.material_override = material
+		for i in 8: await get_tree().process_frame
+		Ajustes.etapa_fin("sombra"); sombra_ok = true
+	elif sombra_ok and Ajustes.etapa_activa("sombra"): malla_inst.material_override = material
+	validando = false
 
 func _organelos(g: Dictionary) -> void:
 	for h in organelos.get_children(): h.queue_free()
@@ -86,20 +123,25 @@ func _siguiente() -> void:
 	ocupado = true
 	hilo = Thread.new()
 	var paso := Ajustes.paso_modelado(pendientes.size() > 0)
-	hilo.start(func() -> ArrayMesh: return Genoma.malla(job[0], job[1], paso))
+	if not malla_ok:
+		if not Ajustes.etapa_activa("malla"):
+			ocupado = false; pendientes.clear(); _poner_malla(_elipsoide(job[0])); listo = true; return
+		Ajustes.etapa_inicio("malla")
+	hilo.start(func() -> Array: return Genoma.arrays(job[0], job[1], paso))
 
 func _process(_d: float) -> void:
 	if ocupado and hilo and not hilo.is_alive():
-		var m: ArrayMesh = hilo.wait_to_finish()
-		malla_inst.mesh = m
+		var arr: Array = hilo.wait_to_finish()
+		_poner_malla(SdfMalla.a_malla(arr))
 		ocupado = false; listo = true
 		_siguiente()
 
 ## Versión síncrona (pruebas y vitrina).
 func aplicar_ahora(g: Dictionary) -> void:
 	genoma = g
-	material.set_shader_parameter("color", Genoma.color(g))
-	material.set_shader_parameter("cola", 1.0 if Genoma.tiene(g, "flagelo") else 0.0)
-	material.set_shader_parameter("cilios", 1.0 if Genoma.tiene(g, "cilios") else 0.0)
+	_aplicar_color(g)
 	_organelos(g)
-	malla_inst.mesh = Genoma.malla(g); listo = true
+	var usar_sdf := malla_ok or Ajustes.etapa_activa("malla")
+	if usar_sdf and not malla_ok: Ajustes.etapa_inicio("malla")
+	_poner_malla(Genoma.malla(g) if usar_sdf else _elipsoide(g))
+	listo = true

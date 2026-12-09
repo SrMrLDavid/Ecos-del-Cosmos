@@ -8,7 +8,8 @@ static func suavizar_min(a: float, b: float, k: float) -> float:
 	return minf(a, b) - h * h * k * 0.25
 
 ## f: Callable(Vector3)->float (negativo dentro). Región [minimo, maximo] con paso `paso`.
-static func construir(f: Callable, minimo: Vector3, maximo: Vector3, paso: float) -> ArrayMesh:
+## Devuelve los arreglos de la malla (seguro en hilos); `construir` los convierte en ArrayMesh en el hilo principal.
+static func construir_arrays(f: Callable, minimo: Vector3, maximo: Vector3, paso: float) -> Array:
 	var nx := int(ceil((maximo.x - minimo.x) / paso)); var ny := int(ceil((maximo.y - minimo.y) / paso)); var nz := int(ceil((maximo.z - minimo.z) / paso))
 	var dx := nx + 1; var dy := ny + 1; var dz := nz + 1
 	var vals := PackedFloat32Array(); vals.resize(dx * dy * dz)
@@ -77,6 +78,13 @@ static func construir(f: Callable, minimo: Vector3, maximo: Vector3, paso: float
 					idx.append_array(PackedInt32Array([q[0], q[1], q[2], q[0], q[2], q[3]]))
 	var arr := []; arr.resize(Mesh.ARRAY_MAX)
 	arr[Mesh.ARRAY_VERTEX] = verts; arr[Mesh.ARRAY_NORMAL] = norms; arr[Mesh.ARRAY_INDEX] = idx
+	if verts.size() == 0 or idx.size() == 0: return []
+	return arr
+
+static func a_malla(arr: Array) -> ArrayMesh:
 	var m := ArrayMesh.new()
-	if verts.size() > 0 and idx.size() > 0: m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	if arr.size() > 0: m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 	return m
+
+static func construir(f: Callable, minimo: Vector3, maximo: Vector3, paso: float) -> ArrayMesh:
+	return a_malla(construir_arrays(f, minimo, maximo, paso))

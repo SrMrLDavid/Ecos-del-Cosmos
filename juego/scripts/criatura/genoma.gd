@@ -74,3 +74,8 @@ static func sdf(p: Vector3, m: Dictionary) -> float:
 static func malla(g: Dictionary, crec_ultima: float = 1.0, paso: float = 0.15) -> ArrayMesh:
 	var m := preparar(g, crec_ultima)
 	return SdfMalla.construir(func(p: Vector3) -> float: return sdf(p, m), Vector3(-2.7, -2.5, -2.3), Vector3(2.7, 2.5, 4.9), paso)
+
+## Solo los arreglos (para generar en un hilo; la malla se crea después en el hilo principal).
+static func arrays(g: Dictionary, crec_ultima: float = 1.0, paso: float = 0.15) -> Array:
+	var m := preparar(g, crec_ultima)
+	return SdfMalla.construir_arrays(func(p: Vector3) -> float: return sdf(p, m), Vector3(-2.7, -2.5, -2.3), Vector3(2.7, 2.5, 4.9), paso)

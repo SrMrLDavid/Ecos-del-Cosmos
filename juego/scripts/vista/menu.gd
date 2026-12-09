@@ -66,11 +66,12 @@ func _etapas() -> void:
 	var lista := [["niebla", _et_niebla], ["luz", _et_luz], ["particulas", _et_nieve], ["moleculas", _et_moleculas], ["destellos", _et_luces], ["criatura", _et_criatura]]
 	for e in lista:
 		var n: String = e[0]
-		if not Ajustes.etapa_activa(n): continue
-		Ajustes.etapa_inicio(n)
+		if not Ajustes.etapa_activa(n) and n != "criatura": continue
+		var propia := n == "criatura"      # la criatura lleva sus propias etapas de comprobación
+		if not propia: Ajustes.etapa_inicio(n)
 		(e[1] as Callable).call()
 		for i in 6: await get_tree().process_frame
-		Ajustes.etapa_fin(n)
+		if not propia: Ajustes.etapa_fin(n)
 		await get_tree().create_timer(0.15).timeout
 
 func _et_niebla() -> void:
