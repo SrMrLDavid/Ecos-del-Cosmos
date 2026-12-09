@@ -3,30 +3,26 @@ extends Node3D
 ## Criatura con membrana translúcida suave. La malla se genera en un hilo y se cambia al terminar,
 ## así evolucionar no congela el juego. Con `animar` el crecimiento de una parte nueva se ve en pasos.
 
-const SOMBRA := """
-shader_type spatial;
-render_mode blend_mix, cull_back, depth_draw_opaque;
-uniform vec4 color : source_color = vec4(0.4, 0.9, 0.9, 1.0);
-uniform float estrem = 0.0;
-uniform float cola = 0.0;
-uniform float cilios = 0.0;
-void vertex() {
+## Shader de membrana en dos niveles: sin animación de vértices (más simple y seguro) o con ella.
+static func _codigo(vertices: bool) -> String:
+	var c := "shader_type spatial;\nrender_mode blend_mix, cull_back, unshaded;\n"
+	c += "uniform vec4 color : source_color = vec4(0.4, 0.9, 0.9, 1.0);\nuniform float estrem = 0.0;\nuniform float cola = 0.0;\nuniform float cilios = 0.0;\n"
+	if vertices:
+		c += """void vertex() {
 	float atras = smoothstep(0.8, 3.0, VERTEX.z);
 	VERTEX.x += sin(VERTEX.z * 3.2 - TIME * 7.0) * 0.2 * atras * cola;
 	VERTEX += NORMAL * (0.014 * sin(TIME * 2.5 + VERTEX.y * 6.0) + 0.05 * estrem * sin(TIME * 60.0 + VERTEX.x * 9.0));
 	VERTEX += NORMAL * cilios * 0.025 * sin(TIME * 9.0 + VERTEX.x * 25.0 + VERTEX.y * 18.0);
 }
-void fragment() {
-	float f = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.4);
-	ALBEDO = color.rgb;
-	EMISSION = color.rgb * 0.55 + vec3(0.75, 1.0, 1.0) * f * 0.8;
-	ALPHA = clamp(0.26 + f * 0.7, 0.0, 1.0);
-	float brillo = smoothstep(0.90, 0.94, dot(NORMAL, normalize(vec3(-0.45, 0.65, 0.6))));
-	EMISSION += vec3(1.0) * brillo * 0.85;
-	ROUGHNESS = 0.25;
-	SPECULAR = 0.8;
+"""
+	c += """void fragment() {
+	float f = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 2.4);
+	float brillo = smoothstep(0.90, 0.94, dot(normalize(NORMAL), normalize(vec3(-0.45, 0.65, 0.6))));
+	ALBEDO = color.rgb * 0.7 + vec3(0.75, 1.0, 1.0) * f * 0.8 + vec3(brillo) * 0.85;
+	ALPHA = clamp(0.3 + f * 0.65, 0.0, 1.0);
 }
 """
+	return c
 
 var genoma: Dictionary = {}
 var malla_inst: MeshInstance3D
@@ -36,7 +32,10 @@ var hilo: Thread
 var material_seguro: StandardMaterial3D
 static var malla_ok := false      # la malla SDF ya se probó sin cierres en este arranque
 static var sombra_ok := false     # el shader de membrana ya se probó
+static var vertice_ok := false    # la animación de vértices ya se probó
+var tiempo := 0.0
 var validando := false
+var _elip := false
 var pendientes: Array = []    # [genoma, crec]
 var ocupado := false
 var listo := false
@@ -49,7 +48,7 @@ func _set_estrem(v: float) -> void:
 func _init() -> void:
 	malla_inst = MeshInstance3D.new(); add_child(malla_inst)
 	malla_inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var sh := Shader.new(); sh.code = SOMBRA
+	var sh := Shader.new(); sh.code = _codigo(false)
 	material = ShaderMaterial.new(); material.shader = sh; 	organelos = Node3D.new(); add_child(organelos)
 	material_seguro = StandardMaterial3D.new(); material_seguro.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	material_seguro.emission_enabled = true; material_seguro.emission_energy_multiplier = 0.6
@@ -77,14 +76,15 @@ func _aplicar_color(g: Dictionary) -> void:
 ## Modo seguro: si la malla volumétrica cerró el juego antes, se usa un elipsoide simple.
 func _elipsoide(g: Dictionary) -> Mesh:
 	var s := SphereMesh.new(); s.radius = 1.0; s.height = 2.0; s.radial_segments = 24; s.rings = 12
+	_elip = true
 	malla_inst.scale = Vector3(float(g.get("rx", 1.2)), float(g.get("ry", 1.0)), float(g.get("rz", 1.0)))
 	return s
 
 ## Asigna la malla y comprueba, paso a paso, que el dispositivo la soporta (ver Ajustes.etapa_*).
 func _poner_malla(m: Mesh) -> void:
 	malla_inst.mesh = m
-	if not validando and not (malla_ok and sombra_ok): _validar()
-	elif sombra_ok and Ajustes.etapa_activa("sombra"): malla_inst.material_override = material
+	if not validando and not (malla_ok and sombra_ok and vertice_ok): _validar()
+	else: _aplicar_material()
 
 func _validar() -> void:
 	validando = true
@@ -95,10 +95,17 @@ func _validar() -> void:
 	if not sombra_ok and Ajustes.etapa_activa("sombra"):
 		Ajustes.etapa_inicio("sombra")
 		malla_inst.material_override = material
-		for i in 8: await get_tree().process_frame
+		for i in 12: await get_tree().process_frame
 		Ajustes.etapa_fin("sombra"); sombra_ok = true
-	elif sombra_ok and Ajustes.etapa_activa("sombra"): malla_inst.material_override = material
+	if sombra_ok and not vertice_ok and Ajustes.etapa_activa("vertice"):
+		Ajustes.etapa_inicio("vertice")
+		material.shader.code = _codigo(true)
+		for i in 30: await get_tree().process_frame
+		Ajustes.etapa_fin("vertice"); vertice_ok = true
 	validando = false
+
+func _aplicar_material() -> void:
+	if sombra_ok and Ajustes.etapa_activa("sombra"): malla_inst.material_override = material
 
 func _organelos(g: Dictionary) -> void:
 	for h in organelos.get_children(): h.queue_free()
@@ -129,7 +136,11 @@ func _siguiente() -> void:
 		Ajustes.etapa_inicio("malla")
 	hilo.start(func() -> Array: return Genoma.arrays(job[0], job[1], paso))
 
-func _process(_d: float) -> void:
+func _process(d: float) -> void:
+	tiempo += d
+	if not vertice_ok or not Ajustes.etapa_activa("vertice"):
+		var r := 1.0 + 0.02 * sin(tiempo * 2.5); malla_inst.rotation.z = 0.03 * sin(tiempo * 1.7)
+		if malla_inst.scale.x == malla_inst.scale.x and not _elip: malla_inst.scale = Vector3(r, 1.0 / r, r)
 	if ocupado and hilo and not hilo.is_alive():
 		var arr: Array = hilo.wait_to_finish()
 		_poner_malla(SdfMalla.a_malla(arr))

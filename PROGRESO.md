@@ -102,3 +102,5 @@ Detalle: docs/ESTILO_Y_PORTABILIDAD.md. Capturas: docs/capturas/006_*.png.
 **006d:** el menu usaba MultiMesh (en Compatibility usa textura float -> aviso RGBAFloat en PowerVR); reemplazado por nodos MeshInstance3D sueltos. Sin confirmar en celular. La escena de origen aun usa MultiMesh.
 
 **006e:** la celula ahora se valida por capas en el dispositivo (malla SDF creada en el hilo principal, luego shader de membrana); si una capa cierra el juego, la siguiente vez se usa un elipsoide simple o un material sin shader (probado simulando el cierre). Sin confirmar en celular. Decision de fondo pendiente: reducir/rehacer el modelado volumetrico para equipos viejos.
+
+**006f:** shader de la membrana dividido en niveles (sin animacion de vertices / con ella) y animacion por CPU de respaldo (respira y se mece). Cada nivel se comprueba solo en el dispositivo. Sin confirmar en celular.
