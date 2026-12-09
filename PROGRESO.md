@@ -104,3 +104,8 @@ Detalle: docs/ESTILO_Y_PORTABILIDAD.md. Capturas: docs/capturas/006_*.png.
 **006e:** la celula ahora se valida por capas en el dispositivo (malla SDF creada en el hilo principal, luego shader de membrana); si una capa cierra el juego, la siguiente vez se usa un elipsoide simple o un material sin shader (probado simulando el cierre). Sin confirmar en celular. Decision de fondo pendiente: reducir/rehacer el modelado volumetrico para equipos viejos.
 
 **006f:** shader de la membrana dividido en niveles (sin animacion de vertices / con ella) y animacion por CPU de respaldo (respira y se mece). Cada nivel se comprueba solo en el dispositivo. Sin confirmar en celular.
+
+## Entrada 007 — Cuerpo blando y movimiento realista
+**Funciona (pruebas, 0 fallos; render xvfb):** cuerpo gelatinoso que se estira y se dobla al moverse; menú con célula redonda con cola (sin espinas); movimiento por mecanismo (pasiva/cilios/flagelo) con deriva browniana y sin inercia.
+**Sin probar:** sensación real en celular. **No hecho:** mundo sin paredes (007b), pili y ameboide, historia nueva.
+Ver docs/DISENO_Movimiento_Origen_y_Escala.md

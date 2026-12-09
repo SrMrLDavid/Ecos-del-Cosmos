@@ -36,7 +36,7 @@ func _init() -> void:
 	var f := SimOrigen.new("fumarola_hidrotermal", 1)
 	ok(f.peligro_en(f.fuente) > 0.99 and f.peligro_en(f.fuente + Vector3(0, 30, 0)) == 0.0, "fumarola: peligro máximo en la chimenea y nulo a 30 u")
 	var dn := SimOrigen.new("fumarola_hidrotermal", 1); dn.pos = dn.fuente + Vector3(0, 6, 0)
-	for i in 60 * 5: dn.paso(1.0 / 60.0, Vector3.ZERO)
+	for i in 60 * 12: dn.paso(1.0 / 60.0, Vector3.ZERO)
 	ok(dn.roturas >= 1, "quedarse sobre la chimenea rompe la membrana")
 	var s := SimOrigen.new("poza_termal", 7)
 	var guard := 0

@@ -23,6 +23,7 @@ var nieve: CPUParticles3D
 var luces: CPUParticles3D
 var mols: Array = []
 var t := 0.0
+var tp_prev := Vector3.ZERO
 var captura := false
 var cap_hecho := {}
 var rng := RandomNumberGenerator.new()
@@ -82,7 +83,7 @@ func _et_luz() -> void:
 
 func _et_criatura() -> void:
 	var g := Genoma.inicial(Partida.semilla if Partida.semilla != 0 else 4242)
-	for p in ["flagelo", "fotorreceptor", "mecanorreceptor"]: g = Genoma.con_parte(g, p)
+	g = Genoma.con_parte(g, "flagelo")      # masa blanda con cola; sin espinas rígidas
 	criatura = Criatura.new(); add_child(criatura); criatura.aplicar(g)
 
 func _et_nieve() -> void:
@@ -116,6 +117,8 @@ func _process(delta: float) -> void:
 	# la célula recorre una trayectoria suave; la cámara respira con un pequeño paralaje
 	var tp := Vector3(sin(t * 0.37) * 1.6, sin(t * 0.53) * 0.9, cos(t * 0.29) * 1.2)
 	var dir := Vector3(cos(t * 0.37) * 1.6 * 0.37, cos(t * 0.53) * 0.9 * 0.53, -sin(t * 0.29) * 1.2 * 0.29).normalized()
+	var v_prev := tp_prev
+	if criatura: criatura.avanzar((tp - tp_prev) / maxf(delta, 0.001), delta); tp_prev = tp
 	if criatura: criatura.global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP), tp)
 	var m := get_viewport().get_mouse_position() / Vector2(get_viewport().get_visible_rect().size) - Vector2(0.5, 0.5)
 	camara.position = Vector3(m.x * 0.8, 0.4 - m.y * 0.5, 7.0 + sin(t * 0.2) * 0.3)

@@ -353,6 +353,7 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 	var arriba := Vector3.UP if absf(direccion_nado.dot(Vector3.UP)) < 0.97 else Vector3.RIGHT
 	criatura.global_transform = Transform3D(Basis.looking_at(direccion_nado, arriba), sim.pos)
 	criatura.estrem = sim.estremecimiento
+	criatura.avanzar(sim.vel, delta)
 	for i in hijas_nodos.size():
 		var h: Node3D = hijas_nodos[i]
 		var off := Vector3(sin(t * 0.8 + i * 3.0) * 2.2 + (3.0 if i == 0 else -3.0), cos(t * 0.6 + i) * 0.9, sin(t * 0.5 + i) * 2.0)

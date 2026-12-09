@@ -6,10 +6,11 @@ extends Node3D
 ## Shader de membrana en dos niveles: sin animación de vértices (más simple y seguro) o con ella.
 static func _codigo(vertices: bool) -> String:
 	var c := "shader_type spatial;\nrender_mode blend_mix, cull_back, unshaded;\n"
-	c += "uniform vec4 color : source_color = vec4(0.4, 0.9, 0.9, 1.0);\nuniform float estrem = 0.0;\nuniform float cola = 0.0;\nuniform float cilios = 0.0;\n"
+	c += "uniform vec4 color : source_color = vec4(0.4, 0.9, 0.9, 1.0);\nuniform float estrem = 0.0;\nuniform float cola = 0.0;\nuniform float cilios = 0.0;\nuniform float flexion = 0.0;\n"
 	if vertices:
 		c += """void vertex() {
 	float atras = smoothstep(0.8, 3.0, VERTEX.z);
+	VERTEX.x += flexion * VERTEX.z * VERTEX.z * 0.07;
 	VERTEX.x += sin(VERTEX.z * 3.2 - TIME * 7.0) * 0.2 * atras * cola;
 	VERTEX += NORMAL * (0.014 * sin(TIME * 2.5 + VERTEX.y * 6.0) + 0.05 * estrem * sin(TIME * 60.0 + VERTEX.x * 9.0));
 	VERTEX += NORMAL * cilios * 0.025 * sin(TIME * 9.0 + VERTEX.x * 25.0 + VERTEX.y * 18.0);
@@ -34,6 +35,13 @@ static var malla_ok := false      # la malla SDF ya se probó sin cierres en est
 static var sombra_ok := false     # el shader de membrana ya se probó
 static var vertice_ok := false    # la animación de vértices ya se probó
 var tiempo := 0.0
+# Cuerpo blando (gelatinoso): se estira al acelerar y se dobla al girar con un pequeño rebote.
+var _escala_base := Vector3.ONE
+var _st := 0.0           # estiramiento
+var _fl := 0.0           # flexión lateral
+var _fl_v := 0.0
+var _vel_prev := 0.0
+var _dir_prev := Vector3(0, 0, -1)
 var validando := false
 var _elip := false
 var pendientes: Array = []    # [genoma, crec]
@@ -77,7 +85,7 @@ func _aplicar_color(g: Dictionary) -> void:
 func _elipsoide(g: Dictionary) -> Mesh:
 	var s := SphereMesh.new(); s.radius = 1.0; s.height = 2.0; s.radial_segments = 24; s.rings = 12
 	_elip = true
-	malla_inst.scale = Vector3(float(g.get("rx", 1.2)), float(g.get("ry", 1.0)), float(g.get("rz", 1.0)))
+	_escala_base = Vector3(float(g.get("rx", 1.2)), float(g.get("ry", 1.0)), float(g.get("rz", 1.0)))
 	return s
 
 ## Asigna la malla y comprueba, paso a paso, que el dispositivo la soporta (ver Ajustes.etapa_*).
@@ -138,9 +146,12 @@ func _siguiente() -> void:
 
 func _process(d: float) -> void:
 	tiempo += d
-	if not vertice_ok or not Ajustes.etapa_activa("vertice"):
-		var r := 1.0 + 0.02 * sin(tiempo * 2.5); malla_inst.rotation.z = 0.03 * sin(tiempo * 1.7)
-		if malla_inst.scale.x == malla_inst.scale.x and not _elip: malla_inst.scale = Vector3(r, 1.0 / r, r)
+	var con_vertices := vertice_ok and Ajustes.etapa_activa("vertice")
+	var r := 1.0 if con_vertices else 1.0 + 0.02 * sin(tiempo * 2.5)
+	malla_inst.scale = _escala_base * Vector3(r * (1.0 - _st * 0.45), (1.0 / r) * (1.0 - _st * 0.45), r * (1.0 + _st))
+	malla_inst.rotation.y = 0.0 if con_vertices else _fl * 0.2
+	malla_inst.rotation.z = 0.0 if con_vertices else 0.03 * sin(tiempo * 1.7)
+	material.set_shader_parameter("flexion", _fl)
 	if ocupado and hilo and not hilo.is_alive():
 		var arr: Array = hilo.wait_to_finish()
 		_poner_malla(SdfMalla.a_malla(arr))
@@ -156,3 +167,19 @@ func aplicar_ahora(g: Dictionary) -> void:
 	if usar_sdf and not malla_ok: Ajustes.etapa_inicio("malla")
 	_poner_malla(Genoma.malla(g) if usar_sdf else _elipsoide(g))
 	listo = true
+
+## Llamar cada cuadro con la velocidad (mundo) con la que se mueve la criatura: el cuerpo se deforma como una masa blanda.
+func avanzar(vel: Vector3, dt: float) -> void:
+	if dt <= 0.0: return
+	var sp := vel.length()
+	var acel := (sp - _vel_prev) / dt
+	_vel_prev = sp
+	var objetivo_st := clampf(sp * 0.010 + acel * 0.0035, -0.10, 0.22)
+	_st += (objetivo_st - _st) * minf(1.0, dt * 8.0)
+	var giro := 0.0
+	if sp > 0.5:
+		var dir := vel / sp
+		giro = clampf(_dir_prev.cross(dir).y / dt * 0.22, -1.0, 1.0)
+		_dir_prev = dir
+	var a := (giro - _fl) * 70.0 - _fl_v * 9.0     # resorte amortiguado: se dobla y rebota un poco
+	_fl_v += a * dt; _fl = clampf(_fl + _fl_v * dt, -1.2, 1.2)

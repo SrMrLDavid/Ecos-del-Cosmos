@@ -87,7 +87,6 @@ func peligro_en(p: Vector3) -> float:
 func factor_velocidad() -> float:
 	var f := 1.0
 	if tipo == "oceano_bajo_hielo": f = 0.55 + 0.45 * clampf(1.0 - pos.distance_to(fuente) / 65.0, 0.0, 1.0)
-	if tiene("flagelo"): f *= 1.35
 	return f
 
 func ancho_deteccion() -> float: return 3.0 * (2.5 if tiene("mecanorreceptor") else 1.0)
@@ -96,8 +95,14 @@ func completa() -> bool: return carga[0] >= NECESARIAS and carga[1] >= NECESARIA
 ## mov: dirección deseada en el mundo (módulo ≤ 1).
 func paso(dt: float, mov: Vector3) -> void:
 	t += dt
-	var objetivo := mov.limit_length(1.0) * 14.0 * factor_velocidad()
-	vel = vel.lerp(objetivo, clampf(dt * (4.0 if not tiene("cilios") else 6.0), 0.0, 1.0))
+	# Mecanismo de movimiento (la célula primitiva casi no controla su rumbo):
+	#  sin órganos: arrastre ameboide a pulsos + deriva browniana; cilios: remado suave; flagelo: hélice/látigo con empuje en ondas.
+	var empuje := 5.0 * (0.45 + 0.55 * pow(sin(t * 2.0) * 0.5 + 0.5, 1.5))
+	if tiene("cilios"): empuje = 8.5
+	if tiene("flagelo"): empuje = 12.5 * (0.82 + 0.18 * sin(t * 9.0))
+	var objetivo := mov.limit_length(1.0) * empuje * factor_velocidad()
+	vel = vel.lerp(objetivo, clampf(dt * 6.0, 0.0, 1.0))      # sin inercia: en escala celular el agua frena al instante
+	vel += Vector3(rng.randfn(), rng.randfn(), rng.randfn()) * 1.6 * sqrt(dt)    # agitación browniana
 	if tipo == "poza_de_marea": vel += Vector3(sin(t * 0.2) * 2.2, 0.0, 0.0) * dt * 3.0
 	pos += vel * dt
 	pos = Vector3(clampf(pos.x, radio, ANCHO - radio), clampf(pos.y, 3.0 + radio, ALTO - radio), clampf(pos.z, radio, PROF - radio))
