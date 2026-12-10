@@ -102,7 +102,8 @@ func paso(dt: float, mov: Vector3) -> void:
 	if tiene("flagelo"): empuje = 12.5 * (0.82 + 0.18 * sin(t * 9.0))
 	var objetivo := mov.limit_length(1.0) * empuje * factor_velocidad()
 	vel = vel.lerp(objetivo, clampf(dt * 6.0, 0.0, 1.0))      # sin inercia: en escala celular el agua frena al instante
-	vel += Vector3(rng.randfn(), rng.randfn(), rng.randfn()) * 1.6 * sqrt(dt)    # agitación browniana
+	# corriente suave y lenta (sin temblor): la célula quieta solo se deja llevar muy despacio
+	vel += Vector3(sin(t * 0.31 + 1.0), sin(t * 0.23 + 2.0), sin(t * 0.27 + 3.0)) * 0.9 * dt
 	if tipo == "poza_de_marea": vel += Vector3(sin(t * 0.2) * 2.2, 0.0, 0.0) * dt * 3.0
 	pos += vel * dt
 	pos = Vector3(clampf(pos.x, radio, ANCHO - radio), clampf(pos.y, 3.0 + radio, ALTO - radio), clampf(pos.z, radio, PROF - radio))

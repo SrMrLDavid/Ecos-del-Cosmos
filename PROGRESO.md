@@ -114,3 +114,8 @@ Ver docs/DISENO_Movimiento_Origen_y_Escala.md
 **Funciona (pruebas 0 fallos + capturas xvfb):** PlanetaProc: planeta esferico con relieve, oceanos, biomas por clima, nubes, atmosfera, anillos y gigantes con bandas, desde los datos reales del universo; Laboratorio de planetas (boton en el menu) para verlos; lobulos lentos de gelatina en la celula.
 **Sin probar:** celular; rendimiento de la generacion en equipos lentos; que la gelatina se note en tu dispositivo.
 **No hecho:** craters visibles, planeta nacido de las colisiones en la cinematica, descenso del espacio a la escala celular, mundo sin paredes, historia nueva.
+
+## Entrada 009 — Célula gelatinosa v2
+**Funciona (pruebas 0 fallos, capturas xvfb):** cuerpo blando por código (sin shaders ni hilos): ondulaciones lentas, resorte de gelatina que lo estira/rebota/dobla al acelerar y girar, orgánulos que flotan por dentro con retraso, flagelo corto animado desde el inicio, flagelo largo, cilios, espinas, ojo y pelos sensores al evolucionar. Sin temblor en reposo (corriente lenta en vez de agitación). Célula 1.5x más grande en pantalla. La versión con campos de distancia queda en archivo/entrada_008_criatura_sdf/.
+**Sin probar:** celular (la gelatina se anima a 30 Hz en calidad baja); si hace falta, bajar vertices.
+**No hecho:** pseudopodos/pili, textura interna mas realista (referencia GIF 1), planeta conectado a cinematica.

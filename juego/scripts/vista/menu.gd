@@ -2,7 +2,7 @@ extends Node3D
 ## Menú principal: escena viva (la célula nada entre partículas y burbujas de luz), logo con brillo,
 ## botones de vidrio con icono, tarjeta de novedades y opciones de calidad y volumen.
 
-const NOVEDADES := "Entrada 006\\nNuevo menú, pantallas de carga con consejos, transiciones suaves y opciones de calidad para que corra en más dispositivos."
+const NOVEDADES := "Entrada 009\\nCélula gelatinosa nueva: se estira, rebota y nada con su flagelo. Planetas procedurales en el Laboratorio."
 const SOMBRA_LOGO := """
 shader_type canvas_item;
 uniform float alto = 100.0;
@@ -84,7 +84,7 @@ func _et_luz() -> void:
 func _et_criatura() -> void:
 	var g := Genoma.inicial(Partida.semilla if Partida.semilla != 0 else 4242)
 	g = Genoma.con_parte(g, "flagelo")      # masa blanda con cola; sin espinas rígidas
-	criatura = Criatura.new(); add_child(criatura); criatura.aplicar(g)
+	criatura = Criatura.new(); add_child(criatura); criatura.aplicar(g); criatura.scale = Vector3.ONE * 1.5
 
 func _et_nieve() -> void:
 	nieve = CPUParticles3D.new(); nieve.amount = int(160 * Ajustes.factor_particulas()); nieve.lifetime = 10.0; nieve.preprocess = 10.0
@@ -119,7 +119,7 @@ func _process(delta: float) -> void:
 	var dir := Vector3(cos(t * 0.37) * 1.6 * 0.37, cos(t * 0.53) * 0.9 * 0.53, -sin(t * 0.29) * 1.2 * 0.29).normalized()
 	var v_prev := tp_prev
 	if criatura: criatura.avanzar((tp - tp_prev) / maxf(delta, 0.001), delta); tp_prev = tp
-	if criatura: criatura.global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP), tp)
+	if criatura: criatura.global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP).scaled(Vector3.ONE * 1.5), tp)
 	var m := get_viewport().get_mouse_position() / Vector2(get_viewport().get_visible_rect().size) - Vector2(0.5, 0.5)
 	camara.position = Vector3(m.x * 0.8, 0.4 - m.y * 0.5, 7.0 + sin(t * 0.2) * 0.3)
 	camara.look_at(Vector3(0, 0.1, 0) + Vector3(-m.x * 0.3, 0, 0))

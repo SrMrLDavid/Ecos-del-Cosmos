@@ -63,6 +63,7 @@ var temblor := 0.0
 
 func _ready() -> void:
 	captura = "--captura" in OS.get_cmdline_user_args()
+	if captura: Cargador.fundir_a(0.0, 0.01)
 	Partida.asegurar()
 	var m := Partida.mundo()
 	planeta = m["planeta"]; entorno = m["entorno"]
@@ -351,7 +352,7 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 	if sim.vel.length() > 0.8:
 		direccion_nado = direccion_nado.slerp(sim.vel.normalized(), clampf(delta * 5.0, 0.0, 1.0)).normalized()
 	var arriba := Vector3.UP if absf(direccion_nado.dot(Vector3.UP)) < 0.97 else Vector3.RIGHT
-	criatura.global_transform = Transform3D(Basis.looking_at(direccion_nado, arriba), sim.pos)
+	criatura.global_transform = Transform3D(Basis.looking_at(direccion_nado, arriba).scaled(Vector3.ONE * 1.5), sim.pos)
 	criatura.estrem = sim.estremecimiento
 	criatura.avanzar(sim.vel, delta)
 	for i in hijas_nodos.size():
