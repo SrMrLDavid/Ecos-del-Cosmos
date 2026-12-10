@@ -109,3 +109,8 @@ Detalle: docs/ESTILO_Y_PORTABILIDAD.md. Capturas: docs/capturas/006_*.png.
 **Funciona (pruebas, 0 fallos; render xvfb):** cuerpo gelatinoso que se estira y se dobla al moverse; menú con célula redonda con cola (sin espinas); movimiento por mecanismo (pasiva/cilios/flagelo) con deriva browniana y sin inercia.
 **Sin probar:** sensación real en celular. **No hecho:** mundo sin paredes (007b), pili y ameboide, historia nueva.
 Ver docs/DISENO_Movimiento_Origen_y_Escala.md
+
+## Entrada 008 — Planeta procedural completo (primera version) y gelatina
+**Funciona (pruebas 0 fallos + capturas xvfb):** PlanetaProc: planeta esferico con relieve, oceanos, biomas por clima, nubes, atmosfera, anillos y gigantes con bandas, desde los datos reales del universo; Laboratorio de planetas (boton en el menu) para verlos; lobulos lentos de gelatina en la celula.
+**Sin probar:** celular; rendimiento de la generacion en equipos lentos; que la gelatina se note en tu dispositivo.
+**No hecho:** craters visibles, planeta nacido de las colisiones en la cinematica, descenso del espacio a la escala celular, mundo sin paredes, historia nueva.

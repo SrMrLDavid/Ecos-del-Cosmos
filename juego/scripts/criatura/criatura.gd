@@ -12,8 +12,8 @@ static func _codigo(vertices: bool) -> String:
 	float atras = smoothstep(0.8, 3.0, VERTEX.z);
 	VERTEX.x += flexion * VERTEX.z * VERTEX.z * 0.07;
 	VERTEX.x += sin(VERTEX.z * 3.2 - TIME * 7.0) * 0.2 * atras * cola;
-	VERTEX += NORMAL * (0.014 * sin(TIME * 2.5 + VERTEX.y * 6.0) + 0.05 * estrem * sin(TIME * 60.0 + VERTEX.x * 9.0));
-	VERTEX += NORMAL * cilios * 0.025 * sin(TIME * 9.0 + VERTEX.x * 25.0 + VERTEX.y * 18.0);
+	VERTEX += NORMAL * (0.07 * sin(TIME * 1.3 + VERTEX.y * 1.7 + VERTEX.x * 1.2) + 0.05 * sin(TIME * 1.9 + VERTEX.z * 1.5 - VERTEX.x) + 0.05 * estrem * sin(TIME * 60.0 + VERTEX.x * 9.0));   // lóbulos lentos de gelatina, no temblor
+	VERTEX += NORMAL * cilios * 0.012 * sin(TIME * 5.0 + VERTEX.x * 12.0 + VERTEX.y * 9.0);
 }
 """
 	c += """void fragment() {
@@ -174,7 +174,7 @@ func avanzar(vel: Vector3, dt: float) -> void:
 	var sp := vel.length()
 	var acel := (sp - _vel_prev) / dt
 	_vel_prev = sp
-	var objetivo_st := clampf(sp * 0.010 + acel * 0.0035, -0.10, 0.22)
+	var objetivo_st := clampf(sp * 0.018 + acel * 0.006, -0.14, 0.32)
 	_st += (objetivo_st - _st) * minf(1.0, dt * 8.0)
 	var giro := 0.0
 	if sp > 0.5:

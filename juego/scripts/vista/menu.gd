@@ -147,6 +147,7 @@ func _crear_ui() -> void:
 	if Partida.hay_guardada():
 		btn_c = TemaHud.boton_menu("Continuar", "▶"); btn_c.pressed.connect(func(): _sonido(1.0); _continuar()); columna.add_child(btn_c)
 	var btn_n := TemaHud.boton_menu("Nueva partida", "✚"); btn_n.pressed.connect(func(): _sonido(1.0); _nueva()); columna.add_child(btn_n)
+	var btn_p := TemaHud.boton_menu("Laboratorio de planetas", "◍"); btn_p.pressed.connect(func(): _sonido(1.0); Cargador.ir_a("res://escenas/planeta_lab.tscn", false)); columna.add_child(btn_p)
 	var btn_o := TemaHud.boton_menu("Opciones", "⚙"); btn_o.pressed.connect(func(): _sonido(1.1); panel_opc.visible = true; panel_conf.visible = false); columna.add_child(btn_o)
 	if not OS.has_feature("mobile"):
 		var btn_s := TemaHud.boton_menu("Salir", "✕"); btn_s.pressed.connect(func(): get_tree().quit()); columna.add_child(btn_s)
