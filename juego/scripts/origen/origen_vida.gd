@@ -19,6 +19,7 @@ var yaw := 0.0
 var pitch := -0.25
 var dist_cam := 7.0
 var captura := false
+var l_dieta: Label
 var hecho_cap := {}
 var t := 0.0
 var direccion_nado := Vector3(0, 0, -1)
@@ -181,6 +182,7 @@ func _crear_ui() -> void:
 	var vd := VBoxContainer.new(); der.add_child(vd)
 	l_adn = TemaHud.etiqueta("ADN 0", 22, Color(1.0, 0.85, 0.4)); vd.add_child(l_adn)
 	l_ecos = TemaHud.etiqueta("Pulsos 0/3", 16, TemaHud.ACENTO); vd.add_child(l_ecos)
+	l_dieta = TemaHud.etiqueta("", 13, TemaHud.TENUE); l_dieta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l_dieta.custom_minimum_size = Vector2(150, 0); vd.add_child(l_dieta)
 	# brújula del pulso (mecanorreceptor)
 	flecha = TemaHud.etiqueta("◀", 40, TemaHud.ACENTO); flecha.set_anchors_preset(Control.PRESET_CENTER_TOP); flecha.offset_top = 70; flecha.offset_left = -30; flecha.offset_right = 30
 	flecha.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; flecha.pivot_offset = Vector2(30, 28); flecha.visible = false; cl.add_child(flecha)
@@ -333,6 +335,8 @@ func _process(delta: float) -> void:
 	if captura: _capturar()
 
 func _eventos(fase_antes: String) -> void:
+	for c in sim.comidas: criatura.ingerir(c["pos"], COL_MOL[int(c["tipo"])])
+	sim.comidas.clear()
 	if sim.evento_recoger:
 		sim.evento_recoger = false; snd_burb.pitch_scale = randf_range(0.9, 1.25); snd_burb.play()
 	if sim.pulso_emitido:
@@ -354,6 +358,7 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 	var arriba := Vector3.UP if absf(direccion_nado.dot(Vector3.UP)) < 0.97 else Vector3.RIGHT
 	criatura.global_transform = Transform3D(Basis.looking_at(direccion_nado, arriba).scaled(Vector3.ONE * 1.5), sim.pos)
 	criatura.estrem = sim.estremecimiento
+	l_dieta.text = Genoma.dieta(genoma)
 	criatura.avanzar(sim.vel, delta)
 	for i in hijas_nodos.size():
 		var h: Node3D = hijas_nodos[i]

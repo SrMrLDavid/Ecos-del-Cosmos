@@ -119,3 +119,7 @@ Ver docs/DISENO_Movimiento_Origen_y_Escala.md
 **Funciona (pruebas 0 fallos, capturas xvfb):** cuerpo blando por código (sin shaders ni hilos): ondulaciones lentas, resorte de gelatina que lo estira/rebota/dobla al acelerar y girar, orgánulos que flotan por dentro con retraso, flagelo corto animado desde el inicio, flagelo largo, cilios, espinas, ojo y pelos sensores al evolucionar. Sin temblor en reposo (corriente lenta en vez de agitación). Célula 1.5x más grande en pantalla. La versión con campos de distancia queda en archivo/entrada_008_criatura_sdf/.
 **Sin probar:** celular (la gelatina se anima a 30 Hz en calidad baja); si hace falta, bajar vertices.
 **No hecho:** pseudopodos/pili, textura interna mas realista (referencia GIF 1), planeta conectado a cinematica.
+
+## Entrada 010 — Inercia, onda de rebote y comer
+**Funciona (pruebas 0 fallos, capturas xvfb):** al soltar la célula sigue deslizando y frena poco a poco (prueba_fisica); onda de rebote de atrás hacia adelante al acelerar/frenar; animación de tragar (la membrana se hunde, envuelve la partícula y la lleva a una vesícula interior, el núcleo brilla); parte "Citostoma (boca)" que hunde la membrana al frente y alarga el alcance; texto de nutrición en el HUD; docs/NECESIDADES_CELULARES.md.
+**Sin probar:** celular. **No hecho:** necesidades por tipo (osmosis, pH, minerales), competidores con IA, pseudopodos.

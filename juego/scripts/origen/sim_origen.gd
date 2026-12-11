@@ -41,6 +41,7 @@ var fuente: Vector3
 var rayos: Array = []
 var prox_rayo := 4.0
 var evento_recoger := false
+var comidas: Array = []     # {pos, tipo}: lo que se acaba de tragar (para la animación)
 
 func _init(tipo_entorno: String, semilla: int) -> void:
 	tipo = tipo_entorno
@@ -101,7 +102,12 @@ func paso(dt: float, mov: Vector3) -> void:
 	if tiene("cilios"): empuje = 8.5
 	if tiene("flagelo"): empuje = 12.5 * (0.82 + 0.18 * sin(t * 9.0))
 	var objetivo := mov.limit_length(1.0) * empuje * factor_velocidad()
-	vel = vel.lerp(objetivo, clampf(dt * 6.0, 0.0, 1.0))      # sin inercia: en escala celular el agua frena al instante
+	# Arranque gradual y frenado por arrastre del agua: al soltar, sigue deslizando y se detiene poco a poco (no hay aletas que frenen).
+	var agarre := 2.6
+	if tiene("cilios"): agarre = 4.0
+	if tiene("flagelo"): agarre = 3.2
+	if mov.length() > 0.05: vel = vel.lerp(objetivo, clampf(dt * agarre, 0.0, 1.0))
+	else: vel *= exp(-dt * 1.25)
 	# corriente suave y lenta (sin temblor): la célula quieta solo se deja llevar muy despacio
 	vel += Vector3(sin(t * 0.31 + 1.0), sin(t * 0.23 + 2.0), sin(t * 0.27 + 3.0)) * 0.9 * dt
 	if tipo == "poza_de_marea": vel += Vector3(sin(t * 0.2) * 2.2, 0.0, 0.0) * dt * 3.0
@@ -126,10 +132,11 @@ func _moleculas(dt: float) -> void:
 		var np: Vector3 = mo["pos"] + (mo["vel"] as Vector3) * dt
 		mo["pos"] = Vector3(clampf(np.x, 4, ANCHO - 4), clampf(np.y, 5, ALTO - 4), clampf(np.z, 4, PROF - 4))
 		if rng.randf() < dt * 0.4: mo["vel"] = Vector3(rng.randfn(), rng.randfn(), rng.randfn()).normalized() * rng.randf_range(0.4, 1.4)
-		if (mo["pos"] as Vector3).distance_to(pos) < radio + 0.9:
+		if (mo["pos"] as Vector3).distance_to(pos) < radio + 0.9 + (0.8 if tiene("boca") else 0.0):
 			var k: int = mo["tipo"]
 			carga[k] = mini(carga[k] + 1, NECESARIAS) if fase in ["quimica", "dividida"] else carga[k]
 			recogidas_total += 1; adn += 1; evento_recoger = true
+			comidas.append({"pos": mo["pos"], "tipo": k})
 			moleculas[i] = _nueva_molecula(k)
 
 func _rayos(dt: float) -> void:

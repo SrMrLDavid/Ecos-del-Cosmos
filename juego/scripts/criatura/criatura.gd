@@ -38,6 +38,12 @@ var _partes: Array = []                 # {tipo, nodo, dir, grupo}
 var _crec: Dictionary = {}              # tipo -> crecimiento actual 0..1
 var _crec_obj: Dictionary = {}
 var _color := Color(0.4, 0.9, 0.9)
+var _onda := 0.0                        # amplitud de la onda de rebote (de atrás hacia adelante)
+var _fase_onda := 0.0
+var _bocados: Array = []                # {dir, t, nodo}: partículas que se están tragando
+var _brillo := 0.0                      # destello del núcleo al digerir
+var _nucleo_mat: StandardMaterial3D
+const DIR_BOCA := Vector3(0.0, -0.12, -1.0)
 
 const LADOS_COLA := 5
 const SEG_COLA := 14
@@ -78,6 +84,22 @@ func aplicar(g: Dictionary, animar: bool = false, _pasos: int = 4) -> void:
 	listo = true
 	_deformar()
 
+## Traga una partícula que está en `pos_mundo`: la membrana se hunde, la envuelve y la lleva al interior (fagocitosis).
+func ingerir(pos_mundo: Vector3, color: Color) -> void:
+	var loc := global_transform.affine_inverse() * pos_mundo
+	var d := loc.normalized() if loc.length() > 0.01 else Vector3(0, 0, -1)
+	if _bocados.size() >= 4:
+		_agregar_vesicula(color, d); return
+	var nodo := _esfera(0.1, color, 1.2); add_child(nodo)
+	_bocados.append({"dir": d, "t": 0.0, "nodo": nodo, "color": color})
+
+func _agregar_vesicula(color: Color, d: Vector3) -> void:
+	var v := _esfera(randf_range(0.07, 0.12), color, 0.7); add_child(v)
+	_orgs.append({"nodo": v, "base": d * radios * 0.35, "fase": randf() * TAU, "k": randf_range(0.7, 1.2)})
+	while _orgs.size() > 13:
+		(_orgs[1]["nodo"] as Node).queue_free(); _orgs.remove_at(1)    # la más antigua (el núcleo es el 0)
+	_brillo = 1.0
+
 func aplicar_ahora(g: Dictionary) -> void: aplicar(g, false)
 
 func _tiene(tipo: String) -> bool: return genoma.has("partes") and Genoma.tiene(genoma, tipo)
@@ -87,6 +109,7 @@ func _orgánulos() -> void:
 	_orgs.clear()
 	var rr := RandomNumberGenerator.new(); rr.seed = int(genoma.get("hue", 0.5) * 1000.0) + 5
 	var nuc := _esfera(0.3, Color(1.0, 0.62, 0.55), 0.5); add_child(nuc)
+	_nucleo_mat = nuc.material_override
 	_orgs.append({"nodo": nuc, "base": Vector3(0, 0, 0.05), "fase": 0.0, "k": 0.5})
 	var cols := [Color(1.0, 0.55, 0.7), Color(1.0, 0.8, 0.45), Color(0.55, 0.95, 0.95), Color(0.6, 0.95, 0.5)]
 	for i in 8:
@@ -116,6 +139,11 @@ func _crear_partes(animar: bool) -> void:
 					var mi := MeshInstance3D.new(); var cil := CylinderMesh.new(); cil.top_radius = 0.0; cil.bottom_radius = 0.075; cil.height = 0.42; cil.radial_segments = 8
 					mi.mesh = cil; mi.material_override = mat_fino; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(mi)
 					_partes.append({"tipo": tipo, "nodo": mi, "dir": d, "largo": 0.42})
+			"boca":
+				var mi := MeshInstance3D.new(); var tor := TorusMesh.new(); tor.inner_radius = 0.1; tor.outer_radius = 0.2; tor.rings = 16; tor.ring_segments = 8; mi.mesh = tor
+				var lm := StandardMaterial3D.new(); lm.albedo_color = Color(1.0, 0.55, 0.62); lm.roughness = 0.4; lm.emission_enabled = true; lm.emission = Color(1.0, 0.45, 0.55); lm.emission_energy_multiplier = 0.5
+				mi.material_override = lm; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(mi)
+				_partes.append({"tipo": tipo, "nodo": mi, "dir": DIR_BOCA.normalized(), "largo": 0.01})
 			"fotorreceptor":
 				var o := _esfera(0.17, Color(1.0, 1.0, 0.95), 0.25); add_child(o)
 				var pu := _esfera(0.09, Color(0.04, 0.07, 0.1), 0.0); pu.position = Vector3(0, 0, -0.12); o.add_child(pu)
@@ -140,6 +168,7 @@ func avanzar(vel: Vector3, dt: float) -> void:
 	var a := ((vl - _vl_prev) / dt).limit_length(70.0)
 	_vl_prev = vl
 	Jv += (-90.0 * J - 9.0 * Jv - a * 0.014) * dt
+	_onda = maxf(_onda - dt * 0.9, minf(a.length() * 0.02, 1.0))
 	J = (J + Jv * dt).limit_length(0.5)
 	_st += (clampf(sp * 0.012, 0.0, 0.2) - _st) * minf(1.0, dt * 6.0)
 	var giro := 0.0
@@ -152,6 +181,9 @@ func avanzar(vel: Vector3, dt: float) -> void:
 
 func _process(d: float) -> void:
 	t += d
+	_fase_onda += d * 12.0
+	_brillo = maxf(0.0, _brillo - d * 1.6)
+	if _nucleo_mat: _nucleo_mat.emission_energy_multiplier = 0.5 + _brillo * 2.2
 	for k in _crec.keys():
 		var obj: float = float(_crec_obj.get(k, 0.0))
 		_crec[k] = move_toward(float(_crec[k]), obj, d * 0.7)
@@ -170,7 +202,12 @@ func _process(d: float) -> void:
 func _punto(d: Vector3) -> Vector3:
 	var l := 0.06 * sin(t * 1.1 + d.x * 2.3 + d.y * 1.7) + 0.05 * sin(t * 0.8 + d.y * 2.9 - d.z * 2.1) + 0.04 * sin(t * 1.5 + d.z * 2.5 + d.x * 1.9)
 	if estrem > 0.0: l += estrem * 0.07 * sin(t * 35.0 + d.x * 9.0 + d.y * 7.0)
-	var p := Vector3(d.x * radios.x, d.y * radios.y, d.z * radios.z) * (1.0 + l)
+	if _onda > 0.01: l += _onda * 0.17 * sin(4.5 * d.z * radios.z + _fase_onda) * (1.0 - 0.5 * absf(d.z))     # onda de atrás hacia adelante
+	var hoyo := 0.0
+	for b in _bocados: hoyo += float(b.get("prof", 0.0)) * 0.34 * exp(-(1.0 - d.dot(b["dir"] as Vector3)) * 7.0)
+	if _tiene("boca"):
+		var kb := float(_crec.get("boca", 0.0)); hoyo += kb * kb * 0.5 * exp(-(1.0 - d.dot(DIR_BOCA.normalized())) * 16.0)
+	var p := Vector3(d.x * radios.x, d.y * radios.y, d.z * radios.z) * (1.0 + l) * (1.0 - hoyo)
 	var jn := J.normalized() if J.length_squared() > 0.000001 else Vector3.ZERO
 	p += J * (0.5 + 0.5 * d.dot(jn))
 	p.x += _fl * p.z * p.z * 0.2
@@ -244,7 +281,28 @@ func _tubo(pts: Array, r0: float, r1: float, lados: int, vs: PackedVector3Array,
 			var a0 := base + i * lados + j; var a1 := base + i * lados + j2; var b0 := base + (i + 1) * lados + j; var b1 := base + (i + 1) * lados + j2
 			ix.append_array(PackedInt32Array([a0, b0, a1, a1, b0, b1]))
 
+func _mover_bocados(dt: float) -> void:
+	var fin: Array = []
+	for b in _bocados:
+		b["t"] = float(b["t"]) + dt
+		var tt: float = b["t"]; var d: Vector3 = b["dir"]; var nodo: Node3D = b["nodo"]
+		var sup := _punto(d)
+		if tt < 0.4:
+			var u := smoothstep(0.0, 1.0, tt / 0.4)
+			b["prof"] = u
+			nodo.position = sup + _normal(d) * (0.9 * (1.0 - u)) + _normal(d) * 0.05
+			nodo.scale = Vector3.ONE
+		elif tt < 1.0:
+			var u2 := smoothstep(0.0, 1.0, (tt - 0.4) / 0.6)
+			b["prof"] = (1.0 - u2) - 0.25 * sin(u2 * PI)               # se cierra con un pequeño rebote
+			nodo.position = sup.lerp(d * radios * 0.3 + J * 0.9, u2)
+			nodo.scale = Vector3.ONE * lerpf(1.0, 0.7, u2)
+		else: fin.append(b)
+	for b in fin:
+		(b["nodo"] as Node).queue_free(); _bocados.erase(b); _agregar_vesicula(b["color"], b["dir"])
+
 func _mover_partes() -> void:
+	_mover_bocados(get_process_delta_time())
 	for o in _orgs:
 		var f: float = o["fase"]; var k: float = o["k"]; var b: Vector3 = o["base"]
 		var p := b + Vector3(sin(t * 0.7 * k + f), cos(t * 0.5 * k + f * 2.0), sin(t * 0.6 * k + f * 3.0)) * 0.07 + J * 0.9

@@ -7,6 +7,7 @@ const PARTES := {
 	"flagelo": {"nombre": "Flagelo", "coste": 8, "texto": "Una cola que ondula: nadas más rápido."},
 	"cilios": {"nombre": "Cilios", "coste": 8, "texto": "Pelillos finos: giras con más precisión."},
 	"espinas": {"nombre": "Espinas", "coste": 12, "texto": "Defensa: la membrana sufre menos daño."},
+	"boca": {"nombre": "Citostoma (boca)", "coste": 10, "texto": "Una boca primitiva que envuelve y traga partículas. Recoges de más lejos."},
 	"fotorreceptor": {"nombre": "Fotorreceptor", "coste": 10, "texto": "Una mancha sensible a la luz: sufres menos con la luz dañina."},
 	"mecanorreceptor": {"nombre": "Mecanorreceptor", "coste": 12, "texto": "Siente mejor las vibraciones y señala de dónde viene el pulso."},
 }
@@ -79,3 +80,10 @@ static func malla(g: Dictionary, crec_ultima: float = 1.0, paso: float = 0.15) -
 static func arrays(g: Dictionary, crec_ultima: float = 1.0, paso: float = 0.15) -> Array:
 	var m := preparar(g, crec_ultima)
 	return SdfMalla.construir_arrays(func(p: Vector3) -> float: return sdf(p, m), Vector3(-2.7, -2.5, -2.3), Vector3(2.7, 2.5, 4.9), paso)
+
+## Cómo se alimenta la criatura (se muestra en la interfaz). La célula primitiva no tiene boca: absorbe y envuelve partículas con la membrana.
+static func dieta(g: Dictionary) -> String:
+	var luz := tiene(g, "fotorreceptor")
+	if tiene(g, "boca"): return "Heterótrofo fagótrofo (traga partículas)" + (" · aprovecha luz" if luz else "")
+	if luz: return "Mixótrofo (moléculas + luz)"
+	return "Heterótrofo absorbente (moléculas del medio)"
