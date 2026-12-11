@@ -228,10 +228,9 @@ func _crear_ui() -> void:
 	# panel final
 	panel_fin = TemaHud.panel(0.9); panel_fin.set_anchors_preset(Control.PRESET_CENTER); panel_fin.offset_left = -400; panel_fin.offset_right = 400; panel_fin.offset_top = -170; panel_fin.offset_bottom = 170
 	var vf := VBoxContainer.new(); vf.add_theme_constant_override("separation", 14); panel_fin.add_child(vf)
-	var lf := TemaHud.etiqueta("Hay vida.\nDos células donde antes no había ninguna, y algo que vibra a lo lejos y que aún no entienden.\n\nSigue nadando y evolucionando: la siguiente etapa llegará en próximas entradas.", 20)
+	var lf := TemaHud.etiqueta("Hay vida.\nDos células donde antes no había ninguna, y algo que vibra a lo lejos y que aún no entienden.\n\nTu linaje seguirá evolucionando, paso a paso: de célula primitiva a bacteria, de bacteria a célula compleja… Esas etapas se construyen en las próximas entradas. Por ahora puedes seguir nadando.", 20)
 	lf.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; lf.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; lf.custom_minimum_size = Vector2(740, 0); vf.add_child(lf)
 	var b1 := TemaHud.boton("Seguir nadando", 20); b1.pressed.connect(func(): panel_fin.visible = false); vf.add_child(b1)
-	var b2 := TemaHud.boton("Explorar la superficie (demo)", 20); b2.pressed.connect(func(): Cargador.ir_a("res://escenas/juego.tscn", true)); vf.add_child(b2)
 	var b3 := TemaHud.boton("Volver al menú", 20); b3.pressed.connect(func(): Cargador.ir_a("res://escenas/menu.tscn", false)); vf.add_child(b3)
 	panel_fin.visible = false; cl.add_child(panel_fin)
 

@@ -228,7 +228,7 @@ func _sonido(tono: float, db: float = -10.0) -> void:
 # ------------------------------------------------------------------ acciones
 func _continuar() -> void:
 	if not Partida.cargar(): _nueva(); return
-	Cargador.ir_a("res://escenas/juego.tscn" if Partida.etapa == "origen_completo" else "res://escenas/origen.tscn", true, "partida")
+	Cargador.ir_a("res://escenas/origen.tscn", true, "partida")      # la superficie solo llegará al final de la evolución
 
 func _nueva() -> void:
 	if Partida.hay_guardada(): panel_conf.visible = true; panel_opc.visible = false

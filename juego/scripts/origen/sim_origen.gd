@@ -5,7 +5,7 @@ extends RefCounted
 ## siente los pulsos del Eco sin entenderlos y gasta ADN para evolucionar partes nuevas.
 
 const ANCHO := 240.0
-const ALTO := 140.0
+const ALTO := 64.0
 const PROF := 240.0
 const NECESARIAS := 8
 const PULSOS_META := 3

@@ -123,3 +123,7 @@ Ver docs/DISENO_Movimiento_Origen_y_Escala.md
 ## Entrada 010 — Inercia, onda de rebote y comer
 **Funciona (pruebas 0 fallos, capturas xvfb):** al soltar la célula sigue deslizando y frena poco a poco (prueba_fisica); onda de rebote de atrás hacia adelante al acelerar/frenar; animación de tragar (la membrana se hunde, envuelve la partícula y la lleva a una vesícula interior, el núcleo brilla); parte "Citostoma (boca)" que hunde la membrana al frente y alarga el alcance; texto de nutrición en el HUD; docs/NECESIDADES_CELULARES.md.
 **Sin probar:** celular. **No hecho:** necesidades por tipo (osmosis, pH, minerales), competidores con IA, pseudopodos.
+
+## Entrada 011 — Estudio de repositorios y plan maestro
+**Hecho:** estudio de los 18 repositorios (licencias, Godot, compatibilidad con movil) en docs/ESTUDIO_REPOSITORIOS.md; plan maestro de la evolucion celula→criatura y orden de construccion en docs/PLAN_MAESTRO.md; se quito el salto a la superficie al terminar la quimica (ahora el linaje continua); mundo de la celula mas bajo (64) para que no parezca superficie-fondo.
+**No hecho:** todo lo de los hitos H1-H10. Ningun codigo de terceros copiado todavia.
