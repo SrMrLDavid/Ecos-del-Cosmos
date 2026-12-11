@@ -76,6 +76,7 @@ func _ready() -> void:
 	criatura = Criatura.new(); add_child(criatura); criatura.aplicar(genoma)
 	camara = Camera3D.new(); camara.far = 1200.0; camara.fov = 70.0; camara.near = 0.05; add_child(camara)
 	_crear_ui()
+	add_child(Pausa.new())
 	_crear_audio()
 	_aviso("%s.\nReúne lípidos, aminoácidos y nucleótidos. Evita el peligro. A lo lejos, algo late." % entorno["titulo"], 7.0)
 

@@ -1,0 +1,63 @@
+class_name Pausa
+extends CanvasLayer
+## Menú de pausa reutilizable para cualquier escena de juego.
+## Uso: add_child(Pausa.new()). Botón ⏸ arriba al centro, Esc o "atrás" de Android.
+## Congela el árbol (get_tree().paused); este nodo sigue activo (PROCESS_MODE_ALWAYS).
+
+signal reanudado
+var panel: PanelContainer
+var boton_pausa: Button
+var l_calidad: Label
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	layer = 50
+	if get_tree().root.has_signal("go_back_requested"): get_tree().root.connect("go_back_requested", alternar)
+	boton_pausa = TemaHud.boton("⏸", 24, true)
+	boton_pausa.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	boton_pausa.offset_left = -32; boton_pausa.offset_right = 32; boton_pausa.offset_top = 12; boton_pausa.offset_bottom = 76
+	boton_pausa.pressed.connect(alternar); add_child(boton_pausa)
+	panel = TemaHud.panel(0.98); panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.offset_left = -310; panel.offset_right = 310; panel.offset_top = -215; panel.offset_bottom = 215
+	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 12); panel.add_child(v)
+	var t := TemaHud.etiqueta("En pausa", 32, TemaHud.ACENTO); t.add_theme_font_override("font", TemaHud.fuente()); v.add_child(t)
+	var br := TemaHud.boton("Reanudar", 24); br.pressed.connect(alternar); v.add_child(br)
+	l_calidad = TemaHud.etiqueta("", 16, TemaHud.TENUE); v.add_child(l_calidad)
+	var bq := TemaHud.boton("Cambiar calidad gráfica", 18)
+	bq.pressed.connect(func():
+		var orden := ["auto", "baja", "media", "alta"]
+		Ajustes.calidad = orden[(orden.find(Ajustes.calidad) + 1) % orden.size()]
+		Ajustes.guardar(); _refrescar())
+	v.add_child(bq)
+	v.add_child(_deslizador("Música", Ajustes.musica, func(x: float): Ajustes.musica = x; Ajustes.aplicar_volumen()))
+	v.add_child(_deslizador("Efectos", Ajustes.efectos, func(x: float): Ajustes.efectos = x; Ajustes.aplicar_volumen()))
+	var bm := TemaHud.boton("Guardar y volver al menú", 20)
+	bm.pressed.connect(func():
+		Ajustes.guardar(); Partida.guardar(); get_tree().paused = false
+		Cargador.ir_a("res://escenas/menu.tscn", false))
+	v.add_child(bm)
+	panel.visible = false; add_child(panel); _refrescar()
+
+func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:
+	var f := HBoxContainer.new(); f.add_theme_constant_override("separation", 14)
+	var l := TemaHud.etiqueta(nombre, 18); l.custom_minimum_size = Vector2(110, 0); f.add_child(l)
+	var s := HSlider.new(); s.min_value = 0.0; s.max_value = 1.0; s.step = 0.05; s.value = valor
+	s.custom_minimum_size = Vector2(400, 30); s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	s.value_changed.connect(cambio); f.add_child(s); return f
+
+func _refrescar() -> void:
+	var n := ["Baja", "Media", "Alta"]
+	l_calidad.text = "Calidad: %s (en uso: %s). El cambio completo se aplica al reentrar a la escena." % [Ajustes.calidad, n[Ajustes.nivel()]]
+
+func alternar() -> void:
+	var p := not get_tree().paused
+	get_tree().paused = p; panel.visible = p; boton_pausa.visible = not p
+	if p: _refrescar()
+	else: reanudado.emit()
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_ESCAPE:
+		alternar(); get_viewport().set_input_as_handled()
+
+func _exit_tree() -> void:
+	if get_tree(): get_tree().paused = false
