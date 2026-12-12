@@ -2,7 +2,7 @@ extends Node3D
 ## Menú principal: escena viva (la célula nada entre partículas y burbujas de luz), logo con brillo,
 ## botones de vidrio con icono, tarjeta de novedades y opciones de calidad y volumen.
 
-const NOVEDADES := "Entrada 009\\nCélula gelatinosa nueva: se estira, rebota y nada con su flagelo. Planetas procedurales en el Laboratorio."
+const NOVEDADES := "Entrada 012\\nMundo celular sin paredes: corrientes, gradientes y escala real. Menú de pausa con contador de rendimiento."
 const SOMBRA_LOGO := """
 shader_type canvas_item;
 uniform float alto = 100.0;

@@ -7,7 +7,7 @@ const FONDO := {
 	"poza_termal": Color(0.12, 0.09, 0.06), "oceano_bajo_hielo": Color(0.02, 0.06, 0.12), "gotas_atmosfericas": Color(0.2, 0.12, 0.06)}
 const COL_MOL := [Color(1.0, 0.85, 0.3), Color(0.5, 0.95, 0.5), Color(1.0, 0.55, 0.75)]
 
-var sim: SimOrigen
+var sim: SimCelula
 var entorno: Dictionary
 var planeta: Dictionary
 var criatura: Criatura
@@ -25,10 +25,9 @@ var t := 0.0
 var direccion_nado := Vector3(0, 0, -1)
 var multi: Array = []         # MultiMeshInstance3D por tipo de molécula
 var onda: MeshInstance3D
-var luz_vent: OmniLight3D
-var luz_uv: MeshInstance3D
-var rayo_luz: OmniLight3D
-var rayo_malla: MeshInstance3D
+var decorado: DecoradoMicro
+var l_escala: Label
+var t_guardado := 0.0
 var genoma: Dictionary
 var guardado_fin := false
 # entrada
@@ -68,8 +67,13 @@ func _ready() -> void:
 	Partida.asegurar()
 	var m := Partida.mundo()
 	planeta = m["planeta"]; entorno = m["entorno"]
-	sim = SimOrigen.new(entorno["tipo"], Partida.semilla)
+	sim = SimCelula.new(entorno["tipo"], Partida.semilla)
 	genoma = Genoma.inicial(Partida.semilla)
+	if Partida.etapa == "protocelula" and not captura:
+		sim.macro = Partida.macro if Partida.macro != Vector3.ZERO else sim.macro; sim.adn = Partida.adn
+		for pn in Partida.mejoras:
+			if Genoma.PARTES.has(pn): sim.mejoras.append(pn); genoma = Genoma.con_parte(genoma, pn)
+		if "protocelula" in Partida.completadas: sim.fase = "completo"; guardado_fin = true; sim.pulsos_sentidos = SimCelula.PULSOS_META
 	if Ajustes.nivel() >= 2: get_viewport().msaa_3d = Viewport.MSAA_2X
 	_crear_mundo()
 	_crear_moleculas()
@@ -89,65 +93,12 @@ func _crear_mundo() -> void:
 	env.fog_enabled = true; env.fog_light_color = FONDO[tipo]; env.fog_density = 0.011
 	var we := WorldEnvironment.new(); we.environment = env; add_child(we)
 	var sol := DirectionalLight3D.new(); sol.rotation_degrees = Vector3(-60, 30, 0); sol.light_energy = 0.55; sol.light_color = Color(0.7, 0.85, 1.0); add_child(sol)
-	if tipo in ["fumarola_hidrotermal", "poza_termal", "oceano_bajo_hielo", "poza_de_marea"]: _suelo(tipo)
-	if tipo in ["fumarola_hidrotermal", "poza_termal", "oceano_bajo_hielo"]: _chimenea(tipo)
-	if tipo == "poza_de_marea" or tipo == "oceano_bajo_hielo": _techo(tipo)
-	if tipo == "gotas_atmosfericas": _gotas()
+	decorado = DecoradoMicro.new(); add_child(decorado); decorado.construir(tipo, Partida.semilla)
 	_nieve_marina()
 	onda = MeshInstance3D.new(); var sm := SphereMesh.new(); sm.radius = 1.0; sm.height = 2.0; sm.radial_segments = 48; sm.rings = 24; onda.mesh = sm
 	var sh := Shader.new()
 	sh.code = "shader_type spatial; render_mode unshaded, blend_add, cull_disabled, depth_draw_never, fog_disabled;\nuniform float alfa = 0.5;\nvoid fragment(){ float f = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 2.0); ALBEDO = vec3(0.6,0.9,1.0); ALPHA = clamp(f*alfa,0.0,1.0); }"
 	var ms := ShaderMaterial.new(); ms.shader = sh; onda.material_override = ms; onda.visible = false; add_child(onda)
-
-func _suelo(tipo: String) -> void:
-	var base := PlaneMesh.new(); base.size = Vector2(SimOrigen.ANCHO, SimOrigen.PROF); base.subdivide_width = 60; base.subdivide_depth = 60
-	var arr := base.get_mesh_arrays(); var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
-	var col := PackedColorArray(); col.resize(v.size())
-	var ru := FastNoiseLite.new(); ru.seed = Partida.semilla; ru.frequency = 0.03; ru.fractal_octaves = 3
-	var c0: Color = {"fumarola_hidrotermal": Color(0.07, 0.07, 0.09), "poza_termal": Color(0.25, 0.2, 0.14), "oceano_bajo_hielo": Color(0.08, 0.1, 0.14), "poza_de_marea": Color(0.3, 0.27, 0.2)}[tipo]
-	for i in v.size():
-		var h := (ru.get_noise_2d(v[i].x, v[i].z) * 0.5 + 0.5) * 3.2
-		v[i] = Vector3(v[i].x + SimOrigen.ANCHO * 0.5, h, v[i].z + SimOrigen.PROF * 0.5)
-		col[i] = c0 * (0.6 + 0.6 * h / 3.2)
-	arr[Mesh.ARRAY_VERTEX] = v; arr[Mesh.ARRAY_COLOR] = col
-	var tmp := ArrayMesh.new(); tmp.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	var st := SurfaceTool.new(); st.create_from(tmp, 0); st.generate_normals()
-	var mi := MeshInstance3D.new(); mi.mesh = st.commit()
-	var mat := StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true; mat.roughness = 1.0; mi.material_override = mat; add_child(mi)
-
-func _chimenea(_tipo: String) -> void:
-	var f := sim.fuente
-	var cono := MeshInstance3D.new(); var cm := CylinderMesh.new(); cm.top_radius = 1.4; cm.bottom_radius = 7.5; cm.height = 9.0; cono.mesh = cm
-	var mr := StandardMaterial3D.new(); mr.albedo_color = Color(0.08, 0.06, 0.07); mr.roughness = 1.0; cono.material_override = mr
-	cono.position = f + Vector3(0, 3.0, 0); add_child(cono)
-	var punta := MeshInstance3D.new(); var sp := SphereMesh.new(); sp.radius = 1.7; sp.height = 3.4; punta.mesh = sp
-	var mp := StandardMaterial3D.new(); mp.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mp.albedo_color = Color(1.0, 0.6, 0.25); punta.material_override = mp
-	punta.position = f + Vector3(0, 7.8, 0); add_child(punta)
-	luz_vent = OmniLight3D.new(); luz_vent.light_color = Color(1.0, 0.6, 0.3); luz_vent.light_energy = 2.6; luz_vent.omni_range = 55.0; luz_vent.position = f + Vector3(0, 9, 0); add_child(luz_vent)
-	var pen := CPUParticles3D.new(); pen.amount = int(140 * Ajustes.factor_particulas()); pen.lifetime = 7.0; pen.preprocess = 7.0; pen.position = f + Vector3(0, 8.5, 0)
-	pen.direction = Vector3.UP; pen.spread = 14.0; pen.initial_velocity_min = 3.0; pen.initial_velocity_max = 7.0; pen.gravity = Vector3.ZERO
-	pen.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE; pen.emission_sphere_radius = 1.2; pen.scale_amount_min = 0.5; pen.scale_amount_max = 1.8
-	var pm := SphereMesh.new(); pm.radius = 0.25; pm.height = 0.5; pm.radial_segments = 6; pm.rings = 3
-	var pmat := StandardMaterial3D.new(); pmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; pmat.albedo_color = Color(1.0, 0.65, 0.3, 0.55); pmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	pm.material = pmat; pen.mesh = pm
-	var gr := Gradient.new(); gr.colors = PackedColorArray([Color(1.0, 0.8, 0.4, 0.9), Color(1.0, 0.4, 0.1, 0.5), Color(0.3, 0.2, 0.2, 0.0)]); gr.offsets = PackedFloat32Array([0.0, 0.4, 1.0])
-	pen.color_ramp = gr; add_child(pen)
-
-func _techo(tipo: String) -> void:
-	var q := MeshInstance3D.new(); var pl := PlaneMesh.new(); pl.size = Vector2(SimOrigen.ANCHO * 2.0, SimOrigen.PROF * 2.0); q.mesh = pl
-	var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.albedo_color = Color(1.0, 0.95, 0.5, 0.35) if tipo == "poza_de_marea" else Color(0.8, 0.92, 1.0, 0.6)
-	q.material_override = m; q.position = Vector3(SimOrigen.ANCHO * 0.5, SimOrigen.ALTO + 0.5, SimOrigen.PROF * 0.5); add_child(q); luz_uv = q
-
-func _gotas() -> void:
-	var rng := RandomNumberGenerator.new(); rng.seed = Partida.semilla + 77
-	for i in 55:
-		var mi := MeshInstance3D.new(); var s := SphereMesh.new(); var r := rng.randf_range(2.0, 7.0); s.radius = r; s.height = r * 2.0; s.radial_segments = 16; s.rings = 8; mi.mesh = s
-		var m := StandardMaterial3D.new(); m.albedo_color = Color(1.0, 0.8, 0.5, 0.12); m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.emission_enabled = true; m.emission = Color(0.9, 0.5, 0.2) * 0.25
-		mi.material_override = m; mi.position = Vector3(rng.randf() * SimOrigen.ANCHO, rng.randf() * SimOrigen.ALTO, rng.randf() * SimOrigen.PROF); add_child(mi)
-	rayo_luz = OmniLight3D.new(); rayo_luz.light_color = Color(1, 0.95, 0.8); rayo_luz.omni_range = 70.0; rayo_luz.light_energy = 0.0; add_child(rayo_luz)
-	rayo_malla = MeshInstance3D.new(); var cm := CylinderMesh.new(); cm.top_radius = 0.35; cm.bottom_radius = 0.35; cm.height = 400.0; rayo_malla.mesh = cm
-	var mm := StandardMaterial3D.new(); mm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mm.albedo_color = Color(1, 1, 0.9); rayo_malla.material_override = mm; rayo_malla.visible = false; add_child(rayo_malla)
 
 var nieve: CPUParticles3D
 func _nieve_marina() -> void:
@@ -164,7 +115,7 @@ func _crear_moleculas() -> void:
 	(mallas[1] as PrismMesh).size = Vector3(0.7, 0.8, 0.5)
 	(mallas[2] as TorusMesh).inner_radius = 0.2; (mallas[2] as TorusMesh).outer_radius = 0.4
 	for k in 3:
-		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = mallas[k]; mm.instance_count = SimOrigen.N_MOLECULAS / 3
+		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = mallas[k]; mm.instance_count = SimCelula.N_MOLECULAS / 3
 		var mat := StandardMaterial3D.new(); mat.albedo_color = COL_MOL[k]; mat.emission_enabled = true; mat.emission = COL_MOL[k]; mat.emission_energy_multiplier = 1.1; mat.roughness = 0.4
 		(mallas[k] as Mesh).material = mat
 		var mi := MultiMeshInstance3D.new(); mi.multimesh = mm; add_child(mi); multi.append(mi)
@@ -178,6 +129,7 @@ func _crear_ui() -> void:
 	var vb := VBoxContainer.new(); vb.add_theme_constant_override("separation", 2); tarjeta.add_child(vb)
 	l_lugar = TemaHud.etiqueta("", 15, TemaHud.TENUE); vb.add_child(l_lugar)
 	l_obj = TemaHud.etiqueta("", 20); vb.add_child(l_obj)
+	l_escala = TemaHud.etiqueta("", 12, TemaHud.TENUE); vb.add_child(l_escala)
 	# esquina superior derecha: ADN y ecos
 	var der := TemaHud.panel(0.5); der.set_anchors_preset(Control.PRESET_TOP_RIGHT); der.offset_left = -190; der.offset_right = -16; der.offset_top = 14; cl.add_child(der)
 	var vd := VBoxContainer.new(); der.add_child(vd)
@@ -198,7 +150,7 @@ func _crear_ui() -> void:
 	for k in 3:
 		var c := VBoxContainer.new(); c.add_theme_constant_override("separation", 2); fq.add_child(c)
 		var l := TemaHud.etiqueta(nombres[k], 13, COL_MOL[k]); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(l)
-		var b := TemaHud.barra(COL_MOL[k], 140, 8, float(SimOrigen.NECESARIAS)); c.add_child(b); barras.append(b); l_cargas.append(l)
+		var b := TemaHud.barra(COL_MOL[k], 140, 8, float(SimCelula.NECESARIAS)); c.add_child(b); barras.append(b); l_cargas.append(l)
 	# aviso
 	l_aviso = TemaHud.etiqueta("", 24); l_aviso.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	l_aviso.offset_left = -500; l_aviso.offset_right = 500; l_aviso.offset_top = -200; l_aviso.offset_bottom = -120
@@ -332,7 +284,13 @@ func _process(delta: float) -> void:
 	_eventos(fase_antes)
 	_actualizar_visual(delta, base)
 	_actualizar_ui()
+	t_guardado += delta; Partida.segundos_jugados += delta
+	if t_guardado > 20.0 and not captura: t_guardado = 0.0; _guardar()
 	if captura: _capturar()
+
+func _guardar() -> void:
+	Partida.pulsos = sim.pulsos_sentidos; Partida.mejoras = sim.mejoras.duplicate(); Partida.adn = sim.adn; Partida.macro = sim.macro
+	Partida.guardar()
 
 func _eventos(fase_antes: String) -> void:
 	for c in sim.comidas: criatura.ingerir(c["pos"], COL_MOL[int(c["tipo"])])
@@ -348,7 +306,8 @@ func _eventos(fase_antes: String) -> void:
 		b_accion.text = "Dividir"; b_accion.visible = true
 		_aviso("La química está completa. Ya puedes dividirte.", 5.0)
 	if sim.fase == "completo" and not guardado_fin:
-		guardado_fin = true; Partida.etapa = "origen_completo"; Partida.pulsos = sim.pulsos_sentidos; Partida.guardar()
+		guardado_fin = true; if not "protocelula" in Partida.completadas: Partida.completadas.append("protocelula")
+		_guardar()
 		panel_fin.visible = true
 
 func _actualizar_visual(delta: float, base: Basis) -> void:
@@ -366,12 +325,13 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 		h.global_position = (sim.hijas[i] as Vector3) if false else sim.pos + off + Vector3(0, 0, 0)
 		h.global_transform.basis = Basis.looking_at(direccion_nado.rotated(Vector3.UP, 0.4 * (1 if i == 0 else -1)), Vector3.UP).scaled(Vector3.ONE * 0.85)
 	var cuenta := [0, 0, 0]
-	for mo in sim.moleculas:
-		var k: int = mo["tipo"]; var mm: MultiMesh = (multi[k] as MultiMeshInstance3D).multimesh
+	for i in sim.moleculas.size():
+		var k: int = sim.moleculas[i]["tipo"]; var mm: MultiMesh = (multi[k] as MultiMeshInstance3D).multimesh
 		var j: int = cuenta[k]; cuenta[k] += 1
 		if j >= mm.instance_count: continue
 		var b := Basis.from_euler(Vector3(t * 0.7 + j, t * 0.5 + j * 2.0, 0.0))
-		mm.set_instance_transform(j, Transform3D(b, mo["pos"]))
+		if not sim.activa(i): b = b.scaled(Vector3.ZERO)
+		mm.set_instance_transform(j, Transform3D(b, sim.molecula_visual(i)))
 	# cámara en tercera persona con suavizado
 	var objetivo := sim.pos + base.z * dist_cam + Vector3(0, 0.45, 0)
 	camara.global_position = camara.global_position.lerp(objetivo, clampf(delta * 6.0, 0.0, 1.0))
@@ -384,27 +344,20 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 		onda.global_position = sim.origen_pulso; onda.scale = Vector3.ONE * maxf(sim.radio_pulso, 0.1)
 		(onda.material_override as ShaderMaterial).set_shader_parameter("alfa", clampf(1.0 - sim.radio_pulso / 350.0, 0.0, 1.0) * 0.8)
 	else: onda.visible = false
-	# entorno vivo
-	if luz_vent: luz_vent.light_energy = 2.4 + 0.5 * sin(t * 3.0)
-	if luz_uv and entorno["tipo"] == "poza_de_marea": (luz_uv.material_override as StandardMaterial3D).albedo_color.a = 0.15 + 0.3 * (0.5 + 0.5 * sin(t * 0.35))
-	if rayo_luz:
-		rayo_luz.light_energy = 0.0; rayo_malla.visible = false
-		for r in sim.rayos:
-			if r["t"] > 0.25 and r["t"] < 0.9:
-				rayo_luz.global_position = r["pos"]; rayo_luz.light_energy = 6.0 * (1.0 - (r["t"] - 0.25) / 0.65)
-				rayo_malla.global_position = (r["pos"] as Vector3) + Vector3(0, 200, 0); rayo_malla.visible = true
+	decorado.actualizar(sim, t)
 
 func _actualizar_ui() -> void:
 	l_lugar.text = "%s  ·  %s" % [entorno["titulo"], planeta["nombre"]]
 	match sim.fase:
 		"quimica": l_obj.text = "Reúne la química de la vida"
 		"lista": l_obj.text = "Divídete"
-		"dividida": l_obj.text = "Sobrevive y siente los pulsos (%d/%d)" % [sim.pulsos_sentidos, SimOrigen.PULSOS_META]
+		"dividida": l_obj.text = "Sobrevive y siente los pulsos (%d/%d)" % [sim.pulsos_sentidos, SimCelula.PULSOS_META]
 		_: l_obj.text = "Hay vida"
 	b_membrana.value = sim.membrana
+	l_escala.text = sim.texto_escala() + (" · calor %d%%" % int(sim.mundo.calor(sim.macro) * 100.0) if sim.mundo.tiene_fuente() else "")
 	for k in 3: (barras[k] as ProgressBar).value = sim.carga[k]
 	l_adn.text = "ADN %d" % sim.adn
-	l_ecos.text = "Pulsos %d/%d" % [sim.pulsos_sentidos, SimOrigen.PULSOS_META]
+	l_ecos.text = "Pulsos %d/%d" % [sim.pulsos_sentidos, SimCelula.PULSOS_META]
 	if sim.fase in ["dividida", "completo"]:
 		b_accion.text = "Evolucionar"; b_accion.visible = true
 	flecha.visible = sim.tiene("mecanorreceptor") and sim.radio_pulso >= 0.0
@@ -419,10 +372,14 @@ func _auto() -> Vector3:
 		for pn in Genoma.PARTES.keys():
 			if sim.puede_evolucionar(pn): _evolucionar(pn); break
 	var mejor := Vector3.ZERO; var dm := 1e9
-	for mo in sim.moleculas:
-		if sim.fase == "quimica" and sim.carga[mo["tipo"]] >= SimOrigen.NECESARIAS: continue
-		var d: float = ((mo["pos"] as Vector3) - sim.pos).length() + 40.0 * sim.peligro_en(mo["pos"])
-		if d < dm: dm = d; mejor = mo["pos"]
+	if sim.mundo.tiene_fuente() and sim.mundo.distancia_fuente(sim.macro) < float(sim.mundo.h["r_peligro"]) * 2.6:
+		mejor = (sim.macro - sim.mundo.fuente()).normalized() * 50.0 + sim.pos; dm = 0.0
+	for i in sim.moleculas.size():
+		if dm == 0.0: break
+		var mo: Dictionary = sim.moleculas[i]
+		if not sim.activa(i) or (sim.fase == "quimica" and sim.carga[mo["tipo"]] >= SimCelula.NECESARIAS): continue
+		var d: float = MundoMicro.delta(mo["pos"], sim.pos).length()
+		if d < dm: dm = d; mejor = sim.molecula_visual(i)
 	if panel_fin.visible: panel_fin.visible = false
 	if t >= 45.0: dist_cam = 5.2
 	panel_evo.visible = t >= 69.0 and t < 72.0

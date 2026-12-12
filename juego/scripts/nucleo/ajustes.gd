@@ -7,6 +7,7 @@ const RUTA := "user://ajustes.json"
 static var calidad := "auto"       # auto | baja | media | alta
 static var musica := 0.8
 static var efectos := 0.9
+static var mostrar_fps := false
 static var cargado := false
 
 static func cargar() -> void:
@@ -19,11 +20,12 @@ static func cargar() -> void:
 	if str(d.get("calidad", "auto")) in ["auto", "baja", "media", "alta"]: calidad = str(d["calidad"])
 	musica = clampf(float(d.get("musica", 0.8)), 0.0, 1.0)
 	efectos = clampf(float(d.get("efectos", 0.9)), 0.0, 1.0)
+	mostrar_fps = bool(d.get("mostrar_fps", false))
 
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f == null: return
-	f.store_string(JSON.stringify({"calidad": calidad, "musica": musica, "efectos": efectos}))
+	f.store_string(JSON.stringify({"calidad": calidad, "musica": musica, "efectos": efectos, "mostrar_fps": mostrar_fps}))
 
 ## Nivel efectivo: 0 baja, 1 media, 2 alta.
 static func nivel() -> int:

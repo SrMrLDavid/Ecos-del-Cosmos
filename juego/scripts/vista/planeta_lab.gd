@@ -32,6 +32,7 @@ func _ready() -> void:
 	_reunir()
 	_crear_ui()
 	_siguiente()
+	add_child(Pausa.new())
 
 func _reunir() -> void:
 	var vistas := {}

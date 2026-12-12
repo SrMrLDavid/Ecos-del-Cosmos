@@ -75,6 +75,8 @@ func _ready() -> void:
 	_mostrar_fase(0)
 
 # ------------------------------------------------------------------ construcción
+	add_child(Pausa.new())
+
 func _crear_ambiente() -> void:
 	env = Environment.new()
 	env.background_mode = Environment.BG_COLOR

@@ -39,3 +39,10 @@ Las etapas y el planeta se pueden intercambiar de orden si prefieres ver primero
 
 ## Qué pasó con "saltar a la superficie"
 Se quitó. Al completar la química el juego dice que tu linaje continúa y te deja seguir nadando; la superficie solo llegará al final (etapa 6). El mundo de la célula se aplanó (ahora ~64 unidades de alto en vez de 140) para que no se sienta como de la superficie al fondo; la solución completa es el H2.
+
+
+---
+## Estado tras la entrada 012 (reconstrucción de cimientos)
+- **H1 hecho**: nueva estructura de carpetas, pausa en célula/cinemática/laboratorio, guardado v2, Escala, Etapas.
+- **H2 hecho en simulación y pruebas**: mundo celular periódico sin paredes, mapa macro con corrientes y gradientes, 5 hábitats. Sin probar en el teléfono.
+- **Siguiente**: H3 (procariota). Antes, validar 012 en el Moto g54.

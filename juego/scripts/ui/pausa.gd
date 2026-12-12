@@ -8,6 +8,7 @@ signal reanudado
 var panel: PanelContainer
 var boton_pausa: Button
 var l_calidad: Label
+var l_fps: Label
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -36,7 +37,11 @@ func _ready() -> void:
 		Ajustes.guardar(); Partida.guardar(); get_tree().paused = false
 		Cargador.ir_a("res://escenas/menu.tscn", false))
 	v.add_child(bm)
+	var bf := CheckButton.new(); bf.text = "Mostrar rendimiento (FPS y memoria)"; bf.button_pressed = Ajustes.mostrar_fps
+	bf.add_theme_font_size_override("font_size", 18)
+	bf.toggled.connect(func(on: bool): Ajustes.mostrar_fps = on; Ajustes.guardar()); v.add_child(bf)
 	panel.visible = false; add_child(panel); _refrescar()
+	l_fps = TemaHud.etiqueta("", 14, Color(0.7, 1.0, 0.7)); l_fps.position = Vector2(16, 110); l_fps.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(l_fps)
 
 func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:
 	var f := HBoxContainer.new(); f.add_theme_constant_override("separation", 14)
@@ -48,6 +53,13 @@ func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:
 func _refrescar() -> void:
 	var n := ["Baja", "Media", "Alta"]
 	l_calidad.text = "Calidad: %s (en uso: %s). El cambio completo se aplica al reentrar a la escena." % [Ajustes.calidad, n[Ajustes.nivel()]]
+
+func _process(_d: float) -> void:
+	l_fps.visible = Ajustes.mostrar_fps
+	if l_fps.visible:
+		l_fps.text = "%d FPS · %.1f ms · memoria %.0f MB · objetos %d · llamadas de dibujo %d" % [Engine.get_frames_per_second(),
+			1000.0 / maxf(Engine.get_frames_per_second(), 1.0), OS.get_static_memory_usage() / 1048576.0,
+			int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))]
 
 func alternar() -> void:
 	var p := not get_tree().paused
