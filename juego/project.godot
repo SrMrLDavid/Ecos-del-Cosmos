@@ -9,7 +9,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Cargador="*res://scripts/sistema/cargador.gd"
+Cargador="*res://scripts/nucleo/cargador.gd"
 
 [display]
 
