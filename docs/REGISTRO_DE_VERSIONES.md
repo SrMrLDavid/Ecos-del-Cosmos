@@ -46,7 +46,7 @@ Detalle completo en `archivo/GENESIS/documentos/`. Resumen de lo que se conserva
 ## ORIGIN (3.ª generación)
 
 ### ORIGIN 001 — PROTOTYPE — en curso (NO terminada)
-Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`. Planes de las siguientes versiones: `docs/HOJA_DE_RUTA.md`.
+Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`. Diseño de la etapa: `DISENO_PROTOCELULA.md`; de la continuidad de escalas: `DISENO_CONTINUIDAD_ESCALAS.md`; de calidad y rendimiento: `CALIDAD_VISUAL_Y_RENDIMIENTO.md`. Siguientes versiones: `docs/HOJA_DE_RUTA.md`.
 
 | Entrada | Estado | Reutiliza |
 |---|---|---|

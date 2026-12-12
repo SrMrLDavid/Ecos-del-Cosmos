@@ -13,3 +13,20 @@ Cada versión es un paquete grande, con objetivo propio y sus entradas. Se detal
 | **ORIGIN 007+** | Pulido, compatibilidad y plataformas | Rendimiento, accesibilidad, equilibrio; línea paralela del port a Roblox con el núcleo portable | BETA → RC → RELEASE |
 
 Principios que atraviesan todas: rendimiento decidido en cada entrada; ciencia real con concesiones declaradas; un solo juego en 3D; los repositorios estudiados se integran solo con licencia verificada y prueba en el teléfono.
+
+## La visión completa y cómo la recorre cada versión
+Recorrido del juego: **origen del universo → galaxias → sistemas → planeta → condiciones de la vida → evolución por etapas**. Cada etapa debe cambiar *lo que el jugador puede hacer*, no solo el modelo ni el tamaño.
+
+| Etapa | Qué cambia en el juego (verbos nuevos) | Se juega en |
+|---|---|---|
+| Origen del universo y galaxias | Cinemática/descenso con galaxia y estructura reales, no jugable | 002 (descenso) y 006 (cinemática completa) |
+| Sistema y planeta | Ver la formación del planeta por acreción y colisiones; las condiciones determinan el hábitat | 002 |
+| 1 Protocélula | Absorber, gestionar energía, dividirse, elegir descendiente, adaptarse, sentir el Eco | **001** |
+| 2 Procariota | Competir con otros por nutrientes, quimiotaxis, intercambio genético, biopelículas, resistir a rivales | 003 |
+| 3 Eucariota | Fagocitosis real, orgánulos como decisiones (endosimbiosis), ciclo celular, tamaño | 003 |
+| 4 Colonia multicelular | Cooperar y especializar células, coordinar un cuerpo, división de tareas | 004 |
+| 5 Animal pequeño | Sistema nervioso, sentidos, depredación y huida, comportamiento, ecosistema | 004 |
+| 6 Criatura | Anatomía y editor de partes, pez / artrópodo / molusco, comunicación, salida a tierra, entorno de superficie | 005 |
+| Historia y mundo vivo | El Eco resuelto, cinemáticas finales, música profesional | 006 |
+
+Cada versión nueva conserva el núcleo de ORIGIN 001 (escala, etapas, datos, guardado, audio, cámara de escala, calidad). Lo que se añade son sistemas de juego y contenido, no cimientos.

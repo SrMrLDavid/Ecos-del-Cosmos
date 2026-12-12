@@ -11,6 +11,11 @@ Lo que **no** entra (va en versiones posteriores, ver `HOJA_DE_RUTA.md`): formac
 
 **Regla anti-provisional:** si una etapa futura necesitará un sistema, ORIGIN 001 deja su *estructura* (interfaces, datos, ganchos) aunque su *contenido* llegue después. Ejemplo: el mundo celular admite desde ya N organismos (jugador, hijas, rivales inertes de prueba) para que la etapa procariota no obligue a reescribirlo.
 
+## 1b. Documentos de diseño que definen el contenido (leer junto con este plan)
+- `DISENO_PROTOCELULA.md` — qué es y cómo funciona cada sistema de la etapa (alimentación, energía, locomoción, división y linaje, partes, evolución, Eco, los 5 hábitats, cierre de etapa).
+- `DISENO_CONTINUIDAD_ESCALAS.md` — cadena de datos semilla → estrella → planeta → sitio → hábitat → célula y el descenso de siete niveles.
+- `CALIDAD_VISUAL_Y_RENDIMIENTO.md` — pilares visuales, técnicas, presupuestos y política de degradación.
+
 ## 2. Sistemas que debe contener (y quién los construye)
 | Sistema | Qué debe poder hacer al cierre | Entrada |
 |---|---|---|
@@ -36,14 +41,14 @@ Una entrada está **terminada** cuando: (a) está implementada; (b) tiene prueba
 | 001 | Recuperación y respaldo ✔ | — | Respaldos + inventario + registro | `INVENTARIO_RECURSOS.md` |
 | 002 | Arquitectura, convenciones y datos | 001 | Reglas escritas y **comprobadas por una prueba** (la simulación no toca nodos; ningún script lee archivos directo); `Datos` carga y valida JSON con error claro; los hábitats y partes del genoma salen de JSON | `Datos.get(catalogo, id)` |
 | 003 | Núcleo | 002 | `Escala`/`Etapas` usados por toda escena; bus de eventos y registro con rastro de las últimas acciones (para diagnosticar cierres); pruebas de límites | `Eventos`, `Registro`, `Escala`, `Etapas` |
-| 004 | Plataforma | 003 | Una sola capa de entrada (acciones), controles táctiles reutilizables, UI que escala por pantalla y DPI, perfiles de calidad como datos, degradación automática si el FPS cae sostenido | `Entrada`, `Calidad` |
+| 004 | Plataforma | 003 | Una sola capa de entrada (acciones), controles táctiles reutilizables, UI que escala por pantalla y DPI, perfiles de calidad como datos, degradación automática por la política de `CALIDAD_VISUAL_Y_RENDIMIENTO.md` (incluye comprobar escala de resolución dinámica y pre-calentamiento de shaders), **escenas de prueba de cada efecto de Compatibility con medición en PC y teléfono** | `Entrada`, `Calidad` |
 | 005 | Persistencia | 003 | 3 ranuras, autoguardado, copia de respaldo, prueba de corte a medio escribir, exportar/importar, migración vN | `Partidas` (ranuras) |
 | 006 | Navegación y menús | 004, 005 | Todo menú alcanzable y con salida (incluido el botón atrás de Android); "Continuar" reanuda en la etapa guardada; pausa en toda escena jugable | `Pantallas` (pila de pantallas) |
 | 007 | Audio | 003, 004 | Buses; sintetizador desacoplado del host; ambiente distinto por hábitat; efectos de membrana, comer, pulso, evolución; ajustes de volumen reales; **tu revisión auditiva** (yo no oigo) | `Sonido.ambiente(h)`, `Sonido.efecto(id)` |
 | 008 | Narrativa y cinemáticas | 003, 007 | Una cinemática se define como datos (planos, textos, audio, duración); se puede saltar; guion del prólogo y del puente; **historia v1** escrita (fluida, no técnica) | `Cinematicas.reproducir(id)` |
-| 009 | Escalas y transiciones | 003, 008 | Zoom continuo cosmos → célula con el planeta de la partida, sin pantallas de carga a mitad, con presupuesto de memoria; cada nivel descarga lo que ya no se ve | `CamaraEscala` |
-| 010 | Mundo celular | 002, 003, 007 | 5 hábitats desde datos, microhábitats distintos dentro de cada uno, corrientes y gradientes validados por el bot de prueba, N organismos soportados, hooks de audio | `MundoMicro`, `SimCelula` (API estable) |
-| 011 | Célula y etapa | 010, 007 | Locomoción por mecanismo (deriva/ameboide/cilios/flagelo), comer con dieta, división, evolución, fin de etapa con puente; HUD sobre `Entrada` y `Calidad` | `Etapa.protocelula` |
+| 009 | Escalas y transiciones | 003, 008 | Registro `Sitio` y cadena de datos; selector de mundos de inicio que alcanza **los 5 hábitats** con **atmósfera primordial**; consulta de terreno para elegir el sitio; **descenso de 7 niveles** continuo (ver `DISENO_CONTINUIDAD_ESCALAS.md`) sin pantallas de carga ni cortes; solo 2 niveles en memoria a la vez | `Sitio`, `CamaraEscala` |
+| 010 | Mundo celular | 002, 003, 007, 009 | Los 5 hábitats desde datos **con su mecánica propia** (anillo de energía, ciclo húmedo-seco, metabolismo lento, mareas y día/noche, lluvia de moléculas); vector de estreses (térmico, osmótico, UV, desecación) y energía con sus fuentes; microhábitats distintos dentro de cada uno; los parámetros del hábitat salen del `Sitio`; N organismos soportados; ganchos de audio; presupuesto visual cumplido | `MundoMicro`, `SimCelula` (API estable) |
+| 011 | Célula y etapa | 010, 007 | Todo lo de `DISENO_PROTOCELULA.md`: 5 mecanismos de locomoción con coste de energía, dieta por partes (osmotrofia, fagocitosis con vacuola, fototrofia, quimiolitotrofia), 10 partes con contrapartidas, presiones y oferta de 3 adaptaciones por división, división con hija que tiene comportamiento y variación heredable, elección de descendiente, lisis con linaje, sintonía del Eco, cierre de etapa y puente; HUD sobre `Entrada` y `Calidad` | `Etapa.protocelula` |
 | 012 | Integración y pruebas | todas | Un **bot de punta a punta** juega menú → nueva partida → intro → etapa → guardar → continuar en headless; suite completa en 0 fallos; sesión larga simulada sin fugas de memoria | `pruebas/flujo_completo` |
 | 013 | Validación y cierre | 012 | Lista de verificación del apartado 5 pasada en PC y Moto g54; correcciones; build final; registro cerrado | Versión ORIGIN 001 |
 
@@ -85,6 +90,10 @@ Si una entrada revela un problema, se corrige dentro de la versión; no se abre 
 6. Opciones: calidad, volúmenes y controles se guardan y se aplican.
 7. Audio presente en menú, hábitat, efectos y cinemática; tu revisión: nada saturado ni molesto.
 8. Archivo de guardado dañado a propósito: el juego se recupera sin cerrarse.
+9. **Los 5 hábitats** son alcanzables por semilla y cada uno se juega distinto (cada uno con su mecánica propia, no solo otro color).
+10. El descenso termina en el **mismo punto del planeta** que se marcó al entrar en órbita, con la luz de la estrella de la partida.
+11. En la etapa: dividirse, ver a la hija actuar, cambiarse a ella, recibir 3 adaptaciones según lo que sufriste, y cerrar la etapa con 3 pulsos de sintonía.
+12. Dos partidas en el mismo hábitat con semillas distintas evolucionan de forma distinta si se juegan distinto.
 
 **Estabilidad:** 3 sesiones seguidas de 20 min en el teléfono sin cierres; sin crecimiento de memoria sostenido (comparando al min 5 y al 20).
 
@@ -104,3 +113,20 @@ Los números reales se anotarán en el registro; si no se alcanzan, se baja el c
 - **Separé** "mundo celular" de "célula y etapa" (010/011) y exigí N organismos desde ya.
 - **Agrupé** guardado y configuración con migración y recuperación; el menú pasó a depender de ellos.
 - El objetivo ya no es "cimientos"; es un tramo jugable integrado con arquitectura definitiva.
+
+## 7. Qué queda completamente implementado y qué solo queda preparado
+| Sistema | Completo en ORIGIN 001 | Solo estructura preparada (contenido en versiones posteriores) |
+|---|---|---|
+| Generación del mundo | Cadena semilla → estrella → planeta → sitio → hábitat; `Sitio`; 5 hábitats alcanzables | Planeta de la simulación de acreción y colisiones (002); más tipos de sitio |
+| Planeta | Aspecto procedural con calidad por nivel, atmósfera primordial, consulta de terreno | Detalle por distancia (LOD), clima dinámico, el planeta que cambia con la vida (002+) |
+| Cámara de escala | 7 niveles, transición continua, memoria limitada | Galaxia y sistema a escala y movimiento reales (002) |
+| Etapa Protocélula | Todo `DISENO_PROTOCELULA.md` | — |
+| Organismos | Jugador e hijas con comportamiento simple, estructura para N organismos | Rivales con IA, población grande y ecosistema (003) |
+| Genoma y partes | 10 partes con contrapartidas, herencia con variación | Editor libre de partes y anatomía compleja (005) |
+| Locomoción | 5 mecanismos | Natación con aletas, locomoción terrestre (004-005) |
+| Escala | Protocélula, y los niveles posteriores ya definidos como datos | Jugar niveles posteriores |
+| Audio | Sintetizador, ambientes por hábitat, efectos, volúmenes | Música adaptativa compleja y profesional (006) |
+| Narrativa | Sistema de cinemáticas por datos, prólogo, puente, historia v1 | Cinemáticas largas y la historia completa (006) |
+| Guardado | Ranuras, migración, recuperación, linaje y posición | Datos de etapas posteriores (se añaden como campos nuevos) |
+| Rendimiento | Presupuestos, degradación, pruebas en dispositivos | Optimización de contenido de versiones futuras |
+| Roblox | Núcleo sin dibujo y datos en JSON (portables) | El port en sí |
