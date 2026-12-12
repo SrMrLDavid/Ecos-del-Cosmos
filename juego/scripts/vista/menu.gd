@@ -2,7 +2,7 @@ extends Node3D
 ## Menú principal: escena viva (la célula nada entre partículas y burbujas de luz), logo con brillo,
 ## botones de vidrio con icono, tarjeta de novedades y opciones de calidad y volumen.
 
-const NOVEDADES := "Entrada 012\\nMundo celular sin paredes: corrientes, gradientes y escala real. Menú de pausa con contador de rendimiento."
+const NOVEDADES := "ORIGIN 001 (PROTOTYPE)\\nNueva generación: mundo celular sin paredes, corrientes y escala real, pausa con contador de rendimiento."
 const SOMBRA_LOGO := """
 shader_type canvas_item;
 uniform float alto = 100.0;
@@ -163,7 +163,7 @@ func _crear_ui() -> void:
 	var vt := VBoxContainer.new(); tarjeta.add_child(vt)
 	var etiqueta_nuevo := TemaHud.etiqueta("NOVEDADES", 13, Color(1.0, 0.85, 0.4)); etiqueta_nuevo.add_theme_font_override("font", TemaHud.fuente()); vt.add_child(etiqueta_nuevo)
 	var ln := TemaHud.etiqueta(NOVEDADES.replace("\\n", "\n"), 15); ln.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; ln.custom_minimum_size = Vector2(320, 0); vt.add_child(ln)
-	var v := TemaHud.etiqueta("Ecos del Cosmos · versión de pruebas", 13, TemaHud.TENUE); v.set_anchors_preset(Control.PRESET_BOTTOM_LEFT); v.offset_left = 16; v.offset_top = -34; v.offset_bottom = -8; ancla.add_child(v)
+	var v := TemaHud.etiqueta("Ecos del Cosmos · " + Version.texto(), 13, TemaHud.TENUE); v.set_anchors_preset(Control.PRESET_BOTTOM_LEFT); v.offset_left = 16; v.offset_top = -34; v.offset_bottom = -8; ancla.add_child(v)
 	_crear_opciones(ancla); _crear_confirmacion(ancla)
 
 func _etiqueta_logo(texto: String, tam: int, contorno: bool, padre: Control, sh: Shader = null, alto: float = 100.0) -> Label:

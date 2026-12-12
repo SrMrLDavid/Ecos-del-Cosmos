@@ -22,6 +22,7 @@ func _ready() -> void:
 	panel.offset_left = -310; panel.offset_right = 310; panel.offset_top = -215; panel.offset_bottom = 215
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 12); panel.add_child(v)
 	var t := TemaHud.etiqueta("En pausa", 32, TemaHud.ACENTO); t.add_theme_font_override("font", TemaHud.fuente()); v.add_child(t)
+	v.add_child(TemaHud.etiqueta(Version.texto(), 12, TemaHud.TENUE))
 	var br := TemaHud.boton("Reanudar", 24); br.pressed.connect(alternar); v.add_child(br)
 	l_calidad = TemaHud.etiqueta("", 16, TemaHud.TENUE); v.add_child(l_calidad)
 	var bq := TemaHud.boton("Cambiar calidad gráfica", 18)

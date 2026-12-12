@@ -6,7 +6,7 @@ Este repositorio es independiente del proyecto universitario CISPPH.
 
 ## Estado
 
-Reiniciado desde cero. Entrada 001: universo procedural y cinemática de inicio (el Eco). Ver `PROGRESO.md`.
+**ORIGIN 001 · PROTOTYPE** (tercera generación; GENESIS → EON → ORIGIN). Ver `docs/REGISTRO_DE_VERSIONES.md` y `docs/ORIGIN_001.md`.
 
 ## Carpetas
 
@@ -14,7 +14,7 @@ Reiniciado desde cero. Entrada 001: universo procedural y cinemática de inicio 
 |---|---|
 | `juego/` | Proyecto nuevo de Godot. Se abre desde `juego/project.godot`. |
 | `docs/` | Concepto completo, diseño del origen (el Eco) y capturas. |
-| `archivo/` | Material anterior: proyecto Ecos Entrada 023, registro maestro 001-023 y scripts de referencia de CISPPH. |
+| `archivo/` | Respaldos de GENESIS y EON (ver `archivo/README.md`). |
 
 ## Cómo probar
 
