@@ -9,7 +9,7 @@
 ## Entradas
 
 ### 001 — Recuperación y respaldo de recursos  ✔
-- Respaldos independientes de GENESIS (`archivo/GENESIS/`, con huellas SHA-256) y EON (etiqueta `EON-012` + rama `eon-respaldo`).
+- Respaldos independientes de GENESIS (`archivo/GENESIS/`, con huellas SHA-256) y EON (rama `eon-respaldo` (commit 5f9839d)).
 - Inventario con veredicto (conservar / adaptar / reescribir / descartar), licencias y estado de prueba: `docs/INVENTARIO_RECURSOS.md`.
 - Versión visible en el juego (`Version`) y registro de versiones.
 - *Verificación:* pruebas EON siguen en 0 fallos; el juego arranca con la nueva identidad.

@@ -20,7 +20,7 @@ Se declarará cuando se cumpla todo esto, comprobado:
 | Generación | Dónde está | Contenido |
 |---|---|---|
 | GENESIS | `archivo/GENESIS/` (+ SHA256.txt) | Proyecto de la Entrada 023 completo, entregas 009, 010 y 023 en ZIP, prototipo temprano de octubre, registro maestro 001-023, conceptos y bitácora |
-| EON | etiqueta de git `EON-012` y rama `eon-respaldo` (instantánea exacta del cierre) + `archivo/EON/` (piezas descartadas) | Todo el código, pruebas y documentos de EON 001-012 |
+| EON | rama de git `eon-respaldo` (instantánea exacta del cierre, commit 5f9839d; la etiqueta `EON-012` no se pudo subir a GitHub desde este entorno) + `archivo/EON/` (piezas descartadas) | Todo el código, pruebas y documentos de EON 001-012 |
 
 Pendiente de GENESIS: solo tengo los archivos hasta la Entrada 023 (las 024-025 no están en mis archivos). Si existen, pásalos y se añaden al respaldo.
 
