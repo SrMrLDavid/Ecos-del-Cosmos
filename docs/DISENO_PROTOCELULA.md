@@ -71,6 +71,22 @@ Valores iniciales; costes y efectos se leen de datos.
 Nota: las **espinas** de EON se retiran de esta etapa: sin depredadores no tienen sentido; vuelven en ORIGIN 003 cuando haya rivales.
 Cada parte activa suma un **coste de mantenimiento** de energía; el límite práctico es de 5 partes simultáneas para obligar a elegir.
 
+## 7b. Las partes cambian el funcionamiento (no son bonificaciones de menú)
+Toda parte modifica **parámetros del modelo físico y metabólico** del organismo; ninguna da un número mágico. Parámetros que el organismo expone y que las partes alteran: arrastre del cuerpo, empuje y coste de energía por mecanismo, radio y modo de absorción, tasa de absorción por tipo de molécula, capacidad de almacenamiento, tolerancia a cada estrés (térmico, osmótico, UV, desecación, frío), sensibilidad a cada gradiente, coste de mantenimiento y tasa de reparación. Ejemplo: la membrana reforzada reduce el daño térmico y osmótico (menos estrés) pero también la permeabilidad, por lo que **baja la absorción** y el crecimiento; un flagelo sube el empuje pero también el arrastre y el gasto de energía, así que en un hábitat pobre en energía puede ser una mala elección.
+
+## 7c. Variables ambientales → sistemas generales (cómo se integran los hábitats)
+Los hábitats no añaden eventos sueltos: **cambian variables que alimentan los mismos sistemas del organismo**.
+| Variable del ambiente | Sistema general al que alimenta |
+|---|---|
+| Temperatura | Tasa metabólica (más calor = más rápido hasta un límite; frío = todo más lento) y daño térmico a la membrana |
+| Salinidad (concentración) | Ósmosis: la célula gana o pierde agua → volumen e integridad; tensión osmótica |
+| Corriente | Posición en el mapa y gasto de energía para mantener rumbo |
+| Luz y UV | Energía (con fotopigmento) y daño UV |
+| Nutrientes y energía química disponibles | Absorción, síntesis, crecimiento |
+| Nivel de agua (ciclos de secado) | Concentración de todo lo anterior y desecación |
+| Rayos | Pulsos de moléculas y de energía, daño directo local |
+Así, un ciclo de marea cambia a la vez corriente, salinidad y luz, y el efecto sobre el jugador surge de cómo su cuerpo (partes) responde a cada una.
+
 ## 8. Cómo se produce la evolución (qué la condiciona)
 - El juego acumula **presiones**: tiempo bajo calor, UV, estrés osmótico, escasez, corriente, aglomeración, frío.
 - En cada división se ofrecen **3 adaptaciones**: 2 relacionadas con tus presiones más altas + 1 azarosa que aún no tengas. Comprar una cuesta ADN.
@@ -98,3 +114,16 @@ Se cierra cuando se cumple todo: **≥1 división con linaje vivo ≥ 2**, **≥
 
 ## 12. Qué falta construir (resumen honesto)
 Energía y sus fuentes; estreses separados y su mecánica por hábitat; ciclos (húmedo-seco, mareas, día/noche, rayos); seudópodos, pili, run & tumble; quimiorreceptor, membrana reforzada, vacuola; fagocitosis con vacuola; presiones y oferta de adaptaciones; hijas con comportamiento, herencia y selección; lisis con linaje; sintonía ligada a la división; puente narrativo. Lo ya construido en EON cubre: física base, tres bloques, pulsos, peligros genéricos por hábitat, boca visual, deformación blanda.
+
+## 13. Base científica: lo establecido y lo hipotético
+| Afirmación del diseño | Estado |
+|---|---|
+| Las primeras células fueron acuáticas y heterótrofas o quimiolitótrofas; el flagelo, los cilios y las prolongaciones ameboides son mecanismos de locomoción reales | Establecido (con la locomoción de la vida temprana inferida) |
+| A escala microscópica el agua frena el movimiento casi sin inercia (número de Reynolds bajo) | Establecido; el deslizamiento corto del juego es una concesión |
+| Los ciclos húmedo-seco concentran y unen moléculas orgánicas | Hipótesis con apoyo experimental |
+| Las chimeneas hidrotermales alcalinas y sus gradientes de energía como cuna de la vida | Hipótesis destacada, no probada |
+| Pozas de marea, océano interior bajo hielo (tipo Europa o Encélado) como cuna | Hipótesis |
+| Gotas de aerosol en atmósfera tormentosa | Hipótesis minoritaria; en este juego es una **variante ficticia** |
+| Protocélulas que crecen, se dividen y sufren variación y selección antes de tener ADN complejo | Modelo de laboratorio y teórico, no observado en la naturaleza |
+| El Eco y sus pulsos | Ficción del juego |
+Cuando el juego simplifica o adapta (compresión del mapa, velocidades, costes de energía), la concesión queda declarada en `Escala` y en esta documentación.

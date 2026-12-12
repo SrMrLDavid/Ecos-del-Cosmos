@@ -51,7 +51,7 @@ Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`
 | Entrada | Estado | Reutiliza |
 |---|---|---|
 | 001 Recuperación y respaldo | **Hecha** | — |
-| 002 Arquitectura, convenciones y datos | Pendiente | EON 012 |
+| 002 Arquitectura, convenciones y datos | **Hecha en PC** (headless, render por software; no probada en el Moto g54): catálogos JSON `habitats`, `partes`, `escalas`, `locomocion` + `Datos` + `prueba_arquitectura`. Sin cambio de comportamiento. | EON 012 |
 | 003 Núcleo | Pendiente (Escala, Etapas, Partida existen: se validan y completan) | EON 012 |
 | 004 Plataforma (entrada, UI adaptable, calidad) | Pendiente | EON 006, 012 |
 | 005 Persistencia (ranuras, recuperación) | Pendiente | EON 012 |

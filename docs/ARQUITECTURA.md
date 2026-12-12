@@ -26,6 +26,13 @@ Reglas: la simulación (`Sim*`, `Mundo*`) nunca dibuja ni toca nodos; se prueba 
 - **Decorado**: se coloca según la posición macro (chimenea, sedimento, piedras, superficie, gotas, rayos); sus distancias están comprimidas y no a escala.
 - 5 hábitats con perfil propio (fumarola, poza termal, océano bajo hielo, poza de marea, gotas atmosféricas).
 
+## Convenciones (las hace cumplir `pruebas/prueba_arquitectura.gd`)
+1. **La simulación no dibuja ni lee entrada.** `ciencia/*`, `sim_*.gd`, `mundo_micro`, `genoma`, `escala`, `etapas`, `sdf_malla` y `version` no usan nodos, `Input`, `get_tree()`, `preload` ni archivos.
+2. **Solo `Partida`, `Ajustes` y `Datos` tocan archivos.**
+3. **Los números de diseño viven en `juego/datos/*.json`** (hábitats, partes, escalas, locomoción) y se leen con `Datos.catalogo()/obtener()`. No se copian al código. Un id inexistente devuelve `{}` y deja el motivo en `Datos.errores`.
+4. **Cada catálogo tiene esquema** en `Datos.ESQUEMAS`; `Datos.validar_todo()` debe devolver una lista vacía. Un catálogo nuevo se agrega ahí.
+5. `null` en un JSON significa «sin límite físico»; `MundoMicro.perfil()` lo convierte a ±INF.
+
 ## Guardado v2
 `version, semilla, etapa, completadas, pulsos, mejoras, adn, macro, segundos`. Escritura tmp → .bak → .json. Carga con copia de respaldo y migración v1→v2. Autoguardado cada 20 s en la etapa celular.
 

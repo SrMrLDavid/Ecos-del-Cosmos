@@ -39,7 +39,7 @@ Una entrada está **terminada** cuando: (a) está implementada; (b) tiene prueba
 | # | Entrada | Depende de | Criterio propio de "terminada" | Qué expone a las demás (contrato) |
 |---|---|---|---|---|
 | 001 | Recuperación y respaldo ✔ | — | Respaldos + inventario + registro | `INVENTARIO_RECURSOS.md` |
-| 002 | Arquitectura, convenciones y datos | 001 | Reglas escritas y **comprobadas por una prueba** (la simulación no toca nodos; ningún script lee archivos directo); `Datos` carga y valida JSON con error claro; los hábitats y partes del genoma salen de JSON | `Datos.get(catalogo, id)` |
+| 002 | Arquitectura, convenciones y datos ✔ | 001 | Reglas escritas y **comprobadas por una prueba** (la simulación no toca nodos; ningún script lee archivos directo); `Datos` carga y valida JSON con error claro; los hábitats y partes del genoma salen de JSON | `Datos.get(catalogo, id)` |
 | 003 | Núcleo | 002 | `Escala`/`Etapas` usados por toda escena; bus de eventos y registro con rastro de las últimas acciones (para diagnosticar cierres); pruebas de límites | `Eventos`, `Registro`, `Escala`, `Etapas` |
 | 004 | Plataforma | 003 | Una sola capa de entrada (acciones), controles táctiles reutilizables, UI que escala por pantalla y DPI, perfiles de calidad como datos, degradación automática por la política de `CALIDAD_VISUAL_Y_RENDIMIENTO.md` (incluye comprobar escala de resolución dinámica y pre-calentamiento de shaders), **escenas de prueba de cada efecto de Compatibility con medición en PC y teléfono** | `Entrada`, `Calidad` |
 | 005 | Persistencia | 003 | 3 ranuras, autoguardado, copia de respaldo, prueba de corte a medio escribir, exportar/importar, migración vN | `Partidas` (ranuras) |
@@ -119,7 +119,7 @@ Los números reales se anotarán en el registro; si no se alcanzan, se baja el c
 |---|---|---|
 | Generación del mundo | Cadena semilla → estrella → planeta → sitio → hábitat; `Sitio`; 5 hábitats alcanzables | Planeta de la simulación de acreción y colisiones (002); más tipos de sitio |
 | Planeta | Aspecto procedural con calidad por nivel, atmósfera primordial, consulta de terreno | Detalle por distancia (LOD), clima dinámico, el planeta que cambia con la vida (002+) |
-| Cámara de escala | 7 niveles, transición continua, memoria limitada | Galaxia y sistema a escala y movimiento reales (002) |
+| Cámara de escala | 7 niveles recorribles y ligados a la semilla (galaxia, sistema, estrella, planeta, atmósfera, sitio, hábitat), transición continua, memoria limitada | Generación y simulación avanzadas de galaxia y sistema, acreción y colisiones, LOD del planeta (002) |
 | Etapa Protocélula | Todo `DISENO_PROTOCELULA.md` | — |
 | Organismos | Jugador e hijas con comportamiento simple, estructura para N organismos | Rivales con IA, población grande y ecosistema (003) |
 | Genoma y partes | 10 partes con contrapartidas, herencia con variación | Editor libre de partes y anatomía compleja (005) |

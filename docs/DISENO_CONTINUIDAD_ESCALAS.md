@@ -64,6 +64,8 @@ No hay pantallas de carga dentro del descenso. Solo dos niveles están residente
 ## 7. Narración y texto
 La introducción lleva una voz/texto breve por nivel, definida como datos del secuenciador de cinemáticas (entrada 008), saltable en cualquier momento. La formación del planeta aparece solo como una línea de historia con los datos que ya existen (impactos y lunas); su simulación visual completa es ORIGIN 002.
 
-## 8. Qué es ORIGIN 001 y qué prepara
-- **Completo en 001:** cadena de datos y registro `Sitio`; selector de mundos de inicio con los 5 hábitats y atmósfera primordial; consulta de terreno para el sitio; los siete niveles del descenso con transición continua; el aterrizaje en el hábitat exacto.
-- **Preparado para 002:** el registro `Sitio` alimentado por la simulación de acreción; planeta con detalle por distancia; los niveles 1-2 con galaxia y sistema a escala y movimiento reales.
+## 8. Qué es ORIGIN 001 y qué queda para 002
+Distinción: **representación funcional** (se recorre y se ve, ligada a la semilla) frente a **generación y simulación avanzadas**.
+- **En ORIGIN 001, los siete niveles se recorren de verdad:** la galaxia de la partida con tu estrella resaltada (de `Universo`), el sistema con su estrella, órbitas y lunas reales de los datos, el planeta, la atmósfera, el sitio, el hábitat y el parche. Todo sale de la misma semilla y del registro `Sitio`.
+- **Completo en 001:** cadena de datos y `Sitio`; selector de mundos con los 5 hábitats y atmósfera primordial; consulta de terreno; transición continua; aterrizaje en el hábitat exacto.
+- **Para ORIGIN 002 (generación y simulación avanzadas):** formación del planeta por acreción y colisiones; planeta con detalle según la distancia (LOD); movimiento orbital simulado y galaxia/sistema con generación más rica. El registro `Sitio` no cambia.
