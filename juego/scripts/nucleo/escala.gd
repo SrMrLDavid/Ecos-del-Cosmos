@@ -8,28 +8,14 @@ extends RefCounted
 const AL := 9.4607e15          # año luz en m
 const UA := 1.495978707e11     # unidad astronómica en m
 
-## Niveles de la escalera de vida. tam_m = tamaño real típico del cuerpo del jugador.
-## u_m = metros reales por unidad de juego mientras se juega ese nivel.
-const NIVELES := {
-	"protocelula": {"nombre": "Protocélula", "tam_m": 2.0e-6, "u_m": 1.0e-6},
-	"procariota":  {"nombre": "Procariota", "tam_m": 2.0e-6, "u_m": 1.0e-6},
-	"eucariota":   {"nombre": "Eucariota", "tam_m": 2.0e-5, "u_m": 1.0e-5},
-	"colonia":     {"nombre": "Colonia multicelular", "tam_m": 1.0e-3, "u_m": 2.0e-4},
-	"animal":      {"nombre": "Animal pequeño", "tam_m": 5.0e-3, "u_m": 1.0e-3},
-	"criatura":    {"nombre": "Criatura", "tam_m": 0.15, "u_m": 0.05},
-}
+## Niveles de la escalera de vida (res://datos/escalas.json) y mecanismos de locomoción (res://datos/locomocion.json).
+## u_m = metros reales por unidad de juego en ese nivel; tam_m = tamaño real típico del cuerpo.
+## Locomoción: velocidad REAL aproximada (µm/s) y de JUEGO (u/s con 1 u = 1 µm). La de juego es mayor que la real
+## para el ameboide y menor para el flagelo: concesión de jugabilidad, declarada.
+static func niveles() -> Dictionary: return Datos.catalogo("escalas")
+static func locomocion() -> Dictionary: return Datos.catalogo("locomocion")
 
-## Mecanismos de locomoción: velocidad REAL aproximada (µm/s) y velocidad de juego (u/s, con 1 u = 1 µm).
-## La velocidad de juego es mayor que la real para el ameboide (real ~0,5 µm/s) y menor que la real del flagelo
-## (real ~30 µm/s): es una concesión de jugabilidad, declarada aquí y en la documentación.
-const LOCOMOCION := {
-	"deriva":   {"real_um_s": 0.0, "juego": 3.0},
-	"ameboide": {"real_um_s": 0.5, "juego": 5.0},
-	"cilios":   {"real_um_s": 60.0, "juego": 8.5},
-	"flagelo":  {"real_um_s": 30.0, "juego": 12.5},
-}
-
-static func u_m(etapa: String) -> float: return NIVELES[etapa]["u_m"]
+static func u_m(etapa: String) -> float: return float(niveles()[etapa]["u_m"])
 
 static func a_metros(unidades: float, etapa: String) -> float: return unidades * u_m(etapa)
 

@@ -69,7 +69,7 @@ func activa(i: int) -> bool: return moleculas[i]["u"] < frac_activas
 ## mov: dirección deseada (módulo ≤ 1), en ejes del mundo.
 func paso(dt: float, mov: Vector3) -> void:
 	t += dt
-	# Mecanismo de movimiento (la célula primitiva casi no controla su rumbo): ver Escala.LOCOMOCION.
+	# Mecanismo de movimiento (la célula primitiva casi no controla su rumbo): ver Escala.locomocion().
 	var empuje := 5.0 * (0.45 + 0.55 * pow(sin(t * 2.0) * 0.5 + 0.5, 1.5))
 	if tiene("cilios"): empuje = 8.5
 	if tiene("flagelo"): empuje = 12.5 * (0.82 + 0.18 * sin(t * 9.0))

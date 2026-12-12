@@ -1,0 +1,21 @@
+{
+ "_nota": "Mecanismos de locomoción: velocidad real aproximada (µm/s) y de juego (u/s con 1 u = 1 µm). La de juego es mayor que la real para el ameboide y menor para el flagelo: concesión de jugabilidad declarada en docs/DISENO_PROTOCELULA.md.",
+ "locomocion": {
+  "deriva": {
+   "real_um_s": 0.0,
+   "juego": 3.0
+  },
+  "ameboide": {
+   "real_um_s": 0.5,
+   "juego": 5.0
+  },
+  "cilios": {
+   "real_um_s": 60.0,
+   "juego": 8.5
+  },
+  "flagelo": {
+   "real_um_s": 30.0,
+   "juego": 12.5
+  }
+ }
+}

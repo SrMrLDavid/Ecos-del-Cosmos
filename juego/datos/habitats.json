@@ -1,0 +1,115 @@
+{
+ "_nota": "Perfiles de hábitat de la etapa celular. Distancias en mm del mapa; flujos en mm/s. fondo/techo null = sin límite físico. Ver docs/DISENO_PROTOCELULA.md §10.",
+ "habitats": {
+  "fumarola_hidrotermal": {
+   "fuente": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inicio": [
+    6.0,
+    4.0,
+    6.0
+   ],
+   "r_peligro": 2.5,
+   "r_rico": 10.0,
+   "entra": 0.03,
+   "r0": 3.0,
+   "pluma": 0.02,
+   "remolino": 0.004,
+   "marea": 0.0,
+   "fondo": -8.0,
+   "techo": null,
+   "frio": 0.0
+  },
+  "poza_termal": {
+   "fuente": [
+    0.0,
+    -4.0,
+    0.0
+   ],
+   "inicio": [
+    7.0,
+    2.0,
+    5.0
+   ],
+   "r_peligro": 2.2,
+   "r_rico": 9.0,
+   "entra": 0.026,
+   "r0": 3.0,
+   "pluma": 0.016,
+   "remolino": 0.004,
+   "marea": 0.0,
+   "fondo": -6.0,
+   "techo": 12.0,
+   "frio": 0.0
+  },
+  "oceano_bajo_hielo": {
+   "fuente": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inicio": [
+    5.0,
+    3.0,
+    6.0
+   ],
+   "r_peligro": 1.6,
+   "r_rico": 12.0,
+   "entra": 0.022,
+   "r0": 3.0,
+   "pluma": 0.012,
+   "remolino": 0.003,
+   "marea": 0.0,
+   "fondo": -8.0,
+   "techo": 14.0,
+   "frio": 1.0
+  },
+  "poza_de_marea": {
+   "fuente": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inicio": [
+    0.0,
+    8.0,
+    0.0
+   ],
+   "r_peligro": 0.0,
+   "r_rico": 0.0,
+   "entra": 0.0,
+   "r0": 3.0,
+   "pluma": 0.0,
+   "remolino": 0.005,
+   "marea": 0.012,
+   "fondo": 0.0,
+   "techo": 20.0,
+   "frio": 0.0
+  },
+  "gotas_atmosfericas": {
+   "fuente": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inicio": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r_peligro": 0.0,
+   "r_rico": 0.0,
+   "entra": 0.0,
+   "r0": 3.0,
+   "pluma": 0.0,
+   "remolino": 0.009,
+   "marea": 0.0,
+   "fondo": null,
+   "techo": null,
+   "frio": 0.0
+  }
+ }
+}

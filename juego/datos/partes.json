@@ -1,0 +1,35 @@
+{
+ "_nota": "Partes del genoma (adaptaciones). Las nuevas partes de docs/DISENO_PROTOCELULA.md §7 se añaden aquí cuando estén implementadas.",
+ "partes": {
+  "flagelo": {
+   "nombre": "Flagelo",
+   "coste": 8,
+   "texto": "Una cola que ondula: nadas más rápido."
+  },
+  "cilios": {
+   "nombre": "Cilios",
+   "coste": 8,
+   "texto": "Pelillos finos: giras con más precisión."
+  },
+  "espinas": {
+   "nombre": "Espinas",
+   "coste": 12,
+   "texto": "Defensa: la membrana sufre menos daño."
+  },
+  "boca": {
+   "nombre": "Citostoma (boca)",
+   "coste": 10,
+   "texto": "Una boca primitiva que envuelve y traga partículas. Recoges de más lejos."
+  },
+  "fotorreceptor": {
+   "nombre": "Fotorreceptor",
+   "coste": 10,
+   "texto": "Una mancha sensible a la luz: sufres menos con la luz dañina."
+  },
+  "mecanorreceptor": {
+   "nombre": "Mecanorreceptor",
+   "coste": 12,
+   "texto": "Siente mejor las vibraciones y señala de dónde viene el pulso."
+  }
+ }
+}

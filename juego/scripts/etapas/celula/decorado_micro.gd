@@ -18,7 +18,7 @@ var rayo_luz: OmniLight3D
 var rayo_malla: MeshInstance3D
 
 func construir(tipo_habitat: String, semilla: int) -> void:
-	tipo = tipo_habitat; h = MundoMicro.HABITATS[tipo]
+	tipo = tipo_habitat; h = MundoMicro.perfil(tipo)
 	var rng := RandomNumberGenerator.new(); rng.seed = semilla + 77
 	if float(h["fondo"]) > -INF: _suelo(rng)
 	if float(h["techo"]) < INF: _techo()

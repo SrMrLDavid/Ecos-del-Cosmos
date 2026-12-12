@@ -3,14 +3,8 @@ extends RefCounted
 ## Genoma de la criatura: cuerpo base + partes. Todo el modelado sale de aquí (campo de distancia).
 ## Partes: flagelo, cilios, espinas, fotorreceptor, mecanorreceptor. Más adelante: más partes y mutaciones.
 
-const PARTES := {
-	"flagelo": {"nombre": "Flagelo", "coste": 8, "texto": "Una cola que ondula: nadas más rápido."},
-	"cilios": {"nombre": "Cilios", "coste": 8, "texto": "Pelillos finos: giras con más precisión."},
-	"espinas": {"nombre": "Espinas", "coste": 12, "texto": "Defensa: la membrana sufre menos daño."},
-	"boca": {"nombre": "Citostoma (boca)", "coste": 10, "texto": "Una boca primitiva que envuelve y traga partículas. Recoges de más lejos."},
-	"fotorreceptor": {"nombre": "Fotorreceptor", "coste": 10, "texto": "Una mancha sensible a la luz: sufres menos con la luz dañina."},
-	"mecanorreceptor": {"nombre": "Mecanorreceptor", "coste": 12, "texto": "Siente mejor las vibraciones y señala de dónde viene el pulso."},
-}
+## Partes del genoma: catálogo en res://datos/partes.json.
+static var PARTES: Dictionary = Datos.catalogo("partes")
 
 static func inicial(semilla: int) -> Dictionary:
 	var r := RandomNumberGenerator.new(); r.seed = semilla * 31 + 7

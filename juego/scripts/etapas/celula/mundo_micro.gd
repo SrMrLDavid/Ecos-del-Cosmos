@@ -12,19 +12,12 @@ const PARCHE := 160.0
 const COMPRESION := 10.0
 const K_VIS := 12.0           # solo para dibujar: 1 mm de mapa = 12 unidades de pantalla (el decorado no está a escala)
 
-## Perfil de cada hábitat. fuente/inicio en mm. fondo/techo: límites físicos reales (suelo, superficie) o ±INF.
-const HABITATS := {
-	"fumarola_hidrotermal": {"fuente": Vector3(0, 0, 0), "inicio": Vector3(6.0, 4.0, 6.0), "r_peligro": 2.5, "r_rico": 10.0,
-		"entra": 0.030, "r0": 3.0, "pluma": 0.020, "remolino": 0.004, "marea": 0.0, "fondo": -8.0, "techo": INF, "frio": 0.0},
-	"poza_termal": {"fuente": Vector3(0, -4.0, 0), "inicio": Vector3(7.0, 2.0, 5.0), "r_peligro": 2.2, "r_rico": 9.0,
-		"entra": 0.026, "r0": 3.0, "pluma": 0.016, "remolino": 0.004, "marea": 0.0, "fondo": -6.0, "techo": 12.0, "frio": 0.0},
-	"oceano_bajo_hielo": {"fuente": Vector3(0, 0, 0), "inicio": Vector3(5.0, 3.0, 6.0), "r_peligro": 1.6, "r_rico": 12.0,
-		"entra": 0.022, "r0": 3.0, "pluma": 0.012, "remolino": 0.003, "marea": 0.0, "fondo": -8.0, "techo": 14.0, "frio": 1.0},
-	"poza_de_marea": {"fuente": Vector3(0, 0, 0), "inicio": Vector3(0, 8.0, 0), "r_peligro": 0.0, "r_rico": 0.0,
-		"entra": 0.0, "r0": 3.0, "pluma": 0.0, "remolino": 0.005, "marea": 0.012, "fondo": 0.0, "techo": 20.0, "frio": 0.0},
-	"gotas_atmosfericas": {"fuente": Vector3(0, 0, 0), "inicio": Vector3(0, 0, 0), "r_peligro": 0.0, "r_rico": 0.0,
-		"entra": 0.0, "r0": 3.0, "pluma": 0.0, "remolino": 0.009, "marea": 0.0, "fondo": -INF, "techo": INF, "frio": 0.0},
-}
+## Perfil de un hábitat (datos en res://datos/habitats.json), con vectores y límites ya convertidos.
+static func perfil(tipo_habitat: String) -> Dictionary:
+	var d: Dictionary = Datos.obtener("habitats", tipo_habitat).duplicate()
+	d["fuente"] = Datos.v3(d.get("fuente")); d["inicio"] = Datos.v3(d.get("inicio"))
+	d["fondo"] = Datos.num_o_inf(d.get("fondo"), -1.0); d["techo"] = Datos.num_o_inf(d.get("techo"), 1.0)
+	return d
 
 var tipo: String
 var h: Dictionary
@@ -32,7 +25,7 @@ var fase := Vector3.ZERO      # fases fijas del campo de remolinos (según la se
 
 func _init(tipo_habitat: String, semilla: int) -> void:
 	tipo = tipo_habitat
-	h = HABITATS[tipo]
+	h = perfil(tipo)
 	var r := RandomNumberGenerator.new(); r.seed = semilla * 31 + 5
 	fase = Vector3(r.randf() * TAU, r.randf() * TAU, r.randf() * TAU)
 

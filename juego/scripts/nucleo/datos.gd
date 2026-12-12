@@ -1,0 +1,80 @@
+class_name Datos
+extends RefCounted
+## Catálogos del juego en JSON (res://datos/). Única puerta de entrada a los datos de diseño.
+## Regla: los números y textos de diseño (hábitats, partes, escalas…) viven en JSON, no en el código;
+## así se afinan sin tocar scripts y pueden portarse a otro motor (Roblox) sin reescribirlos.
+
+const CARPETA := "res://datos/"
+
+## Esquema mínimo: por catálogo, la clave raíz y los campos obligatorios de cada entrada con su tipo.
+## "num" = número, "str" = texto, "v3" = lista de 3 números, "num?" = número o null.
+const ESQUEMAS := {
+	"habitats": {"raiz": "habitats", "campos": {
+		"fuente": "v3", "inicio": "v3", "r_peligro": "num", "r_rico": "num", "entra": "num", "r0": "num",
+		"pluma": "num", "remolino": "num", "marea": "num", "fondo": "num?", "techo": "num?", "frio": "num"}},
+	"partes": {"raiz": "partes", "campos": {"nombre": "str", "coste": "num", "texto": "str"}},
+	"escalas": {"raiz": "niveles", "campos": {"nombre": "str", "tam_m": "num", "u_m": "num"}},
+	"locomocion": {"raiz": "locomocion", "campos": {"real_um_s": "num", "juego": "num"}},
+}
+
+static var _cache: Dictionary = {}
+static var errores: Array = []
+
+## Devuelve el contenido de la clave raíz del catálogo (o {} si falla; el motivo queda en `errores`).
+static func catalogo(nombre: String) -> Dictionary:
+	if _cache.has(nombre): return _cache[nombre]
+	var ruta := CARPETA + nombre + ".json"
+	var res: Dictionary = {}
+	if not FileAccess.file_exists(ruta):
+		_error("Falta el catálogo %s" % ruta)
+	else:
+		var f := FileAccess.open(ruta, FileAccess.READ)
+		var d: Variant = JSON.parse_string(f.get_as_text()) if f else null
+		if typeof(d) != TYPE_DICTIONARY:
+			_error("El catálogo %s no es un JSON válido" % ruta)
+		else:
+			var raiz: String = ESQUEMAS[nombre]["raiz"] if ESQUEMAS.has(nombre) else nombre
+			if d.has(raiz) and typeof(d[raiz]) == TYPE_DICTIONARY: res = d[raiz]
+			else: _error("El catálogo %s no tiene la clave '%s'" % [ruta, raiz])
+	_cache[nombre] = res
+	return res
+
+static func existe(nombre: String, id: String) -> bool: return catalogo(nombre).has(id)
+
+static func obtener(nombre: String, id: String) -> Dictionary:
+	var c := catalogo(nombre)
+	if not c.has(id):
+		_error("No existe '%s' en el catálogo %s" % [id, nombre]); return {}
+	return c[id]
+
+static func v3(a: Variant) -> Vector3:
+	return Vector3(a[0], a[1], a[2]) if typeof(a) == TYPE_ARRAY and a.size() == 3 else Vector3.ZERO
+
+## null del JSON → ±infinito (para límites físicos que no existen).
+static func num_o_inf(v: Variant, signo: float) -> float:
+	return signo * INF if v == null else float(v)
+
+static func _error(msg: String) -> void:
+	errores.append(msg); push_warning("[Datos] " + msg)
+
+## Revisa todos los catálogos con esquema. Devuelve la lista de problemas (vacía si todo está bien).
+static func validar_todo() -> Array:
+	var problemas: Array = []
+	for nombre in ESQUEMAS:
+		_cache.erase(nombre)
+		var c := catalogo(nombre)
+		if c.is_empty(): problemas.append("%s: vacío o ilegible" % nombre); continue
+		for id in c:
+			for campo in ESQUEMAS[nombre]["campos"]:
+				var tipo: String = ESQUEMAS[nombre]["campos"][campo]
+				if not c[id].has(campo): problemas.append("%s/%s: falta '%s'" % [nombre, id, campo]); continue
+				if not _tipo_ok(c[id][campo], tipo): problemas.append("%s/%s: '%s' debería ser %s" % [nombre, id, campo, tipo])
+	return problemas
+
+static func _tipo_ok(v: Variant, tipo: String) -> bool:
+	match tipo:
+		"num": return typeof(v) == TYPE_FLOAT or typeof(v) == TYPE_INT
+		"num?": return v == null or typeof(v) == TYPE_FLOAT or typeof(v) == TYPE_INT
+		"str": return typeof(v) == TYPE_STRING
+		"v3": return typeof(v) == TYPE_ARRAY and v.size() == 3
+	return false
