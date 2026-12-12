@@ -1,3 +1,5 @@
+> **Sustituido por `HOJA_DE_RUTA.md` y `ORIGIN_001.md`.** Se conserva como referencia de EON (hitos H1-H10 y reglas de diseño).
+
 # Plan maestro: de una célula a una criatura (Entrada 011)
 
 ## Qué decidimos conservar y qué rehacer

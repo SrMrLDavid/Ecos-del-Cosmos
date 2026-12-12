@@ -4,7 +4,7 @@
 - **Generación** = una ronda de desarrollo con arquitectura propia: **GENESIS** (1.ª), **EON** (2.ª), **ORIGIN** (3.ª, actual).
 - **Versión** = hito completo y reconocible de una generación (ORIGIN 001, 002…). Solo se declara terminada cuando **todas** sus entradas están implementadas, integradas, probadas y documentadas, y existe una compilación entregable.
 - **Entrada** = unidad de trabajo planificada dentro de una versión. Una entrada no está terminada porque el código exista: debe estar integrada y comprobada.
-- **Compilación interna** (Development Build #N) = ZIP para probar avances entre entradas. No es una versión oficial.
+- **Compilación interna** (Development Build #N, DB) = ZIP para probar avances mientras se construye una versión. Se entrega cuando hay algo probable, **no** cierra versión ni equivale a terminar una entrada.
 - **Fase de desarrollo real** (no se adelanta): PROTOTYPE → PRE-ALPHA → ALPHA → BETA → RC → RELEASE. **Hoy: PROTOTYPE.**
 - Una entrada se cierra con: implementación + prueba automática (headless) + integración en el flujo del juego + documentación + nota de qué se probó y dónde (PC / Moto g54) y qué no.
 
@@ -45,19 +45,33 @@ Detalle completo en `archivo/GENESIS/documentos/`. Resumen de lo que se conserva
 
 ## ORIGIN (3.ª generación)
 
-### ORIGIN 001 — PROTOTYPE — en curso
-Objetivo y entradas: ver `docs/ORIGIN_001.md`.
+### ORIGIN 001 — PROTOTYPE — en curso (NO terminada)
+Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`. Planes de las siguientes versiones: `docs/HOJA_DE_RUTA.md`.
 
 | Entrada | Estado | Reutiliza |
 |---|---|---|
-| 001 Recuperación y respaldo de recursos | **Hecha** (esta compilación) | — |
-| 002 Arquitectura y convenciones | Pendiente (parte ya existe desde EON 012: se valida) | EON 012 |
+| 001 Recuperación y respaldo | **Hecha** | — |
+| 002 Arquitectura, convenciones y datos | Pendiente | EON 012 |
 | 003 Núcleo | Pendiente (Escala, Etapas, Partida existen: se validan y completan) | EON 012 |
-| 004 Menús y navegación | Pendiente | EON 006, EON 012 |
-| 005 Guardado y configuración | Pendiente | EON 012 |
-| 006 Escalas y transiciones | Pendiente | EON 001, EON 012 |
-| 007 Audio base | Pendiente | GENESIS 012/016 |
-| 008 Mundo celular | Pendiente (simulación existe; falta pulir y validar) | EON 009-012 |
-| 009 Integración, rendimiento y pruebas | Pendiente | todo |
+| 004 Plataforma (entrada, UI adaptable, calidad) | Pendiente | EON 006, 012 |
+| 005 Persistencia (ranuras, recuperación) | Pendiente | EON 012 |
+| 006 Navegación y menús | Pendiente | EON 006, 012 |
+| 007 Audio | Pendiente | GENESIS 012/016 |
+| 008 Narrativa y cinemáticas | Pendiente | EON 001-002 |
+| 009 Escalas y transiciones | Pendiente | EON 001, 008, 012 |
+| 010 Mundo celular | Pendiente (la simulación de EON 012 es el punto de partida) | EON 009-012 |
+| 011 Célula y etapa | Pendiente | EON 007-010 |
+| 012 Integración y pruebas | Pendiente | todo |
+| 013 Validación en dispositivos y cierre | Pendiente | todo |
 
-Compilaciones internas de esta versión: #1 = cierre de la Entrada 001 (este ZIP).
+| Compilación interna | Tras la entrada | Estado |
+|---|---|---|
+| DB #1 | 001 | Entregada |
+| DB #2 | 003 | Prevista (línea base de rendimiento en el Moto g54) |
+| DB #3 | 006 | Prevista |
+| DB #4 | 008 | Prevista |
+| DB #5 | 009 | Prevista |
+| DB #6 | 011 | Prevista |
+| DB #7 | 012 | Prevista (candidata a cierre) |
+
+ORIGIN 001 solo se cierra al pasar la lista de verificación del apartado 5 de `ORIGIN_001.md`. Después empieza ORIGIN 002.
