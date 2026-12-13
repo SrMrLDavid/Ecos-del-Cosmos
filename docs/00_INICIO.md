@@ -15,7 +15,7 @@ Este es el mapa de la memoria del proyecto. Lo leen Claude, ChatGPT y el Product
 | Recursos externos | `RECURSOS_EXTERNOS.md` | Herramientas y flujos de producción evaluados; procedencia de cada recurso. |
 | Guía corta para ChatGPT | `GUIA_CHATGPT.md` | Lo mínimo para empezar sin leer todo. |
 
-Documentos de diseño que ya existían y se reutilizan sin duplicarlos: `ORIGIN_001.md` (plan de la versión), `HOJA_DE_RUTA.md`, `DISENO_PROTOCELULA.md`, `DISENO_CONTINUIDAD_ESCALAS.md`, `CALIDAD_VISUAL_Y_RENDIMIENTO.md`, `ARQUITECTURA.md`, `AUDITORIA.md`, `INVENTARIO_RECURSOS.md`.
+Documentos de diseño que ya existían y se reutilizan sin duplicarlos: `ORIGIN_001.md` (plan de la versión), `HOJA_DE_RUTA.md`, `DISENO_PROTOCELULA.md`, `DISENO_EDITOR_CRIATURA.md` (propuesta, sin aprobar), `DISENO_CONTINUIDAD_ESCALAS.md`, `CALIDAD_VISUAL_Y_RENDIMIENTO.md`, `ARQUITECTURA.md`, `AUDITORIA.md`, `INVENTARIO_RECURSOS.md`.
 
 ## Reglas de veracidad (valen para toda IA y toda generación)
 1. Nada se marca «probado» si solo se revisó el código. Se escribe **quién lo probó, dónde y cómo** (PC headless / PC real / Moto g54).

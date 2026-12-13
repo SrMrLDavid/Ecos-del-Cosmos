@@ -1,0 +1,49 @@
+# Propuesta: editor de criatura inmersivo (I-019)
+
+**Estado: PROPUESTA de diseño escrita por Claude el 2026-12-13 a petición del PO. No aprobada, no implementada, no probada.** Reemplazaría el «elegir 1 de 3 adaptaciones» de `DISENO_PROTOCELULA.md §7/§8`. El PO dijo que le parece bien la idea y que Claude decida lo mejor; aun así cambia el alcance de ORIGIN 001, así que se necesita su aprobación (ver §7).
+
+## 1. Qué se verificó y qué no
+- **Verificado (SporeWiki, página «Creature Creator»):** el cuerpo de Spore es maleable y tiene una columna que se esculpe; hasta 228 partes funcionales en siete categorías (boca, sentidos, extremidades, manos, pies, armas, detalles); cada parte cuesta puntos de ADN y las más potentes cuestan más; hay deshacer/rehacer, atajos para duplicar, simetría y voltear piezas; toda criatura necesita boca para guardarse.
+- **Verificado (wiki de Thrive):** su editor da 100 puntos de mutación por sesión, no acumulables; poner, mejorar o quitar un organelo cuesta puntos; cada entrada al editor es una generación.
+- **No verificado:** qué cambia exactamente Dark Injection en el editor. La página del autor solo dice que recrea elementos de Darkspore y amplía las posibilidades creativas de Spore (última versión pública Beta 2.3.2, enero de 2019); la página de SporeWiki no se pudo abrir. Lo que sigue se apoya en Spore y Thrive, **no en Dark Injection**. Si el PO me dice qué función de ese mod le gusta, la incorporo.
+- Thrive tiene archivos de licencia GPL: se usa solo como referencia de diseño, sin copiar código.
+
+## 2. La propuesta en una frase
+Un editor **dentro del mundo** (no un menú): tras dividirte, la célula se acerca a la cámara en su propio hábitat; la moldeas y le pones partes donde quieras sobre su superficie, pagando con **ADN**, y **cada decisión cambia cómo nada, come y sufre** (ya previsto en `DISENO_PROTOCELULA.md §7b`).
+
+## 3. Lo que combina lo mejor de las referencias
+| Idea | De dónde | Cómo queda aquí |
+|---|---|---|
+| Forma libre del cuerpo | Spore | 3-5 nodos de «columna» arrastrables (unión suave de esferas, ya soportado por el modelado de campo de distancia) + radios en X/Y/Z. Rangos de forma limitados por la etapa y ampliados en etapas posteriores |
+| Colocar partes a gusto | Spore | Se arrastra una parte sobre la superficie: posición, orientación (sigue la normal), tamaño y **simetría activable** (por defecto, espejo) |
+| Presupuesto de ADN | Spore y Thrive | El ADN **se acumula** (a diferencia de Thrive) con divisiones y presiones superadas; cada parte tiene coste de ADN y además **coste de mantenimiento de energía** en el juego, para que más partes no sea siempre mejor |
+| Evolución con ritmo | Thrive | El editor se abre en cada división (una «generación»); no hay editor libre en cualquier momento |
+| Qué partes hay | Diseño propio | Las **presiones** del hábitat (calor, UV, corriente, escasez…) **desbloquean** partes; el editor no ofrece todo desde el inicio. La evolución sigue siendo evolución, no un juguete |
+| Consecuencias reales | Diseño propio | La **geometría decide la función**: flagelo atrás = empuje hacia adelante, de lado = giro; boca más grande o más adelante = más alcance pero más arrastre; sensores a un lado = percepción direccional; vacuola grande = más reserva y más arrastre |
+| Ver el efecto antes de pagar | Diseño propio | Panel en vivo: empuje, arrastre, gasto de energía, alcance de absorción, tolerancias, coste de ADN y mantenimiento; la célula **nada en su sitio** con la animación real de locomoción |
+| Comodidad | Spore | Deshacer/rehacer, rotar/acercar con gestos, reiniciar a lo guardado, **una boca (citostoma) obligatoria solo si se elige fagocitosis**; guardar variantes |
+| Herencia | Diseño propio | La hija nace con tu genoma más una variación pequeña; puedes pasar a controlarla (ya diseñado) y editar **a quien controlas** |
+
+## 4. Cómo encaja en el código actual (sin cambiar lo existente)
+- `Genoma` ya guarda `rx/ry/rz` + lista de partes y `preparar()` convierte todo en cápsulas del campo de distancia. Se extiende cada parte con `{tipo, pos (dirección en la superficie), escala, espejo}` y el cuerpo con los nodos de columna.
+- `datos/partes.json` (ya con coste y texto) añade: ADN, mantenimiento, rangos de tamaño, qué parámetros físicos modifica y qué presión la desbloquea. `Datos.ESQUEMAS` valida.
+- Los parámetros físicos (empuje, arrastre, absorción…) se **calculan en una función pura** a partir del genoma, para probarla en headless sin pantalla.
+- El editor usa `Entrada`/`EntradaTactil` (E004) para cámara y arrastre, y `Calidad` para limitar la complejidad máxima (**número de primitivas del campo de distancia por nivel**: es la restricción dura en el Moto g54).
+
+## 5. Riesgos honestos
+1. **Rendimiento del remodelado en el teléfono:** reconstruir la malla mientras se arrastra puede ser caro. Plan: remodelar a baja resolución durante el arrastre y completo al soltar. **No medido**: depende de los datos del laboratorio de rendimiento en el Moto g54.
+2. **Táctil:** colocar partes con el dedo sobre una superficie curva es más difícil que con ratón. Habrá que probarlo en el teléfono y probablemente iterar.
+3. **Equilibrio:** la libertad de colocar abre estrategias rotas. Se mitiga con costes de mantenimiento, arrastre por geometría y un banco de pruebas automático que busque combinaciones degeneradas.
+4. **Alcance:** es más trabajo que las 3 adaptaciones. No se debe esconder dentro de la 011.
+
+## 6. Qué cambia en la estructura de ORIGIN 001 (propuesta, no aplicada)
+Hoy: 010 Mundo celular · 011 Célula y etapa · 012 · 013. Opciones:
+- **A (recomendada):** crear una entrada propia «Editor de criatura» **entre la 011 y la 012**, con su propia validación y compilación interna. Exige renumerar 012-013 → 013-014 en los docs (lo hago solo con tu autorización) y no altera lo ya aprobado de las otras entradas.
+- **B:** meterlo dentro de la 011. Menos documentos que mover, pero esa entrada crece mucho y la entrega #6 se retrasa.
+- **C:** dejar las 3 adaptaciones en ORIGIN 001 y mover el editor a ORIGIN 002. Menos riesgo para 001, pero tu idea queda para después.
+
+## 7. Decisiones que necesito del PO
+1. ¿Aprobar el concepto de §2-§3 tal como está, o qué cambiarías?
+2. ¿Opción A, B o C de §6?
+3. ¿Qué te gusta concretamente de Dark Injection que quieras que incluya?
+4. ¿El ADN debe poder perderse (p. ej. al morir) o solo ganarse?
