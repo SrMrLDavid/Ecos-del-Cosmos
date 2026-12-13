@@ -113,6 +113,13 @@ Recomendación para decidir (no es decisión): mientras el juego no esté listo 
 - **No probado:** Moto g54, PC real, audio, cierre limpio con ventana real. Ningún sistema de juego usa aún `Eventos`.
 - ZIP + `LEEME_DB_2.md` entregados al PO. Siguiente: E004 solo cuando el PO lo indique.
 
+### 2026-12-13 · Claude · ORIGIN001-E004 hecha (compilación interna #3)
+- Rama `claude/origin001-e004`, PR #4 en **borrador**, apilado sobre el PR #3; no integrada, `main` intacto. Commits `9d9329e` (código) y `b559cb9` (ARQUITECTURA.md).
+- **Probado (solo PC headless, por Claude):** prueba_plataforma (64 comprobaciones) y las demás suites en 0 fallos; defecto provocado detectado; 5 capturas de render sin SCRIPT ERROR; el laboratorio corrió sus 16 pruebas con llvmpipe (números NO válidos como GPU).
+- **No probado:** Moto g54 (el código táctil quedó refactorizado: riesgo de regresión), PC real, mando, audio.
+- **Pendiente del PO:** correr el Laboratorio de rendimiento en el Moto g54 y en el PC viejo y enviar el resultado; validar el táctil.
+- Siguiente: E005 solo cuando el PO lo indique (DB#3 programada tras la 006).
+
 ## Resultado de la prueba de escritura en GitHub
 Ejecutada por Claude el 2026-12-12 con `gh api` (REST) **antes** de la instrucción del PO de no hacer pruebas de escritura sin su autorización (esa instrucción llegó después; no se han hecho más). Lo creado (PR #1 en borrador, Issue #2, 9 etiquetas) queda para que el PO lo conserve o lo pida borrar:
 - **Funcionó:** subir rama, crear un PR en borrador (#1), crear etiquetas (`claude`, `chatgpt`, `po`, `bloqueado`, `listo-para-revision`, `ciencia`, `audio`, `rendimiento`, `arte`) y crear un Issue (#2).
