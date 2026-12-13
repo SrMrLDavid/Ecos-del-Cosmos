@@ -3,7 +3,7 @@
 PO: David (decide). Colaboradores: Claude, ChatGPT. Ver rutinas de inicio y fin en `00_INICIO.md`.
 
 ## Qué puede y qué no puede cada IA (verificado el 2026-12-12)
-**Claude (este entorno).** Lee y escribe el repositorio, ejecuta Godot sin pantalla (`--headless`) y las suites, hace commits y sube ramas a `origin`. Por la API REST de GitHub (`gh api`) **leyó** correctamente el repo, ramas, issues, PRs y etiquetas. **No puede**: subir etiquetas Git (el proxy corta la conexión), usar GraphQL (`gh issue list` falla con 403), ni oír audio ni probar en el Moto g54. Crear Issues/PR/etiquetas por REST: ver «Resultado de la prueba de escritura» más abajo.
+**Claude (este entorno).** Lee y escribe el repositorio, ejecuta Godot sin pantalla (`--headless`) y las suites, hace commits y sube ramas a `origin`. Por la API REST de GitHub (`gh api`) **leyó** correctamente el repo, ramas, issues, PRs y etiquetas. **No puede**: subir etiquetas Git (el proxy corta la conexión), usar GraphQL (`gh issue list` falla con 403), ni oír audio ni probar en el Moto g54. Crear Issues, PR en borrador y etiquetas por REST **funcionó** (ver «Resultado de la prueba de escritura»).
 **ChatGPT.** Según la ayuda de OpenAI, el conector de GitHub en ChatGPT es **solo lectura** («only lets you read from your repositories to analyze and search your code»); para generar o subir código remite a **Codex**. La disponibilidad «varía por plan, espacio de trabajo y superficie» (chat, investigación profunda, agente). Puede iniciar tareas desde eventos de PR en repos github.com, pero eso no es que escriba en GitHub. Un foro de OpenAI reporta casos en que Codex crea PR por el conector y otros en que un `git push` desde su shell se bloquea. **Pendiente de comprobar con el PO:** qué plan y qué superficie usa ChatGPT para este proyecto, y si tiene Codex.
 **Nadie** recibe avisos automáticos de lo que hace el otro. **El PO es el mensajero**: cuando una IA deja algo, el PO le dice a la otra «lee `docs/00_INICIO.md` y el último relevo».
 **Aviso:** el repositorio es **público**. Cualquiera puede leerlo. No guardar claves, tokens ni datos personales. El PO puede cambiarlo a privado (ver «Preguntas para el PO»).
@@ -32,7 +32,7 @@ PO: David (decide). Colaboradores: Claude, ChatGPT. Ver rutinas de inicio y fin 
 ## Relevo (más reciente arriba)
 ### 2026-12-12 · Claude · tarea documental
 - **Tarea:** sistema de memoria y coordinación (sin tocar código del juego). **Rama:** `docs/memoria-y-coordinacion`.
-- **Hecho:** los archivos de `00_INICIO.md`, historia con 9 contradicciones, plantillas de Issues/PR, `AGENTS.md`, `CLAUDE.md`. Se corrigió el título «001-025» y la frase «2D, 2.5D y 3D» del README.
+- **Hecho:** PR #1 (borrador), Issue #2 y 9 etiquetas creados; los archivos de `00_INICIO.md`, historia con 9 contradicciones, plantillas de Issues/PR, `AGENTS.md`, `CLAUDE.md`. Se corrigió el título «001-025» y la frase «2D, 2.5D y 3D» del README.
 - **Pruebas:** no aplican al código. Se verificó que los enlaces entre documentos existen (script) y que las suites del juego siguen en 0 fallos tras el commit anterior.
 - **Pendiente:** revisión del PO; respuestas a «Preguntas para el PO».
 - **No tocar:** `archivo/`, rama `eon-respaldo`, `juego/` (sin desarrollo en curso).
@@ -61,7 +61,11 @@ PO: David (decide). Colaboradores: Claude, ChatGPT. Ver rutinas de inicio y fin 
 - **Cualquiera de los dos, según se confirme la capacidad de ChatGPT:** T-007 (audio), T-008 (guion).
 
 ## Resultado de la prueba de escritura en GitHub
-(Se completa abajo al ejecutarla.)
+Ejecutada por Claude el 2026-12-12 con `gh api` (REST) sobre este repositorio:
+- **Funcionó:** subir rama, crear un PR en borrador (#1), crear etiquetas (`claude`, `chatgpt`, `po`, `bloqueado`, `listo-para-revision`, `ciencia`, `audio`, `rendimiento`, `arte`) y crear un Issue (#2).
+- **No funciona / sin probar:** `gh issue list` y similares (usan GraphQL, bloqueado, 403); subir etiquetas Git; comentar en Issues y GitHub Projects **sin probar** (no se creó ningún tablero).
+- **Lectura de ChatGPT:** no se pudo comprobar desde aquí. Que ChatGPT lea PR e Issues depende de su conector; **pendiente de comprobar con el PO**.
+- Comando de referencia para Claude: `gh api repos/SrMrLDavid/Ecos-del-Cosmos/issues -f title=… -f body=…` y `…/pulls -f head=<rama> -f base=main …`.
 
 ## Preguntas para el PO
 1. ¿Qué plan y qué superficie de ChatGPT usas (chat, investigación profunda, agente, Codex)?
