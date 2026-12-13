@@ -15,6 +15,23 @@ func _ready() -> void:
 	velo = ColorRect.new(); velo.color = Color(0.01, 0.02, 0.04, 1.0); velo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	velo.set_anchors_preset(Control.PRESET_FULL_RECT); capa.add_child(velo)
 	Ajustes.preparar_buses()
+	Registro.iniciar_sesion()
+
+var _t_volcado := 0.0
+
+## El rastro se vuelca cada pocos segundos; en pausa y al cerrar, de inmediato.
+func _process(d: float) -> void:
+	_t_volcado += d
+	if _t_volcado >= 3.0:
+		_t_volcado = 0.0; Registro.volcar()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		Registro.cerrar_limpio()
+	elif what == NOTIFICATION_APPLICATION_PAUSED:
+		Registro.anotar("sesion", "aplicación en segundo plano"); Registro.volcar()
+	elif what == NOTIFICATION_APPLICATION_RESUMED:
+		Registro.anotar("sesion", "aplicación en primer plano")
 
 func fundir_a(alfa: float, seg: float) -> void:
 	var tw := create_tween(); tw.tween_property(velo, "color:a", alfa, seg).set_trans(Tween.TRANS_SINE)
@@ -24,6 +41,8 @@ func fundir_a(alfa: float, seg: float) -> void:
 func ir_a(ruta: String, con_carga: bool = true, tipo: String = "partida") -> void:
 	if cambiando: return
 	cambiando = true
+	Eventos.emitir(Eventos.ESCENA_CAMBIA, {"a": ruta, "con_carga": con_carga})
+	Registro.volcar()
 	await fundir_a(1.0, 0.35)
 	if con_carga:
 		destino = ruta; tipo_carga = tipo
