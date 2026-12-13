@@ -61,7 +61,7 @@ Recomendación para decidir (no es decisión): mientras el juego no esté listo 
 | Área | Archivos | Responsable | Rama | Desde | Estado |
 |---|---|---|---|---|---|
 | Documentación de memoria y coordinación | `docs/00_INICIO.md`, `docs/{CONTEXTO_MAESTRO,ESTADO,HISTORIA,IDEAS,DECISIONES,TAREAS,COORDINACION,RECURSOS_EXTERNOS,GUIA_CHATGPT}.md`, `AGENTS.md`, `CLAUDE.md`, `.github/` | Claude | `docs/memoria-y-coordinacion` | 2026-12-12 | En revisión por el PO |
-| Núcleo de ORIGIN001-E003 (`juego/scripts/nucleo/`, `juego/pruebas/` asociadas, y los consumidores que se adapten) | ver el PR de la rama | Claude | `claude/origin001-e003` | 2026-12-13 | **En curso. Nadie más toca `juego/`.** |
+| Núcleo de ORIGIN001-E003 (`juego/scripts/nucleo/`, `juego/pruebas/` asociadas, y los consumidores que se adapten) | PR #3 | Claude | `claude/origin001-e003` | 2026-12-13 | **Hecha, en PR #3 (borrador), NO integrada. Nadie más toca `juego/`.** |
 | Prueba de escritura de ChatGPT | `docs/reportes/2026-12-13_prueba_escritura_chatgpt.md` (nuevo) | ChatGPT | `chatgpt/prueba-escritura` | autorizada | Por ejecutar; aislada |
 | Investigación de ChatGPT (tareas R) | `docs/reportes/*` (archivos nuevos) | ChatGPT | `chatgpt/<tarea>` si puede escribir; si no, entrega por el PO | — | Sin conflicto con `juego/` |
 | Respaldos (`archivo/`, rama `eon-respaldo`) | todo | **nadie** | — | — | Protegido: solo lectura |
@@ -106,6 +106,12 @@ Recomendación para decidir (no es decisión): mientras el juego no esté listo 
 **PO:** visión y prioridades; aprobar propuestas y decisiones importantes; pruebas reales en Godot y de las compilaciones internas; pruebas en el Moto g54; calidad visual y experiencia de juego; escuchar y aprobar el audio; autorizar la integración final de los PR.
 **Entre ambas IA:** intercambiar observaciones, cuestionar decisiones y proponer mejoras; que ninguna trabaje a ciegas ni duplique el trabajo de la otra. Dónde coinciden (p. ej. investigación de audio), se anota en el relevo quién la hace.
 **Límites de esta división:** hoy la capacidad de escritura de ChatGPT no está validada, así que sus entregas llegan por el PO hasta que la prueba lo confirme. Claude no oye audio ni puede probar en el teléfono. La división puede ajustarse después de la prueba de ChatGPT y de las primeras revisiones.
+
+### 2026-12-13 · Claude · ORIGIN001-E003 entregada como DB#2
+- Rama `claude/origin001-e003`, PR #3 en **borrador**, sin integrar; `main` intacto. Commits `60a3034` (código) y `ad509ed` (ARQUITECTURA.md).
+- **Probado (solo PC headless, por Claude):** suites nucleo, arquitectura, célula, física, universo, criatura, planeta, jugable y pausa en 0 fallos; captura de render con llvmpipe sin SCRIPT ERROR (3 capturas: 5, 20 y 45 s; las de 70 y 100 s no se generaron, causa no investigada).
+- **No probado:** Moto g54, PC real, audio, cierre limpio con ventana real. Ningún sistema de juego usa aún `Eventos`.
+- ZIP + `LEEME_DB_2.md` entregados al PO. Siguiente: E004 solo cuando el PO lo indique.
 
 ## Resultado de la prueba de escritura en GitHub
 Ejecutada por Claude el 2026-12-12 con `gh api` (REST) **antes** de la instrucción del PO de no hacer pruebas de escritura sin su autorización (esa instrucción llegó después; no se han hecho más). Lo creado (PR #1 en borrador, Issue #2, 9 etiquetas) queda para que el PO lo conserve o lo pida borrar:
