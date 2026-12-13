@@ -20,7 +20,7 @@ Distinción usada: **documentado** = hay texto o commit que lo dice; **confirmad
 
 ## 3. ORIGIN 001 PROTOTYPE — en curso (desde 12-dic-2026)
 - Entrada 001 (`378af86`, `62a9fc6`): respaldos, inventario, registro. Entrada 002 (`a85bfa6`, `13623c4`): catálogos JSON, `Datos`, prueba de arquitectura; **probada solo en PC headless**, sin Moto g54.
-- Plan: `ORIGIN_001.md` (13 entradas), `HOJA_DE_RUTA.md`. Estado vivo: `ESTADO.md`. Development Build #1 entregado (ZIP); no cierra la versión.
+- Plan: `ORIGIN_001.md` (14 entradas desde el 13-dic), `HOJA_DE_RUTA.md`. Estado vivo: `ESTADO.md`. Development Build #1 entregado (ZIP); no cierra la versión.
 
 ## 4. Transiciones entre generaciones
 | De → a | Heredado | Recuperado | Modificado | Descartado | Reconstruido |

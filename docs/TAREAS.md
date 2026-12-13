@@ -15,8 +15,9 @@ Actualizado: 2026-12-12. Prioridad: P0 bloquea / P1 siguiente / P2 después. **�
 | T-009 | Escalas y transiciones (7 niveles, hábitat desde el sitio) | P1 | T-003, T-008 | Memoria y rendimiento | Claude |
 | T-010 | Mundo celular (5 hábitats con mecánica) | P1 | 002, 003, 007, 009 | Ciencia: validar supuestos | Claude; revisión científica: ChatGPT |
 | T-011 | Célula y etapa (mecanismos, partes, descendencia) | P1 | T-010, T-007 | Complejidad | Claude |
-| T-012 | Integración y pruebas (bot de punta a punta) | P1 | todas | — | Claude |
-| T-013 | Validación y cierre en PC + Moto g54 | P0 al final | T-012 | Solo el PO puede cerrar | PO decide |
+| T-012 | Editor de criatura (concepto aprobado, D-23) | P1 | T-011, T-004 | Rendimiento del remodelado en el Moto g54; táctil; equilibrio | Claude; ciencia de partes: ChatGPT; prueba PO |
+| T-013 | Integración y pruebas (bot de punta a punta) | P1 | todas | — | Claude |
+| T-014 | Validación y cierre en PC + Moto g54 | P0 al final | T-013 | Solo el PO puede cerrar | PO decide |
 
 ## Documental y de coordinación (tarea independiente, en curso)
 | Id | Tarea | Estado |
@@ -51,7 +52,7 @@ Entrega: informe con referencias, por el PO o por PR en una rama `chatgpt/…` (
 | R-18 | Prueba comparativa de quitafondos (`RECURSOS_EXTERNOS.md §4d`) | P2 | **Necesita la muestra del PO**; Canva lo opera el PO |
 
 ## Quién puede empezar qué (división inicial del PO, 2026-12-13; punto de partida, no definitiva)
-**Exclusivo de Claude (implementación; requiere escribir y ejecutar Godot):** ORIGIN001-E003 a E013 y todo cambio en `juego/`, compilaciones DB y ZIP, pruebas automáticas, correcciones de código. ChatGPT **revisa**, no implementa. Entrada en curso: E003 (rama `claude/origin001-e003`).
+**Exclusivo de Claude (implementación; requiere escribir y ejecutar Godot):** ORIGIN001-E005 a E014 (E003 y E004 hechas en PC, en PR borrador) y todo cambio en `juego/`, compilaciones DB y ZIP, pruebas automáticas, correcciones de código. ChatGPT **revisa**, no implementa. Sin entrada en curso: la siguiente (E005) empieza cuando el PO lo indique.
 **Puede empezar ya, sin aprobación adicional:** Claude, E003; ChatGPT, las tareas R marcadas «ya»; ambos, la prueba de escritura **por separado** (Claude ya hizo la suya; ChatGPT hará la suya sin coincidir con trabajo de Claude).
 **Necesitan aprobación del PO antes de empezar:** cambiar visibilidad o configuración del repositorio; pagar, instalar o conectar cualquier herramienta; usar en el juego cualquier recurso externo; decisiones de licencia (p. ej. excluir Hunyuan3D por la UE/UK); integrar cualquier PR en `main`; cambiar la visión o el alcance de ORIGIN 001; empezar T-007/T-008 si hay dudas de reparto de audio y guion.
 **Necesitan al PO como persona:** pruebas en Godot y en el Moto g54, escuchar el audio, juicio visual, muestra para el quitafondos, especificaciones del otro equipo.

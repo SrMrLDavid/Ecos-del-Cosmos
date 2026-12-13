@@ -26,5 +26,5 @@ Formato: decisión · motivo · alternativas · consecuencias · fuente. Las ant
 | D-20 | Prueba de escritura de ChatGPT aislada en `chatgpt/prueba-escritura`, sin acciones simultáneas de Claude | PO, 13-dic | Prueba conjunta | Pendiente de ejecución |
 | D-21 | Blender se ejecuta en el otro equipo del PO (no en la nube); el hardware de IA 3D se decidirá con sus especificaciones | PO, 13-dic | Ruta de nube (`bpy`) | Especificaciones pendientes |
 | D-22 | El trabajo de código de Claude va en ramas `claude/...` con PR en borrador; `main` y el PR #1 no se tocan sin autorización del PO | PO, 13-dic | Commit directo a `main` | Las entregas DB salen de la rama de trabajo |
-| D-23 | Editor de criatura inmersivo y libre con presupuesto de ADN, abierto por un botón con forma de ADN al reunir lo necesario para evolucionar; debe ser distinto y mejor que el de Spore | PO, 13-dic | Elegir 1 de 3 adaptaciones de un menú | Concepto aprobado; ubicación en la estructura (A/B/C) pendiente; sin implementar |
+| D-23 | Editor de criatura inmersivo y libre con presupuesto de ADN, abierto por un botón con forma de ADN al reunir lo necesario para evolucionar; debe ser distinto y mejor que el de Spore | PO, 13-dic | Elegir 1 de 3 adaptaciones de un menú | Concepto y opción A (entrada 012, renumeración 012→013, 013→014) aprobados 13-dic; sin implementar |
 

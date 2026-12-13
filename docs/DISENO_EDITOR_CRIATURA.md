@@ -1,6 +1,6 @@
 # Propuesta: editor de criatura inmersivo (I-019)
 
-**Estado: concepto APROBADO por el PO el 2026-12-13 (con las precisiones de §8). Sin implementar ni probar. Pendiente: dónde va en la estructura (§6) y sus respuestas 3 y 4 de §7.** Reemplaza el «elegir 1 de 3 adaptaciones» de `DISENO_PROTOCELULA.md §7/§8`. El PO dijo que le parece bien la idea y que Claude decida lo mejor; como cambia el alcance de ORIGIN 001, la ubicación en la estructura sigue pendiente de su autorización (§6).
+**Estado: concepto APROBADO por el PO el 2026-12-13 (precisiones en §8). Ubicación: opción A elegida (entrada 012, entre la 011 y la integración). ADN: parte se pierde al morir (§9). Sin implementar ni probar.** Reemplaza el «elegir 1 de 3 adaptaciones» de `DISENO_PROTOCELULA.md §7/§8`. El PO dijo que le parece bien la idea y que Claude decida lo mejor; como cambia el alcance de ORIGIN 001, la ubicación en la estructura sigue pendiente de su autorización (§6).
 
 ## 1. Qué se verificó y qué no
 - **Verificado (SporeWiki, página «Creature Creator»):** el cuerpo de Spore es maleable y tiene una columna que se esculpe; hasta 228 partes funcionales en siete categorías (boca, sentidos, extremidades, manos, pies, armas, detalles); cada parte cuesta puntos de ADN y las más potentes cuestan más; hay deshacer/rehacer, atajos para duplicar, simetría y voltear piezas; toda criatura necesita boca para guardarse.
@@ -61,3 +61,16 @@ Hoy: 010 Mundo celular · 011 Célula y etapa · 012 · 013. Opciones:
 7. **Partes con nombre y función científica real** (flagelo, cilios, vacuola, fotopigmento…), cada una con su explicación breve, sin partes «de fantasía» en esta etapa.
 8. **Código de criatura:** copiar tu genoma como un texto corto para compartirlo o guardarlo. Es ligero y no necesita servidor.
 9. **Funciona en equipos modestos:** el límite de complejidad lo fija `Calidad` (E004), no el capricho del diseño.
+
+## 9. Respuestas del PO a §7 y lo que se toma de Dark Injection (2026-12-13)
+- **Estructura:** la recomendación (A) le pareció bien → entrada 012 «Editor de criatura»; las antiguas 012 y 013 pasan a 013 y 014. DB #7 pasa al editor; la candidata a cierre es DB #8 (**propuesta de Claude derivada de esto, el PO puede ajustarla**).
+- **ADN al morir:** el PO aprueba que se pierda. Propuesta de Claude: **se pierde una parte del ADN sin invertir** (el gastado ya está en el genoma); si hay hija, continúas como ella conservando el resto; el porcentaje sale de `datos/` y se afina probando. Los números no están fijados.
+- **Dark Injection** (descripción que pegó el PO; **no la verifiqué con la fuente**, el texto parece una descripción generada: tomarla con cautela): mod de Spore Aventuras Galácticas que quita casi todas las restricciones del editor. Lo que cuenta: más de 650 piezas de Darkspore; piezas de otras fases (incluida la célula); piezas invisibles para criaturas flotantes; complejidad sin límite y ADN gratis; altura, anchura y escalado ampliados; **asas cuadradas para mover piezas sobre un eje con precisión**; cámara libre arriba y abajo; texturas, patrones y más de 90 efectos visuales; unas 20 habilidades nuevas; un editor de células 3D con columna modificable; piezas desbloqueables jugando; **«Modificador Genético» para editar la criatura en fases avanzadas**; **guardado forzado**; 5 interfaces y 4 fondos; compartir criaturas dentro de aventuras.
+- **Qué aprovechar (propuesta):**
+  1. **Asas de precisión por eje** para mover/escalar partes (además del arrastre libre): útil con el dedo.
+  2. **Cámara libre** alrededor y arriba/abajo del cuerpo.
+  3. **Rangos de forma y escala amplios**, que crecen con las etapas.
+  4. **Editor reutilizable en etapas futuras** (equivalente al «Modificador Genético»): se diseña desde ya como módulo, no como pantalla de una sola etapa.
+  5. **Modo libre/creativo separado de la campaña**, sin costes ni límite de complejidad más allá del que soporte el equipo: da la libertad de Dark Injection sin romper el presupuesto de ADN de la partida. **Idea nueva de Claude, no aprobada.**
+  6. Pinturas/patrones de membrana y efectos visuales: valor estético, **fuera de ORIGIN 001** salvo lo mínimo (color); se registra para versiones posteriores.
+- **No se toma:** ADN gratis y sin límites dentro de la campaña (choca con la evolución con presión que el PO aprobó), ni piezas de fantasía ajenas a la etapa.

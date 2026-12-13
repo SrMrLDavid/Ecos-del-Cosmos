@@ -52,8 +52,8 @@ Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`
 |---|---|---|
 | 001 Recuperación y respaldo | **Hecha** | — |
 | 002 Arquitectura, convenciones y datos | **Hecha en PC** (headless, render por software; no probada en el Moto g54): catálogos JSON `habitats`, `partes`, `escalas`, `locomocion` + `Datos` + `prueba_arquitectura`. Sin cambio de comportamiento. | EON 012 |
-| 003 Núcleo | Pendiente (Escala, Etapas, Partida existen: se validan y completan) | EON 012 |
-| 004 Plataforma (entrada, UI adaptable, calidad) | Pendiente | EON 006, 012 |
+| 003 Núcleo | **Hecha en PC** (headless, render por software; no probada en el Moto g54): `Eventos`, `Registro`, mejoras a `Etapas`/`Escala`/`Partida`. Rama `claude/origin001-e003`, PR #3 borrador, **no integrada**. Entregada como DB #2 | EON 012 |
+| 004 Plataforma (entrada, UI adaptable, calidad) | **Hecha en PC** (headless; táctil, escala 3D y laboratorio **sin probar en el Moto g54**). Rama `claude/origin001-e004`, PR #4 borrador, **no integrada**. Compilación interna #3; toque mínimo 48 dp aún no aplicado a botones | EON 006, 012 |
 | 005 Persistencia (ranuras, recuperación) | Pendiente | EON 012 |
 | 006 Navegación y menús | Pendiente | EON 006, 012 |
 | 007 Audio | Pendiente | GENESIS 012/016 |
@@ -61,8 +61,9 @@ Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`
 | 009 Escalas y transiciones | Pendiente | EON 001, 008, 012 |
 | 010 Mundo celular | Pendiente (la simulación de EON 012 es el punto de partida) | EON 009-012 |
 | 011 Célula y etapa | Pendiente | EON 007-010 |
-| 012 Integración y pruebas | Pendiente | todo |
-| 013 Validación en dispositivos y cierre | Pendiente | todo |
+| 012 Editor de criatura (añadida 13-dic, D-23) | Pendiente | 011 |
+| 013 Integración y pruebas | Pendiente | todo |
+| 014 Validación en dispositivos y cierre | Pendiente | todo |
 
 | Compilación interna | Tras la entrada | Estado |
 |---|---|---|
@@ -72,7 +73,8 @@ Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`
 | DB #4 | 008 | Prevista |
 | DB #5 | 009 | Prevista |
 | DB #6 | 011 | Prevista |
-| DB #7 | 012 | Prevista (candidata a cierre) |
+| DB #7 | 012 | Prevista (editor de criatura; añadida 13-dic) |
+| DB #8 | 013 | Prevista (candidata a cierre) |
 
 ORIGIN 001 solo se cierra al pasar la lista de verificación del apartado 5 de `ORIGIN_001.md`. Después empieza ORIGIN 002.
 

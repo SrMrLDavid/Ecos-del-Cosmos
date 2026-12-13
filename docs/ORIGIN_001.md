@@ -29,8 +29,9 @@ Lo que **no** entra (va en versiones posteriores, ver `HOJA_DE_RUTA.md`): formac
 | Escalas | Cámara de escala continua universo → célula usando `Universo` y `PlanetaProc` | 009 |
 | Mundo celular | Parche periódico, mapa macro, corrientes, microhábitats, 5 hábitats desde datos, N organismos | 010 |
 | Célula y etapa | Cuerpo blando, locomoción real, comer/dieta, división, evolución, fin de etapa y puente | 011 |
-| Integración | Flujo completo automatizado de prueba, suite, soak, perfiles de rendimiento | 012 |
-| Validación | Pruebas en PC y Moto g54, mediciones, correcciones, entrega, registro | 013 |
+| Editor de criatura | Editor inmersivo libre con presupuesto de ADN, abierto por el botón «Evolucionar» (`DISENO_EDITOR_CRIATURA.md`) | 012 |
+| Integración | Flujo completo automatizado de prueba, suite, soak, perfiles de rendimiento | 013 |
+| Validación | Pruebas en PC y Moto g54, mediciones, correcciones, entrega, registro | 014 |
 
 ## 3. Entradas, qué significa "terminada", dependencias e integración
 
@@ -49,8 +50,9 @@ Una entrada está **terminada** cuando: (a) está implementada; (b) tiene prueba
 | 009 | Escalas y transiciones | 003, 008 | Registro `Sitio` y cadena de datos; selector de mundos de inicio que alcanza **los 5 hábitats** con **atmósfera primordial**; consulta de terreno para elegir el sitio; **descenso de 7 niveles** continuo (ver `DISENO_CONTINUIDAD_ESCALAS.md`) sin pantallas de carga ni cortes; solo 2 niveles en memoria a la vez | `Sitio`, `CamaraEscala` |
 | 010 | Mundo celular | 002, 003, 007, 009 | Los 5 hábitats desde datos **con su mecánica propia** (anillo de energía, ciclo húmedo-seco, metabolismo lento, mareas y día/noche, lluvia de moléculas); vector de estreses (térmico, osmótico, UV, desecación) y energía con sus fuentes; microhábitats distintos dentro de cada uno; los parámetros del hábitat salen del `Sitio`; N organismos soportados; ganchos de audio; presupuesto visual cumplido | `MundoMicro`, `SimCelula` (API estable) |
 | 011 | Célula y etapa | 010, 007 | Todo lo de `DISENO_PROTOCELULA.md`: 5 mecanismos de locomoción con coste de energía, dieta por partes (osmotrofia, fagocitosis con vacuola, fototrofia, quimiolitotrofia), 10 partes con contrapartidas, presiones y oferta de 3 adaptaciones por división, división con hija que tiene comportamiento y variación heredable, elección de descendiente, lisis con linaje, sintonía del Eco, cierre de etapa y puente; HUD sobre `Entrada` y `Calidad` | `Etapa.protocelula` |
-| 012 | Integración y pruebas | todas | Un **bot de punta a punta** juega menú → nueva partida → intro → etapa → guardar → continuar en headless; suite completa en 0 fallos; sesión larga simulada sin fugas de memoria | `pruebas/flujo_completo` |
-| 013 | Validación y cierre | 012 | Lista de verificación del apartado 5 pasada en PC y Moto g54; correcciones; build final; registro cerrado | Versión ORIGIN 001 |
+| 012 | Editor de criatura | 011, 004 | **Concepto aprobado por el PO el 13-dic (D-23); detalle de entrega por definir al empezarla.** Botón «Evolucionar» (ícono de ADN) al reunir lo necesario; editor inmersivo: forma libre del cuerpo, partes colocadas sobre la superficie con simetría, presupuesto de ADN con mantenimiento de energía, efectos físicos derivados de la geometría, panel en vivo, deshacer/rehacer, desbloqueo de partes por presiones; el ADN sin invertir se pierde en parte al morir; límite de complejidad por `Calidad`; reemplaza las «3 adaptaciones» de la 011 | `Editor`, `Genoma` v2 |
+| 013 | Integración y pruebas | todas | Un **bot de punta a punta** juega menú → nueva partida → intro → etapa → guardar → continuar en headless; suite completa en 0 fallos; sesión larga simulada sin fugas de memoria | `pruebas/flujo_completo` |
+| 014 | Validación y cierre | 013 | Lista de verificación del apartado 5 pasada en PC y Moto g54; correcciones; build final; registro cerrado | Versión ORIGIN 001 |
 
 ### Orden y paralelismo
 ```
@@ -58,7 +60,7 @@ Una entrada está **terminada** cuando: (a) está implementada; (b) tiene prueba
                  ├─ 005 ─┘
                  ├─ 007 ─┬─ 008 ─ 009
                  │       └─ 010 ─ 011
-                 └──────────────────┴─ 012 ─ 013
+                 └──────────────────┴─ 012 ─ 013 ─ 014
 ```
 010 puede avanzar en paralelo con 004-006 porque solo depende de 002/003.
 
@@ -71,13 +73,14 @@ Una entrada está **terminada** cuando: (a) está implementada; (b) tiene prueba
 | #4 | 008 | Audio por hábitat y primera cinemática con textos |
 | #5 | 009 | Zoom de escalas completo; presupuesto de memoria en teléfono |
 | #6 | 011 | Etapa Protocélula completa de punta a punta |
-| #7 | 012 | Candidata a cierre: todo el flujo, para tu pasada larga |
+| #7 | 012 | Editor de criatura: botón Evolucionar, edición libre y ADN |
+| #8 | 013 | Candidata a cierre: todo el flujo, para tu pasada larga |
 Si una entrada revela un problema, se corrige dentro de la versión; no se abre otra.
 
 ## 4. Riesgos que decidimos asumir desde ya
 - **Teléfono:** ya hubo cierres por formatos de textura y shaders en la GPU PowerVR del teléfono. Cada entrada con dibujo nuevo pasa por las etapas protegidas y se prueba en el teléfono en su DB.
 - **Audio:** no puedo oírlo; la aceptación de 007 depende de ti.
-- **Exportación:** se entrega ZIP de proyecto Godot (como hasta ahora). Un APK/ejecutable exportado solo se promete si en 013 se comprueba que hay plantillas de exportación; si no, se entregan los presets y se dice.
+- **Exportación:** se entrega ZIP de proyecto Godot (como hasta ahora). Un APK/ejecutable exportado solo se promete si en 014 se comprueba que hay plantillas de exportación; si no, se entregan los presets y se dice.
 - **Ciencia vs jugabilidad:** toda concesión (compresión del mapa ×10, velocidades) queda en `Escala` y en la documentación.
 
 ## 5. Qué debe funcionar y qué se prueba para cerrar ORIGIN 001
@@ -106,10 +109,10 @@ Si una entrada revela un problema, se corrige dentro de la versión; no se abre 
 | Zoom de escalas | sin tirones > 200 ms | igual |
 Los números reales se anotarán en el registro; si no se alcanzan, se baja el contenido, no se cierra la versión.
 
-**Automático:** suite completa en 0 fallos, incluido el bot de punta a punta (012).
+**Automático:** suite completa en 0 fallos, incluido el bot de punta a punta (013).
 
 ## 6. Cambios respecto al plan anterior (qué cambió de verdad)
-- Se **añadieron** entradas que antes no existían y que una base sólida exige: Plataforma (004), Narrativa (008) y Validación en dispositivos (013).
+- Se **añadieron** entradas que antes no existían y que una base sólida exige: Plataforma (004), Narrativa (008) y Validación en dispositivos (hoy 014). El 13-dic se añadió además el Editor de criatura (012).
 - **Separé** "mundo celular" de "célula y etapa" (010/011) y exigí N organismos desde ya.
 - **Agrupé** guardado y configuración con migración y recuperación; el menú pasó a depender de ellos.
 - El objetivo ya no es "cimientos"; es un tramo jugable integrado con arquitectura definitiva.
@@ -131,8 +134,9 @@ Los números reales se anotarán en el registro; si no se alcanzan, se baja el c
 | Rendimiento | Presupuestos, degradación, pruebas en dispositivos | Optimización de contenido de versiones futuras |
 | Roblox | Núcleo sin dibujo y datos en JSON (portables) | El port en sí |
 
-## 8. Revisión de cobertura de las 13 entradas (2026-12-13, Claude)
-**Conclusión:** las 13 entradas cubren el objetivo y los sistemas de la versión; **no hace falta añadir entradas**. Quedan 11 por hacer (003 a 013). Se confirman los puntos de entrega acordados con el PO:
+## 8. Revisión de cobertura (2026-12-13, Claude)
+**Actualización 13-dic:** el PO aprobó el editor de criatura (D-23) y la opción A: se añadió la **entrada 012 Editor de criatura** y las antiguas 012 y 013 pasaron a 013 y 014 (ahora son 14 entradas). La tabla de abajo conserva la numeración vieja del momento de la revisión; la vigente es la de §3 y las DB de §3.
+**Conclusión original:** las 13 entradas cubrían el objetivo; no hacía falta añadir entradas hasta que el PO pidió el editor. Quedaban 11 por hacer (003 a 013 vieja). Se confirman los puntos de entrega acordados con el PO:
 | DB | Después de | Qué podrá probar el PO |
 |---|---|---|
 | #2 | 003 | Línea base de rendimiento en el Moto g54 |
@@ -140,13 +144,13 @@ Los números reales se anotarán en el registro; si no se alcanzan, se baja el c
 | #4 | 008 | Audio por hábitat y primera cinemática |
 | #5 | 009 | Zoom de escalas y memoria |
 | #6 | 011 | Etapa Protocélula completa |
-| #7 | 012 | Candidata a cierre |
-| — | 013 | Validación y cierre (no es una DB) |
+| #7 | 012 vieja = 013 nueva | Candidata a cierre (ahora DB #8; la #7 pasó al editor) |
+| — | 013 vieja = 014 nueva | Validación y cierre (no es una DB) |
 **Hallazgos que conviene resolver (sin crear entradas nuevas):**
 1. **Incoherencia en este mismo documento:** el diagrama dice que 010 puede avanzar en paralelo con 004-006 «porque solo depende de 002/003», pero la tabla de la sección 3 dice que depende de 002, 003, 007 y 009. **Vale la tabla**; el diagrama es un resto del plan anterior. Corregirlo al empezar 010.
 2. **Contrato 008 ↔ 009:** la introducción necesita el secuenciador (008) y la cámara de escala (009). Propuesta: 008 entrega el secuenciador con planos de prueba y **deja el plano de descenso como una pista que 009 rellena**; la intro completa se comprueba en 009/012.
 3. **Prerrequisitos científicos externos:** R-02 (atmósfera primordial) antes de 009 y R-01 (ciencia de la protocélula) antes de 010/011 (ver `TAREAS.md`). Si no llegan a tiempo, se implementa con los valores actuales marcados como provisionales y se corrige después.
 4. **Cosas que no tienen entrada propia y deben ir como criterio de una existente:** (a) **tutorial/ayuda de controles y HUD de la etapa** → 011 (con el contenido) y 004 (controles); (b) **texto como datos y escala de fuente, remapeo de controles** (accesibilidad y localización básica; hoy solo español) → 004/006; (c) **créditos y avisos de licencias, y el marcador `ESTUDIO_NAME`** → 006; (d) **procedencia y licencia de todo el audio** → 007, anotada en `RECURSOS_EXTERNOS.md §8`; (e) **plantilla de entrega de cada DB** → ver `REGISTRO_DE_VERSIONES.md`.
-5. **Cómo prueba el PO:** hasta ahora ha abierto el proyecto en Godot (PC y editor de Android). Un APK exportado solo se promete si en 013 hay plantillas de exportación (ya indicado en §4).
+5. **Cómo prueba el PO:** hasta ahora ha abierto el proyecto en Godot (PC y editor de Android). Un APK exportado solo se promete si en 014 hay plantillas de exportación (ya indicado en §4).
 6. **Material nuevo del PO (contenido científico, herramientas, animaciones):** **no se añade a ORIGIN 001**. Queda en `CONTENIDO_CIENTIFICO.md`, `RECURSOS_EXTERNOS.md`, `IDEAS.md` y `HOJA_DE_RUTA.md` para sus versiones. Lo que ya está en 001 (hábitats, estrés por radiación, quimiolitotrofia, locomoción) se mantiene.
 

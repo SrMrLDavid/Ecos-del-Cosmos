@@ -8,7 +8,9 @@
 |---|---|
 | 001 Recuperación y respaldo | Hecha. |
 | 002 Arquitectura, convenciones y datos | Hecha y **probada solo en PC** (headless, render por software). 8 suites en 0 fallos. Moto g54: sin probar. |
-| 003-013 | Pendientes. Siguiente: 003 Núcleo → DB #2 (línea base de rendimiento en el Moto g54). |
+| 003 | **Hecha en PC** (PR #3 borrador, no integrada); entregada como DB #2. |
+| 004 | **Hecha en PC** (PR #4 borrador, no integrada); compilación interna #3; táctil y laboratorio sin probar en el Moto g54. |
+| 005-014 | Pendientes (la 012 «Editor de criatura» es nueva, D-23). Siguiente: 005 Persistencia, cuando el PO lo indique. |
 
 ## Qué funciona (con evidencia)
 - Suites en PC headless, 0 fallos el 12-dic: `arquitectura`, `celula`, `fisica`, `universo`, `criatura`, `planeta`, `jugable`, `pausa`. Ejecutadas por Claude en la nube con el binario Godot 4.7.2 (comandos en `ARQUITECTURA.md`).
