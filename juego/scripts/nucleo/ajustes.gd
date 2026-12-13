@@ -27,6 +27,7 @@ static func guardar() -> void:
 	if f == null:
 		Registro.anotar("error", "ajustes: no se pudo guardar"); return
 	f.store_string(JSON.stringify({"calidad": calidad, "musica": musica, "efectos": efectos, "mostrar_fps": mostrar_fps}))
+	Calidad.reiniciar()
 	Eventos.emitir(Eventos.AJUSTE_CAMBIADO, {"calidad": calidad, "musica": musica, "efectos": efectos})
 
 ## Nivel efectivo: 0 baja, 1 media, 2 alta.
@@ -58,10 +59,10 @@ static func aplicar_volumen() -> void:
 	if ie >= 0: AudioServer.set_bus_volume_db(ie, linear_to_db(maxf(efectos, 0.0001)))
 
 ## Multiplicador de cantidad de partículas según el nivel.
-static func factor_particulas() -> float: return [0.35, 0.7, 1.0][nivel()]
+static func factor_particulas() -> float: return float(Calidad.perfil_actual().get("particulas", 1.0))
 static func paso_modelado(intermedio: bool) -> float:
-	var n := nivel()
-	return [0.28, 0.22, 0.2][n] if intermedio else [0.22, 0.17, 0.14][n]
+	var p := Calidad.perfil_actual()
+	return float(p.get("paso_modelado_int" if intermedio else "paso_modelado", 0.2))
 
 # ---- Etapas protegidas: si el juego se cierra a mitad de una etapa gráfica, la próxima vez esa etapa se omite sola.
 const RUTA_ETAPAS := "user://etapas.json"

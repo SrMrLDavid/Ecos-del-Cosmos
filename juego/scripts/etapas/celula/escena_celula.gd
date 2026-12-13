@@ -31,10 +31,7 @@ var t_guardado := 0.0
 var genoma: Dictionary
 var guardado_fin := false
 # entrada
-var id_joy := -1
-var origen_joy := Vector2.ZERO
-var mov_tactil := Vector2.ZERO
-var id_mirar := -1
+var tactil := EntradaTactil.new(0.42)
 var sube := false
 var baja := false
 # interfaz
@@ -75,7 +72,7 @@ func _ready() -> void:
 		for pn in Partida.mejoras:
 			if Genoma.PARTES.has(pn): sim.mejoras.append(pn); genoma = Genoma.con_parte(genoma, pn)
 		if "protocelula" in Partida.completadas: sim.fase = "completo"; guardado_fin = true; sim.pulsos_sentidos = SimCelula.PULSOS_META
-	if Ajustes.nivel() >= 2: get_viewport().msaa_3d = Viewport.MSAA_2X
+	if int(Calidad.perfil_actual().get("msaa", 0)) >= 2: get_viewport().msaa_3d = Viewport.MSAA_2X
 	_crear_mundo()
 	_crear_moleculas()
 	criatura = Criatura.new(); add_child(criatura); criatura.aplicar(genoma)
@@ -235,50 +232,36 @@ func _evolucionar(pn: String) -> void:
 # ------------------------------------------------------------------ entrada
 func _unhandled_input(ev: InputEvent) -> void:
 	var vs := get_viewport().get_visible_rect().size
-	if ev is InputEventScreenTouch:
-		if ev.pressed:
-			if ev.position.x < vs.x * 0.42 and id_joy == -1:
-				id_joy = ev.index; origen_joy = ev.position; circulo_joy.visible = true; circulo_joy.position = ev.position - Vector2(75, 75)
-			elif ev.position.x >= vs.x * 0.42 and id_mirar == -1:
-				id_mirar = ev.index
-		else:
-			if ev.index == id_joy: id_joy = -1; mov_tactil = Vector2.ZERO; circulo_joy.visible = false
-			if ev.index == id_mirar: id_mirar = -1
-	elif ev is InputEventScreenDrag:
-		if ev.index == id_joy:
-			var d: Vector2 = (ev.position - origen_joy) / 70.0
-			mov_tactil = Vector2(d.x, -d.y).limit_length(1.0)
-		elif ev.index == id_mirar:
-			_mirar(ev.relative * 0.006)
-	elif ev is InputEventMouseMotion:
+	var g := tactil.procesar(ev, vs)
+	Entrada.tactil_mover = tactil.mov
+	circulo_joy.visible = tactil.activo
+	if tactil.activo: circulo_joy.position = tactil.origen - Vector2(75, 75)
+	if g != Vector2.ZERO: _mirar(g * 0.006)
+	if ev is InputEventMouseMotion:
 		if ev.device != -1 and (ev.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0: _mirar(ev.relative * 0.004)
-	elif ev is InputEventKey and ev.pressed and ev.keycode == KEY_SPACE:
+	elif Entrada.es(ev, "accion"):
 		_accion()
 	elif ev is InputEventMouseButton and ev.pressed and ev.device != -1:
 		if ev.button_index == MOUSE_BUTTON_WHEEL_UP: dist_cam = maxf(4.5, dist_cam - 0.7)
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN: dist_cam = minf(16.0, dist_cam + 0.7)
 
+func _exit_tree() -> void:
+	Entrada.tactil_mover = Vector2.ZERO
+
 func _mirar(rel: Vector2) -> void:
 	yaw -= rel.x
 	pitch = clampf(pitch - rel.y, -1.3, 1.3)
-
-func _teclas() -> Vector2:
-	var v := Vector2.ZERO
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP): v.y += 1
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN): v.y -= 1
-	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): v.x += 1
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): v.x -= 1
-	return v
 
 # ------------------------------------------------------------------ bucle
 func _process(delta: float) -> void:
 	t += delta
 	var base := Basis.from_euler(Vector3(pitch, yaw, 0.0))
 	var mov := Vector3.ZERO
-	var m2 := mov_tactil + _teclas()
+	var m2 := Entrada.mover()
 	mov = (-base.z * m2.y + base.x * m2.x)
-	if sube or Input.is_key_pressed(KEY_E) or Input.is_key_pressed(KEY_SHIFT): mov += Vector3.UP
-	if baja or Input.is_key_pressed(KEY_Q) or Input.is_key_pressed(KEY_CTRL): mov += Vector3.DOWN
+	if sube: mov += Vector3.UP
+	if baja: mov += Vector3.DOWN
+	mov += Vector3.UP * Entrada.vertical()
 	if captura: mov = _auto()
 	var fase_antes := sim.fase
 	sim.paso(delta, mov)

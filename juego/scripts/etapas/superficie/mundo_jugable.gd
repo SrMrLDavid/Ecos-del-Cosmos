@@ -27,10 +27,7 @@ var pitch := 0.0
 var captura := false
 var hecho_cap := {}
 # entrada
-var id_joy := -1
-var origen_joy := Vector2.ZERO
-var mov_tactil := Vector2.ZERO
-var id_mirar := -1
+var tactil := EntradaTactil.new(0.45)
 var sens_tactil := 0.006
 var sens_raton := 0.004
 # interfaz
@@ -171,44 +168,28 @@ func _aviso(texto: String, seg: float) -> void:
 # ------------------------------------------------------------------ entrada
 func _unhandled_input(ev: InputEvent) -> void:
 	var vs := get_viewport().get_visible_rect().size
-	if ev is InputEventScreenTouch:
-		if ev.pressed:
-			if b_saltar.get_global_rect().has_point(ev.position): return
-			if ev.position.x < vs.x * 0.45 and id_joy == -1:
-				id_joy = ev.index; origen_joy = ev.position; circulo_joy.visible = true; circulo_joy.position = ev.position - Vector2(75, 75)
-			elif ev.position.x >= vs.x * 0.45 and id_mirar == -1:
-				id_mirar = ev.index
-		else:
-			if ev.index == id_joy: id_joy = -1; mov_tactil = Vector2.ZERO; circulo_joy.visible = false
-			if ev.index == id_mirar: id_mirar = -1
-	elif ev is InputEventScreenDrag:
-		if ev.index == id_joy:
-			var d: Vector2 = (ev.position - origen_joy) / 70.0
-			mov_tactil = Vector2(d.x, -d.y).limit_length(1.0)
-		elif ev.index == id_mirar:
-			_mirar(ev.relative * sens_tactil)
-	elif ev is InputEventMouseMotion:
+	var g := tactil.procesar(ev, vs, [b_saltar.get_global_rect()])
+	Entrada.tactil_mover = tactil.mov
+	circulo_joy.visible = tactil.activo
+	if tactil.activo: circulo_joy.position = tactil.origen - Vector2(75, 75)
+	if g != Vector2.ZERO: _mirar(g * sens_tactil)
+	if ev is InputEventMouseMotion:
 		if ev.device != -1 and (ev.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
 			_mirar(ev.relative * sens_raton)
-	elif ev is InputEventKey and ev.pressed and ev.keycode == KEY_SPACE:
+	elif Entrada.es(ev, "accion"):
 		jugador.saltar()
+
+func _exit_tree() -> void:
+	Entrada.tactil_mover = Vector2.ZERO
 
 func _mirar(rel: Vector2) -> void:
 	jugador.girar(-rel.x)
 	pitch = clampf(pitch - rel.y, -1.3, 1.3)
 
-func _entrada_teclado() -> Vector2:
-	var v := Vector2.ZERO
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP): v.y += 1
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN): v.y -= 1
-	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): v.x += 1
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): v.x -= 1
-	return v
-
 # ------------------------------------------------------------------ bucle
 func _process(delta: float) -> void:
 	t += delta
-	var mov := mov_tactil + _entrada_teclado()
+	var mov := Entrada.mover()
 	if captura: mov = _auto_captura(delta)
 	jugador.paso(delta, mov, 7.0)
 	var up := jugador.arriba()

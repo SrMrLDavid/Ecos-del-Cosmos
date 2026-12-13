@@ -14,6 +14,7 @@ const PARTIDA_CARGADA := "partida_cargada"     # {etapa, semilla, origen}
 const AJUSTE_CAMBIADO := "ajuste_cambiado"     # {clave, valor}
 const PAUSA_CAMBIADA := "pausa_cambiada"       # {pausada}
 const ESCENA_CAMBIA := "escena_cambia"         # {a}
+const CALIDAD_CAMBIADA := "calidad_cambiada"   # {accion, escala, recorte}
 
 const MAX_SUSCRIPTORES := 32
 static var _susc: Dictionary = {}              # nombre -> Array[Callable]

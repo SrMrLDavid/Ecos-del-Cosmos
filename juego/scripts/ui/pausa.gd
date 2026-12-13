@@ -71,7 +71,7 @@ func alternar() -> void:
 	else: reanudado.emit()
 
 func _unhandled_input(ev: InputEvent) -> void:
-	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_ESCAPE:
+	if Entrada.es(ev, "pausa"):
 		alternar(); get_viewport().set_input_as_handled()
 
 func _exit_tree() -> void:

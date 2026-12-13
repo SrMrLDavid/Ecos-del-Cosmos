@@ -16,11 +16,14 @@ func _ready() -> void:
 	velo.set_anchors_preset(Control.PRESET_FULL_RECT); capa.add_child(velo)
 	Ajustes.preparar_buses()
 	Registro.iniciar_sesion()
+	Entrada.preparar()
+	Calidad.aplicar(get_viewport())
 
 var _t_volcado := 0.0
 
 ## El rastro se vuelca cada pocos segundos; en pausa y al cerrar, de inmediato.
 func _process(d: float) -> void:
+	Calidad.paso(d, get_viewport())
 	_t_volcado += d
 	if _t_volcado >= 3.0:
 		_t_volcado = 0.0; Registro.volcar()

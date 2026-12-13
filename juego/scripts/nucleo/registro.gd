@@ -63,6 +63,12 @@ static func volcar() -> bool:
 	sucio = false
 	return true
 
+## Guarda un informe de texto/JSON (p. ej. del laboratorio de rendimiento) en user://. Devuelve si se pudo.
+static func guardar_informe(nombre: String, contenido: String) -> bool:
+	var f := FileAccess.open("user://" + nombre.get_file(), FileAccess.WRITE)
+	if f == null: anotar("error", "no se pudo guardar el informe " + nombre); return false
+	f.store_string(contenido); f.close(); return true
+
 ## Llamar una vez al arrancar. Conserva el rastro de la sesión anterior y detecta si terminó sin «cierre limpio».
 static func iniciar_sesion() -> bool:
 	sesion_anterior_anormal = false
