@@ -24,20 +24,38 @@ Actualizado: 2026-12-12. Prioridad: P0 bloquea / P1 siguiente / P2 después. **�
 | T-D1 | Sistema de memoria A-G, historia, guía ChatGPT | Hecho en rama `docs/memoria-y-coordinacion`; pendiente de revisión del PO |
 | T-D2 | Verificar si Claude puede crear Issues/etiquetas por la API de GitHub | Ver `COORDINACION.md` (resultado de la prueba) |
 | T-D3 | Confirmar con el PO: nomenclatura EON, C-04, C-08 | **Hecho** (12-dic 22:38); aplicado en `HISTORIA.md`. Falta: archivar la evidencia de las pruebas en el Moto g54 (C-08) cuando el PO la recupere |
-| T-D5 | Prueba controlada de escritura de ChatGPT en rama `chatgpt/prueba-escritura` | Propuesta; **requiere autorización del PO** |
+| T-D5 | Prueba controlada de escritura de ChatGPT en rama `chatgpt/prueba-escritura` | **Autorizada por el PO (2026-12-13)**; la ejecuta ChatGPT por su cuenta; sin ejecutar todavía (ver `COORDINACION.md`) |
 | T-D6 | Decidir visibilidad del repositorio | Pendiente del PO (`COORDINACION.md`) |
 | T-D4 | Unificar `PROGRESO.md` raíz y `docs/PROGRESO.md` | Propuesta; no se hace sin aprobación |
 
-## Investigación y revisión (candidatas para ChatGPT o Claude; sin asignar)
-| Id | Tarea | Notas |
-|---|---|---|
-| R-01 | Revisar la ciencia de `DISENO_PROTOCELULA.md §13` (establecido vs hipótesis) con fuentes | Entregable: informe con referencias |
-| R-02 | Atmósfera y química primordiales por tipo de planeta (para corregir `buscar_mundo_inicial`) | Bloquea T-009/T-010 en la parte científica |
-| R-03 | Revisión de código de `scripts/etapas/celula/` y `nucleo/` | Solo lectura; informe en PR o `docs/reportes/` |
-| R-04 | Investigación de audio: síntesis procedural vs muestras; licencias | Antes de T-007 |
-| R-05 | Revisión de los documentos de diseño: huecos, contradicciones | Solo lectura |
-| R-06 | Evaluar herramientas externas (ver `RECURSOS_EXTERNOS.md`) | Investigado con fuentes oficiales salvo lo marcado «no se pudo leer»; nada aprobado ni probado |
-| R-07 | Aclarar derechos del plan gratuito de Tripo y leer FAQ vigente de Mixamo / precios de Tripo | Pendiente (requiere acceso que Claude no tuvo) |
+## Investigación y revisión (candidatas para ChatGPT; **no tocan `juego/`** ni la programación de Claude)
+Entrega: informe con referencias, por el PO o por PR en una rama `chatgpt/…` (solo si su prueba de escritura lo confirma). Ruta sugerida del informe: `docs/reportes/AAAA-MM-DD_<id>.md`.
+| Id | Tarea | Prioridad / por qué | Puede empezar |
+|---|---|---|---|
+| R-02 | Atmósfera y química primordiales por tipo de planeta y hábitat (corrige `buscar_mundo_inicial`) | **P1: bloquea ORIGIN001-E009** | ChatGPT, ya |
+| R-01 | Revisar la ciencia de `DISENO_PROTOCELULA.md §13` (establecido vs hipótesis) con fuentes | **P1: bloquea E010/E011** | ChatGPT, ya |
+| R-04 | Audio: síntesis procedural vs muestras, ambientes por hábitat, licencias | P1: antes de E007 | ChatGPT, ya |
+| R-03 | Revisión de código de `scripts/etapas/celula/` y `nucleo/` (solo lectura) | P2 | ChatGPT, ya (sobre `main`) |
+| R-05 | Revisión de los documentos de diseño: huecos y contradicciones | P2 | ChatGPT, ya |
+| R-08 | Validar `CONTENIDO_CIENTIFICO.md` §1 (componentes del universo) | P2 | ChatGPT, ya |
+| R-10 | Validar §2 y §4 (objetos estelares, fenómenos energéticos) | P3 | ChatGPT, ya |
+| R-11 | Validar §3, §5, §6 (estructuras, partículas, cuerpos menores) | P3 | ChatGPT, ya |
+| R-12 | Validar §7 y §8 (Luna, Big Bang a Tierra habitable) | P2: alimenta la versión 002 | ChatGPT, ya |
+| R-13 | Validar §9 a §11 (abiogénesis, procariotas, Gran Oxidación) | P1: solapa con R-01/R-02 | ChatGPT, ya |
+| R-14 | Validar §12 y §13 (eucariotas, multicelularidad, Cámbrico) | P3: versiones 003-004 | ChatGPT, ya |
+| R-09 | Licencia de **resultados** de TripoSR/TRELLIS/InstantMesh y licencias de U²-Net, IS-Net, BiRefNet | P2: antes de usar cualquier salida | ChatGPT o Claude, ya |
+| R-15 | Leer la documentación de Godot de animación y partículas y confirmar/corregir `RECURSOS_EXTERNOS.md §4c` | P2 | ChatGPT, ya |
+| R-16 | Verificar licencias de Material Maker, Instant Meshes, Rigify y aclarar IA de imagen local | P3 | ChatGPT, ya |
+| R-17 | Propuestas de mecánicas derivadas del contenido ya validado | P3: **después** de R-08..R-14 | ChatGPT, tras validación |
+| R-06/R-07 | Herramientas externas: estado en `RECURSOS_EXTERNOS.md` | Hecho en parte; R-07 sigue pendiente (Tripo de pago descartado por ahora) | — |
+| R-18 | Prueba comparativa de quitafondos (`RECURSOS_EXTERNOS.md §4d`) | P2 | **Necesita la muestra del PO**; Canva lo opera el PO |
+
+## Quién puede empezar qué (división inicial del PO, 2026-12-13; punto de partida, no definitiva)
+**Exclusivo de Claude (implementación; requiere escribir y ejecutar Godot):** ORIGIN001-E003 a E013 y todo cambio en `juego/`, compilaciones DB y ZIP, pruebas automáticas, correcciones de código. ChatGPT **revisa**, no implementa. Entrada en curso: E003 (rama `claude/origin001-e003`).
+**Puede empezar ya, sin aprobación adicional:** Claude, E003; ChatGPT, las tareas R marcadas «ya»; ambos, la prueba de escritura **por separado** (Claude ya hizo la suya; ChatGPT hará la suya sin coincidir con trabajo de Claude).
+**Necesitan aprobación del PO antes de empezar:** cambiar visibilidad o configuración del repositorio; pagar, instalar o conectar cualquier herramienta; usar en el juego cualquier recurso externo; decisiones de licencia (p. ej. excluir Hunyuan3D por la UE/UK); integrar cualquier PR en `main`; cambiar la visión o el alcance de ORIGIN 001; empezar T-007/T-008 si hay dudas de reparto de audio y guion.
+**Necesitan al PO como persona:** pruebas en Godot y en el Moto g54, escuchar el audio, juicio visual, muestra para el quitafondos, especificaciones del otro equipo.
+**Sin asignar aún:** T-007 (audio: programación por Claude, investigación por ChatGPT, escucha por el PO) y T-008 (guion).
 
 ## Necesitan al PO
 Pruebas en el Moto g54 (rendimiento, cierres, botón atrás), **escuchar el audio**, juicio visual, aprobar el reparto, decidir gasto o cuentas en herramientas externas, aprobar la integración a `main`, y la lista de verificación de cierre.

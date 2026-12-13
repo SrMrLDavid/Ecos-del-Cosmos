@@ -130,3 +130,23 @@ Los números reales se anotarán en el registro; si no se alcanzan, se baja el c
 | Guardado | Ranuras, migración, recuperación, linaje y posición | Datos de etapas posteriores (se añaden como campos nuevos) |
 | Rendimiento | Presupuestos, degradación, pruebas en dispositivos | Optimización de contenido de versiones futuras |
 | Roblox | Núcleo sin dibujo y datos en JSON (portables) | El port en sí |
+
+## 8. Revisión de cobertura de las 13 entradas (2026-12-13, Claude)
+**Conclusión:** las 13 entradas cubren el objetivo y los sistemas de la versión; **no hace falta añadir entradas**. Quedan 11 por hacer (003 a 013). Se confirman los puntos de entrega acordados con el PO:
+| DB | Después de | Qué podrá probar el PO |
+|---|---|---|
+| #2 | 003 | Línea base de rendimiento en el Moto g54 |
+| #3 | 006 | Menús, navegación, controles, pausa y guardado (**primera prueba amplia**) |
+| #4 | 008 | Audio por hábitat y primera cinemática |
+| #5 | 009 | Zoom de escalas y memoria |
+| #6 | 011 | Etapa Protocélula completa |
+| #7 | 012 | Candidata a cierre |
+| — | 013 | Validación y cierre (no es una DB) |
+**Hallazgos que conviene resolver (sin crear entradas nuevas):**
+1. **Incoherencia en este mismo documento:** el diagrama dice que 010 puede avanzar en paralelo con 004-006 «porque solo depende de 002/003», pero la tabla de la sección 3 dice que depende de 002, 003, 007 y 009. **Vale la tabla**; el diagrama es un resto del plan anterior. Corregirlo al empezar 010.
+2. **Contrato 008 ↔ 009:** la introducción necesita el secuenciador (008) y la cámara de escala (009). Propuesta: 008 entrega el secuenciador con planos de prueba y **deja el plano de descenso como una pista que 009 rellena**; la intro completa se comprueba en 009/012.
+3. **Prerrequisitos científicos externos:** R-02 (atmósfera primordial) antes de 009 y R-01 (ciencia de la protocélula) antes de 010/011 (ver `TAREAS.md`). Si no llegan a tiempo, se implementa con los valores actuales marcados como provisionales y se corrige después.
+4. **Cosas que no tienen entrada propia y deben ir como criterio de una existente:** (a) **tutorial/ayuda de controles y HUD de la etapa** → 011 (con el contenido) y 004 (controles); (b) **texto como datos y escala de fuente, remapeo de controles** (accesibilidad y localización básica; hoy solo español) → 004/006; (c) **créditos y avisos de licencias, y el marcador `ESTUDIO_NAME`** → 006; (d) **procedencia y licencia de todo el audio** → 007, anotada en `RECURSOS_EXTERNOS.md §8`; (e) **plantilla de entrega de cada DB** → ver `REGISTRO_DE_VERSIONES.md`.
+5. **Cómo prueba el PO:** hasta ahora ha abierto el proyecto en Godot (PC y editor de Android). Un APK exportado solo se promete si en 013 hay plantillas de exportación (ya indicado en §4).
+6. **Material nuevo del PO (contenido científico, herramientas, animaciones):** **no se añade a ORIGIN 001**. Queda en `CONTENIDO_CIENTIFICO.md`, `RECURSOS_EXTERNOS.md`, `IDEAS.md` y `HOJA_DE_RUTA.md` para sus versiones. Lo que ya está en 001 (hábitats, estrés por radiación, quimiolitotrofia, locomoción) se mantiene.
+

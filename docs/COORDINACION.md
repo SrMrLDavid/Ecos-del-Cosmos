@@ -27,8 +27,15 @@ Se aprobó el procedimiento: **ramas independientes para Claude y ChatGPT, Pull 
 1. Cada tarea tiene un responsable. 2. Cada tarea tiene alcance y archivos identificados. 3. Nadie modifica las áreas reservadas al otro. 4. **Ninguna IA integra directamente en `main`.** 5. Los cambios se revisan antes de incorporarse. 6. Los conflictos se resuelven antes de continuar. 7. Las generaciones y los respaldos anteriores permanecen protegidos.
 Además: **no se usa GitHub Projects por ahora** (primero deben bastar `TAREAS.md` y este archivo; se reevaluará), **no se añade otra aplicación de mensajería**, y mientras no haya una automatización comprobada **el PO sigue llevando los informes y resultados de una IA a la otra**. Ninguna IA cambia la configuración del repositorio ni hace pruebas de escritura sin autorización expresa del PO. Ambas IA pueden aportar ideas y cuestionar las propuestas de la otra; ninguna tiene autoridad para cambiar unilateralmente la visión del proyecto.
 
-## Prueba controlada de escritura de ChatGPT (propuesta; **no ejecutada**, requiere autorización del PO)
-Cuando el PO la autorice: ChatGPT crea la rama `chatgpt/prueba-escritura` desde `main` (nunca escribe en `main`); añade un archivo `docs/reportes/prueba_chatgpt.md` con la fecha y qué operaciones intentó; abre un PR en borrador; intenta comentar en el Issue #2. Resultado esperado: una tabla «operación → funcionó / falló / error» que se pega aquí. Hasta entonces, la escritura de ChatGPT figura como **no validada**.
+## Prueba controlada de escritura de ChatGPT (**autorizada por el PO el 2026-12-13**; la ejecuta ChatGPT; aún no hecha)
+Cada IA comprueba **sus propias** capacidades, sin ejecutar acciones simultáneas con la otra. La de Claude ya está documentada abajo; la de ChatGPT es una actividad **separada y aislada**:
+1. Rama exclusiva `chatgpt/prueba-escritura` creada desde `main`. **Nunca escribir en `main`.**
+2. Crear un archivo pequeño de prueba (nuevo, p. ej. `docs/reportes/2026-12-13_prueba_escritura_chatgpt.md`) con la fecha y las operaciones intentadas. No modificar código del juego ni los documentos principales.
+3. Abrir un PR **en borrador** (etiqueta `chatgpt`).
+4. Intentar comentar en el Issue #2.
+5. Registrar en ese archivo y en el PR una tabla: operación → funcionó / falló / error, y **qué permisos o herramientas fueron necesarios**.
+6. Claude no toca esa rama ni hace nada en paralelo; el PO decide si el PR se descarta o se integra.
+Hasta que se ejecute, la escritura de ChatGPT sigue **no validada**.
 
 ## Visibilidad del repositorio (decisión pendiente del PO; hoy es público y no se cambia)
 El PO quiere proteger trabajo, ideas, código y documentación mientras el juego está en desarrollo, y **no ha decidido que sea de código abierto**. Estado medido el 2026-12-12 por lectura: 0 forks, 0 estrellas, 0 observadores. Nadie debe cambiar la visibilidad ni la configuración del repositorio sin autorización expresa del PO.
@@ -54,10 +61,16 @@ Recomendación para decidir (no es decisión): mientras el juego no esté listo 
 | Área | Archivos | Responsable | Rama | Desde | Estado |
 |---|---|---|---|---|---|
 | Documentación de memoria y coordinación | `docs/00_INICIO.md`, `docs/{CONTEXTO_MAESTRO,ESTADO,HISTORIA,IDEAS,DECISIONES,TAREAS,COORDINACION,RECURSOS_EXTERNOS,GUIA_CHATGPT}.md`, `AGENTS.md`, `CLAUDE.md`, `.github/` | Claude | `docs/memoria-y-coordinacion` | 2026-12-12 | En revisión por el PO |
-| Código del juego (`juego/`) | — | nadie | — | — | Libre. No hay desarrollo en curso hasta que el PO apruebe. |
+| Núcleo de ORIGIN001-E003 (`juego/scripts/nucleo/`, `juego/pruebas/` asociadas, y los consumidores que se adapten) | ver el PR de la rama | Claude | `claude/origin001-e003` | 2026-12-13 | **En curso. Nadie más toca `juego/`.** |
+| Prueba de escritura de ChatGPT | `docs/reportes/2026-12-13_prueba_escritura_chatgpt.md` (nuevo) | ChatGPT | `chatgpt/prueba-escritura` | autorizada | Por ejecutar; aislada |
+| Investigación de ChatGPT (tareas R) | `docs/reportes/*` (archivos nuevos) | ChatGPT | `chatgpt/<tarea>` si puede escribir; si no, entrega por el PO | — | Sin conflicto con `juego/` |
 | Respaldos (`archivo/`, rama `eon-respaldo`) | todo | **nadie** | — | — | Protegido: solo lectura |
 
 ## Relevo (más reciente arriba)
+### 2026-12-13 · Claude · docs (tercera pasada) y arranque de ORIGIN001-E003
+- **Docs, rama `docs/memoria-y-coordinacion` (PR #1, borrador):** división del trabajo, tareas R-01 a R-18, `CONTENIDO_CIENTIFICO.md` (nuevo), IA 3D abiertas con licencias leídas, flujo gratuito, métodos de animación, revisión de cobertura de las 13 entradas.
+- **Código:** E003 en la rama `claude/origin001-e003` (desde `main`; no toca `main`).
+- **No tocar:** `juego/` (Claude), `archivo/`, rama `eon-respaldo`, configuración del repositorio.
 ### 2026-12-12 (noche) · Claude · tarea documental, segunda pasada
 - **Tarea:** aplicar las aclaraciones del PO. **Rama:** `docs/memoria-y-coordinacion` (PR #1, borrador, sin integrar).
 - **Hecho:** capacidades de ChatGPT corregidas (lectura comprobada, escritura no validada); sección de visibilidad; aclaraciones históricas (nomenclatura, C-04, C-08); `RECURSOS_EXTERNOS.md` ampliado con fuentes oficiales y flujo de producción; reparto marcado provisional.
@@ -87,13 +100,12 @@ Recomendación para decidir (no es decisión): mientras el juego no esté listo 
 | Publicación y mantenimiento | PO | Aún no hay fecha |
 | Arte y recursos | Ver `RECURSOS_EXTERNOS.md` | PO aprueba gasto |
 
-## Propuesta inicial de reparto (PROVISIONAL, **ninguna tarea está asignada**; el PO la revisa después de terminar esta revisión documental)
-Idea del PO:
-- **Claude:** implementación, integración, pruebas automáticas y compilaciones (en `TAREAS.md`: T-003, T-004, T-005, T-009, T-010, T-011, T-012).
-- **ChatGPT:** investigación científica, revisión de código y arquitectura, análisis de herramientas externas, diseño, documentación y revisión crítica de las entregas de Claude (R-01 a R-06). Escribe en el repositorio **solo si la prueba controlada confirma esa capacidad**; si no, entrega por el PO.
-- **PO:** prioridades, aprobaciones, comprobación visual y pruebas en dispositivos físicos, sobre todo el Moto g54.
-- **Ambas IA:** aportan ideas y cuestionan las propuestas de la otra; ninguna obedece sin criterio ni cambia unilateralmente la visión.
-- **Sin decidir:** audio (T-007) y guion (T-008).
+## División inicial del trabajo (propuesta del PO del 2026-12-13, punto de partida; las tareas concretas están en `TAREAS.md`)
+**Claude:** programación e implementación de las entradas de ORIGIN 001, arquitectura e integración, corrección de código, pruebas automáticas, ejecución de Godot en su entorno, compilaciones internas y entregas.
+**ChatGPT:** investigación científica y validación; investigación de universo, galaxias, estrellas, planetas y evolución; revisión de arquitectura y diseño; análisis de código y detección de errores; revisión de los PR y entregas de Claude; investigación de herramientas gratuitas, audio, animación y recursos; propuestas de mecánicas; documentación de resultados.
+**PO:** visión y prioridades; aprobar propuestas y decisiones importantes; pruebas reales en Godot y de las compilaciones internas; pruebas en el Moto g54; calidad visual y experiencia de juego; escuchar y aprobar el audio; autorizar la integración final de los PR.
+**Entre ambas IA:** intercambiar observaciones, cuestionar decisiones y proponer mejoras; que ninguna trabaje a ciegas ni duplique el trabajo de la otra. Dónde coinciden (p. ej. investigación de audio), se anota en el relevo quién la hace.
+**Límites de esta división:** hoy la capacidad de escritura de ChatGPT no está validada, así que sus entregas llegan por el PO hasta que la prueba lo confirme. Claude no oye audio ni puede probar en el teléfono. La división puede ajustarse después de la prueba de ChatGPT y de las primeras revisiones.
 
 ## Resultado de la prueba de escritura en GitHub
 Ejecutada por Claude el 2026-12-12 con `gh api` (REST) **antes** de la instrucción del PO de no hacer pruebas de escritura sin su autorización (esa instrucción llegó después; no se han hecho más). Lo creado (PR #1 en borrador, Issue #2, 9 etiquetas) queda para que el PO lo conserve o lo pida borrar:
@@ -104,9 +116,5 @@ Ejecutada por Claude el 2026-12-12 con `gh api` (REST) **antes** de la instrucci
 
 ## Decisiones y preguntas
 **Respondidas por el PO el 2026-12-12:** superficie de ChatGPT (Free, navegador, sin Codex); visibilidad (no cambiar; documentar pros y contras); nomenclatura (confirmada); C-04 y C-08 (ver `HISTORIA.md`); ramas, PR y etiquetas (aprobados); GitHub Projects y mensajería (no por ahora).
-**Siguen abiertas:**
-1. ¿Autorizas la prueba controlada de escritura de ChatGPT? ¿Cuándo?
-2. ¿Conservas el PR #1 (borrador), el Issue #2 y las 9 etiquetas ya creados, o prefieres que se borren?
-3. Visibilidad definitiva del repositorio (sin urgencia).
-4. Revisión final de la propuesta de reparto.
-5. Ver `RECURSOS_EXTERNOS.md → Decisiones que requieren al PO`.
+**Respondidas el 2026-12-13:** prueba de escritura de ChatGPT autorizada (aislada, en su rama); se **conservan** el PR #1 (borrador), el Issue #2 y las 9 etiquetas, y se reutilizan; repositorio público sin cambios; división inicial del trabajo.
+**Siguen abiertas:** visibilidad definitiva (sin urgencia); fin de la revisión documental y autorización de integrar el PR #1; ver `RECURSOS_EXTERNOS.md §9`.

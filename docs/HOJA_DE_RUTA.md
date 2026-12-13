@@ -30,3 +30,16 @@ Recorrido del juego: **origen del universo → galaxias → sistemas → planeta
 | Historia y mundo vivo | El Eco resuelto, cinemáticas finales, música profesional | 006 |
 
 Cada versión nueva conserva el núcleo de ORIGIN 001 (escala, etapas, datos, guardado, audio, cámara de escala, calidad). Lo que se añade son sistemas de juego y contenido, no cimientos.
+
+## Contenido científico y mecánicas propuestas por versión
+El material entregado por el PO el 2026-12-13 está registrado completo en `CONTENIDO_CIENTIFICO.md` (con su clasificación científica y su estado de validación, que hoy es **preliminar**). Dónde encaja, sin adelantar nada a ORIGIN 001:
+| Versión | Contenido que le corresponde |
+|---|---|
+| **001** | Abiogénesis en 5 hábitats, moléculas orgánicas, lípidos y protocélula, radiación como estrés, quimiolitotrofia y locomoción (ya diseñado) |
+| **002** | Componentes del universo en la cinemática, estructuras a gran escala, nebulosas y partículas, estrellas y remanentes en sistemas, cuerpos menores, planetas errantes, formación de la Luna (impacto de Theia), origen del agua, acreción |
+| **003** | LUCA, arqueas y bacterias, estromatolitos y biopelículas, cianobacterias, fotosíntesis oxigénica y Gran Oxidación, endosimbiosis (mecánica M-02), eucariotas |
+| **004** | Colonias, coanoflagelados, especialización, fauna de Ediacara, Explosión Cámbrica |
+| **006** | Fenómenos que alimentan al Eco: púlsares, ráfagas rápidas de radio, fondo cósmico, ondas gravitacionales sonificadas (concesiones declaradas) |
+| **Futuro sin fecha** | Magnetares, objetos Thorne-Żytkow, blázares, estallidos de rayos gamma como evento de extinción, neutrinos, antimateria, sublunas |
+Cada ítem entra al juego **solo después de validarse** (o con etiqueta de hipótesis/concesión).
+

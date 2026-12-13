@@ -11,7 +11,8 @@ Este es el mapa de la memoria del proyecto. Lo leen Claude, ChatGPT y el Product
 | E. Decisiones | `DECISIONES.md` | Por qué se eligió algo, alternativas, consecuencias. |
 | F. Tareas y problemas | `TAREAS.md` | Prioridades, dependencias, riesgos. |
 | G. Coordinación entre IA | `COORDINACION.md` | Relevo, bloqueos de áreas, canal GitHub, roles. |
-| Recursos externos | `RECURSOS_EXTERNOS.md` | Herramientas evaluadas y procedencia de cada recurso. |
+| Contenido científico | `CONTENIDO_CIENTIFICO.md` | Material de diseño con clasificación científica y estado de validación. |
+| Recursos externos | `RECURSOS_EXTERNOS.md` | Herramientas y flujos de producción evaluados; procedencia de cada recurso. |
 | Guía corta para ChatGPT | `GUIA_CHATGPT.md` | Lo mínimo para empezar sin leer todo. |
 
 Documentos de diseño que ya existían y se reutilizan sin duplicarlos: `ORIGIN_001.md` (plan de la versión), `HOJA_DE_RUTA.md`, `DISENO_PROTOCELULA.md`, `DISENO_CONTINUIDAD_ESCALAS.md`, `CALIDAD_VISUAL_Y_RENDIMIENTO.md`, `ARQUITECTURA.md`, `AUDITORIA.md`, `INVENTARIO_RECURSOS.md`.

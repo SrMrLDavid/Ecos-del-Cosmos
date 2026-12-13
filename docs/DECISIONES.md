@@ -20,3 +20,10 @@ Formato: decisión · motivo · alternativas · consecuencias · fuente. Las ant
 | D-14 | La visibilidad del repositorio **no cambia** hasta decisión expresa del PO; se documentan pros y contras | PO, 12-dic 22:38 | Pasarlo a privado ya | Hoy es público (`COORDINACION.md`) |
 | D-15 | Ninguna IA integra en `main`; nadie cambia la configuración del repo ni hace pruebas de escritura sin autorización | PO, 12-dic 22:38 | Integración directa | Más pasos, más control |
 | D-16 | Las pruebas del Moto g54 anteriores se registran como «comunicadas por el PO, evidencia pendiente», sin borrarlas ni degradarlas | PO, 12-dic 22:38 | Marcarlas «no probadas» | `HISTORIA.md` C-08 |
+| D-17 | Prioridad: flujo profesional con herramientas gratuitas o de código abierto, sin sacrificar calidad; nada de pagos ni contratos sin autorización; Tripo de pago descartado por ahora | PO, 13-dic | Pagar créditos o suscripciones | Más trabajo manual; `RECURSOS_EXTERNOS.md` |
+| D-18 | Se conservan y reutilizan el PR #1 (borrador), el Issue #2 y las 9 etiquetas | PO, 13-dic | Borrarlos | PR #1 sigue en borrador hasta autorización |
+| D-19 | División inicial de trabajo (Claude implementa; ChatGPT investiga y revisa; PO prioriza, prueba y aprueba) | PO, 13-dic | — | `COORDINACION.md`, `TAREAS.md` |
+| D-20 | Prueba de escritura de ChatGPT aislada en `chatgpt/prueba-escritura`, sin acciones simultáneas de Claude | PO, 13-dic | Prueba conjunta | Pendiente de ejecución |
+| D-21 | Blender se ejecuta en el otro equipo del PO (no en la nube); el hardware de IA 3D se decidirá con sus especificaciones | PO, 13-dic | Ruta de nube (`bpy`) | Especificaciones pendientes |
+| D-22 | El trabajo de código de Claude va en ramas `claude/...` con PR en borrador; `main` y el PR #1 no se tocan sin autorización del PO | PO, 13-dic | Commit directo a `main` | Las entregas DB salen de la rama de trabajo |
+

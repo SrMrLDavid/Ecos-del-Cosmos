@@ -75,3 +75,15 @@ Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`
 | DB #7 | 012 | Prevista (candidata a cierre) |
 
 ORIGIN 001 solo se cierra al pasar la lista de verificación del apartado 5 de `ORIGIN_001.md`. Después empieza ORIGIN 002.
+
+## Plantilla de entrega de cada compilación interna (DB)
+Cada DB se entrega como **ZIP completo del proyecto Godot** con un archivo `LEEME_DB_N.md` y capturas. El archivo dice:
+1. **Qué es:** nombre (p. ej. «ORIGIN 001 PROTOTYPE · Development Build #N»), rama y commit, fecha, entradas incluidas. No cierra la versión.
+2. **Cómo abrirlo:** en Godot 4.7.2 (PC o editor de Android) y escena de arranque.
+3. **Qué puedes probar ahora** (lista concreta) y **qué debes comprobar** (qué mirar, qué debería pasar).
+4. **Qué NO está implementado todavía.**
+5. **Qué se probó y dónde** (quién y en qué equipo; «solo PC headless» si es el caso) y **qué no se probó**.
+6. **Problemas conocidos.**
+7. **Cómo reportar** lo que veas (captura, consola, pasos).
+Se informa siempre de lo que funciona, lo no probado y lo no hecho, sin marcar nada como probado sin evidencia.
+
