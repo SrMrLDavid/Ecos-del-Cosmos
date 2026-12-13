@@ -1,6 +1,6 @@
 # Propuesta: editor de criatura inmersivo (I-019)
 
-**Estado: PROPUESTA de diseño escrita por Claude el 2026-12-13 a petición del PO. No aprobada, no implementada, no probada.** Reemplazaría el «elegir 1 de 3 adaptaciones» de `DISENO_PROTOCELULA.md §7/§8`. El PO dijo que le parece bien la idea y que Claude decida lo mejor; aun así cambia el alcance de ORIGIN 001, así que se necesita su aprobación (ver §7).
+**Estado: concepto APROBADO por el PO el 2026-12-13 (con las precisiones de §8). Sin implementar ni probar. Pendiente: dónde va en la estructura (§6) y sus respuestas 3 y 4 de §7.** Reemplaza el «elegir 1 de 3 adaptaciones» de `DISENO_PROTOCELULA.md §7/§8`. El PO dijo que le parece bien la idea y que Claude decida lo mejor; como cambia el alcance de ORIGIN 001, la ubicación en la estructura sigue pendiente de su autorización (§6).
 
 ## 1. Qué se verificó y qué no
 - **Verificado (SporeWiki, página «Creature Creator»):** el cuerpo de Spore es maleable y tiene una columna que se esculpe; hasta 228 partes funcionales en siete categorías (boca, sentidos, extremidades, manos, pies, armas, detalles); cada parte cuesta puntos de ADN y las más potentes cuestan más; hay deshacer/rehacer, atajos para duplicar, simetría y voltear piezas; toda criatura necesita boca para guardarse.
@@ -47,3 +47,17 @@ Hoy: 010 Mundo celular · 011 Célula y etapa · 012 · 013. Opciones:
 2. ¿Opción A, B o C de §6?
 3. ¿Qué te gusta concretamente de Dark Injection que quieras que incluya?
 4. ¿El ADN debe poder perderse (p. ej. al morir) o solo ganarse?
+
+## 8. Precisiones del PO (2026-12-13) y cómo superar a Spore
+**Cómo se abre (dicho por el PO):** cuando el jugador junta lo necesario para evolucionar, aparece un botón con forma de ADN («Evolucionar») que lleva al editor, como un menú o minijuego. **Interpretación de Claude, por confirmar:** evolucionar (editor, gasta ADN) y dividirse (linaje) son acciones separadas; el botón aparece al reunir el ADN necesario, y los requisitos de división de `DISENO_PROTOCELULA.md §6` no cambian. El umbral exacto saldrá de `datos/` y se afinará probando.
+
+**Meta del PO: que no sea igual a Spore, sino mejor y más actual** (Spore es de 2008). Ideas de Claude, todas **propuestas sin probar**, ordenadas por lo que más diferencia:
+1. **Esculpir como arcilla, pensado para el dedo:** además de nodos de columna, empujar y estirar la superficie blanda directamente; Spore se diseñó para ratón. Riesgo: coste de remodelado en el teléfono.
+2. **Prueba en el agua real:** el panel en vivo no es solo números; la célula nada en una corriente de muestra con la física del hábitat, y ves cómo reacciona el cambio.
+3. **Pistas del propio mundo, sin texto de tutorial:** si la presión es la corriente, las partes útiles brillan sutilmente; no hay una lista que te diga qué elegir.
+4. **Fantasma de la generación anterior:** superpuesto en transparencia para comparar lo que cambiaste.
+5. **Árbol de linaje:** ves tus generaciones y puedes volver a la forma de un ancestro.
+6. **Mutaciones espontáneas:** al abrir el editor el entorno te propone 2-3 variaciones azarosas coherentes con la presión; las aceptas, las modificas o las ignoras. Mezcla sorpresa y control.
+7. **Partes con nombre y función científica real** (flagelo, cilios, vacuola, fotopigmento…), cada una con su explicación breve, sin partes «de fantasía» en esta etapa.
+8. **Código de criatura:** copiar tu genoma como un texto corto para compartirlo o guardarlo. Es ligero y no necesita servidor.
+9. **Funciona en equipos modestos:** el límite de complejidad lo fija `Calidad` (E004), no el capricho del diseño.
