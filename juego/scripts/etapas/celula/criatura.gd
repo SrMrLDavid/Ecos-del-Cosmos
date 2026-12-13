@@ -192,7 +192,7 @@ func _process(d: float) -> void:
 		Ajustes.etapa_fin("blando"); probado = true
 	if estatico: return
 	_acum += d
-	var intervalo := 1.0 / (30.0 if Ajustes.nivel() == 0 else 60.0)
+	var intervalo := 1.0 / float(Calidad.perfil_actual().get("hz_animacion", 60))
 	if _acum >= intervalo:
 		_acum = 0.0
 		_deformar()

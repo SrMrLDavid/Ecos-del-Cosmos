@@ -1,0 +1,12 @@
+{
+  "acciones": {
+    "mover_arriba":  {"teclas": ["W", "Up"],    "mando": {"eje": 1, "signo": -1}},
+    "mover_abajo":   {"teclas": ["S", "Down"],  "mando": {"eje": 1, "signo": 1}},
+    "mover_izq":     {"teclas": ["A", "Left"],  "mando": {"eje": 0, "signo": -1}},
+    "mover_der":     {"teclas": ["D", "Right"], "mando": {"eje": 0, "signo": 1}},
+    "subir":         {"teclas": ["E", "Shift"], "mando": {"boton": 5}},
+    "bajar":         {"teclas": ["Q", "Ctrl"],  "mando": {"boton": 4}},
+    "accion":        {"teclas": ["Space"],      "mando": {"boton": 0}},
+    "pausa":         {"teclas": ["Escape"],     "mando": {"boton": 6}}
+  }
+}
