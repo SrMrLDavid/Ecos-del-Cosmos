@@ -210,7 +210,7 @@ func _crear_confirmacion(padre: Control) -> void:
 	panel_conf = TemaHud.panel(0.92); panel_conf.set_anchors_preset(Control.PRESET_CENTER)
 	panel_conf.offset_left = -300; panel_conf.offset_right = 300; panel_conf.offset_top = -110; panel_conf.offset_bottom = 110; padre.add_child(panel_conf)
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 14); panel_conf.add_child(v)
-	var l := TemaHud.etiqueta("Ya tienes una partida guardada.\n¿Empezar una nueva? Tendrás otro planeta y se reemplaza la anterior.", 18)
+	var l := TemaHud.etiqueta("Tus 3 ranuras de partida están ocupadas.\n¿Empezar una nueva? Tendrás otro planeta y se reemplaza la de la ranura activa.", 18)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(540, 0); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(l)
 	var f := HBoxContainer.new(); f.add_theme_constant_override("separation", 16); f.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(f)
 	var no := TemaHud.boton("Cancelar", 20); no.pressed.connect(func(): panel_conf.visible = false); f.add_child(no)
@@ -236,7 +236,7 @@ func _continuar() -> void:
 	Cargador.ir_a(escena, true, "partida")
 
 func _nueva() -> void:
-	if Partida.hay_guardada(): panel_conf.visible = true; panel_opc.visible = false
+	if Partida.nueva_pisa(): panel_conf.visible = true; panel_opc.visible = false
 	else: _empezar_nueva()
 
 func _empezar_nueva() -> void:

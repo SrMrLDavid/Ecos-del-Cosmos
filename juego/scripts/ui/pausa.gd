@@ -35,7 +35,7 @@ func _ready() -> void:
 	v.add_child(_deslizador("Efectos", Ajustes.efectos, func(x: float): Ajustes.efectos = x; Ajustes.aplicar_volumen()))
 	var bm := TemaHud.boton("Guardar y volver al menú", 20)
 	bm.pressed.connect(func():
-		Ajustes.guardar(); Partida.guardar(); get_tree().paused = false
+		Ajustes.guardar(); (Partida.guardar_ahora() or Partida.guardar()); get_tree().paused = false
 		Cargador.ir_a("res://escenas/menu.tscn", false))
 	v.add_child(bm)
 	var bf := CheckButton.new(); bf.text = "Mostrar rendimiento (FPS y memoria)"; bf.button_pressed = Ajustes.mostrar_fps

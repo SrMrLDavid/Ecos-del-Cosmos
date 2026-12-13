@@ -5,8 +5,6 @@ extends RefCounted
 
 const UNIVERSO := 20261206
 const VERSION := 2
-const RUTA := "user://partida.json"
-const RUTA_COPIA := "user://partida.bak"
 static var semilla := 0
 static var etapa := "protocelula"      # id de Etapas.LISTA
 static var completadas: Array = []     # ids de etapas ya superadas
@@ -17,11 +15,22 @@ static var macro := Vector3.ZERO       # posición macroscópica (mm) dentro del
 static var segundos_jugados := 0.0
 static var _cache: Dictionary = {}
 static var _cache_sem := -1
+## La escena en juego la registra para que `guardar_ahora()` (pausa, segundo plano) recoja el estado vivo antes de escribir.
+static var recolector: Callable = Callable()
 
+## ¿Hay alguna ranura con una partida que se pueda continuar?
 static func hay_guardada() -> bool:
-	return FileAccess.file_exists(RUTA) or FileAccess.file_exists(RUTA_COPIA)
+	Partidas.preparar(); return Partidas.mas_reciente() != -1
 
+## ¿Empezar una partida nueva pisaría una existente? Solo si las 3 ranuras están ocupadas.
+static func nueva_pisa() -> bool:
+	Partidas.preparar(); return Partidas.primera_libre() == -1 and Partidas.mas_reciente() != -1
+
+## Partida nueva en la primera ranura libre (si no hay, en la activa).
 static func nueva() -> void:
+	Partidas.preparar()
+	var n := Partidas.primera_libre()
+	Partidas.elegir(n if n != -1 else Partidas.activa)
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	semilla = rng.randi_range(1, 2000000000)
@@ -32,54 +41,62 @@ static func a_diccionario() -> Dictionary:
 	return {"version": VERSION, "semilla": semilla, "etapa": etapa, "completadas": completadas, "pulsos": pulsos,
 		"mejoras": mejoras, "adn": adn, "macro": [macro.x, macro.y, macro.z], "segundos": segundos_jugados}
 
-## Guarda de forma segura: escribe un archivo temporal, conserva una copia de la partida anterior y luego lo renombra.
-## Si el teléfono se cierra a mitad de escritura, la partida anterior sigue intacta.
+## Guarda en la ranura activa (escritura verificada con copia de la anterior; ver `Partidas`).
 static func guardar() -> bool:
-	var tmp := "user://partida.tmp"
-	var f := FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null:
-		Registro.anotar("error", "guardar: no se pudo crear el archivo temporal"); return false
-	f.store_string(JSON.stringify(a_diccionario())); f.close()
-	var da := DirAccess.open("user://")
-	if da == null:
-		Registro.anotar("error", "guardar: no se pudo abrir user://"); return false
-	if FileAccess.file_exists(RUTA):
-		if FileAccess.file_exists(RUTA_COPIA): da.remove("partida.bak")
-		da.rename("partida.json", "partida.bak")
-	var err := da.rename("partida.tmp", "partida.json")
-	if err != OK:
-		Registro.anotar("error", "guardar: renombrar falló (código %d)" % err); return false
-	Eventos.emitir(Eventos.PARTIDA_GUARDADA, {"etapa": etapa, "pulsos": pulsos})
+	Partidas.preparar()
+	if not Partidas.escribir(Partidas.activa, a_diccionario()): return false
+	Eventos.emitir(Eventos.PARTIDA_GUARDADA, {"etapa": etapa, "pulsos": pulsos, "ranura": Partidas.activa})
 	Registro.volcar()
 	return true
 
-## Convierte datos de cualquier versión anterior al formato actual.
+## Guarda recogiendo antes el estado vivo de la escena en juego. Sin escena registrada no hace nada (devuelve false).
+static func guardar_ahora() -> bool:
+	if not recolector.is_valid(): return false
+	recolector.call()
+	return guardar()
+
+## Convierte datos de cualquier versión anterior al formato actual, un paso por versión.
 static func migrar(d: Dictionary) -> Dictionary:
 	var v := int(d.get("version", 1))
-	if v < 2:
-		var e := str(d.get("etapa", "origen"))
-		d["etapa"] = "protocelula"
-		d["completadas"] = ["protocelula"] if e == "origen_completo" else []
-		d["pulsos"] = int(d.get("pulsos", 0))
-		d["version"] = 2
+	while v < VERSION:
+		match v:
+			1: d = _v1_a_v2(d)
+			_: break   # versión sin camino de migración: se deja tal cual
+		var nv := int(d.get("version", v))
+		if nv <= v: break
+		v = nv
 	return d
 
-static func cargar() -> bool:
-	for ruta in [RUTA, RUTA_COPIA]:
-		if not FileAccess.file_exists(ruta): continue
-		var f := FileAccess.open(ruta, FileAccess.READ)
-		if f == null: continue
-		var d: Variant = JSON.parse_string(f.get_as_text())
-		if typeof(d) != TYPE_DICTIONARY or not d.has("semilla"):
-			Registro.anotar("aviso", "cargar: %s está dañado o incompleto; se prueba la copia" % ruta.get_file()); continue
-		d = migrar(d)
+static func _v1_a_v2(d: Dictionary) -> Dictionary:
+	var e := str(d.get("etapa", "origen"))
+	d["etapa"] = "protocelula"
+	d["completadas"] = ["protocelula"] if e == "origen_completo" else []
+	d["pulsos"] = int(d.get("pulsos", 0))
+	d["version"] = 2
+	return d
+
+## Carga la ranura `n` (0 = la activa). Si no se puede, prueba las demás de la más reciente a la más antigua.
+static func cargar(n: int = 0) -> bool:
+	Partidas.preparar()
+	var orden: Array = [n if n > 0 else Partidas.activa]
+	var otras: Array = Partidas.listar()
+	otras.sort_custom(func(a, b): return a["guardado"] > b["guardado"])
+	for e in otras:
+		if e["ranura"] != orden[0]: orden.append(e["ranura"])
+	for r in orden:
+		var l := Partidas.leer(r)
+		if l["estado"] != "ok" and l["estado"] != "copia": continue
+		var d: Dictionary = migrar(l["datos"])
+		if int(d.get("version", VERSION)) > VERSION or not d.has("semilla"):
+			Registro.anotar("aviso", "cargar: la ranura %d es de una versión más nueva o está incompleta" % r); continue
 		semilla = int(d["semilla"]); etapa = str(d.get("etapa", "protocelula")); completadas = d.get("completadas", [])
 		pulsos = int(d.get("pulsos", 0)); mejoras = d.get("mejoras", []); adn = int(d.get("adn", 0))
 		var m: Array = d.get("macro", [0, 0, 0]); macro = Vector3(m[0], m[1], m[2]) if m.size() == 3 else Vector3.ZERO
 		segundos_jugados = float(d.get("segundos", 0.0))
 		if Etapas.indice(etapa) < 0:
 			Registro.anotar("aviso", "cargar: etapa desconocida '%s'; se usa la inicial" % etapa); etapa = Etapas.inicial()
-		Eventos.emitir(Eventos.PARTIDA_CARGADA, {"etapa": etapa, "semilla": semilla, "origen": ruta.get_file()})
+		if r != Partidas.activa: Partidas.elegir(r)
+		Eventos.emitir(Eventos.PARTIDA_CARGADA, {"etapa": etapa, "semilla": semilla, "ranura": r, "origen": l["estado"]})
 		return true
 	Registro.anotar("aviso", "cargar: no hay partida legible")
 	return false

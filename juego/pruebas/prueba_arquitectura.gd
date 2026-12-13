@@ -38,7 +38,7 @@ func _init() -> void:
 				if sin_com.contains(t): infracciones.append("%s usa '%s'" % [f.get_file(), t])
 	ok(infracciones.is_empty(), "la simulación y la ciencia no tocan nodos, entrada ni archivos (%d archivos revisados)%s" % [puros.size(), "" if infracciones.is_empty() else ": " + str(infracciones.slice(0, 5))])
 	# 2. acceso a archivos
-	var permitidos := ["partida.gd", "ajustes.gd", "datos.gd", "registro.gd"]
+	var permitidos := ["partida.gd", "ajustes.gd", "datos.gd", "registro.gd", "partidas.gd"]
 	var io: Array = []
 	for f in todos:
 		if f.get_file() in permitidos: continue
