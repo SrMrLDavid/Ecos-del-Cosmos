@@ -32,6 +32,14 @@ Reglas: la simulación (`Sim*`, `Mundo*`) nunca dibuja ni toca nodos; se prueba 
 - **`Etapas`**: `escena_de(id)` e `inicial()` son la única forma de saber a qué escena ir; ningún script escribe rutas de etapas. `validar()` comprueba la tabla. **`Escala`**: una etapa desconocida deja rastro y usa 1 m/unidad en lugar de cerrar el juego.
 - Consultar el rastro de una sesión: `registro.log` y `registro_anterior.log` en la carpeta de datos del usuario (en Godot: Proyecto → Abrir carpeta de datos de usuario).
 
+## Plataforma: Entrada, Calidad, laboratorio (ORIGIN001-E004)
+- **`Entrada`** (`nucleo/entrada.gd`): las acciones (`mover_*`, `subir`, `bajar`, `accion`, `pausa`) salen de `datos/controles.json` y se registran en `InputMap` una sola vez. Teclado, mando y táctil se leen igual: `Entrada.mover()`, `Entrada.vertical()`, `Entrada.es(ev, "accion")`. **Ninguna escena lee teclas directamente** (lo comprueba `prueba_arquitectura`).
+- **`EntradaTactil`**: joystick flotante (izquierda) + arrastre para mirar (derecha), sin nodos; la escena dibuja el círculo. Reemplaza el código táctil que estaba duplicado en la célula y en el mundo jugable.
+- **`Calidad`** + `datos/calidad.json`: perfiles baja/media/alta como datos (partículas, paso de modelado, Hz de animación, MSAA, escala mínima). `Ajustes` sigue decidiendo el nivel base (manual o por dispositivo) y delega los parámetros aquí.
+- **`VigilanteCalidad`** (puro): mide FPS por ventanas de 3 s y degrada según la política: primero la resolución de render (`scaling_3d_scale`, bilineal), luego el nivel de efectos; sube en orden inverso con histéresis. Solo actúa en modo "auto". El cargador le pasa cada fotograma; las acciones quedan en el `Registro` y en el evento `calidad_cambiada`.
+- **Laboratorio de rendimiento** (`escenas/lab_rendimiento.tscn`, botón en el menú): 16 pruebas (glow, niebla, tonal, MSAA, escala, partículas CPU/GPU, translúcidos, lectura de pantalla y de profundidad, luces, sombra, combinado) sobre una escena de referencia; guarda `lab_rendimiento.json`. Con render por software el informe lo declara y los números no valen como GPU.
+- `Entrada.toque_minimo(dpi, pantalla, vista)`: tamaño de 48 dp en unidades de vista. **Preparado y probado como función, aún no aplicado a los botones** (se aplica en la 006).
+
 ## Convenciones (las hace cumplir `pruebas/prueba_arquitectura.gd`)
 1. **La simulación no dibuja ni lee entrada.** `ciencia/*`, `sim_*.gd`, `mundo_micro`, `genoma`, `escala`, `etapas`, `sdf_malla` y `version` no usan nodos, `Input`, `get_tree()`, `preload` ni archivos.
 2. **Solo `Partida`, `Ajustes`, `Datos` y `Registro` tocan archivos.**
