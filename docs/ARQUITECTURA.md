@@ -40,9 +40,19 @@ Reglas: la simulación (`Sim*`, `Mundo*`) nunca dibuja ni toca nodos; se prueba 
 - **Laboratorio de rendimiento** (`escenas/lab_rendimiento.tscn`, botón en el menú): 16 pruebas (glow, niebla, tonal, MSAA, escala, partículas CPU/GPU, translúcidos, lectura de pantalla y de profundidad, luces, sombra, combinado) sobre una escena de referencia; guarda `lab_rendimiento.json`. Con render por software el informe lo declara y los números no valen como GPU.
 - `Entrada.toque_minimo(dpi, pantalla, vista)`: tamaño de 48 dp en unidades de vista. **Preparado y probado como función, aún no aplicado a los botones** (se aplica en la 006).
 
+## Persistencia: Partidas (ORIGIN001-E005)
+- **`Partidas`** (`nucleo/partidas.gd`) maneja 3 ranuras en `user://partidas/` (`ranura_N.json`, `.bak`, `.tmp`) y recuerda la ranura activa. `Partida` sigue siendo el estado en memoria y usa la ranura activa.
+- **Escritura segura:** se escribe `.tmp`, se **relee y valida**, se rota lo actual a `.bak` (solo si lo actual es sano) y se renombra. Un corte a medio escribir deja la partida anterior intacta.
+- **Suma de comprobación** (SHA-256 de los datos) dentro de cada archivo: detecta cortes y alteraciones aunque el JSON siga siendo válido. Estados de una ranura: `vacia`, `ok`, `copia` (se usó el `.bak`), `danada`, `futura` (formato más nuevo; no se borra ni se pisa sin avisar).
+- `nueva()` usa la primera ranura libre; solo pisa una si las 3 están ocupadas (`Partida.nueva_pisa()`). `cargar()` cae a la ranura legible más reciente si la pedida falla.
+- **Migración:** la partida anterior (`user://partida.json`) pasa a la ranura 1 y los archivos viejos se **renombran** a `.migrada`, no se borran. `Partida.migrar()` encadena un paso por versión (hoy v1→v2).
+- **Exportar/importar:** código de texto `ECOS1:` + base64 de datos comprimidos con la misma suma; `importar()` valida (formato, tamaño descomprimido ≤ 4 MB, suma, versión) y **no pisa nada sin que quien llama confirme**.
+- **`Partida.guardar_ahora()`:** la escena en juego registra un `recolector` con su estado vivo; la pausa, el paso a segundo plano y el cierre lo usan para guardar.
+- **Aún sin pantalla:** el selector de ranuras, exportar/importar y el aviso de «partida recuperada de la copia» **no tienen interfaz** (la hace la 006 Navegación y menús); el evento `ranura_recuperada` ya existe.
+
 ## Convenciones (las hace cumplir `pruebas/prueba_arquitectura.gd`)
 1. **La simulación no dibuja ni lee entrada.** `ciencia/*`, `sim_*.gd`, `mundo_micro`, `genoma`, `escala`, `etapas`, `sdf_malla` y `version` no usan nodos, `Input`, `get_tree()`, `preload` ni archivos.
-2. **Solo `Partida`, `Ajustes`, `Datos` y `Registro` tocan archivos.**
+2. **Solo `Partidas`, `Ajustes`, `Datos` y `Registro` tocan archivos.**
 3. **Los números de diseño viven en `juego/datos/*.json`** (hábitats, partes, escalas, locomoción) y se leen con `Datos.catalogo()/obtener()`. No se copian al código. Un id inexistente devuelve `{}` y deja el motivo en `Datos.errores`.
 4. **Cada catálogo tiene esquema** en `Datos.ESQUEMAS`; `Datos.validar_todo()` debe devolver una lista vacía. Un catálogo nuevo se agrega ahí.
 5. `null` en un JSON significa «sin límite físico»; `MundoMicro.perfil()` lo convierte a ±INF.
