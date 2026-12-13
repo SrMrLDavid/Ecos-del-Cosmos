@@ -573,7 +573,7 @@ func _terminar() -> void:
 		_capturar_final()
 		return
 	await get_tree().create_timer(1.2).timeout
-	transicion.salto(camara, func(): Cargador.ir_a("res://escenas/origen.tscn", false))
+	transicion.salto(camara, func(): Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false))
 
 func _capturar() -> void:
 	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:

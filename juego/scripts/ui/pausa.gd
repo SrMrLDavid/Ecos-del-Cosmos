@@ -65,6 +65,8 @@ func _process(_d: float) -> void:
 func alternar() -> void:
 	var p := not get_tree().paused
 	get_tree().paused = p; panel.visible = p; boton_pausa.visible = not p
+	Eventos.emitir(Eventos.PAUSA_CAMBIADA, {"pausada": p})
+	Registro.volcar()
 	if p: _refrescar()
 	else: reanudado.emit()
 

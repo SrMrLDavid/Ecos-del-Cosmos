@@ -24,8 +24,10 @@ static func cargar() -> void:
 
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
-	if f == null: return
+	if f == null:
+		Registro.anotar("error", "ajustes: no se pudo guardar"); return
 	f.store_string(JSON.stringify({"calidad": calidad, "musica": musica, "efectos": efectos, "mostrar_fps": mostrar_fps}))
+	Eventos.emitir(Eventos.AJUSTE_CAMBIADO, {"calidad": calidad, "musica": musica, "efectos": efectos})
 
 ## Nivel efectivo: 0 baja, 1 media, 2 alta.
 static func nivel() -> int:
@@ -97,7 +99,6 @@ static func etapa_fin(n: String) -> void:
 static func reiniciar_etapas() -> void:
 	etapas_off = []; etapa_pendiente = ""; _guardar_etapas()
 
+## Se conserva por compatibilidad: ahora escribe en Registro (anillo en memoria + registro.log), no en registro.txt.
 static func registro(msg: String) -> void:
-	var f := FileAccess.open("user://registro.txt", FileAccess.READ_WRITE if FileAccess.file_exists("user://registro.txt") else FileAccess.WRITE)
-	if f == null: return
-	f.seek_end(); f.store_line("%s  %s" % [Time.get_time_string_from_system(), msg]); f.flush()
+	Registro.anotar("juego", msg)

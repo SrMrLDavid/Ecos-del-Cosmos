@@ -228,7 +228,11 @@ func _sonido(tono: float, db: float = -10.0) -> void:
 # ------------------------------------------------------------------ acciones
 func _continuar() -> void:
 	if not Partida.cargar(): _nueva(); return
-	Cargador.ir_a("res://escenas/origen.tscn", true, "partida")      # la superficie solo llegará al final de la evolución
+	var escena := Etapas.escena_de(Partida.etapa)
+	if escena == "":
+		Registro.anotar("aviso", "continuar: la etapa '%s' no es jugable; se usa la inicial" % Partida.etapa)
+		escena = Etapas.escena_de(Etapas.inicial())
+	Cargador.ir_a(escena, true, "partida")
 
 func _nueva() -> void:
 	if Partida.hay_guardada(): panel_conf.visible = true; panel_opc.visible = false
