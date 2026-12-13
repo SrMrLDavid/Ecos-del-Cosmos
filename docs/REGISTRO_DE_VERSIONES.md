@@ -22,9 +22,9 @@ Se declarará cuando se cumpla todo esto, comprobado:
 | GENESIS | `archivo/GENESIS/` (+ SHA256.txt) | Proyecto de la Entrada 023 completo, entregas 009, 010 y 023 en ZIP, prototipo temprano de octubre, registro maestro 001-023, conceptos y bitácora |
 | EON | rama de git `eon-respaldo` (instantánea exacta del cierre, commit 5f9839d; la etiqueta `EON-012` no se pudo subir a GitHub desde este entorno) + `archivo/EON/` (piezas descartadas) | Todo el código, pruebas y documentos de EON 001-012 |
 
-Pendiente de GENESIS: solo tengo los archivos hasta la Entrada 023 (las 024-025 no están en mis archivos). Si existen, pásalos y se añaden al respaldo.
+Nota sobre GENESIS: el PO confirmó (12-dic-2026) que GENESIS llega hasta la Entrada 023; las menciones anteriores a «024-025» eran un error. Ver `HISTORIA.md` C-01.
 
-## GENESIS (1.ª generación) — Entradas 001-025
+## GENESIS (1.ª generación) — Entradas 001-023
 Detalle completo en `archivo/GENESIS/documentos/`. Resumen de lo que se conserva en archivo: juego 2D de espacio y planetas, mundo 3D de excavación (minería, derrumbes, refugios), Ecos (criaturas con canto por notas y Estática), industria/investigación/cuaderno, ciclo día-noche y supervivencia, audio procedural sin archivos, catálogos de datos en JSON y una demostración CISPPH aparte. Entregas conservadas: 009, 010, 023 y el prototipo temprano. Ver `docs/INVENTARIO_RECURSOS.md` para lo que se recupera.
 
 ## EON (2.ª generación) — Entradas 001-012 (cerrada)

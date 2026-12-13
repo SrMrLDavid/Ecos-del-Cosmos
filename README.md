@@ -1,8 +1,11 @@
 # Ecos del Cosmos
 
-Juego de supervivencia, evolución, exploración espacial y ecología sonora hecho en Godot 4.7.2 (renderizador Compatibility), pensado para equipos muy modestos. Un único juego que combina 2D, 2.5D y 3D, y que empieza con un universo procedural.
+Juego de supervivencia, evolución, exploración espacial y ecología sonora hecho en Godot 4.7.2 (renderizador Compatibility), pensado para equipos muy modestos. Un único juego en 3D que recorre desde el origen del universo hasta el origen de la vida y más allá. Empieza con un universo procedural.
 
 Este repositorio es independiente del proyecto universitario CISPPH.
+
+## Para trabajar en el proyecto (personas e IA)
+Empieza por `docs/00_INICIO.md`.
 
 ## Estado
 

@@ -1,0 +1,12 @@
+name: Revisión / hallazgo
+description: Observación de una revisión de código, diseño o ciencia
+body:
+  - type: textarea
+    attributes: {label: Qué se revisó (archivo, rama, commit)}
+  - type: textarea
+    attributes: {label: Hallazgo y evidencia}
+    validations: {required: true}
+  - type: dropdown
+    attributes: {label: Gravedad, options: [Bloquea, Importante, Menor, Sugerencia]}
+  - type: textarea
+    attributes: {label: Propuesta}
