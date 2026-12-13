@@ -15,9 +15,9 @@ Fecha de siembra: 2026-12-12.
 | I-007 | Portar el juego a Roblox más adelante | Aplazada (sin fecha) | PO, descripción inicial | Núcleo en GDScript portable (`AUDITORIA.md`) |
 | I-008 | Sonido como pilar | Decisión aprobada (principio) | PO | ORIGIN001-E007 |
 | I-009 | Reutilizar sistemas de GENESIS (audio por notas, catálogos JSON, ciclo de supervivencia, derrumbes) tras revisar función, compatibilidad, calidad y licencia | En evaluación | PO, 12-dic 01:50; candidatos en `INVENTARIO_RECURSOS.md` | `HISTORIA.md` §4 |
-| I-010 | Colaboración Claude + ChatGPT mediante GitHub con registro compartido | En evaluación (esta tarea) | PO, 12-dic 15:21 y 16:57 | `COORDINACION.md` |
-| I-011 | Evaluar ForgeGUI como herramienta de recursos visuales (no como sustituto del motor) | En evaluación | PO, 12-dic 15:21 | `RECURSOS_EXTERNOS.md` |
-| I-012 | Evaluar Blender, herramientas de audio, automatización y otras IA especializadas | En evaluación | PO, 12-dic 16:57 | `RECURSOS_EXTERNOS.md` |
+| I-010 | Colaboración Claude + ChatGPT mediante GitHub con registro compartido | Decisión aprobada (procedimiento de ramas/PR/etiquetas); la escritura de ChatGPT sigue **sin validar** | PO, 12-dic 15:21 y 16:57 | `COORDINACION.md` |
+| I-011 | Evaluar ForgeGUI como herramienta de recursos visuales (no como sustituto del motor) | En evaluación (investigada con fuentes de terceros; sin fuente oficial) | PO, 12-dic 15:21 | `RECURSOS_EXTERNOS.md` |
+| I-012 | Evaluar Canva, Tripo Studio, Mixamo, Blender, alternativas gratuitas, herramientas de audio, automatización y otras IA especializadas, y un flujo completo de producción de modelos y animaciones | En evaluación (investigada en `RECURSOS_EXTERNOS.md`; **nada aprobado ni implementado**) | PO, 12-dic 16:57 | `RECURSOS_EXTERNOS.md` |
 | I-013 | Ideas de GENESIS aún no recuperadas: inteligencia social y aliados, lenguaje acústico, geometría planetaria variable, dirección retro/dreamcore/liminal | Propuesta (históricas, no probadas en ORIGIN) | Registro GENESIS secciones 28, 15 | `archivo/GENESIS/documentos/` |
 
 Para añadir una idea: nueva fila con Id siguiente, estado «propuesta», quién la dijo, contexto y relaciones. Cambiar el estado solo con evidencia.

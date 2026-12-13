@@ -24,4 +24,4 @@ GENESIS (1.ª, 023 entradas) → EON (2.ª, 012 entradas, cerrada) → ORIGIN (3
 PO: David (visión, prioridades, aprobaciones, pruebas como jugador/tester). Claude y ChatGPT: arquitectura, programación, diseño, investigación, QA, documentación y recursos. Roles: `COORDINACION.md`.
 
 ## Fuera de alcance
-El proyecto universitario CISPPH es independiente y está terminado. Su material en `archivo/cispph_referencias/` es solo referencia. Ver contradicción C-04 en `HISTORIA.md`.
+El proyecto universitario C.I.S.P.P.H. es independiente de Ecos del Cosmos. Su lógica, código y sistemas **no se mezclan** con el videojuego. Su material en `archivo/cispph_referencias/` y las entradas GENESIS-E020 a E023 se conservan como antecedente histórico, sin borrarse ni renumerarse (decisión del PO, `HISTORIA.md` C-04).

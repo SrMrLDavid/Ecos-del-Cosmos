@@ -1,34 +1,105 @@
 # Recursos y herramientas externas
 
-Estado: **evaluación, nada instalado, pagado, conectado ni integrado** (orden del PO, 12-dic). Fecha: 2026-12-12.
-Cada afirmación dice de dónde sale. «General» = conocimiento general de Claude sin verificar hoy; **pendiente de comprobar** antes de decidir.
+**Estado: evaluación. Nada está instalado, pagado, conectado ni integrado.** No se ha modificado `juego/`. Actualizado 2026-12-12 por Claude.
+Estados usados: **investigado** (hay fuente leída) · **propuesto** (idea de Claude, sin aprobar) · **aprobado** (lo dijo el PO) · **implementado/probado** (existe y se ejecutó). Hoy todo lo de este documento es *investigado* o *propuesto*; **no hay nada aprobado, implementado ni probado**.
+Fuentes: se priorizaron páginas oficiales. Fechas de consulta: 2026-12-12 (la herramienta de lectura a veces devuelve una copia almacenada y no siempre indica su fecha). Lo que no pudo leerse en la fuente oficial queda **pendiente**. Los artículos de terceros no se usan como única prueba de precios, licencias ni privacidad.
 
-## 1. ForgeGUI
-**Fuentes:** análisis de terceros en nilo.io («ForgeGUI AI Features», escrito por un competidor, así que puede ser sesgado) y fichas de directorios. **No se pudo leer la web oficial ni sus términos**: todo lo de licencias y privacidad es **pendiente de comprobar en la fuente oficial**.
-| Pregunta | Lo que se encontró |
-|---|---|
-| Qué genera | Imágenes de interfaces (no UI funcional), miniaturas e iconos de juego en imagen estática, y un borrador 3D en **GLB** con textura a partir de texto/imagen de referencia, que «normalmente necesita limpieza, rigging y optimización». Orientado a Roblox/UEFN. |
-| Formatos | Solo GLB está documentado para 3D. Sin FBX/OBJ/STL. Imágenes se descargan directo. |
-| Límites | 3D exige suscripción de pago y reserva 60 créditos; una imagen estándar cuesta 10. Límites de triángulos de Roblox: decenas de miles. |
-| Precios (según la fuente, a verificar) | Gratis con créditos iniciales; Starter 9,90 USD/mes (1.000 créditos); Pro 19,90 (4.000); Studio 49,90 (10.000). Los planes de pago añaden generación privada, sin marca de agua y alta resolución. |
-| Licencia | La fuente **no indica** términos de propiedad ni de uso comercial en el plan gratuito. |
-| Privacidad | Las generaciones gratuitas **pueden aparecer en un catálogo público** salvo que se desactive; retención y entrenamiento: no indicado. |
-**Encaje:** como productor de recursos visuales sueltos (iconos, HUD, borradores 3D) podría servir; **no** reemplaza a Godot ni a un modelador. Un GLB de IA exigiría revisar escala, geometría y texturas antes de entrar a Godot (Godot importa glTF/GLB). Para nuestro estilo (simulación procedural por código, célula blanda en CPU) el aporte inicial sería sobre todo iconos/HUD. **Recomendación:** no usarlo hasta leer sus términos oficiales y probar una muestra gratuita con el PO, **sin subir material sensible** (catálogo público).
+## 1. Comparación (tipo de herramienta y qué falta comprobar)
+| Herramienta | Clasificación según lo leído | Fuente oficial leída | Pendiente |
+|---|---|---|---|
+| **Blender** | Libre y de código abierto (licencia GPL: conocimiento general, no leída hoy). Sin coste. | Requisitos: blender.org/download/requirements | Licencia oficial; si corre en el equipo del PO (ver §3) |
+| **Krita** | Libre, GPL v3; «lo que creas es de tu propiedad», sin restricciones de uso | krita.org/about/license | — |
+| **Photopea** (navegador) | Gratis «para cualquier propósito»; plan Premium opcional de pago único; los archivos «nunca salen de tu dispositivo»; «todo tu trabajo es tuyo» y puede venderse | photopea.com (términos y privacidad) | Qué funciones concretas tiene gratis (p. ej. quitar fondo); anuncios |
+| **GIMP** | Libre (GPL, conocimiento general) | No leída | Confirmar licencia y versión que corre en el PC del PO |
+| **Canva — quitar fondo** | Gratis «para probar» con límites **no especificados**; uso ilimitado con **Canva Pro** (suscripción) | canva.com/es_es/funciones/quitar-fondo-imagen | Cupo gratuito real, marca de agua, límites de tamaño; términos de uso comercial de lo que se exporta |
+| **Tripo Studio** | **Derechos poco claros** (contradicción entre páginas oficiales, ver §2) | tripo3d.ai: términos, ayuda de derechos comerciales, función imagen→3D | Precios y costes por operación (página de precios **no se pudo leer**); créditos gratuitos; formatos; rigging |
+| **Mixamo** | Gratis con cuenta Adobe (general); uso comercial permitido sin regalías según una publicación oficial de Adobe de 2022 sobre la vista previa | Publicación de Adobe en su comunidad (2022). **El FAQ oficial no pudo leerse** (bloqueado por el sitio) | Términos actuales; requisitos de modelo |
+| **ForgeGUI** | Gratis con créditos y catálogo público / planes de pago | **Solo terceros** (nilo.io); web oficial no leída | Términos oficiales |
+| Alternativas libres para el flujo | rembg, TripoSR y similares | No leídas | Investigar licencias y requisitos de hardware (§5) |
 
-## 2. Otras herramientas (general; verificar antes de decidir)
-| Herramienta | Problema que resolvería | Ventajas | Limitaciones / coste | Integración con Godot |
-|---|---|---|---|---|
-| Blender | Modelos 3D, rigging, bake de texturas | Gratis, abierto (GPL) | Curva de aprendizaje; el PO o una IA tendría que operarlo | Exporta glTF 2.0, que Godot importa |
-| Material Maker / Krita / GIMP | Texturas e iconos | Gratuitos | Trabajo manual | PNG/ORM a Godot |
-| Audacity, LMMS, o síntesis propia (`audio_notas` de GENESIS) | Efectos y música | Gratuitas / ya existe | Escucha solo la puede hacer el PO | OGG/WAV; o `AudioStreamGenerator` |
-| GitHub Actions (automatización) | Ejecutar las suites en cada PR | Gratis para repos públicos (general) | Requiere binario de Godot en CI; **pendiente de comprobar**; el escritor de workflows necesita permiso de escritura a `.github/workflows` | Las suites ya corren headless |
-| Otras IA especializadas (imagen, audio) | Arte y sonido | Rapidez | Licencias y procedencia inciertas; privacidad | Siempre pasan por la política de abajo |
+## 2. Hallazgos por herramienta
+### ForgeGUI (**solo fuentes de terceros**; la web oficial no se leyó)
+Según el análisis de nilo.io (de un competidor, posible sesgo): genera imágenes de interfaz (no UI funcional), miniaturas e iconos, y un borrador 3D en **GLB** que suele necesitar limpieza, rigging y optimización; el 3D exige plan de pago (60 créditos por modelo); planes citados de 9,90 / 19,90 / 49,90 USD al mes; las generaciones gratuitas **pueden aparecer en un catálogo público**; no indica licencia, propiedad ni uso de datos para entrenamiento. Todo eso queda **pendiente de comprobar en los términos oficiales**. Encaje: recursos visuales sueltos (iconos, HUD); no sustituye a Godot ni a un modelador. Orientado a Roblox/UEFN.
+### Canva — quitar fondo (consultado 2026-12-12)
+La página oficial dice «Pruébalo gratis o pásate a Canva Pro para uso ilimitado». Descarga «con fondo transparente en PNG, JPG o WEBP en alta resolución» (el PNG es el que conserva transparencia). Acepta subir JPG, PNG, HEIC, HEIF y WEBP. **No indica** cupo gratuito, límites de tamaño ni marca de agua. **No se clasifica como gratuita**: es gratuita con límite sin cifrar; el uso ilimitado requiere Pro.
+### Tripo Studio
+- **Función imagen→3D** (página oficial): admite una o varias vistas; exportación listada: STL, OBJ y FBX «y otros formatos» (**GLB/glTF no se confirmó**); texturizado por IA; rigging y animación como pasos opcionales («solid topology», sin mencionar retopología a cuadrángulos). No indica créditos gratuitos ni uso comercial.
+- **Derechos — contradicción entre páginas oficiales de Tripo:**
+  - *Términos de usuario* (§5.2.1): las salidas del plan gratuito son «públicas por defecto», se renuncia al derecho de autor y cualquiera puede explotarlas comercialmente sin atribución. Las salidas de pago son del usuario y pueden ser privadas (§5.2.2).
+  - *Ayuda «uso comercial»*: «Tripo retains all rights to Inputs and Outputs generated by Free Users» y uso comercial **«Not granted»** para el plan gratuito; los de pago tienen «full rights».
+  - Ambas coinciden en que **solo el plan de pago garantiza** la propiedad y la privacidad. Para el plan gratuito, **los derechos no están claros** y no debe usarse para recursos del juego sin aclararlo por escrito con Tripo.
+- **Entrenamiento y privacidad:** los usuarios de pago: no se usan sus entradas ni salidas para entrenar (§5.3). Plan gratuito: sin restricción explícita en la ayuda; los términos permiten usar información agregada o anonimizada. Las imágenes de entrada de terceros o de propiedad ajena («fan art») se marcan de alto riesgo.
+- **No se pudo leer:** la página de precios y créditos, ni la web principal. Por eso **«200 créditos mensuales», el coste de cada operación y qué funciones o exportaciones quedan bloqueadas en el plan gratuito siguen sin verificar.**
+### Mixamo
+- Publicación de Adobe (2022, sobre la vista previa tecnológica): «sin cuotas de licencia ni regalías, para uso comercial o no comercial ilimitado»; videojuegos permitidos; atribución no requerida; **no se pueden distribuir los archivos crudos** de personajes y animaciones (p. ej. en paquetes o tiendas de assets) fuera del equipo; **no se puede usar el contenido para entrenar modelos de aprendizaje automático**. Adobe conserva los derechos del contenido.
+- **No pudo leerse** el FAQ oficial actual. Lo anterior es de 2022: **pendiente de confirmar con los términos vigentes** antes de usar.
+- Limitaciones anatómicas (conocimiento general, **sin verificar hoy**): el auto-rigger está pensado para personajes humanoides bípedos; no sirve para cuadrúpedos, peces, tentáculos ni seres sin esqueleto humano. El PO ya indicó que Mixamo **no será** la única solución de animación.
+### Blender
+- **Requisitos oficiales vigentes** (página de requisitos, consultada 2026-12-12): Windows y Linux, mínimo **2 GB de VRAM con OpenGL 4.3** y **8 GB de RAM** (recomendado 8 GB VRAM y 32 GB RAM); macOS, GPU con Metal 2.2. La misma página indica que **versiones antiguas**, p. ej. Blender 3.6, requieren **OpenGL 3.3**. No hay versión para Android en esa lista.
+- Existe el módulo Python `bpy` (Blender como librería) en PyPI hasta la 5.3.1 (consulta de índice; **no instalado ni probado**).
+- **Godot:** la documentación oficial lista «Exportar archivos glTF 2.0 desde Blender (recomendado)», más importar `.blend` directamente, DAE, OBJ y FBX. Detalle de requisitos del import directo de `.blend` y de FBX: **no leído**.
+### Alternativas gratuitas de fondo (§1) y GitHub
+Krita y Photopea están leídas en fuente oficial; GIMP y rembg, no. Para quitar fondos a mano, Krita/Photopea/GIMP funcionan con selección y máscaras (conocimiento general); la quitada automática gratuita **no está comprobada** en ninguna de ellas.
 
-## 3. Política de revisión de recursos externos (obligatoria antes de entrar al repo)
-Un recurso externo entra solo si cumple **todo**: (1) licencia compatible con uso comercial, anotada; (2) escala y orientación correctas (1 unidad = definida en `Escala`); (3) geometría limpia y dentro del presupuesto de triángulos de `CALIDAD_VISUAL_Y_RENDIMIENTO.md`; (4) materiales/texturas sin formatos prohibidos en PowerVR (float, `GradientTexture2D`) y tamaño razonable; (5) animaciones revisadas; (6) importa sin errores en Godot 4.7.2; (7) **medido en el Moto g54** cuando afecte al rendimiento; (8) aprobado por el PO.
+## 3. Compatibilidad con el hardware del PO (sin suposiciones)
+| Equipo | Blender actual (requisitos oficiales) | Blender 3.6 (según la misma página) | Conclusión |
+|---|---|---|---|
+| PC del PO: AMD Radeon HD 4300/4500, ~2 GB de RAM | **No cumple** (OpenGL 4.3, 8 GB RAM) | GPU: pide OpenGL 3.3; el soporte real de esa GPU antigua **no está comprobado**. RAM: 2 GB queda **muy por debajo** de lo que se recomienda | **No se debe asumir que Blender corra en ese PC.** Prueba pendiente, solo con autorización del PO |
+| Moto g54 5G (Android) | No hay versión de Blender para Android | — | No aplica. El teléfono es objetivo de ejecución del juego, no de producción |
+| Nube de Claude (Linux) | Posible vía `bpy` o Blender en modo sin pantalla: **pendiente de probar** | — | Candidata para convertir, ordenar y exportar sin GUI; no para modelado manual |
+| Otro equipo del PO | Desconocido | — | **Pregunta para el PO** |
+Consecuencia de diseño: el flujo de producción debe poder hacerse **sin que el PC viejo ejecute Blender** (en la nube, en un equipo con mejor GPU o con herramientas web), mientras que el *resultado* debe correr en el PC viejo y el Moto g54 (§6).
 
-## 4. Registro de procedencia (una fila por recurso externo)
+## 4. Flujo de producción de modelos y animaciones (PROPUESTO; nada probado)
+| Paso | Qué se hace | Herramienta candidata | Alternativa gratuita / local | Quién | Puerta de verificación |
+|---|---|---|---|---|---|
+| 1 | Diseñar el ser (silueta, anatomía, cómo se mueve y se alimenta) | Boceto/ideas de las IA y el PO | Papel, Krita | PO decide; IA proponen | Aprobación del PO |
+| 2 | Referencia limpia y fondo transparente | Canva (quitafondos, cupo gratuito sin cifrar) | Krita, Photopea, GIMP (manual); rembg (investigar) | PO o IA | PNG con transparencia |
+| 3 | Referencia → modelo 3D | Tripo (solo si se aclaran derechos) | Modelado manual en Blender; mallas procedurales por código como las actuales; open source por investigar | PO | Licencia anotada; malla importa sin errores |
+| 4 | Corregir y optimizar la malla (limpieza, retopología, UV) | Blender | Reducir geometría en código (`sdf_malla` / mallas procedurales) | Quien tenga un equipo capaz | Dentro de presupuesto (§6) |
+| 5 | Esqueleto adecuado a la anatomía | Blender (armaduras propias); Mixamo solo humanoides | `Skeleton3D` de Godot; **animación procedural por código** (como la célula blanda actual) | IA con revisión del PO | El esqueleto deforma sin artefactos |
+| 6 | Animación | Mixamo (humanoides); Blender; bibliotecas | `AnimationPlayer`/`AnimationTree` y mezcla en Godot; cinemática inversa; animación procedural | IA | Se ve bien en el teléfono |
+| 7 | Revisar materiales, texturas, geometría | Blender / Godot | Lista de la política (§7) | IA | Lista cumplida |
+| 8 | Exportar | glTF 2.0 (recomendado por Godot) | FBX/OBJ solo si hace falta | IA | Archivo abre en Godot |
+| 9 | Importar en Godot 4.7.2 | Importador de escenas de Godot | — | Claude | Sin errores en `--import`; prueba headless |
+| 10 | Optimizar y **medir en el Moto g54** | Contador de FPS/memoria ya existente | — | PO mide; IA ajusta | Presupuesto cumplido en el teléfono |
+**Qué puede resolverse sin herramienta externa (propuesta, por probar):** animación por código y por huesos en Godot (`AnimationTree`, IK), deformación de cuerpos blandos en CPU (ya funciona en la célula, validado en teléfono según el PO), mallas procedurales y variantes por semilla. **Qué requiere herramienta externa:** modelado y texturizado artístico complejo, y rigging de criaturas poco convencionales si se quiere calidad de autor.
+### Tipos de organismos que el flujo debe cubrir (ninguno implementado todavía)
+| Tipo | Enfoque propuesto | Mixamo sirve | Nota |
+|---|---|---|---|
+| Humanoides y bípedos | Rig estándar y biblioteca de animaciones | Sí (con límites a confirmar) | |
+| Cuadrúpedos | Rig propio en Blender o procedural + IK de patas | No | |
+| Acuáticos y peces | Ondulación por vértices/espina dorsal (shader o CPU, medir en PowerVR) | No | Reutiliza la lógica de la célula blanda |
+| Con alas | Rig con huesos de ala; batido procedural | No | |
+| Seis o más extremidades | IK por pata con patrón de marcha procedural | No | |
+| Tentáculos | Cadenas de huesos o curvas en código | No | |
+| Reptantes, excavadores | Ondulación + IK al terreno | No | |
+| Flotan / baja gravedad | Física propia y animación procedural | No | |
+| Plantas con movimiento | Huesos o shader de viento y respuesta | No | |
+Comportamientos (locomoción, alimentación, descanso, reacción, reproducción, defensa, interacción): se animan como **estados** de un `AnimationTree` o de la simulación; la lista concreta depende de las mecánicas de cada etapa y **todavía no existe**.
+
+## 5. Opciones sin créditos ni suscripción (por investigar antes de proponer)
+Blender para todo el modelado, rigging y animación (limitado por el equipo, §3); Godot para animar y mezclar; Krita/Photopea/GIMP para imágenes; generación procedural por código. Candidatos de código abierto para imagen→3D y quitar fondos (rembg, TripoSR, etc.): **no verificados** en licencia, calidad ni hardware; probablemente necesiten una GPU potente. Se investigan solo si el PO lo autoriza.
+
+## 6. Criterios para recursos visuales (PROPUESTA inicial; se calibran con la compilación #2 en el Moto g54)
+Basados en los presupuestos de `CALIDAD_VISUAL_Y_RENDIMIENTO.md` §5 (teléfono ≤150 000 triángulos visibles en total; PC ≤400 000): cada criatura debe caber en ese presupuesto junto con el resto de la escena, con **niveles de detalle**; texturas pequeñas y sin formatos float ni `GradientTexture2D` (problema conocido en PowerVR); pocos huesos por criatura y pocos materiales; tamaño de archivo ligero. **Las cifras por recurso se fijarán al medir; hoy no hay mediciones en el teléfono.**
+
+## 7. Política de revisión (obligatoria antes de que un recurso externo entre al repositorio)
+(1) Licencia compatible con uso comercial **leída en la fuente oficial y anotada**; (2) escala y orientación correctas (`Escala`); (3) geometría limpia y dentro del presupuesto; (4) materiales y texturas sin formatos prohibidos en PowerVR, tamaño razonable; (5) animaciones revisadas; (6) importa sin errores en Godot 4.7.2; (7) **medido en el Moto g54** cuando afecte al rendimiento; (8) aprobado por el PO; (9) **entradas de terceros**: no usar imágenes de entrada con derechos ajenos.
+
+## 8. Registro de procedencia (una fila por recurso externo)
 | Recurso | Herramienta/fuente | Fecha | Formato | Licencia | Modificaciones | Ubicación | Aprobado por |
 |---|---|---|---|---|---|---|---|
 | (ninguno todavía) | | | | | | | |
-Los 7 `.ogg` y demás recursos existentes están inventariados en `INVENTARIO_RECURSOS.md`; su procedencia exacta es **pendiente de comprobar** (el inventario no registra herramienta ni licencia de cada uno).
+Los recursos existentes (7 `.ogg` y otros) están en `INVENTARIO_RECURSOS.md`; su procedencia exacta es **pendiente de comprobar**.
+
+## 9. Decisiones que requieren al PO
+1. ¿Tienes acceso a otro equipo (con GPU capaz de OpenGL 4.3 y ≥8 GB RAM) para correr Blender? Si no, ¿autorizas probar la ruta de la nube (`bpy`)?
+2. ¿Autorizas una **prueba gratuita acotada** de Canva quitafondos con una imagen tuya, para medir el cupo real?
+3. Tripo: ¿autorizas escribir a Tripo para aclarar los derechos del plan gratuito, o prefieres descartarlo para recursos finales hasta pagar un plan? (Nada se paga sin tu aprobación.)
+4. ¿Probamos Mixamo con una muestra humanoide cuando haya un personaje, o lo dejamos fuera por ahora?
+5. ¿Quieres que se investigue el flujo 100 % gratuito (open source) antes de decidir pagar algo?
+
+## 10. Fuentes consultadas
+Consultadas el 2026-12-12 (lectura web): [Canva, quitar fondo](https://www.canva.com/es_es/funciones/quitar-fondo-imagen/) · [Tripo: página imagen a 3D](https://www.tripo3d.ai/features/image-to-3d-model) · [Tripo: términos de usuario](https://www.tripo3d.ai/terms) · [Tripo: derechos comerciales](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially) · [Blender: requisitos](https://www.blender.org/download/requirements/) · [Krita: licencia](https://krita.org/de/about/license) · [Photopea: términos y privacidad](https://Photopea.com/privacy.html) · [Godot: formatos 3D disponibles](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/available_formats.html) (solo el índice de temas) · [Adobe, publicación sobre licencias de Mixamo (2022)](https://community.adobe.com/t5/mixamo-discussions/mixamo-faq-licensing-royalties-ownership-eula-and-tos/m-p/13234775) · [GitHub, forks y visibilidad](https://docs.github.com/de/pull-requests/collaborating-with-pull-requests/working-with-forks/what-happens-to-forks-when-a-repository-is-deleted-or-changes-visibility) · [OpenAI, GitHub en ChatGPT](https://help.openai.com/sr-rs/articles/11145903-connecting-github-to-chatgpt).
+**No se pudo leer:** web principal de Tripo, su página de precios y créditos, el FAQ oficial de Mixamo (bloqueado por el sitio), la web principal de Blender, el foro de Blender sobre la versión 5.0, y el resto de la documentación de Godot sobre `.blend`/FBX. Terceros (solo como pista, no como prueba): nilo.io sobre ForgeGUI.

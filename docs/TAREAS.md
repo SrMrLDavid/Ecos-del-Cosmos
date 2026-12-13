@@ -23,7 +23,9 @@ Actualizado: 2026-12-12. Prioridad: P0 bloquea / P1 siguiente / P2 después. **�
 |---|---|---|
 | T-D1 | Sistema de memoria A-G, historia, guía ChatGPT | Hecho en rama `docs/memoria-y-coordinacion`; pendiente de revisión del PO |
 | T-D2 | Verificar si Claude puede crear Issues/etiquetas por la API de GitHub | Ver `COORDINACION.md` (resultado de la prueba) |
-| T-D3 | Confirmar con el PO: nomenclatura EON, C-04, C-08 | Pendiente del PO |
+| T-D3 | Confirmar con el PO: nomenclatura EON, C-04, C-08 | **Hecho** (12-dic 22:38); aplicado en `HISTORIA.md`. Falta: archivar la evidencia de las pruebas en el Moto g54 (C-08) cuando el PO la recupere |
+| T-D5 | Prueba controlada de escritura de ChatGPT en rama `chatgpt/prueba-escritura` | Propuesta; **requiere autorización del PO** |
+| T-D6 | Decidir visibilidad del repositorio | Pendiente del PO (`COORDINACION.md`) |
 | T-D4 | Unificar `PROGRESO.md` raíz y `docs/PROGRESO.md` | Propuesta; no se hace sin aprobación |
 
 ## Investigación y revisión (candidatas para ChatGPT o Claude; sin asignar)
@@ -34,7 +36,8 @@ Actualizado: 2026-12-12. Prioridad: P0 bloquea / P1 siguiente / P2 después. **�
 | R-03 | Revisión de código de `scripts/etapas/celula/` y `nucleo/` | Solo lectura; informe en PR o `docs/reportes/` |
 | R-04 | Investigación de audio: síntesis procedural vs muestras; licencias | Antes de T-007 |
 | R-05 | Revisión de los documentos de diseño: huecos, contradicciones | Solo lectura |
-| R-06 | Evaluar herramientas externas (ver `RECURSOS_EXTERNOS.md`) | Hecho en parte; falta probar con una muestra |
+| R-06 | Evaluar herramientas externas (ver `RECURSOS_EXTERNOS.md`) | Investigado con fuentes oficiales salvo lo marcado «no se pudo leer»; nada aprobado ni probado |
+| R-07 | Aclarar derechos del plan gratuito de Tripo y leer FAQ vigente de Mixamo / precios de Tripo | Pendiente (requiere acceso que Claude no tuvo) |
 
 ## Necesitan al PO
 Pruebas en el Moto g54 (rendimiento, cierres, botón atrás), **escuchar el audio**, juicio visual, aprobar el reparto, decidir gasto o cuentas en herramientas externas, aprobar la integración a `main`, y la lista de verificación de cierre.

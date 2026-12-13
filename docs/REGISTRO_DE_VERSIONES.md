@@ -24,21 +24,21 @@ Se declarará cuando se cumpla todo esto, comprobado:
 
 Nota sobre GENESIS: el PO confirmó (12-dic-2026) que GENESIS llega hasta la Entrada 023; las menciones anteriores a «024-025» eran un error. Ver `HISTORIA.md` C-01.
 
-## GENESIS (1.ª generación) — Entradas 001-023
+## GENESIS 001 PROTOTYPE (1.ª generación) — 023 entradas. Identificadores internos `GENESIS-E001` a `GENESIS-E023`
 Detalle completo en `archivo/GENESIS/documentos/`. Resumen de lo que se conserva en archivo: juego 2D de espacio y planetas, mundo 3D de excavación (minería, derrumbes, refugios), Ecos (criaturas con canto por notas y Estática), industria/investigación/cuaderno, ciclo día-noche y supervivencia, audio procedural sin archivos, catálogos de datos en JSON y una demostración CISPPH aparte. Entregas conservadas: 009, 010, 023 y el prototipo temprano. Ver `docs/INVENTARIO_RECURSOS.md` para lo que se recupera.
 
-## EON (2.ª generación) — Entradas 001-012 (cerrada)
-| EON | Qué fue | Estado al cierre |
+## EON 001 PROTOTYPE (2.ª generación) — 012 entradas (cerrada). Identificadores internos `EON-E001` a `EON-E012`
+| Entrada | Qué fue | Estado al cierre |
 |---|---|---|
 | 001 | Universo procedural y cinemática de inicio | Núcleo `Universo/Ciencia` conservado en ORIGIN |
 | 002 | Cinemática revisada | Se rehará en ORIGIN (formación del planeta) |
 | 003 | Primer mundo jugable (superficie) | Archivado como prototipo de la etapa final |
 | 004 | Partidas, origen de la vida | Partida v1 migrada; origen 2D archivado en `archivo/EON/` |
 | 005 | Célula 3D volumétrica y HUD | HUD conservado; célula SDF descartada |
-| 006 / 006b | Cargas, menú, calidad y protección contra cierres | Conservado (probado en el Moto g54) |
+| 006 / 006b | Cargas, menú, calidad y protección contra cierres | Conservado (prueba **comunicada por el PO** en el Moto g54; evidencia pendiente de archivar, ver `HISTORIA.md` C-08) |
 | 007 | Cuerpo blando y movimiento | Conservado |
 | 008 | Planeta procedural y gelatina | Planeta conservado; célula SDF archivada en `archivo/EON/` |
-| 009 | Célula gelatinosa v2 | Conservada (probada en el Moto g54) |
+| 009 | Célula gelatinosa v2 | Conservada (prueba **comunicada por el PO** en el Moto g54; evidencia pendiente de archivar, C-08) |
 | 010 | Inercia, onda de rebote y comer | Conservado; sin probar en teléfono |
 | 011 | Estudio de repositorios y plan maestro | Documentos conservados; ningún código copiado |
 | 012 | Pausa y reconstrucción de cimientos (arquitectura, Escala, Etapas, Partida v2, mundo celular periódico) | Base de ORIGIN; **sin probar en el Moto g54** |

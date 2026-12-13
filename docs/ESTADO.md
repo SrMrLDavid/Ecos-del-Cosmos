@@ -13,7 +13,7 @@
 ## Qué funciona (con evidencia)
 - Suites en PC headless, 0 fallos el 12-dic: `arquitectura`, `celula`, `fisica`, `universo`, `criatura`, `planeta`, `jugable`, `pausa`. Ejecutadas por Claude en la nube con el binario Godot 4.7.2 (comandos en `ARQUITECTURA.md`).
 - Capturas de escritorio por software en `docs/capturas/`.
-- Confirmado por el PO en el Moto g54 (según lo comunicado; ver C-08 en `HISTORIA.md`): carga, menú, calidad, célula gelatinosa de EON hasta E009.
+- **Comunicado por el PO** como probado en el Moto g54, con **evidencia pendiente de archivar o verificar** (C-08 en `HISTORIA.md`): carga, menú, calidad, célula gelatinosa de EON hasta E009.
 
 ## Implementado pero NO probado en el teléfono
 Pausa (EON-E012), inercia/rebote/comer (EON-E010), mundo celular periódico, `Partida` v2, `Datos`/JSON, capa de escala, HUD de escala.
