@@ -38,6 +38,8 @@ var logo_c: Label
 var logo_d: Label
 var panel_opc: PanelContainer
 var panel_conf: PanelContainer
+var l_conf: Label
+var b_si: Button
 var botones_calidad := {}
 var l_detectado: Label
 var boton_restaurar: Button
@@ -210,11 +212,11 @@ func _crear_confirmacion(padre: Control) -> void:
 	panel_conf = TemaHud.panel(0.92); panel_conf.set_anchors_preset(Control.PRESET_CENTER)
 	panel_conf.offset_left = -300; panel_conf.offset_right = 300; panel_conf.offset_top = -110; panel_conf.offset_bottom = 110; padre.add_child(panel_conf)
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 14); panel_conf.add_child(v)
-	var l := TemaHud.etiqueta("Ya tienes una partida guardada.\n¿Empezar una nueva? Tendrás otro planeta y se reemplaza la anterior.", 18)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(540, 0); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(l)
+	var l := TemaHud.etiqueta("Tus 3 ranuras de partida están ocupadas.\n¿Empezar una nueva? Tendrás otro planeta y se reemplaza la de la ranura activa.", 18)
+	l_conf = l; l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(540, 0); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(l)
 	var f := HBoxContainer.new(); f.add_theme_constant_override("separation", 16); f.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(f)
 	var no := TemaHud.boton("Cancelar", 20); no.pressed.connect(func(): panel_conf.visible = false); f.add_child(no)
-	var si := TemaHud.boton("Sí, nueva partida", 20); si.pressed.connect(_empezar_nueva); f.add_child(si)
+	var si := TemaHud.boton("Sí, nueva partida", 20); si.pressed.connect(_empezar_nueva); f.add_child(si); b_si = si
 	panel_conf.visible = false
 
 func _crear_audio() -> void:
@@ -236,11 +238,16 @@ func _continuar() -> void:
 	Cargador.ir_a(escena, true, "partida")
 
 func _nueva() -> void:
-	if Partida.hay_guardada(): panel_conf.visible = true; panel_opc.visible = false
+	if not Partida.nueva_posible():
+		l_conf.text = "Tus 3 ranuras guardan partidas de una versión más nueva del juego y no se pueden reemplazar.\nActualiza el juego para abrirlas."
+		b_si.visible = false; panel_conf.visible = true; panel_opc.visible = false; return
+	if Partida.nueva_pisa():
+		l_conf.text = "Tus 3 ranuras de partida están ocupadas.\n¿Empezar una nueva? Tendrás otro planeta y se reemplaza la ranura %d (si estaba dañada, queda una copia .danada)." % Partidas.ranura_para_nueva()
+		b_si.visible = true; panel_conf.visible = true; panel_opc.visible = false
 	else: _empezar_nueva()
 
 func _empezar_nueva() -> void:
-	Partida.nueva()
+	if not Partida.nueva(): return
 	Cargador.ir_a("res://escenas/inicio.tscn", true, "partida")
 
 func _capturar() -> void:

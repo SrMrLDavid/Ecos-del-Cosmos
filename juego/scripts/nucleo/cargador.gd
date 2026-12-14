@@ -16,6 +16,7 @@ func _ready() -> void:
 	velo.set_anchors_preset(Control.PRESET_FULL_RECT); capa.add_child(velo)
 	Ajustes.preparar_buses()
 	Registro.iniciar_sesion()
+	Partidas.preparar()
 	Entrada.preparar()
 	Calidad.aplicar(get_viewport())
 
@@ -30,9 +31,10 @@ func _process(d: float) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		Partida.guardar_ahora()
 		Registro.cerrar_limpio()
 	elif what == NOTIFICATION_APPLICATION_PAUSED:
-		Registro.anotar("sesion", "aplicación en segundo plano"); Registro.volcar()
+		Registro.anotar("sesion", "aplicación en segundo plano"); Partida.guardar_ahora(); Registro.volcar()
 	elif what == NOTIFICATION_APPLICATION_RESUMED:
 		Registro.anotar("sesion", "aplicación en primer plano")
 

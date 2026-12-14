@@ -65,6 +65,7 @@ func _ready() -> void:
 	var m := Partida.mundo()
 	planeta = m["planeta"]; entorno = m["entorno"]
 	sim = SimCelula.new(entorno["tipo"], Partida.semilla)
+	if not captura: Partida.recolector = _recoger
 	Eventos.emitir(Eventos.ETAPA_INICIADA, {"etapa": Partida.etapa, "semilla": Partida.semilla, "entorno": entorno["tipo"]})
 	genoma = Genoma.inicial(Partida.semilla)
 	if Partida.etapa == "protocelula" and not captura:
@@ -247,6 +248,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 
 func _exit_tree() -> void:
 	Entrada.tactil_mover = Vector2.ZERO
+	Partida.recolector = Callable()
 
 func _mirar(rel: Vector2) -> void:
 	yaw -= rel.x
@@ -272,8 +274,11 @@ func _process(delta: float) -> void:
 	if t_guardado > 20.0 and not captura: t_guardado = 0.0; _guardar()
 	if captura: _capturar()
 
-func _guardar() -> void:
+func _recoger() -> void:
 	Partida.pulsos = sim.pulsos_sentidos; Partida.mejoras = sim.mejoras.duplicate(); Partida.adn = sim.adn; Partida.macro = sim.macro
+
+func _guardar() -> void:
+	_recoger()
 	Partida.guardar()
 
 func _eventos(fase_antes: String) -> void:
@@ -341,7 +346,7 @@ func _actualizar_ui() -> void:
 	l_escala.text = sim.texto_escala() + (" · calor %d%%" % int(sim.mundo.calor(sim.macro) * 100.0) if sim.mundo.tiene_fuente() else "")
 	for k in 3: (barras[k] as ProgressBar).value = sim.carga[k]
 	l_adn.text = "ADN %d" % sim.adn
-	l_ecos.text = "Pulsos %d/%d" % [sim.pulsos_sentidos, SimCelula.PULSOS_META]
+	l_ecos.text = "Pulsos %d/%d" % [mini(sim.pulsos_sentidos, SimCelula.PULSOS_META), SimCelula.PULSOS_META]
 	if sim.fase in ["dividida", "completo"]:
 		b_accion.text = "Evolucionar"; b_accion.visible = true
 	flecha.visible = sim.tiene("mecanorreceptor") and sim.radio_pulso >= 0.0

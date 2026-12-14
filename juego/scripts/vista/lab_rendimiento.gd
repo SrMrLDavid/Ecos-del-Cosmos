@@ -95,14 +95,14 @@ func _cerrar_prueba() -> void:
 	var p95: float = s[int(s.size() * 0.95)] if s.size() > 0 else 0.0
 	if indice == 0: base_ms = media
 	resultados.append({"id": PRUEBAS[indice][0], "nombre": PRUEBAS[indice][1], "ms_medio": snappedf(media, 0.01), "ms_p95": snappedf(p95, 0.01),
-		"fps": snappedf(1000.0 / maxf(media, 0.001), 0.1), "llamadas": llamadas, "delta_ms": snappedf(media - base_ms, 0.01)})
+		"fps": snappedf(1000.0 / maxf(media, 0.001), 0.1), "dibujos_max": llamadas, "delta_ms": snappedf(media - base_ms, 0.01)})
 	_pintar()
 	_siguiente()
 
 func _pintar() -> void:
 	var l := "RENDIMIENTO · %s\n" % _cabecera()
 	for r in resultados:
-		l += "%-52s %6.2f ms  p95 %6.2f  %5.1f FPS  Δ %+6.2f  dibujos %d\n" % [r["nombre"], r["ms_medio"], r["ms_p95"], r["fps"], r["delta_ms"], r["llamadas"]]
+		l += "%-52s %6.2f ms  p95 %6.2f  %5.1f FPS  Δ %+6.2f  dibujos máx %d\n" % [r["nombre"], r["ms_medio"], r["ms_p95"], r["fps"], r["delta_ms"], r["dibujos_max"]]
 	panel.text = l
 
 func _cabecera() -> String:
@@ -115,10 +115,10 @@ static func es_software(adaptador: String) -> bool:
 func _terminar() -> void:
 	fase = "fin"; _limpiar()
 	var adaptador := RenderingServer.get_video_adapter_name()
-	var aviso := "SOFTWARE: estos números no representan una GPU real." if es_software(adaptador) else "GPU real."
+	var aviso := "SOFTWARE conocido detectado: estos números no representan una GPU real." if es_software(adaptador) else "Adaptador no clasificado como software (puede ser GPU real; el nombre exacto va en la cabecera)."
 	var informe := {"cabecera": _cabecera(), "tipo": aviso, "version": Version.texto(), "resultados": resultados}
 	Registro.guardar_informe("lab_rendimiento.json", JSON.stringify(informe, "  "))
-	Registro.anotar("lab", "informe guardado (%s)" % aviso)
+	Registro.anotar("lab", "informe guardado (%s; adaptador %s)" % [aviso, adaptador])
 	caja.visible = true; _pintar(); panel.text += "\n" + aviso + "\nGuardado en user://lab_rendimiento.json (carpeta de datos del juego)."
 	estado.text = "Listo. " + aviso
 	if auto:

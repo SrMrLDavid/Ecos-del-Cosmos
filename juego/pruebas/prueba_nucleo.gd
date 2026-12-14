@@ -151,8 +151,9 @@ func _etapas() -> void:
 
 # ------------------------------------------------------------------ Partida (conexión con Eventos y Registro)
 func _partida() -> void:
-	var guardados := {}
-	for r in [Partida.RUTA, Partida.RUTA_COPIA]: guardados[r] = _leer(r)
+	var carpeta0 := Partidas.carpeta; var activa0 := Partidas.activa
+	Partidas.carpeta = "user://prueba_nucleo_partidas/"; Partidas.preparado = false; Partidas.activa = 1
+	Partidas.preparar()
 	var sem0 := Partida.semilla; var et0 := Partida.etapa; var pul0 := Partida.pulsos
 	Eventos.limpiar(); Registro.vaciar()
 	var oy := Oyente.new()
@@ -160,19 +161,17 @@ func _partida() -> void:
 	Partida.semilla = 4242; Partida.etapa = "protocelula"; Partida.pulsos = 2
 	ok(Partida.guardar() and oy.recibidos.size() == 1 and oy.recibidos[0]["pulsos"] == 2, "Partida: guardar avisa por el bus y devuelve true")
 	Partida.guardar()                                         # la segunda deja la primera como copia (.bak)
-	var f := FileAccess.open(Partida.RUTA, FileAccess.WRITE); f.store_string("{esto no es json"); f.close()
+	var f := FileAccess.open(Partidas.ruta(1), FileAccess.WRITE); f.store_string("{esto no es json"); f.close()
 	Partida.semilla = 1
 	ok(Partida.cargar() and Partida.semilla == 4242, "Partida: con el archivo dañado recupera de la copia")
 	ok(Registro.texto().contains("dañado"), "Partida: el archivo dañado deja rastro en Registro")
-	ok(oy.recibidos[-1]["origen"] == "partida.bak", "Partida: el aviso de carga dice de qué archivo vino")
+	ok(oy.recibidos[-1]["origen"] == "copia", "Partida: el aviso de carga dice que vino de la copia")
 	# etapa desconocida en un guardado
-	var g := FileAccess.open(Partida.RUTA, FileAccess.WRITE); g.store_string(JSON.stringify({"version": 2, "semilla": 7, "etapa": "marciana"})); g.close()
+	Partidas.escribir(1, {"version": 2, "semilla": 7, "etapa": "marciana"})
 	ok(Partida.cargar() and Partida.etapa == Etapas.inicial(), "Partida: una etapa desconocida cae en la inicial, con rastro")
-	# restaurar lo que hubiera
-	for r in guardados:
-		_borrar(r)
-		if guardados[r] != "":
-			var h := FileAccess.open(r, FileAccess.WRITE); h.store_string(guardados[r]); h.close()
+	for n in range(1, 4): Partidas.borrar(n)
+	DirAccess.remove_absolute(Partidas.carpeta + "indice.json"); DirAccess.remove_absolute(Partidas.carpeta)
+	Partidas.carpeta = carpeta0; Partidas.preparado = false; Partidas.activa = activa0
 	Partida.semilla = sem0; Partida.etapa = et0; Partida.pulsos = pul0
 	Eventos.limpiar()
 	_restaurar_registro()
