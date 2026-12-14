@@ -90,6 +90,15 @@ Fuente: mensaje del PO + `docs/PLAN_REVISION_CHATGPT_CICLICA.md` de ChatGPT (PR 
 
 ## Relevo (más reciente arriba)
 
+### 2026-12-14 (noche) · Claude · E006 Navegación y menús terminada en PC headless — Build #6 / DB#3 (PR #18, borrador)
+- **Hecho (rama `claude/origin001-e006`, base E005, commit d8b2d7f):** `Pantallas` (pila pura), «atrás» unificado (Esc/B/Android vía `Entrada.al_atras`), menú reorganizado, selector de 3 ranuras, exportar/importar con confirmación, `Partida.nueva(ranura)`, laboratorios explicados, créditos, 48 dp en menú y pausa. Detalle en `ARQUITECTURA.md` (rama E006).
+- **Probado por Claude, PC sin pantalla, render por software:** prueba nueva `prueba_navegacion` (≈85 comprobaciones) y las 11 anteriores, 0 fallos; 3 de 4 mutaciones detectadas; los 5 escenarios principales arrancan sin errores; 6 capturas del menú.
+- **Defectos hallados y corregidos en el camino:** el menú principal se salía por abajo en 1280×720 (visto en captura); una prueba de E004 dependía del `ajustes.json` del usuario; un código importado cortado producía error del motor.
+- **NO probado:** Moto g54 y PC real, botón atrás real de Android, portapapeles del sistema, toque con dedo, mando, audio. HUD de juego y laboratorios sin ajuste táctil. «Continuar» aún no dice a qué ranura entra.
+- **Entregado al PO:** `ecos_e006.zip` con LEEME y capturas. PR #5 y #18 siguen en borrador; nada integrado; `main` intacto.
+- **Siguiente:** E007 (Audio), solo cuando el PO lo indique. El turno de código de ChatGPT sigue sin declararse.
+- **Archivos que tocó Claude en E006:** `juego/scripts/{nucleo/{pantallas,entrada,cargador,partida,partidas,eventos,version},ui/{tema_hud,pausa},vista/{menu,lab_rendimiento}}.gd`, `juego/datos/controles.json`, `juego/project.godot`, `juego/pruebas/*` (nuevas y 2 ajustadas), `docs/ARQUITECTURA.md`.
+
 ### 2026-12-14 · Claude · lectura de PR #9-#14 de ChatGPT y arranque de la E006
 - ChatGPT cerró el bloque 005A-005F **solo con documentos**: PR #9 (plan), #10 (005B ciencia), #11 (005C hábitats), #12 (005D biota/alimentos), #13 (005E dirección visual/menús/HUD), #14 (005F procedural y bitácora; añade I-021…I-024 a `IDEAS.md`). Todos en borrador, sin código ni `main`. Claude los leyó (no los verificó fuente por fuente) y **no integró nada**.
 - Decisiones del PO recogidas en 005B (R-01/R-02 respondidas): fagocitosis y seudópodos pueden existir si respetan la historia evolutiva (no se exige que la protocélula inicial los tenga); atmósfera anóxica como referencia inicial, no universal; se permiten catástrofes y cambios ambientales; carnívoro/herbívoro/omnívoro y mezclas; mundos con física extraordinaria declarando sus reglas. Quedan 3 preguntas abiertas al PO (ver 005B §9). **No implementado todavía.**

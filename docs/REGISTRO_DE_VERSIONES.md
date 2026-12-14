@@ -69,7 +69,7 @@ Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`
 |---|---|---|
 | DB #1 | 001 | Entregada |
 | DB #2 | 003 | Prevista (línea base de rendimiento en el Moto g54) |
-| DB #3 | 006 | Prevista |
+| DB #3 | 006 | Entregada como compilación interna #6 (`ecos_e006.zip`, PR #18 en borrador); probada solo en PC headless, pendiente de prueba del PO en teléfono |
 | DB #4 | 008 | Prevista |
 | DB #5 | 009 | Prevista |
 | DB #6 | 011 | Prevista |
