@@ -134,6 +134,61 @@ func _init() -> void:
 	Partida.recolector = func(): caja["n"] += 1; Partida.pulsos = 42
 	ok(Partida.guardar_ahora() and caja["n"] == 1 and int(Partidas.leer(1)["datos"]["pulsos"]) == 42, "guardar_ahora() con escena: recoge el estado vivo (42 pulsos) y guarda")
 	Partida.recolector = Callable()
+	# ---------------- hallazgos de ChatGPT (PR #8): ocupada no es usable; la migración no pierde datos
+	for n in range(1, 4): Partidas.borrar(n)
+	var FUT := JSON.stringify({"formato": 99, "suma": "x", "datos": {"semilla": 1}})
+	for n in range(1, 4): _txt(Partidas.ruta(n), FUT)
+	ok(Partida.nueva_pisa() and not Partida.nueva_posible() and Partidas.ranura_para_nueva() == -1, "3 ranuras de formato futuro: nueva_pisa() = true y nueva_posible() = false")
+	var antes := FileAccess.get_file_as_string(Partidas.ruta(1))
+	ok(not Partida.nueva() and FileAccess.get_file_as_string(Partidas.ruta(1)) == antes and FileAccess.get_file_as_string(Partidas.ruta(2)) == FUT, "nueva() con 3 futuras: devuelve false y NO toca ningún archivo")
+	for n in range(1, 4): _txt(Partidas.ruta(n), "{roto")
+	ok(Partida.nueva_pisa() and Partida.nueva_posible(), "3 ranuras dañadas: nueva_pisa() = true (pide confirmación) y se puede reemplazar")
+	Partidas.activa = 2
+	ok(Partidas.ranura_para_nueva() == 2, "con 3 dañadas elige la activa (2)")
+	ok(Partida.nueva() and Partidas.activa == 2 and Partidas.leer(2)["estado"] == "ok", "nueva() sobre una dañada la reemplaza")
+	ok(FileAccess.file_exists(Partidas.ruta(2) + ".danada") and FileAccess.get_file_as_string(Partidas.ruta(2) + ".danada") == "{roto", "...y lo ilegible se conserva como .danada, no se destruye")
+	ok(Partidas.leer(1)["estado"] == "danada" and Partidas.leer(3)["estado"] == "danada", "las otras dos dañadas no se tocaron")
+	# mixto: una futura, una dañada, una buena (la activa)
+	for n in range(1, 4): Partidas.borrar(n)
+	_txt(Partidas.ruta(1), FUT); _txt(Partidas.ruta(2), "{roto"); Partidas.escribir(3, _datos(33)); Partidas.activa = 3
+	ok(Partida.nueva_pisa() and Partidas.ranura_para_nueva() == 2, "mezcla futura+dañada+buena: se elige la dañada (2), no la buena ni la futura")
+	ok(Partida.nueva() and Partidas.leer(3)["estado"] == "ok" and int(Partidas.leer(3)["datos"]["semilla"]) == 33 and Partidas.leer(1)["estado"] == "futura", "...la buena (33) y la futura quedan intactas")
+	# futura + buenas: nunca se pisa la futura
+	for n in range(1, 4): Partidas.borrar(n)
+	_txt(Partidas.ruta(1), FUT); Partidas.escribir(2, _datos(22)); Partidas.escribir(3, _datos(23)); Partidas.activa = 1
+	ok(Partidas.ranura_para_nueva() in [2, 3], "futura(activa)+2 buenas: la nueva no va a la futura")
+	# guardar sobre una ranura futura conserva el original (nunca se destruye)
+	Partidas.borrar(1); _txt(Partidas.ruta(1), FUT)
+	Partidas.escribir(1, _datos(5))
+	ok(FileAccess.get_file_as_string(Partidas.ruta(1) + ".danada") == FUT, "escribir() sobre un archivo ilegible/futuro lo conserva como .danada")
+	# migración: no pierde datos si falla el disco
+	for n in range(1, 4): Partidas.borrar(n)
+	if not FileAccess.file_exists(Partidas.LEGADA):
+		var LEG := JSON.stringify({"version": 2, "semilla": 66, "etapa": "protocelula", "completadas": [], "pulsos": 1})
+		_txt(Partidas.LEGADA, LEG); _txt(Partidas.LEGADA_COPIA, LEG)
+		var buena_c := Partidas.carpeta
+		Partidas.carpeta = "/proc/no_se_puede_escribir/"; Partidas.preparado = false; Partidas.preparar()
+		ok(FileAccess.file_exists(Partidas.LEGADA) and FileAccess.file_exists(Partidas.LEGADA_COPIA) and not FileAccess.file_exists(Partidas.LEGADA + ".migrada"), "migración con el disco no escribible: los archivos viejos se quedan donde estaban, sin renombrar")
+		Partidas.carpeta = buena_c; Partidas.preparado = false; Partidas.preparar()
+		ok(Partidas.leer(1)["estado"] == "ok" and int(Partidas.leer(1)["datos"]["semilla"]) == 66 and FileAccess.file_exists(Partidas.LEGADA + ".migrada"), "al volver el disco, el siguiente arranque sí migra y recién entonces renombra")
+		DirAccess.remove_absolute(Partidas.LEGADA + ".migrada"); DirAccess.remove_absolute(Partidas.LEGADA_COPIA + ".migrada")
+		Partidas.borrar(1)
+		# ranura 1 dañada + legado válido: el legado va a la siguiente libre, no se pierde
+		_txt(Partidas.ruta(1), "{roto"); _txt(Partidas.LEGADA, LEG)
+		Partidas.preparado = false; Partidas.preparar()
+		ok(Partidas.leer(2)["estado"] == "ok" and int(Partidas.leer(2)["datos"]["semilla"]) == 66 and Partidas.leer(1)["estado"] == "danada", "ranura 1 dañada + partida anterior válida: se migra a la ranura 2 y la 1 no se toca")
+		DirAccess.remove_absolute(Partidas.LEGADA + ".migrada")
+		# legado ilegible: no se renombra ni se pierde
+		for n in range(1, 4): Partidas.borrar(n)
+		_txt(Partidas.LEGADA, "{roto")
+		Partidas.preparado = false; Partidas.preparar()
+		ok(FileAccess.file_exists(Partidas.LEGADA) and Partidas.leer(1)["estado"] == "vacia", "partida anterior ilegible: no se renombra ni se inventa una ranura")
+		DirAccess.remove_absolute(Partidas.LEGADA)
+		# 3 ranuras llenas + legado: queda intacto
+		for n in range(1, 4): Partidas.escribir(n, _datos(70 + n))
+		_txt(Partidas.LEGADA, LEG); Partidas.preparado = false; Partidas.preparar()
+		ok(FileAccess.file_exists(Partidas.LEGADA) and int(Partidas.leer(1)["datos"]["semilla"]) == 71, "3 ranuras ocupadas + partida anterior: el archivo viejo queda intacto y no pisa nada")
+		DirAccess.remove_absolute(Partidas.LEGADA)
 	# limpieza
 	for n in range(1, 4): Partidas.borrar(n)
 	DirAccess.remove_absolute(TMP + "indice.json"); _limpiar()

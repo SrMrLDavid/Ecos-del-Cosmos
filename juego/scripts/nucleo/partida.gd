@@ -22,20 +22,28 @@ static var recolector: Callable = Callable()
 static func hay_guardada() -> bool:
 	Partidas.preparar(); return Partidas.mas_reciente() != -1
 
-## ¿Empezar una partida nueva pisaría una existente? Solo si las 3 ranuras están ocupadas.
+## ¿Empezar una partida nueva reemplazaría algo? Sí si no queda ninguna ranura libre (aunque estén dañadas o sean de
+## una versión futura: ocupada no es lo mismo que usable).
 static func nueva_pisa() -> bool:
-	Partidas.preparar(); return Partidas.primera_libre() == -1 and Partidas.mas_reciente() != -1
+	Partidas.preparar(); return Partidas.primera_libre() == -1
 
-## Partida nueva en la primera ranura libre (si no hay, en la activa).
-static func nueva() -> void:
+## ¿Se puede empezar una partida nueva? No si las 3 ranuras son de un formato más nuevo (no se pisan nunca).
+static func nueva_posible() -> bool:
+	Partidas.preparar(); return Partidas.ranura_para_nueva() != -1
+
+## Partida nueva en la primera ranura libre; si no hay, en una dañada o en la activa (con copia .danada de lo ilegible).
+## Devuelve false, sin tocar nada, si no hay dónde ponerla.
+static func nueva() -> bool:
 	Partidas.preparar()
-	var n := Partidas.primera_libre()
-	Partidas.elegir(n if n != -1 else Partidas.activa)
+	var n := Partidas.ranura_para_nueva()
+	if n == -1:
+		Registro.anotar("aviso", "nueva partida bloqueada: las 3 ranuras son de un formato más nuevo y no se pisan"); return false
+	Partidas.elegir(n)
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	semilla = rng.randi_range(1, 2000000000)
 	etapa = Etapas.inicial(); completadas = []; pulsos = 0; mejoras = []; adn = 0; macro = Vector3.ZERO; segundos_jugados = 0.0
-	guardar()
+	return guardar()
 
 static func a_diccionario() -> Dictionary:
 	return {"version": VERSION, "semilla": semilla, "etapa": etapa, "completadas": completadas, "pulsos": pulsos,

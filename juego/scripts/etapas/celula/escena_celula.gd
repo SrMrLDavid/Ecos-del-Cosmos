@@ -346,7 +346,7 @@ func _actualizar_ui() -> void:
 	l_escala.text = sim.texto_escala() + (" · calor %d%%" % int(sim.mundo.calor(sim.macro) * 100.0) if sim.mundo.tiene_fuente() else "")
 	for k in 3: (barras[k] as ProgressBar).value = sim.carga[k]
 	l_adn.text = "ADN %d" % sim.adn
-	l_ecos.text = "Pulsos %d/%d" % [sim.pulsos_sentidos, SimCelula.PULSOS_META]
+	l_ecos.text = "Pulsos %d/%d" % [mini(sim.pulsos_sentidos, SimCelula.PULSOS_META), SimCelula.PULSOS_META]
 	if sim.fase in ["dividida", "completo"]:
 		b_accion.text = "Evolucionar"; b_accion.visible = true
 	flecha.visible = sim.tiene("mecanorreceptor") and sim.radio_pulso >= 0.0

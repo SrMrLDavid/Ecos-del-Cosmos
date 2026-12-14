@@ -58,15 +58,22 @@ static func preparar() -> void:
 		if typeof(d) == TYPE_DICTIONARY and valida(int(d.get("activa", 1))): activa = int(d["activa"])
 	_migrar_legada()
 
-## La partida única de versiones anteriores pasa a la ranura 1 (se COPIA y los archivos viejos se renombran, no se borran).
+## La partida única de versiones anteriores se COPIA a la primera ranura libre (normalmente la 1; una ranura con archivos,
+## aunque estén dañados, cuenta como ocupada y no se toca). Los archivos viejos se renombran a `.migrada` SOLO si la copia
+## quedó escrita y verificada; si algo falla, se dejan donde estaban y se reintenta en el próximo arranque.
 static func _migrar_legada() -> void:
 	if not FileAccess.file_exists(LEGADA) and not FileAccess.file_exists(LEGADA_COPIA): return
-	if _hay_ficheros(1): return
+	var destino := primera_libre()
+	if destino == -1:
+		Registro.anotar("aviso", "partida anterior sin migrar: las 3 ranuras están ocupadas; sus archivos no se tocan"); return
+	var migrada := false
 	for origen in [LEGADA, LEGADA_COPIA]:
 		if not FileAccess.file_exists(origen): continue
 		var d: Variant = _json(FileAccess.get_file_as_string(origen))
-		if typeof(d) == TYPE_DICTIONARY and d.has("semilla") and escribir(1, d):
-			Registro.anotar("partida", "migrada la partida anterior (%s) a la ranura 1" % origen.get_file()); break
+		if typeof(d) == TYPE_DICTIONARY and d.has("semilla") and escribir(destino, d) and leer(destino)["estado"] == "ok":
+			Registro.anotar("partida", "migrada la partida anterior (%s) a la ranura %d" % [origen.get_file(), destino]); migrada = true; break
+	if not migrada:
+		Registro.anotar("aviso", "partida anterior no migrada (ilegible o no se pudo escribir); sus archivos se conservan sin tocar"); return
 	var da := DirAccess.open("user://")
 	if da != null:
 		if FileAccess.file_exists(LEGADA): da.rename("partida.json", "partida.json.migrada")
@@ -96,8 +103,9 @@ static func escribir(n: int, datos: Dictionary) -> bool:
 		if interpretar(FileAccess.get_file_as_string(ruta(n)))["ok"]:   # solo se rota si lo actual es bueno: no se pisa una copia sana con basura
 			if FileAccess.file_exists(ruta_copia(n)): DirAccess.remove_absolute(ruta_copia(n))
 			DirAccess.rename_absolute(ruta(n), ruta_copia(n))
-		else:
-			DirAccess.remove_absolute(ruta(n))
+		else:   # principal ilegible o de un formato futuro: se conserva aparte (.danada), nunca se destruye
+			if FileAccess.file_exists(ruta(n) + ".danada"): DirAccess.remove_absolute(ruta(n) + ".danada")
+			DirAccess.rename_absolute(ruta(n), ruta(n) + ".danada")
 	var err := DirAccess.rename_absolute(tmp, ruta(n))
 	if err != OK: Registro.anotar("error", "ranura %d: renombrar falló (código %d)" % [n, err]); return false
 	return true
@@ -123,7 +131,7 @@ static func leer(n: int) -> Dictionary:
 
 static func borrar(n: int) -> void:
 	if not valida(n): return
-	for r in [ruta(n), ruta_copia(n), ruta_tmp(n)]:
+	for r in [ruta(n), ruta_copia(n), ruta_tmp(n), ruta(n) + ".danada"]:
 		if FileAccess.file_exists(r): DirAccess.remove_absolute(r)
 	Registro.anotar("partida", "ranura %d borrada" % n)
 
@@ -142,6 +150,21 @@ static func listar() -> Array:
 static func primera_libre() -> int:
 	for n in range(1, RANURAS + 1):
 		if not _hay_ficheros(n): return n
+	return -1
+
+## Ranura donde puede ir una partida nueva: libre; si no hay, una dañada (se conserva copia .danada); si no, una usable
+## (la activa si lo es). Nunca una de formato futuro. Devuelve -1 si solo quedan ranuras de formato futuro.
+static func ranura_para_nueva() -> int:
+	var l := primera_libre()
+	if l != -1: return l
+	var est := {}
+	for e in listar(): est[e["ranura"]] = e["estado"]
+	if est.get(activa, "") == "danada": return activa
+	for n in range(1, RANURAS + 1):
+		if est[n] == "danada": return n
+	if est.get(activa, "") == "ok" or est.get(activa, "") == "copia": return activa
+	for n in range(1, RANURAS + 1):
+		if est[n] == "ok" or est[n] == "copia": return n
 	return -1
 
 ## Ranura usable más reciente (para continuar cuando la activa falla); -1 si no hay.
