@@ -1,5 +1,7 @@
 # Coordinación entre IA (G)
 
+> **Actualización del PO — 2026-12-14:** la autorización y el protocolo actualizados de modificación con respaldo previo están en [`docs/reportes/2026-12-14_autorizacion-po-modificaciones-con-respaldo.md`](reportes/2026-12-14_autorizacion-po-modificaciones-con-respaldo.md). Esta directriz amplía el reparto anterior: Claude y ChatGPT pueden modificar código y recursos, siempre con respaldo verificable previo, ramas separadas, registro de archivos/cambios y revisión técnica de Claude. El PO conserva la autoridad final. Consultar el informe para flujo, respaldos creados y la situación de E006.
+
 PO: David (decide). Colaboradores: Claude, ChatGPT. Ver rutinas de inicio y fin en `00_INICIO.md`.
 
 ## Qué puede y qué no puede cada IA (verificado el 2026-12-12)
