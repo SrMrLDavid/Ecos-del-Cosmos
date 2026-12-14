@@ -213,39 +213,39 @@ Las consultas 10–17 ayudaron a localizar páginas de NASA, material de cosmolo
    Respalda la ausencia de exceso significativo en esa búsqueda y los nuevos límites sobre algunos modelos de materia oscura ligera.  
    Limitación: restringe canales y rangos de masa específicos; no descarta toda forma de materia oscura.
 
-3. **NASA Science, “Dark Matter”.**  
+6. **NASA Science, “Dark Matter”.**  
    https://science.nasa.gov/dark-matter/  
    Respalda evidencia por dinámica de galaxias, lentes gravitacionales, Cúmulo Bala y el estado no confirmado de candidatos como WIMPs y axiones.  
    Limitación: página educativa; para una teoría de partículas específica se necesitaría revisar literatura especializada.
 
-4. **NASA/Hubble, “Hubble Dark Matter”.**  
+7. **NASA/Hubble, “Hubble Dark Matter”.**  
    https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-dark-matter/  
    Explica el mapa del Cúmulo Bala, la separación entre gas bariónico y masa inferida por lente y la naturaleza desconocida de la materia oscura.  
    Limitación: explicación de una evidencia astrofísica clave; no representa detección de una partícula en laboratorio.
 
 ### Energía oscura y estado de DESI
-5. **NASA Science, “What is Dark Energy? Inside Our Accelerating, Expanding Universe”.**  
+8. **NASA Science, “What is Dark Energy? Inside Our Accelerating, Expanding Universe”.**  
    https://science.nasa.gov/dark-energy/  
    Respalda la definición observacional de expansión acelerada y el hecho de que la naturaleza de la energía oscura no se conoce. Distingue energía del vacío/constante cosmológica, quintessence y alternativas de gravedad.  
    Limitación: página de divulgación; no incorpora por sí sola las últimas restricciones detalladas de DESI DR2.
 
-6. **DESI Collaboration, “New DESI DR2 Lyman-alpha Results Shed Light on Dark Energy”, 30-jul-2026.**  
+9. **DESI Collaboration, “New DESI DR2 Lyman-alpha Results Shed Light on Dark Energy”, 30-jul-2026.**  
    https://www.desi.lbl.gov/2026/07/30/new-desi-dr2-lyman-alpha-results-shed-light-on-dark-energy/  
    Respalda que la nueva medición full-shape de la selva Lyman-α con DR2 tiene menor incertidumbre y desplaza el valor central hacia ΛCDM; la colaboración señala que estos datos concuerdan con el modelo estándar, aunque otros resultados podrían requerir más complejidad.  
    Limitación: comunicado/resumen de la colaboración; para análisis estadístico completo debe consultarse el paper asociado.
 
-7. **DESI Data, “DESI DR2 Publications”.**  
+10. **DESI Data, “DESI DR2 Publications”.**  
    https://data.desi.lbl.gov/doc/papers/dr2/  
    Documenta las publicaciones cosmológicas DR2 y las fechas de publicación 19-mar-2025 y 30-jul-2026.  
    Limitación: índice de publicaciones, no una síntesis independiente de todos sus resultados.
 
-8. **Slava G. Turyshev (2026), “Dark energy after DESI DR2: Observational status, reconstructions, and physical models,” Physical Review D 113, 103540, publicado 26-may-2026.**  
+11. **Slava G. Turyshev (2026), “Dark energy after DESI DR2: Observational status, reconstructions, and physical models,” Physical Review D 113, 103540, publicado 26-may-2026.**  
    https://doi.org/10.1103/dqxw-yp1j  
    Revisa DESI DR2, BAO, CMB y supernovas, y explica que la preferencia por modelos de energía oscura evolutiva depende del conjunto de datos y puede ser sensible a residuos de calibración/selección de supernovas.  
    Limitación: revisión académica y diagnóstico del campo, no un dato observacional único.
 
 ### Expansión y sistemas ligados
-9. **Václav Vavryčuk (2023), “Gravitational orbits in the expanding Universe revisited,” Frontiers in Astronomy and Space Sciences 10.**  
+12. **Václav Vavryčuk (2023), “Gravitational orbits in the expanding Universe revisited,” Frontiers in Astronomy and Space Sciences 10.**  
    https://doi.org/10.3389/fspas.2023.1071743  
    Trata la relación entre expansión cosmológica y órbitas de sistemas ligados, útil para evitar representar la expansión como estiramiento de cada órbita local.  
    Limitación: artículo teórico sobre dinámica de órbitas y marcos cosmológicos; no se usa para alterar el modelo base ni para proponer una fuerza local.
