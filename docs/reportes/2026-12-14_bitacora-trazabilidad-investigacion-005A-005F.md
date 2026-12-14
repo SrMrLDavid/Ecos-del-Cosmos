@@ -41,7 +41,7 @@ Estado consultado el 14-dic-2026. Las PR complementarias que se enumeran abajo e
 | 005C | `docs/propuestas/005C-atlas-visual-y-ambiental-cinco-habitats.md` | [#11](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/11) | `chatgpt/005c-atlas-cinco-habitats` | Abierta, borrador |
 | 005D | `docs/propuestas/005D-catalogo-biota-alimentos-y-ecosistemas-tempranos.md` | [#12](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/12) | `chatgpt/005d-biota-alimentos-ecosistemas` | Abierta, borrador |
 | 005E | `docs/propuestas/005E-direccion-visual-menus-hud-y-animacion.md` | [#13](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/13) | `chatgpt/005e-direccion-visual-ui` | Abierta, borrador |
-| 005F | `docs/propuestas/005F-sistema-procedural-y-presupuesto-de-rendimiento.md` | PR en esta rama de trabajo | `chatgpt/005f-procedural-trazabilidad` | Documento creado; PR por registrar |
+| 005F | `docs/propuestas/005F-sistema-procedural-y-presupuesto-de-rendimiento.md` + bitácora e índice de ideas | [#14](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/14) | `chatgpt/005f-procedural-trazabilidad` | Abierta, borrador; 3 archivos |
 
 ### Qué contiene cada entrega
 
@@ -190,6 +190,7 @@ Esta bitácora no implica vigilancia automática de las ramas de Claude ni notif
 | Fecha | Cambio | Autor | Evidencia |
 |---|---|---|---|
 | 2026-12-14 | Primera bitácora consolidada; inventario de PR #8–#13 y PR #9, aportes del PO, propuestas de ChatGPT y búsquedas útiles de 005F | ChatGPT | Esta rama y PR de 005F |
+| 2026-12-14 | Se registra la entrega 005F como PR #14 en borrador, con tres archivos y sin cambios en el juego | ChatGPT | [PR #14](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/14) |
 | 2026-12-14 | Se reconoce explícitamente que las consultas exactas de las sesiones anteriores no están completas; se evita inventarlas | ChatGPT | §6.1 |
 
 ---
