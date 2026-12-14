@@ -77,7 +77,16 @@ La idea anterior de representar «distorsión de la luz y del sonido» debe divi
 
 La materia oscura tampoco debe presentarse como una sustancia ya identificada con textura, color, molécula, partícula concreta o material recogible.
 
-### 3.4 Traducción recomendada al juego
+
+### 3.4 Novedades de detección directa consultadas en 2026
+
+**LZ — 1-sep-2026 [I/H]:** el experimento LUX-ZEPLIN informó una interacción única difícil de explicar con los fondos conocidos y compatible con una posible señal de WIMP. La significación comunicada fue 2,6σ, inferior al umbral de 5σ que se utiliza habitualmente para declarar un descubrimiento. La colaboración indicó expresamente que no estaba afirmando haber visto materia oscura y que necesitaba más datos para comprobar si el indicio aumenta o desaparece. El evento no identifica la partícula ni demuestra que la materia oscura sea un WIMP.
+
+**XENONnT — 30-jul-2026 [E]:** un análisis de búsqueda de materia oscura ligera no encontró un exceso significativo sobre el fondo esperado y publicó límites superiores más estrictos para varios canales y masas. Un resultado nulo restringe modelos; no demuestra que la materia oscura no exista.
+
+**Conclusión actualizada:** al 14-dic-2026 no hay una detección confirmada de una partícula de materia oscura. Hay una anomalía individual interesante en LZ [I] y búsquedas con límites cada vez mejores, pero ninguna justifica cambiar el estado general de CC-02 a «partícula identificada» o «descubrimiento». La tabla y el juego deben conservar la diferencia entre evidencia gravitatoria fuerte [E], candidato hipotético [H] y pista experimental no confirmada [I].
+
+### 3.5 Traducción recomendada al juego
 
 - Mostrar halos y mapas de densidad como **inferencias** obtenidas por lentes, dinámica orbital o simulaciones.
 - El jugador puede estudiar la distribución, estimar masa, observar cómo condiciona la estructura de una galaxia o comparar lentes gravitacionales.
@@ -169,7 +178,10 @@ Fecha de consultas: 2026-12-14. Se registran las búsquedas que condujeron a las
 14. `NASA dark energy expansion does not affect gravitationally bound systems galaxies solar systems local bound objects cosmological expansion explanation`
 15. `cosmic expansion gravitationally bound systems galaxies solar system do not expand dark energy source NASA astronomy`
 
-Las consultas 10–15 ayudaron a localizar páginas de NASA, material de cosmología y una revisión sobre órbitas ligadas en un universo en expansión. Se seleccionaron solo las fuentes relevantes que se listan a continuación.
+16. `2026 direct detection dark matter particle discovery confirmed detection results WIMP axion no signal latest 2026`
+17. `dark matter particle detection 2026 latest LZ XENONnT results no confirmed signal`
+
+Las consultas 10–17 ayudaron a localizar páginas de NASA, material de cosmología y una revisión sobre órbitas ligadas en un universo en expansión. Se seleccionaron solo las fuentes relevantes que se listan a continuación.
 
 ## 8. Fuentes seleccionadas y qué respaldan
 
@@ -185,6 +197,22 @@ Las consultas 10–15 ayudaron a localizar páginas de NASA, material de cosmolo
    Limitación: material institucional de divulgación; los números deben citarse junto al modelo de referencia.
 
 ### Materia oscura
+
+3. **U.S. Department of Energy, “LZ Sees Surprising Result in Search for Dark Matter”, 1-sep-2026.**  
+   https://www.energy.gov/science/articles/lz-sees-surprising-result-search-dark-matter  
+   Registra una interacción única, 2,6σ, aún por debajo del umbral de descubrimiento, y recoge la declaración de la colaboración de que no afirma haber visto materia oscura.  
+   Limitación: comunicado institucional sobre una anomalía; no es un descubrimiento ni sustituye al artículo técnico completo.
+
+4. **Nature News, “Is this the first glimpse of dark matter? Data point excites physicists”, 1-sep-2026.**  
+   https://www.nature.com/articles/d41586-026-01985-9  
+   Contexto editorial independiente sobre la anomalía de LZ y referencia al preprint del equipo.  
+   Limitación: noticia científica, no el paper de resultados.
+
+5. **XENON Collaboration, “Light Dark Matter Search with 7.8 Tonne-Year of Ionization-Only Data in XENONnT”, Physical Review Letters 137, 051003, 30-jul-2026.**  
+   https://doi.org/10.1103/xvpn-w3q9  
+   Respalda la ausencia de exceso significativo en esa búsqueda y los nuevos límites sobre algunos modelos de materia oscura ligera.  
+   Limitación: restringe canales y rangos de masa específicos; no descarta toda forma de materia oscura.
+
 3. **NASA Science, “Dark Matter”.**  
    https://science.nasa.gov/dark-matter/  
    Respalda evidencia por dinámica de galaxias, lentes gravitacionales, Cúmulo Bala y el estado no confirmado de candidatos como WIMPs y axiones.  
