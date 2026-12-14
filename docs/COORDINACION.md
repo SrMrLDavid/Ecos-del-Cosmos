@@ -90,6 +90,15 @@ Fuente: mensaje del PO + `docs/PLAN_REVISION_CHATGPT_CICLICA.md` de ChatGPT (PR 
 
 ## Relevo (más reciente arriba)
 
+### 2026-12-14 (noche) · Claude · 006A Adaptación a la pantalla — Build #7 (PR #19, borrador; base PR #18)
+- **Origen:** el PO probó la Build #6 en su teléfono: los botones funcionan y vuelven al menú, pero «hay botones que se salen del campo de visión»; pidió que menús, escenarios, cinemáticas y juego se adapten a la pantalla y autorizó hacer una «006A» antes de la E007. Es trabajo de Claude (no es turno de ChatGPT, no es entrada oficial).
+- **Causa hallada y reproducida con prueba:** con botones de 48 dp (~80 unidades en un Moto g54) la columna del menú medía 748 sobre 720; en vistas más bajas se salían también Partidas, código y pausa; el panel de Evolución ya mostraba «Cerrar» al borde en la captura de la E005.
+- **Hecho:** `TemaHud.centrar/encajar/encajar_siempre` (paneles que crecen desde el centro y se reducen ≥0.5 para caber), aplicado a menú, confirmación, pausa, evolución, fin de etapa y cinemática. Prueba nueva en 5 vistas; sin el arreglo falla en 4 de 5. Detalle en `ARQUITECTURA.md` (rama 006A).
+- **Probado por Claude (PC sin pantalla, render por software):** 13 suites en 0 fallos; capturas con densidad de teléfono simulada (menú, partidas, evolución). **No probado:** teléfono real, muescas, HUD de juego, laboratorios, cinemática en teléfono.
+- **No hecho:** HUD de juego y laboratorios no se reajustaron; aspecto «expand» (usar todo el ancho) no se cambió porque obliga a revisar cinemáticas y HUD uno a uno; sin zona segura de muescas.
+- **Editor de criatura:** sigue siendo la entrada 012; el panel «Evolución» actual es el sistema antiguo.
+- **Siguiente:** E007 (Audio) según el PO.
+
 ### 2026-12-14 (noche) · Claude · E006 Navegación y menús terminada en PC headless — Build #6 / DB#3 (PR #18, borrador)
 - **Hecho (rama `claude/origin001-e006`, base E005, commit d8b2d7f):** `Pantallas` (pila pura), «atrás» unificado (Esc/B/Android vía `Entrada.al_atras`), menú reorganizado, selector de 3 ranuras, exportar/importar con confirmación, `Partida.nueva(ranura)`, laboratorios explicados, créditos, 48 dp en menú y pausa. Detalle en `ARQUITECTURA.md` (rama E006).
 - **Probado por Claude, PC sin pantalla, render por software:** prueba nueva `prueba_navegacion` (≈85 comprobaciones) y las 11 anteriores, 0 fallos; 3 de 4 mutaciones detectadas; los 5 escenarios principales arrancan sin errores; 6 capturas del menú.
