@@ -54,7 +54,7 @@ Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`
 | 002 Arquitectura, convenciones y datos | **Hecha en PC** (headless, render por software; no probada en el Moto g54): catálogos JSON `habitats`, `partes`, `escalas`, `locomocion` + `Datos` + `prueba_arquitectura`. Sin cambio de comportamiento. | EON 012 |
 | 003 Núcleo | **Hecha en PC** (headless, render por software; no probada en el Moto g54): `Eventos`, `Registro`, mejoras a `Etapas`/`Escala`/`Partida`. Rama `claude/origin001-e003`, PR #3 borrador, **no integrada**. Entregada como DB #2 | EON 012 |
 | 004 Plataforma (entrada, UI adaptable, calidad) | **Hecha en PC** (headless; táctil, escala 3D y laboratorio **sin probar en el Moto g54**). Rama `claude/origin001-e004`, PR #4 borrador, **no integrada**. Compilación interna #3; toque mínimo 48 dp aún no aplicado a botones | EON 006, 012 |
-| 005 Persistencia (ranuras, recuperación) | Pendiente | EON 012 |
+| 005 Persistencia (ranuras, recuperación) | **Hecha en PC** (headless; sin probar en el Moto g54; sin interfaz de ranuras: es la 006). Rama `claude/origin001-e005`, PR #5 borrador, **no integrada**. Compilación interna #4 | EON 012 |
 | 006 Navegación y menús | Pendiente | EON 006, 012 |
 | 007 Audio | Pendiente | GENESIS 012/016 |
 | 008 Narrativa y cinemáticas | Pendiente | EON 001-002 |

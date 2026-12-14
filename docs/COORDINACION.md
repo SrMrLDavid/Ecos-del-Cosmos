@@ -120,6 +120,13 @@ Recomendación para decidir (no es decisión): mientras el juego no esté listo 
 - **Pendiente del PO:** correr el Laboratorio de rendimiento en el Moto g54 y en el PC viejo y enviar el resultado; validar el táctil.
 - Siguiente: E005 solo cuando el PO lo indique (DB#3 programada tras la 006).
 
+### 2026-12-13 · Claude · ORIGIN001-E005 hecha (compilación interna #4)
+- Rama `claude/origin001-e005`, PR #5 en **borrador**, apilado sobre #4 y #3; no integrada, `main` intacto.
+- **Probado (solo PC headless, por Claude):** prueba_persistencia (52 comprobaciones) y las demás suites en 0 fallos; arranque real con partida anterior: migró a la ranura 1; 4 capturas de render sin SCRIPT ERROR (la de 100 s no se generó).
+- **No probado:** Moto g54 (segundo plano real, cortes), almacenamiento lleno. Sin interfaz de ranuras ni exportar/importar con botones (es la 006).
+- **Pendiente del PO:** probar migración de su partida y el guardado al pasar a segundo plano; enviar el resultado del Laboratorio de rendimiento (E004).
+- Siguiente: E006 (Navegación y menús, DB#3) solo cuando el PO lo indique.
+
 ## Resultado de la prueba de escritura en GitHub
 Ejecutada por Claude el 2026-12-12 con `gh api` (REST) **antes** de la instrucción del PO de no hacer pruebas de escritura sin su autorización (esa instrucción llegó después; no se han hecho más). Lo creado (PR #1 en borrador, Issue #2, 9 etiquetas) queda para que el PO lo conserve o lo pida borrar:
 - **Funcionó:** subir rama, crear un PR en borrador (#1), crear etiquetas (`claude`, `chatgpt`, `po`, `bloqueado`, `listo-para-revision`, `ciencia`, `audio`, `rendimiento`, `arte`) y crear un Issue (#2).
