@@ -33,9 +33,12 @@ static func nueva_posible() -> bool:
 
 ## Partida nueva en la primera ranura libre; si no hay, en una dañada o en la activa (con copia .danada de lo ilegible).
 ## Devuelve false, sin tocar nada, si no hay dónde ponerla.
-static func nueva() -> bool:
+## Con `ranura > 0` la partida va a esa ranura (la eligió el jugador); nunca a una de formato futuro.
+static func nueva(ranura: int = 0) -> bool:
 	Partidas.preparar()
-	var n := Partidas.ranura_para_nueva()
+	var n := ranura if ranura > 0 else Partidas.ranura_para_nueva()
+	if ranura > 0 and (not Partidas.valida(ranura) or Partidas.leer(ranura)["estado"] == "futura"):
+		Registro.anotar("aviso", "nueva partida rechazada: la ranura %d no es válida o es de un formato más nuevo" % ranura); return false
 	if n == -1:
 		Registro.anotar("aviso", "nueva partida bloqueada: las 3 ranuras son de un formato más nuevo y no se pisan"); return false
 	Partidas.elegir(n)

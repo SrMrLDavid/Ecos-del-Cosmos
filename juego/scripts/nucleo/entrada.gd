@@ -7,6 +7,13 @@ extends RefCounted
 static var preparada := false
 ## Estado táctil compartido (lo alimenta EntradaTactil); se suma al vector de teclado y mando.
 static var tactil_mover := Vector2.ZERO
+## Quien atiende «atrás» (botón atrás de Android, Esc/B en menús): la escena activa registra aquí su manejador y lo quita al salir.
+## Devuelve true si lo atendió. Sin manejador, «atrás» se ignora (p. ej. durante una carga).
+static var al_atras: Callable = Callable()
+
+static func atras() -> bool:
+	if not al_atras.is_valid(): return false
+	return bool(al_atras.call())
 
 static func preparar() -> void:
 	if preparada: return

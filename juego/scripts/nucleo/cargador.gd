@@ -19,8 +19,14 @@ func _ready() -> void:
 	Partidas.preparar()
 	Entrada.preparar()
 	Calidad.aplicar(get_viewport())
+	get_tree().root.go_back_requested.connect(_al_atras_sistema)
 
 var _t_volcado := 0.0
+
+## Botón «atrás» del sistema (Android). Lo atiende la escena activa vía Entrada.al_atras; durante un cambio de escena se ignora.
+func _al_atras_sistema() -> void:
+	if cambiando: return
+	Entrada.atras()
 
 ## El rastro se vuelca cada pocos segundos; en pausa y al cerrar, de inmediato.
 func _process(d: float) -> void:

@@ -74,6 +74,24 @@ static func _pildora(fondo: Color, borde: Color) -> StyleBoxFlat:
 	s.shadow_color = Color(0, 0.1, 0.15, 0.45); s.shadow_size = 10; s.content_margin_left = 84; s.content_margin_right = 20
 	return s
 
+## Alto mínimo de un objetivo táctil (48 dp) en unidades de la vista; acotado para que un DPI absurdo no deforme la interfaz.
+static func minimo_toque(vp: Viewport) -> float:
+	var dpi := float(DisplayServer.screen_get_dpi())
+	var px := Vector2(DisplayServer.window_get_size())
+	var vista := vp.get_visible_rect().size if vp else Vector2(1280, 720)
+	return clampf(Entrada.toque_minimo(dpi if dpi > 0.0 else 160.0, px, vista), 40.0, 96.0)
+
+## Sube el alto de botones, casillas y deslizadores bajo `raiz` hasta el mínimo táctil. Solo agranda, nunca reduce.
+static func ajustar_toque(raiz: Node, vp: Viewport) -> void:
+	var m := minimo_toque(vp)
+	_ajustar(raiz, m)
+
+static func _ajustar(n: Node, m: float) -> void:
+	if n is BaseButton or n is HSlider:
+		var c := n as Control
+		if c.custom_minimum_size.y < m: c.custom_minimum_size.y = m
+	for h in n.get_children(): _ajustar(h, m)
+
 ## Textura de brillo radial en RGBA8 (GradientTexture2D usa float y algunos móviles no lo soportan).
 static func brillo(color: Color, alfa: float, tam: int = 64) -> ImageTexture:
 	var img := Image.create(tam, tam, false, Image.FORMAT_RGBA8)
