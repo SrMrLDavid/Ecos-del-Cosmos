@@ -310,8 +310,7 @@ func _crear_ui() -> void:
 
 func _panel(padre: Node, texto: String) -> PanelContainer:
 	var p := PanelContainer.new()
-	p.set_anchors_preset(Control.PRESET_CENTER)
-	p.offset_left = -430.0; p.offset_right = 430.0; p.offset_top = -190.0; p.offset_bottom = 190.0
+	TemaHud.centrar(p, 860.0)
 	var sb := StyleBoxFlat.new(); sb.bg_color = Color(0.02, 0.03, 0.07, 0.92); sb.set_corner_radius_all(14); sb.set_border_width_all(2); sb.border_color = Color(0.45, 0.65, 0.95, 0.7)
 	sb.content_margin_left = 30; sb.content_margin_right = 30; sb.content_margin_top = 24; sb.content_margin_bottom = 24
 	p.add_theme_stylebox_override("panel", sb)
@@ -321,6 +320,7 @@ func _panel(padre: Node, texto: String) -> PanelContainer:
 	l.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0)); l.custom_minimum_size = Vector2(780, 0)
 	v.add_child(l)
 	padre.add_child(p)
+	TemaHud.encajar_siempre(p, padre.get_viewport())
 	return p
 
 func _boton(texto: String) -> Button:

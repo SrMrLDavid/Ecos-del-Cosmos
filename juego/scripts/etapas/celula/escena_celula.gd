@@ -168,7 +168,7 @@ func _crear_ui() -> void:
 	var sb := StyleBoxFlat.new(); sb.bg_color = Color(1, 1, 1, 0.08); sb.set_corner_radius_all(75); sb.set_border_width_all(2); sb.border_color = Color(1, 1, 1, 0.35)
 	circulo_joy.add_theme_stylebox_override("panel", sb); cl.add_child(circulo_joy)
 	# panel de evolución
-	panel_evo = TemaHud.panel(0.88); panel_evo.set_anchors_preset(Control.PRESET_CENTER); panel_evo.offset_left = -330; panel_evo.offset_right = 330; panel_evo.offset_top = -230; panel_evo.offset_bottom = 230
+	panel_evo = TemaHud.panel(0.88); TemaHud.centrar(panel_evo, 660)
 	var ve := VBoxContainer.new(); ve.add_theme_constant_override("separation", 10); panel_evo.add_child(ve)
 	ve.add_child(TemaHud.etiqueta("Evolución", 28, TemaHud.ACENTO))
 	ve.add_child(TemaHud.etiqueta("Gasta ADN para que tu cuerpo cambie. Cada parte nace y crece poco a poco.", 15, TemaHud.TENUE))
@@ -176,15 +176,15 @@ func _crear_ui() -> void:
 		var b := TemaHud.boton("", 18); b.alignment = HORIZONTAL_ALIGNMENT_LEFT; b.custom_minimum_size = Vector2(0, 54)
 		b.pressed.connect(func(): _evolucionar(pn)); ve.add_child(b); botones_evo[pn] = b
 	var bc := TemaHud.boton("Cerrar", 18); bc.pressed.connect(func(): panel_evo.visible = false); ve.add_child(bc)
-	panel_evo.visible = false; cl.add_child(panel_evo)
+	panel_evo.visible = false; cl.add_child(panel_evo); TemaHud.encajar_siempre(panel_evo, get_viewport())
 	# panel final
-	panel_fin = TemaHud.panel(0.9); panel_fin.set_anchors_preset(Control.PRESET_CENTER); panel_fin.offset_left = -400; panel_fin.offset_right = 400; panel_fin.offset_top = -170; panel_fin.offset_bottom = 170
+	panel_fin = TemaHud.panel(0.9); TemaHud.centrar(panel_fin, 800)
 	var vf := VBoxContainer.new(); vf.add_theme_constant_override("separation", 14); panel_fin.add_child(vf)
 	var lf := TemaHud.etiqueta("Hay vida.\nDos células donde antes no había ninguna, y algo que vibra a lo lejos y que aún no entienden.\n\nTu linaje seguirá evolucionando, paso a paso: de célula primitiva a bacteria, de bacteria a célula compleja… Esas etapas se construyen en las próximas entradas. Por ahora puedes seguir nadando.", 20)
 	lf.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; lf.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; lf.custom_minimum_size = Vector2(740, 0); vf.add_child(lf)
 	var b1 := TemaHud.boton("Seguir nadando", 20); b1.pressed.connect(func(): panel_fin.visible = false); vf.add_child(b1)
 	var b3 := TemaHud.boton("Volver al menú", 20); b3.pressed.connect(func(): Cargador.ir_a("res://escenas/menu.tscn", false)); vf.add_child(b3)
-	panel_fin.visible = false; cl.add_child(panel_fin)
+	panel_fin.visible = false; cl.add_child(panel_fin); TemaHud.encajar_siempre(panel_fin, get_viewport())
 
 func _crear_audio() -> void:
 	snd_amb = AudioStreamPlayer.new(); var a = load("res://audio/ambiente_origen.ogg"); if a: a.loop = true; snd_amb.stream = a
