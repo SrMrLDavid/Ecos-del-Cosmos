@@ -18,8 +18,7 @@ func _ready() -> void:
 	boton_pausa.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	boton_pausa.offset_left = -32; boton_pausa.offset_right = 32; boton_pausa.offset_top = 12; boton_pausa.offset_bottom = 76
 	boton_pausa.pressed.connect(alternar); add_child(boton_pausa)
-	panel = TemaHud.panel(0.98); panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.offset_left = -310; panel.offset_right = 310; panel.offset_top = -215; panel.offset_bottom = 215
+	panel = TemaHud.panel(0.98); TemaHud.centrar(panel, 620)
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 12); panel.add_child(v)
 	var t := TemaHud.etiqueta("En pausa", 32, TemaHud.ACENTO); t.add_theme_font_override("font", TemaHud.fuente()); v.add_child(t)
 	v.add_child(TemaHud.etiqueta(Version.texto(), 12, TemaHud.TENUE))
@@ -43,6 +42,7 @@ func _ready() -> void:
 	bf.toggled.connect(func(on: bool): Ajustes.mostrar_fps = on; Ajustes.guardar()); v.add_child(bf)
 	panel.visible = false; add_child(panel); _refrescar()
 	TemaHud.ajustar_toque(self, get_viewport())
+	TemaHud.encajar_siempre(panel, get_viewport())
 	l_fps = TemaHud.etiqueta("", 14, Color(0.7, 1.0, 0.7)); l_fps.position = Vector2(16, 110); l_fps.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(l_fps)
 
 func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:

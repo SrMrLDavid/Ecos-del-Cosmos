@@ -61,6 +61,13 @@ Reglas: la simulación (`Sim*`, `Mundo*`) nunca dibuja ni toca nodos; se prueba 
 - **Táctil**: `TemaHud.ajustar_toque(raiz, viewport)` sube el alto de botones y deslizadores al mínimo de `Entrada.toque_minimo` (48 dp, acotado entre 40 y 96 unidades). Solo agranda. Aplicado al menú y a la pausa; **no** a la HUD de juego ni a los laboratorios.
 - Pruebas: `escenas_prueba_navegacion.tscn` (pila, atrás, selector, exportar/importar con confirmación, nueva aquí, pausa, mínimos táctiles). Capturas: `escenas_captura_menu.tscn` (necesita render, xvfb).
 
+## Adaptación a la pantalla (ORIGIN001-E006A)
+- Causa del defecto que vio el PO en el teléfono: al agrandar los botones al mínimo táctil (≈80 unidades de vista en un Moto g54), la columna del menú principal medía 748 > 720 y se salía; con vistas más bajas se salían también Partidas, el código y la pausa. El proyecto usa `canvas_items` con aspecto «keep» (1280×720 lógicos, barras negras si la proporción no coincide), así que lo que se sale es contenido más alto que la vista.
+- `TemaHud.centrar(panel, ancho)`: panel centrado que crece desde su centro. `TemaHud.encajar(c, vp)` / `encajar_siempre(c, vp)`: reduce el panel (escala uniforme, mínimo 0.5, nunca agranda) para que quepa entero, y se recalcula al cambiar su contenido, al mostrarse y al cambiar el tamaño de la ventana. Aplicado al menú (todas las pantallas y la confirmación), pausa, panel de evolución y de fin de etapa, y paneles de la cinemática.
+- `TemaHud.dpi_prueba` / `pantalla_prueba`: simulan la densidad de un teléfono en pruebas y capturas.
+- Prueba: `escenas_prueba_pantalla.tscn` abre el menú en 5 vistas (PC 1280×720, Moto g54 simulado, 1280×540, 854×480, 800×360) y exige que cada pantalla, la confirmación y la pausa queden dentro. Sin `encajar` falla en 4 de las 5 (comprobado).
+- **Fuera de alcance, sin hacer:** HUD de juego y laboratorios no se reajustan; no se cambió el aspecto del proyecto a «expand» (usaría todo el ancho del teléfono, pero obliga a revisar cinemáticas y HUD uno a uno); sin zona segura para muescas/esquinas redondeadas.
+
 ## Convenciones (las hace cumplir `pruebas/prueba_arquitectura.gd`)
 1. **La simulación no dibuja ni lee entrada.** `ciencia/*`, `sim_*.gd`, `mundo_micro`, `genoma`, `escala`, `etapas`, `sdf_malla` y `version` no usan nodos, `Input`, `get_tree()`, `preload` ni archivos.
 2. **Solo `Partidas`, `Ajustes`, `Datos` y `Registro` tocan archivos.**

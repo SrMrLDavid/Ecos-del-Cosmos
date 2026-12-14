@@ -194,6 +194,8 @@ func _crear_ui() -> void:
 	l_aviso_salida.offset_left = -240; l_aviso_salida.offset_right = 240; l_aviso_salida.offset_top = -90; l_aviso_salida.offset_bottom = -50
 	l_aviso_salida.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l_aviso_salida.visible = false; ancla.add_child(l_aviso_salida)
 	TemaHud.ajustar_toque(ancla, get_viewport())
+	for id in paneles: TemaHud.encajar_siempre(paneles[id], get_viewport(), 12.0, id == "principal")   # nada se sale de la pantalla, sea cual sea
+	TemaHud.encajar_siempre(panel_conf, get_viewport())
 	_refrescar_principal()
 
 func _etiqueta_logo(texto: String, tam: int, contorno: bool, padre: Control, sh: Shader = null, alto: float = 100.0) -> Label:
@@ -207,7 +209,7 @@ func _etiqueta_logo(texto: String, tam: int, contorno: bool, padre: Control, sh:
 
 func _crear_opciones(padre: Control) -> void:
 	panel_opc = TemaHud.panel(0.9); panel_opc.set_anchors_preset(Control.PRESET_CENTER)
-	panel_opc.offset_left = -330; panel_opc.offset_right = 330; panel_opc.offset_top = -10; panel_opc.offset_bottom = 10; panel_opc.grow_vertical = Control.GROW_DIRECTION_BOTH; padre.add_child(panel_opc)
+	TemaHud.centrar(panel_opc, 660); padre.add_child(panel_opc)
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 12); panel_opc.add_child(v)
 	var t1 := TemaHud.etiqueta("Opciones", 30, TemaHud.ACENTO); t1.add_theme_font_override("font", TemaHud.fuente()); v.add_child(t1)
 	v.add_child(TemaHud.etiqueta("Calidad gráfica", 16, TemaHud.TENUE))
@@ -240,7 +242,7 @@ func _crear_confirmacion(padre: Control) -> void:
 	velo_conf = ColorRect.new(); velo_conf.color = Color(0, 0.02, 0.04, 0.6); velo_conf.set_anchors_preset(Control.PRESET_FULL_RECT)
 	velo_conf.mouse_filter = Control.MOUSE_FILTER_STOP; velo_conf.z_index = 19; velo_conf.visible = false; padre.add_child(velo_conf)   # tapa y bloquea lo de debajo
 	panel_conf = TemaHud.panel(1.0); panel_conf.set_anchors_preset(Control.PRESET_CENTER)
-	panel_conf.offset_left = -300; panel_conf.offset_right = 300; panel_conf.offset_top = -10; panel_conf.offset_bottom = 10; panel_conf.grow_vertical = Control.GROW_DIRECTION_BOTH; padre.add_child(panel_conf)
+	TemaHud.centrar(panel_conf, 600); padre.add_child(panel_conf)
 	panel_conf.z_index = 20
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 14); panel_conf.add_child(v)
 	var l := TemaHud.etiqueta("", 18)
@@ -317,7 +319,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 # ------------------------------------------------------------------ pantallas
 func _fondo_pantalla(id: String, ancho: float, alto: float, padre: Control) -> VBoxContainer:
 	var p := TemaHud.panel(0.92); p.set_anchors_preset(Control.PRESET_CENTER)
-	p.offset_left = -ancho * 0.5; p.offset_right = ancho * 0.5; p.offset_top = -10; p.offset_bottom = 10; p.grow_vertical = Control.GROW_DIRECTION_BOTH; padre.add_child(p)
+	TemaHud.centrar(p, ancho); padre.add_child(p)
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 12); p.add_child(v)
 	p.visible = false; paneles[id] = p
 	return v
@@ -385,7 +387,7 @@ func _msg(texto: String) -> void:
 	l_msg_partidas.text = texto; l_msg_partidas.visible = texto != ""
 
 func _refrescar_partidas() -> void:
-	for h in lista_partidas.get_children(): h.queue_free()
+	for h in lista_partidas.get_children(): lista_partidas.remove_child(h); h.queue_free()
 	for e in Partidas.listar():
 		var n: int = e["ranura"]; var acc := Pantallas.acciones_ranura(str(e["estado"]))
 		var tarjeta_r := TemaHud.panel(0.55); lista_partidas.add_child(tarjeta_r)

@@ -74,10 +74,14 @@ static func _pildora(fondo: Color, borde: Color) -> StyleBoxFlat:
 	s.shadow_color = Color(0, 0.1, 0.15, 0.45); s.shadow_size = 10; s.content_margin_left = 84; s.content_margin_right = 20
 	return s
 
+## Solo para pruebas: simulan la densidad y el tamaño de pantalla de un teléfono (0 = usar los reales).
+static var dpi_prueba := 0.0
+static var pantalla_prueba := Vector2.ZERO
+
 ## Alto mínimo de un objetivo táctil (48 dp) en unidades de la vista; acotado para que un DPI absurdo no deforme la interfaz.
 static func minimo_toque(vp: Viewport) -> float:
-	var dpi := float(DisplayServer.screen_get_dpi())
-	var px := Vector2(DisplayServer.window_get_size())
+	var dpi := dpi_prueba if dpi_prueba > 0.0 else float(DisplayServer.screen_get_dpi())
+	var px := pantalla_prueba if pantalla_prueba != Vector2.ZERO else Vector2(DisplayServer.window_get_size())
 	var vista := vp.get_visible_rect().size if vp else Vector2(1280, 720)
 	return clampf(Entrada.toque_minimo(dpi if dpi > 0.0 else 160.0, px, vista), 40.0, 96.0)
 
@@ -85,6 +89,38 @@ static func minimo_toque(vp: Viewport) -> float:
 static func ajustar_toque(raiz: Node, vp: Viewport) -> void:
 	var m := minimo_toque(vp)
 	_ajustar(raiz, m)
+
+## Panel centrado que crece desde su centro con el contenido (no desde el borde superior), de `ancho` unidades.
+static func centrar(c: Control, ancho: float) -> void:
+	c.set_anchors_preset(Control.PRESET_CENTER)
+	c.offset_left = -ancho * 0.5; c.offset_right = ancho * 0.5; c.offset_top = -10; c.offset_bottom = 10
+	c.grow_vertical = Control.GROW_DIRECTION_BOTH; c.grow_horizontal = Control.GROW_DIRECTION_BOTH
+
+## Reduce `c` (escala uniforme, mínimo 0.5) lo justo para que quepa entera en la vista, con `margen` de aire.
+## Con `desde_arriba` (columna pegada arriba a la izquierda) cuenta el espacio que queda desde su posición; si no, `c`
+## debe estar centrada. Solo reduce, nunca agranda. Devuelve la escala aplicada.
+static func encajar(c: Control, vp: Viewport, margen: float = 12.0, desde_arriba: bool = false) -> float:
+	var vista := vp.get_visible_rect().size
+	var m := c.get_combined_minimum_size()
+	var tam := Vector2(maxf(m.x, c.offset_right - c.offset_left if not desde_arriba else 0.0), maxf(m.y, c.offset_bottom - c.offset_top if not desde_arriba else 0.0))
+	var libre := vista - Vector2(margen, margen) * 2.0
+	if desde_arriba: libre = vista - c.position - Vector2(margen, margen)
+	var s := clampf(minf(libre.x / maxf(tam.x, 1.0), libre.y / maxf(tam.y, 1.0)), 0.5, 1.0)
+	c.pivot_offset_ratio = Vector2.ZERO if desde_arriba else Vector2(0.5, 0.5)
+	c.scale = Vector2(s, s)
+	return s
+
+## Mantiene `c` encajado mientras viva: al cambiar su contenido, al mostrarse y al cambiar el tamaño de la ventana.
+static func encajar_siempre(c: Control, vp: Viewport, margen: float = 12.0, desde_arriba: bool = false) -> void:
+	var f := func(): _encajar_vivo(c, vp, margen, desde_arriba)
+	c.minimum_size_changed.connect(f)
+	c.visibility_changed.connect(f)
+	vp.size_changed.connect(f)
+	c.tree_exiting.connect(func(): if vp.size_changed.is_connected(f): vp.size_changed.disconnect(f))
+	f.call()
+
+static func _encajar_vivo(c: Control, vp: Viewport, margen: float, desde_arriba: bool) -> void:
+	if is_instance_valid(c) and c.is_inside_tree(): encajar(c, vp, margen, desde_arriba)
 
 static func _ajustar(n: Node, m: float) -> void:
 	if n is BaseButton or n is HSlider:

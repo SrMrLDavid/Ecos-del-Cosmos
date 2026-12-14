@@ -7,6 +7,7 @@ func _foto(nombre: String) -> void:
 	get_viewport().get_texture().get_image().save_png(SALIDA + nombre + ".png")
 
 func _ready() -> void:
+	TemaHud.dpi_prueba = 400.0; TemaHud.pantalla_prueba = Vector2(2400, 1080)    # simula un teléfono de ~400 dpi (botones táctiles grandes)
 	Partidas.carpeta = "user://captura_partidas/"; Partidas.preparado = false; Partidas.activa = 1
 	DirAccess.make_dir_recursive_absolute(Partidas.carpeta)
 	for n in 3: Partidas.borrar(n + 1)
