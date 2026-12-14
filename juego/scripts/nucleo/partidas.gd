@@ -190,6 +190,7 @@ static func leer_codigo(codigo: String) -> Dictionary:
 	if cuerpo.length() > 2_000_000: return {"ok": false, "datos": {}, "error": "formato"}   # tope: un código enorme no agota memoria
 	var rx := RegEx.new(); rx.compile("^[A-Za-z0-9+/]+={0,2}$")
 	if rx.search(cuerpo) == null: return {"ok": false, "datos": {}, "error": "ilegible"}
+	if cuerpo.length() % 4 != 0: return {"ok": false, "datos": {}, "error": "ilegible"}   # base64 válido siempre es múltiplo de 4 (evita errores del motor con códigos cortados)
 	var crudo := Marshalls.base64_to_raw(cuerpo)
 	if crudo.is_empty(): return {"ok": false, "datos": {}, "error": "ilegible"}
 	var bytes := crudo.decompress_dynamic(4_000_000, FileAccess.COMPRESSION_DEFLATE)   # tope de tamaño descomprimido

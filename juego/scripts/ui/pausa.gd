@@ -13,7 +13,7 @@ var l_fps: Label
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 50
-	if get_tree().root.has_signal("go_back_requested"): get_tree().root.connect("go_back_requested", alternar)
+	Entrada.al_atras = _atras      # botón atrás de Android: abre o cierra la pausa
 	boton_pausa = TemaHud.boton("⏸", 24, true)
 	boton_pausa.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	boton_pausa.offset_left = -32; boton_pausa.offset_right = 32; boton_pausa.offset_top = 12; boton_pausa.offset_bottom = 76
@@ -42,6 +42,7 @@ func _ready() -> void:
 	bf.add_theme_font_size_override("font_size", 18)
 	bf.toggled.connect(func(on: bool): Ajustes.mostrar_fps = on; Ajustes.guardar()); v.add_child(bf)
 	panel.visible = false; add_child(panel); _refrescar()
+	TemaHud.ajustar_toque(self, get_viewport())
 	l_fps = TemaHud.etiqueta("", 14, Color(0.7, 1.0, 0.7)); l_fps.position = Vector2(16, 110); l_fps.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(l_fps)
 
 func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:
@@ -62,6 +63,9 @@ func _process(_d: float) -> void:
 			1000.0 / maxf(Engine.get_frames_per_second(), 1.0), OS.get_static_memory_usage() / 1048576.0,
 			int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))]
 
+func _atras() -> bool:
+	alternar(); return true
+
 func alternar() -> void:
 	var p := not get_tree().paused
 	get_tree().paused = p; panel.visible = p; boton_pausa.visible = not p
@@ -75,4 +79,5 @@ func _unhandled_input(ev: InputEvent) -> void:
 		alternar(); get_viewport().set_input_as_handled()
 
 func _exit_tree() -> void:
+	if Entrada.al_atras == _atras: Entrada.al_atras = Callable()
 	if get_tree(): get_tree().paused = false

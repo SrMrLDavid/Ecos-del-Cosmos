@@ -51,6 +51,16 @@ Reglas: la simulación (`Sim*`, `Mundo*`) nunca dibuja ni toca nodos; se prueba 
 - **`Partida.guardar_ahora()`:** la escena en juego registra un `recolector` con su estado vivo; la pausa, el paso a segundo plano y el cierre lo usan para guardar.
 - **Aún sin pantalla:** el selector de ranuras, exportar/importar y el aviso de «partida recuperada de la copia» **no tienen interfaz** (la hace la 006 Navegación y menús); el evento `ranura_recuperada` ya existe.
 
+## Navegación y menús: Pantallas (ORIGIN001-E006)
+- `nucleo/pantallas.gd` (**puro**): pila de pantallas de un menú (`abrir`, `atras`, `volver_a`, tope de 8), patrón móvil «atrás otra vez para salir» (`doble_atras(ms)`, el reloj lo da quien llama) y los textos/reglas de cada ranura (`resumen_ranura`, `acciones_ranura`, `pisa`, `mensaje_importar`).
+- **Atrás**: acción `atras` en `datos/controles.json` (Esc, botón B del mando). `Entrada.al_atras` es el único gancho: la escena activa lo registra y lo quita al salir (menú, pausa, laboratorio de rendimiento). `Cargador` conecta `go_back_requested` (botón atrás de Android, `quit_on_go_back=false`) a `Entrada.atras()`; sin manejador, o durante un cambio de escena, se ignora. Orden de cierre en el menú: confirmación → pantalla más alta → (raíz, móvil) doble pulsación → salir.
+- **Menú** (`vista/menu.gd`): pantallas `principal`, `partidas`, `codigo` (exportar/importar), `laboratorios`, `opciones`, `creditos`. La confirmación (`_confirmar`) es una ventana aparte con velo que bloquea lo de debajo; ninguna acción destructiva (borrar, nueva aquí sobre una ranura con algo, importar sobre una ocupada) se ejecuta sin ella.
+- **Selector de partidas**: 3 tarjetas con estado, etapa, tiempo jugado, semilla y fecha, y acciones Jugar / Nueva aquí / Exportar / Importar / Borrar activadas según `Pantallas.acciones_ranura`. Una ranura de versión futura no admite ninguna acción.
+- `Partida.nueva(ranura)`: crea la partida en la ranura elegida; rechaza una inválida o de versión futura sin tocarla.
+- `Partidas.leer_codigo` descarta de entrada los códigos cuya longitud no es múltiplo de 4 (base64 cortado) para no provocar errores del motor.
+- **Táctil**: `TemaHud.ajustar_toque(raiz, viewport)` sube el alto de botones y deslizadores al mínimo de `Entrada.toque_minimo` (48 dp, acotado entre 40 y 96 unidades). Solo agranda. Aplicado al menú y a la pausa; **no** a la HUD de juego ni a los laboratorios.
+- Pruebas: `escenas_prueba_navegacion.tscn` (pila, atrás, selector, exportar/importar con confirmación, nueva aquí, pausa, mínimos táctiles). Capturas: `escenas_captura_menu.tscn` (necesita render, xvfb).
+
 ## Convenciones (las hace cumplir `pruebas/prueba_arquitectura.gd`)
 1. **La simulación no dibuja ni lee entrada.** `ciencia/*`, `sim_*.gd`, `mundo_micro`, `genoma`, `escala`, `etapas`, `sdf_malla` y `version` no usan nodos, `Input`, `get_tree()`, `preload` ni archivos.
 2. **Solo `Partidas`, `Ajustes`, `Datos` y `Registro` tocan archivos.**
