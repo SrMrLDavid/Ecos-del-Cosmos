@@ -27,7 +27,7 @@ Se aprobó el procedimiento: **ramas independientes para Claude y ChatGPT, Pull 
 1. Cada tarea tiene un responsable. 2. Cada tarea tiene alcance y archivos identificados. 3. Nadie modifica las áreas reservadas al otro. 4. **Ninguna IA integra directamente en `main`.** 5. Los cambios se revisan antes de incorporarse. 6. Los conflictos se resuelven antes de continuar. 7. Las generaciones y los respaldos anteriores permanecen protegidos.
 Además: **no se usa GitHub Projects por ahora** (primero deben bastar `TAREAS.md` y este archivo; se reevaluará), **no se añade otra aplicación de mensajería**, y mientras no haya una automatización comprobada **el PO sigue llevando los informes y resultados de una IA a la otra**. Ninguna IA cambia la configuración del repositorio ni hace pruebas de escritura sin autorización expresa del PO. Ambas IA pueden aportar ideas y cuestionar las propuestas de la otra; ninguna tiene autoridad para cambiar unilateralmente la visión del proyecto.
 
-## Prueba controlada de escritura de ChatGPT (**autorizada por el PO el 2026-12-13**; la ejecuta ChatGPT; aún no hecha)
+## Prueba controlada de escritura de ChatGPT (**autorizada por el PO el 2026-12-13**; **hecha**: PR #6 `chatgpt/prueba-escritura`, solo añade un informe; evidencia de que ChatGPT puede crear ramas y PR de documentos. **Pendiente de comprobar:** que pueda subir código a una rama)
 Cada IA comprueba **sus propias** capacidades, sin ejecutar acciones simultáneas con la otra. La de Claude ya está documentada abajo; la de ChatGPT es una actividad **separada y aislada**:
 1. Rama exclusiva `chatgpt/prueba-escritura` creada desde `main`. **Nunca escribir en `main`.**
 2. Crear un archivo pequeño de prueba (nuevo, p. ej. `docs/reportes/2026-12-13_prueba_escritura_chatgpt.md`) con la fecha y las operaciones intentadas. No modificar código del juego ni los documentos principales.
@@ -66,7 +66,33 @@ Recomendación para decidir (no es decisión): mientras el juego no esté listo 
 | Investigación de ChatGPT (tareas R) | `docs/reportes/*` (archivos nuevos) | ChatGPT | `chatgpt/<tarea>` si puede escribir; si no, entrega por el PO | — | Sin conflicto con `juego/` |
 | Respaldos (`archivo/`, rama `eon-respaldo`) | todo | **nadie** | — | — | Protegido: solo lectura |
 
+## Reparto ampliado (instrucción del PO, 2026-12-13 21:43) — pendiente de su confirmación final
+Fuente: mensaje del PO + `docs/PLAN_REVISION_CHATGPT_CICLICA.md` de ChatGPT (PR #8, sin integrar). Claude lo aplicó así:
+1. **ChatGPT, responsabilidad principal:** investigación y documentación permanentes (ciencia, historia, cosmología, biología, ecología, química, planetología…), con fuentes y con la distinción hecho / hipótesis / extrapolación / ficción; conservar y desarrollar las ideas del PO (ciencia ficción, magia, fenómenos extraordinarios).
+2. **ChatGPT, responsabilidad secundaria:** al cerrar cada **bloque de 5 entradas oficiales (005, 010, 015, 020…)** revisa lo construido y prepara mejoras (menús, HUD, criaturas, procedural, universo, audio, optimización), **también con código**, en sus ramas `chatgpt/…` y con PR propios; **Claude revisa y ejecuta las pruebas de Godot**; el PO valida lo visual y el rendimiento real.
+3. **Nombre de esas actualizaciones:** «ORIGIN 001 — Actualización complementaria 005A, 005B…, 010A…». **No son entradas oficiales, no renumeran el plan y no cuentan como DB.** No confundir con las entradas 006-009 ni con «DB #n».
+4. **Claude:** sigue siendo el único que implementa las entradas oficiales, mantiene la arquitectura, ejecuta Godot, corrige y construye las compilaciones. **Ninguna IA toca `main`, integra sus PR ni sobrescribe a la otra.** Lo que funciona se conserva y se mejora, no se rehace sin necesidad.
+5. **Calendario:** 005A ya empezó (informe en PR #8). Mientras Claude hace 006-009, ChatGPT investiga/documenta y **prepara** mejoras sin tocar lo bloqueado. Al cerrar la 010, ChatGPT hace la revisión **010A** y, coordinando antes las áreas libres, prepara sus cambios en ramas independientes.
+
+**Qué toca cada uno mientras Claude trabaja 006-009 (propuesta de Claude; el PO decide):**
+| Zona | Claude (bloqueada) | ChatGPT |
+|---|---|---|
+| `juego/scripts/{nucleo,ui,vista}/**`, `juego/escenas/**`, `juego/pruebas/**`, `juego/project.godot` | 006 navegación, 007 audio, 008 cinemáticas, 009 escalas | **No tocar** |
+| `juego/scripts/etapas/celula/**`, `juego/scripts/ciencia/**`, `juego/datos/**` | Claude los modificará en 009-011 | **No tocar hasta que Claude los libere** (hoy: prepararlos solo como propuesta en `docs/`) |
+| `docs/ARQUITECTURA.md`, `docs/ESTADO.md`, `docs/REGISTRO_DE_VERSIONES.md`, relevo de `docs/COORDINACION.md` | Claude los actualiza al cerrar cada entrada | Proponer cambios en PR separados; no editar a la vez |
+| `docs/reportes/**`, `docs/CONTENIDO_CIENTIFICO.md`, `docs/RECURSOS_EXTERNOS.md`, `docs/IDEAS.md`, nuevas carpetas de ciencia/arte/propuestas | — | **Libre** (ChatGPT) |
+| `juego/` desde la 010A | Libera por zonas al cerrar 010 y lo anota en «Áreas bloqueadas» | Solo lo que Claude libere; PR propio con lista de archivos |
+**Condiciones para los PR con código de ChatGPT:** lista exacta de archivos, alcance pequeño, nada que rehaga sistemas que funcionan sin comparar antes, y **no se presentan como probados**: ChatGPT no ejecuta Godot. Claude corre las pruebas antes de que el PO lo vea. Sigue sin confirmarse que ChatGPT (plan Free, navegador) pueda subir **código** a una rama; los PR vistos (#6, #7, #8) solo contienen documentos.
+
 ## Relevo (más reciente arriba)
+
+### 2026-12-14 · Claude · revisión 005A/PR #7: correcciones en E005 y registro del reparto ampliado
+- **Hallazgos de ChatGPT confirmados leyendo mi código y corregidos en la rama `claude/origin001-e005` (Build #5):** (P1) `nueva_pisa()` no pedía confirmación si las 3 ranuras estaban ocupadas pero ninguna legible, y `nueva()` podía pisar la activa; (P1) la migración renombraba los archivos viejos aunque fallara la copia; (P1 de interfaz) `importar()` ahora no reemplaza una ranura ocupada sin `reemplazar = true`; (P2) el laboratorio guarda `dibujos_max` y dice «software conocido detectado» en vez de afirmar «GPU real»; (P2) la suma es «integridad accidental», no firma; el contador de pulsos del HUD se limita a 3/3.
+- **Qué se hizo para no fallarlo de nuevo:** 17 comprobaciones nuevas (3 futuras, 3 dañadas, mezclas, disco no escribible, ranura 1 dañada + partida vieja, partida vieja ilegible, 3 ranuras llenas + vieja) y reintroduje cada defecto para ver que la prueba falla. Lo ilegible ya no se destruye: queda como `.danada`.
+- **Sin probar:** todo sigue solo en PC headless; el Moto g54 y el pase a segundo plano real siguen pendientes. El PO **no debería usar una partida importante como único ensayo** de la E005 hasta probar esta Build #5.
+- **De la revisión de ChatGPT (PR #7) que NO es código y necesita decisión del PO:** (a) la fagocitosis, seudópodos y cilios del diseño de la protocélula son maquinaria eucariota y no se pueden presentar como funciones de una protocélula primitiva sin matices (R-01); (b) la atmósfera primitiva debe ser anóxica (N₂/CO₂, vapor, gases reducidos), no una atmósfera moderna (R-02). Claude los trata como **pendientes de decisión antes de la 009/010/011**; no cambié el diseño. Ver `TAREAS.md` T-CIENCIA.
+- **ZIP de entradas antiguas del PO:** inventariado en `docs/INVENTARIO_ARCHIVOS_ANTIGUOS.md` (sin copiar nada al repo ni ejecutar nada; CISPPH queda fuera). Conflicto de numeración nuevo: HISTORIA C-10.
+- **Reparto ampliado:** registrado arriba; pendiente de que el PO confirme el cuadro de zonas.
 ### 2026-12-13 · Claude · docs (tercera pasada) y arranque de ORIGIN001-E003
 - **Docs, rama `docs/memoria-y-coordinacion` (PR #1, borrador):** división del trabajo, tareas R-01 a R-18, `CONTENIDO_CIENTIFICO.md` (nuevo), IA 3D abiertas con licencias leídas, flujo gratuito, métodos de animación, revisión de cobertura de las 13 entradas.
 - **Código:** E003 en la rama `claude/origin001-e003` (desde `main`; no toca `main`).

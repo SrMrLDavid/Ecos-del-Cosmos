@@ -76,6 +76,15 @@ Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`
 | DB #7 | 012 | Prevista (editor de criatura; añadida 13-dic) |
 | DB #8 | 013 | Prevista (candidata a cierre) |
 
+**Compilaciones internas vs DB (para no confundirlas):** `Version.COMPILACION` cuenta *todas* las compilaciones internas; «DB #n» son solo las entregas programadas de arriba.
+| Compilación | Entrada | ¿Es DB programada? |
+|---|---|---|
+| #1 | 001 | Sí: DB #1 |
+| #2 | 003 | Sí: DB #2 |
+| #3 | 004 | No (interna) |
+| #4 y #5 | 005 (#5 = con las correcciones de la revisión 005A) | No (interna) |
+La DB #3 es la que sigue a la entrada 006 y llevará el número de compilación que corresponda en ese momento.
+
 ORIGIN 001 solo se cierra al pasar la lista de verificación del apartado 5 de `ORIGIN_001.md`. Después empieza ORIGIN 002.
 
 ## Plantilla de entrega de cada compilación interna (DB)

@@ -36,13 +36,13 @@ Un editor **dentro del mundo** (no un menú): tras dividirte, la célula se acer
 3. **Equilibrio:** la libertad de colocar abre estrategias rotas. Se mitiga con costes de mantenimiento, arrastre por geometría y un banco de pruebas automático que busque combinaciones degeneradas.
 4. **Alcance:** es más trabajo que las 3 adaptaciones. No se debe esconder dentro de la 011.
 
-## 6. Qué cambia en la estructura de ORIGIN 001 (propuesta, no aplicada)
-Hoy: 010 Mundo celular · 011 Célula y etapa · 012 · 013. Opciones:
+## 6. Qué cambia en la estructura de ORIGIN 001 (**RESUELTO el 13-dic: el PO eligió la opción A; ya aplicada en `ORIGIN_001.md`**)
+Antes: 010 Mundo celular · 011 Célula y etapa · 012 Integración · 013 Validación. Ahora: 012 Editor de criatura · 013 Integración · 014 Validación. Opciones que se evaluaron (se conservan como historial):
 - **A (recomendada):** crear una entrada propia «Editor de criatura» **entre la 011 y la 012**, con su propia validación y compilación interna. Exige renumerar 012-013 → 013-014 en los docs (lo hago solo con tu autorización) y no altera lo ya aprobado de las otras entradas.
 - **B:** meterlo dentro de la 011. Menos documentos que mover, pero esa entrada crece mucho y la entrega #6 se retrasa.
 - **C:** dejar las 3 adaptaciones en ORIGIN 001 y mover el editor a ORIGIN 002. Menos riesgo para 001, pero tu idea queda para después.
 
-## 7. Decisiones que necesito del PO
+## 7. Decisiones que se necesitaban del PO (las 4 respondidas el 13-dic; ver §9)
 1. ¿Aprobar el concepto de §2-§3 tal como está, o qué cambiarías?
 2. ¿Opción A, B o C de §6?
 3. ¿Qué te gusta concretamente de Dark Injection que quieras que incluya?

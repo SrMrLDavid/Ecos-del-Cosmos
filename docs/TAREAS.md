@@ -51,6 +51,17 @@ Entrega: informe con referencias, por el PO o por PR en una rama `chatgpt/…` (
 | R-06/R-07 | Herramientas externas: estado en `RECURSOS_EXTERNOS.md` | Hecho en parte; R-07 sigue pendiente (Tripo de pago descartado por ahora) | — |
 | R-18 | Prueba comparativa de quitafondos (`RECURSOS_EXTERNOS.md §4d`) | P2 | **Necesita la muestra del PO**; Canva lo opera el PO |
 
+## Tareas nuevas del 2026-12-14 (reparto ampliado)
+| Id | Tarea | Prioridad | Responsable | Estado |
+|---|---|---|---|---|
+| T-REV-005A | Corregir hallazgos de la revisión 005A y PR #7 en E005 | P1 | Claude | **Hecho en la rama `claude/origin001-e005` (Build #5), probado solo en PC headless** |
+| T-CIENCIA | Decidir cómo se presentan fagocitosis/seudópodos/cilios en la protocélula y la atmósfera primitiva anóxica antes de 009/010/011 (R-01, R-02) | P1 | **PO decide**; ChatGPT aporta fuentes; Claude implementa después | Abierta |
+| R-19 | Investigación y documentación permanentes con etiquetas [R]/[H]/[X]/[F] (`PLAN_REVISION_CHATGPT_CICLICA.md §5`) | Permanente | ChatGPT | En curso |
+| R-20 | Revisión complementaria **010A** al cerrar la entrada 010 | P2 | ChatGPT; Claude revisa y ejecuta Godot | Espera a la 010 |
+| R-21 | Leer los registros y documentos del ZIP de entradas antiguas y pasar las ideas del PO a `IDEAS.md` (el PO se los entrega) | P3 | ChatGPT | Espera el material del PO |
+| T-ANTIGUOS | Extraer pieza por pieza lo reutilizable del ZIP antiguo (con prueba y procedencia) | P3 | Claude, **solo si el PO lo pide** | Sin empezar |
+| T-CONF | Confirmar el cuadro de zonas del reparto ampliado | P1 | PO | Pendiente |
+
 ## Quién puede empezar qué (división inicial del PO, 2026-12-13; punto de partida, no definitiva)
 **Exclusivo de Claude (implementación; requiere escribir y ejecutar Godot):** ORIGIN001-E005 a E014 (E003 y E004 hechas en PC, en PR borrador) y todo cambio en `juego/`, compilaciones DB y ZIP, pruebas automáticas, correcciones de código. ChatGPT **revisa**, no implementa. Sin entrada en curso: la siguiente (E005) empieza cuando el PO lo indique.
 **Puede empezar ya, sin aprobación adicional:** Claude, E003; ChatGPT, las tareas R marcadas «ya»; ambos, la prueba de escritura **por separado** (Claude ya hizo la suya; ChatGPT hará la suya sin coincidir con trabajo de Claude).
