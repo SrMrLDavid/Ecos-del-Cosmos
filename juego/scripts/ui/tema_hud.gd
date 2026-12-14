@@ -49,8 +49,8 @@ static func fuente() -> FontFile:
 	return _fuente
 
 ## Botón de menú: píldora de vidrio con un círculo-icono a la izquierda (estilo burbuja, realista y amable a la vez).
-static func boton_menu(texto: String, glifo: String, ancho: float = 400.0) -> Button:
-	var b := Button.new(); b.text = texto; b.custom_minimum_size = Vector2(ancho, 70); b.focus_mode = Control.FOCUS_NONE
+static func boton_menu(texto: String, glifo: String, ancho: float = 400.0, alto: float = 70.0) -> Button:
+	var b := Button.new(); b.text = texto; b.custom_minimum_size = Vector2(ancho, alto); b.focus_mode = Control.FOCUS_NONE
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_override("font", fuente()); b.add_theme_font_size_override("font_size", 24)
 	b.add_theme_color_override("font_color", Color(0.93, 0.99, 1.0)); b.add_theme_color_override("font_hover_color", Color.WHITE)
@@ -58,13 +58,13 @@ static func boton_menu(texto: String, glifo: String, ancho: float = 400.0) -> Bu
 	var h := _pildora(Color(0.07, 0.34, 0.46, 0.8), Color(0.85, 1.0, 1.0, 1.0))
 	var p := _pildora(Color(0.1, 0.45, 0.58, 0.95), Color.WHITE)
 	b.add_theme_stylebox_override("normal", n); b.add_theme_stylebox_override("hover", h); b.add_theme_stylebox_override("pressed", p)
-	var c := Panel.new(); c.position = Vector2(7, 7); c.size = Vector2(56, 56); c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var c := Panel.new(); c.position = Vector2(7, 7); c.size = Vector2(alto - 14.0, alto - 14.0); c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sc := StyleBoxFlat.new(); sc.bg_color = Color(0.15, 0.75, 0.85, 0.9); sc.set_corner_radius_all(999); sc.set_border_width_all(3); sc.border_color = Color(0.9, 1.0, 1.0, 0.95)
 	c.add_theme_stylebox_override("panel", sc); b.add_child(c)
-	var g := Label.new(); g.text = glifo; g.add_theme_font_override("font", fuente()); g.add_theme_font_size_override("font_size", 28)
+	var g := Label.new(); g.text = glifo; g.add_theme_font_override("font", fuente()); g.add_theme_font_size_override("font_size", int(alto * 0.4))
 	g.add_theme_color_override("font_color", Color.WHITE); g.set_anchors_preset(Control.PRESET_FULL_RECT)
 	g.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; g.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; g.mouse_filter = Control.MOUSE_FILTER_IGNORE; c.add_child(g)
-	b.pivot_offset = Vector2(ancho * 0.5, 35)
+	b.pivot_offset = Vector2(ancho * 0.5, alto * 0.5)
 	b.mouse_entered.connect(func(): b.create_tween().tween_property(b, "scale", Vector2(1.04, 1.04), 0.12))
 	b.mouse_exited.connect(func(): b.create_tween().tween_property(b, "scale", Vector2.ONE, 0.12))
 	return b

@@ -37,6 +37,7 @@ var activos: Array = []   # nodos temporales de la prueba en curso
 
 func _ready() -> void:
 	auto = "--lab-auto" in OS.get_cmdline_user_args()
+	Entrada.al_atras = _atras
 	Cargador.fundir_a(0.0, 0.01)
 	env = Environment.new(); env.background_mode = Environment.BG_COLOR; env.background_color = Color(0.01, 0.03, 0.05)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; env.ambient_light_color = Color(0.2, 0.3, 0.4)
@@ -68,6 +69,17 @@ func _interfaz() -> void:
 	estado = TemaHud.etiqueta("", 18, Color(0.7, 1.0, 0.8)); estado.position = Vector2(16, 670); cl.add_child(estado)
 	var b := TemaHud.boton("Volver", 20); b.custom_minimum_size = Vector2(160, 56); b.position = Vector2(1100, 640)
 	b.pressed.connect(func(): Cargador.ir_a("res://escenas/menu.tscn", false)); cl.add_child(b)
+
+## «Atrás» (Esc, mando, Android): vuelve al menú. Interrumpe la medición en curso (el archivo de resultados queda como estaba).
+func _atras() -> bool:
+	Cargador.ir_a("res://escenas/menu.tscn", false); return true
+
+func _exit_tree() -> void:
+	if Entrada.al_atras == _atras: Entrada.al_atras = Callable()
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if Entrada.es(ev, "atras"):
+		_atras(); get_viewport().set_input_as_handled()
 
 func _process(d: float) -> void:
 	for c in cuerpos.get_children(): c.rotation.y += d * 0.3

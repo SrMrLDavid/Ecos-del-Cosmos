@@ -128,6 +128,7 @@ func _init() -> void:
 	vr.reiniciar(); ok(vr.escala == 1.0 and vr.recorte == 0, "reiniciar() devuelve el estado inicial")
 
 	# ---------------- Calidad: perfiles como datos
+	Ajustes.cargar()      # la primera lectura de nivel() carga el archivo de ajustes y pisaría la calidad que fija la prueba
 	var viejo := {"baja": 0.35, "media": 0.7, "alta": 1.0}
 	var cal0 := Ajustes.calidad
 	Calidad.vigilante = null
