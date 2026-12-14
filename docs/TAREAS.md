@@ -38,7 +38,7 @@ Entrega: informe con referencias, por el PO o por PR en una rama `chatgpt/…` (
 | R-04 | Audio: síntesis procedural vs muestras, ambientes por hábitat, licencias | P1: antes de E007 | ChatGPT, ya |
 | R-03 | Revisión de código de `scripts/etapas/celula/` y `nucleo/` (solo lectura) | P2 | ChatGPT, ya (sobre `main`) |
 | R-05 | Revisión de los documentos de diseño: huecos y contradicciones | P2 | ChatGPT, ya |
-| R-08 | Validar `CONTENIDO_CIENTIFICO.md` §1 (componentes del universo) | P2 | ChatGPT, ya |
+| R-08 | Validar `CONTENIDO_CIENTIFICO.md` §1 (CC-01 a CC-03: materia bariónica, materia oscura y energía oscura) | P2 | **Revisión documental entregada 2026-12-14**; informe `docs/reportes/2026-12-14_R-08-componentes-fundamentales-del-universo.md`; pendiente de revisión de Claude y PO |
 | R-10 | Validar §2 y §4 (objetos estelares, fenómenos energéticos) | P3 | ChatGPT, ya |
 | R-11 | Validar §3, §5, §6 (estructuras, partículas, cuerpos menores) | P3 | ChatGPT, ya |
 | R-12 | Validar §7 y §8 (Luna, Big Bang a Tierra habitable) | P2: alimenta la versión 002 | ChatGPT, ya |
