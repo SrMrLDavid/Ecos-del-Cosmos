@@ -36,6 +36,7 @@ static func _suma(datos: Dictionary) -> String:
 static func envolver(datos: Dictionary) -> String:
 	return JSON.stringify({"formato": FORMATO, "suma": _suma(datos), "guardado": int(Time.get_unix_time_from_system()), "datos": datos}, "", true, true)
 
+## La suma detecta corrupción o cortes ACCIDENTALES; no es una firma ni protege contra quien edite los datos a propósito.
 ## Valida un texto. Devuelve {ok, datos, guardado, error}. error: "" | "ilegible" | "sin_suma" | "suma" | "futuro" | "vacio".
 static func interpretar(texto: String) -> Dictionary:
 	var r := {"ok": false, "datos": {}, "guardado": 0, "error": ""}
@@ -196,11 +197,14 @@ static func leer_codigo(codigo: String) -> Dictionary:
 	var i := interpretar(bytes.get_string_from_utf8())
 	return {"ok": i["ok"], "datos": i["datos"], "error": i["error"]}
 
-## Importa un código a una ranura. NO pide confirmación: quien llama debe avisar si la ranura ya tiene partida.
-static func importar(codigo: String, n: int) -> Dictionary:
+## Importa un código a una ranura. Si la ranura ya tiene archivos NO la reemplaza (error "ocupada") salvo que quien llama
+## pase `reemplazar = true` después de que el jugador lo confirme.
+static func importar(codigo: String, n: int, reemplazar: bool = false) -> Dictionary:
+	if not valida(n): return {"ok": false, "datos": {}, "error": "ranura"}
 	var l := leer_codigo(codigo)
 	if not l["ok"]: return l
 	var datos: Dictionary = Partida.migrar(l["datos"])
 	if not datos.has("semilla") or int(datos.get("version", 0)) > Partida.VERSION: return {"ok": false, "datos": {}, "error": "futuro" if int(datos.get("version", 0)) > Partida.VERSION else "ilegible"}
+	if _hay_ficheros(n) and not reemplazar: return {"ok": false, "datos": {}, "error": "ocupada"}
 	if not escribir(n, datos): return {"ok": false, "datos": {}, "error": "disco"}
 	return {"ok": true, "datos": datos, "error": ""}

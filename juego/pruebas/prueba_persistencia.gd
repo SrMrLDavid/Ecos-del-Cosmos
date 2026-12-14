@@ -114,7 +114,10 @@ func _init() -> void:
 	ok(Partidas.exportar(1) == "", "exportar() de una ranura vacía = texto vacío")
 	var i := Partidas.importar(cod, 3)
 	ok(i["ok"] and int(Partidas.leer(3)["datos"]["semilla"]) == 2024 and is_equal_approx(Partidas.leer(3)["datos"]["segundos"], 77.0), "importar(): la partida llega idéntica a otra ranura")
-	ok(Partidas.importar("  " + cod + "\n", 1)["ok"], "importar(): tolera espacios y salto de línea alrededor al pegar")
+	Partidas.escribir(1, _datos(11))   # ranura 1 ocupada
+	ok(Partidas.importar("  " + cod + "\n", 1)["error"] == "ocupada" and Partidas.leer(1)["estado"] == "ok", "importar(): sobre una ranura ocupada NO la reemplaza sin confirmación (error 'ocupada')")
+	ok(Partidas.importar("  " + cod + "\n", 1, true)["ok"], "importar(): con confirmación (reemplazar=true) funciona y tolera espacios y salto de línea al pegar")
+	ok(Partidas.importar(cod, 7)["error"] == "ranura", "importar(): ranura inválida se rechaza")
 	ok(not Partidas.importar("hola", 1)["ok"] and Partidas.importar("hola", 1)["error"] == "formato", "importar(): texto cualquiera = error 'formato'")
 	ok(not Partidas.importar("ECOS1:@@@", 1)["ok"], "importar(): base64 inválido se rechaza")
 	var bomba := PackedByteArray(); bomba.resize(10_000_000)
