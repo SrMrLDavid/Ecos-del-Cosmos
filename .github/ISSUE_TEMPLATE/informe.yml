@@ -1,0 +1,13 @@
+name: Informe de tarea (relevo)
+description: Lo que una IA deja al terminar
+body:
+  - type: input
+    attributes: {label: Quién y fecha}
+  - type: textarea
+    attributes: {label: Qué se hizo, branch y commit}
+  - type: textarea
+    attributes: {label: Archivos y sistemas modificados}
+  - type: textarea
+    attributes: {label: Pruebas (quién las ejecutó y dónde) y resultado}
+  - type: textarea
+    attributes: {label: Problemas, pendientes y qué no tocar}

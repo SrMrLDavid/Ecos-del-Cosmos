@@ -1,0 +1,15 @@
+name: Tarea
+description: Unidad de trabajo con responsable, alcance y archivos
+labels: []
+body:
+  - type: input
+    attributes: {label: Responsable propuesto, description: "Claude, ChatGPT o PO (sin asignar hasta que el PO apruebe)"}
+  - type: textarea
+    attributes: {label: Objetivo}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Alcance (qué entra y qué no)}
+  - type: textarea
+    attributes: {label: Archivos y sistemas involucrados}
+  - type: textarea
+    attributes: {label: Criterio de terminado y cómo se prueba (PC / Moto g54)}
