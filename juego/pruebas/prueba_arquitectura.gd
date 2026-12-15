@@ -24,7 +24,7 @@ func _init() -> void:
 	var puros: Array = []
 	for f in todos:
 		var n: String = f.get_file()
-		if f.contains("/ciencia/") or n.begins_with("sim_") or n.begins_with("mundo_micro") or n in ["escala.gd", "etapas.gd", "genoma.gd", "sdf_malla.gd", "version.gd", "eventos.gd", "vigilante_calidad.gd", "entrada_tactil.gd", "pantallas.gd"]:
+		if f.contains("/ciencia/") or n.begins_with("sim_") or n.begins_with("mundo_micro") or n in ["escala.gd", "etapas.gd", "genoma.gd", "sdf_malla.gd", "version.gd", "eventos.gd", "vigilante_calidad.gd", "entrada_tactil.gd", "pantallas.gd", "sintesis.gd"]:
 			puros.append(f)
 	var prohibido := ["Node3D", "MeshInstance3D", "Control", "add_child(", "get_tree(", "Input.", "FileAccess", "DirAccess", "preload(", "AudioStream", "Camera3D", "queue_free("]
 	var infracciones: Array = []

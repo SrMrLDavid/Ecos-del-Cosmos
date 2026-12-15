@@ -24,7 +24,6 @@ var barra: ProgressBar
 var l_toca: Label
 var l_pct: Label
 var panel_consejo: PanelContainer
-var musica: AudioStreamPlayer
 var captura := false
 var lam_a: Control
 var lam_b: Control
@@ -48,8 +47,7 @@ func _ready() -> void:
 	ResourceLoader.load_threaded_request(destino)
 	if tipo == "partida":
 		hilo = Thread.new(); hilo.start(func() -> void: Partida.precalentar())
-	musica = AudioStreamPlayer.new(); var a = load("res://audio/ambiente_origen.ogg"); if a: a.loop = true; musica.stream = a
-	musica.bus = &"Musica"; musica.volume_db = -10.0; add_child(musica); musica.play()
+	Sonido.musica("ambiente_origen", -10.0)
 	Cargador.fundir_a(0.0, 0.6)
 
 func _exit_tree() -> void:
