@@ -90,6 +90,15 @@ Fuente: mensaje del PO + `docs/PLAN_REVISION_CHATGPT_CICLICA.md` de ChatGPT (PR 
 
 ## Relevo (más reciente arriba)
 
+### 2026-12-15 · Claude · E007 Audio — Build #8 (PR #20, borrador; base PR #19)
+- **Origen:** el PO probó la Build #7 en el teléfono («ahora sí está mejor») y pidió continuar con la 007. Trabajo de Claude (no es turno de ChatGPT).
+- **Hecho:** sintetizador puro `Sintesis`; interfaz `Sonido.efecto/ambiente/musica`; 4 buses + limitador; ambiente distinto por hábitat (bucles sin costura, generados en hilo); efectos de membrana, comer, pulso, evolución e interfaz; deslizadores General/Música/Ambiente/Efectos. Recetas en `datos/sonidos.json`. Detalle en `ARQUITECTURA.md` (rama E007).
+- **Probado por Claude (PC sin pantalla, audio Dummy):** `prueba_audio` en 0 fallos (buses, dB, picos, RMS, empalme, firmas distintas por hábitat, determinismo, interfaz); 13 suites anteriores en 0 fallos; captura de Opciones. Mutaciones: rebote y segundo plano se detectan; **quitar el cierre de bordes NO se detecta**.
+- **Errores hallados y corregidos:** Array compartido entre hilos corrompía la memoria al cerrar; música pedida antes de que el nodo entrara al árbol.
+- **NO probado:** **nadie ha oído nada** (el oído del PO decide); volumen real y rendimiento en el Moto g54; el ambiente en la partida completa no se capturó tras el cambio de audio.
+- **Pendiente del PO:** escuchar `audio_muestras/*.wav` y el juego; DB#4 sigue siendo tras la E008.
+- **Siguiente:** E008 (Narrativa) solo cuando el PO lo indique.
+
 ### 2026-12-14 (noche) · Claude · 006A Adaptación a la pantalla — Build #7 (PR #19, borrador; base PR #18)
 - **Origen:** el PO probó la Build #6 en su teléfono: los botones funcionan y vuelven al menú, pero «hay botones que se salen del campo de visión»; pidió que menús, escenarios, cinemáticas y juego se adapten a la pantalla y autorizó hacer una «006A» antes de la E007. Es trabajo de Claude (no es turno de ChatGPT, no es entrada oficial).
 - **Causa hallada y reproducida con prueba:** con botones de 48 dp (~80 unidades en un Moto g54) la columna del menú medía 748 sobre 720; en vistas más bajas se salían también Partidas, código y pausa; el panel de Evolución ya mostraba «Cerrar» al borde en la captura de la E005.
