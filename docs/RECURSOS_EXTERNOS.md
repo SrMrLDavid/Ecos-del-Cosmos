@@ -162,3 +162,33 @@ Los recursos existentes (7 `.ogg` y otros) están en `INVENTARIO_RECURSOS.md`; s
 Consultadas el 2026-12-12 (lectura web): [Canva, quitar fondo](https://www.canva.com/es_es/funciones/quitar-fondo-imagen/) · [Tripo: página imagen a 3D](https://www.tripo3d.ai/features/image-to-3d-model) · [Tripo: términos de usuario](https://www.tripo3d.ai/terms) · [Tripo: derechos comerciales](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially) · [Blender: requisitos](https://www.blender.org/download/requirements/) · [Krita: licencia](https://krita.org/de/about/license) · [Photopea: términos y privacidad](https://Photopea.com/privacy.html) · [Godot: formatos 3D disponibles](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/available_formats.html) (solo el índice de temas) · [Adobe, publicación sobre licencias de Mixamo (2022)](https://community.adobe.com/t5/mixamo-discussions/mixamo-faq-licensing-royalties-ownership-eula-and-tos/m-p/13234775) · [GitHub, forks y visibilidad](https://docs.github.com/de/pull-requests/collaborating-with-pull-requests/working-with-forks/what-happens-to-forks-when-a-repository-is-deleted-or-changes-visibility) · [OpenAI, GitHub en ChatGPT](https://help.openai.com/sr-rs/articles/11145903-connecting-github-to-chatgpt).
 **No se pudo leer:** web principal de Tripo, su página de precios y créditos, el FAQ oficial de Mixamo (bloqueado por el sitio), la web principal de Blender, el foro de Blender sobre la versión 5.0, y el resto de la documentación de Godot sobre `.blend`/FBX. Terceros (solo como pista, no como prueba): nilo.io sobre ForgeGUI.
 **Fuentes añadidas el 2026-12-13:** [TripoSR (GitHub)](https://github.com/VAST-AI-Research/TripoSR) · [TripoSR (Hugging Face)](https://huggingface.co/stabilityai/TripoSR) · [rembg](https://github.com/danielgatis/rembg) · [Hunyuan3D-2 (GitHub)](https://github.com/Tencent/Hunyuan3D-2) · [Licencia Hunyuan3D 2.0](https://huggingface.co/tencent/Hunyuan3D-2/blob/main/LICENSE) · [Stable Fast 3D (README)](https://raw.githubusercontent.com/Stability-AI/stable-fast-3d/main/README.md) · [Stable Fast 3D (licencia)](https://huggingface.co/stabilityai/stable-fast-3d/blob/refs%2Fpr%2F8/README.md) · [TRELLIS](https://raw.githubusercontent.com/microsoft/TRELLIS/main/README.md) · [InstantMesh](https://huggingface.co/TencentARC/InstantMesh). Algunas páginas se leyeron en copia almacenada, con fechas entre oct y dic de 2026 (indicadas por la herramienta); **verificar vigencia antes de decidir**. No se leyeron las licencias individuales de U²-Net, IS-Net ni BiRefNet.
+
+## 11. Revisión ampliada de herramientas gratuitas (R-22, 2026-12-15)
+
+La investigación comparativa completa se encuentra en [docs/reportes/2026-12-15_R-22-investigacion-herramientas-gratuitas-produccion.md](reportes/2026-12-15_R-22-investigacion-herramientas-gratuitas-produccion.md). Este apartado añade una recomendación de flujo; no sustituye ni borra las evaluaciones previas de Tripo, rembg, Hunyuan3D, Stable Fast 3D, TRELLIS, Mixamo, ForgeGUI ni las decisiones que siguen pendientes.
+
+### 11.1 Principio de gratuidad
+No se puede prometer que un SaaS/servicio de IA privado siga siendo gratuito para siempre. La base de producción debe ser software local open source y formatos abiertos; los créditos web renovables son complementos reemplazables. Diferenciar siempre licencia de aplicación, pesos de IA, assets de entrada y derechos de salida.
+
+### 11.2 Stack propuesto (pendiente de aprobación del PO)
+- Motor e integración: Godot 4.7.2 (se mantiene como motor oficial).
+- Arte 2D: Krita, GIMP e Inkscape.
+- Modelado sencillo: Blockbench; Wings 3D como candidato ligero a probar en el PC antiguo.
+- Modelado avanzado: Blender en el otro equipo del PO si sus especificaciones lo permiten; no asumir compatibilidad con Radeon HD 4300/4500.
+- Texturas/materiales: Material Maker, Krita/GIMP; bibliotecas Poly Haven y ambientCG (CC0), Quaternius (QAL v1.0) y Kenney (licencia por pack).
+- Diseño UI: Penpot para prototipos; menús/HUD funcionales en Godot.
+- Animación 2D: OpenToonz; pixel art puntual: Pixelorama.
+- Audio: LMMS, Surge XT y Audacity.
+- Vídeo/cinemáticas de referencia: Kdenlive; secuencias 2D con OpenToonz; cinemáticas integradas en Godot.
+- Testing: GdUnit4 candidato, pendiente de verificar compatibilidad exacta con Godot 4.7.2.
+- IA opcional: Leonardo Free (150 tokens/día; licencias no exclusivas), Meshy Free (100 créditos/mes, 10 descargas/mes con restricciones y atribución CC BY 4.0), Firefly (cuota diaria limitada y variable), GitHub Copilot Free (2.000 completados/mes y límites de chat/agente). Ningún servicio de IA debe ser dependencia crítica.
+
+### 11.3 Compatibilidad y riesgos
+La versión actual de Blender requiere OpenGL 4.3 y hardware AMD moderno; la Radeon HD 4300/4500 no debe considerarse compatible. Wings 3D publica un requisito mínimo de OpenGL 2.1 y no incluye animación, por lo que es solo candidato a prueba, no garantía. La RAM del PC antiguo está registrada de forma inconsistente en los documentos: confirmar antes de recomendar herramientas locales. La GPU es una restricción conocida para IA generativa 3D local (por ejemplo TRELLIS.2 exige hardware NVIDIA de gran VRAM).
+
+Los servicios Free pueden cambiar cupos, exportación, privacidad y derechos. Revalidar las condiciones oficiales antes de generar/descargar cualquier recurso. Ninguna salida de IA entra automáticamente al juego.
+
+### 11.4 Reglas de adopción
+No instalar, crear cuentas, conectar MCP, entregar permisos a carpetas o enviar archivos internos sin aprobación expresa del PO. Probar herramientas en un proyecto vacío/copia aislada. Todo asset incorporado requiere licencia exacta, autor/fuente, fecha, versión, cambios, registro de procedencia y aprobación del PO. Priorizar GLB/glTF 2.0 para intercambio 3D; medir el resultado en el Moto G54 cuando afecte al rendimiento.
+
+**Estado:** investigado y documentado en R-22; herramientas todavía no aprobadas, instaladas ni probadas.

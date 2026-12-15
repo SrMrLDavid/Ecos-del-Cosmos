@@ -1,6 +1,6 @@
 # Tareas, problemas y riesgos (F)
 
-Actualizado: 2026-12-12. Prioridad: P0 bloquea / P1 siguiente / P2 después. **«Dueño sugerido» es una propuesta; nada está asignado hasta que el PO lo revise** (ver `COORDINACION.md → Propuesta inicial de reparto`).
+Actualizado: 2026-12-15. Prioridad: P0 bloquea / P1 siguiente / P2 después. **«Dueño sugerido» es una propuesta; nada está asignado hasta que el PO lo revise** (ver `COORDINACION.md → Propuesta inicial de reparto`).
 
 ## Plan ya aprobado: ORIGIN 001 (detalle y criterios en `ORIGIN_001.md`)
 | Id | Tarea | Prio | Depende de | Riesgo principal | Dueño sugerido |
@@ -60,6 +60,7 @@ Entrega: informe con referencias, por el PO o por PR en una rama `chatgpt/…` (
 | R-20 | Revisión complementaria **010A** al cerrar la entrada 010 | P2 | ChatGPT; Claude revisa y ejecuta Godot | Espera a la 010 |
 | R-21 | Leer los registros y documentos del ZIP de entradas antiguas y pasar las ideas del PO a `IDEAS.md` (el PO se los entrega) | P3 | ChatGPT | Espera el material del PO |
 | T-ANTIGUOS | Extraer pieza por pieza lo reutilizable del ZIP antiguo (con prueba y procedencia) | P3 | Claude, **solo si el PO lo pide** | Sin empezar |
+| R-22 | Investigación profunda de herramientas gratuitas de producción integral (2D/3D, modelado, texturas, animación, audio, UI, IA, pruebas y licencias) | P2 | ChatGPT | **Informe entregado en PR R-22; stack propuesto pendiente de aprobación del PO; nada instalado ni probado** |
 | T-CONF | Confirmar el cuadro de zonas del reparto ampliado | P1 | PO | Pendiente |
 
 ## Quién puede empezar qué (división inicial del PO, 2026-12-13; punto de partida, no definitiva)
