@@ -49,8 +49,10 @@ func _efectos() -> void:
 		var dur := float(m.size()) / Sintesis.TASA_EFECTOS
 		ok(m.size() > 200 and Sintesis.es_finito(m), "%s: finito, %.2f s" % [id, dur])
 		var pk := Sintesis.pico_db(m)
-		var objetivo := float(r.get("pico_db", Sintesis.PICO_EFECTO_DB))
-		ok(absf(pk - objetivo) < 0.8 and pk <= -0.5, "%s: pico %.1f dBFS (receta %.1f)" % [id, pk, objetivo])
+		var techo := float(r.get("pico_db", Sintesis.PICO_EFECTO_DB))
+		ok(pk <= techo + 0.1, "%s: pico %.1f dBFS (techo %.1f)" % [id, pk, techo])
+		var rm := Sintesis.rms_db(m)
+		ok(rm <= -24.0 and rm >= -36.0, "%s: sonoridad RMS %.1f dBFS (cómoda: entre -36 y -24)" % [id, rm])
 		ok(absf(Sintesis.media(m)) < 0.02, "%s: sin desplazamiento de continua" % id)
 		ok(absf(m[0]) < 0.02 and absf(m[m.size() - 1]) < 0.02, "%s: bordes cerrados (sin chasquido)" % id)
 		ok(dur < 3.0, "%s: duración razonable" % id)
@@ -66,8 +68,8 @@ func _ambientes() -> void:
 		var ms := (Time.get_ticks_usec() - t0) / 1000.0
 		ok(m.size() > Sintesis.TASA_AMBIENTE * 4 and Sintesis.es_finito(m), "%s: finito, %.1f s" % [h, float(m.size()) / Sintesis.TASA_AMBIENTE])
 		var pk := Sintesis.pico_db(m); var rms := Sintesis.rms_db(m)
-		ok(pk > -14.0 and pk <= -1.0, "%s: pico %.1f dBFS" % [h, pk])
-		ok(rms > -40.0 and rms < -12.0, "%s: RMS %.1f dBFS (no inaudible ni fuerte)" % [h, rms])
+		ok(pk <= -13.9, "%s: pico %.1f dBFS" % [h, pk])
+		ok(rms > -40.0 and rms <= -28.0, "%s: RMS %.1f dBFS (suave, sin cansar)" % [h, rms])
 		ok(absf(Sintesis.media(m)) < 0.02, "%s: sin continua" % h)
 		var c := Sintesis.costura(m)
 		ok(c < 6.0, "%s: empalme del bucle invisible (cociente %.2f)" % [h, c])

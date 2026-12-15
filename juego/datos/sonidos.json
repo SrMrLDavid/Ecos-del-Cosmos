@@ -14,12 +14,13 @@
      "a": 0.003,
      "tau": 0.03
     }
-   ]
+   ],
+   "rms_db": -31
   },
   "ui_atras": {
    "bus": "Interfaz",
    "duracion": 0.14,
-   "pico_db": -10,
+   "pico_db": -9,
    "capas": [
     {
      "onda": "triangulo",
@@ -29,12 +30,13 @@
      "a": 0.003,
      "tau": 0.045
     }
-   ]
+   ],
+   "rms_db": -31
   },
   "ui_confirmar": {
    "bus": "Interfaz",
    "duracion": 0.3,
-   "pico_db": -8,
+   "pico_db": -9,
    "capas": [
     {
      "onda": "seno",
@@ -51,12 +53,13 @@
      "a": 0.004,
      "tau": 0.12
     }
-   ]
+   ],
+   "rms_db": -30
   },
   "ui_error": {
    "bus": "Interfaz",
    "duracion": 0.22,
-   "pico_db": -10,
+   "pico_db": -9,
    "capas": [
     {
      "onda": "cuadrada",
@@ -67,12 +70,13 @@
      "tau": 0.1,
      "fc": 900
     }
-   ]
+   ],
+   "rms_db": -28
   },
   "membrana": {
    "bus": "Efectos",
    "duracion": 0.38,
-   "pico_db": -6,
+   "pico_db": -8,
    "capas": [
     {
      "onda": "seno",
@@ -90,7 +94,8 @@
      "fc": 800,
      "fc_fin": 180
     }
-   ]
+   ],
+   "rms_db": -26
   },
   "comer": {
    "bus": "Efectos",
@@ -114,12 +119,13 @@
      "a": 0.004,
      "tau": 0.06
     }
-   ]
+   ],
+   "rms_db": -27
   },
   "pulso": {
    "bus": "Efectos",
    "duracion": 1.5,
-   "pico_db": -7,
+   "pico_db": -8,
    "capas": [
     {
      "onda": "seno",
@@ -151,7 +157,8 @@
      "tau": 0.26,
      "fc": 450
     }
-   ]
+   ],
+   "rms_db": -26
   },
   "eco": {
    "bus": "Efectos",
@@ -175,12 +182,13 @@
      "vib_hz": 6,
      "vib_prof": 0.004
     }
-   ]
+   ],
+   "rms_db": -29
   },
   "evolucion": {
    "bus": "Efectos",
    "duracion": 1.6,
-   "pico_db": -6,
+   "pico_db": -8,
    "capas": [
     {
      "onda": "seno",
@@ -223,12 +231,13 @@
      "a": 0.02,
      "tau": 0.4
     }
-   ]
+   ],
+   "rms_db": -26
   },
   "peligro": {
    "bus": "Efectos",
    "duracion": 0.7,
-   "pico_db": -9,
+   "pico_db": -8,
    "capas": [
     {
      "onda": "seno",
@@ -248,18 +257,19 @@
      "tau": 0.3,
      "fc": 500
     }
-   ]
+   ],
+   "rms_db": -25
   },
   "sting": {
    "bus": "Efectos",
    "archivo": "res://audio/sting_salto.ogg",
-   "db": -6
+   "db": -14
   }
  },
  "ambientes": {
   "generico": {
    "duracion": 8,
-   "pico_db": -9,
+   "pico_db": -14,
    "capas": [
     {
      "tipo": "drone",
@@ -276,11 +286,12 @@
      "lfo_hz": 0.125,
      "lfo_prof": 0.4
     }
-   ]
+   ],
+   "rms_db": -31
   },
   "fumarola_hidrotermal": {
    "duracion": 8,
-   "pico_db": -9,
+   "pico_db": -14,
    "capas": [
     {
      "tipo": "drone",
@@ -318,11 +329,12 @@
      "barrido": 1.5,
      "vol": 0.3
     }
-   ]
+   ],
+   "rms_db": -31
   },
   "poza_termal": {
    "duracion": 8,
-   "pico_db": -9,
+   "pico_db": -14,
    "capas": [
     {
      "tipo": "drone",
@@ -352,11 +364,12 @@
      "barrido": 1.7,
      "vol": 0.55
     }
-   ]
+   ],
+   "rms_db": -31
   },
   "oceano_bajo_hielo": {
    "duracion": 10,
-   "pico_db": -10,
+   "pico_db": -14,
    "capas": [
     {
      "tipo": "drone",
@@ -395,11 +408,12 @@
      "barrido": 0.55,
      "vol": 0.3
     }
-   ]
+   ],
+   "rms_db": -31
   },
   "poza_de_marea": {
    "duracion": 8,
-   "pico_db": -9,
+   "pico_db": -14,
    "capas": [
     {
      "tipo": "ruido",
@@ -411,8 +425,8 @@
     },
     {
      "tipo": "ruido",
-     "fc": 2600,
-     "fc_alto": 1200,
+     "fc": 1500,
+     "fc_alto": 800,
      "vol": 0.22,
      "lfo_hz": 0.375,
      "lfo_prof": 0.7,
@@ -430,22 +444,23 @@
      "tipo": "burbujas",
      "densidad": 2.5,
      "f_min": 600,
-     "f_max": 1700,
+     "f_max": 1200,
      "dur_min": 0.02,
      "dur_max": 0.06,
      "barrido": 1.4,
      "vol": 0.25
     }
-   ]
+   ],
+   "rms_db": -31
   },
   "gotas_atmosfericas": {
    "duracion": 8,
-   "pico_db": -10,
+   "pico_db": -14,
    "capas": [
     {
      "tipo": "ruido",
-     "fc": 3200,
-     "fc_alto": 700,
+     "fc": 1800,
+     "fc_alto": 400,
      "vol": 0.4,
      "lfo_hz": 0.25,
      "lfo_prof": 0.8
@@ -464,23 +479,25 @@
      "tipo": "burbujas",
      "densidad": 1.4,
      "f_min": 800,
-     "f_max": 2400,
+     "f_max": 1500,
      "dur_min": 0.03,
      "dur_max": 0.09,
      "barrido": 1.3,
-     "vol": 0.5
+     "vol": 0.3
     }
-   ]
+   ],
+   "rms_db": -31
   }
  },
  "musica": {
   "ambiente_origen": {
    "archivo": "res://audio/ambiente_origen.ogg",
-   "db": -9
+   "db": -10
   },
   "tema_cinematica": {
    "archivo": "res://audio/tema_cinematica.ogg",
-   "db": -6
+   "db": -11
   }
- }
+ },
+ "_nota_mezcla": "Mezcla v2 (2026-12-15): el PO reportó sonidos demasiado fuertes/molestos. Se igualó la SONORIDAD (rms_db) y se bajaron ~8-10 dB respecto a v1; el pico nunca pasa de pico_db. Objetivos: efectos RMS -25..-31 dBFS (interfaz más suave), ambientes -31, música de archivo ≈ -29 LUFS. SIN OÍR: el oído del PO decide si queda fuerte o flojo; todo se ajusta aquí."
 }

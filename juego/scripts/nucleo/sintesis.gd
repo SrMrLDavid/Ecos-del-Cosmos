@@ -33,7 +33,7 @@ static func efecto(r: Dictionary, tasa: int = TASA_EFECTOS, semilla: int = 1) ->
 	var out := PackedFloat32Array(); out.resize(n)
 	var rng := RandomNumberGenerator.new(); rng.seed = semilla
 	for c in r.get("capas", []): _capa_efecto(out, c, tasa, rng)
-	_normalizar(out, float(r.get("pico_db", PICO_EFECTO_DB)))
+	_normalizar(out, float(r.get("pico_db", PICO_EFECTO_DB)), r.get("rms_db", null))
 	_cerrar_bordes(out, int(0.004 * tasa))
 	return out
 
@@ -80,7 +80,7 @@ static func ambiente(r: Dictionary, tasa: int = TASA_AMBIENTE, semilla: int = 1)
 			"ruido": _ruido_circular(out, c, tasa, dur, rng)
 			"burbujas": _burbujas(out, c, tasa, rng)
 			"latido": _latido(out, c, tasa)
-	_normalizar(out, float(r.get("pico_db", PICO_AMBIENTE_DB)))
+	_normalizar(out, float(r.get("pico_db", PICO_AMBIENTE_DB)), r.get("rms_db", null))
 	return out
 
 ## Frecuencia ajustada a un número entero de ciclos en `dur` segundos (mínimo 1 ciclo).
@@ -149,11 +149,19 @@ static func _latido(out: PackedFloat32Array, c: Dictionary, tasa: int) -> void:
 			out[(t0 + k) % n] += vol * (1.0 - exp(-t / 0.01)) * exp(-t / 0.14) * sin(TAU * fase)
 
 # ------------------------------------------------------------------ utilidades y medidas
-static func _normalizar(m: PackedFloat32Array, objetivo_db: float) -> void:
+## Sin `rms_db`: el pico queda en `techo_db`. Con `rms_db`: la sonoridad (RMS) queda en ese valor y el pico nunca pasa de `techo_db`.
+## La sonoridad percibida depende del RMS, no del pico: igualar solo el pico deja unos sonidos mucho más fuertes que otros.
+static func _normalizar(m: PackedFloat32Array, techo_db: float, rms_db: Variant = null) -> void:
 	var p := pico(m)
 	if p <= 1e-9: return
-	var g := db_a_lin(objetivo_db) / p
+	var g := db_a_lin(techo_db) / p
+	if rms_db != null: g = minf(g, db_a_lin(float(rms_db)) / maxf(rms_lin(m), 1e-9))
 	for i in m.size(): m[i] *= g
+
+static func rms_lin(m: PackedFloat32Array) -> float:
+	var t := 0.0
+	for v in m: t += v * v
+	return sqrt(t / maxf(m.size(), 1))
 
 static func _cerrar_bordes(m: PackedFloat32Array, k: int) -> void:
 	var n := m.size(); k = mini(k, n >> 1)
