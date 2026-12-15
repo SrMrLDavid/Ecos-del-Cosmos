@@ -133,7 +133,7 @@ func _entrar() -> void:
 	if saliendo: return
 	saliendo = true
 	var sc := ResourceLoader.load_threaded_get(destino) as PackedScene
-	var tw := create_tween(); tw.tween_property(musica, "volume_db", -40.0, 0.7)
+	# la música sigue sonando: la escena siguiente la recoge sin reiniciarla
 	Cargador.entrar(sc)
 
 # ------------------------------------------------------------------ dibujo

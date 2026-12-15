@@ -17,7 +17,7 @@ const SILENCIO_DB := -60.0
 static var _nodo: Nodo = null
 static var _recetas: Dictionary = {}              # efectos / ambientes / musica
 static var _cache_efectos: Dictionary = {}        # id -> AudioStreamWAV | AudioStream
-static var _cache_amb: Dictionary = {}            # habitat -> AudioStreamWAV
+static var _cache_amb: Dictionary = {}            # habitat -> AudioStreamWAV (lo usa Nodo)
 static var _ultimo_ms: Dictionary = {}
 static var reproducidos := 0                       # para pruebas y diagnóstico
 static var _atenuado := false
@@ -30,7 +30,9 @@ static func preparar_buses() -> void:
 			AudioServer.add_bus(); AudioServer.set_bus_name(AudioServer.bus_count - 1, nombre)
 			AudioServer.set_bus_send(AudioServer.bus_count - 1, &"Master")
 	if AudioServer.get_bus_effect_count(0) == 0:   # limitador en la salida: sumar capas nunca satura
-		var lim: AudioEffect = AudioEffectHardLimiter.new() if ClassDB.class_exists("AudioEffectHardLimiter") else AudioEffectLimiter.new()
+		var lim: AudioEffect
+		if ClassDB.class_exists("AudioEffectHardLimiter"): lim = ClassDB.instantiate("AudioEffectHardLimiter")
+		else: lim = ClassDB.instantiate("AudioEffectLimiter")
 		AudioServer.add_bus_effect(0, lim)
 	aplicar_volumen()
 

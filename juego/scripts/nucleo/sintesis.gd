@@ -149,14 +149,14 @@ static func _latido(out: PackedFloat32Array, c: Dictionary, tasa: int) -> void:
 			out[(t0 + k) % n] += vol * (1.0 - exp(-t / 0.01)) * exp(-t / 0.14) * sin(TAU * fase)
 
 # ------------------------------------------------------------------ utilidades y medidas
-static func _normalizar(m: PackedFloat32Array, pico_db: float) -> void:
+static func _normalizar(m: PackedFloat32Array, objetivo_db: float) -> void:
 	var p := pico(m)
 	if p <= 1e-9: return
-	var g := db_a_lin(pico_db) / p
+	var g := db_a_lin(objetivo_db) / p
 	for i in m.size(): m[i] *= g
 
 static func _cerrar_bordes(m: PackedFloat32Array, k: int) -> void:
-	var n := m.size(); k = mini(k, n / 2)
+	var n := m.size(); k = mini(k, n >> 1)
 	for i in k:
 		var g := float(i) / k
 		m[i] *= g; m[n - 1 - i] *= g
