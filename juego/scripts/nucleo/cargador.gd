@@ -14,7 +14,7 @@ func _ready() -> void:
 	capa = CanvasLayer.new(); capa.layer = 100; add_child(capa)
 	velo = ColorRect.new(); velo.color = Color(0.01, 0.02, 0.04, 1.0); velo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	velo.set_anchors_preset(Control.PRESET_FULL_RECT); capa.add_child(velo)
-	Ajustes.preparar_buses()
+	Sonido.preparar()
 	Registro.iniciar_sesion()
 	Partidas.preparar()
 	Entrada.preparar()
@@ -40,9 +40,9 @@ func _notification(what: int) -> void:
 		Partida.guardar_ahora()
 		Registro.cerrar_limpio()
 	elif what == NOTIFICATION_APPLICATION_PAUSED:
-		Registro.anotar("sesion", "aplicación en segundo plano"); Partida.guardar_ahora(); Registro.volcar()
+		Registro.anotar("sesion", "aplicación en segundo plano"); Partida.guardar_ahora(); Registro.volcar(); Sonido.segundo_plano(true)
 	elif what == NOTIFICATION_APPLICATION_RESUMED:
-		Registro.anotar("sesion", "aplicación en primer plano")
+		Registro.anotar("sesion", "aplicación en primer plano"); Sonido.segundo_plano(false)
 
 func fundir_a(alfa: float, seg: float) -> void:
 	var tw := create_tween(); tw.tween_property(velo, "color:a", alfa, seg).set_trans(Tween.TRANS_SINE)

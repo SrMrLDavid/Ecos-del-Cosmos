@@ -5,7 +5,9 @@ extends RefCounted
 
 const RUTA := "user://ajustes.json"
 static var calidad := "auto"       # auto | baja | media | alta
+static var maestro := 1.0
 static var musica := 0.8
+static var ambiente := 0.8
 static var efectos := 0.9
 static var mostrar_fps := false
 static var cargado := false
@@ -18,7 +20,9 @@ static func cargar() -> void:
 	var d: Variant = JSON.parse_string(f.get_as_text())
 	if typeof(d) != TYPE_DICTIONARY: return
 	if str(d.get("calidad", "auto")) in ["auto", "baja", "media", "alta"]: calidad = str(d["calidad"])
+	maestro = clampf(float(d.get("maestro", 1.0)), 0.0, 1.0)
 	musica = clampf(float(d.get("musica", 0.8)), 0.0, 1.0)
+	ambiente = clampf(float(d.get("ambiente", 0.8)), 0.0, 1.0)
 	efectos = clampf(float(d.get("efectos", 0.9)), 0.0, 1.0)
 	mostrar_fps = bool(d.get("mostrar_fps", false))
 
@@ -26,7 +30,7 @@ static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f == null:
 		Registro.anotar("error", "ajustes: no se pudo guardar"); return
-	f.store_string(JSON.stringify({"calidad": calidad, "musica": musica, "efectos": efectos, "mostrar_fps": mostrar_fps}))
+	f.store_string(JSON.stringify({"calidad": calidad, "maestro": maestro, "musica": musica, "ambiente": ambiente, "efectos": efectos, "mostrar_fps": mostrar_fps}))
 	Calidad.reiniciar()
 	Eventos.emitir(Eventos.AJUSTE_CAMBIADO, {"calidad": calidad, "musica": musica, "efectos": efectos})
 
@@ -46,17 +50,10 @@ static func nivel_auto(adaptador: String, movil: bool, nucleos: int) -> int:
 	if movil: return 0 if nucleos <= 4 else 1
 	return 1 if nucleos <= 4 else 2
 
-static func preparar_buses() -> void:
-	if not cargado: cargar()
-	for nombre in ["Musica", "Efectos"]:
-		if AudioServer.get_bus_index(nombre) == -1:
-			AudioServer.add_bus(); AudioServer.set_bus_name(AudioServer.bus_count - 1, nombre)
-	aplicar_volumen()
+## Los buses y volúmenes los gestiona `Sonido`; estas dos quedan como puerta de compatibilidad.
+static func preparar_buses() -> void: Sonido.preparar_buses()
 
-static func aplicar_volumen() -> void:
-	var im := AudioServer.get_bus_index("Musica"); var ie := AudioServer.get_bus_index("Efectos")
-	if im >= 0: AudioServer.set_bus_volume_db(im, linear_to_db(maxf(musica, 0.0001)))
-	if ie >= 0: AudioServer.set_bus_volume_db(ie, linear_to_db(maxf(efectos, 0.0001)))
+static func aplicar_volumen() -> void: Sonido.aplicar_volumen()
 
 ## Multiplicador de cantidad de partículas según el nivel.
 static func factor_particulas() -> float: return float(Calidad.perfil_actual().get("particulas", 1.0))

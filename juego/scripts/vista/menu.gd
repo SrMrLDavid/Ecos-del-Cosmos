@@ -27,9 +27,6 @@ var tp_prev := Vector3.ZERO
 var captura := false
 var cap_hecho := {}
 var rng := RandomNumberGenerator.new()
-var snd_amb: AudioStreamPlayer
-var snd_click: AudioStreamPlayer
-var snd_eco: AudioStreamPlayer
 var prox_eco := 6.0
 var columna: VBoxContainer
 var logo_a: Label
@@ -153,7 +150,7 @@ func _process(delta: float) -> void:
 	logo_b.position.y = 8.0 + sin(t * 1.2) * 3.0; logo_a.position.y = logo_b.position.y
 	logo_d.position.y = 108.0 + sin(t * 1.2) * 3.0; logo_c.position.y = logo_d.position.y
 	prox_eco -= delta
-	if prox_eco <= 0.0: prox_eco = rng.randf_range(14.0, 22.0); snd_eco.play()
+	if prox_eco <= 0.0: prox_eco = rng.randf_range(14.0, 22.0); Sonido.efecto("pulso", -9.0)
 	if captura: _capturar()
 
 # ------------------------------------------------------------------ interfaz
@@ -177,7 +174,7 @@ func _crear_ui() -> void:
 		var btn_s := TemaHud.boton_menu("Salir", "✕", 400.0, 62.0); btn_s.pressed.connect(func(): get_tree().quit()); columna.add_child(btn_s)
 	paneles["principal"] = columna
 	for b in columna.get_children():
-		if b is Button: b.mouse_entered.connect(func(): _sonido(1.7, -22.0))
+		if b is Button: b.mouse_entered.connect(func(): _sonido(1.7, -14.0))
 	# entrada animada
 	for i in columna.get_child_count():
 		var c: Control = columna.get_child(i); c.modulate.a = 0.0; c.position.x -= 30
@@ -218,7 +215,10 @@ func _crear_opciones(padre: Control) -> void:
 		var b := TemaHud.boton(par[1], 17); b.custom_minimum_size = Vector2(140, 48); var clave: String = par[0]
 		b.pressed.connect(func(): Ajustes.calidad = clave; Ajustes.guardar(); _refrescar_calidad()); fila.add_child(b); botones_calidad[clave] = b
 	l_detectado = TemaHud.etiqueta("", 14, TemaHud.TENUE); l_detectado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l_detectado.custom_minimum_size = Vector2(600, 0); v.add_child(l_detectado)
+	v.add_child(TemaHud.etiqueta("Sonido", 16, TemaHud.TENUE))
+	v.add_child(_deslizador("General", Ajustes.maestro, func(x: float): Ajustes.maestro = x; Ajustes.aplicar_volumen()))
 	v.add_child(_deslizador("Música", Ajustes.musica, func(x: float): Ajustes.musica = x; Ajustes.aplicar_volumen()))
+	v.add_child(_deslizador("Ambiente", Ajustes.ambiente, func(x: float): Ajustes.ambiente = x; Ajustes.aplicar_volumen()))
 	v.add_child(_deslizador("Efectos", Ajustes.efectos, func(x: float): Ajustes.efectos = x; Ajustes.aplicar_volumen(); _sonido(1.0)))
 	var br := TemaHud.boton("Restaurar efectos de fondo desactivados por fallo", 16); br.pressed.connect(func(): Ajustes.reiniciar_etapas(); _refrescar_calidad()); v.add_child(br); boton_restaurar = br
 	var bcr := TemaHud.boton("Créditos", 18); bcr.pressed.connect(func(): _ir("creditos")); v.add_child(bcr)
@@ -267,13 +267,11 @@ func _aceptar_conf() -> void:
 	if f.is_valid(): f.call()
 
 func _crear_audio() -> void:
-	snd_amb = AudioStreamPlayer.new(); var a = load("res://audio/ambiente_origen.ogg"); if a: a.loop = true; snd_amb.stream = a
-	snd_amb.bus = &"Musica"; snd_amb.volume_db = -9.0; add_child(snd_amb); snd_amb.play()
-	snd_click = AudioStreamPlayer.new(); snd_click.stream = load("res://audio/burbuja.ogg"); snd_click.bus = &"Efectos"; snd_click.volume_db = -10.0; add_child(snd_click)
-	snd_eco = AudioStreamPlayer.new(); snd_eco.stream = load("res://audio/pulso_eco.ogg"); snd_eco.bus = &"Efectos"; snd_eco.volume_db = -16.0; add_child(snd_eco)
+	Sonido.musica("ambiente_origen")      # no se reinicia si ya sonaba en el aviso o la carga
 
-func _sonido(tono: float, db: float = -10.0) -> void:
-	snd_click.pitch_scale = tono; snd_click.volume_db = db; snd_click.play()
+## Sonido de interfaz. `tono` cambia la altura (1 = normal); `db` lo baja o sube respecto al valor de la receta.
+func _sonido(tono: float, db: float = 0.0) -> void:
+	Sonido.efecto("ui_click", db, tono)
 
 # ------------------------------------------------------------------ navegación
 func pantalla_actual() -> String: return nav.actual()

@@ -52,10 +52,6 @@ var panel_evo: PanelContainer
 var botones_evo := {}
 var panel_fin: PanelContainer
 var circulo_joy: Panel
-var snd_amb: AudioStreamPlayer
-var snd_pulso: AudioStreamPlayer
-var snd_burb: AudioStreamPlayer
-var snd_evo: AudioStreamPlayer
 var temblor := 0.0
 
 func _ready() -> void:
@@ -187,11 +183,8 @@ func _crear_ui() -> void:
 	panel_fin.visible = false; cl.add_child(panel_fin); TemaHud.encajar_siempre(panel_fin, get_viewport())
 
 func _crear_audio() -> void:
-	snd_amb = AudioStreamPlayer.new(); var a = load("res://audio/ambiente_origen.ogg"); if a: a.loop = true; snd_amb.stream = a
-	snd_amb.volume_db = -8.0; snd_amb.bus = &"Musica"; add_child(snd_amb); snd_amb.play()
-	snd_pulso = AudioStreamPlayer.new(); snd_pulso.stream = load("res://audio/pulso_eco.ogg"); snd_pulso.bus = &"Efectos"; snd_pulso.volume_db = -10.0; add_child(snd_pulso)
-	snd_burb = AudioStreamPlayer.new(); snd_burb.stream = load("res://audio/burbuja.ogg"); snd_burb.bus = &"Efectos"; snd_burb.volume_db = -14.0; add_child(snd_burb)
-	snd_evo = AudioStreamPlayer.new(); snd_evo.stream = load("res://audio/eco_recogido.ogg"); snd_evo.bus = &"Efectos"; snd_evo.volume_db = -8.0; add_child(snd_evo)
+	Sonido.ambiente(str(entorno["tipo"]))     # paisaje sonoro del hábitat (se genera en segundo plano y entra en fundido)
+	Sonido.musica("ambiente_origen", -16.0)   # la música de fondo queda baja; el ambiente del hábitat es la capa principal
 
 func _aviso(texto: String, seg: float) -> void:
 	l_aviso.text = texto
@@ -227,7 +220,7 @@ func _evolucionar(pn: String) -> void:
 	genoma = Genoma.con_parte(genoma, pn)
 	criatura.aplicar(genoma, true, 4)
 	for h in hijas_nodos: h.aplicar(genoma)
-	snd_evo.play(); _refrescar_evo()
+	Sonido.efecto("evolucion"); _refrescar_evo()
 	_aviso("Algo nuevo crece en tu cuerpo: %s." % Genoma.PARTES[pn]["nombre"], 3.5)
 
 # ------------------------------------------------------------------ entrada
@@ -285,11 +278,11 @@ func _eventos(fase_antes: String) -> void:
 	for c in sim.comidas: criatura.ingerir(c["pos"], COL_MOL[int(c["tipo"])])
 	sim.comidas.clear()
 	if sim.evento_recoger:
-		sim.evento_recoger = false; snd_burb.pitch_scale = randf_range(0.9, 1.25); snd_burb.play()
+		sim.evento_recoger = false; Sonido.efecto("comer", 0.0, randf_range(0.9, 1.25))
 	if sim.pulso_emitido:
-		sim.pulso_emitido = false; snd_pulso.volume_db = -14.0; snd_pulso.play(); onda.visible = true
+		sim.pulso_emitido = false; Sonido.efecto("pulso", -6.0); onda.visible = true
 	if sim.estremecimiento > 0.98:
-		snd_pulso.volume_db = -3.0; snd_pulso.play(); _aviso("Algo vibra…", 2.5)
+		Sonido.efecto("membrana"); Sonido.efecto("eco", 0.0); _aviso("Algo vibra…", 2.5)
 		destello.color.a = 0.25; create_tween().tween_property(destello, "color:a", 0.0, 0.7)
 	if sim.fase == "lista" and fase_antes != "lista":
 		b_accion.text = "Dividir"; b_accion.visible = true

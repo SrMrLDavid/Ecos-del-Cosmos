@@ -1,0 +1,503 @@
+{
+ "_nota": "Sonidos de ORIGIN001-E007. Los efectos y ambientes son RECETAS que el sintetizador (Sintesis) convierte en sonido al arrancar; nada de esto se ha oído todavía por una persona: los valores son un primer borrador a afinar con el oído del PO. Frecuencias en Hz, tiempos en segundos, dB relativos al máximo. Ver docs/ARQUITECTURA.md (Audio).",
+ "efectos": {
+  "ui_click": {
+   "bus": "Interfaz",
+   "duracion": 0.1,
+   "pico_db": -9,
+   "capas": [
+    {
+     "onda": "triangulo",
+     "f": 900,
+     "f_fin": 640,
+     "vol": 0.8,
+     "a": 0.003,
+     "tau": 0.03
+    }
+   ],
+   "rms_db": -31
+  },
+  "ui_atras": {
+   "bus": "Interfaz",
+   "duracion": 0.14,
+   "pico_db": -9,
+   "capas": [
+    {
+     "onda": "triangulo",
+     "f": 640,
+     "f_fin": 420,
+     "vol": 0.8,
+     "a": 0.003,
+     "tau": 0.045
+    }
+   ],
+   "rms_db": -31
+  },
+  "ui_confirmar": {
+   "bus": "Interfaz",
+   "duracion": 0.3,
+   "pico_db": -9,
+   "capas": [
+    {
+     "onda": "seno",
+     "f": 523,
+     "vol": 0.7,
+     "a": 0.004,
+     "tau": 0.09
+    },
+    {
+     "onda": "seno",
+     "f": 784,
+     "vol": 0.6,
+     "retraso": 0.07,
+     "a": 0.004,
+     "tau": 0.12
+    }
+   ],
+   "rms_db": -30
+  },
+  "ui_error": {
+   "bus": "Interfaz",
+   "duracion": 0.22,
+   "pico_db": -9,
+   "capas": [
+    {
+     "onda": "cuadrada",
+     "f": 170,
+     "f_fin": 140,
+     "vol": 0.7,
+     "a": 0.005,
+     "tau": 0.1,
+     "fc": 900
+    }
+   ],
+   "rms_db": -28
+  },
+  "membrana": {
+   "bus": "Efectos",
+   "duracion": 0.38,
+   "pico_db": -8,
+   "capas": [
+    {
+     "onda": "seno",
+     "f": 130,
+     "f_fin": 58,
+     "vol": 0.9,
+     "a": 0.004,
+     "tau": 0.1
+    },
+    {
+     "onda": "ruido",
+     "vol": 0.7,
+     "a": 0.002,
+     "tau": 0.05,
+     "fc": 800,
+     "fc_fin": 180
+    }
+   ],
+   "rms_db": -26
+  },
+  "comer": {
+   "bus": "Efectos",
+   "duracion": 0.24,
+   "pico_db": -8,
+   "capas": [
+    {
+     "onda": "seno",
+     "f": 300,
+     "f_fin": 760,
+     "vol": 0.8,
+     "a": 0.005,
+     "tau": 0.07
+    },
+    {
+     "onda": "seno",
+     "f": 450,
+     "f_fin": 980,
+     "vol": 0.4,
+     "retraso": 0.05,
+     "a": 0.004,
+     "tau": 0.06
+    }
+   ],
+   "rms_db": -27
+  },
+  "pulso": {
+   "bus": "Efectos",
+   "duracion": 1.5,
+   "pico_db": -8,
+   "capas": [
+    {
+     "onda": "seno",
+     "f": 196,
+     "f_fin": 180,
+     "vol": 0.8,
+     "a": 0.01,
+     "tau": 0.3,
+     "vib_hz": 5,
+     "vib_prof": 0.01
+    },
+    {
+     "onda": "seno",
+     "f": 196,
+     "f_fin": 180,
+     "vol": 0.4,
+     "retraso": 0.28,
+     "a": 0.01,
+     "tau": 0.28,
+     "fc": 700
+    },
+    {
+     "onda": "seno",
+     "f": 196,
+     "f_fin": 180,
+     "vol": 0.2,
+     "retraso": 0.56,
+     "a": 0.01,
+     "tau": 0.26,
+     "fc": 450
+    }
+   ],
+   "rms_db": -26
+  },
+  "eco": {
+   "bus": "Efectos",
+   "duracion": 0.9,
+   "pico_db": -8,
+   "capas": [
+    {
+     "onda": "seno",
+     "f": 660,
+     "vol": 0.6,
+     "a": 0.005,
+     "tau": 0.22
+    },
+    {
+     "onda": "seno",
+     "f": 990,
+     "vol": 0.4,
+     "retraso": 0.03,
+     "a": 0.005,
+     "tau": 0.28,
+     "vib_hz": 6,
+     "vib_prof": 0.004
+    }
+   ],
+   "rms_db": -29
+  },
+  "evolucion": {
+   "bus": "Efectos",
+   "duracion": 1.6,
+   "pico_db": -8,
+   "capas": [
+    {
+     "onda": "seno",
+     "f": 392,
+     "vol": 0.6,
+     "a": 0.01,
+     "tau": 0.35
+    },
+    {
+     "onda": "seno",
+     "f": 494,
+     "vol": 0.6,
+     "retraso": 0.12,
+     "a": 0.01,
+     "tau": 0.35
+    },
+    {
+     "onda": "seno",
+     "f": 587,
+     "vol": 0.6,
+     "retraso": 0.24,
+     "a": 0.01,
+     "tau": 0.38
+    },
+    {
+     "onda": "seno",
+     "f": 784,
+     "vol": 0.7,
+     "retraso": 0.36,
+     "a": 0.01,
+     "tau": 0.55,
+     "vib_hz": 5,
+     "vib_prof": 0.006
+    },
+    {
+     "onda": "triangulo",
+     "f": 1568,
+     "vol": 0.15,
+     "retraso": 0.36,
+     "a": 0.02,
+     "tau": 0.4
+    }
+   ],
+   "rms_db": -26
+  },
+  "peligro": {
+   "bus": "Efectos",
+   "duracion": 0.7,
+   "pico_db": -8,
+   "capas": [
+    {
+     "onda": "seno",
+     "f": 92,
+     "f_fin": 84,
+     "vol": 0.9,
+     "a": 0.02,
+     "tau": 0.4,
+     "vib_hz": 6,
+     "vib_prof": 0.04
+    },
+    {
+     "onda": "triangulo",
+     "f": 184,
+     "vol": 0.2,
+     "a": 0.02,
+     "tau": 0.3,
+     "fc": 500
+    }
+   ],
+   "rms_db": -25
+  },
+  "sting": {
+   "bus": "Efectos",
+   "archivo": "res://audio/sting_salto.ogg",
+   "db": -14
+  }
+ },
+ "ambientes": {
+  "generico": {
+   "duracion": 8,
+   "pico_db": -14,
+   "capas": [
+    {
+     "tipo": "drone",
+     "f": 130,
+     "armonicos": 3,
+     "vol": 0.5,
+     "lfo_hz": 0.25,
+     "lfo_prof": 0.3
+    },
+    {
+     "tipo": "ruido",
+     "fc": 900,
+     "vol": 0.5,
+     "lfo_hz": 0.125,
+     "lfo_prof": 0.4
+    }
+   ],
+   "rms_db": -31
+  },
+  "fumarola_hidrotermal": {
+   "duracion": 8,
+   "pico_db": -14,
+   "capas": [
+    {
+     "tipo": "drone",
+     "f": 38,
+     "armonicos": 4,
+     "caida": 1.4,
+     "vol": 0.8,
+     "det": 0.012,
+     "lfo_hz": 0.125,
+     "lfo_prof": 0.35
+    },
+    {
+     "tipo": "ruido",
+     "fc": 260,
+     "fc_alto": 40,
+     "vol": 1.2,
+     "lfo_hz": 0.375,
+     "lfo_prof": 0.5,
+     "lfo_fase": 1.0
+    },
+    {
+     "tipo": "latido",
+     "f": 52,
+     "veces": 2,
+     "vol": 0.7,
+     "dur": 0.7
+    },
+    {
+     "tipo": "burbujas",
+     "densidad": 0.6,
+     "f_min": 180,
+     "f_max": 420,
+     "dur_min": 0.08,
+     "dur_max": 0.2,
+     "barrido": 1.5,
+     "vol": 0.3
+    }
+   ],
+   "rms_db": -31
+  },
+  "poza_termal": {
+   "duracion": 8,
+   "pico_db": -14,
+   "capas": [
+    {
+     "tipo": "drone",
+     "f": 82,
+     "armonicos": 3,
+     "caida": 1.2,
+     "vol": 0.45,
+     "det": 0.02,
+     "lfo_hz": 0.25,
+     "lfo_prof": 0.25
+    },
+    {
+     "tipo": "ruido",
+     "fc": 2400,
+     "fc_alto": 900,
+     "vol": 0.35,
+     "lfo_hz": 0.5,
+     "lfo_prof": 0.45
+    },
+    {
+     "tipo": "burbujas",
+     "densidad": 3.0,
+     "f_min": 300,
+     "f_max": 950,
+     "dur_min": 0.03,
+     "dur_max": 0.1,
+     "barrido": 1.7,
+     "vol": 0.55
+    }
+   ],
+   "rms_db": -31
+  },
+  "oceano_bajo_hielo": {
+   "duracion": 10,
+   "pico_db": -14,
+   "capas": [
+    {
+     "tipo": "drone",
+     "f": 46,
+     "armonicos": 3,
+     "caida": 1.0,
+     "vol": 0.7,
+     "det": 0.006,
+     "lfo_hz": 0.1,
+     "lfo_prof": 0.5
+    },
+    {
+     "tipo": "drone",
+     "f": 1170,
+     "armonicos": 2,
+     "caida": 2.0,
+     "vol": 0.05,
+     "det": 0.004,
+     "lfo_hz": 0.2,
+     "lfo_prof": 0.8
+    },
+    {
+     "tipo": "ruido",
+     "fc": 140,
+     "vol": 0.6,
+     "lfo_hz": 0.1,
+     "lfo_prof": 0.5
+    },
+    {
+     "tipo": "burbujas",
+     "densidad": 0.3,
+     "f_min": 1000,
+     "f_max": 2400,
+     "dur_min": 0.15,
+     "dur_max": 0.4,
+     "barrido": 0.55,
+     "vol": 0.3
+    }
+   ],
+   "rms_db": -31
+  },
+  "poza_de_marea": {
+   "duracion": 8,
+   "pico_db": -14,
+   "capas": [
+    {
+     "tipo": "ruido",
+     "fc": 900,
+     "fc_alto": 120,
+     "vol": 1.0,
+     "lfo_hz": 0.125,
+     "lfo_prof": 0.9
+    },
+    {
+     "tipo": "ruido",
+     "fc": 1500,
+     "fc_alto": 800,
+     "vol": 0.22,
+     "lfo_hz": 0.375,
+     "lfo_prof": 0.7,
+     "lfo_fase": 2.0
+    },
+    {
+     "tipo": "drone",
+     "f": 110,
+     "armonicos": 2,
+     "vol": 0.12,
+     "lfo_hz": 0.125,
+     "lfo_prof": 0.6
+    },
+    {
+     "tipo": "burbujas",
+     "densidad": 2.5,
+     "f_min": 600,
+     "f_max": 1200,
+     "dur_min": 0.02,
+     "dur_max": 0.06,
+     "barrido": 1.4,
+     "vol": 0.25
+    }
+   ],
+   "rms_db": -31
+  },
+  "gotas_atmosfericas": {
+   "duracion": 8,
+   "pico_db": -14,
+   "capas": [
+    {
+     "tipo": "ruido",
+     "fc": 1800,
+     "fc_alto": 400,
+     "vol": 0.4,
+     "lfo_hz": 0.25,
+     "lfo_prof": 0.8
+    },
+    {
+     "tipo": "drone",
+     "f": 220,
+     "armonicos": 2,
+     "caida": 1.5,
+     "vol": 0.1,
+     "det": 0.01,
+     "lfo_hz": 0.125,
+     "lfo_prof": 0.7
+    },
+    {
+     "tipo": "burbujas",
+     "densidad": 1.4,
+     "f_min": 800,
+     "f_max": 1500,
+     "dur_min": 0.03,
+     "dur_max": 0.09,
+     "barrido": 1.3,
+     "vol": 0.3
+    }
+   ],
+   "rms_db": -31
+  }
+ },
+ "musica": {
+  "ambiente_origen": {
+   "archivo": "res://audio/ambiente_origen.ogg",
+   "db": -10
+  },
+  "tema_cinematica": {
+   "archivo": "res://audio/tema_cinematica.ogg",
+   "db": -11
+  }
+ },
+ "_nota_mezcla": "Mezcla v2 (2026-12-15): el PO reportó sonidos demasiado fuertes/molestos. Se igualó la SONORIDAD (rms_db) y se bajaron ~8-10 dB respecto a v1; el pico nunca pasa de pico_db. Objetivos: efectos RMS -25..-31 dBFS (interfaz más suave), ambientes -31, música de archivo ≈ -29 LUFS. SIN OÍR: el oído del PO decide si queda fuerte o flojo; todo se ajusta aquí."
+}

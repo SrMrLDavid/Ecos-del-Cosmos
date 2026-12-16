@@ -80,3 +80,12 @@ Reglas: la simulación (`Sim*`, `Mundo*`) nunca dibuja ni toca nodos; se prueba 
 
 ## Cómo se integran los repositorios
 Ver PLAN_MAESTRO.md y ESTUDIO_REPOSITORIOS.md. En esta entrada se adoptó la jerarquía de escalas de GODS (galaxia → sistema → planeta → superficie) como diseño de `Escala`/`Etapas`; no se copió código. El código de Hoimar/Planet-Generator (LOD por cuadtree) y de GODS (generación de galaxia) se adapta en H5/H6, donde se necesita.
+
+## Audio (ORIGIN001-E007)
+- **Buses**: `Musica`, `Ambiente`, `Efectos`, `Interfaz` → `Master` (con limitador). Los crea `Sonido.preparar_buses()`; `Ajustes.preparar_buses/aplicar_volumen` solo delegan.
+- **Ajustes de volumen** (guardados en ajustes.json): `maestro`, `musica`, `ambiente`, `efectos` (Interfaz sigue a Efectos). Un ajustes.json antiguo sin `maestro`/`ambiente` conserva los valores por defecto.
+- **`Sintesis`** (puro, en la lista de archivos puros): convierte una receta JSON en muestras (`efecto`, `ambiente`) y mide (pico, RMS, Goertzel, costura). No toca nodos ni archivos.
+- **`Sonido`**: interfaz estática para las escenas: `Sonido.efecto(id, db, tono)`, `Sonido.ambiente(habitat)`, `Sonido.musica(id, db)`, `atenuar`, `segundo_plano`, `estado`. Las escenas no crean reproductores propios (salvo la cinemática de inicio).
+- **Recetas** en `datos/sonidos.json` (efectos, ambientes por hábitat, música). Los valores son un primer borrador **sin oír**: se afinan por el oído del PO.
+- **Generación**: los ambientes (bucles de 8-10 s, 11025 Hz, empalme sin costura) se generan en `WorkerThreadPool` (gana la última petición) y se guardan en caché; los efectos (22050 Hz) se pregeneran al arrancar. Cada tarea escribe en su propio contenedor: compartir un `Array` entre hilos corrompió la memoria al cerrar (detectado y corregido en esta entrada).
+- **Herramienta**: `pruebas/exportar_audio.gd` escribe WAV de todo para escucharlos fuera del juego.

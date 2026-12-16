@@ -13,7 +13,6 @@ var fase := 0           # 0 logo, 1 avisos
 var salio := false
 var l1: Label
 var l2: Label
-var snd: AudioStreamPlayer
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -26,7 +25,6 @@ func _ready() -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.offset_left = 80; l.offset_right = -80; add_child(l)
 	l1.offset_top = -60; l1.offset_bottom = 0; l2.offset_top = 30; l2.offset_bottom = 120
 	l1.modulate.a = 0.0; l2.modulate.a = 0.0
-	snd = AudioStreamPlayer.new(); snd.stream = load("res://audio/pulso_eco.ogg"); snd.bus = &"Efectos"; snd.volume_db = -12.0; add_child(snd)
 	Cargador.velo.color.a = 0.0
 	_secuencia()
 
@@ -38,7 +36,7 @@ func _mostrar(a: String, b: String, dur: float) -> void:
 	await tw.finished
 
 func _secuencia() -> void:
-	fase = 0; snd.play()
+	fase = 0; Sonido.efecto("pulso", -3.0)
 	await _mostrar(ESTUDIO, SUBTITULO, 1.4)
 	fase = 1
 	for av in AVISOS:

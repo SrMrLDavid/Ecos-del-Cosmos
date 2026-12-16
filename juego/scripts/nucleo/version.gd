@@ -8,7 +8,7 @@ const GENERACION := "ORIGIN"
 const NUMERO := "001"
 const FASE := "PROTOTYPE"
 const TIPO := "Development Build"     # o "Versión oficial" cuando ORIGIN 001 esté completa
-const COMPILACION := 7                # contador de compilaciones internas dentro de la versión
+const COMPILACION := 8                # contador de compilaciones internas dentro de la versión
 
 static func texto() -> String:
 	return "%s %s · %s · %s #%d" % [GENERACION, NUMERO, FASE, TIPO, COMPILACION]

@@ -333,6 +333,9 @@ func _crear_audio() -> void:
 	if m: musica.stream = m
 	if s: sting.stream = s
 	musica.bus = &"Musica"; sting.bus = &"Efectos"; add_child(musica); add_child(sting)
+	# Niveles del catálogo (antes sonaban a 0 dB y eran lo más fuerte del juego; mezcla v2).
+	musica.volume_db = float(Sonido.recetas("musica").get("tema_cinematica", {}).get("db", -11.0))
+	sting.volume_db = float(Sonido.recetas("efectos").get("sting", {}).get("db", -14.0))
 	if musica.stream: musica.play()
 
 # ------------------------------------------------------------------ control de fases

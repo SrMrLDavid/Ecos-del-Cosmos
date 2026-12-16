@@ -1,0 +1,260 @@
+class_name Sonido
+extends RefCounted
+## Audio del juego: buses, mezcla, efectos, ambiente por hábitat y música. Puerta única de sonido para las escenas.
+##   Sonido.efecto("comer")            sonido corto (receta de datos/sonidos.json, o archivo)
+##   Sonido.ambiente("poza_termal")    paisaje sonoro continuo del hábitat (se genera en segundo plano y entra en fundido)
+##   Sonido.musica("ambiente_origen")  tema en bucle; si ya suena el mismo no se reinicia (sigue entre escenas)
+## Los sonidos sintetizados se generan con `Sintesis` (pura) al arrancar; el sonido no depende de _process de ninguna escena:
+## un nodo propio (colgado de la raíz) lo mantiene vivo al cambiar de escena.
+## Buses: Master (limitador) → Musica, Ambiente, Efectos, Interfaz. Volúmenes en Ajustes (maestro, musica, ambiente, efectos).
+
+const BUSES := ["Musica", "Ambiente", "Efectos", "Interfaz"]
+const VOCES := 8
+const MIN_REPETICION_MS := 35
+const FUNDIDO_DB_S := 36.0     # velocidad de los fundidos
+const SILENCIO_DB := -60.0
+
+static var _nodo: Nodo = null
+static var _recetas: Dictionary = {}              # efectos / ambientes / musica
+static var _cache_efectos: Dictionary = {}        # id -> AudioStreamWAV | AudioStream
+static var _cache_amb: Dictionary = {}            # habitat -> AudioStreamWAV (lo usa Nodo)
+static var _ultimo_ms: Dictionary = {}
+static var reproducidos := 0                       # para pruebas y diagnóstico
+static var _atenuado := false
+
+# ------------------------------------------------------------------ preparación
+static func preparar_buses() -> void:
+	if not Ajustes.cargado: Ajustes.cargar()
+	for nombre in BUSES:
+		if AudioServer.get_bus_index(nombre) == -1:
+			AudioServer.add_bus(); AudioServer.set_bus_name(AudioServer.bus_count - 1, nombre)
+			AudioServer.set_bus_send(AudioServer.bus_count - 1, &"Master")
+	if AudioServer.get_bus_effect_count(0) == 0:   # limitador en la salida: sumar capas nunca satura
+		var lim: AudioEffect
+		if ClassDB.class_exists("AudioEffectHardLimiter"): lim = ClassDB.instantiate("AudioEffectHardLimiter")
+		else: lim = ClassDB.instantiate("AudioEffectLimiter")
+		AudioServer.add_bus_effect(0, lim)
+	aplicar_volumen()
+
+static func aplicar_volumen() -> void:
+	_poner("Master", Ajustes.maestro)
+	_poner("Musica", Ajustes.musica); _poner("Ambiente", Ajustes.ambiente)
+	_poner("Efectos", Ajustes.efectos); _poner("Interfaz", Ajustes.efectos)
+
+static func _poner(bus: String, lineal: float) -> void:
+	var i := AudioServer.get_bus_index(bus)
+	if i >= 0: AudioServer.set_bus_volume_db(i, linear_to_db(maxf(lineal, 0.0001)))
+
+## Prepara el motor (recetas, nodo) y genera los efectos en segundo plano para que no haya tirones al sonar por primera vez.
+static func preparar() -> void:
+	preparar_buses()
+	_cargar_recetas()
+	_asegurar_nodo()
+	if _nodo != null: _nodo.precargar_efectos()
+
+static func _cargar_recetas() -> void:
+	if not _recetas.is_empty(): return
+	for sec in ["efectos", "ambientes", "musica"]:
+		_recetas[sec] = Datos.seccion("sonidos", sec)
+
+static func recetas(seccion: String) -> Dictionary:
+	_cargar_recetas(); return _recetas.get(seccion, {})
+
+static func _asegurar_nodo() -> void:
+	if is_instance_valid(_nodo): return
+	var arbol := Engine.get_main_loop() as SceneTree
+	if arbol == null: return
+	_nodo = Nodo.new(); _nodo.name = "Sonido"
+	arbol.root.add_child.call_deferred(_nodo)
+
+static func listo() -> bool: return is_instance_valid(_nodo) and _nodo.is_inside_tree()
+
+# ------------------------------------------------------------------ interfaz para las escenas
+## Reproduce un efecto. `db` lo sube o baja; `tono` cambia la altura (1 = original). false si no existe o se ignoró (rebote).
+static func efecto(id: String, db: float = 0.0, tono: float = 1.0) -> bool:
+	_cargar_recetas(); _asegurar_nodo()
+	if not recetas("efectos").has(id):
+		Registro.anotar("aviso", "sonido: no existe el efecto '%s'" % id); return false
+	var ahora := Time.get_ticks_msec()
+	if ahora - int(_ultimo_ms.get(id, -100000)) < MIN_REPETICION_MS: return false
+	if not listo(): return false
+	_ultimo_ms[id] = ahora
+	return _nodo.tocar(id, db, tono)
+
+## Paisaje sonoro del hábitat. "" lo apaga. Un hábitat sin receta usa «generico».
+static func ambiente(habitat: String) -> void:
+	_cargar_recetas(); _asegurar_nodo()
+	if is_instance_valid(_nodo): _nodo.pedir_ambiente(habitat)
+	else: _pendiente_amb = habitat
+static var _pendiente_amb := ""
+
+## Música en bucle. `db` = null usa el valor del catálogo. El mismo tema no se reinicia. "" la apaga.
+static func musica(id: String, db: Variant = null) -> void:
+	_cargar_recetas(); _asegurar_nodo()
+	if is_instance_valid(_nodo): _nodo.pedir_musica(id, db)
+
+## Baja la mezcla de ambiente y música (p. ej. con el menú de pausa abierto).
+static func atenuar(si: bool) -> void:
+	_atenuado = si
+	if is_instance_valid(_nodo): _nodo.atenuar = si
+
+## Silencia todo mientras la aplicación está en segundo plano (Android) y lo devuelve al volver.
+static func segundo_plano(si: bool) -> void:
+	var i := AudioServer.get_bus_index("Master")
+	if i >= 0: AudioServer.set_bus_mute(i, si)
+
+static func estado() -> Dictionary:
+	var e := {"nodo": listo(), "reproducidos": reproducidos, "atenuado": _atenuado, "ambiente": "", "ambiente_generando": "", "musica": "", "efectos_listos": _cache_efectos.size()}
+	if is_instance_valid(_nodo):
+		e["ambiente"] = _nodo.amb_actual; e["ambiente_generando"] = _nodo.amb_generando; e["musica"] = _nodo.mus_actual
+	return e
+
+## Genera (si no estaba) y devuelve el sonido de un efecto sintetizado. Se usa también para exportar muestras.
+static func generar_efecto(id: String) -> AudioStream:
+	if _cache_efectos.has(id): return _cache_efectos[id]
+	var r: Dictionary = recetas("efectos").get(id, {})
+	var w: AudioStream = null
+	if r.has("archivo"): w = load(str(r["archivo"]))
+	elif not r.is_empty(): w = a_wav(Sintesis.efecto(r, Sintesis.TASA_EFECTOS, _semilla(id)), Sintesis.TASA_EFECTOS, false)
+	if w != null: _cache_efectos[id] = w
+	return w
+
+static func a_wav(m: PackedFloat32Array, tasa: int, bucle: bool) -> AudioStreamWAV:
+	var w := AudioStreamWAV.new(); w.format = AudioStreamWAV.FORMAT_16_BITS; w.mix_rate = tasa; w.stereo = false
+	w.data = Sintesis.a_pcm16(m)
+	if bucle: w.loop_mode = AudioStreamWAV.LOOP_FORWARD; w.loop_begin = 0; w.loop_end = m.size()
+	return w
+
+static func _semilla(id: String) -> int: return absi(id.hash()) % 100000 + 1
+
+# ------------------------------------------------------------------ nodo que mantiene el sonido vivo entre escenas
+class Nodo extends Node:
+	var voces: Array[AudioStreamPlayer] = []
+	var siguiente := 0
+	var amb: Array[AudioStreamPlayer] = []        # dos reproductores para fundir de uno a otro
+	var amb_idx := 0
+	var amb_actual := ""
+	var amb_pedido := ""
+	var amb_generando := ""
+	var _tarea := -1
+	var _resultado: Array = [null]
+	var mus: AudioStreamPlayer
+	var mus_actual := ""
+	var mus_db := -9.0
+	var atenuar := false
+	var _pre_tareas: Array = []
+	var _pre_res: Array = []
+	var _pre_ids: Array = []
+	var _amb_db := -2.0
+
+	func _init() -> void:      # los reproductores existen desde que se crea el nodo, aunque aún no esté en el árbol
+		process_mode = Node.PROCESS_MODE_ALWAYS     # sigue sonando con el juego en pausa
+		for i in Sonido.VOCES:
+			var p := AudioStreamPlayer.new(); add_child(p); voces.append(p)
+		for i in 2:
+			var p := AudioStreamPlayer.new(); p.bus = &"Ambiente"; p.volume_db = Sonido.SILENCIO_DB; add_child(p); amb.append(p)
+		mus = AudioStreamPlayer.new(); mus.bus = &"Musica"; mus.volume_db = Sonido.SILENCIO_DB; add_child(mus)
+
+	var _mus_pend: Array = []
+	func _ready() -> void:
+		if not _mus_pend.is_empty(): var m := _mus_pend; _mus_pend = []; pedir_musica(m[0], m[1])
+		if Sonido._pendiente_amb != "": pedir_ambiente(Sonido._pendiente_amb); Sonido._pendiente_amb = ""
+		elif amb_pedido != "": var h := amb_pedido; amb_pedido = ""; pedir_ambiente(h)
+
+	func _exit_tree() -> void:      # no cerrar con hilos de síntesis a medias
+		if _tarea != -1: WorkerThreadPool.wait_for_task_completion(_tarea); _tarea = -1
+		for t in _pre_tareas:
+			if t != -1: WorkerThreadPool.wait_for_task_completion(t)
+		_pre_tareas.clear()
+
+	func precargar_efectos() -> void:
+		var ids: Array = Sonido.recetas("efectos").keys()
+		_pre_ids = ids; _pre_res.clear(); _pre_tareas.clear()   # cada tarea escribe en su propio contenedor: nada compartido entre hilos
+		for k in ids.size():
+			var id: String = ids[k]
+			var r: Dictionary = Sonido.recetas("efectos")[id]
+			var cont: Array = [null]; _pre_res.append(cont)
+			if r.has("archivo") or Sonido._cache_efectos.has(id): _pre_tareas.append(-1); continue
+			var rr := r.duplicate(true); var sem := Sonido._semilla(id)
+			_pre_tareas.append(WorkerThreadPool.add_task(func(): cont[0] = Sintesis.efecto(rr, Sintesis.TASA_EFECTOS, sem)))
+
+	func tocar(id: String, db: float, tono: float) -> bool:
+		var s: AudioStream = Sonido.generar_efecto(id)
+		if s == null: return false
+		var r: Dictionary = Sonido.recetas("efectos")[id]
+		var p: AudioStreamPlayer = null
+		for k in Sonido.VOCES:       # voz libre; si no hay, roba la más antigua
+			var c := voces[(siguiente + k) % Sonido.VOCES]
+			if not c.playing: p = c; break
+		if p == null: p = voces[siguiente]
+		siguiente = (siguiente + 1) % Sonido.VOCES
+		p.stream = s; p.bus = StringName(str(r.get("bus", "Efectos"))); p.pitch_scale = clampf(tono, 0.25, 4.0)
+		p.volume_db = float(r.get("db", 0.0)) + db; p.play()
+		Sonido.reproducidos += 1
+		return true
+
+	func pedir_ambiente(h: String) -> void:
+		amb_pedido = h
+		if not is_inside_tree(): return      # se atiende en _ready
+		if h == amb_actual: return
+		if h == "":
+			amb_actual = ""; return
+		var clave := h if Sonido.recetas("ambientes").has(h) else "generico"
+		if Sonido._cache_amb.has(clave): _entrar_ambiente(h, Sonido._cache_amb[clave]); return
+		if _tarea != -1: return      # ya se está generando otro; al terminar se mira qué se pidió al final
+		amb_generando = clave
+		var r: Dictionary = Sonido.recetas("ambientes").get(clave, {}).duplicate(true); var sem := Sonido._semilla(clave)
+		_resultado = [null]
+		var res := _resultado
+		_tarea = WorkerThreadPool.add_task(func(): res[0] = Sintesis.ambiente(r, Sintesis.TASA_AMBIENTE, sem))
+
+	func _entrar_ambiente(h: String, s: AudioStream) -> void:
+		amb_actual = h
+		var nuevo := amb[1 - amb_idx]; amb_idx = 1 - amb_idx
+		nuevo.stream = s; nuevo.volume_db = Sonido.SILENCIO_DB; nuevo.play()
+
+	func pedir_musica(id: String, db: Variant) -> void:
+		if not is_inside_tree(): _mus_pend = [id, db]; return
+		if id == "":
+			mus_actual = ""; return
+		var cat: Dictionary = Sonido.recetas("musica").get(id, {})
+		if cat.is_empty():
+			Registro.anotar("aviso", "sonido: no existe la música '%s'" % id); return
+		mus_db = float(db) if db != null else float(cat.get("db", -9.0))
+		if id == mus_actual and mus.playing: return
+		var s = load(str(cat["archivo"]))
+		if s == null: return
+		if s is AudioStreamOggVorbis: s.loop = true
+		mus.stream = s; mus.volume_db = Sonido.SILENCIO_DB; mus.play(); mus_actual = id
+
+	func _process(dt: float) -> void:
+		_revisar_tareas()
+		var paso := Sonido.FUNDIDO_DB_S * dt
+		var duck := -8.0 if atenuar else 0.0
+		for i in 2:       # el ambiente activo sube; el otro baja y se detiene
+			var p := amb[i]
+			if not p.playing: continue
+			var objetivo := (_amb_db + duck) if (i == amb_idx and amb_actual != "") else Sonido.SILENCIO_DB
+			p.volume_db = move_toward(p.volume_db, objetivo, paso)
+			if p.volume_db <= Sonido.SILENCIO_DB + 0.5 and objetivo == Sonido.SILENCIO_DB: p.stop()
+		var obj_m := (mus_db + duck) if mus_actual != "" else Sonido.SILENCIO_DB
+		if mus.playing:
+			mus.volume_db = move_toward(mus.volume_db, obj_m, paso)
+			if mus_actual == "" and mus.volume_db <= Sonido.SILENCIO_DB + 0.5: mus.stop()
+
+	func _revisar_tareas() -> void:
+		if _tarea != -1 and WorkerThreadPool.is_task_completed(_tarea):
+			WorkerThreadPool.wait_for_task_completion(_tarea); _tarea = -1
+			var m: PackedFloat32Array = _resultado[0] if _resultado[0] != null else PackedFloat32Array()
+			if not m.is_empty():
+				Sonido._cache_amb[amb_generando] = Sonido.a_wav(m, Sintesis.TASA_AMBIENTE, true)
+			amb_generando = ""
+			if amb_pedido != "" and amb_pedido != amb_actual: pedir_ambiente(amb_pedido)   # lo último que se pidió manda
+		for k in _pre_tareas.size():
+			var t: int = _pre_tareas[k]
+			if t != -1 and WorkerThreadPool.is_task_completed(t):
+				WorkerThreadPool.wait_for_task_completion(t); _pre_tareas[k] = -1
+				var id: String = _pre_ids[k]
+				var cont: Array = _pre_res[k]
+				if cont[0] != null and not Sonido._cache_efectos.has(id):
+					Sonido._cache_efectos[id] = Sonido.a_wav(cont[0], Sintesis.TASA_EFECTOS, false)
