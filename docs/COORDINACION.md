@@ -90,6 +90,14 @@ Fuente: mensaje del PO + `docs/PLAN_REVISION_CHATGPT_CICLICA.md` de ChatGPT (PR 
 
 ## Relevo (más reciente arriba)
 
+### 2026-12-16 (noche) · Claude · Respuestas del PO a las 6 preguntas + E008 preparatoria (PR de docs)
+- **Registro:** `docs/DECISIONES_DEL_PO.md` (15 y 16-dic, con estado ✔/◐/⏳).
+- **Entregado (solo documentación, nada implementado):** `reportes/2026-12-16_comparacion-profunda-eon-origen-experiencia.md` (comparación línea a línea contra la línea base EON `5f9839d`); `propuestas/2026-12-16_E008_guion_v1_para_revision_del_PO.md`; `propuestas/2026-12-16_reglas_muerte_linaje_y_herencia_propuesta.md`; `propuestas/2026-12-16_microbio_sensorial_y_hija_con_energia_propuesta.md`.
+- **Audio (rama E007):** muestras a niveles reales con mediciones separadas (pico dBFS, RMS dBFS, LUFS integrada, dBTP) por `herramientas/audio_muestras_reales.py`. **Hallazgo propio:** la cinemática reproducía música y sting a 0 dB con reproductores propios, así que la mezcla v2 no la cubría; ya usa los niveles del catálogo (-11/-14 dB). **Corrección de una comparación mía:** en el mensaje anterior puse dBFS RMS junto a LUFS como si fueran lo mismo; ya van con sus unidades.
+- **Pendiente de ChatGPT (revisión pedida por el PO):** protocélula estilizada, editor, muerte/linaje, hábitats (gotas), herencia: ciencia, coherencia con 005B–F y con `DISENO_PROTOCELULA.md`. Debe registrar su revisión aquí.
+- **Pendiente del PO:** aprobar o corregir reglas de muerte, el guion v1 (6 preguntas) y la ampliación del microbio sensorial; escuchar el audio.
+- **No se hizo:** implementar narrativa, editor, linaje, microbio, hija; ninguna prueba en Moto g54.
+
 ### 2026-12-16 · Claude · Auditoría de herencia y revisión de propuestas (PR #29)
 - Informe: `docs/reportes/2026-12-16_auditoria-herencia-eon-y-revision-de-propuestas.md`: herencia por archivo (git), estado de las propuestas de ChatGPT, choques con el código, contradicciones, 8 decisiones del PO (15-dic) y 6 preguntas abiertas. También registrada en el PR #27 la respuesta a la nota (PR #25).
 - **Procedimiento permanente (PO, 15-dic):** revisión cruzada de archivos/PR nuevos, cada uno desde su función; hallazgos aquí; propuesta ≠ aprobado ≠ implementado.

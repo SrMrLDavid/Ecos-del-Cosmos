@@ -74,3 +74,14 @@ Pruebas en el Moto g54 (rendimiento, cierres, botón atrás), **escuchar el audi
 
 ## Riesgos transversales
 1. Sin medición real en el teléfono, el rendimiento es una suposición. 2. Repositorio público: nada de claves ni datos personales. 3. Dos IA editando a la vez: ver reglas de bloqueo. 4. Que la documentación se vuelva el producto: se mantiene corta y se actualiza solo con cambios reales.
+
+## Derivadas de las decisiones del PO (16-dic) — propuestas, nada asignado
+| Id | Tarea | Estado |
+|---|---|---|
+| T-DEC-01 | Revisión de ChatGPT sobre protocélula estilizada, editor, muerte, hábitats y herencia | Pedida por el PO; pendiente |
+| T-DEC-02 | PO decide reglas de muerte/linaje (propuesta R0–R6) | Pendiente del PO |
+| T-DEC-03 | PO revisa guion v1 de E008 (6 preguntas) | Pendiente del PO |
+| T-DEC-04 | PO decide microbio sensorial (ampliación de alcance) | Pendiente del PO |
+| T-DEC-05 | Actualizar `DISENO_PROTOCELULA.md`: «te sigue»→cohesión débil; catálogo de partes sin flagelo/cilios/boca iniciales; luz: percibir ≠ nutrirse | Propuesto; no hecho |
+| T-DEC-06 | PO escucha muestras a nivel real y califica | Pendiente del PO |
+| T-DEC-07 | Gotas atmosféricas: fijar etiquetas físico/hipótesis/ficción en una sola tabla (ChatGPT) | Pendiente |
