@@ -90,6 +90,12 @@ Fuente: mensaje del PO + `docs/PLAN_REVISION_CHATGPT_CICLICA.md` de ChatGPT (PR 
 
 ## Relevo (más reciente arriba)
 
+### 2026-12-16 · Claude · Auditoría de herencia y revisión de propuestas (PR #29)
+- Informe: `docs/reportes/2026-12-16_auditoria-herencia-eon-y-revision-de-propuestas.md`: herencia por archivo (git), estado de las propuestas de ChatGPT, choques con el código, contradicciones, 8 decisiones del PO (15-dic) y 6 preguntas abiertas. También registrada en el PR #27 la respuesta a la nota (PR #25).
+- **Procedimiento permanente (PO, 15-dic):** revisión cruzada de archivos/PR nuevos, cada uno desde su función; hallazgos aquí; propuesta ≠ aprobado ≠ implementado.
+- **Decisiones PO:** E008 guion al PO antes de implementar; organismo sensorial simple y hija con energía: presentar antes si amplía alcance; firma sonora tras aprobar muestras; virus/parásitos: diseño ahora, interacciones en ORIGIN 003; ids de linaje desde E010/E011, árbol desde ORIGIN 003; audio y Moto g54 NO validados.
+- No se implementó nada. Audio mezcla v2 en la rama E007, sin oír.
+
 ### 2026-12-15 · Claude · E007 Audio — Build #8 (PR #20, borrador; base PR #19)
 - **Origen:** el PO probó la Build #7 en el teléfono («ahora sí está mejor») y pidió continuar con la 007. Trabajo de Claude (no es turno de ChatGPT).
 - **Hecho:** sintetizador puro `Sintesis`; interfaz `Sonido.efecto/ambiente/musica`; 4 buses + limitador; ambiente distinto por hábitat (bucles sin costura, generados en hilo); efectos de membrana, comer, pulso, evolución e interfaz; deslizadores General/Música/Ambiente/Efectos. Recetas en `datos/sonidos.json`. Detalle en `ARQUITECTURA.md` (rama E007).
