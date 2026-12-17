@@ -187,3 +187,13 @@ Propuesta de arquitectura independiente: `docs/propuestas/2026-12-17_arquitectur
 - [Godot 4.7 AnimationTree](https://docs.godotengine.org/en/4.7/tutorials/animation/animation_tree.html).
 - [Godot 4.7 3D particles](https://docs.godotengine.org/en/4.7/tutorials/3d/particles/index.html).
 - [Godot 4.7 MultiMesh performance](https://docs.godotengine.org/en/4.7/tutorials/performance/using_multimesh.html).
+
+## 11. Aclaración del PO: aprovechamiento activo de referencias P1/P2
+
+El PO precisa que estos archivos se entregaron para estudiar y aprovechar de forma sistemática sus ideas funcionales y técnicas en evolución, editor/modo creador, anatomía, modelos, animación, escenas, menús, HUD, botones, cinemáticas, texturas, efectos y etapas futuras. No se trata de prohibir su estudio ni de dejarlos como archivos intocables.
+
+El flujo será análisis por lotes → ficha de función → especificación propia → implementación/recurso original → revisión de originalidad y licencia → prueba → integración. Los recursos protegidos o sin procedencia clara no se copian ni se modifican cosméticamente para aparentar originalidad. El código se estudia por función; cualquier reimplementación será independiente, no traducción línea a línea.
+
+Protocolo: `docs/propuestas/2026-12-17_protocolo-uso-referencias-Spore-y-reconstruccion-original.md`.
+
+**Biblioteca de archivos llena:** las cargas de esta conversación pueden seguir analizándose aquí, pero el aviso de la biblioteca indica que no se guardarán allí como archivos persistentes nuevos. GitHub se usará para los manifiestos, hashes, inventarios, especificaciones, código y recursos originales que sí puedan almacenarse legítimamente. Los ZIP binarios originales de Spore permanecen fuera del repositorio público; el PO debe conservar su copia local si quiere mantener acceso a los originales.
