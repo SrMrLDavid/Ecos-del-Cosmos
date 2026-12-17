@@ -115,13 +115,13 @@ Lectura: P2 es particularmente interesante como mapa de subsistemas: editor de c
 
 ## 5. Los tres scripts Python encontrados en P2
 
-El ZIP contiene tres scripts auxiliares Python, escritos con sintaxis antigua compatible con Python 2. No tienen cabecera de licencia/copyright identificable en el contenido examinado; la ausencia de esa cabecera no los convierte en dominio público. También aparecen dos archivos readme.trigger con notas técnicas de uso, no con concesiones de licencia:
+El ZIP contiene tres scripts auxiliares Python, escritos con sintaxis antigua compatible con Python 2. No tienen cabecera de licencia/copyright identificable en el contenido examinado; la ausencia de esa cabecera no los convierte en dominio público. También aparecen dos archivos `readme.trigger` con notas técnicas de uso, no con concesiones de licencia.
 
-| Archivo | Tamaño | Función general observada | Decisión |
-|---|---:|---|---|
-| `CreatureEditorTemplates/printWiki.py` | 3,204 bytes | SHA-256 `82668451a870d2cefe7096361e192e024d59816530904aafc9acf8f014435463` | Recorre archivos de propiedades, extrae un campo de tipo y genera un índice textual para wiki | No portar literalmente; si hace falta, crear un indexador independiente para nuestros propios recursos |
-| `CreatureEditorTemplates/replace.py` | 1,050 bytes | SHA-256 `846f98e0abdd38e3a81a4345af2a64ecc75c994441ef4ee872875437822499a5` | Reemplaza cadenas en archivos de propiedades de un directorio | No usar sobre archivos ajenos ni portar directamente; diseñar migraciones de datos tipadas, con copia y validación |
-| `editor_muscles~/ConvertMuscle.py` | 4,552 bytes | SHA-256 `20beb97cf7dd3ba1740c2185420322312083e8dbe722e1d0573e063825260219` | Lee perfiles de curvas musculares, escala datos, interpola valores y genera definiciones de grupos | El concepto matemático de curvas y perfiles es útil; reimplementar de forma independiente con un esquema propio |
+| Archivo | Tamaño | SHA-256 | Función general observada | Decisión |
+|---|---:|---|---|---|
+| `CreatureEditorTemplates/printWiki.py` | 3,204 bytes | `82668451a870d2cefe7096361e192e024d59816530904aafc9acf8f014435463` | Recorre archivos de propiedades, extrae un campo de tipo y genera un índice textual para wiki | No portar literalmente; si hace falta, crear un indexador independiente para nuestros propios recursos |
+| `CreatureEditorTemplates/replace.py` | 1,050 bytes | `846f98e0abdd38e3a81a4345af2a64ecc75c994441ef4ee872875437822499a5` | Reemplaza cadenas en archivos de propiedades de un directorio | No usar sobre archivos ajenos ni portar directamente; diseñar migraciones de datos tipadas, con copia y validación |
+| `editor_muscles~/ConvertMuscle.py` | 4,552 bytes | `20beb97cf7dd3ba1740c2185420322312083e8dbe722e1d0573e063825260219` | Lee perfiles de curvas musculares, escala datos, interpola valores y genera definiciones de grupos | El concepto matemático de curvas y perfiles es útil; reimplementar de forma independiente con un esquema propio |
 
 ### 5.1 Posible utilidad de la idea matemática
 
