@@ -28,3 +28,17 @@ Fecha de siembra: 2026-12-12.
 | I-020 | Referencias de estudio: Thrive (Revolutionary Games, Godot + C#, repositorio con archivos de licencia GPL: **solo diseño/estudio, no copiar código** sin decidir la licencia del juego) y la página «Artificial Evolution» (maitham16.github.io; **no se pudo leer**, pendiente que el PO diga qué le sirve de ahí). Dato verificado de la wiki de Thrive: su editor da 100 puntos de mutación por sesión y cada cambio (poner, mejorar o quitar un organelo) cuesta puntos. | Propuesta; estudio pendiente (R-16 para licencias) | PO, 13-dic | `ESTUDIO_REPOSITORIOS.md`, I-019 |
 
 Para añadir una idea: nueva fila con Id siguiente, estado «propuesta», quién la dijo, contexto y relaciones. Cambiar el estado solo con evidencia.
+
+## Ideas derivadas del análisis de referencias externas P1/P2 (2026-12-17)
+
+| Id | Idea | Estado | Procedencia / contexto | Relaciones |
+|---|---|---|---|---|
+| I-025 | **Editor anatómico basado en rasgos y conectores**: catálogo de estructuras filtrado por función biológica, etapa, linaje, compatibilidad y costes; conexión a regiones anatómicas y simetría configurable. No es un catálogo universal de piezas comprables. | Propuesta | Análisis estructural de carpetas de editores/rigblocks de P1/P2; reconstrucción conceptual independiente | I-019, DISENO_EDITOR_CRIATURA.md, DISENO_PROTOCELULA.md |
+| I-026 | **Generador paramétrico de apéndices**: representar estructuras alargadas mediante curvas centrales, perfiles de sección/radio y parámetros de deformación; construir malla propia con LOD. | Propuesta | Idea matemática general observada al clasificar herramientas de perfiles musculares; no portar ConvertMuscle.py ni los datos .mcl | I-019, I-017, ARQUITECTURA.md |
+| I-027 | **Recetas de efectos originales**: componer partículas, estelas, brillos, audio y secuencias en componentes reutilizables con límites de calidad. | Propuesta | Categorías generales de efectos encontradas en P2; reimplementación propia mediante Godot | I-008, I-017, CALIDAD_VISUAL_Y_RENDIMIENTO.md |
+| I-028 | **Catálogo visual de descubrimientos y recursos**: organización con categorías, filtros, miniaturas, fichas y búsqueda; aplicado al cuaderno/atlas de organismos y hábitats, no a una copia de Sporepedia. | Propuesta | Estructura general de navegadores de recursos y editores observada en P1/P2 | I-019, I-023, DISENO_PROTOCELULA.md |
+
+**Restricción común:** estas ideas se inspiran en funciones generales y organización de sistemas. No autorizan a copiar, traducir, modificar ni incorporar archivos, scripts, modelos, iconos, texturas, animaciones, shaders o interfaces de Spore. Ver el informe de inventario P1/P2.
+## Aclaración del PO sobre el uso de archivos P1/P2 (2026-12-17)
+
+El PO confirma que los ZIP deben aprovecharse activamente como referencias para mejorar evolución, editor/modo creador, anatomía, modelos, animación, escenas, menús, botones, HUD, cinemáticas, shaders, efectos y sistemas futuros. No son un archivo que deba quedarse sin estudiar. El método será analizar por lotes, describir la función general y producir briefs, diseños y recursos originales. No se debe trasladar directamente contenido protegido o de licencia desconocida; ver el protocolo `propuestas/2026-12-17_protocolo-uso-referencias-Spore-y-reconstruccion-original.md`. La meta es aprender y reconstruir sistemas diferentes y más adecuados a Ecos del Cosmos, no clonar Spore.

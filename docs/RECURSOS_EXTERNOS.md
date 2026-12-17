@@ -162,3 +162,38 @@ Los recursos existentes (7 `.ogg` y otros) están en `INVENTARIO_RECURSOS.md`; s
 Consultadas el 2026-12-12 (lectura web): [Canva, quitar fondo](https://www.canva.com/es_es/funciones/quitar-fondo-imagen/) · [Tripo: página imagen a 3D](https://www.tripo3d.ai/features/image-to-3d-model) · [Tripo: términos de usuario](https://www.tripo3d.ai/terms) · [Tripo: derechos comerciales](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially) · [Blender: requisitos](https://www.blender.org/download/requirements/) · [Krita: licencia](https://krita.org/de/about/license) · [Photopea: términos y privacidad](https://Photopea.com/privacy.html) · [Godot: formatos 3D disponibles](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/available_formats.html) (solo el índice de temas) · [Adobe, publicación sobre licencias de Mixamo (2022)](https://community.adobe.com/t5/mixamo-discussions/mixamo-faq-licensing-royalties-ownership-eula-and-tos/m-p/13234775) · [GitHub, forks y visibilidad](https://docs.github.com/de/pull-requests/collaborating-with-pull-requests/working-with-forks/what-happens-to-forks-when-a-repository-is-deleted-or-changes-visibility) · [OpenAI, GitHub en ChatGPT](https://help.openai.com/sr-rs/articles/11145903-connecting-github-to-chatgpt).
 **No se pudo leer:** web principal de Tripo, su página de precios y créditos, el FAQ oficial de Mixamo (bloqueado por el sitio), la web principal de Blender, el foro de Blender sobre la versión 5.0, y el resto de la documentación de Godot sobre `.blend`/FBX. Terceros (solo como pista, no como prueba): nilo.io sobre ForgeGUI.
 **Fuentes añadidas el 2026-12-13:** [TripoSR (GitHub)](https://github.com/VAST-AI-Research/TripoSR) · [TripoSR (Hugging Face)](https://huggingface.co/stabilityai/TripoSR) · [rembg](https://github.com/danielgatis/rembg) · [Hunyuan3D-2 (GitHub)](https://github.com/Tencent/Hunyuan3D-2) · [Licencia Hunyuan3D 2.0](https://huggingface.co/tencent/Hunyuan3D-2/blob/main/LICENSE) · [Stable Fast 3D (README)](https://raw.githubusercontent.com/Stability-AI/stable-fast-3d/main/README.md) · [Stable Fast 3D (licencia)](https://huggingface.co/stabilityai/stable-fast-3d/blob/refs%2Fpr%2F8/README.md) · [TRELLIS](https://raw.githubusercontent.com/microsoft/TRELLIS/main/README.md) · [InstantMesh](https://huggingface.co/TencentARC/InstantMesh). Algunas páginas se leyeron en copia almacenada, con fechas entre oct y dic de 2026 (indicadas por la herramienta); **verificar vigencia antes de decidir**. No se leyeron las licencias individuales de U²-Net, IS-Net ni BiRefNet.
+
+## 10. Archivos de referencia Spore P1/P2 aportados por el PO (2026-12-17)
+
+**Estado:** inventariados como material privado de referencia; **no autorizados como biblioteca de recursos de Ecos del Cosmos**.
+
+El PO entregó:
+- `Spore (Game & Graphics)(P1).zip` — SHA-256 `be069f45322bcf296c7b7631cc813dd0a9bda5eca3d15404d9cee90cc61651eb`.
+- `Spore (Game & Graphics)(P2).zip` — SHA-256 `4c53ca9a6a59f9be928b1ede86659a269888838b3ecd4592ea17a9308e987afa`.
+
+Total inventariado: 49.994 archivos. Los paquetes contienen principalmente recursos y datos del juego, entre ellos imágenes, texturas, modelos, animaciones, definiciones de piezas, efectos, shaders, materiales, interfaces y tres scripts Python auxiliares.
+
+**Tratamiento:** no subir los ZIP ni sus activos internos al repositorio público, no reutilizar directamente sus modelos/texturas/iconos/animaciones/efectos y no traducir los scripts de forma literal. Solo se documentan conteos, hashes, categorías e ideas de diseño generales. Cualquier sistema futuro debe implementarse desde especificaciones y datos propios. La EULA de EA reserva derechos sobre los componentes y activos de Spore y restringe la copia, distribución, modificación y creación de obras derivadas; consultar la fuente legal en el informe antes de considerar cualquier uso.
+
+Informe completo: `docs/reportes/2026-12-17_inventario-y-riesgos_archivos-Spore-P1-P2.md`.
+Propuesta de arquitectura independiente: `docs/propuestas/2026-12-17_arquitectura-clean-room_editor-anatomia-animacion-efectos.md`.
+
+### Documentación técnica consultada (para entender formatos, no para obtener derechos de uso)
+
+- [SporeModder FX Wiki](https://github.com/Spore-Community/SporeModder-FX/wiki): formatos, definiciones de partes, materiales y efectos. Es documentación comunitaria no oficial.
+- [Property Lists (.prop)](https://github.com/Spore-Community/SporeModder-FX/wiki/Property-Lists-(.prop)).
+- [Creating Custom Part Rigblocks](https://github.com/Spore-Community/SporeModder-FX/wiki/Creating-Custom-Part-Rigblocks).
+- [Effects (.pfx)](https://github-wiki-see.page/m/Spore-Community/SporeModder-FX/wiki/Effects-(.pfx)).
+- [Godot 4.7 AnimationTree](https://docs.godotengine.org/en/4.7/tutorials/animation/animation_tree.html).
+- [Godot 4.7 3D particles](https://docs.godotengine.org/en/4.7/tutorials/3d/particles/index.html).
+- [Godot 4.7 MultiMesh performance](https://docs.godotengine.org/en/4.7/tutorials/performance/using_multimesh.html).
+
+## 11. Aclaración del PO: aprovechamiento activo de referencias P1/P2
+
+El PO precisa que estos archivos se entregaron para estudiar y aprovechar de forma sistemática sus ideas funcionales y técnicas en evolución, editor/modo creador, anatomía, modelos, animación, escenas, menús, HUD, botones, cinemáticas, texturas, efectos y etapas futuras. No se trata de prohibir su estudio ni de dejarlos como archivos intocables.
+
+El flujo será análisis por lotes → ficha de función → especificación propia → implementación/recurso original → revisión de originalidad y licencia → prueba → integración. Los recursos protegidos o sin procedencia clara no se copian ni se modifican cosméticamente para aparentar originalidad. El código se estudia por función; cualquier reimplementación será independiente, no traducción línea a línea.
+
+Protocolo: `docs/propuestas/2026-12-17_protocolo-uso-referencias-Spore-y-reconstruccion-original.md`.
+
+**Biblioteca de archivos llena:** las cargas de esta conversación pueden seguir analizándose aquí, pero el aviso de la biblioteca indica que no se guardarán allí como archivos persistentes nuevos. GitHub se usará para los manifiestos, hashes, inventarios, especificaciones, código y recursos originales que sí puedan almacenarse legítimamente. Los ZIP binarios originales de Spore permanecen fuera del repositorio público; el PO debe conservar su copia local si quiere mantener acceso a los originales.

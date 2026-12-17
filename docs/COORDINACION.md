@@ -2,6 +2,20 @@
 
 PO: David (decide). Colaboradores: Claude, ChatGPT. Ver rutinas de inicio y fin en `00_INICIO.md`.
 
+## Relevo más reciente — 2026-12-17 · ChatGPT · análisis de archivos Spore P1/P2 (PR #33)
+
+- **Solicitud del PO:** revisar dos ZIP grandes que contienen imágenes, datos, modelos, animaciones y scripts; identificar qué puede servir para Ecos del Cosmos y planificar versiones originales/mejoradas.
+- **Inventario:** P1 = 15.413 archivos / 1.094.948.714 bytes descomprimidos / SHA-256 `be069f45322bcf296c7b7631cc813dd0a9bda5eca3d15404d9cee90cc61651eb`. P2 = 34.581 archivos / 742.233.044 bytes / SHA-256 `4c53ca9a6a59f9be928b1ede86659a269888838b3ecd4592ea17a9308e987afa`.
+- **Riesgo de derechos:** los ZIP parecen contener un paquete de datos de Spore. La EULA de EA reserva los derechos sobre activos y componentes y limita copiar, modificar, distribuir y crear obras derivadas. El repositorio es público: **no subir los ZIP ni los recursos originales**. No editar imágenes para ocultar su procedencia ni portar directamente los scripts. Se registran solo metadatos, conteos, categorías, hashes y conceptos generales.
+- **Scripts identificados en P2:** `printWiki.py` (indexado de definiciones), `replace.py` (reemplazo textual en ficheros de propiedades) y `ConvertMuscle.py` (perfiles de curvas e interpolación). No se ejecutaron ni tradujeron; el concepto matemático general de perfiles curvos puede inspirar un generador anatómico independiente.
+- **PR #33:** https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/33 — borrador abierto, solo documentación. Seis archivos cambiados (dos documentos nuevos y cuatro actualizaciones). Sin integración.
+- **Rama:** `chatgpt/spore-archive-analysis-20261217`; base `chatgpt/revision-integral-pre-E010v2-20261217` en SHA `d2c60a3d1c83ac8efd504c48e51316be0e7ea6c9`.
+- **Respaldo verificado:** `backup/2026-12-17-before-spore-reference-docs`; idéntico a la base, 0 commits ahead/behind.
+- **Entregables:** inventario P1/P2, arquitectura independiente de editor/anatomía/animación/efectos, actualización de Ideas, Recursos externos y Tareas.
+- **Ideas registradas:** I-025 a I-028 (editor anatómico con restricciones, perfiles anatómicos por curvas, recetas de efectos, catálogo de descubrimientos). Son propuestas, no implementaciones ni nuevas decisiones del PO.
+- **Estado de ejecución:** no se extrajo ni subió ningún activo binario, no se ejecutó ni copió código de los scripts, no se generó imagen derivada, no se ejecutó Godot y no se modificó `juego/`.
+- **Coordinación:** Claude está preparando ORIGIN 001 E010 v2. ChatGPT continúa solo documentación/investigación; T-ARCH-01 y cualquier modificación de código/recursos esperan una declaración expresa del PO después de que Claude entregue E010 v2.
+
 
 ## Relevo más reciente — 2026-12-17 · ChatGPT · documentación previa a E010 v2 (PR #32)
 
@@ -235,3 +249,13 @@ Ejecutada por Claude el 2026-12-12 con `gh api` (REST) **antes** de la instrucci
 **Respondidas por el PO el 2026-12-12:** superficie de ChatGPT (Free, navegador, sin Codex); visibilidad (no cambiar; documentar pros y contras); nomenclatura (confirmada); C-04 y C-08 (ver `HISTORIA.md`); ramas, PR y etiquetas (aprobados); GitHub Projects y mensajería (no por ahora).
 **Respondidas el 2026-12-13:** prueba de escritura de ChatGPT autorizada (aislada, en su rama); se **conservan** el PR #1 (borrador), el Issue #2 y las 9 etiquetas, y se reutilizan; repositorio público sin cambios; división inicial del trabajo.
 **Siguen abiertas:** visibilidad definitiva (sin urgencia); fin de la revisión documental y autorización de integrar el PR #1; ver `RECURSOS_EXTERNOS.md §9`.
+
+## Aclaración ampliada del PO — archivos de referencia P1/P2 (2026-12-17)
+
+El PO precisa que ChatGPT debe aprovechar activamente los dos ZIP como material de investigación para mejorar el juego: evolución, editor/modo creador, modelos, anatomía, animación, escenas, botones, menús, HUD, cinemáticas, shaders, efectos y futuros sistemas. La instrucción no es «no mirar ni usar como referencia», sino analizar por lotes, entender qué función resuelve cada elemento y desarrollar soluciones distintas y propias.
+
+Proceso: inventario/ruta/hash → inspección local → descripción de función → investigación complementaria → brief independiente → recurso/código nuevo → pruebas → registro en GitHub. Para código sin licencia clara, no traducir línea por línea; documentar el comportamiento y reimplementar de forma independiente. Para imágenes/modelos/animaciones, no limitarse a recolorear o deformar activos de Spore; crear nuevas siluetas, composiciones, geometrías, materiales y animaciones desde briefs propios.
+
+**Almacenamiento:** el aviso de biblioteca llena significa que las nuevas cargas pueden seguir utilizándose en el chat, pero no se guardarán como elementos persistentes nuevos de la biblioteca. GitHub conservará inventarios, metadatos, hashes, briefs, propuestas y los recursos originales propios/permitidos. El repositorio es público; no subir los ZIP ni binarios de Spore sin licencia/permiso demostrado. Los archivos originales quedan bajo custodia local del PO. Un repo privado tampoco concede por sí solo derechos de uso.
+
+**Límite temporal:** Claude está preparando ORIGIN 001 E010 v2. ChatGPT continúa con investigación y documentación; no modifica `juego/` ni recursos del juego hasta que el PO declare expresamente su turno después de revisar E010 v2.
