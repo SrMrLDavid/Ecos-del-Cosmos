@@ -16,7 +16,7 @@ Los dos archivos parecen contener datos y recursos extraídos de un paquete del 
 
 No se encontró un archivo LICENSE, LICENCE, README, NOTICE ni un permiso de redistribución por nombre en el inventario. En P2 aparece un config.properties con isReadOnly=true, packPathType=SPORE y packageName=Spore_(Game_&_Graphics).package. La EULA de Spore para PC declara que EA reserva sus derechos sobre personajes, historias, imágenes, gráficos, animaciones, vídeo, música, texto y activos usados para crear y animar criaturas; además, restringe copiar, distribuir, modificar y crear obras derivadas de componentes del software. La EULA debe leerse junto con la legislación aplicable, y este informe no es asesoría jurídica. A efectos prácticos del repositorio público de Ecos del Cosmos, no se deben subir ni incorporar estos recursos sin una autorización o licencia independiente que lo permita.
 
-**Decisión de tratamiento:** estudiar las funciones generales, los patrones de organización y los algoritmos matemáticos comunes; diseñar sistemas propios desde cero. No copiar, portar línea por línea, traducir directamente, modificar para ocultar la procedencia ni distribuir los scripts, modelos, texturas, animaciones, shaders, iconos, interfaces o efectos incluidos en los ZIP.
+**Aclaración importante sobre la intención del PO:** los ZIP sí se entregaron para ser estudiados activamente y aportar ideas a sistemas propios de evolución, editor, anatomía, animación, interfaz, escenarios, efectos, menús y cinemáticas. El informe no pretende prohibir su análisis ni convertirlos en material intocable. La distinción es entre analizar su función y crear una solución independiente, frente a copiar, portar literalmente o redistribuir activos de procedencia EA/desconocida. Se debe revisar cada archivo y su licencia por separado cuando se plantee reutilizar código o recursos de terceros. El PO pide además que los sistemas e imágenes originales sean diferentes y específicos de Ecos del Cosmos; una simple alteración cosmética de una imagen protegida no garantiza originalidad legal.
 
 ## 2. Huellas verificadas de los archivos
 
@@ -115,13 +115,13 @@ Lectura: P2 es particularmente interesante como mapa de subsistemas: editor de c
 
 ## 5. Los tres scripts Python encontrados en P2
 
-El ZIP contiene tres scripts auxiliares Python, escritos con sintaxis antigua compatible con Python 2:
+El ZIP contiene tres scripts auxiliares Python, escritos con sintaxis antigua compatible con Python 2. No tienen cabecera de licencia/copyright identificable en el contenido examinado; la ausencia de esa cabecera no los convierte en dominio público. También aparecen dos archivos readme.trigger con notas técnicas de uso, no con concesiones de licencia:
 
 | Archivo | Tamaño | Función general observada | Decisión |
 |---|---:|---|---|
-| `CreatureEditorTemplates/printWiki.py` | 3,204 bytes | Recorre archivos de propiedades, extrae un campo de tipo y genera un índice textual para wiki | No portar literalmente; si hace falta, crear un indexador independiente para nuestros propios recursos |
-| `CreatureEditorTemplates/replace.py` | 1,050 bytes | Reemplaza cadenas en archivos de propiedades de un directorio | No usar sobre archivos ajenos ni portar directamente; diseñar migraciones de datos tipadas, con copia y validación |
-| `editor_muscles~/ConvertMuscle.py` | 4,552 bytes | Lee perfiles de curvas musculares, escala datos, interpola valores y genera definiciones de grupos | El concepto matemático de curvas y perfiles es útil; reimplementar de forma independiente con un esquema propio |
+| `CreatureEditorTemplates/printWiki.py` | 3,204 bytes | SHA-256 `82668451a870d2cefe7096361e192e024d59816530904aafc9acf8f014435463` | Recorre archivos de propiedades, extrae un campo de tipo y genera un índice textual para wiki | No portar literalmente; si hace falta, crear un indexador independiente para nuestros propios recursos |
+| `CreatureEditorTemplates/replace.py` | 1,050 bytes | SHA-256 `846f98e0abdd38e3a81a4345af2a64ecc75c994441ef4ee872875437822499a5` | Reemplaza cadenas en archivos de propiedades de un directorio | No usar sobre archivos ajenos ni portar directamente; diseñar migraciones de datos tipadas, con copia y validación |
+| `editor_muscles~/ConvertMuscle.py` | 4,552 bytes | SHA-256 `20beb97cf7dd3ba1740c2185420322312083e8dbe722e1d0573e063825260219` | Lee perfiles de curvas musculares, escala datos, interpola valores y genera definiciones de grupos | El concepto matemático de curvas y perfiles es útil; reimplementar de forma independiente con un esquema propio |
 
 ### 5.1 Posible utilidad de la idea matemática
 
