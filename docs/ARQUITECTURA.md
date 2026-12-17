@@ -89,3 +89,11 @@ Ver PLAN_MAESTRO.md y ESTUDIO_REPOSITORIOS.md. En esta entrada se adoptó la jer
 - **Recetas** en `datos/sonidos.json` (efectos, ambientes por hábitat, música). Los valores son un primer borrador **sin oír**: se afinan por el oído del PO.
 - **Generación**: los ambientes (bucles de 8-10 s, 11025 Hz, empalme sin costura) se generan en `WorkerThreadPool` (gana la última petición) y se guardan en caché; los efectos (22050 Hz) se pregeneran al arrancar. Cada tarea escribe en su propio contenedor: compartir un `Array` entre hilos corrompió la memoria al cerrar (detectado y corregido en esta entrada).
 - **Herramienta**: `pruebas/exportar_audio.gd` escribe WAV de todo para escucharlos fuera del juego.
+
+## Microbio sensorial (ORIGIN001-E010p)
+Ampliación pequeña autorizada por el PO (2026-12-16). `scripts/etapas/celula/microbios.gd` (puro) + `datos/microbios.json`.
+- 3–8 individuos por parche; posición y sensibilidad salen de la semilla de la partida. Autómata de 3 estados: DERIVA → SOBRESALTO (~0,4 s) → ALEJAMIENTO (~2 s) → DERIVA. Reaccionan una vez por pulso cuando el frente pasa por su posición (cada uno con su ancho de detección, algunos más sensibles que la célula).
+- No comen, no se reproducen, no atacan, no persiguen. Su estado NO se guarda. Sin firma sonora propia (primero se define la identidad sonora general).
+- Ciencia: mecanosensibilidad microbiana [R]; localizar el origen de la onda y alejarse de él deliberadamente es una simplificación jugable [X], no biología demostrada.
+- Dibujo: un MultiMesh (1 llamada de dibujo). Coste: ~10 µs por paso en el PC de pruebas (software, sin medir en el Moto g54).
+- Prueba: `pruebas/prueba_microbios.gd` (determinismo, 3..8, solo reaccionan al frente, permanecen en el parche, alejamiento extremo a extremo, sin estado guardado).
