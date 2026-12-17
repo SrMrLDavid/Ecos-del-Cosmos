@@ -95,7 +95,7 @@ func paso(dt: float, mov: Vector3) -> void:
 	else: membrana = minf(100.0, membrana + 6.0 * dt)
 	if membrana <= 0.0: _romper()
 	_pulso(dt)
-	microbios.paso(dt, pos, origen_pulso, radio_pulso, VEL_PULSO, pulsos_emitidos_total)
+	microbios.paso(dt, pos, origen_pulso, radio_pulso, pulsos_emitidos_total)
 	if fase == "quimica" and completa(): fase = "lista"
 	if fase == "dividida" and pulsos_sentidos >= PULSOS_META: fase = "completo"
 

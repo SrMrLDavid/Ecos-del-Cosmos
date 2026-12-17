@@ -33,12 +33,42 @@ func _direccion() -> Vector3:
 
 func cantidad() -> int: return lista.size()
 
-## `pos_celula`: referencia del parche periódico (las posiciones se interpretan en la imagen más cercana a la célula).
-## `pulso_id`: contador de pulsos emitidos; `radio_pulso < 0` = no hay pulso activo.
-func paso(dt: float, pos_celula: Vector3, origen_pulso: Vector3, radio_pulso: float, velocidad_pulso: float, pulso_id: int) -> void:
+## Paso de simulación. `pos_celula`: referencia del parche periódico (cada microbio se interpreta en la imagen más cercana a la célula).
+## `radio_pulso < 0` = no hay pulso activo; `pulso_id` identifica cada pulso (se reacciona una vez por pulso).
+## Garantías (E010 v2): (1) la deriva y los cambios de rumbo avanzan con PASO FIJO (`paso_fijo`), así que el movimiento propio
+## no depende de la tasa de cuadros; (2) el cruce del frente se detecta por INTERVALO BARRIDO (radio anterior → nuevo), así que un
+## cuadro largo no se salta la banda de detección. Lo que sí depende de la partida es la posición de la célula y el origen del pulso.
+## La deriva es agitación local en el agua que se mueve con la corriente (igual que las moléculas): la corriente desplaza el mapa
+## `macro`, no el parche local, por eso no se suma aquí.
+var _acum := 0.0
+var _radio_prev := -1.0
+var _pulso_prev := -1
+
+func paso(dt: float, pos_celula: Vector3, origen_pulso: Vector3, radio_pulso: float, pulso_id: int) -> void:
+	_detectar(pos_celula, origen_pulso, radio_pulso, pulso_id)
+	var h: float = float(p["paso_fijo"])
+	_acum = minf(_acum + dt, h * 8.0)          # tope: tras una pausa larga no se simula una ráfaga enorme
+	while _acum >= h:
+		_acum -= h
+		_avanzar(h)
+
+func _detectar(pos_celula: Vector3, origen_pulso: Vector3, radio_pulso: float, pulso_id: int) -> void:
+	if radio_pulso < 0.0:
+		_radio_prev = -1.0; return
+	var r0 := radio_pulso if (pulso_id != _pulso_prev or _radio_prev < 0.0) else _radio_prev
+	_pulso_prev = pulso_id; _radio_prev = radio_pulso
+	var lo := minf(r0, radio_pulso); var hi := maxf(r0, radio_pulso)
 	for m in lista:
-		var rel := MundoMicro.delta(m["pos"], pos_celula)
-		var absoluta: Vector3 = pos_celula + rel
+		if m["estado"] != DERIVA or m["ultimo_pulso"] == pulso_id: continue
+		var absoluta: Vector3 = pos_celula + MundoMicro.delta(m["pos"], pos_celula)
+		var d := absoluta.distance_to(origen_pulso)
+		if d >= lo - float(m["ancho"]) and d <= hi + float(m["ancho"]):
+			m["ultimo_pulso"] = pulso_id; m["estado"] = SOBRESALTO; m["t"] = 0.0; reacciones += 1
+			var lejos := absoluta - origen_pulso
+			m["dir"] = lejos.normalized() if lejos.length() > 0.001 else _direccion()   # [X] simplificación jugable
+
+func _avanzar(dt: float) -> void:
+	for m in lista:
 		m["t"] += dt
 		match m["estado"]:
 			DERIVA:
@@ -48,11 +78,6 @@ func paso(dt: float, pos_celula: Vector3, origen_pulso: Vector3, radio_pulso: fl
 					m["dir"] = _direccion()
 				var v: float = lerpf(float(p["vel_deriva_min"]), float(p["vel_deriva_max"]), 0.5 + 0.5 * sin(m["t"] * 0.7))
 				m["vel"] = (m["vel"] as Vector3).lerp((m["dir"] as Vector3) * v, clampf(dt * 1.5, 0.0, 1.0))
-				if radio_pulso >= 0.0 and m["ultimo_pulso"] != pulso_id:
-					if absf(radio_pulso - absoluta.distance_to(origen_pulso)) < float(m["ancho"]):
-						m["ultimo_pulso"] = pulso_id; m["estado"] = SOBRESALTO; m["t"] = 0.0; reacciones += 1
-						var lejos := absoluta - origen_pulso
-						m["dir"] = lejos.normalized() if lejos.length() > 0.001 else _direccion()   # [X] simplificación jugable
 			SOBRESALTO:
 				m["vel"] = (m["vel"] as Vector3) * exp(-dt * 6.0)
 				if m["t"] >= float(p["t_sobresalto"]): m["estado"] = ALEJAMIENTO; m["t"] = 0.0

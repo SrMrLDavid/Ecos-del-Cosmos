@@ -119,7 +119,7 @@ func _crear_moleculas() -> void:
 
 func _crear_microbios() -> void:
 	var sm := SphereMesh.new(); var r := float(sim.microbios.p["radio_visual"]); sm.radius = r; sm.height = r * 2.0; sm.radial_segments = 10; sm.rings = 5
-	var mat := StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true; mat.emission_enabled = true; mat.emission = Color(0.55, 0.85, 0.7); mat.emission_energy_multiplier = 0.9; mat.albedo_color = Color(0.55, 0.85, 0.7)
+	var mat := StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true; mat.emission_enabled = true; mat.emission = Color(0.3, 0.85, 0.6); mat.emission_energy_multiplier = 0.7; mat.albedo_color = Color(0.35, 0.8, 0.6)
 	sm.material = mat
 	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = sm; mm.instance_count = sim.microbios.cantidad()
 	micro_mm = MultiMeshInstance3D.new(); micro_mm.multimesh = mm; add_child(micro_mm)
@@ -130,7 +130,7 @@ func _actualizar_microbios() -> void:
 		var e := sim.microbios.excitacion(i)
 		var esc := 1.0 - 0.35 * e                       # se contrae al sobresaltarse
 		mm.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * esc), sim.microbios.posicion_visual(i, sim.pos)))
-		mm.set_instance_color(i, Color(0.6 + 0.4 * e, 0.9, 0.75 + 0.25 * e, 1.0))
+		mm.set_instance_color(i, Color(0.7 + 0.3 * e, 0.9 + 0.1 * e, 0.8 + 0.2 * e, 1.0))
 
 # ------------------------------------------------------------------ interfaz
 func _crear_ui() -> void:
