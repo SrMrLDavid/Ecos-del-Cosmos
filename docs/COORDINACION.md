@@ -23,6 +23,14 @@ PO: David (decide). Colaboradores: Claude, ChatGPT. Ver rutinas de inicio y fin 
 - **Secuencia obligatoria indicada por el PO:** ChatGPT completa documentación → el PO indica a Claude preparar ORIGIN 001 E010 v2 basándose en ella → después de esa entrega, el PO declara expresamente el turno de código de ChatGPT. ChatGPT no modifica código/recursos antes de ese turno.
 
 
+## Relevo más reciente — 2026-12-17 · Claude · preparación de E010 v2 (sin implementar el PR #32)
+
+- **Leído:** los cinco documentos de ChatGPT del PR #32, DECISIONES, COORDINACION y TAREAS, y su comentario en el PR #31.
+- **Corregido en el PR #31 (commit 568b9a2):** paso fijo, intervalo barrido, pruebas de borde y cuadro grande, legibilidad, parámetro sin uso. Aclaración: la corriente mueve `macro`, no el parche; se corrige el texto de la propuesta, no el código. Pruebas del PC sin pantalla en 0 fallos; **sin Moto g54, PC real ni validación del PO**. La caché de clases ya se regeneró.
+- **Documento nuevo:** `propuestas/2026-12-17_E010_v2_preparacion_y_clasificacion.md` (decidido / necesita revisión / requiere decisión del PO).
+- **No se hizo:** no se integró ningún PR; no se implementó R0–R6, guion, audio nuevo ni dirección artística; no se tocó `main`; ChatGPT sigue sin turno de código.
+- **Pendiente del PO:** alcance de E010 v2, qué hacer con el bucle actual, R3, duración del guion y «Algo llama».
+
 ## Qué puede y qué no puede cada IA (verificado el 2026-12-12)
 **Claude (este entorno).** Lee y escribe el repositorio, ejecuta Godot sin pantalla (`--headless`) y las suites, hace commits y sube ramas a `origin`. Por la API REST de GitHub (`gh api`) **leyó** correctamente el repo, ramas, issues, PRs y etiquetas. **No puede**: subir etiquetas Git (el proxy corta la conexión), usar GraphQL (`gh issue list` falla con 403), ni oír audio ni probar en el Moto g54. Crear Issues, PR en borrador y etiquetas por REST **funcionó** (ver «Resultado de la prueba de escritura»).
 **ChatGPT** (informado por el PO el 2026-12-12; yo no puedo verificarlo desde aquí). El PO usa **ChatGPT Free desde el navegador, en un chat normal**; no usa Codex ni un entorno de Codex.
