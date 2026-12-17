@@ -3,6 +3,8 @@
 **Fecha:** 2026-12-17 · **Autor:** Claude · **Estado:** propuesta para revisión del PO. **No implementa nada nuevo del PR #32.**
 Base leída: los cinco documentos de ChatGPT del PR #32 (revisión E010p/protocélula/hábitats/herencia, R0–R6 v2, guion E008 v2, dirección sonora, dirección artística) y las actualizaciones de DECISIONES, COORDINACION y TAREAS; más el comentario de ChatGPT en el PR #31.
 
+> **Aclaración del PO (17-dic, 16:18):** E010 v2 es la **corrección** de lo hecho como E010 (la ampliación acotada del microbio), no el alcance completo de «Mundo celular». Por tanto E010 v2 = lo del §1 (ya hecho en el PR #31). «Mundo celular» completo de `ORIGIN_001.md`, E008 y E009 siguen sin implementar y se programan aparte.
+
 ## 1. Lo que ya corregí (hallazgos de ChatGPT sobre E010p, PR #31)
 Son errores o huecos de mi propio trabajo, dentro de lo que el PO ya autorizó. Detalle y pruebas en el comentario del PR #31.
 | Hallazgo | Resultado |
@@ -28,13 +30,13 @@ Mutaciones que hacen fallar la prueba: sin barrido, sin tope de pasos, sin paso 
 - **R0–R6 v2.** Coherente con lo que dijiste el 16-dic. Desde la arquitectura, solo hay que cuidar tres cosas: separar rasgos heredables de puntos de evolución del jugador (R3), que la dormancia sea estado vivo del linaje y no «resurrección» (R4), y que un linaje nuevo conserve semilla y mundo (R5). Los porcentajes quedan como parámetros de prueba en `datos/`. Mi opinión técnica sobre R3: una **reserva compartida del linaje** es más simple y más honesta con «el ADN del juego es una abstracción» que transferir reserva a un descendiente concreto. Es solo mi opinión; decides tú.
 - **Dirección sonora.** El diagnóstico (diferenciar timbre, ritmo, espacio y función, no solo volumen) coincide con mi análisis numérico (§4). No se implementa ningún sonido nuevo hasta que apruebes la dirección.
 - **Dirección artística artesanal.** Es un estudio, no un estilo aprobado. No toca E010. Conviene un prototipo visual aislado y medido antes de comprometer nada.
-- **Guion E008 v2.** Dos puntos para tu criterio: (1) la tabla de ChatGPT llega a unos 55 s y pediste ~45 s sin estirar; (2) la frase «Algo llama» es nueva y no la habías aprobado (solo «Escucha.»). Además, conectar la cinemática con el hábitat real es trabajo de E008, no de E010.
+- **Guion E008 v2.** Dos puntos para tu criterio: (1) la tabla de ChatGPT llega a unos 55 s y pediste ~45 s sin estirar; (2) «Algo llama» ya estaba en mi v1 (corrijo un error mío: lo había presentado como frase nueva de ChatGPT); tú solo confirmaste «Escucha.» de forma expresa. Además, conectar la cinemática con el hábitat real es trabajo de E008, no de E010.
 
 **C. Requiere decisión adicional tuya**
 1. **Alcance de E010 v2.** `ORIGIN_001.md` define E010 como «Mundo celular»: los 5 hábitats con su mecánica propia, vector de estreses (térmico, osmótico, UV, desecación), fuentes de energía, microhábitats, parámetros desde el `Sitio`, N organismos y presupuesto visual. Hoy `habitats.json` tiene fuente, peligro, riqueza, remolino, marea, fondo/techo y frío; los estreses y las fuentes de energía como sistema **no los he verificado archivo por archivo** y los auditaré al empezar. ¿E010 v2 es ese alcance completo, o solo una parte?
 2. **Bucle actual** (recoger moléculas → llenar contadores → dividir → comprar partes). Dijiste que sigue siendo un problema principal. ¿Se rediseña **antes** de E010 v2, dentro de E011 o en una entrada propia? Hasta decidirlo no añado sistemas encima.
 3. **R3:** reserva compartida del linaje, transferencia al descendiente u otra solución.
-4. **Guion E008:** duración final y si «Algo llama» entra.
+4. **Guion E008:** el 17-dic indicaste que Claude y ChatGPT deben encontrar un punto medio; ver `2026-12-17_E008_guion_v3_punto_medio.md`.
 5. **Turno de ChatGPT:** como indicaste, lo decides tras revisar E010 v2.
 
 ## 3. Orden propuesto (nada empieza sin tu visto bueno)
