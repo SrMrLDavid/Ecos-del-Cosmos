@@ -1,0 +1,18 @@
+{
+ "_nota": "Microbio sensorial (ampliación pequeña autorizada por el PO el 2026-12-16). Autómata de 3 estados, sin alimentarse, reproducirse ni atacar. La respuesta a la dirección del pulso es una SIMPLIFICACIÓN JUGABLE [X]: la mecanosensibilidad microbiana está respaldada [R], pero identificar de dónde viene la onda y alejarse deliberadamente de su origen no está demostrado como comportamiento biológico. Valores provisionales, sin probar en el teléfono.",
+ "microbios": {
+  "paso_fijo": 0.033333,
+ "n_min": 3,
+  "n_max": 8,
+  "ancho_min": 3.0,
+  "ancho_max": 12.0,
+  "t_sobresalto": 0.4,
+  "t_alejamiento": 2.0,
+  "vel_deriva_min": 0.6,
+  "vel_deriva_max": 1.6,
+  "vel_alejamiento": 5.0,
+  "t_cambio_rumbo_min": 1.5,
+  "t_cambio_rumbo_max": 3.5,
+  "radio_visual": 1.0
+ }
+}

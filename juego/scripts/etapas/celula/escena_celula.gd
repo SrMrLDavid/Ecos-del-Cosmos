@@ -23,6 +23,7 @@ var l_dieta: Label
 var hecho_cap := {}
 var t := 0.0
 var direccion_nado := Vector3(0, 0, -1)
+var micro_mm: MultiMeshInstance3D   # microbios sensoriales (1 llamada de dibujo)
 var multi: Array = []         # MultiMeshInstance3D por tipo de molécula
 var onda: MeshInstance3D
 var decorado: DecoradoMicro
@@ -72,6 +73,7 @@ func _ready() -> void:
 	if int(Calidad.perfil_actual().get("msaa", 0)) >= 2: get_viewport().msaa_3d = Viewport.MSAA_2X
 	_crear_mundo()
 	_crear_moleculas()
+	_crear_microbios()
 	criatura = Criatura.new(); add_child(criatura); criatura.aplicar(genoma)
 	camara = Camera3D.new(); camara.far = 1200.0; camara.fov = 70.0; camara.near = 0.05; add_child(camara)
 	_crear_ui()
@@ -114,6 +116,21 @@ func _crear_moleculas() -> void:
 		var mat := StandardMaterial3D.new(); mat.albedo_color = COL_MOL[k]; mat.emission_enabled = true; mat.emission = COL_MOL[k]; mat.emission_energy_multiplier = 1.1; mat.roughness = 0.4
 		(mallas[k] as Mesh).material = mat
 		var mi := MultiMeshInstance3D.new(); mi.multimesh = mm; add_child(mi); multi.append(mi)
+
+func _crear_microbios() -> void:
+	var sm := SphereMesh.new(); var r := float(sim.microbios.p["radio_visual"]); sm.radius = r; sm.height = r * 2.0; sm.radial_segments = 10; sm.rings = 5
+	var mat := StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true; mat.emission_enabled = true; mat.emission = Color(0.3, 0.85, 0.6); mat.emission_energy_multiplier = 0.7; mat.albedo_color = Color(0.35, 0.8, 0.6)
+	sm.material = mat
+	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = sm; mm.instance_count = sim.microbios.cantidad()
+	micro_mm = MultiMeshInstance3D.new(); micro_mm.multimesh = mm; add_child(micro_mm)
+
+func _actualizar_microbios() -> void:
+	var mm := micro_mm.multimesh
+	for i in sim.microbios.cantidad():
+		var e := sim.microbios.excitacion(i)
+		var esc := 1.0 - 0.35 * e                       # se contrae al sobresaltarse
+		mm.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * esc), sim.microbios.posicion_visual(i, sim.pos)))
+		mm.set_instance_color(i, Color(0.7 + 0.3 * e, 0.9 + 0.1 * e, 0.8 + 0.2 * e, 1.0))
 
 # ------------------------------------------------------------------ interfaz
 func _crear_ui() -> void:
@@ -314,6 +331,7 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 		var b := Basis.from_euler(Vector3(t * 0.7 + j, t * 0.5 + j * 2.0, 0.0))
 		if not sim.activa(i): b = b.scaled(Vector3.ZERO)
 		mm.set_instance_transform(j, Transform3D(b, sim.molecula_visual(i)))
+	_actualizar_microbios()
 	# cámara en tercera persona con suavizado
 	var objetivo := sim.pos + base.z * dist_cam + Vector3(0, 0.45, 0)
 	camara.global_position = camara.global_position.lerp(objetivo, clampf(delta * 6.0, 0.0, 1.0))
