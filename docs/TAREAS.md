@@ -120,3 +120,15 @@ Pruebas en el Moto g54 (rendimiento, cierres, botón atrás), **escuchar el audi
 **Restricciones:** los ZIP originales no se suben a GitHub. No se portan líneas de los tres scripts Python ni datos .mcl; se reescriben herramientas independientes solo desde requisitos propios y algoritmos matemáticos generales. No se modifican imágenes del juego de referencia para disimular su origen. Los nuevos recursos deben ser originales o tener licencia comprobada.
 
 **Secuencia de trabajo:** Claude está preparando ORIGIN 001 E010 v2. ChatGPT continúa solo con investigación y documentación mientras Claude trabaja. La implementación de T-ARCH-01 y otros cambios en `juego/` solo puede empezar después de que el PO entregue el turno de código a ChatGPT.
+
+## Directriz ampliada del PO sobre referencias P1/P2 (2026-12-17)
+
+| Id | Tarea | Responsable | Estado |
+|---|---|---|---|
+| R-25 | Analizar por lotes las familias de imágenes, botones, escenas, modelos, animaciones, shaders, efectos, scripts y UI de P1/P2; registrar función y utilidad para Ecos del Cosmos | ChatGPT | En curso; el inventario inicial está en PR #33, falta análisis temático por lotes |
+| R-26 | Crear briefs y diseños originales para evolución, editor, anatomía, menús, escenas, cinemáticas y sistemas futuros a partir de especificaciones independientes | ChatGPT propone; PO decide | En curso documental; sin recursos generados ni código implementado |
+| R-27 | Auditar individualmente la procedencia/licencia de scripts o recursos de terceros dentro de los ZIP cuando se proponga su reutilización | ChatGPT | Parcial: los tres scripts Python no tienen cabecera de licencia identificable; revisión más profunda pendiente |
+
+**Directriz del PO:** aprovechar activamente el contenido como material de estudio, no dejarlo intacto. El proceso debe culminar en sistemas y recursos diferentes y propios. No basta con recolorear, deformar o cambiar proporciones de un asset protegido. Los ZIP originales no se guardan en el repo público; sí se guardan manifests, hashes, análisis, especificaciones y los recursos nuevos con procedencia/licencia clara.
+
+**Cadencia:** no se afirma que todos los 49.994 recursos estén ya revisados. El análisis se realiza por lotes y se prioriza lo que ayuda a las carencias actuales, sin detener el trabajo oficial de Claude en E010 v2.
