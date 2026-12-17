@@ -2,6 +2,20 @@
 
 PO: David (decide). Colaboradores: Claude, ChatGPT. Ver rutinas de inicio y fin en `00_INICIO.md`.
 
+## Relevo más reciente — 2026-12-17 · ChatGPT · análisis de archivos Spore P1/P2 (PR #33)
+
+- **Solicitud del PO:** revisar dos ZIP grandes que contienen imágenes, datos, modelos, animaciones y scripts; identificar qué puede servir para Ecos del Cosmos y planificar versiones originales/mejoradas.
+- **Inventario:** P1 = 15.413 archivos / 1.094.948.714 bytes descomprimidos / SHA-256 `be069f45322bcf296c7b7631cc813dd0a9bda5eca3d15404d9cee90cc61651eb`. P2 = 34.581 archivos / 742.233.044 bytes / SHA-256 `4c53ca9a6a59f9be928b1ede86659a269888838b3ecd4592ea17a9308e987afa`.
+- **Riesgo de derechos:** los ZIP parecen contener un paquete de datos de Spore. La EULA de EA reserva los derechos sobre activos y componentes y limita copiar, modificar, distribuir y crear obras derivadas. El repositorio es público: **no subir los ZIP ni los recursos originales**. No editar imágenes para ocultar su procedencia ni portar directamente los scripts. Se registran solo metadatos, conteos, categorías, hashes y conceptos generales.
+- **Scripts identificados en P2:** `printWiki.py` (indexado de definiciones), `replace.py` (reemplazo textual en ficheros de propiedades) y `ConvertMuscle.py` (perfiles de curvas e interpolación). No se ejecutaron ni tradujeron; el concepto matemático general de perfiles curvos puede inspirar un generador anatómico independiente.
+- **PR #33:** pendiente crear en esta rama tras completar las actualizaciones documentales. El contenido es solo documentación.
+- **Rama:** `chatgpt/spore-archive-analysis-20261217`; base `chatgpt/revision-integral-pre-E010v2-20261217` en SHA `d2c60a3d1c83ac8efd504c48e51316be0e7ea6c9`.
+- **Respaldo verificado:** `backup/2026-12-17-before-spore-reference-docs`; idéntico a la base, 0 commits ahead/behind.
+- **Entregables:** inventario P1/P2, arquitectura independiente de editor/anatomía/animación/efectos, actualización de Ideas, Recursos externos y Tareas.
+- **Ideas registradas:** I-025 a I-028 (editor anatómico con restricciones, perfiles anatómicos por curvas, recetas de efectos, catálogo de descubrimientos). Son propuestas, no implementaciones ni nuevas decisiones del PO.
+- **Estado de ejecución:** no se extrajo ni subió ningún activo binario, no se ejecutó ni copió código de los scripts, no se generó imagen derivada, no se ejecutó Godot y no se modificó `juego/`.
+- **Coordinación:** Claude está preparando ORIGIN 001 E010 v2. ChatGPT continúa solo documentación/investigación; T-ARCH-01 y cualquier modificación de código/recursos esperan una declaración expresa del PO después de que Claude entregue E010 v2.
+
 
 ## Relevo más reciente — 2026-12-17 · ChatGPT · documentación previa a E010 v2 (PR #32)
 
