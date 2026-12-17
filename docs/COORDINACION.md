@@ -249,3 +249,13 @@ Ejecutada por Claude el 2026-12-12 con `gh api` (REST) **antes** de la instrucci
 **Respondidas por el PO el 2026-12-12:** superficie de ChatGPT (Free, navegador, sin Codex); visibilidad (no cambiar; documentar pros y contras); nomenclatura (confirmada); C-04 y C-08 (ver `HISTORIA.md`); ramas, PR y etiquetas (aprobados); GitHub Projects y mensajería (no por ahora).
 **Respondidas el 2026-12-13:** prueba de escritura de ChatGPT autorizada (aislada, en su rama); se **conservan** el PR #1 (borrador), el Issue #2 y las 9 etiquetas, y se reutilizan; repositorio público sin cambios; división inicial del trabajo.
 **Siguen abiertas:** visibilidad definitiva (sin urgencia); fin de la revisión documental y autorización de integrar el PR #1; ver `RECURSOS_EXTERNOS.md §9`.
+
+## Aclaración ampliada del PO — archivos de referencia P1/P2 (2026-12-17)
+
+El PO precisa que ChatGPT debe aprovechar activamente los dos ZIP como material de investigación para mejorar el juego: evolución, editor/modo creador, modelos, anatomía, animación, escenas, botones, menús, HUD, cinemáticas, shaders, efectos y futuros sistemas. La instrucción no es «no mirar ni usar como referencia», sino analizar por lotes, entender qué función resuelve cada elemento y desarrollar soluciones distintas y propias.
+
+Proceso: inventario/ruta/hash → inspección local → descripción de función → investigación complementaria → brief independiente → recurso/código nuevo → pruebas → registro en GitHub. Para código sin licencia clara, no traducir línea por línea; documentar el comportamiento y reimplementar de forma independiente. Para imágenes/modelos/animaciones, no limitarse a recolorear o deformar activos de Spore; crear nuevas siluetas, composiciones, geometrías, materiales y animaciones desde briefs propios.
+
+**Almacenamiento:** el aviso de biblioteca llena significa que las nuevas cargas pueden seguir utilizándose en el chat, pero no se guardarán como elementos persistentes nuevos de la biblioteca. GitHub conservará inventarios, metadatos, hashes, briefs, propuestas y los recursos originales propios/permitidos. El repositorio es público; no subir los ZIP ni binarios de Spore sin licencia/permiso demostrado. Los archivos originales quedan bajo custodia local del PO. Un repo privado tampoco concede por sí solo derechos de uso.
+
+**Límite temporal:** Claude está preparando ORIGIN 001 E010 v2. ChatGPT continúa con investigación y documentación; no modifica `juego/` ni recursos del juego hasta que el PO declare expresamente su turno después de revisar E010 v2.
