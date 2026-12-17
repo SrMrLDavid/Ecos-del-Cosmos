@@ -252,7 +252,7 @@ La inspección permite documentar que hay sistemas separados de iconografía y p
 
 Ninguna fase posterior se ejecuta automáticamente por el hecho de estar documentada.
 
-## 9. Requisitos de originalidad para los futuros recursos
+## 10. Requisitos de originalidad para los futuros recursos
 
 No se debe «modificar un activo de Spore para que parezca distinto». Cambiar colores, texturas, proporciones o detalles no elimina por sí mismo la procedencia ni autoriza su uso.
 
@@ -264,7 +264,7 @@ Para crear recursos originales:
 5. Registrar autoría, fuente, licencia, fecha y transformaciones.
 6. Comprobar que no sea una reproducción reconocible de un modelo, icono, criatura o interfaz de Spore.
 
-## 10. Licencias y referencias consultadas
+## 11. Licencias y referencias consultadas
 
 ### Fuente legal principal
 - **Electronic Arts, Spore PC End User License Agreement.** https://media.contentapi.ea.com/content/dam/eacom/en-us/eula/spore-end-user-license-agreement-pc.pdf. Las cláusulas de restricciones y propiedad intelectual reservan los derechos sobre los componentes y activos del juego y limitan su copia, distribución, modificación y obras derivadas. Se consultó para decidir el tratamiento prudente de los ZIP. No sustituye asesoría legal ni un análisis de la legislación colombiana o de la jurisdicción aplicable.
@@ -288,7 +288,7 @@ La documentación comunitaria es útil para interpretar formatos, pero no conced
 
 Estas referencias proporcionan opciones nativas para animación, instanciación y efectos; no se ha afirmado que ninguna técnica esté ya validada en el PC del PO o Moto G54.
 
-## 11. Consultas de investigación registradas
+## 12. Consultas de investigación registradas
 
 Consultas realizadas el 2026-12-17:
 1. `Electronic Arts Spore end user license agreement redistribution game assets copyright proprietary assets`
@@ -297,7 +297,7 @@ Consultas realizadas el 2026-12-17:
 4. `site:docs.godotengine.org/en/4.7 tutorials animation animation_tree Skeleton3D animation player glTF import`
 5. `site:docs.godotengine.org/en/4.7 MultiMeshInstance3D instancing 3D performance`
 
-## 12. Limitaciones
+## 13. Limitaciones
 
 - Se inventariaron los ZIP sin distribuir sus contenidos.
 - No se extrajeron modelos, texturas, animaciones, efectos ni shaders para incorporarlos a Ecos del Cosmos.
