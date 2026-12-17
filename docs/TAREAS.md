@@ -105,3 +105,18 @@ Pruebas en el Moto g54 (rendimiento, cierres, botón atrás), **escuchar el audi
 
 **Regla de secuencia del PO:** completar documentación → PO indica a Claude preparar E010 v2 con esa documentación → tras entregar/revisar E010 v2, el PO declara expresamente el turno de código de ChatGPT. No modificar `juego/` antes de esa declaración.
 
+
+## Referencias Spore P1/P2 — inventario y adaptación independiente (2026-12-17)
+
+| Id | Tarea | Responsable | Estado |
+|---|---|---|---|
+| R-23 | Inventariar los ZIP P1/P2, hashes, categorías, licencias/riesgos, scripts auxiliares y posibles líneas de investigación | ChatGPT | **Entregado en PR #33**; no se copian activos |
+| R-24 | Diseñar una arquitectura propia para editor modular, anatomía procedural, animación, efectos y catálogo visual | ChatGPT propone; Claude/PO revisan | **Propuesta entregada en PR #33**; pendiente revisión |
+| T-ARCH-01 | Prototipo de un generador anatómico original basado en curvas y perfiles propios | ChatGPT solo tras turno expreso; Claude revisa/prueba | **Bloqueado hasta que el PO declare el turno de código de ChatGPT** |
+| T-ARCH-02 | Diseño de piezas/organismos originales a partir de briefs funcionales y biológicos, sin editar activos de Spore | ChatGPT propone; PO aprueba | En backlog; no se han generado recursos |
+| T-ARCH-03 | Diseñar recetas propias de efectos, animaciones y UI data-driven para Godot | ChatGPT documenta; Claude implementa cuando corresponda | Propuesta inicial en PR #33 |
+| T-ARCH-04 | Evaluar integración de modelos originales en GLB/glTF, materiales y animaciones con límites para Compatibility/Moto G54 | ChatGPT investiga; Claude prueba; PO mide en dispositivos | Pendiente |
+
+**Restricciones:** los ZIP originales no se suben a GitHub. No se portan líneas de los tres scripts Python ni datos .mcl; se reescriben herramientas independientes solo desde requisitos propios y algoritmos matemáticos generales. No se modifican imágenes del juego de referencia para disimular su origen. Los nuevos recursos deben ser originales o tener licencia comprobada.
+
+**Secuencia de trabajo:** Claude está preparando ORIGIN 001 E010 v2. ChatGPT continúa solo con investigación y documentación mientras Claude trabaja. La implementación de T-ARCH-01 y otros cambios en `juego/` solo puede empezar después de que el PO entregue el turno de código a ChatGPT.
