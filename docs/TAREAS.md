@@ -1,6 +1,6 @@
 # Tareas, problemas y riesgos (F)
 
-Actualizado: 2026-12-12. Prioridad: P0 bloquea / P1 siguiente / P2 después. **«Dueño sugerido» es una propuesta; nada está asignado hasta que el PO lo revise** (ver `COORDINACION.md → Propuesta inicial de reparto`).
+Actualizado: 2026-12-17. Prioridad: P0 bloquea / P1 siguiente / P2 después. **«Dueño sugerido» es una propuesta; nada está asignado hasta que el PO lo revise** (ver `COORDINACION.md → Propuesta inicial de reparto`).
 
 ## Plan ya aprobado: ORIGIN 001 (detalle y criterios en `ORIGIN_001.md`)
 | Id | Tarea | Prio | Depende de | Riesgo principal | Dueño sugerido |
@@ -85,3 +85,23 @@ Pruebas en el Moto g54 (rendimiento, cierres, botón atrás), **escuchar el audi
 | T-DEC-05 | Actualizar `DISENO_PROTOCELULA.md`: «te sigue»→cohesión débil; catálogo de partes sin flagelo/cilios/boca iniciales; luz: percibir ≠ nutrirse | Propuesto; no hecho |
 | T-DEC-06 | PO escucha muestras a nivel real y califica | Pendiente del PO |
 | T-DEC-07 | Gotas atmosféricas: fijar etiquetas físico/hipótesis/ficción en una sola tabla (ChatGPT) | Pendiente |
+
+
+## Preparación documental previa a ORIGIN 001 E010 v2 (2026-12-17)
+
+| Id | Tarea | Responsable | Estado |
+|---|---|---|---|
+| T-DEC-01 | Revisión científica/técnica de E010p, protocélula estilizada, herencia, linaje y cinco hábitats | ChatGPT | **Entregada en PR #32**; revisión de Claude y PO pendiente |
+| T-DEC-02 | Revisar reglas R0–R6 de muerte, descendencia, recurso ADN, dormancia y extinción | ChatGPT propone; PO decide; Claude revisa arquitectura | **Versión 2 propuesta en PR #32**; aprobación pendiente |
+| T-DEC-03 | Preparar guion E008 v2 con misterio del Eco y continuidad al control | ChatGPT propone; PO decide | **Propuesta en PR #32**; aprobación pendiente |
+| T-DEC-04 | Microbio sensorial acotado | Claude implementa tras autorización del PO; ChatGPT revisa | **Implementado en PR #31 borrador** según Claude; pendiente regenerar caché/importación y repetir pruebas; no Moto G54 ni validación manual |
+| T-DEC-05 | Armonizar `DISENO_PROTOCELULA.md` con la decisión del PO: mecanismos complejos aparecen por evolución; percibir luz ≠ fototrofia | Claude tras revisión documental; PO valida | Hallazgos documentados en PR #32; cambios al archivo de diseño pendientes |
+| T-DEC-06 | Escuchar y aprobar audio Build #8 | PO | Pendiente; el PO pide además mayor variedad sonora |
+| T-DEC-07 | Unificar clasificación físico/hipótesis/extrapolación/ficción de gotas y hábitats | ChatGPT documenta; Claude armoniza archivos; PO valida | Clasificación propuesta en PR #32; armonización pendiente |
+| T-DEC-08 | Definir una paleta sonora original por hábitat/función y reglas de procedencia | ChatGPT propone; Claude/audio implementa; PO escucha | Propuesta en PR #32; pendiente revisión |
+| T-DEC-09 | Definir dirección artística artesanal para juego, menús, HUD y cinemáticas | ChatGPT documenta; PO decide | Propuesta en PR #32; pendiente revisión |
+| T-DEC-10 | Preparar ORIGIN 001 E010 v2 usando decisiones y documentos del PR #32 | Claude | **No iniciar hasta indicación expresa del PO** |
+| T-DEC-11 | Cambios de código/recursos de ChatGPT tras E010 v2 | ChatGPT; Claude revisa y prueba; PO valida | **Bloqueado hasta que el PO declare expresamente el turno de ChatGPT** |
+
+**Regla de secuencia del PO:** completar documentación → PO indica a Claude preparar E010 v2 con esa documentación → tras entregar/revisar E010 v2, el PO declara expresamente el turno de código de ChatGPT. No modificar `juego/` antes de esa declaración.
+

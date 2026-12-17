@@ -2,6 +2,27 @@
 
 PO: David (decide). Colaboradores: Claude, ChatGPT. Ver rutinas de inicio y fin en `00_INICIO.md`.
 
+
+## Relevo más reciente — 2026-12-17 · ChatGPT · documentación previa a E010 v2 (PR #32)
+
+- **Base documental exacta:** rama `claude/e008-evaluacion-y-guion-v1`, commit `bdeea3e1931c0a4266419c3017eec166ce799d2a`.
+- **Respaldo creado:** `backup/2026-12-17-before-chatgpt-pre-E010v2-docs`; comparación contra la rama base: `identical`, 0 commits ahead/behind, SHA idéntico `bdeea3e1931c0a4266419c3017eec166ce799d2a`.
+- **Rama ChatGPT:** `chatgpt/revision-integral-pre-E010v2-20261217`.
+- **PR #32:** https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/32 — borrador, solo documentación, 5 archivos nuevos; base `claude/e008-evaluacion-y-guion-v1`. No integrar automáticamente.
+- **Documentos entregados:**
+  1. `reportes/2026-12-17_revision_chatgpt_microbio-protocelula-habitats-y-herencia.md`.
+  2. `propuestas/2026-12-17_R0-R6_v2_muerte-descendencia-linaje.md`.
+  3. `propuestas/2026-12-17_E008_guion_v2_propuesta.md`.
+  4. `propuestas/2026-12-17_direccion-sonora-original.md`.
+  5. `propuestas/2026-12-17_direccion-artistica-cosmic-handcrafted.md`.
+- **Revisión E010p:** se examinó estáticamente el código del ZIP del PO (SHA-256 `ba2bf33b13bb719385b94fe08a1892779093c89ad9d09a75facf45f6cd2a9c46`) y la captura. Hallazgo importante: la propuesta describe deriva con la corriente, pero `Microbios.paso()` no recibe/aplica `flujo_actual`; el movimiento actual es deriva pseudoaleatoria. Además, el comportamiento completo depende de la secuencia de `delta` de `_process`; la semilla garantiza la inicialización y la repetición con la misma secuencia de pasos, no necesariamente trayectorias idénticas a distintas tasas de cuadro. Ver informe para más observaciones.
+- **Estado de validación según Claude:** pruebas headless en 0 fallos y coste aproximado ~10 µs en el PC de pruebas; ChatGPT no repitió esos tests. Claude reportó que la importación/caché de clase estaba pendiente de regeneración. Moto G54, PC real y validación manual por el PO siguen pendientes.
+- **Audio de referencia del PO:** `Sonidos.zip` (SHA-256 `bc9dad1238413c501bfb8b23543ed210f2f069da64951195c7fbe0a5d051f785`) no se incorpora ni se sube al repo. El PO autorizó usarlo solo para orientación general; no copiar, cortar, samplear, editar ni recrear directamente. El informe de dirección sonora registra solo metadatos técnicos, no una escucha subjetiva.
+- **Captura del PO:** examinada visualmente, SHA-256 `eeb43fe43fb943225b3fc9b769b6d9f39bdda7e2b3cf5aba2ee7652eccc47b0c`; no se subió al repositorio.
+- **No se hizo:** no se modificó `juego/`, no se ejecutó Godot, no se cambió el PR #31, no se hizo prueba en el Moto G54, no se aprobó el audio, guion o reglas de muerte.
+- **Secuencia obligatoria indicada por el PO:** ChatGPT completa documentación → el PO indica a Claude preparar ORIGIN 001 E010 v2 basándose en ella → después de esa entrega, el PO declara expresamente el turno de código de ChatGPT. ChatGPT no modifica código/recursos antes de ese turno.
+
+
 ## Qué puede y qué no puede cada IA (verificado el 2026-12-12)
 **Claude (este entorno).** Lee y escribe el repositorio, ejecuta Godot sin pantalla (`--headless`) y las suites, hace commits y sube ramas a `origin`. Por la API REST de GitHub (`gh api`) **leyó** correctamente el repo, ramas, issues, PRs y etiquetas. **No puede**: subir etiquetas Git (el proxy corta la conexión), usar GraphQL (`gh issue list` falla con 403), ni oír audio ni probar en el Moto g54. Crear Issues, PR en borrador y etiquetas por REST **funcionó** (ver «Resultado de la prueba de escritura»).
 **ChatGPT** (informado por el PO el 2026-12-12; yo no puedo verificarlo desde aquí). El PO usa **ChatGPT Free desde el navegador, en un chat normal**; no usa Codex ni un entorno de Codex.

@@ -27,3 +27,18 @@ Registro fiel y resumido de lo que el PO respondió. Cada línea indica su **est
 | 9 | Audio Build #8 | Muestras a **niveles reales** (sin atenuación extra) con efectos, ingestión/evolución, interfaz, ambientes, música y mezcla conjunta; **mediciones con sus unidades** (no comparar dBFS con LUFS). Mezcla v2 **no aprobada**; no validada en Moto g54. | ✔ → entregado ZIP `ecos_audio_nivel_real` |
 | 10 | Siguiente paso | Continuar E008 con **evaluación del contenido heredado + guion v1** para su revisión; **no implementar** la nueva narrativa. Registrar estas respuestas. Que **ChatGPT revise** protocélula, editor, muerte, hábitats y herencia. No detener el desarrollo, pero no implementar decisiones indefinidas. | ✔ |
 | — | Comparación más profunda | Pidió comparar línea a línea los sistemas de experiencia (cinemática, célula, bucle, editor, hábitats, textos/música). | ✔ → `reportes/2026-12-16_comparacion-profunda-eon-origen-experiencia.md` |
+
+
+## 17-dic (continuidad documental previa a ORIGIN 001 E010 v2)
+
+| # | Tema | Decisión / instrucción del PO | Estado |
+|---|---|---|---|
+| 1 | Referencias de audio aportadas por el PO | Los archivos de `Sonidos.zip` son solo referencias de inspiración. No son propiedad del PO y **no se autoriza copiarlos, recortarlos, editarlos, samplearlos ni incorporarlos** al juego o repositorio. Crear identidad sonora original. | ✔ |
+| 2 | Variedad sonora | El PO considera que muchas muestras de Build #8 suenan demasiado similares. La siguiente investigación prioriza diferenciación tímbrica, espacial, rítmica y funcional; no solo volumen o cambio de tono. | ◐ |
+| 3 | Dirección artística | Explorar una identidad artesanal de papel, cartón, plastilina, materiales moldeados y sensación stop motion, con atmósfera misteriosa. Debe incluir juego, criaturas, escenarios, menús, HUD y cinemáticas. No es aún una biblia visual final aprobada. | ◐ |
+| 4 | Documentación previa a E010 v2 | ChatGPT debe terminar la documentación y sugerencias antes de que Claude prepare E010 v2. Una vez entregado el paquete documental, el PO indicará a Claude que prepare E010 v2 basándose en él. | ✔ → PR #32 |
+| 5 | Turno de código de ChatGPT | ChatGPT **no modifica código ni recursos del juego ahora**. Solo podrá hacer cambios después de que Claude entregue E010 v2 y el PO declare expresamente el turno de código de ChatGPT. Llegar a E010 o terminar la documentación no concede ese turno automáticamente. | ✔ |
+| 6 | PR #31 / microbio sensorial | Claude informa que implementó el microbio sensorial con autorización del PO del 16-dic y lo entregó en PR #31 borrador. No está integrado; importación/caché de clases estaba pendiente de regenerar y las pruebas deben repetirse después. Moto G54 y validación manual siguen pendientes. | ◐ |
+| 7 | Audio Build #8 | El PO ha indicado que las muestras no están mal, pero la diferenciación entre muchos sonidos es insuficiente. No se declara aprobada la mezcla ni la identidad sonora. | ◐ |
+| 8 | Revisión ChatGPT | Se entregan en PR #32: revisión de E010p/protocélula/hábitats/herencia; R0–R6 v2; guion E008 v2; dirección sonora original; dirección artística Cosmic Handcrafted Stop-Motion. Son propuestas documentales hasta revisión del PO y Claude. | ✔ entrega / ⏳ aprobación |
+
