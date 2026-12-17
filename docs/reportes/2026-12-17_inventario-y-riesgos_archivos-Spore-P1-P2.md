@@ -14,7 +14,7 @@ Los dos archivos parecen contener datos y recursos extraídos de un paquete del 
 - `packPathType=SPORE`
 - `packageName=Spore_(Game_&_Graphics).package`
 
-No se encontró un archivo de licencia o permiso de redistribución en los archivos examinados. La EULA de Spore para PC declara que EA reserva sus derechos sobre personajes, historias, imágenes, gráficos, animaciones, vídeo, música, texto y activos usados para crear y animar criaturas; además, restringe copiar, distribuir, modificar y crear obras derivadas de componentes del software. La EULA debe leerse junto con la legislación aplicable, y este informe no es asesoría jurídica. A efectos prácticos del repositorio público de Ecos del Cosmos, no se deben subir ni incorporar estos recursos sin una autorización o licencia independiente que lo permita.
+No se encontró un archivo LICENSE, LICENCE, README, NOTICE ni un permiso de redistribución por nombre en el inventario. En P2 aparece un config.properties con isReadOnly=true, packPathType=SPORE y packageName=Spore_(Game_&_Graphics).package. La EULA de Spore para PC declara que EA reserva sus derechos sobre personajes, historias, imágenes, gráficos, animaciones, vídeo, música, texto y activos usados para crear y animar criaturas; además, restringe copiar, distribuir, modificar y crear obras derivadas de componentes del software. La EULA debe leerse junto con la legislación aplicable, y este informe no es asesoría jurídica. A efectos prácticos del repositorio público de Ecos del Cosmos, no se deben subir ni incorporar estos recursos sin una autorización o licencia independiente que lo permita.
 
 **Decisión de tratamiento:** estudiar las funciones generales, los patrones de organización y los algoritmos matemáticos comunes; diseñar sistemas propios desde cero. No copiar, portar línea por línea, traducir directamente, modificar para ocultar la procedencia ni distribuir los scripts, modelos, texturas, animaciones, shaders, iconos, interfaces o efectos incluidos en los ZIP.
 
@@ -203,7 +203,17 @@ Los datos de terreno, edificios, vehículos y espacio se reservan como referenci
 - ORIGIN 003+: ecología, población, relaciones y comportamientos.
 - Etapas de civilización y exploración espacial: estudiar estructuras, herramientas, vehículos y navegación cuando la progresión llegue allí.
 
-## 7. Matriz de reutilización y riesgo
+## 7. Inspección visual de muestra (solo análisis interno)
+
+Se revisó una hoja de contacto interna con 60 miniaturas PNG seleccionadas de carpetas de iconos y gráficos de ambos ZIP. La muestra confirmó categorías visuales diferentes:
+- P1: iconos de partes de célula (incluidos grupos de piezas de boca/movimiento) y presets de pintura/superficie celular.
+- P1: gráficos de navegador/catálogo y elementos pequeños de interfaz.
+- P2: iconos de detalles y partes de criatura (p. ej. familias de placas/protuberancias), además de iconos de acciones y estados de editor.
+- P2: varios recursos gráficos del editor de criaturas.
+
+La inspección permite documentar que hay sistemas separados de iconografía y previsualización para células, criaturas y acciones. No se extrajo ni compartió la hoja de contacto, no se subió ninguna imagen al repositorio y no se creó un recurso derivado. La clasificación visual no concede permiso para copiar ni modificar esos iconos.
+
+## 8. Matriz de reutilización y riesgo
 
 | Material | ¿Se incorpora a GitHub/juego? | Uso permitido dentro de este proyecto de investigación |
 |---|---|---|
@@ -217,7 +227,7 @@ Los datos de terreno, edificios, vehículos y espacio se reservan como referenci
 | Tres scripts Python | No se portan literalmente | Describir funciones generales; escribir herramientas nuevas desde especificaciones independientes |
 | Herramientas comunitarias con licencia propia | No se incorporan automáticamente | Investigar su licencia si en el futuro se desea utilizar su código |
 
-## 8. Plan de trabajo propuesto
+## 9. Plan de trabajo propuesto
 
 ### Fase 0 — Inventario y procedencia
 **Hecho en este informe.** Hashes, cantidades, extensiones, directorios relevantes, scripts y restricciones.
@@ -292,6 +302,7 @@ Consultas realizadas el 2026-12-17:
 - Se inventariaron los ZIP sin distribuir sus contenidos.
 - No se extrajeron modelos, texturas, animaciones, efectos ni shaders para incorporarlos a Ecos del Cosmos.
 - Se leyeron los tres scripts Python para identificar su función general, pero no se ejecutaron ni se copiaron.
+- Se inspeccionaron temporalmente 60 miniaturas PNG para clasificar visualmente iconos de célula, criatura, acciones y editor; no se publicaron ni transformaron.
 - No se tradujo ni reescribió ningún código del paquete.
 - No se generó ningún recurso gráfico derivado.
 - No se ejecutó Godot y no se modificó `juego/`.
