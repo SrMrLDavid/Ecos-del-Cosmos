@@ -118,6 +118,83 @@ static func fuente() -> FontFile:
 		_fuente = load("res://fuentes/DejaVuSans-Bold.ttf") as FontFile
 	return _fuente
 
+static var _pomo: ImageTexture
+static var _pomo_activo: ImageTexture
+
+static func _textura_pomo(color_centro: Color) -> ImageTexture:
+	const TAM := 24
+	var img := Image.create(TAM, TAM, false, Image.FORMAT_RGBA8)
+	var centro := Vector2((TAM - 1) * 0.5, (TAM - 1) * 0.5)
+	for y in TAM:
+		for x in TAM:
+			var d := Vector2(x, y).distance_to(centro)
+			var color := Color(0, 0, 0, 0)
+			if d <= 10.5:
+				color = Color(0.18, 0.12, 0.07, 1.0)
+				if d <= 8.4:
+					color = color_centro
+				if d <= 5.3:
+					color = color_centro.lightened(0.16)
+			img.set_pixel(x, y, color)
+	return ImageTexture.create_from_image(img)
+
+static func aplicar_deslizador(s: HSlider) -> void:
+	var pista := StyleBoxFlat.new()
+	pista.bg_color = Color(0.13, 0.095, 0.065, 0.92)
+	pista.set_corner_radius_all(999)
+	pista.content_margin_top = 4
+	pista.content_margin_bottom = 4
+
+	var area := StyleBoxFlat.new()
+	area.bg_color = Color(0.62, 0.45, 0.26, 0.9)
+	area.set_corner_radius_all(999)
+	area.content_margin_top = 4
+	area.content_margin_bottom = 4
+
+	var area_activa := StyleBoxFlat.new()
+	area_activa.bg_color = ACENTO
+	area_activa.set_corner_radius_all(999)
+	area_activa.content_margin_top = 4
+	area_activa.content_margin_bottom = 4
+
+	if _pomo == null:
+		_pomo = _textura_pomo(Color(0.82, 0.65, 0.39))
+	if _pomo_activo == null:
+		_pomo_activo = _textura_pomo(Color(0.61, 0.82, 0.70))
+
+	s.add_theme_stylebox_override("slider", pista)
+	s.add_theme_stylebox_override("grabber_area", area)
+	s.add_theme_stylebox_override("grabber_area_highlight", area_activa)
+	s.add_theme_icon_override("grabber", _pomo)
+	s.add_theme_icon_override("grabber_highlight", _pomo_activo)
+	s.focus_mode = Control.FOCUS_ALL
+
+static func aplicar_campo_texto(campo: TextEdit) -> void:
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(0.11, 0.08, 0.055, 0.96)
+	normal.set_corner_radius_all(8)
+	normal.set_border_width_all(1)
+	normal.border_color = Color(0.60, 0.45, 0.29, 0.9)
+	normal.content_margin_left = 10
+	normal.content_margin_right = 10
+	normal.content_margin_top = 8
+	normal.content_margin_bottom = 8
+	var enfocado := normal.duplicate() as StyleBoxFlat
+	enfocado.border_color = ACENTO.lightened(0.1)
+	enfocado.set_border_width_all(2)
+	campo.add_theme_stylebox_override("normal", normal)
+	campo.add_theme_stylebox_override("focus", enfocado)
+	campo.add_theme_color_override("font_color", TEXTO)
+	campo.add_theme_color_override("caret_color", ACENTO)
+	campo.add_theme_color_override("selection_color", Color(ACENTO.r, ACENTO.g, ACENTO.b, 0.35))
+
+static func aplicar_casilla(casilla: CheckButton) -> void:
+	casilla.focus_mode = Control.FOCUS_ALL
+	casilla.add_theme_color_override("font_color", TEXTO)
+	casilla.add_theme_color_override("font_hover_color", Color(1.0, 0.94, 0.82))
+	casilla.add_theme_color_override("font_pressed_color", ACENTO)
+	casilla.add_theme_stylebox_override("focus", TemaArtesanal.estilo_foco())
+
 ## Botón principal de navegación: etiqueta de papel sobre fondo oscuro e insignia de madera.
 static func boton_menu(
 	texto: String,
