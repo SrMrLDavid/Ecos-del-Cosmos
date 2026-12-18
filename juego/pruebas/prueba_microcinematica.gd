@@ -116,11 +116,16 @@ func _ejecutar() -> void:
 	Microcinematica.limpiar_vistas_sesion()
 	var escena_script: Script = load("res://scripts/etapas/celula/escena_celula.gd")
 	var anfitrion := Node3D.new()
+	# Añadir primero al árbol evita que global_position se lea desde un Node3D fuera de escena.
+	# El script se asigna después de entrar, por lo que esta prueba no ejecuta su _ready() completo.
+	root.add_child(anfitrion)
 	anfitrion.set_script(escena_script)
 	var simulacion := SimCelula.new("poza_termal", 77881)
 	simulacion.divisiones = 1
 	simulacion.hijas = [Vector3(2, 0, 0), Vector3(-2, 0, 0)]
 	var falsas_hijas: Array = [Node3D.new(), Node3D.new()]
+	for hija in falsas_hijas:
+		anfitrion.add_child(hija)
 	var camara_anfitrion := Camera3D.new()
 	camara_anfitrion.position = Vector3(0, 1, 8)
 	escenario.add_child(camara_anfitrion)
@@ -200,8 +205,6 @@ func _ejecutar() -> void:
 	Entrada.al_atras = Callable()
 	anfitrion.free()
 	pausa_falsa.boton_pausa.free()
-	for hija in falsas_hijas:
-		hija.free()
 	micro_anfitrion.queue_free()
 	camara_anfitrion.queue_free()
 
