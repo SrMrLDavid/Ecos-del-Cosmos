@@ -16,9 +16,11 @@ func _initialize() -> void:
 	call_deferred("_ejecutar")
 
 func _ejecutar() -> void:
+	print("[DET] inicio")
 	var detector: Node = DetectorScript.new()
 	root.add_child(detector)
 	await process_frame
+	print("[DET] nodo listo")
 
 	# Clasificación de entradas deliberadas.
 	var tecla := InputEventKey.new()
@@ -93,6 +95,8 @@ func _ejecutar() -> void:
 	comprobar(DetectorScript.clasificar_evento(arrastre) == -1,
 	"el arrastre emulado se ignora")
 
+	print("[DET] clasificacion completada")
+
 	# Familias de mando: comprobamos Xbox además de PlayStation, Nintendo y genérico.
 	comprobar(DetectorScript.detectar_familia_mando("Xbox Wireless Controller") == "xbox",
 		"se reconoce la familia Xbox")
@@ -116,6 +120,8 @@ func _ejecutar() -> void:
 	comprobar(detector.call("_etiqueta_boton", 0) == "Botón inferior",
 	"los mandos no identificados muestran posición, no una marca inventada")
 
+	print("[DET] familias completadas")
+
 	# InputMap y vector del stick derecho.
 	Entrada.preparar()
 	comprobar(InputMap.has_action("mirar_izq") and InputMap.has_action("mirar_der"),
@@ -130,6 +136,7 @@ func _ejecutar() -> void:
 	var mirar_arriba := Entrada.mirar()
 	Input.action_release("mirar_arriba")
 	comprobar(mirar_arriba.y < -0.9, "mirar_arriba genera vector negativo vertical")
+	print("[DET] InputMap completado")
 
 	# En una prueba SceneTree el autoload se obtiene por ruta, no como identificador global.
 	var detector_global: Node = root.get_node("DetectorEntrada")
@@ -144,6 +151,7 @@ func _ejecutar() -> void:
 	detector_global.call("registrar_evento", toque)
 	comprobar(etiqueta_menu.text.contains("Pantalla táctil"),
 		"el menú actualiza el indicador al cambiar a táctil")
+	print("[DET] indicador menu completado")
 	detector_global.disconnect("modo_cambiado", Callable(menu_test, "_al_cambiar_modo_entrada"))
 	menu_test.free()
 
@@ -159,6 +167,7 @@ func _ejecutar() -> void:
 		"la pausa actualiza el modo al usar un mando")
 	comprobar(etiqueta_pausa.text.contains("Atrás:"),
 		"la pausa incluye el prompt lógico de Atrás")
+	print("[DET] indicador pausa completado")
 	detector_global.disconnect("modo_cambiado", Callable(pausa_test, "_al_cambiar_modo_entrada"))
 	pausa_test.free()
 
