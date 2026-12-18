@@ -33,7 +33,7 @@ func _ready() -> void:
 	await _pausa()
 	Partidas.carpeta = carpeta0; Partidas.preparado = false; _limpiar()
 	print("Fallos: ", fallos)
-	get_tree().quit()
+	get_tree().quit(1 if fallos > 0 else 0)
 
 # ------------------------------------------------------------------ lógica pura
 func _pura() -> void:
