@@ -1,0 +1,39 @@
+{
+  "fecha": "2026-12-18",
+  "total": {
+    "entradas_zip": 50562,
+    "archivos": 49994,
+    "directorios": 568,
+    "bytes_descomprimidos": 1837181758,
+    "bytes_comprimidos": 874993577
+  },
+  "paquetes": [
+    {
+      "id": "P1",
+      "archivo": "Spore (Game & Graphics)(P1).zip",
+      "bytes_zip": 515883662,
+      "sha256_zip": "be069f45322bcf296c7b7631cc813dd0a9bda5eca3d15404d9cee90cc61651eb",
+      "entradas": 15641,
+      "archivos": 15413,
+      "directorios": 228,
+      "bytes_descomprimidos": 1094948714,
+      "integridad_zip": "testzip OK",
+      "manifiesto_csv_generado": "manifiesto_completo_P1.csv",
+      "sha256_manifiesto": "19568650f85e9c56a5f154bf851e6b5e39448a049cb1609bdd07628697eed9e0"
+    },
+    {
+      "id": "P2",
+      "archivo": "Spore (Game & Graphics)(P2).zip",
+      "bytes_zip": 359109915,
+      "sha256_zip": "4c53ca9a6a59f9be928b1ede86659a269888838b3ecd4592ea17a9308e987afa",
+      "entradas": 34921,
+      "archivos": 34581,
+      "directorios": 340,
+      "bytes_descomprimidos": 742233044,
+      "integridad_zip": "testzip OK",
+      "manifiesto_csv_generado": "manifiesto_completo_P2.csv",
+      "sha256_manifiesto": "4d348cb339c5052ba3025d53d3365d4154f9e3a13796af31945f5ccbc146db73"
+    }
+  ],
+  "nota": "Los CSV contienen todas las entradas y SHA-256 por archivo, pero aún no se han incorporado a GitHub. Este resumen no es una copia de los binarios originales."
+}
