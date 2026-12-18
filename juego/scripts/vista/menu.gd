@@ -183,12 +183,18 @@ func _crear_ui() -> void:
 	for i in columna.get_child_count():
 		var c: Control = columna.get_child(i); c.modulate.a = 0.0; c.position.x -= 30
 		var tw := create_tween(); tw.tween_interval(0.15 * i); tw.tween_property(c, "modulate:a", 1.0, 0.5)
-	# tarjeta de novedades
-	tarjeta = TemaHud.panel(0.55); tarjeta.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	tarjeta.offset_left = -380; tarjeta.offset_right = -28; tarjeta.offset_top = -190; tarjeta.offset_bottom = -52; ancla.add_child(tarjeta)
-	var vt := VBoxContainer.new(); tarjeta.add_child(vt)
-	var etiqueta_nuevo := TemaHud.etiqueta("UNIVERSO VIVO", 13, TemaHud.ACENTO); etiqueta_nuevo.add_theme_font_override("font", TemaHud.fuente()); vt.add_child(etiqueta_nuevo)
-	var ln := TemaHud.etiqueta(NOVEDADES.replace("\\n", "\n"), 15); ln.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; ln.custom_minimum_size = Vector2(320, 0); vt.add_child(ln)
+	# tarjeta de novedades: papel físico sobre el set cósmico del menú.
+	var vt := VBoxContainer.new()
+	vt.add_theme_constant_override("separation", 8)
+	vt.add_child(TemaHud.insignia("UNIVERSO VIVO", "vida"))
+	var ln := TemaHud.etiqueta(NOVEDADES.replace("\\n", "\n"), 15, TemaHud.TINTA)
+	ln.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ln.custom_minimum_size = Vector2(320, 0)
+	vt.add_child(ln)
+	tarjeta = TemaHud.tarjeta_de_contenido(vt, "papel", 16, 0.98)
+	tarjeta.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	tarjeta.offset_left = -380; tarjeta.offset_right = -28; tarjeta.offset_top = -190; tarjeta.offset_bottom = -52
+	ancla.add_child(tarjeta)
 	var v := TemaHud.etiqueta("Ecos del Cosmos · " + Version.texto(), 13, TemaHud.TENUE); v.set_anchors_preset(Control.PRESET_BOTTOM_LEFT); v.offset_left = 16; v.offset_top = -34; v.offset_bottom = -8; ancla.add_child(v)
 	_crear_opciones(ancla); _crear_laboratorios(ancla); _crear_partidas(ancla); _crear_codigo(ancla); _crear_creditos(ancla); _crear_confirmacion(ancla)
 	l_aviso_salida = TemaHud.etiqueta("", 18, Color(1.0, 0.9, 0.5)); l_aviso_salida.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
@@ -214,11 +220,26 @@ func _crear_opciones(padre: Control) -> void:
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 12); panel_opc.add_child(v)
 	var t1 := TemaHud.etiqueta("Opciones", 30, TemaHud.ACENTO); t1.add_theme_font_override("font", TemaHud.fuente()); v.add_child(t1)
 	v.add_child(TemaHud.etiqueta("Calidad gráfica", 16, TemaHud.TENUE))
-	var fila := HBoxContainer.new(); fila.add_theme_constant_override("separation", 8); v.add_child(fila)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 8)
+	v.add_child(fila)
+	var grupo_calidad := ButtonGroup.new()
+	grupo_calidad.allow_unpress = false
 	for par in [["auto", "Automática"], ["baja", "Baja"], ["media", "Media"], ["alta", "Alta"]]:
-		var b := TemaHud.boton(par[1], 17); b.custom_minimum_size = Vector2(140, 48); var clave: String = par[0]
-		b.pressed.connect(func(): Ajustes.calidad = clave; Ajustes.guardar(); _refrescar_calidad()); fila.add_child(b); botones_calidad[clave] = b
-	l_detectado = TemaHud.etiqueta("", 14, TemaHud.TENUE); l_detectado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l_detectado.custom_minimum_size = Vector2(600, 0); v.add_child(l_detectado)
+		var clave: String = par[0]
+		var b := TemaHud.pestana(par[1], grupo_calidad, Ajustes.calidad == clave, 140.0, 48.0)
+		b.pressed.connect(func():
+			Ajustes.calidad = clave
+			Ajustes.guardar()
+			_refrescar_calidad()
+		)
+		fila.add_child(b)
+		botones_calidad[clave] = b
+	l_detectado = TemaHud.etiqueta("", 14, TemaHud.TENUE)
+	l_detectado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l_detectado.custom_minimum_size = Vector2(600, 0)
+	v.add_child(TemaHud.tarjeta_de_contenido(l_detectado, "carton", 12, 0.92))
+	v.add_child(TemaHud.separador(0.28))
 	v.add_child(TemaHud.etiqueta("Sonido", 16, TemaHud.TENUE))
 	v.add_child(_deslizador("General", Ajustes.maestro, func(x: float): Ajustes.maestro = x; Ajustes.aplicar_volumen()))
 	v.add_child(_deslizador("Música", Ajustes.musica, func(x: float): Ajustes.musica = x; Ajustes.aplicar_volumen()))
@@ -237,7 +258,9 @@ func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:
 	s.value_changed.connect(cambio); f.add_child(s); return f
 
 func _refrescar_calidad() -> void:
-	for k in botones_calidad: (botones_calidad[k] as Button).modulate = Color(1, 1, 1, 1) if k == Ajustes.calidad else Color(1, 1, 1, 0.45)
+	for k in botones_calidad:
+		var boton: Button = botones_calidad[k]
+		boton.button_pressed = k == Ajustes.calidad
 	if boton_restaurar: boton_restaurar.visible = not Ajustes.etapas_off.is_empty()
 	var nombres := ["Baja", "Media", "Alta"]
 	l_detectado.text = "En uso: %s. Dispositivo: %s (%d núcleos). Si el juego va lento, baja la calidad." % [nombres[Ajustes.nivel()], RenderingServer.get_video_adapter_name(), OS.get_processor_count()]
