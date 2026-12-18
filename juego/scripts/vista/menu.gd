@@ -50,6 +50,7 @@ var l_aviso_ranuras: Label
 var lista_partidas: VBoxContainer
 var l_msg_partidas: Label
 var l_aviso_salida: Label
+var l_modo_entrada: Label
 var te_codigo: TextEdit
 var l_codigo_titulo: Label
 var l_codigo_msg: Label
@@ -66,11 +67,23 @@ func _ready() -> void:
 	_crear_ui()
 	_crear_audio()
 	Entrada.al_atras = _atras
+	if not DetectorEntrada.modo_cambiado.is_connected(_al_cambiar_modo_entrada):
+		DetectorEntrada.modo_cambiado.connect(_al_cambiar_modo_entrada)
+	_actualizar_modo_entrada()
 	_mostrar()
 	Cargador.fundir_a(0.0, 0.01)
 
 func _exit_tree() -> void:
+	if DetectorEntrada.modo_cambiado.is_connected(_al_cambiar_modo_entrada):
+		DetectorEntrada.modo_cambiado.disconnect(_al_cambiar_modo_entrada)
 	if Entrada.al_atras == _atras: Entrada.al_atras = Callable()
+
+func _al_cambiar_modo_entrada(_modo: int, _dispositivo_id: int, _nombre: String) -> void:
+	_actualizar_modo_entrada()
+
+func _actualizar_modo_entrada() -> void:
+	if is_instance_valid(l_modo_entrada):
+		l_modo_entrada.text = "Entrada activa: " + DetectorEntrada.modo_texto()
 
 # ------------------------------------------------------------------ escena 3D viva
 func _crear_escena() -> void:
@@ -195,7 +208,14 @@ func _crear_ui() -> void:
 	tarjeta.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	tarjeta.offset_left = -380; tarjeta.offset_right = -28; tarjeta.offset_top = -190; tarjeta.offset_bottom = -52
 	ancla.add_child(tarjeta)
-	var v := TemaHud.etiqueta("Ecos del Cosmos · " + Version.texto(), 13, TemaHud.TENUE); v.set_anchors_preset(Control.PRESET_BOTTOM_LEFT); v.offset_left = 16; v.offset_top = -34; v.offset_bottom = -8; ancla.add_child(v)
+	var v := TemaHud.etiqueta("Ecos del Cosmos · " + Version.texto(), 13, TemaHud.TENUE)
+	v.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	v.offset_left = 16; v.offset_top = -34; v.offset_bottom = -8
+	ancla.add_child(v)
+	l_modo_entrada = TemaHud.etiqueta("", 12, TemaHud.TENUE)
+	l_modo_entrada.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	l_modo_entrada.offset_left = 16; l_modo_entrada.offset_top = -58; l_modo_entrada.offset_right = 300; l_modo_entrada.offset_bottom = -36
+	ancla.add_child(l_modo_entrada)
 	_crear_opciones(ancla); _crear_laboratorios(ancla); _crear_partidas(ancla); _crear_codigo(ancla); _crear_creditos(ancla); _crear_confirmacion(ancla)
 	l_aviso_salida = TemaHud.etiqueta("", 18, Color(1.0, 0.9, 0.5)); l_aviso_salida.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	l_aviso_salida.offset_left = -240; l_aviso_salida.offset_right = 240; l_aviso_salida.offset_top = -90; l_aviso_salida.offset_bottom = -50
