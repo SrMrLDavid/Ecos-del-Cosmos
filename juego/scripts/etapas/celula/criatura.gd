@@ -19,6 +19,7 @@ var apend: MeshInstance3D
 var mat_cuerpo: StandardMaterial3D
 var mat_fino: StandardMaterial3D
 var dirs: PackedVector3Array
+var uvs: PackedVector2Array
 var indices: PackedInt32Array
 var radios := Vector3(1.0, 0.85, 1.15)
 var t := 0.0
@@ -52,15 +53,17 @@ func _init() -> void:
 	t = randf() * 20.0
 	mat_cuerpo = StandardMaterial3D.new()
 	mat_cuerpo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
-	mat_cuerpo.roughness = 0.12; mat_cuerpo.metallic_specular = 0.9
-	mat_cuerpo.rim_enabled = true; mat_cuerpo.rim = 0.9; mat_cuerpo.rim_tint = 0.4
-	mat_cuerpo.emission_enabled = true; mat_cuerpo.emission_energy_multiplier = 0.35
+	mat_cuerpo.albedo_texture = TemaArtesanal.textura_plastilina()
+	mat_cuerpo.roughness = 0.88; mat_cuerpo.metallic_specular = 0.18
+	mat_cuerpo.rim_enabled = true; mat_cuerpo.rim = 0.22; mat_cuerpo.rim_tint = 0.12
+	mat_cuerpo.emission_enabled = true; mat_cuerpo.emission_energy_multiplier = 0.08
 	mat_fino = StandardMaterial3D.new()
-	mat_fino.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mat_fino.roughness = 0.3
-	mat_fino.emission_enabled = true; mat_fino.emission_energy_multiplier = 0.5; mat_fino.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat_fino.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mat_fino.roughness = 0.68
+	mat_fino.emission_enabled = true; mat_fino.emission_energy_multiplier = 0.18; mat_fino.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var esf := SphereMesh.new(); esf.radial_segments = 28; esf.rings = 14
 	var arr := esf.get_mesh_arrays()
 	dirs = (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
+	uvs = (arr[Mesh.ARRAY_TEX_UV] as PackedVector2Array).duplicate()
 	for i in dirs.size(): dirs[i] = dirs[i].normalized()
 	indices = arr[Mesh.ARRAY_INDEX]
 	cuerpo = MeshInstance3D.new(); cuerpo.mesh = ArrayMesh.new(); cuerpo.material_override = mat_cuerpo
@@ -76,8 +79,8 @@ func aplicar(g: Dictionary, animar: bool = false, _pasos: int = 4) -> void:
 	genoma = g
 	radios = Vector3(float(g.get("rx", 1.0)), float(g.get("ry", 0.85)), float(g.get("rz", 1.15)))
 	_color = Genoma.color(g)
-	mat_cuerpo.albedo_color = Color(_color.r, _color.g, _color.b, 0.5); mat_cuerpo.emission = _color
-	mat_cuerpo.rim_tint = 0.4
+	mat_cuerpo.albedo_color = Color(_color.r, _color.g, _color.b, 0.82); mat_cuerpo.emission = _color * 0.12
+	mat_cuerpo.rim_tint = 0.12
 	mat_fino.albedo_color = Color(_color.r * 0.9 + 0.1, _color.g * 0.9 + 0.1, _color.b * 0.9 + 0.1, 0.7); mat_fino.emission = _color
 	_orgánulos()
 	_crear_partes(animar)
@@ -224,7 +227,7 @@ func _deformar() -> void:
 		var d := dirs[i]
 		vs[i] = _punto(d); ns[i] = _normal(d)
 	var arr := []; arr.resize(Mesh.ARRAY_MAX)
-	arr[Mesh.ARRAY_VERTEX] = vs; arr[Mesh.ARRAY_NORMAL] = ns; arr[Mesh.ARRAY_INDEX] = indices
+	arr[Mesh.ARRAY_VERTEX] = vs; arr[Mesh.ARRAY_NORMAL] = ns; arr[Mesh.ARRAY_TEX_UV] = uvs; arr[Mesh.ARRAY_INDEX] = indices
 	var m: ArrayMesh = cuerpo.mesh
 	m.clear_surfaces(); m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 	cuerpo.scale = Vector3(1.0 - 0.3 * _st, 1.0 - 0.3 * _st, 1.0 + _st)
