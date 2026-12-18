@@ -57,7 +57,12 @@ jobs:
             echo "::group::$SCRIPT"
             FIRST_LINE=$(awk 'NF && $0 !~ /^[[:space:]]*#/ {print; exit}' "$TEST")
             if [ "$FIRST_LINE" = "extends Node" ]; then
-              "$GODOT" --headless --path juego --script res://pruebas/ci_node_test_runner.gd -- "$SCRIPT"
+              SCENE="res://pruebas/escenas_$(basename "$TEST" .gd).tscn"
+              if [ ! -f "juego/pruebas/$(basename "$SCENE")" ]; then
+                echo "Falta la escena de ejecución para la prueba Node: $SCENE"
+                exit 1
+              fi
+              "$GODOT" --headless --path juego "$SCENE"
             else
               "$GODOT" --headless --path juego --script "$SCRIPT"
             fi
