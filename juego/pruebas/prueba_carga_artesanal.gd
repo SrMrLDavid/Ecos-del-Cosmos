@@ -69,6 +69,46 @@ func _ejecutar() -> void:
 	comprobar(nivel >= 0 and nivel <= 2,
 		"la transición recibe el nivel de calidad actual de Ajustes")
 
+	var carga_script: Script = load("res://scripts/vista/carga.gd")
+	var carga := Control.new()
+	carga.set_script(carga_script)
+	var titulo := Label.new()
+	var categoria := Label.new()
+	var texto := Label.new()
+	var porcentaje := Label.new()
+	var panel := PanelContainer.new()
+	var boton_error := Button.new()
+	carga.set("l_titulo", titulo)
+	carga.set("l_cat", categoria)
+	carga.set("l_texto", texto)
+	carga.set("l_pct", porcentaje)
+	carga.set("panel_consejo", panel)
+	carga.set("btn_fallo", boton_error)
+	carga.set("tipo", "partida")
+	carga.call("_mostrar_fallo_carga")
+	comprobar(bool(carga.get("fallo")) and bool(carga.get("listo")),
+		"un error de recurso detiene el progreso y evita que el juego espere indefinidamente")
+	comprobar(boton_error.visible and boton_error.text == "Volver al menú",
+		"un error al cargar una partida ofrece una salida segura")
+	comprobar(texto.text.contains("no se ha reemplazado") and porcentaje.text == "—",
+		"el error informa que la partida guardada se conserva")
+	var texto_error := texto.text
+	carga.call("_mostrar_fallo_carga")
+	comprobar(texto.text == texto_error,
+		"el mensaje de error no es sobrescrito por actualizaciones posteriores")
+
+	var estado_cargado := ResourceLoader.THREAD_LOAD_LOADED
+	var carga_parcial := float(carga.call("_progreso_visible", 0.62, estado_cargado, true))
+	var carga_completa_con_hilo := float(carga.call("_progreso_visible", 1.0, estado_cargado, true))
+	var carga_lista := float(carga.call("_progreso_visible", 0.62, estado_cargado, false))
+	var carga_recurso := float(carga.call("_progreso_visible", 0.47, ResourceLoader.THREAD_LOAD_IN_PROGRESS, false))
+	comprobar(is_equal_approx(carga_parcial, 0.62) and is_equal_approx(carga_recurso, 0.47),
+		"el progreso refleja el avance real mientras el recurso está cargando")
+	comprobar(is_equal_approx(carga_completa_con_hilo, 0.94),
+		"el porcentaje no llega a 100 mientras el hilo de precalentamiento sigue activo")
+	comprobar(is_equal_approx(carga_lista, 1.0),
+		"el progreso llega a 100 solo cuando el recurso y el precalentamiento terminan")
+
 	transicion.queue_free()
 	segunda.queue_free()
 	lamina.queue_free()
