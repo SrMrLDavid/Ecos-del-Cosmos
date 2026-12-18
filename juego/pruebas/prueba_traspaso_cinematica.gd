@@ -84,6 +84,42 @@ func _ejecutar() -> void:
 		"omitir ya no abre confirmación, resumen ni montaje obligatorio")
 
 	controlador.free()
+
+	# Integración real: la escena de protocélula consume el estado y anima el retorno a cámara de juego.
+	Partida.semilla = 7312026
+	comprobar(Partida.registrar_traspaso_inicio(camara, celula),
+		"se puede registrar de nuevo el encuadre para la escena jugable")
+	var mundo_juego := Partida.mundo()
+	var simulacion := SimCelula.new(str(mundo_juego["entorno"]["tipo"]), Partida.semilla)
+	var escena_juego := Node3D.new()
+	escena_juego.set_script(load("res://scripts/etapas/celula/escena_celula.gd"))
+	escena_juego.set("sim", simulacion)
+	var camara_juego := Camera3D.new()
+	escena_juego.add_child(camara_juego)
+	escena_juego.set("camara", camara_juego)
+	escena_juego.call("_aplicar_traspaso_cinematica")
+	var distancia_inicio := float(escena_juego.get("dist_cam"))
+	var escala_inicio := float(escena_juego.get("escala_celula_actual"))
+	comprobar(bool(escena_juego.get("entrada_cinematica_activa")),
+		"la escena jugable activa el tramo de continuidad")
+	comprobar(is_equal_approx(distancia_inicio, distancia_esperada)
+		and is_equal_approx(camara_juego.fov, 60.0),
+		"la cámara jugable recupera distancia y FOV del encuadre final")
+	comprobar(is_equal_approx(escala_inicio * 1.5, 0.4),
+		"la protocélula comienza con la escala visible de la cinemática")
+	escena_juego.call("_actualizar_entrada_cinematica", 1.2)
+	comprobar(float(escena_juego.get("dist_cam")) >  distancia_inicio
+		and float(escena_juego.get("dist_cam")) < 7.0,
+		"la cámara se aleja suavemente durante la transición de control")
+	escena_juego.call("_actualizar_entrada_cinematica", 1.2)
+	comprobar(not bool(escena_juego.get("entrada_cinematica_activa"))
+		and is_equal_approx(float(escena_juego.get("dist_cam")), 7.0)
+		and is_equal_approx(camara_juego.fov, 70.0)
+		and is_equal_approx(float(escena_juego.get("escala_celula_actual")), 1.0),
+		"al final del relevo se recuperan los parámetros normales de juego")
+	comprobar(Partida.consumir_traspaso_inicio().is_empty(),
+		"la escena jugable consumió el traspaso y no deja estado duplicado")
+	escena_juego.free()
 	Partida.semilla = semilla_anterior
 
 	celula.queue_free()
