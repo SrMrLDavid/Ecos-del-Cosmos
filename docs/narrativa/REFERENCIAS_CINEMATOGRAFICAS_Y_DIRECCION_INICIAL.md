@@ -198,3 +198,21 @@ Stop-motion significa carácter de material y movimiento, no limitar toda la exp
 8. [I Am Bread — página de Steam](https://store.steampowered.com/app/327890/I_Am_Bread/) — estructura de Story Mode y progresión de escenarios.
 
 Estas referencias se estudian para aprender lenguaje cinematográfico, ritmo y claridad; no autorizan la copia de guiones, planos, personajes, música, modelos ni assets.
+
+
+## 10. Lista de visionado directo
+
+Los siguientes vídeos son referencias para el análisis de ritmo y lenguaje audiovisual. Son materiales oficiales o publicados por los titulares/canales indicados, pero no todos son cinemáticas jugables de apertura:
+
+| Obra | Material | Tipo | Para observar |
+|---|---|---|---|
+| Spore | [Manual oficial — The Evolutionary Journey](https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/17390/manuals/manual.pdf?t=1642702281) | Manual oficial | Cómo presenta el inicio celular y la fantasía de evolución. |
+| Spore | [Cell Phase Trailer (2008)](https://www.gamereactor.eu/video/2335/Spore%2B-%2BCell%2BPhase%2BTrailer/) | Tráiler de etapa | Puente de meteorito a célula, escala y promesa de supervivencia. |
+| ARK: Survival Evolved | [Live Action Trailer by PIXOMONDO](https://www.youtube.com/watch?v=-U8Hbs0f0Ek) | Tráiler live-action | Acción legible, tensión, puesta en escena y espectáculo. |
+| ARK: Survival Ascended | [Survivor's Story Trailer — Xbox](https://www.youtube.com/watch?v=wfbSu_yOFv4) | Tráiler de historia, captura dentro del motor | Despertar, primera persona, curiosidad, aprendizaje y descubrimiento. |
+| I Am Fish | [I Am Fish Trailer — Bossa Presents](https://www.youtube.com/watch?v=M280Ztm1ibg) | Tráiler oficial del prototipo | Premisa, personalidad, vulnerabilidad, humor y viaje. |
+| I Am Fish | [I Am Fish Trailer: Now in Production](https://www.youtube.com/watch?v=rbSJRCm0JDM) | Tráiler de anuncio | Cómo expandir un prototipo sencillo a una aventura mayor. |
+| I Am Bread | [Official Trailer](https://www.youtube.com/watch?v=MwDhUt5ewKk) | Tráiler oficial | Objetivo absurdo y claro, tono y escalada. |
+| I Am Bread | [Official Full Release Game Trailer](https://www.youtube.com/watch?v=wk3byPNh2gA) | Tráiler de lanzamiento | Cómo se presenta la progresión de espacios y obstáculos. |
+
+Para Spore, la página oficial [Movies and Screens](https://www.spore.com/what/screensmovies) conserva el catálogo general de materiales, mientras que el manual oficial menciona que la aventura comienza llegando al planeta en la cola de un meteorito. La secuencia concreta debe revisarse visualmente; el manual no sustituye un análisis plano por plano.
