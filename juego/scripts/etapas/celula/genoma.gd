@@ -77,7 +77,9 @@ static func arrays(g: Dictionary, crec_ultima: float = 1.0, paso: float = 0.15) 
 
 ## Cómo se alimenta la criatura (se muestra en la interfaz). La célula primitiva no tiene boca: absorbe y envuelve partículas con la membrana.
 static func dieta(g: Dictionary) -> String:
+	# Un fotorreceptor detecta luz; por sí solo no obtiene energía de ella.
+	# La fototrofia será un metabolismo separado cuando esté implementada.
 	var luz := tiene(g, "fotorreceptor")
-	if tiene(g, "boca"): return "Heterótrofo fagótrofo (traga partículas)" + (" · aprovecha luz" if luz else "")
-	if luz: return "Mixótrofo (moléculas + luz)"
-	return "Heterótrofo absorbente (moléculas del medio)"
+	var modo := "Heterótrofo por ingestión (partículas)" if tiene(g, "boca") else "Heterótrofo absorbente (moléculas del medio)"
+	if luz: modo += " · percibe luz"
+	return modo
