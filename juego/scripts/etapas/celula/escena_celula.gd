@@ -28,8 +28,7 @@ var escala_celula_actual := 1.0
 const DURACION_TRASPASO_CINEMATICA := 2.4
 var pausa: Pausa
 var microcinematica: Microcinematica
-var _manejador_atras_micro_anterior := Callable()
-var _aviso_visible_antes_micro := true
+var integracion_microcinematica: MicrocinematicaDivision
 var l_dieta: Label
 var hecho_cap := {}
 var t := 0.0
@@ -92,8 +91,8 @@ func _ready() -> void:
 	pausa = Pausa.new()
 	add_child(pausa)
 	microcinematica = Microcinematica.new()
-	microcinematica.finalizada.connect(_al_finalizar_microcinematica)
 	add_child(microcinematica)
+	integracion_microcinematica = MicrocinematicaDivision.new(microcinematica)
 	_crear_audio()
 	_aviso("%s.\nReúne lípidos, aminoácidos y nucleótidos. Evita el peligro. A lo lejos, algo late." % entorno["titulo"], 7.0)
 
@@ -277,53 +276,21 @@ func _accion() -> void:
 
 ## Solo el primer evento de división genera una microcinemática; nunca cada recurso o acción repetida.
 func _iniciar_microcinematica_primera_division() -> void:
-	if captura or sim.divisiones != 1 or microcinematica == null or pausa == null:
+	if integracion_microcinematica == null or pausa == null:
 		return
-	if hijas_nodos.size() != 2 or sim.hijas.size() != 2:
-		return
-	# Las posiciones visuales deben actualizarse antes de congelar el siguiente frame.
-	_actualizar_visual_hijas()
-	var foco: Vector3 = (hijas_nodos[0].global_position + hijas_nodos[1].global_position) * 0.5
-	var iniciada := microcinematica.iniciar(
-		"primera_division",
-		"Una vida se divide",
-		"De una protocélula surgen dos células hijas. El linaje empieza a multiplicarse.",
+	var controles: Array[CanvasItem] = [b_sube, b_baja, b_accion]
+	integracion_microcinematica.iniciar_primera_division(
+		sim,
+		captura,
+		hijas_nodos,
 		camara,
-		foco,
-		5.4
+		_actualizar_visual_hijas,
+		pausa.boton_pausa,
+		l_aviso,
+		controles,
+		circulo_joy,
+		tactil.activo
 	)
-	if not iniciada:
-		return
-	_manejador_atras_micro_anterior = Entrada.al_atras
-	Entrada.al_atras = _omitir_micro_atras
-	if is_instance_valid(l_aviso):
-		_aviso_visible_antes_micro = l_aviso.visible
-		l_aviso.visible = false
-	pausa.boton_pausa.visible = false
-	b_sube.visible = false
-	b_baja.visible = false
-	b_accion.visible = false
-	circulo_joy.visible = false
-
-func _omitir_micro_atras() -> bool:
-	if microcinematica != null and microcinematica.activa:
-		microcinematica.omitir()
-	return true
-
-func _al_finalizar_microcinematica(_id: String, _omitida: bool) -> void:
-	if Entrada.al_atras == Callable(self, "_omitir_micro_atras"):
-		Entrada.al_atras = _manejador_atras_micro_anterior
-	_manejador_atras_micro_anterior = Callable()
-	if not is_instance_valid(pausa) or not is_instance_valid(microcinematica):
-		return
-	pausa.boton_pausa.visible = true
-	if is_instance_valid(l_aviso):
-		l_aviso.visible = _aviso_visible_antes_micro
-	b_sube.visible = true
-	b_baja.visible = true
-	circulo_joy.visible = tactil.activo
-	if is_instance_valid(l_obj):
-		_actualizar_ui()
 
 func _hijas() -> void:
 	for h in hijas_nodos:
@@ -369,23 +336,13 @@ func _evolucionar(pn: String) -> void:
 	_aviso("Algo nuevo crece en tu cuerpo: %s." % Genoma.PARTES[pn]["nombre"], 3.5)
 
 # ------------------------------------------------------------------ entrada
-func _entrada_omite_micro(ev: InputEvent) -> bool:
-	return microcinematica != null and microcinematica.activa and (
-		Entrada.es(ev, "accion")
-		or Entrada.es(ev, "atras")
-		or Entrada.es(ev, "pausa")
-	)
-
 func _input(ev: InputEvent) -> void:
-	# Interceptar antes del manejador de Pausa: Escape también es «pausa» en el InputMap.
-	if _entrada_omite_micro(ev):
-		microcinematica.omitir()
+	# El componente intercepta antes de que el panel de pausa capture Escape.
+	if integracion_microcinematica != null and integracion_microcinematica.procesar_entrada(ev):
 		get_viewport().set_input_as_handled()
 
 func _unhandled_input(ev: InputEvent) -> void:
 	if microcinematica != null and microcinematica.activa:
-		if Entrada.es(ev, "accion") or Entrada.es(ev, "atras"):
-			microcinematica.omitir()
 		get_viewport().set_input_as_handled()
 		return
 	var vs := get_viewport().get_visible_rect().size
@@ -403,11 +360,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN: dist_cam = minf(16.0, dist_cam + 0.7)
 
 func _exit_tree() -> void:
-	# Una escena puede abandonarse durante un acontecimiento opcional. No dejar
-	# un Callable apuntando a este nodo como manejador global de Atrás.
-	if Entrada.al_atras == Callable(self, "_omitir_micro_atras"):
-		Entrada.al_atras = _manejador_atras_micro_anterior
-	_manejador_atras_micro_anterior = Callable()
+	if integracion_microcinematica != null:
+		integracion_microcinematica.liberar()
 	Entrada.tactil_mover = Vector2.ZERO
 	Partida.recolector = Callable()
 
