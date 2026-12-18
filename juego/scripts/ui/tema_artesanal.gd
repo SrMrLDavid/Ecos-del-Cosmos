@@ -37,13 +37,13 @@ static func _crear_textura(
 	fibras.fill(0)
 
 	var cantidad_fibras := 76 if not grano_horizontal else 34
-	for i in cantidad_fibras:
+	for i in range(cantidad_fibras):
 		var x := rng.randi_range(2, TAM - 3)
 		var y := rng.randi_range(2, TAM - 3)
 		var largo := rng.randi_range(2, 7)
 		var centro := int(largo / 2)
 		var vertical := rng.randf() < 0.72
-		for j in largo:
+		for j in range(largo):
 			var fx := clampi(x + (0 if vertical else j - centro), 1, TAM - 2)
 			var fy := clampi(y + (j - centro if vertical else 0), 1, TAM - 2)
 			fibras[fy * TAM + fx] = 1
