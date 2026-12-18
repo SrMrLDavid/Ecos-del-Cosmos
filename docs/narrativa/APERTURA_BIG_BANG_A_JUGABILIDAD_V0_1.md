@@ -148,6 +148,18 @@ Crear una estructura explícita de traspaso (por ejemplo, `ContextoEntregaCinema
 
 El sistema de transición debe cubrir la preparación de la escena destino, el traspaso de estado y la liberación de control. Si la escena destino necesita instanciar su propia criatura/cámara, se deben interpolar los valores al mismo estado para evitar que el jugador vea un reemplazo, un salto de posición o un cambio brusco de FOV.
 
+### Lo que hace hoy el código
+- `Transicion.salto()` usa un shader de pantalla completa con muestreo de pantalla en 12 pasos y separación RGB, luego invoca el cambio de escena en el pico del efecto.
+- `Cargador.ir_a(ruta, false)` no abre `carga.tscn`, pero sí ejecuta un fundido global a opaco, cambia de escena y vuelve a revelar la nueva escena. Por tanto, hoy existe un traspaso automático sin pantalla de carga, pero no se ha demostrado una continuidad visual exacta.
+- Como el shader de transición recorre la pantalla y consulta la textura de pantalla varias veces por píxel, debe medirse su coste; no asumir que el efecto es gratis en Compatibility/móvil.
+
+### Alternativas de implementación
+**A. Match cut de bajo coste (recomendación inicial):** precargar la escena destino o sus recursos críticos, preparar `ContextoEntregaCinematica`, mantener el mismo encuadre y usar un destello/dissolve corto de bajo coste para ocultar la reconstrucción de la criatura y cámara. Consume menos memoria que mantener dos mundos 3D completos al mismo tiempo.
+
+**B. Dos escenas coexistiendo por unos instantes:** mantener cinemática y escena jugable simultáneamente bajo un coordinador persistente y cruzar su visibilidad/cámaras. Puede producir una continuidad más literal, pero duplica temporalmente parte de los nodos, geometrías y memoria; no es la primera opción para el hardware objetivo.
+
+La opción A debe ser el primer prototipo. La opción B solo se justifica si las pruebas visuales demuestran que el match cut no basta.
+
 ### Skip
 El botón de saltar debe llevar directamente al modo jugable usando el mismo contexto de entrega. El resumen puede quedar disponible posteriormente en un cuaderno/registro de descubrimientos, pero no debe bloquear la entrada al juego ni obligar a ver un montaje acelerado.
 
@@ -212,7 +224,7 @@ El botón de saltar debe llevar directamente al modo jugable usando el mismo con
 ## 14. Fuentes
 
 ### Referencias cinematográficas
-1. [ARK: Survival Ascended — Survivor's Story Trailer](https://www.youtube.com/watch?v=wfbSu_yOFv4) y [entrevista de creación en Xbox Wire](https://news.xbox.com/en-us/2023/12/22/creation-of-new-story-trailer-for-ark-survival-ascended/).
+1. [ARK: Survival Ascended — Survivor's Story Trailer](https://www.youtube.com/watch?v=wfbSu_yOFv4) y [entrevista de creación en Xbox Wire](https://news.xbox.com/en-us/2023/12/22/creation-of-newest-story-trailer-for-ark-survival-ascended/).
 2. [ARK: Survival Evolved — detrás de cámaras del tráiler PIXOMONDO](https://survivetheark.com/index.php?/forums/topic/242726-pixomondo-live-action-ark-trailer-ark-soundtrack-behind-the-scenes/).
 3. [I Am Fish — página oficial de Curve Games](https://curvegames.com/our-games/i-am-fish/) y [tráiler de Bossa](https://www.youtube.com/watch?v=M280Ztm1ibg).
 4. [I Am Bread — web oficial](https://iambreadgame.com/).
