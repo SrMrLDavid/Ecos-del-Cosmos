@@ -41,6 +41,7 @@ func _ejecutar() -> void:
 		Vector3.ZERO
 	), "un evento cotidiano no puede iniciar una microcinemática")
 
+	Entrada.preparar()
 	var cierres: Array = []
 	micro.finalizada.connect(func(id: String, omitida: bool) -> void:
 		cierres.append({"id": id, "omitida": omitida})
@@ -148,6 +149,19 @@ func _ejecutar() -> void:
 		and not (anfitrion.get("b_baja") as Button).visible
 		and not (anfitrion.get("b_accion") as Button).visible,
 		"la escena oculta controles de movimiento y acción durante el momento")
+	var escape := InputEventKey.new()
+	escape.physical_keycode = KEY_ESCAPE
+	escape.pressed = true
+	var espacio := InputEventKey.new()
+	espacio.physical_keycode = KEY_SPACE
+	espacio.pressed = true
+	var mover := InputEventKey.new()
+	mover.physical_keycode = KEY_W
+	mover.pressed = true
+	comprobar(bool(anfitrion.call("_entrada_omite_micro", escape))
+		and bool(anfitrion.call("_entrada_omite_micro", espacio))
+		and not bool(anfitrion.call("_entrada_omite_micro", mover)),
+		"Escape/Atrás y Acción omiten antes de que Pausa capture Escape")
 	comprobar(Entrada.al_atras.is_valid() and Entrada.atras() and not micro_anfitrion.activa,
 		"el botón Atrás del sistema omite el momento sin abrir una pausa oculta")
 	comprobar(not Entrada.al_atras.is_valid() and pausa_falsa.boton_pausa.visible,
