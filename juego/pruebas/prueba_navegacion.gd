@@ -33,10 +33,7 @@ func _ready() -> void:
 	await _pausa()
 	Partidas.carpeta = carpeta0; Partidas.preparado = false; _limpiar()
 	print("Fallos: ", fallos)
-	get_tree().root.set_meta("ci_test_exit_code", 1 if fallos > 0 else 0)
-	await get_tree().process_frame
-	await get_tree().create_timer(0.25).timeout
-	queue_free()
+	get_tree().quit(1 if fallos > 0 else 0)
 
 # ------------------------------------------------------------------ lógica pura
 func _pura() -> void:
