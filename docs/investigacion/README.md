@@ -26,6 +26,7 @@ Las conversaciones y las bibliotecas externas ayudan a investigar; no sustituyen
 - [Estudio inicial de referencias Spore P1/P2](ESTUDIO_SPORE_P1_P2_INICIAL.md)
 - [Protocolo de aprovechamiento y trazabilidad](PROTOCOLO_APROVECHAMIENTO.md)
 - [Dirección artística artesanal y experiencia](../DIRECCION_ARTISTICA_Y_EXPERIENCIA.md)
+- [Auditoría de base visual y funcional para 010A](../reportes/2026-12-18_auditoria-base-visual-funcional-010A.md)
 - [Plan secuencial de 010A y 010B](../PLAN_010A_010B.md)
 
 ## Flujo obligatorio de trabajo
