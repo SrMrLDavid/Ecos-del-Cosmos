@@ -519,7 +519,8 @@ func _mover_camara() -> void:
 		5:
 			u = clampf((t - 34.2) / 6.0, 0.0, 1.0)
 			camara.position = Vector3(-0.2, 0.5, 6.2).lerp(Vector3(-0.35, 0.3, 4.6), u)
-			camara.look_at(Vector3(-0.4, 0.2, 3.0))
+			# El objetivo final coincide con el punto de mira de la cámara jugable.
+			camara.look_at(Vector3(-0.4, 0.65, 3.0))
 		_:
 			u = clampf((t - 30.0) / 9.0, 0.0, 1.0)
 			camara.position = Vector3(-6, 3, 17).lerp(Vector3(-3.5, 1.5, 11), u)
@@ -576,7 +577,10 @@ func _terminar() -> void:
 		_capturar_final()
 		return
 	await get_tree().create_timer(1.2).timeout
-	transicion.salto(camara, func(): Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false))
+	# Capturamos cámara y escala ANTES del zoom de transición, para no transferir el FOV alterado.
+	Partida.registrar_traspaso_inicio(camara, celula_cin)
+	await transicion.salto(camara, func(): pass, true)
+	await Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false)
 
 func _capturar() -> void:
 	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:
