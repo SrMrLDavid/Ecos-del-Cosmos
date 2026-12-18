@@ -49,6 +49,10 @@ func _ready() -> void:
 	if not Input.joy_connection_changed.is_connected(_al_cambiar_mando):
 		Input.joy_connection_changed.connect(_al_cambiar_mando)
 
+func _exit_tree() -> void:
+	if Input.joy_connection_changed.is_connected(_al_cambiar_mando):
+		Input.joy_connection_changed.disconnect(_al_cambiar_mando)
+
 func _input(evento: InputEvent) -> void:
 	registrar_evento(evento)
 
