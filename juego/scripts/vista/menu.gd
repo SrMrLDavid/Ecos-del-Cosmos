@@ -233,6 +233,7 @@ func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:
 	var f := HBoxContainer.new(); f.add_theme_constant_override("separation", 14)
 	var l := TemaHud.etiqueta(nombre, 18); l.custom_minimum_size = Vector2(110, 0); f.add_child(l)
 	var s := HSlider.new(); s.min_value = 0.0; s.max_value = 1.0; s.step = 0.05; s.value = valor; s.custom_minimum_size = Vector2(420, 30); s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	TemaHud.aplicar_deslizador(s)
 	s.value_changed.connect(cambio); f.add_child(s); return f
 
 func _refrescar_calidad() -> void:
@@ -364,7 +365,9 @@ func _crear_codigo(padre: Control) -> void:
 	var v := _fondo_pantalla("codigo", 860, 470, padre)
 	l_codigo_titulo = TemaHud.etiqueta("", 28, TemaHud.ACENTO); l_codigo_titulo.add_theme_font_override("font", TemaHud.fuente()); v.add_child(l_codigo_titulo)
 	te_codigo = TextEdit.new(); te_codigo.custom_minimum_size = Vector2(800, 170); te_codigo.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	te_codigo.add_theme_font_size_override("font_size", 14); v.add_child(te_codigo)
+	te_codigo.add_theme_font_size_override("font_size", 14)
+	TemaHud.aplicar_campo_texto(te_codigo)
+	v.add_child(te_codigo)
 	l_codigo_msg = _texto(v, "", 16, 800, Color(1.0, 0.85, 0.4))
 	fila_exportar = HBoxContainer.new(); fila_exportar.add_theme_constant_override("separation", 12); v.add_child(fila_exportar)
 	var bco := TemaHud.boton("Copiar al portapapeles", 18); bco.pressed.connect(_copiar_codigo); fila_exportar.add_child(bco)
