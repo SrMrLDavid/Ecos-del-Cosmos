@@ -29,6 +29,7 @@ const DURACION_TRASPASO_CINEMATICA := 2.4
 var pausa: Pausa
 var microcinematica: Microcinematica
 var _manejador_atras_micro_anterior := Callable()
+var _aviso_visible_antes_micro := true
 var l_dieta: Label
 var hecho_cap := {}
 var t := 0.0
@@ -293,6 +294,9 @@ func _iniciar_microcinematica_primera_division() -> void:
 		return
 	_manejador_atras_micro_anterior = Entrada.al_atras
 	Entrada.al_atras = _omitir_micro_atras
+	if is_instance_valid(l_aviso):
+		_aviso_visible_antes_micro = l_aviso.visible
+		l_aviso.visible = false
 	pausa.boton_pausa.visible = false
 	b_sube.visible = false
 	b_baja.visible = false
@@ -311,6 +315,8 @@ func _al_finalizar_microcinematica(_id: String, _omitida: bool) -> void:
 	if not is_instance_valid(pausa) or not is_instance_valid(microcinematica):
 		return
 	pausa.boton_pausa.visible = true
+	if is_instance_valid(l_aviso):
+		l_aviso.visible = _aviso_visible_antes_micro
 	b_sube.visible = true
 	b_baja.visible = true
 	circulo_joy.visible = tactil.activo
