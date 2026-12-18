@@ -15,15 +15,21 @@ func _init() -> void:
 func _ejecutar() -> void:
 	var semilla_anterior := Partida.semilla
 	Partida.semilla = 731205
-	var datos := Partida.mundo()
+	# Datos mínimos deterministas: esta prueba cubre el montaje, no la búsqueda de un mundo habitable.
+	var universo := Universo.new(Partida.UNIVERSO)
+	var estrella := {"radio_rsol": 1.0, "color": Color(1.0, 0.82, 0.58)}
+	var datos_sistema := {"estrella": estrella}
+	var mundo := {"galaxia": 0, "sistema": 0, "planeta": 0, "datos_sistema": datos_sistema}
+	var formacion := {"cuerpos": 3, "masas": [1.0, 1.4, 2.0]}
+	var entorno := {"tipo": "poza_termal"}
 
 	var script_cinematica: Script = load("res://scripts/vista/cinematica_inicio.gd")
 	var cinematica := Node3D.new()
 	cinematica.set_script(script_cinematica)
-	cinematica.set("universo", datos["universo"])
-	cinematica.set("mundo", datos["mundo"])
-	cinematica.set("formacion", datos["formacion"])
-	cinematica.set("entorno", datos["entorno"])
+	cinematica.set("universo", universo)
+	cinematica.set("mundo", mundo)
+	cinematica.set("formacion", formacion)
+	cinematica.set("entorno", entorno)
 
 	cinematica.call("_preparar_fase", 0)
 	var raices: Dictionary = cinematica.get("raices")
