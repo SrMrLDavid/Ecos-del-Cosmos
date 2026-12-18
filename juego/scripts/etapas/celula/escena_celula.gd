@@ -26,6 +26,9 @@ var fov_entrada := 70.0
 var escala_celula_entrada := 1.0
 var escala_celula_actual := 1.0
 const DURACION_TRASPASO_CINEMATICA := 2.4
+var pausa: Pausa
+var microcinematica: Microcinematica
+var integracion_microcinematica: MicrocinematicaDivision
 var l_dieta: Label
 var hecho_cap := {}
 var t := 0.0
@@ -85,7 +88,11 @@ func _ready() -> void:
 	camara = Camera3D.new(); camara.far = 1200.0; camara.fov = 70.0; camara.near = 0.05; add_child(camara)
 	_aplicar_traspaso_cinematica()
 	_crear_ui()
-	add_child(Pausa.new())
+	pausa = Pausa.new()
+	add_child(pausa)
+	microcinematica = Microcinematica.new()
+	add_child(microcinematica)
+	integracion_microcinematica = MicrocinematicaDivision.new(microcinematica)
 	_crear_audio()
 	_aviso("%s.\nReúne lípidos, aminoácidos y nucleótidos. Evita el peligro. A lo lejos, algo late." % entorno["titulo"], 7.0)
 
@@ -255,20 +262,63 @@ func _aviso(texto: String, seg: float) -> void:
 
 # ------------------------------------------------------------------ acciones
 func _accion() -> void:
+	if microcinematica != null and microcinematica.activa:
+		return
 	if sim.fase == "lista":
 		if sim.dividir():
 			b_accion.visible = false
 			_aviso("La membrana se estrecha… y se parte en dos. Ahora hay dos.", 4.0)
 			_hijas()
+			_iniciar_microcinematica_primera_division()
 	elif sim.fase in ["dividida", "completo"]:
 		panel_evo.visible = not panel_evo.visible
 		_refrescar_evo()
 
+## Solo el primer evento de división genera una microcinemática; nunca cada recurso o acción repetida.
+func _iniciar_microcinematica_primera_division() -> void:
+	if integracion_microcinematica == null or pausa == null:
+		return
+	var controles: Array[CanvasItem] = [b_sube, b_baja, b_accion]
+	integracion_microcinematica.iniciar_primera_division(
+		sim,
+		captura,
+		hijas_nodos,
+		camara,
+		_actualizar_visual_hijas,
+		pausa.boton_pausa,
+		l_aviso,
+		controles,
+		circulo_joy,
+		tactil.activo
+	)
+
 func _hijas() -> void:
-	for h in hijas_nodos: h.queue_free()
+	for h in hijas_nodos:
+		h.queue_free()
 	hijas_nodos.clear()
 	for i in 2:
-		var h := Criatura.new(); add_child(h); h.aplicar(genoma); h.scale = Vector3.ONE * 0.85; hijas_nodos.append(h)
+		var h := Criatura.new()
+		add_child(h)
+		h.aplicar(genoma)
+		h.scale = Vector3.ONE * 0.85
+		hijas_nodos.append(h)
+	_actualizar_visual_hijas()
+
+## Actualiza la posición inicial de las dos hijas en el mismo instante en que nacen.
+## También se usa antes de una microcinemática, porque durante ella la simulación no avanza.
+func _actualizar_visual_hijas() -> void:
+	for i in hijas_nodos.size():
+		var h: Node3D = hijas_nodos[i]
+		var off := Vector3(
+			sin(t * 0.8 + i * 3.0) * 2.2 + (3.0 if i == 0 else -3.0),
+			cos(t * 0.6 + i) * 0.9,
+			sin(t * 0.5 + i) * 2.0
+		)
+		h.global_position = sim.pos + off
+		h.global_transform.basis = Basis.looking_at(
+			direccion_nado.rotated(Vector3.UP, 0.4 if i == 0 else -0.4),
+			Vector3.UP
+		).scaled(Vector3.ONE * 0.85)
 
 func _refrescar_evo() -> void:
 	for pn in botones_evo:
@@ -286,7 +336,15 @@ func _evolucionar(pn: String) -> void:
 	_aviso("Algo nuevo crece en tu cuerpo: %s." % Genoma.PARTES[pn]["nombre"], 3.5)
 
 # ------------------------------------------------------------------ entrada
+func _input(ev: InputEvent) -> void:
+	# El componente intercepta antes de que el panel de pausa capture Escape.
+	if integracion_microcinematica != null and integracion_microcinematica.procesar_entrada(ev):
+		get_viewport().set_input_as_handled()
+
 func _unhandled_input(ev: InputEvent) -> void:
+	if microcinematica != null and microcinematica.activa:
+		get_viewport().set_input_as_handled()
+		return
 	var vs := get_viewport().get_visible_rect().size
 	var g := tactil.procesar(ev, vs)
 	Entrada.tactil_mover = tactil.mov
@@ -302,6 +360,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN: dist_cam = minf(16.0, dist_cam + 0.7)
 
 func _exit_tree() -> void:
+	if integracion_microcinematica != null:
+		integracion_microcinematica.liberar()
 	Entrada.tactil_mover = Vector2.ZERO
 	Partida.recolector = Callable()
 
@@ -311,6 +371,9 @@ func _mirar(rel: Vector2) -> void:
 
 # ------------------------------------------------------------------ bucle
 func _process(delta: float) -> void:
+	# La escena se queda inmóvil mientras la cámara del microevento se anima en su propio CanvasLayer.
+	if microcinematica != null and microcinematica.activa:
+		return
 	t += delta
 	_actualizar_entrada_cinematica(delta)
 	var base := Basis.from_euler(Vector3(pitch, yaw, 0.0))
@@ -364,11 +427,7 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 	criatura.estrem = sim.estremecimiento
 	l_dieta.text = Genoma.dieta(genoma)
 	criatura.avanzar(sim.vel, delta)
-	for i in hijas_nodos.size():
-		var h: Node3D = hijas_nodos[i]
-		var off := Vector3(sin(t * 0.8 + i * 3.0) * 2.2 + (3.0 if i == 0 else -3.0), cos(t * 0.6 + i) * 0.9, sin(t * 0.5 + i) * 2.0)
-		h.global_position = (sim.hijas[i] as Vector3) if false else sim.pos + off + Vector3(0, 0, 0)
-		h.global_transform.basis = Basis.looking_at(direccion_nado.rotated(Vector3.UP, 0.4 * (1 if i == 0 else -1)), Vector3.UP).scaled(Vector3.ONE * 0.85)
+	_actualizar_visual_hijas()
 	var cuenta := [0, 0, 0]
 	for i in sim.moleculas.size():
 		var k: int = sim.moleculas[i]["tipo"]; var mm: MultiMesh = (multi[k] as MultiMeshInstance3D).multimesh
