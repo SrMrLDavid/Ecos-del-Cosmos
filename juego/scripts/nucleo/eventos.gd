@@ -17,6 +17,8 @@ const ESCENA_CAMBIA := "escena_cambia"         # {a}
 const RANURA_RECUPERADA := "ranura_recuperada" # {ranura}
 const CALIDAD_CAMBIADA := "calidad_cambiada"   # {accion, escala, recorte}
 const PANTALLA_CAMBIADA := "pantalla_cambiada" # {de, a, profundidad}
+const MICROCINEMATICA_INICIADA := "microcinematica_iniciada" # {id, duracion}
+const MICROCINEMATICA_TERMINADA := "microcinematica_terminada" # {id, omitida}
 
 const MAX_SUSCRIPTORES := 32
 static var _susc: Dictionary = {}              # nombre -> Array[Callable]
