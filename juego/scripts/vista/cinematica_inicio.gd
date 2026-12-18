@@ -1,7 +1,7 @@
 extends Node3D
-## Cinemática de inicio (Entrada 002). Historia: una señal antigua cruza el cosmos, llega a un sistema joven,
-## varios protoplanetas chocan y se funden en un mundo con lunas, y "algo escucha".
-## Fases: 0 universo, 1 galaxia, 2 sistema joven, 3 colisión, 4 mundo. Cada cambio usa la transición de salto.
+## Apertura en tiempo real: presenta escalas cósmicas y lleva el mundo generado por la semilla hasta la protocélula.
+## La historia, los diálogos y el motivo narrativo siguen abiertos; aquí solo se implementa la puesta en escena técnica.
+## Fases: 0 expansión, 1 galaxia, 2 sistema joven, 3 colisión, 4 mundo, 5 origen celular.
 
 const SEMILLA := 20261206
 const T_FASES := [0.0, 7.0, 13.0, 20.5, 30.0, 34.2]
