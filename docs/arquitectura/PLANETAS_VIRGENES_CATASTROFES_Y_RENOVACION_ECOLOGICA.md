@@ -374,3 +374,32 @@ No cambia la numeración oficial de ORIGIN 001-PROTOTYPE ni amplía automáticam
 - Cómo se distribuyen los eventos entre servidores y regiones en el futuro online.
 
 **Estado:** documento de investigación y diseño complementario. No modifica código, no declara implementado el multijugador, la reproducción, las catástrofes ni la gestión LOD. Pendiente de revisión del PO y de integración ordenada con la arquitectura del universo compartido.
+
+
+## 14. Auditoría del código existente (rama de Claude revisada el 2026-12-18)
+
+Se revisaron los archivos completos juego/scripts/nucleo/partida.gd y juego/scripts/vista/cinematica_inicio.gd en la rama claude/origin001-e010p-microbio-sensorial.
+
+### Lo que ya está parcialmente alineado
+
+- Partida.UNIVERSO fija el valor 20261206.
+- Partida.nueva() genera una semilla distinta para la nueva partida.
+- Partida.mundo() construye Universo.new(UNIVERSO) y llama a buscar_mundo_inicial(0, 4000, semilla % 100000). Por tanto, la semilla de partida selecciona un mundo inicial a partir de una base de universo fija; no significa que se genere un universo maestro completamente nuevo cada vez.
+- Partida.mundo() obtiene también formacion_mundo() y entorno_origen() para ese mundo.
+- cinematica_inicio.gd llama a Partida.mundo() en _ready() y utiliza los mismos datos de galaxia, sistema, planeta, formación y entorno para construir las fases cinematográficas.
+- En particular, _crear_galaxia() consulta universo.galaxia(mundo["galaxia"]); _crear_sistema_joven(), _crear_colision() y _crear_origen() consumen datos de la partida y/o usan subsemillas derivadas de Partida.semilla.
+- La constante SEMILLA de cinematica_inicio.gd inicializa el campo de puntos de fondo construido en _crear_universo(). No es la semilla que selecciona el planeta del jugador.
+
+### Lo que falta para cumplir la nueva regla del PO
+
+- Partida.a_diccionario() persiste actualmente la semilla de partida y el progreso, pero no una identidad global versionada del universo ni un registro compartido de estado biológico de cada planeta.
+- Partida.mundo() selecciona mediante buscar_mundo_inicial(); en el código inspeccionado no se observa una consulta a un registro persistente que excluya planetas donde ya comenzó vida.
+- Tampoco se observa una reserva atómica compartida que impida que dos jugadores online reciban el mismo planeta como origen independiente.
+- El código consultado reconstruye el mundo determinísticamente desde la semilla, pero todavía no constituye por sí solo un sistema de universo online persistente con historial mutable compartido.
+- La cinemática ya comparte buena parte de los datos del mundo de la partida. El trabajo futuro consiste en fortalecer la fuente canónica de identidad/historia del planeta, añadir la elegibilidad biológica y hacer que la cinemática represente la historia completa del planeta asignado, no en rehacer sin motivo la conexión que ya existe.
+
+### Consecuencia para el plan
+
+No se debe descartar ni reemplazar Partida.mundo() o la cinemática actual sin una auditoría adicional de Universo, sus pruebas y todos sus consumidores. La evolución preferible es extender el contrato actual de selección para que consulte planetas elegibles y mantenga la compatibilidad con los guardados existentes mediante migraciones versionadas.
+
+**Límite de la auditoría:** se revisaron los dos archivos indicados en la rama de Claude. No se inspeccionó aquí la implementación interna de Universo, ni se ejecutó Godot o sus pruebas. Por tanto, no se afirma que el catálogo actual contenga un número determinado de galaxias ni que el comportamiento esté validado en ejecución.
