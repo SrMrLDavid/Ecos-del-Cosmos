@@ -281,7 +281,9 @@ func _iniciar_microcinematica_primera_division() -> void:
 		return
 	if hijas_nodos.size() != 2 or sim.hijas.size() != 2:
 		return
-	var foco := (sim.hijas[0] as Vector3).lerp(sim.hijas[1] as Vector3, 0.5)
+	# Las posiciones visuales deben actualizarse antes de congelar el siguiente frame.
+	_actualizar_visual_hijas()
+	var foco := (hijas_nodos[0].global_position + hijas_nodos[1].global_position) * 0.5
 	var iniciada := microcinematica.iniciar(
 		"primera_division",
 		"Una vida se divide",
@@ -324,10 +326,32 @@ func _al_finalizar_microcinematica(_id: String, _omitida: bool) -> void:
 		_actualizar_ui()
 
 func _hijas() -> void:
-	for h in hijas_nodos: h.queue_free()
+	for h in hijas_nodos:
+		h.queue_free()
 	hijas_nodos.clear()
 	for i in 2:
-		var h := Criatura.new(); add_child(h); h.aplicar(genoma); h.scale = Vector3.ONE * 0.85; hijas_nodos.append(h)
+		var h := Criatura.new()
+		add_child(h)
+		h.aplicar(genoma)
+		h.scale = Vector3.ONE * 0.85
+		hijas_nodos.append(h)
+	_actualizar_visual_hijas()
+
+## Actualiza la posición inicial de las dos hijas en el mismo instante en que nacen.
+## También se usa antes de una microcinemática, porque durante ella la simulación no avanza.
+func _actualizar_visual_hijas() -> void:
+	for i in hijas_nodos.size():
+		var h: Node3D = hijas_nodos[i]
+		var off := Vector3(
+			sin(t * 0.8 + i * 3.0) * 2.2 + (3.0 if i == 0 else -3.0),
+			cos(t * 0.6 + i) * 0.9,
+			sin(t * 0.5 + i) * 2.0
+		)
+		h.global_position = sim.pos + off
+		h.global_transform.basis = Basis.looking_at(
+			direccion_nado.rotated(Vector3.UP, 0.4 if i == 0 else -0.4),
+			Vector3.UP
+		).scaled(Vector3.ONE * 0.85)
 
 func _refrescar_evo() -> void:
 	for pn in botones_evo:
@@ -444,11 +468,7 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 	criatura.estrem = sim.estremecimiento
 	l_dieta.text = Genoma.dieta(genoma)
 	criatura.avanzar(sim.vel, delta)
-	for i in hijas_nodos.size():
-		var h: Node3D = hijas_nodos[i]
-		var off := Vector3(sin(t * 0.8 + i * 3.0) * 2.2 + (3.0 if i == 0 else -3.0), cos(t * 0.6 + i) * 0.9, sin(t * 0.5 + i) * 2.0)
-		h.global_position = (sim.hijas[i] as Vector3) if false else sim.pos + off + Vector3(0, 0, 0)
-		h.global_transform.basis = Basis.looking_at(direccion_nado.rotated(Vector3.UP, 0.4 * (1 if i == 0 else -1)), Vector3.UP).scaled(Vector3.ONE * 0.85)
+	_actualizar_visual_hijas()
 	var cuenta := [0, 0, 0]
 	for i in sim.moleculas.size():
 		var k: int = sim.moleculas[i]["tipo"]; var mm: MultiMesh = (multi[k] as MultiMeshInstance3D).multimesh
