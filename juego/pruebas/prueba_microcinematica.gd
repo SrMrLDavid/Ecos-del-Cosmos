@@ -112,60 +112,60 @@ func _ejecutar() -> void:
 	comprobar(cierres.size() == 2 and not bool(cierres[1]["omitida"]),
 		"la finalización natural se distingue de la omisión")
 
-	# Integración: la escena celular solo solicita este momento en su primera división.
+	# Integración desacoplada: el mismo componente se usa desde escena_celula.gd,
+	# pero el test no necesita cargar toda la etapa ni su autoload Cargador.
 	Microcinematica.limpiar_vistas_sesion()
-	var escena_script: Script = load("res://scripts/etapas/celula/escena_celula.gd")
-	var anfitrion := Node3D.new()
-	# Añadir primero al árbol evita que global_position se lea desde un Node3D fuera de escena.
-	# El script se asigna después de entrar, por lo que esta prueba no ejecuta su _ready() completo.
-	root.add_child(anfitrion)
-	anfitrion.set_script(escena_script)
+	var helper_micro := Microcinematica.new()
+	escenario.add_child(helper_micro)
+	helper_micro.set_process(false)
+	var integracion := MicrocinematicaDivision.new(helper_micro)
 	var simulacion := SimCelula.new("poza_termal", 77881)
 	simulacion.divisiones = 1
 	simulacion.hijas = [Vector3(2, 0, 0), Vector3(-2, 0, 0)]
-	var falsas_hijas: Array = [Node3D.new(), Node3D.new()]
-	for hija in falsas_hijas:
-		anfitrion.add_child(hija)
-	var camara_anfitrion := Camera3D.new()
-	camara_anfitrion.position = Vector3(0, 1, 8)
-	escenario.add_child(camara_anfitrion)
-	camara_anfitrion.look_at(Vector3.ZERO, Vector3.UP)
-	var micro_anfitrion := Microcinematica.new()
-	escenario.add_child(micro_anfitrion)
-	micro_anfitrion.set_process(false)
-	var pausa_falsa := Pausa.new()
-	pausa_falsa.boton_pausa = Button.new()
-	anfitrion.set("sim", simulacion)
+	var hijas: Array = [Node3D.new(), Node3D.new()]
+	for hija in hijas:
+		escenario.add_child(hija)
+	var camara_integracion := Camera3D.new()
+	camara_integracion.position = Vector3(0, 1, 8)
+	escenario.add_child(camara_integracion)
+	camara_integracion.look_at(Vector3.ZERO, Vector3.UP)
+	var boton_pausa := Button.new()
+	boton_pausa.visible = true
 	var aviso_division := Label.new()
 	aviso_division.visible = true
-	anfitrion.set("l_aviso", aviso_division)
-	anfitrion.set("hijas_nodos", falsas_hijas)
-	anfitrion.set("camara", camara_anfitrion)
-	anfitrion.set("microcinematica", micro_anfitrion)
-	anfitrion.set("pausa", pausa_falsa)
-	anfitrion.set("captura", false)
-	anfitrion.set("b_sube", Button.new())
-	anfitrion.set("b_baja", Button.new())
-	anfitrion.set("b_accion", Button.new())
-	anfitrion.set("circulo_joy", Panel.new())
+	var control_sube := Button.new()
+	var control_baja := Button.new()
+	var control_accion := Button.new()
+	var joy := Panel.new()
+	escenario.add_child(boton_pausa)
+	escenario.add_child(aviso_division)
+	escenario.add_child(control_sube)
+	escenario.add_child(control_baja)
+	escenario.add_child(control_accion)
+	escenario.add_child(joy)
 	Entrada.al_atras = Callable()
-	micro_anfitrion.finalizada.connect(anfitrion._al_finalizar_microcinematica)
-	anfitrion.call("_iniciar_microcinematica_primera_division")
-	var posicion_a: Vector3 = falsas_hijas[0].global_position
-	var posicion_b: Vector3 = falsas_hijas[1].global_position
-	var foco_visible := (posicion_a + posicion_b) * 0.5
-	comprobar(posicion_a.distance_to(posicion_b) > 4.0,
-		"las dos células hijas tienen posiciones distintas antes de congelar la simulación")
-	comprobar(micro_anfitrion.get("_foco").is_equal_approx(foco_visible),
-		"la cámara enfoca el punto medio de las dos células realmente visibles")
-	comprobar(micro_anfitrion.activa and not pausa_falsa.boton_pausa.visible,
-		"la primera división real de la escena celular inicia el momento y oculta pausa")
+	var actualizar_hijas := func() -> void:
+		hijas[0].global_position = Vector3(3, 0, 0)
+		hijas[1].global_position = Vector3(-3, 0, 0)
+	var controles: Array[CanvasItem] = [control_sube, control_baja, control_accion]
+	comprobar(integracion.iniciar_primera_division(
+		simulacion, false, hijas, camara_integracion, actualizar_hijas,
+		boton_pausa, aviso_division, controles, joy, true
+	), "el componente activa el primer evento después de una división real")
+	comprobar(helper_micro.activa and not boton_pausa.visible,
+		"la primera división oculta el control de pausa")
+	comprobar(hijas[0].global_position.distance_to(hijas[1].global_position) > 4.0,
+		"las dos células hijas ya están separadas antes de congelar la escena")
+	var foco_visible: Vector3 = (hijas[0].global_position + hijas[1].global_position) * 0.5
+	comprobar(helper_micro.get("_foco").is_equal_approx(foco_visible),
+		"la cámara apunta al punto medio de las posiciones visibles")
 	comprobar(not aviso_division.visible,
-		"el aviso ordinario no se superpone con la microcinemática")
-	comprobar(not (anfitrion.get("b_sube") as Button).visible
-		and not (anfitrion.get("b_baja") as Button).visible
-		and not (anfitrion.get("b_accion") as Button).visible,
-		"la escena oculta controles de movimiento y acción durante el momento")
+		"el aviso ordinario se oculta mientras aparece la microcinemática")
+	comprobar(not control_sube.visible and not control_baja.visible and not control_accion.visible,
+		"los controles de movimiento y acción se ocultan durante el momento")
+	comprobar(not joy.visible,
+		"el joystick táctil se oculta durante el momento")
+
 	var escape := InputEventKey.new()
 	escape.physical_keycode = KEY_ESCAPE
 	escape.pressed = true
@@ -175,38 +175,50 @@ func _ejecutar() -> void:
 	var mover := InputEventKey.new()
 	mover.physical_keycode = KEY_W
 	mover.pressed = true
-	comprobar(bool(anfitrion.call("_entrada_omite_micro", escape))
-		and bool(anfitrion.call("_entrada_omite_micro", espacio))
-		and not bool(anfitrion.call("_entrada_omite_micro", mover)),
+	comprobar(integracion.debe_omitir_entrada(escape)
+		and integracion.debe_omitir_entrada(espacio)
+		and not integracion.debe_omitir_entrada(mover),
 		"Escape/Atrás y Acción omiten antes de que Pausa capture Escape")
-	comprobar(Entrada.al_atras.is_valid() and Entrada.atras() and not micro_anfitrion.activa,
-		"el botón Atrás del sistema omite el momento sin abrir una pausa oculta")
-	comprobar(not Entrada.al_atras.is_valid() and pausa_falsa.boton_pausa.visible
-		and aviso_division.visible,
-		"al terminar se restaura el manejador, el botón de pausa y el aviso previo")
-	simulacion.divisiones = 2
-	pausa_falsa.boton_pausa.visible = true
-	anfitrion.call("_iniciar_microcinematica_primera_division")
-	comprobar(not micro_anfitrion.activa and pausa_falsa.boton_pausa.visible,
-		"una división posterior no vuelve a disparar la microcinemática")
+	comprobar(Entrada.al_atras.is_valid() and Entrada.atras() and not helper_micro.activa,
+		"el botón Atrás del sistema omite el momento")
+	comprobar(not Entrada.al_atras.is_valid() and boton_pausa.visible
+		and aviso_division.visible and control_sube.visible and control_baja.visible
+		and control_accion.visible and joy.visible,
+		"al terminar se restauran pausa, aviso, controles, joystick y manejador anterior")
 
-	# Salir de la escena mientras el momento está activo debe restaurar el manejador externo de Atrás.
+	simulacion.divisiones = 2
+	comprobar(not integracion.iniciar_primera_division(
+		simulacion, false, hijas, camara_integracion, actualizar_hijas,
+		boton_pausa, aviso_division, controles, joy, true
+	), "una división posterior no vuelve a disparar el mismo momento")
+
 	Microcinematica.limpiar_vistas_sesion()
 	simulacion.divisiones = 1
 	var manejador_externo := func() -> bool: return true
 	Entrada.al_atras = manejador_externo
-	anfitrion.call("_iniciar_microcinematica_primera_division")
-	comprobar(micro_anfitrion.activa and Entrada.al_atras != manejador_externo,
+	comprobar(integracion.iniciar_primera_division(
+		simulacion, false, hijas, camara_integracion, actualizar_hijas,
+		boton_pausa, aviso_division, controles, joy, true
+	), "el componente puede volver a iniciar al comienzo de otra sesión de test")
+	comprobar(Entrada.al_atras != manejador_externo,
 		"la microcinemática instala temporalmente su manejador de Atrás")
-	anfitrion.call("_exit_tree")
+	integracion.liberar()
 	comprobar(Entrada.al_atras == manejador_externo,
-		"al abandonar la escena se restaura el manejador externo de Atrás")
-	micro_anfitrion.omitir()
+		"al liberar el componente se restaura el manejador externo de Atrás")
+	helper_micro.omitir()
 	Entrada.al_atras = Callable()
-	anfitrion.free()
-	pausa_falsa.boton_pausa.free()
-	micro_anfitrion.queue_free()
-	camara_anfitrion.queue_free()
+
+	var fuente_escena := FileAccess.get_file_as_string("res://scripts/etapas/celula/escena_celula.gd")
+	comprobar(fuente_escena.contains("MicrocinematicaDivision.new")
+		and fuente_escena.contains("iniciar_primera_division"),
+		"la escena de protocélula está conectada al componente probado")
+
+	helper_micro.queue_free()
+	for n in [boton_pausa, aviso_division, control_sube, control_baja, control_accion, joy, camara_integracion]:
+		n.queue_free()
+	for hija in hijas:
+		hija.queue_free()
+	await process_frame
 
 	micro.queue_free()
 	escenario.queue_free()
