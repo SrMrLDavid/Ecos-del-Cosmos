@@ -182,6 +182,7 @@ func _mostrar_fallo_carga() -> void:
 	if fallo:
 		return
 	fallo = true
+	listo = true
 	l_titulo.text = "No se pudo cargar"
 	l_cat.text = "CARGA INTERRUMPIDA"
 	l_texto.text = "No se pudo preparar esta escena. Tu partida guardada no se ha reemplazado. Puedes volver al menú e intentarlo de nuevo."
