@@ -136,7 +136,7 @@ func _ejecutar() -> void:
 	var menu_test: Node3D = load("res://scripts/vista/menu.gd").new()
 	var etiqueta_menu := Label.new()
 	menu_test.set("l_modo_entrada", etiqueta_menu)
-	detector_global.signal("modo_cambiado").connect(Callable(menu_test, "_al_cambiar_modo_entrada"))
+	detector_global.connect("modo_cambiado", Callable(menu_test, "_al_cambiar_modo_entrada"))
 	detector_global.call("registrar_evento", tecla)
 	menu_test.call("_actualizar_modo_entrada")
 	comprobar(etiqueta_menu.text.contains("Teclado y ratón"),
@@ -144,7 +144,7 @@ func _ejecutar() -> void:
 	detector_global.call("registrar_evento", toque)
 	comprobar(etiqueta_menu.text.contains("Pantalla táctil"),
 		"el menú actualiza el indicador al cambiar a táctil")
-	detector_global.signal("modo_cambiado").disconnect(Callable(menu_test, "_al_cambiar_modo_entrada"))
+	detector_global.disconnect("modo_cambiado", Callable(menu_test, "_al_cambiar_modo_entrada"))
 	menu_test.free()
 
 	var pausa := Pausa.new()
