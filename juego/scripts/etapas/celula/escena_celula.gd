@@ -63,6 +63,7 @@ var panel_evo: PanelContainer
 var botones_evo := {}
 var panel_fin: PanelContainer
 var circulo_joy: Panel
+var l_ayuda_entrada: Label
 var temblor := 0.0
 
 func _ready() -> void:
@@ -93,6 +94,9 @@ func _ready() -> void:
 	microcinematica = Microcinematica.new()
 	add_child(microcinematica)
 	integracion_microcinematica = MicrocinematicaDivision.new(microcinematica)
+	if not DetectorEntrada.modo_cambiado.is_connected(_al_cambiar_modo_entrada):
+		DetectorEntrada.modo_cambiado.connect(_al_cambiar_modo_entrada)
+	_actualizar_ayuda_entrada()
 	_crear_audio()
 	_aviso("%s.\nReúne lípidos, aminoácidos y nucleótidos. Evita el peligro. A lo lejos, algo late." % entorno["titulo"], 7.0)
 
@@ -232,6 +236,23 @@ func _crear_ui() -> void:
 	circulo_joy = Panel.new(); circulo_joy.size = Vector2(150, 150); circulo_joy.visible = false; circulo_joy.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sb := StyleBoxFlat.new(); sb.bg_color = Color(1, 1, 1, 0.08); sb.set_corner_radius_all(75); sb.set_border_width_all(2); sb.border_color = Color(1, 1, 1, 0.35)
 	circulo_joy.add_theme_stylebox_override("panel", sb); cl.add_child(circulo_joy)
+	# Ayuda compacta y dinámica: cambia con el último dispositivo usado.
+	var ayuda := VBoxContainer.new()
+	ayuda.add_theme_constant_override("separation", 2)
+	l_ayuda_entrada = TemaHud.etiqueta("", 12, TemaArtesanal.TINTA)
+	l_ayuda_entrada.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l_ayuda_entrada.custom_minimum_size = Vector2(310, 0)
+	l_ayuda_entrada.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ayuda.add_child(l_ayuda_entrada)
+	var tarjeta_ayuda := TemaHud.tarjeta_de_contenido(ayuda, "papel", 9, 0.88)
+	tarjeta_ayuda.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	tarjeta_ayuda.offset_left = 14
+	tarjeta_ayuda.offset_right = 350
+	tarjeta_ayuda.offset_top = -98
+	tarjeta_ayuda.offset_bottom = -14
+	tarjeta_ayuda.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cl.add_child(tarjeta_ayuda)
+
 	# panel de evolución
 	panel_evo = TemaHud.panel(0.88); TemaHud.centrar(panel_evo, 660)
 	var ve := VBoxContainer.new(); ve.add_theme_constant_override("separation", 10); panel_evo.add_child(ve)
@@ -278,7 +299,7 @@ func _accion() -> void:
 func _iniciar_microcinematica_primera_division() -> void:
 	if integracion_microcinematica == null or pausa == null:
 		return
-	var controles: Array[CanvasItem] = [b_sube, b_baja, b_accion]
+	var controles: Array[CanvasItem] = [b_sube, b_baja, b_accion, l_ayuda_entrada]
 	integracion_microcinematica.iniciar_primera_division(
 		sim,
 		captura,
@@ -346,10 +367,15 @@ func _unhandled_input(ev: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	var vs := get_viewport().get_visible_rect().size
-	var g := tactil.procesar(ev, vs)
+	var g := Vector2.ZERO
+	if DetectorEntrada.usa_controles_tactiles():
+		g = tactil.procesar(ev, vs)
+	else:
+		tactil.reiniciar()
 	Entrada.tactil_mover = tactil.mov
-	circulo_joy.visible = tactil.activo
+	circulo_joy.visible = DetectorEntrada.usa_controles_tactiles() and tactil.activo
 	if tactil.activo: circulo_joy.position = tactil.origen - Vector2(75, 75)
+	_actualizar_ayuda_entrada()
 	if g != Vector2.ZERO: _mirar(g * 0.006)
 	if ev is InputEventMouseMotion:
 		if ev.device != -1 and (ev.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0: _mirar(ev.relative * 0.004)
@@ -360,10 +386,44 @@ func _unhandled_input(ev: InputEvent) -> void:
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN: dist_cam = minf(16.0, dist_cam + 0.7)
 
 func _exit_tree() -> void:
+	if DetectorEntrada.modo_cambiado.is_connected(_al_cambiar_modo_entrada):
+		DetectorEntrada.modo_cambiado.disconnect(_al_cambiar_modo_entrada)
 	if integracion_microcinematica != null:
 		integracion_microcinematica.liberar()
+	tactil.reiniciar()
 	Entrada.tactil_mover = Vector2.ZERO
 	Partida.recolector = Callable()
+
+
+func _al_cambiar_modo_entrada(_modo: int, _dispositivo_id: int, _nombre: String) -> void:
+	if not DetectorEntrada.usa_controles_tactiles():
+		tactil.reiniciar()
+		Entrada.tactil_mover = Vector2.ZERO
+	_actualizar_ayuda_entrada()
+
+func _actualizar_ayuda_entrada() -> void:
+	if not is_instance_valid(l_ayuda_entrada):
+		return
+	if microcinematica != null and microcinematica.activa:
+		l_ayuda_entrada.visible = false
+		return
+
+	match DetectorEntrada.modo_actual:
+		DetectorEntrada.MODO_TACTIL:
+			l_ayuda_entrada.text = "Mover: joystick · Mirar: desliza · Acción: toca «Dividir»"
+			l_ayuda_entrada.visible = not tactil.activo
+		DetectorEntrada.MODO_MANDO:
+			l_ayuda_entrada.text = "Mover: stick izq. · Mirar: stick der. · Acción: %s · Pausa: %s" % [
+				DetectorEntrada.etiqueta_accion("accion"),
+				DetectorEntrada.etiqueta_accion("pausa")
+			]
+			l_ayuda_entrada.visible = true
+		_:
+			l_ayuda_entrada.text = "Mover: WASD · Mirar: ratón · Acción: %s · Pausa: %s" % [
+				DetectorEntrada.etiqueta_accion("accion"),
+				DetectorEntrada.etiqueta_accion("pausa")
+			]
+			l_ayuda_entrada.visible = true
 
 func _mirar(rel: Vector2) -> void:
 	yaw -= rel.x
@@ -376,7 +436,14 @@ func _process(delta: float) -> void:
 		return
 	t += delta
 	_actualizar_entrada_cinematica(delta)
+	# El stick derecho comparte la acción lógica «mirar» con teclado/ratón y tacto.
 	var base := Basis.from_euler(Vector3(pitch, yaw, 0.0))
+	var mirada_mando := Entrada.mirar()
+	if mirada_mando.length_squared() > 0.0001:
+		_mirar(mirada_mando * delta * 2.4)
+		base = Basis.from_euler(Vector3(pitch, yaw, 0.0))
+	circulo_joy.visible = DetectorEntrada.usa_controles_tactiles() and tactil.activo
+	_actualizar_ayuda_entrada()
 	var mov := Vector3.ZERO
 	var m2 := Entrada.mover()
 	mov = (-base.z * m2.y + base.x * m2.x)
