@@ -143,6 +143,12 @@ func _nuevo_consejo() -> void:
 	panel_consejo.modulate.a = 0.0
 	create_tween().tween_property(panel_consejo, "modulate:a", 1.0, 0.6)
 
+## Normaliza el porcentaje real sin declarar finalizado el precalentamiento antes de tiempo.
+func _progreso_visible(real: float, estado: int, hilo_activo: bool) -> float:
+	if estado != ResourceLoader.THREAD_LOAD_LOADED:
+		return clampf(real, 0.0, 1.0)
+	return minf(clampf(real, 0.0, 1.0), 0.94) if hilo_activo else 1.0
+
 func _process(delta: float) -> void:
 	t += delta; t_consejo += delta
 	_ciclar_laminas(delta)
@@ -154,12 +160,8 @@ func _process(delta: float) -> void:
 	if estado == ResourceLoader.THREAD_LOAD_FAILED or estado == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		_mostrar_fallo_carga()
 		return
-	if estado == ResourceLoader.THREAD_LOAD_LOADED:
-		if hilo != null and hilo.is_alive():
-			# La escena ya está en memoria, pero el precalentamiento de la partida sigue activo.
-			real = minf(real, 0.94)
-		else:
-			real = 1.0
+	# El último tramo se reserva para el precalentamiento de la partida.
+	real = _progreso_visible(real, estado, hilo != null and hilo.is_alive())
 	var minimo := MIN_ARRANQUE if tipo == "arranque" else MIN_PARTIDA
 	var objetivo := minf(real, clampf(t / minimo, 0.0, 1.0))
 	progreso = lerpf(progreso, objetivo, clampf(delta * 4.0, 0.0, 1.0))
