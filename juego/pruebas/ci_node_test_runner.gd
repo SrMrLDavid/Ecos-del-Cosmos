@@ -1,6 +1,6 @@
 extends SceneTree
-## Ejecuta pruebas heredadas que extienden Node en un SceneTree headless.
-## Uso desde CI:
+## Ejecuta pruebas heredadas de Node en un SceneTree headless y recoge su resultado.
+## Uso:
 ## godot --headless --path juego --script res://pruebas/ci_node_test_runner.gd -- res://pruebas/prueba_audio.gd
 
 func _initialize() -> void:
@@ -26,4 +26,9 @@ func _cargar_prueba() -> void:
 		quit(2)
 		return
 
+	instancia.tree_exited.connect(_prueba_terminada)
 	root.add_child(instancia)
+
+func _prueba_terminada() -> void:
+	var codigo := int(root.get_meta("ci_test_exit_code", 1))
+	quit(codigo)
