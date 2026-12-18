@@ -146,6 +146,13 @@ func _ejecutar() -> void:
 	Entrada.al_atras = Callable()
 	micro_anfitrion.finalizada.connect(anfitrion._al_finalizar_microcinematica)
 	anfitrion.call("_iniciar_microcinematica_primera_division")
+	var posicion_a: Vector3 = falsas_hijas[0].global_position
+	var posicion_b: Vector3 = falsas_hijas[1].global_position
+	var foco_visible := (posicion_a + posicion_b) * 0.5
+	comprobar(posicion_a.distance_to(posicion_b) > 4.0,
+		"las dos células hijas tienen posiciones distintas antes de congelar la simulación")
+	comprobar(micro_anfitrion.get("_foco").is_equal_approx(foco_visible),
+		"la cámara enfoca el punto medio de las dos células realmente visibles")
 	comprobar(micro_anfitrion.activa and not pausa_falsa.boton_pausa.visible,
 		"la primera división real de la escena celular inicia el momento y oculta pausa")
 	comprobar(not aviso_division.visible,
