@@ -39,7 +39,8 @@ El primer disparador integrado está en \`escena_celula.gd\`:
 - solo se comprueba después de que \`SimCelula.dividir()\` haya tenido éxito;
 - requiere \`sim.divisiones == 1\`;
 - no se ejecuta en capturas automáticas;
-- utiliza como foco el centro entre las dos células hijas;
+- posiciona las dos células hijas en el mismo instante en que se crean, antes de congelar la simulación;
+- utiliza como foco el punto medio entre las posiciones visibles de ambas células (no un vector interno que pueda diferir de su presentación);
 - muestra un título y una explicación breve sobre el origen común y la aparición de dos hijas.
 
 El mensaje de texto es una primera redacción funcional, no un diálogo ni un canon narrativo. El PO puede sustituirlo en la revisión de experiencia.
