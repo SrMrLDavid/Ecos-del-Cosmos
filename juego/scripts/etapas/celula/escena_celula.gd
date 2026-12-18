@@ -268,6 +268,11 @@ func _mirar(rel: Vector2) -> void:
 func _process(delta: float) -> void:
 	t += delta
 	var base := Basis.from_euler(Vector3(pitch, yaw, 0.0))
+	# El stick derecho gira la cámara; la velocidad se escala por delta para ser independiente de FPS.
+	var mirada_mando := Entrada.mirar()
+	if mirada_mando.length_squared() > 0.0001:
+		_mirar(mirada_mando * delta * 2.4)
+		base = Basis.from_euler(Vector3(pitch, yaw, 0.0))
 	var mov := Vector3.ZERO
 	var m2 := Entrada.mover()
 	mov = (-base.z * m2.y + base.x * m2.x)
