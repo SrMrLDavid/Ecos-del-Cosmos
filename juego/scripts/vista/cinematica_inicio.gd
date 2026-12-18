@@ -523,7 +523,6 @@ func _saltar_cinematica() -> void:
 		return
 	terminado = true
 	en_montaje = true
-	pausado = false
 	boton_saltar.visible = false
 	if is_instance_valid(musica):
 		musica.stop()
