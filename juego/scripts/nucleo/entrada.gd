@@ -43,6 +43,12 @@ static func mover() -> Vector2:
 	return v.limit_length(1.0)
 
 ## +1 subir, -1 bajar, 0 nada (la entrada táctil suma por separado en la escena).
+## Vector del stick derecho del mando para mirar (x = horizontal, y = vertical).
+## La misma interfaz lógica se puede conectar a otro dispositivo sin cambiar la cámara.
+static func mirar() -> Vector2:
+	preparar()
+	return Input.get_vector("mirar_izq", "mirar_der", "mirar_arriba", "mirar_abajo")
+
 static func vertical() -> float:
 	preparar()
 	return Input.get_action_strength("subir") - Input.get_action_strength("bajar")
