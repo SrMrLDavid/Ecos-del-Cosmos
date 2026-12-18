@@ -20,4 +20,4 @@ func _ready() -> void:
 		p.alternar(); await get_tree().process_frame
 		ok(not get_tree().paused and not p.panel.visible and p.boton_pausa.visible, "reanudar descongela")
 	print("Fallos: ", fallos)
-	get_tree().quit()
+	get_tree().quit(1 if fallos > 0 else 0)
