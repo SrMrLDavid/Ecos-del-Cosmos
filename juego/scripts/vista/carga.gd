@@ -154,12 +154,21 @@ func _process(delta: float) -> void:
 	if estado == ResourceLoader.THREAD_LOAD_FAILED or estado == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		_mostrar_fallo_carga()
 		return
-	if estado == ResourceLoader.THREAD_LOAD_LOADED and (hilo == null or not hilo.is_alive()): real = 1.0
+	if estado == ResourceLoader.THREAD_LOAD_LOADED:
+		if hilo != null and hilo.is_alive():
+			# La escena ya está en memoria, pero el precalentamiento de la partida sigue activo.
+			real = minf(real, 0.94)
+		else:
+			real = 1.0
 	var minimo := MIN_ARRANQUE if tipo == "arranque" else MIN_PARTIDA
 	var objetivo := minf(real, clampf(t / minimo, 0.0, 1.0))
 	progreso = lerpf(progreso, objetivo, clampf(delta * 4.0, 0.0, 1.0))
-	barra.value = progreso * 100.0; l_pct.text = "%d %%" % int(progreso * 100.0)
-	l_titulo.text = "Cargando" + ".".repeat(1 + int(t * 2.5) % 3)
+	barra.value = progreso * 100.0
+	l_pct.text = "%d %%" % int(progreso * 100.0)
+	if estado == ResourceLoader.THREAD_LOAD_LOADED and hilo != null and hilo.is_alive():
+		l_titulo.text = "Preparando partida" + ".".repeat(1 + int(t * 2.0) % 3)
+	else:
+		l_titulo.text = "Cargando" + ".".repeat(1 + int(t * 2.5) % 3)
 	if real >= 1.0 and t >= minimo and not listo:
 		listo = true; progreso = 1.0; barra.value = 100.0; l_pct.text = "100 %"
 		l_titulo.text = "Listo"
