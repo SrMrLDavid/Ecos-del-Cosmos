@@ -1,0 +1,116 @@
+# Dirección artística y experiencia — Ecos del Cosmos
+
+**Estado:** dirección solicitada y aprobada por el PO como norte creativo; especificación de implementación pendiente. La historia, los menús y las cinemáticas actuales no se consideran definitivos.
+
+## 1. Identidad visual
+
+Ecos del Cosmos debe tener una estética de **mundo artesanal filmado como una película stop-motion**, con volumen semi-realista y estilización cartoon. La materialidad tiene que sentirse construida a mano, no como una interfaz tecnológica genérica a la que se le puso una textura.
+
+Materiales y sensaciones:
+- plastilina y arcilla modelada, con huellas suaves, presión, uniones y variaciones controladas;
+- papel, cartón, cartulina, etiquetas, recortes y capas;
+- madera, tela, fibras, vidrio artesanal, piedra, cerámica y materiales biológicos;
+- superficies húmedas, gelatinosas, minerales, membranas y tejidos orgánicos, según el contexto natural.
+
+Referencias de lenguaje visual: Coraline, Corpse Bride, The Nightmare Before Christmas, Wallace & Gromit, Fantastic Mr. Fox, Kubo, Isle of Dogs y Guillermo del Toro’s Pinocchio. Son referencias de materialidad, iluminación, escala de maqueta, expresividad y puesta en escena, **no diseños, modelos, personajes, texturas, planos ni assets para copiar**.
+
+## 2. El stop-motion debe sentirse, no estorbar
+
+La sensación de animación artesanal se construye mediante:
+- poses con intención y lectura clara;
+- anticipación, acción, pausa, asentamiento y pequeñas correcciones;
+- peso, inercia, contacto, deformación y recuperación;
+- irregularidad sutil en materiales, contornos y movimientos secundarios;
+- timing deliberado: ciertos gestos pueden tener poses retenidas o cadencia escalonada;
+- cámara, iluminación, composición y profundidad que sugieran un set físico.
+
+No se debe aplicar una reducción indiscriminada de FPS. La cámara y los controles deben responder con precisión. Locomoción, cámara y UI conservan suavidad suficiente; se escalonan únicamente acciones artísticas y animaciones seleccionadas cuando mejore la expresión.
+
+## 3. Una identidad coherente en todo el juego
+
+La dirección tiene que aplicarse de forma consistente a:
+- menú principal, selección de partida, opciones, pausa y créditos;
+- botones, iconos, pestañas, tarjetas, barras, paneles, tooltips y HUD;
+- pantallas de carga, transiciones y cambios de escala;
+- cinemáticas, subtítulos, títulos y movimientos de cámara;
+- galaxias, sistemas, planetas, atmósferas, océanos y hábitats;
+- microorganismos, plantas, animales, cuerpos, apéndices y anatomía;
+- editor de criaturas, piezas, herramientas, miniaturas y previsualización;
+- materiales, partículas, iluminación, postprocesado y sonido.
+
+No todos los objetos deben parecer de cartón o plastilina. Los materiales del mundo deben conservar lógica: papel y madera para objetos fabricados; arcilla/plastilina para una apariencia artesanal estilizada; membranas y tejidos para vida; minerales/vidrios para geología y ambientes extraños.
+
+## 4. Principios de composición
+
+1. **Lectura antes que adorno:** se entiende la acción, la información y el objetivo sin descifrar una decoración.
+2. **Volumen y escala:** profundidad, perspectiva, oclusión, tamaño relativo y cámara transmiten que el mundo existe.
+3. **Paleta con función:** color separa sistemas y estados, y también ayuda a narrar la atmósfera de cada hábitat.
+4. **Textura a escala:** una huella, fibra o imperfección debe seguir siendo legible al tamaño real en pantalla; no cargar de ruido las superficies.
+5. **Capas físicas:** bordes, solapes, espesores, costuras, uniones y sombras pequeñas refuerzan el aspecto artesanal.
+6. **Animación con peso:** cualquier pulsación, selección, apertura o cierre tiene causa, respuesta y asentamiento.
+7. **Coherencia audiovisual:** sonido, animación y feedback ocurren juntos y describen el mismo material/acción.
+
+## 5. Menús y navegación
+
+Los menús no deben ser un panel de debug ni una tienda genérica. Deben sentirse como objetos y espacios del universo del juego, sin perder legibilidad:
+- jerarquía visual reducida y clara;
+- controles táctiles y de PC igualmente cómodos;
+- botones con estados inequívocos (normal, foco, presión, bloqueo);
+- transiciones con continuidad espacial/material;
+- animaciones breves y con propósito, que nunca ralenticen navegar;
+- accesibilidad: contraste, tamaño de letra, áreas táctiles, subtítulos, opción de reducir movimiento y sonido;
+- no saturar todas las pantallas con ornamentos.
+
+## 6. Carga, transiciones y cinemáticas
+
+Las cargas son un momento de atmósfera, no una barra aburrida. Pueden mostrar piezas de un diorama que se montan, un organismo que respira, un paisaje en miniatura o fragmentos de un cuaderno de exploración. La animación debe responder al progreso real y no fingir una carga que no existe.
+
+Las transiciones deben comunicar una relación: escala, espacio, cambio de hábitat, paso temporal, crecimiento o salto narrativo. Evitar efectos gratuitos sin continuidad.
+
+Las cinemáticas deben usar:
+- encuadres deliberados, escala y movimiento de cámara;
+- composición como si se filmara una maqueta física;
+- luz direccional, niebla, profundidad y foco visual;
+- gestos y acciones que expresen algo incluso sin diálogo;
+- subtítulos y opción de saltar, con continuidad de estado;
+- sonido y música vinculados a la escena.
+
+## 7. Historia: no cerrar la versión actual como definitiva
+
+El PO indicó que la historia y su presentación actuales no le satisfacen. Por tanto:
+- el guion actual se conserva como histórico/provisional, no como canon;
+- el concepto “El Eco” puede mantenerse como material de trabajo, pero no se considera resuelto ni obligatorio en su forma actual;
+- antes de escribir cinemáticas definitivas se debe clarificar tono, conflicto, motivación del jugador, misterio, ritmo, hitos emocionales y qué cambia en cada etapa;
+- la narración debe ser natural y memorable, no una explicación científica presentada como texto técnico;
+- la ciencia define las reglas del mundo; la historia define qué se siente y por qué importa;
+- no forzar una forma humanoide o inteligencia universal: la diversidad de vida es parte de la historia.
+
+El siguiente diseño narrativo deberá presentar varias propuestas sustancialmente distintas, evaluarlas con el PO y recién entonces convertir una de ellas en guion y escenas.
+
+## 8. Relación con ciencia y ecología
+
+El estilo no debe esconder la plausibilidad. Células, membranas, flagelos, pseudópodos, tejidos, esqueletos, extremidades, órganos sensoriales, reproducción y ecología deben responder a un modelo biológico legible. Las licencias creativas deben declararse en el diseño científico y no confundirse con hechos.
+
+## 9. Restricciones visuales y de rendimiento
+
+La calidad no se reduce a “menos polígonos”. El orden es encontrar una técnica barata que preserve el lenguaje visual:
+- materiales procedurales pequeños y reutilizables;
+- atlas/texturas compactas y compartidas;
+- mallas y rigs sencillos;
+- instancias y animación escalonada por distancia/visibilidad;
+- efectos limitados por presupuesto y eventos;
+- LOD y simplificación sin perder silueta;
+- perfiles de calidad que suman detalle y no destruyen la composición básica.
+
+Cada nuevo sistema visual necesita una prueba en PC y Moto G54. Ningún rendimiento queda declarado probado por una estimación o por funcionar en un ordenador distinto.
+
+## 10. Criterio de aceptación artístico
+
+Una escena está alineada cuando:
+- se reconoce el material y se siente hecho a mano;
+- tiene volumen y composición con intención;
+- el movimiento comunica peso y carácter;
+- la UI se entiende a primera vista y responde bien;
+- se percibe parte del mismo universo que las otras pantallas;
+- no copia un asset ni un diseño identificable de una referencia;
+- funciona en el modo Compatibility previsto y conserva buena legibilidad en el teléfono.
