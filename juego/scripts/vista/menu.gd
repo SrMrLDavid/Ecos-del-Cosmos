@@ -215,14 +215,26 @@ func _etiqueta_logo(texto: String, tam: int, contorno: bool, padre: Control, sh:
 	padre.add_child(l); return l
 
 func _crear_opciones(padre: Control) -> void:
-	panel_opc = TemaHud.panel(0.9); panel_opc.set_anchors_preset(Control.PRESET_CENTER)
-	TemaHud.centrar(panel_opc, 660); padre.add_child(panel_opc)
-	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 12); panel_opc.add_child(v)
-	var t1 := TemaHud.etiqueta("Opciones", 30, TemaHud.ACENTO); t1.add_theme_font_override("font", TemaHud.fuente()); v.add_child(t1)
-	v.add_child(TemaHud.etiqueta("Calidad gráfica", 16, TemaHud.TENUE))
+	panel_opc = TemaHud.panel(0.9)
+	panel_opc.set_anchors_preset(Control.PRESET_CENTER)
+	TemaHud.centrar(panel_opc, 660)
+	padre.add_child(panel_opc)
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	panel_opc.add_child(v)
+	var t1 := TemaHud.etiqueta("Opciones", 30, TemaHud.ACENTO)
+	t1.add_theme_font_override("font", TemaHud.fuente())
+	v.add_child(t1)
+
+	# Calidad gráfica en una tarjeta propia.
+	var imagen := VBoxContainer.new()
+	imagen.add_theme_constant_override("separation", 9)
+	imagen.add_child(TemaHud.insignia("IMAGEN", "agua"))
+	imagen.add_child(TemaHud.etiqueta("Calidad gráfica", 16, TemaHud.TENUE))
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
-	v.add_child(fila)
+	imagen.add_child(fila)
 	var grupo_calidad := ButtonGroup.new()
 	for par in [["auto", "Automática"], ["baja", "Baja"], ["media", "Media"], ["alta", "Alta"]]:
 		var clave: String = par[0]
@@ -237,18 +249,33 @@ func _crear_opciones(padre: Control) -> void:
 	l_detectado = TemaHud.etiqueta("", 14, TemaHud.TENUE)
 	l_detectado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l_detectado.custom_minimum_size = Vector2(600, 0)
-	v.add_child(TemaHud.tarjeta_de_contenido(l_detectado, "carton", 12, 0.92))
-	v.add_child(TemaHud.separador(0.28))
-	v.add_child(TemaHud.etiqueta("Sonido", 16, TemaHud.TENUE))
-	v.add_child(_deslizador("General", Ajustes.maestro, func(x: float): Ajustes.maestro = x; Ajustes.aplicar_volumen()))
-	v.add_child(_deslizador("Música", Ajustes.musica, func(x: float): Ajustes.musica = x; Ajustes.aplicar_volumen()))
-	v.add_child(_deslizador("Ambiente", Ajustes.ambiente, func(x: float): Ajustes.ambiente = x; Ajustes.aplicar_volumen()))
-	v.add_child(_deslizador("Efectos", Ajustes.efectos, func(x: float): Ajustes.efectos = x; Ajustes.aplicar_volumen(); _sonido(1.0)))
-	var br := TemaHud.boton("Restaurar efectos de fondo desactivados por fallo", 16); br.pressed.connect(func(): Ajustes.reiniciar_etapas(); _refrescar_calidad()); v.add_child(br); boton_restaurar = br
-	var bcr := TemaHud.boton("Créditos", 18); bcr.pressed.connect(func(): _ir("creditos")); v.add_child(bcr)
-	var bc := TemaHud.boton("Volver", 20); bc.pressed.connect(func(): Ajustes.guardar(); _atras()); v.add_child(bc)
-	panel_opc.visible = false; paneles["opciones"] = panel_opc; _refrescar_calidad()
+	imagen.add_child(TemaHud.tarjeta_de_contenido(l_detectado, "papel", 12, 0.98))
+	v.add_child(TemaHud.tarjeta_de_contenido(imagen, "carton", 12, 0.94))
 
+	# Los cuatro buses son iguales en Opciones y en Pausa.
+	var sonido := VBoxContainer.new()
+	sonido.add_theme_constant_override("separation", 7)
+	sonido.add_child(TemaHud.insignia("SONIDO", "papel"))
+	sonido.add_child(_deslizador("General", Ajustes.maestro, func(x: float): Ajustes.maestro = x; Ajustes.aplicar_volumen()))
+	sonido.add_child(_deslizador("Música", Ajustes.musica, func(x: float): Ajustes.musica = x; Ajustes.aplicar_volumen()))
+	sonido.add_child(_deslizador("Ambiente", Ajustes.ambiente, func(x: float): Ajustes.ambiente = x; Ajustes.aplicar_volumen()))
+	sonido.add_child(_deslizador("Efectos", Ajustes.efectos, func(x: float): Ajustes.efectos = x; Ajustes.aplicar_volumen(); _sonido(1.0)))
+	v.add_child(TemaHud.tarjeta_de_contenido(sonido, "papel", 12, 0.98))
+
+	v.add_child(TemaHud.separador(0.28))
+	var br := TemaHud.boton("Restaurar efectos de fondo desactivados por fallo", 16)
+	br.pressed.connect(func(): Ajustes.reiniciar_etapas(); _refrescar_calidad())
+	v.add_child(br)
+	var bcr := TemaHud.boton("Créditos", 18)
+	bcr.pressed.connect(func(): _ir("creditos"))
+	v.add_child(bcr)
+	var bc := TemaHud.boton("Volver", 20)
+	bc.pressed.connect(func(): Ajustes.guardar(); _atras())
+	v.add_child(bc)
+
+	panel_opc.visible = false
+	paneles["opciones"] = panel_opc
+	_refrescar_calidad()
 func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:
 	var f := HBoxContainer.new(); f.add_theme_constant_override("separation", 14)
 	var l := TemaHud.etiqueta(nombre, 18); l.custom_minimum_size = Vector2(110, 0); f.add_child(l)
