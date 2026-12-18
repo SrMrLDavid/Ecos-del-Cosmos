@@ -160,11 +160,14 @@ func hay_mando_conectado() -> bool:
 ## Devuelve una indicación textual a partir del InputMap real. Las futuras tarjetas
 ## tutoriales pueden sustituir este texto por iconos sin duplicar la lógica de entrada.
 func etiqueta_accion(accion: String) -> String:
+	if accion in ["mirar", "camara"]:
+		match modo_actual:
+			MODO_TACTIL: return "Desliza para mirar"
+			MODO_MANDO: return "Stick derecho"
+			_: return "Ratón"
 	if modo_actual == MODO_TACTIL:
 		if accion.begins_with("mover_"):
 			return "Joystick táctil"
-		if accion in ["mirar", "camara"]:
-			return "Desliza para mirar"
 		return "Toca"
 
 	if not InputMap.has_action(StringName(accion)):
