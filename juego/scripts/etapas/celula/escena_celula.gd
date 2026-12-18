@@ -283,7 +283,7 @@ func _iniciar_microcinematica_primera_division() -> void:
 		return
 	# Las posiciones visuales deben actualizarse antes de congelar el siguiente frame.
 	_actualizar_visual_hijas()
-	var foco := (hijas_nodos[0].global_position + hijas_nodos[1].global_position) * 0.5
+	var foco: Vector3 = (hijas_nodos[0].global_position + hijas_nodos[1].global_position) * 0.5
 	var iniciada := microcinematica.iniciar(
 		"primera_division",
 		"Una vida se divide",
