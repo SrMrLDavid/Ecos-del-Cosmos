@@ -6,13 +6,9 @@ const TEXTO := Color(0.88, 0.95, 1.0)
 const ACENTO := Color(0.45, 0.9, 0.95)
 const TENUE := Color(0.7, 0.8, 0.9, 0.75)
 
-static func estilo(alfa: float = 0.55, radio: int = 16, borde: Color = Color(0.5, 0.9, 1.0, 0.3), margen: int = 14) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = Color(0.03, 0.06, 0.11, alfa); s.set_corner_radius_all(radio)
-	s.set_border_width_all(1); s.border_color = borde
-	s.shadow_color = Color(0, 0, 0, 0.35); s.shadow_size = 8
-	s.content_margin_left = margen; s.content_margin_right = margen; s.content_margin_top = margen - 4; s.content_margin_bottom = margen - 4
-	return s
+static func estilo(alfa: float = 0.88, radio: int = 16, borde: Color = Color(0.5, 0.9, 1.0, 0.3), margen: int = 14) -> StyleBox:
+	# Paneles de cartón oscuro con fibra: se conserva la firma para no romper llamadas antiguas.
+	return TemaArtesanal.panel_carton(alfa, margen)
 
 static func panel(alfa: float = 0.55) -> PanelContainer:
 	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", estilo(alfa)); return p
@@ -25,14 +21,14 @@ static func etiqueta(texto: String, tam: int = 18, color: Color = TEXTO) -> Labe
 
 static func boton(texto: String, tam: int = 22, redondo: bool = false) -> Button:
 	var b := Button.new(); b.text = texto; b.add_theme_font_size_override("font_size", tam); b.focus_mode = Control.FOCUS_NONE
-	var r := 999 if redondo else 14
-	var n := estilo(0.6, r, Color(0.5, 0.9, 1.0, 0.55), 12)
-	var h := estilo(0.8, r, Color(0.7, 1.0, 1.0, 0.9), 12)
-	var p := estilo(0.95, r, Color(0.9, 1.0, 1.0, 1.0), 12)
-	var d := estilo(0.35, r, Color(0.5, 0.6, 0.7, 0.25), 12)
+	var n := TemaArtesanal.boton_papel(1.0, Color(0.92, 0.84, 0.69), 12)
+	var h := TemaArtesanal.boton_papel(1.0, Color(1.0, 0.96, 0.82), 12)
+	var p := TemaArtesanal.boton_papel(1.0, Color(0.76, 0.64, 0.46), 12)
+	var d := TemaArtesanal.boton_papel(0.42, Color(0.65, 0.60, 0.52), 12)
 	b.add_theme_stylebox_override("normal", n); b.add_theme_stylebox_override("hover", h)
 	b.add_theme_stylebox_override("pressed", p); b.add_theme_stylebox_override("disabled", d)
-	b.add_theme_color_override("font_color", TEXTO); b.add_theme_color_override("font_disabled_color", Color(0.6, 0.7, 0.8, 0.5))
+	b.add_theme_color_override("font_color", Color(0.19, 0.14, 0.10)); b.add_theme_color_override("font_hover_color", Color(0.12, 0.09, 0.06))
+	b.add_theme_color_override("font_pressed_color", Color(0.12, 0.09, 0.06)); b.add_theme_color_override("font_disabled_color", Color(0.35, 0.31, 0.26, 0.65))
 	return b
 
 static func barra(color: Color, ancho: float = 200.0, alto: float = 10.0, maximo: float = 100.0) -> ProgressBar:
@@ -54,12 +50,13 @@ static func boton_menu(texto: String, glifo: String, ancho: float = 400.0, alto:
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_override("font", fuente()); b.add_theme_font_size_override("font_size", 24)
 	b.add_theme_color_override("font_color", Color(0.93, 0.99, 1.0)); b.add_theme_color_override("font_hover_color", Color.WHITE)
-	var n := _pildora(Color(0.04, 0.2, 0.3, 0.62), Color(0.55, 0.95, 1.0, 0.65))
-	var h := _pildora(Color(0.07, 0.34, 0.46, 0.8), Color(0.85, 1.0, 1.0, 1.0))
-	var p := _pildora(Color(0.1, 0.45, 0.58, 0.95), Color.WHITE)
+	var n := TemaArtesanal.boton_papel(1.0, Color(0.92, 0.84, 0.69), 12)
+	var h := TemaArtesanal.boton_papel(1.0, Color(1.0, 0.96, 0.82), 12)
+	var p := TemaArtesanal.boton_papel(1.0, Color(0.76, 0.64, 0.46), 12)
 	b.add_theme_stylebox_override("normal", n); b.add_theme_stylebox_override("hover", h); b.add_theme_stylebox_override("pressed", p)
+	b.add_theme_color_override("font_color", Color(0.19, 0.14, 0.10)); b.add_theme_color_override("font_hover_color", Color(0.12, 0.09, 0.06)); b.add_theme_color_override("font_pressed_color", Color(0.12, 0.09, 0.06))
 	var c := Panel.new(); c.position = Vector2(7, 7); c.size = Vector2(alto - 14.0, alto - 14.0); c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sc := StyleBoxFlat.new(); sc.bg_color = Color(0.15, 0.75, 0.85, 0.9); sc.set_corner_radius_all(999); sc.set_border_width_all(3); sc.border_color = Color(0.9, 1.0, 1.0, 0.95)
+	var sc := StyleBoxFlat.new(); sc.bg_color = Color(0.36, 0.23, 0.13, 1.0); sc.set_corner_radius_all(10); sc.set_border_width_all(2); sc.border_color = Color(0.78, 0.61, 0.36, 1.0)
 	c.add_theme_stylebox_override("panel", sc); b.add_child(c)
 	var g := Label.new(); g.text = glifo; g.add_theme_font_override("font", fuente()); g.add_theme_font_size_override("font_size", int(alto * 0.4))
 	g.add_theme_color_override("font_color", Color.WHITE); g.set_anchors_preset(Control.PRESET_FULL_RECT)
