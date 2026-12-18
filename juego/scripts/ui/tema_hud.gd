@@ -92,7 +92,13 @@ static func _conectar_respuesta(b: Button) -> void:
 static func _animar(c: Control, escala: float, duracion: float) -> void:
 	if not is_instance_valid(c):
 		return
+	# Evita que eventos de ratón y foco creen tweens que compitan por la escala.
+	if c.has_meta("_tema_hud_tween"):
+		var anterior = c.get_meta("_tema_hud_tween")
+		if anterior is Tween and anterior.is_running():
+			anterior.kill()
 	var tw := c.create_tween()
+	c.set_meta("_tema_hud_tween", tw)
 	tw.set_trans(Tween.TRANS_QUAD)
 	tw.set_ease(Tween.EASE_OUT)
 	tw.tween_property(c, "scale", Vector2.ONE * escala, duracion)
