@@ -403,3 +403,61 @@ Se revisaron los archivos completos juego/scripts/nucleo/partida.gd y juego/scri
 No se debe descartar ni reemplazar Partida.mundo() o la cinemática actual sin una auditoría adicional de Universo, sus pruebas y todos sus consumidores. La evolución preferible es extender el contrato actual de selección para que consulte planetas elegibles y mantenga la compatibilidad con los guardados existentes mediante migraciones versionadas.
 
 **Límite de la auditoría:** se revisaron los dos archivos indicados en la rama de Claude. No se inspeccionó aquí la implementación interna de Universo, ni se ejecutó Godot o sus pruebas. Por tanto, no se afirma que el catálogo actual contenga un número determinado de galaxias ni que el comportamiento esté validado en ejecución.
+
+
+## 15. Hallazgos ampliados en el generador científico actual
+
+Se inspeccionó también juego/scripts/ciencia/universo.gd en la rama claude/origin001-e010p-microbio-sensorial.
+
+### 15.1 La galaxia de inicio actual está fijada en el índice cero
+
+- Universo.galaxia(i) construye una galaxia determinista para el índice i.
+- Sin embargo, Partida.mundo() pasa el valor 0 como argumento de galaxia a buscar_mundo_inicial().
+- Por tanto, el inicio actual busca sistemas dentro de la galaxia 0. El índice de sistema se desplaza con la semilla de partida, pero todavía no se selecciona una galaxia entre múltiples galaxias.
+- En el archivo inspeccionado no aparece un límite o catálogo global que defina cuántas galaxias forman el universo. La función acepta un índice, pero eso no equivale a haber definido el tamaño total del universo jugable.
+
+### 15.2 El filtro de planeta inicial contradice la atmósfera primordial
+
+buscar_mundo_inicial() exige actualmente que la atmósfera sea nitrogeno_oxigeno y que la temperatura esté entre 230 K y 320 K. El propio diseño DISENO_CONTINUIDAD_ESCALAS.md había identificado que una atmósfera rica en oxígeno libre corresponde a una biosfera que ya ha alterado el planeta, y no es la representación adecuada del comienzo prebiótico terrestre.
+
+El filtro de inicio deberá basarse en habitabilidad prebiótica y condiciones ambientales plausibles, no exigir oxígeno libre ni ozono. La composición concreta dependerá del modelo de atmósfera, presión, agua, fuentes de energía, radiación y química del planeta; no se debe sustituir simplemente un requisito de O2 por una única receta atmosférica universal.
+
+### 15.3 Dos de los hábitats descritos no son seleccionables por el filtro actual
+
+buscar_mundo_inicial() solo acepta familias rocoso y oceanico. Sin embargo, entorno_origen() también contiene la rama helado → oceano_bajo_hielo y una salida alternativa gotas_atmosfericas. Esas rutas no pueden seleccionarse a través del filtro actual porque las familias helado y otros mundos compatibles quedan excluidas antes de llegar a entorno_origen().
+
+La corrección debe permitir evaluar mundos helados con océanos internos y otras clases pertinentes, sin forzar que todos sean aptos. La elegibilidad dependerá de sus condiciones reales simuladas y de que el sitio inicial tenga agua líquida, fuentes de energía y química compatible cuando la ruta de origen lo requiera.
+
+### 15.4 La ruta prebiótica está simplificada y vinculada a la familia
+
+El código asigna:
+- mundo oceánico → fumarola hidrotermal;
+- mundo rocoso con lunas → poza de marea;
+- mundo rocoso sin lunas → poza termal;
+- otras familias → gotas atmosféricas como alternativa.
+
+Es un primer selector ilustrativo, no una historia prebiótica completa. En el diseño futuro, la ruta de origen debe pertenecer al historial del planeta y considerar varios factores; una luna puede influir en mareas, pero no debería decidir por sí sola que hubo una poza de marea ni que la vida surgió allí. Gotas atmosféricas debe permanecer marcada como hipótesis de juego especulativa, no como mecanismo demostrado.
+
+### 15.5 La historia de impactos ya es determinista, pero todavía es un modelo limitado
+
+formacion_mundo(g, s, k) produce de manera determinista una historia simplificada con entre dos y cinco cuerpos y calcula escombros/lunas potenciales. La cinemática consume esos datos y por eso la cantidad y características del choque pueden variar según el planeta de la partida.
+
+Esto es una base aprovechable: no hay que sustituir a ciegas toda la secuencia. Más adelante se debe ampliar el catálogo de historias de formación: acreción ordinaria, impactos menores múltiples, impactos gigantes, colisiones rasantes, impactos erosivos, sistemas binarios/de contacto y escenarios con escombros que no terminan necesariamente en lunas. También debe separarse el material que queda ligado al planeta, el que forma satélites, el que escapa y el que puede alcanzar otros cuerpos.
+
+### 15.6 La etapa evolutiva de la estrella necesita una auditoría científica
+
+En estrella(g, s), la etapa (secuencia principal, gigante roja, enana blanca, estrella de neutrones o agujero negro) se elige con un sorteo independiente de la masa y sin edad estelar explícita. Aunque algunas ramas reajustan la masa, la selección de etapa no sigue todavía una historia física de evolución estelar.
+
+Antes de usar estos datos para predecir catástrofes, edad de sistemas, supernovas o habitabilidad, hay que vincular masa inicial, metalicidad si se incluye, edad, vida estelar, remanente y condiciones del sistema. No se debe asignar una probabilidad de supernova o agujero negro directamente a una estrella de cualquier masa.
+
+### 15.7 Orden recomendado de corrección
+
+1. Definir el tamaño/identidad del universo y permitir seleccionar un galaxy_id, no solo el índice 0.
+2. Crear un StartContext estable y versionado con universo, galaxia, sistema, planeta, historia y sitio.
+3. Sustituir el filtro atmosférico actual por criterios de habitabilidad prebiótica; recuperar el acceso válido a los hábitats helados y las demás rutas compatibles.
+4. Introducir el estado biológico persistente del planeta y excluir cualquier mundo con vida previa del selector de origen independiente.
+5. Guardar la identidad del mundo y la versión del generador sin romper partidas existentes.
+6. Ampliar el modelo de historias planetarias y rutas prebióticas.
+7. Auditar la evolución estelar antes de conectar sus fases a catástrofes cósmicas.
+
+**Límite de la inspección:** se revisó el contenido de Universo.gd y los fragmentos completos de Partida.gd y cinematica_inicio.gd indicados anteriormente. No se inspeccionaron todos los consumidores de estos datos ni se ejecutaron las suites de Godot. Los hallazgos son una auditoría estática, no una prueba de ejecución.
