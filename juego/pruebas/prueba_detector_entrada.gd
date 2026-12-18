@@ -133,7 +133,7 @@ func _ejecutar() -> void:
 
 	# El autoload cambia el estado visual, y tanto Menú como Pausa actualizan su etiqueta.
 	DetectorEntrada.registrar_evento(tecla)
-	var menu := load("res://escenas/menu.tscn").instantiate()
+	var menu: Node = load("res://escenas/menu.tscn").instantiate()
 	root.add_child(menu)
 	for i in 4:
 		await process_frame
