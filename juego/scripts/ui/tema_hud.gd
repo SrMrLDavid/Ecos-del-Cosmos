@@ -333,3 +333,108 @@ static func brillo(color: Color, alfa: float, tam: int = 64) -> ImageTexture:
 			var d := clampf(Vector2(x - centro, y - centro).length() / centro, 0.0, 1.0)
 			img.set_pixel(x, y, Color(color.r, color.g, color.b, alfa * pow(1.0 - d, 1.5)))
 	return ImageTexture.create_from_image(img)
+
+
+## Helpers de composición UI: no cambian la lógica de navegación ni de partida.
+
+static func tarjeta_de_contenido(
+	contenido: Control,
+	superficie: String = "carton",
+	margen: int = 16,
+	alfa: float = 0.96
+) -> PanelContainer:
+	var tarjeta := PanelContainer.new()
+	var estilo: StyleBox
+	match superficie:
+		"papel":
+			estilo = TemaArtesanal.panel_papel(alfa, margen)
+		"madera":
+			estilo = TemaArtesanal.boton_madera(alfa, Color.WHITE, margen)
+		_:
+			estilo = TemaArtesanal.panel_carton(alfa, margen)
+	tarjeta.add_theme_stylebox_override("panel", estilo)
+	tarjeta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tarjeta.add_child(contenido)
+	return tarjeta
+
+static func insignia(texto: String, variante: String = "agua") -> PanelContainer:
+	var sello := PanelContainer.new()
+	var estilo: StyleBox
+	var color_texto := TEXTO
+	match variante:
+		"vida":
+			estilo = TemaArtesanal.boton_madera(1.0, Color.WHITE, 8)
+			color_texto = Color(0.98, 0.92, 0.80)
+		"papel":
+			estilo = TemaArtesanal.panel_papel(1.0, 8)
+			color_texto = TINTA
+		"alerta":
+			var oscuro := StyleBoxFlat.new()
+			oscuro.bg_color = Color(0.36, 0.14, 0.09, 0.96)
+			oscuro.set_corner_radius_all(7)
+			oscuro.set_border_width_all(1)
+			oscuro.border_color = ALERTA.darkened(0.25)
+			oscuro.content_margin_left = 10
+			oscuro.content_margin_right = 10
+			oscuro.content_margin_top = 4
+			oscuro.content_margin_bottom = 4
+			estilo = oscuro
+			color_texto = Color(1.0, 0.88, 0.72)
+		_:
+			estilo = TemaArtesanal.panel_carton(0.98, 8)
+			color_texto = ACENTO
+	sello.add_theme_stylebox_override("panel", estilo)
+	var etiqueta_sello := TemaHud.etiqueta(texto, 12, color_texto)
+	etiqueta_sello.add_theme_font_override("font", TemaHud.fuente())
+	sello.add_child(etiqueta_sello)
+	sello.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sello.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	return sello
+
+static func pestana(
+	texto: String,
+	grupo: ButtonGroup,
+	seleccionada: bool = false,
+	ancho: float = 120.0,
+	alto: float = 44.0
+) -> Button:
+	var b := Button.new()
+	b.text = texto
+	b.toggle_mode = true
+	b.button_group = grupo
+	b.button_pressed = seleccionada
+	b.focus_mode = Control.FOCUS_ALL
+	b.custom_minimum_size = Vector2(ancho, alto)
+	b.add_theme_font_size_override("font_size", 16)
+	b.add_theme_stylebox_override(
+		"normal",
+		TemaArtesanal.boton_papel(1.0, Color(0.96, 0.90, 0.78), 12)
+	)
+	b.add_theme_stylebox_override(
+		"hover",
+		TemaArtesanal.boton_papel(1.0, Color.WHITE, 12)
+	)
+	b.add_theme_stylebox_override(
+		"pressed",
+		TemaArtesanal.boton_madera(1.0, Color.WHITE, 8)
+	)
+	b.add_theme_stylebox_override(
+		"disabled",
+		TemaArtesanal.boton_papel(0.5, Color(0.68, 0.62, 0.51), 12)
+	)
+	b.add_theme_stylebox_override("focus", TemaArtesanal.estilo_foco())
+	b.add_theme_color_override("font_color", TINTA)
+	b.add_theme_color_override("font_hover_color", TINTA.darkened(0.08))
+	b.add_theme_color_override("font_pressed_color", Color(1.0, 0.94, 0.82))
+	b.add_theme_color_override("font_disabled_color", Color(0.30, 0.25, 0.19, 0.62))
+	b.tooltip_text = texto
+	_conectar_respuesta(b)
+	return b
+
+static func separador(alfa: float = 0.34, alto: float = 1.0) -> ColorRect:
+	var linea := ColorRect.new()
+	linea.color = Color(ACENTO.r, ACENTO.g, ACENTO.b, clampf(alfa, 0.0, 1.0))
+	linea.custom_minimum_size = Vector2(0.0, maxf(alto, 1.0))
+	linea.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	linea.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return linea
