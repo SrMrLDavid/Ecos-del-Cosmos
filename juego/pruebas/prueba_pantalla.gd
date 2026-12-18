@@ -33,7 +33,10 @@ func _ready() -> void:
 	TemaHud.dpi_prueba = 0.0; TemaHud.pantalla_prueba = Vector2.ZERO
 	Partidas.carpeta = carpeta0; Partidas.preparado = false
 	print("Fallos: ", fallos)
-	get_tree().quit(1 if fallos > 0 else 0)
+	get_tree().root.set_meta("ci_test_exit_code", 1 if fallos > 0 else 0)
+	await get_tree().process_frame
+	await get_tree().create_timer(0.25).timeout
+	queue_free()
 
 func _caso(nombre: String, dpi: float, fisica: Vector2, vista: Vector2) -> void:
 	TemaHud.dpi_prueba = dpi; TemaHud.pantalla_prueba = fisica
