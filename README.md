@@ -20,3 +20,7 @@ Este repositorio es independiente del proyecto universitario CISPPH.
 
 1. Abre `juego/project.godot` con Godot 4.7.2 y ejecuta. La cinemática empieza sola; Espacio la salta.
 2. Pruebas del generador: `godot --headless --path juego --script res://pruebas/prueba_universo.gd`.
+
+## Plataforma y experiencia
+
+- [Entrada multiplataforma, tutoriales y microcinemáticas](docs/arquitectura/ENTRADA_MULTIPLATAFORMA_TUTORIALES_Y_MICROCINEMATICAS.md)
