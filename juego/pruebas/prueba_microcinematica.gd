@@ -111,6 +111,54 @@ func _ejecutar() -> void:
 	comprobar(cierres.size() == 2 and not bool(cierres[1]["omitida"]),
 		"la finalización natural se distingue de la omisión")
 
+	# Integración: la escena celular solo solicita este momento en su primera división.
+	Microcinematica.limpiar_vistas_sesion()
+	var escena_script: Script = load("res://scripts/etapas/celula/escena_celula.gd")
+	var anfitrion := Node3D.new()
+	anfitrion.set_script(escena_script)
+	var simulacion := SimCelula.new("poza_termal", 77881)
+	simulacion.divisiones = 1
+	simulacion.hijas = [Vector3(2, 0, 0), Vector3(-2, 0, 0)]
+	var falsas_hijas: Array = [Node3D.new(), Node3D.new()]
+	var camara_anfitrion := Camera3D.new()
+	camara_anfitrion.position = Vector3(0, 1, 8)
+	escenario.add_child(camara_anfitrion)
+	camara_anfitrion.look_at(Vector3.ZERO, Vector3.UP)
+	var micro_anfitrion := Microcinematica.new()
+	escenario.add_child(micro_anfitrion)
+	micro_anfitrion.set_process(false)
+	var pausa_falsa := Pausa.new()
+	pausa_falsa.boton_pausa = Button.new()
+	anfitrion.set("sim", simulacion)
+	anfitrion.set("hijas_nodos", falsas_hijas)
+	anfitrion.set("camara", camara_anfitrion)
+	anfitrion.set("microcinematica", micro_anfitrion)
+	anfitrion.set("pausa", pausa_falsa)
+	anfitrion.set("captura", false)
+	anfitrion.set("b_sube", Button.new())
+	anfitrion.set("b_baja", Button.new())
+	anfitrion.set("b_accion", Button.new())
+	anfitrion.set("circulo_joy", Panel.new())
+	anfitrion.call("_iniciar_microcinematica_primera_division")
+	comprobar(micro_anfitrion.activa and not pausa_falsa.boton_pausa.visible,
+		"la primera división real de la escena celular inicia el momento y oculta pausa")
+	comprobar(not (anfitrion.get("b_sube") as Button).visible
+		and not (anfitrion.get("b_baja") as Button).visible
+		and not (anfitrion.get("b_accion") as Button).visible,
+		"la escena oculta controles de movimiento y acción durante el momento")
+	micro_anfitrion.omitir()
+	simulacion.divisiones = 2
+	pausa_falsa.boton_pausa.visible = true
+	anfitrion.call("_iniciar_microcinematica_primera_division")
+	comprobar(not micro_anfitrion.activa and pausa_falsa.boton_pausa.visible,
+		"una división posterior no vuelve a disparar la microcinemática")
+	anfitrion.free()
+	pausa_falsa.boton_pausa.free()
+	for hija in falsas_hijas:
+		hija.free()
+	micro_anfitrion.queue_free()
+	camara_anfitrion.queue_free()
+
 	micro.queue_free()
 	escenario.queue_free()
 	await process_frame
