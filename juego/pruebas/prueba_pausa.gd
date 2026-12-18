@@ -20,7 +20,4 @@ func _ready() -> void:
 		p.alternar(); await get_tree().process_frame
 		ok(not get_tree().paused and not p.panel.visible and p.boton_pausa.visible, "reanudar descongela")
 	print("Fallos: ", fallos)
-	get_tree().root.set_meta("ci_test_exit_code", 1 if fallos > 0 else 0)
-	await get_tree().process_frame
-	await get_tree().create_timer(0.25).timeout
-	queue_free()
+	get_tree().quit(1 if fallos > 0 else 0)
