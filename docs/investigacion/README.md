@@ -22,6 +22,7 @@ Las conversaciones y las bibliotecas externas ayudan a investigar; no sustituyen
 ## Documentos de este apartado
 
 - [Matriz de fuentes, licencias y oportunidades](MATRIZ_FUENTES_Y_REUSO.md)
+- [Herramientas de producción y bibliotecas de recursos](HERRAMIENTAS_DE_PRODUCCION.md)
 - [Protocolo de aprovechamiento y trazabilidad](PROTOCOLO_APROVECHAMIENTO.md)
 - [Dirección artística artesanal y experiencia](../DIRECCION_ARTISTICA_Y_EXPERIENCIA.md)
 - [Plan secuencial de 010A y 010B](../PLAN_010A_010B.md)
