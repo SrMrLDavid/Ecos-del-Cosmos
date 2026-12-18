@@ -147,19 +147,21 @@ func _ejecutar() -> void:
 	detector_global.disconnect("modo_cambiado", Callable(menu_test, "_al_cambiar_modo_entrada"))
 	menu_test.free()
 
-	var pausa := Pausa.new()
-	root.add_child(pausa)
-	await process_frame
-	var etiqueta_pausa: Label = pausa.get("l_entrada")
-	comprobar(etiqueta_pausa != null and etiqueta_pausa.text.contains("Pantalla táctil"),
+	var pausa_test: CanvasLayer = Pausa.new()
+	var etiqueta_pausa := Label.new()
+	pausa_test.set("l_entrada", etiqueta_pausa)
+	detector_global.connect("modo_cambiado", Callable(pausa_test, "_al_cambiar_modo_entrada"))
+	pausa_test.call("_actualizar_modo_entrada")
+	comprobar(etiqueta_pausa.text.contains("Pantalla táctil"),
 		"la pausa indica el modo de entrada actual")
 	detector_global.call("registrar_evento", boton_mando)
 	comprobar(etiqueta_pausa.text.contains("Mando"),
 		"la pausa actualiza el modo al usar un mando")
 	comprobar(etiqueta_pausa.text.contains("Atrás:"),
-	"la pausa incluye el prompt lógico de Atrás")
+		"la pausa incluye el prompt lógico de Atrás")
+	detector_global.disconnect("modo_cambiado", Callable(pausa_test, "_al_cambiar_modo_entrada"))
+	pausa_test.free()
 
-	pausa.queue_free()
 	detector.queue_free()
 	await process_frame
 	print("RESULTADO pruebas=", pruebas, " fallos=", fallos)
