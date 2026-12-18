@@ -10,6 +10,19 @@ func comprobar(condicion: bool, mensaje: String) -> void:
 	if not condicion:
 		fallos += 1
 
+func _linealizar(c: float) -> float:
+	return c / 12.92 if c <= 0.04045 else pow((c + 0.055) / 1.055, 2.4)
+
+func _luminancia(color: Color) -> float:
+	return 0.2126 * _linealizar(color.r) + 0.7152 * _linealizar(color.g) + 0.0722 * _linealizar(color.b)
+
+func _contraste(a: Color, b: Color) -> float:
+	var la := _luminancia(a)
+	var lb := _luminancia(b)
+	var alto := maxf(la, lb)
+	var bajo := minf(la, lb)
+	return (alto + 0.05) / (bajo + 0.05)
+
 func _init() -> void:
 	var papel := TemaArtesanal.textura_papel()
 	var papel_claro := TemaArtesanal.textura_papel_claro()
@@ -56,6 +69,9 @@ func _init() -> void:
 	comprobar(deslizador.get_theme_icon("grabber") is Texture2D, "deslizador usa pomo procedural")
 	comprobar(campo.get_theme_stylebox("normal") is StyleBoxFlat, "campo de texto usa placa oscura")
 	comprobar(casilla.focus_mode == Control.FOCUS_ALL, "casilla admite foco de teclado/mando")
+	comprobar(_contraste(TemaHud.TEXTO, TemaArtesanal.CARTON_BASE) >= 4.5, "texto claro sobre cartón cumple contraste AA")
+	comprobar(_contraste(TemaHud.TINTA, TemaArtesanal.PAPEL_BASE) >= 4.5, "tinta sobre papel cumple contraste AA")
+	comprobar(_contraste(TemaHud.ACENTO, TemaArtesanal.CARTON_BASE) >= 3.0, "acento de foco sobre cartón es distinguible")
 
 	print("Fallos: ", fallos)
 	quit(1 if fallos > 0 else 0)
