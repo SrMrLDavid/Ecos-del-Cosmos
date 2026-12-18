@@ -131,6 +131,12 @@ func _menu() -> void:
 	m._ir("partidas"); await get_tree().process_frame
 	ok(m.pantalla_actual() == "partidas" and m.paneles["partidas"].visible and not m.columna.visible and not m.paneles["opciones"].visible, "Partidas se abre y oculta la principal")
 	await get_tree().process_frame
+	var columna_partidas: VBoxContainer = m.paneles["partidas"].get_child(0)
+	var tiene_desplazamiento := false
+	for hijo in columna_partidas.get_children():
+		if hijo is ScrollContainer:
+			tiene_desplazamiento = true
+	ok(tiene_desplazamiento, "la lista de ranuras usa desplazamiento vertical independiente")
 	ok(m.lista_partidas.get_child_count() == 3, "el selector muestra las 3 ranuras")
 	var primera_tarjeta: Control = m.lista_partidas.get_child(0)
 	ok(primera_tarjeta is PanelContainer and primera_tarjeta.get_theme_stylebox("panel") is StyleBoxTexture,
