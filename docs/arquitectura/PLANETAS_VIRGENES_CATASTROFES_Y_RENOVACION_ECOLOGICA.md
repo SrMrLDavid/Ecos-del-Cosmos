@@ -402,7 +402,7 @@ Se revisaron los archivos completos juego/scripts/nucleo/partida.gd y juego/scri
 
 No se debe descartar ni reemplazar Partida.mundo() o la cinemática actual sin una auditoría adicional de Universo, sus pruebas y todos sus consumidores. La evolución preferible es extender el contrato actual de selección para que consulte planetas elegibles y mantenga la compatibilidad con los guardados existentes mediante migraciones versionadas.
 
-**Límite de la auditoría:** se revisaron los dos archivos indicados en la rama de Claude. No se inspeccionó aquí la implementación interna de Universo, ni se ejecutó Godot o sus pruebas. Por tanto, no se afirma que el catálogo actual contenga un número determinado de galaxias ni que el comportamiento esté validado en ejecución.
+**Límite de la auditoría inicial:** en ese primer pase se revisaron Partida.gd y cinematica_inicio.gd. La inspección de la implementación interna de Universo se amplió posteriormente y queda registrada en la sección 15. No se ejecutó Godot ni sus pruebas; por tanto, no se afirma que el comportamiento esté validado en ejecución.
 
 
 ## 15. Hallazgos ampliados en el generador científico actual
