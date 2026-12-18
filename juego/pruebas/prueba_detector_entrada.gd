@@ -142,6 +142,7 @@ func _ejecutar() -> void:
 	var detector_global: Node = root.get_node("DetectorEntrada")
 	var menu_test: Node3D = load("res://scripts/vista/menu.gd").new()
 	var etiqueta_menu := Label.new()
+	menu_test.set("detector_entrada", detector_global)
 	menu_test.set("l_modo_entrada", etiqueta_menu)
 	detector_global.connect("modo_cambiado", Callable(menu_test, "_al_cambiar_modo_entrada"))
 	detector_global.call("registrar_evento", tecla)
@@ -157,6 +158,7 @@ func _ejecutar() -> void:
 
 	var pausa_test: CanvasLayer = Pausa.new()
 	var etiqueta_pausa := Label.new()
+	pausa_test.set("detector_entrada", detector_global)
 	pausa_test.set("l_entrada", etiqueta_pausa)
 	detector_global.connect("modo_cambiado", Callable(pausa_test, "_al_cambiar_modo_entrada"))
 	pausa_test.call("_actualizar_modo_entrada")
