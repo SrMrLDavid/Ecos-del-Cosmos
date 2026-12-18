@@ -82,5 +82,18 @@ func _ejecutar() -> void:
 	arrastre.relative = Vector2(8.0, 0.0)
 	comprobar(Detector.clasificar_evento(arrastre) == Detector.MODO_TACTIL, "gesto de pantalla cambia a modo táctil")
 
+	# Comprueba que las cuatro acciones del stick derecho existen y forman un vector coherente.
+	Entrada.preparar()
+	comprobar(InputMap.has_action("mirar_izq") and InputMap.has_action("mirar_der"), "InputMap contiene el eje horizontal de mirada")
+	comprobar(InputMap.has_action("mirar_arriba") and InputMap.has_action("mirar_abajo"), "InputMap contiene el eje vertical de mirada")
+	Input.action_press("mirar_der")
+	var mirada_der := Entrada.mirar()
+	Input.action_release("mirar_der")
+	comprobar(mirada_der.x > 0.9, "acción mirar_der produce vector a la derecha")
+	Input.action_press("mirar_arriba")
+	var mirada_arriba := Entrada.mirar()
+	Input.action_release("mirar_arriba")
+	comprobar(mirada_arriba.y < -0.9, "acción mirar_arriba produce vector hacia arriba")
+
 	print("Pruebas: %d · Fallos: %d" % [pruebas, fallos])
 	quit(1 if fallos > 0 else 0)
