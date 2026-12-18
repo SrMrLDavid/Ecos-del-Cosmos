@@ -58,6 +58,32 @@ func _ejecutar() -> void:
 	comprobar(Partida.consumir_traspaso_inicio().is_empty(),
 		"un traspaso de otra semilla se descarta")
 	Partida.limpiar_traspaso_inicio()
+
+	var guion: Script = load("res://scripts/vista/cinematica_inicio.gd")
+	var controlador := Node3D.new()
+	controlador.set_script(guion)
+	var tecla := InputEventKey.new()
+	tecla.physical_keycode = KEY_SPACE
+	tecla.pressed = true
+	var boton := InputEventJoypadButton.new()
+	boton.button_index = JOY_BUTTON_A
+	boton.pressed = true
+	var atras := InputEventKey.new()
+	atras.physical_keycode = KEY_ESCAPE
+	atras.pressed = true
+	comprobar(bool(controlador.call("_entrada_omite", tecla)),
+		"la acción de omitir se reconoce desde teclado")
+	comprobar(bool(controlador.call("_entrada_omite", boton)),
+		"la acción de omitir se reconoce desde botón A del mando")
+	comprobar(not bool(controlador.call("_entrada_omite", atras)),
+		"la acción atrás/pausa no se confunde con omitir")
+	var fuente_cinematica := FileAccess.get_file_as_string("res://scripts/vista/cinematica_inicio.gd")
+	comprobar(not fuente_cinematica.contains("panel_confirma")
+		and not fuente_cinematica.contains("panel_resumen")
+		and not fuente_cinematica.contains("_montaje_rapido"),
+		"omitir ya no abre confirmación, resumen ni montaje obligatorio")
+
+	controlador.free()
 	Partida.semilla = semilla_anterior
 
 	celula.queue_free()
