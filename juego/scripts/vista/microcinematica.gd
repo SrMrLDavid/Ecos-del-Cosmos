@@ -30,6 +30,9 @@ var _transform_original := Transform3D.IDENTITY
 var _fov_original := 70.0
 var _foco := Vector3.ZERO
 var _posicion_cercana := Vector3.ZERO
+var _duracion_entrada := DURACION_ENTRADA
+var _duracion_pausa := DURACION_PAUSA
+var _duracion_salida := DURACION_SALIDA
 var _panel: PanelContainer
 var _titulo: Label
 var _descripcion: Label
@@ -69,6 +72,10 @@ func iniciar(
 	_id_actual = id
 	_tiempo = 0.0
 	_duracion = maxf(duracion, DURACION_ENTRADA + DURACION_PAUSA + DURACION_SALIDA)
+	var factor_tiempo := _duracion / (DURACION_ENTRADA + DURACION_PAUSA + DURACION_SALIDA)
+	_duracion_entrada = DURACION_ENTRADA * factor_tiempo
+	_duracion_pausa = DURACION_PAUSA * factor_tiempo
+	_duracion_salida = DURACION_SALIDA * factor_tiempo
 	_vistos_sesion[id] = true
 	_crear_panel(titulo, descripcion)
 	visible = true
@@ -122,15 +129,13 @@ func _actualizar_camara(tiempo: float) -> void:
 		_finalizar(true)
 		return
 
-	var total := DURACION_ENTRADA + DURACION_PAUSA + DURACION_SALIDA
-	var u := clampf(tiempo / total, 0.0, 1.0)
 	var progreso := 0.0
-	if u < DURACION_ENTRADA / total:
-		progreso = _suave(u * total / DURACION_ENTRADA)
-	elif u <= (DURACION_ENTRADA + DURACION_PAUSA) / total:
+	if tiempo < _duracion_entrada:
+		progreso = _suave(tiempo / _duracion_entrada)
+	elif tiempo <= _duracion_entrada + _duracion_pausa:
 		progreso = 1.0
 	else:
-		var salida := (u * total - DURACION_ENTRADA - DURACION_PAUSA) / DURACION_SALIDA
+		var salida := (tiempo - _duracion_entrada - _duracion_pausa) / _duracion_salida
 		progreso = 1.0 - _suave(salida)
 
 	_camara.global_position = _transform_original.origin.lerp(_posicion_cercana, progreso)
