@@ -2,7 +2,7 @@ extends Node3D
 ## Menú principal: escena viva (la célula nada entre partículas y burbujas de luz), logo con brillo,
 ## botones de vidrio con icono, tarjeta de novedades y opciones de calidad y volumen.
 
-const NOVEDADES := "Cada semilla abre un mundo. Explora sus hábitats y descubre cómo empieza la vida."
+const NOVEDADES := "El mismo universo para todos. Cada partida comienza en un planeta virgen distinto y vive su propio origen de vida."
 const SOMBRA_LOGO := """
 shader_type canvas_item;
 uniform float alto = 100.0;
