@@ -258,10 +258,10 @@ func _planeta(c: Vector2, r: float) -> void:
 	# Cráteres y marcas de superficie, generados una vez por semilla.
 	for cr in _crateres:
 		var p := c + Vector2(cr.x, cr.y) * r
-		var cr := cr.z * r
-		draw_circle(p + Vector2(1.5, 2.0), cr, Color(0.08, 0.09, 0.08, 0.18))
-		draw_arc(p, cr, 0.0, TAU, 12, Color(0.14, 0.16, 0.13, 0.28), 1.6, true)
-		draw_arc(p - Vector2(1.0, 1.2), cr * 0.66, PI, TAU, 10, Color(1.0, 0.91, 0.72, 0.32), 1.0, true)
+		var radio_crater := float(cr.z) * r
+		draw_circle(p + Vector2(1.5, 2.0), radio_crater, Color(0.08, 0.09, 0.08, 0.18))
+		draw_arc(p, radio_crater, 0.0, TAU, 12, Color(0.14, 0.16, 0.13, 0.28), 1.6, true)
+		draw_arc(p - Vector2(1.0, 1.2), radio_crater * 0.66, PI, TAU, 10, Color(1.0, 0.91, 0.72, 0.32), 1.0, true)
 
 	draw_arc(c, r * 1.82, 0.0, PI, 52, Color(0.91, 0.78, 0.56, 0.92), 7.0, true)
 	var luna := c + Vector2(cos(t * 0.22) * r * 2.25, sin(t * 0.22) * r * 0.55)
