@@ -2,8 +2,9 @@ extends Control
 ## Pantalla de carga: fondo vivo dibujado por código, mascota (célula amable), barra de progreso real y consejos.
 ## Sirve para abrir el juego (con "Toca para empezar") y para entrar a una partida (nueva o continuada).
 
-const MIN_ARRANQUE := 2.0
-const MIN_PARTIDA := 2.4
+# Pequeña permanencia para que el fundido no parpadee; el resto del avance procede de ResourceLoader y precalentamiento.
+const MIN_ARRANQUE := 0.65
+const MIN_PARTIDA := 0.35
 const CAMBIO_CONSEJO := 4.2
 
 var destino: String
@@ -24,6 +25,8 @@ var barra: ProgressBar
 var l_toca: Label
 var l_pct: Label
 var panel_consejo: PanelContainer
+var btn_fallo: Button
+var fallo := false
 var captura := false
 var lam_a: Control
 var lam_b: Control
@@ -55,21 +58,63 @@ func _exit_tree() -> void:
 
 func _crear_ui() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	l_titulo = TemaHud.etiqueta("Cargando", 34, Color(0.92, 0.99, 1.0))
-	l_titulo.add_theme_font_override("font", TemaHud.fuente()); l_titulo.set_anchors_preset(Control.PRESET_CENTER_LEFT)
-	l_titulo.offset_left = 70; l_titulo.offset_top = -40; l_titulo.offset_right = 600; l_titulo.offset_bottom = 10; add_child(l_titulo)
-	l_toca = TemaHud.etiqueta("TOCA LA PANTALLA PARA EMPEZAR", 26, Color.WHITE); l_toca.add_theme_font_override("font", TemaHud.fuente())
-	l_toca.set_anchors_preset(Control.PRESET_CENTER_BOTTOM); l_toca.offset_left = -400; l_toca.offset_right = 400; l_toca.offset_top = -190; l_toca.offset_bottom = -140
-	l_toca.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l_toca.visible = false; add_child(l_toca)
-	panel_consejo = TemaHud.panel(0.55); panel_consejo.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	panel_consejo.offset_left = -420; panel_consejo.offset_right = 420; panel_consejo.offset_top = -128; panel_consejo.offset_bottom = -52; add_child(panel_consejo)
-	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 2); panel_consejo.add_child(v)
-	l_cat = TemaHud.etiqueta("", 14, Color(0.5, 0.95, 1.0)); l_cat.add_theme_font_override("font", TemaHud.fuente()); v.add_child(l_cat)
-	l_texto = TemaHud.etiqueta("", 19); l_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l_texto.custom_minimum_size = Vector2(800, 0); v.add_child(l_texto)
-	barra = TemaHud.barra(Color(0.45, 0.95, 0.9), 840, 8); barra.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	barra.offset_left = -420; barra.offset_right = 420; barra.offset_top = -36; barra.offset_bottom = -28; add_child(barra)
-	l_pct = TemaHud.etiqueta("0 %", 14, TemaHud.TENUE); l_pct.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT); l_pct.offset_left = -120; l_pct.offset_top = -62; l_pct.offset_right = -24; l_pct.offset_bottom = -30
-	l_pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT; add_child(l_pct)
+	l_titulo = TemaHud.etiqueta("Cargando", 34, Color(0.96, 0.87, 0.69))
+	l_titulo.add_theme_font_override("font", TemaHud.fuente())
+	l_titulo.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	l_titulo.offset_left = 54; l_titulo.offset_top = -48; l_titulo.offset_right = 610; l_titulo.offset_bottom = 4
+	add_child(l_titulo)
+
+	l_toca = TemaHud.etiqueta("TOCA PARA CONTINUAR", 22, Color(0.20, 0.15, 0.10))
+	l_toca.add_theme_font_override("font", TemaHud.fuente())
+	l_toca.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l_toca.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	l_toca.offset_left = -320; l_toca.offset_right = 320; l_toca.offset_top = -188; l_toca.offset_bottom = -142
+	l_toca.visible = false
+	add_child(l_toca)
+
+	var consejo := VBoxContainer.new()
+	consejo.add_theme_constant_override("separation", 5)
+	l_cat = TemaHud.etiqueta("", 13, TemaArtesanal.TINTA)
+	l_cat.add_theme_font_override("font", TemaHud.fuente())
+	consejo.add_child(TemaHud.insignia("BITÁCORA DE EXPLORACIÓN", "vida"))
+	consejo.add_child(l_cat)
+	l_texto = TemaHud.etiqueta("", 17, TemaArtesanal.TINTA)
+	l_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l_texto.custom_minimum_size = Vector2(760, 0)
+	consejo.add_child(l_texto)
+	btn_fallo = TemaHud.boton("Volver al menú", 18)
+	btn_fallo.visible = false
+	btn_fallo.pressed.connect(_resolver_fallo)
+	consejo.add_child(btn_fallo)
+
+	panel_consejo = TemaHud.tarjeta_de_contenido(consejo, "papel", 16, 0.98)
+	panel_consejo.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	panel_consejo.offset_left = -420; panel_consejo.offset_right = 420
+	panel_consejo.offset_top = -142; panel_consejo.offset_bottom = -56
+	add_child(panel_consejo)
+	TemaHud.encajar_siempre(panel_consejo, get_viewport(), 10.0)
+
+	barra = TemaHud.barra(Color(0.70, 0.51, 0.30), 840, 10)
+	var fondo_barra := StyleBoxFlat.new()
+	fondo_barra.bg_color = Color(0.17, 0.12, 0.08, 0.96)
+	fondo_barra.border_color = Color(0.78, 0.62, 0.40, 0.72)
+	fondo_barra.set_border_width_all(1)
+	fondo_barra.set_corner_radius_all(5)
+	var relleno_barra := StyleBoxFlat.new()
+	relleno_barra.bg_color = TemaArtesanal.ACENTO_AGUA
+	relleno_barra.set_corner_radius_all(5)
+	barra.add_theme_stylebox_override("background", fondo_barra)
+	barra.add_theme_stylebox_override("fill", relleno_barra)
+	barra.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	barra.offset_left = -420; barra.offset_right = 420
+	barra.offset_top = -34; barra.offset_bottom = -24
+	add_child(barra)
+
+	l_pct = TemaHud.etiqueta("0 %", 13, Color(0.96, 0.87, 0.69))
+	l_pct.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	l_pct.offset_left = -120; l_pct.offset_top = -62; l_pct.offset_right = -24; l_pct.offset_bottom = -30
+	l_pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(l_pct)
 
 func _crear_laminas() -> void:
 	orden.shuffle()
@@ -107,7 +152,8 @@ func _process(delta: float) -> void:
 	ResourceLoader.load_threaded_get_status(destino, prog)
 	var real := float(prog[0]) if prog.size() > 0 else 0.0
 	if estado == ResourceLoader.THREAD_LOAD_FAILED or estado == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-		l_titulo.text = "No se pudo cargar"; return
+		_mostrar_fallo_carga()
+		return
 	if estado == ResourceLoader.THREAD_LOAD_LOADED and (hilo == null or not hilo.is_alive()): real = 1.0
 	var minimo := MIN_ARRANQUE if tipo == "arranque" else MIN_PARTIDA
 	var objetivo := minf(real, clampf(t / minimo, 0.0, 1.0))
@@ -126,8 +172,32 @@ func _process(delta: float) -> void:
 		if t >= 3.0 and not cap.has(2): cap[2] = true; get_viewport().get_texture().get_image().save_png("/tmp/claude-0/carga_2.png"); get_tree().quit()
 
 func _unhandled_input(ev: InputEvent) -> void:
-	if listo and tipo == "partida" and not saliendo:
-		if (ev is InputEventScreenTouch and ev.pressed) or (ev is InputEventMouseButton and ev.pressed) or (ev is InputEventKey and ev.pressed): _entrar()
+	if fallo or saliendo:
+		return
+	if listo and tipo == "partida":
+		if (ev is InputEventScreenTouch and ev.pressed) or (ev is InputEventMouseButton and ev.pressed) or (ev is InputEventKey and ev.pressed):
+			_entrar()
+
+func _mostrar_fallo_carga() -> void:
+	if fallo:
+		return
+	fallo = true
+	l_titulo.text = "No se pudo cargar"
+	l_cat.text = "CARGA INTERRUMPIDA"
+	l_texto.text = "No se pudo preparar esta escena. Tu partida guardada no se ha reemplazado. Puedes volver al menú e intentarlo de nuevo."
+	l_pct.text = "—"
+	btn_fallo.text = "Volver al menú" if tipo == "partida" else "Cerrar juego"
+	btn_fallo.visible = true
+	panel_consejo.modulate.a = 1.0
+
+func _resolver_fallo() -> void:
+	if saliendo or not fallo:
+		return
+	saliendo = true
+	if tipo == "partida":
+		Cargador.ir_a("res://escenas/menu.tscn", false)
+	else:
+		get_tree().quit()
 
 func _entrar() -> void:
 	if saliendo: return
@@ -139,14 +209,23 @@ func _entrar() -> void:
 # ------------------------------------------------------------------ dibujo
 func _draw() -> void:
 	var W := size.x; var H := size.y
-	var bandas := 16
-	for i in bandas:
-		var u := float(i) / float(bandas - 1)
-		draw_rect(Rect2(0, H * float(i) / bandas, W, H / bandas + 2), Color(0.02, 0.09, 0.15).lerp(Color(0.04, 0.3, 0.38), pow(1.0 - u, 1.6)))
-	# rayos de luz desde arriba
+	draw_rect(Rect2(Vector2.ZERO, Vector2(W, H)), Color(0.055, 0.085, 0.09, 1.0))
+	for i in 12:
+		var u := float(i) / 11.0
+		var tono := Color(0.055, 0.10, 0.105).lerp(Color(0.13, 0.22, 0.19), pow(u, 1.2))
+		draw_rect(Rect2(0.0, H * float(i) / 12.0, W, H / 12.0 + 1.0), tono)
+	# Textura repetida y tenue para que el fondo también parezca papel teñido.
+	draw_texture_rect(TemaArtesanal.textura_papel(), Rect2(Vector2.ZERO, Vector2(W, H)), true, Color(0.84, 0.78, 0.63, 0.12))
+	# Luz suave de escenario; evita bloom y shaders de pantalla completa.
 	for i in 3:
-		var x0 := W * (0.1 + 0.2 * i) + sin(t * 0.3 + i) * 40.0
-		draw_colored_polygon(PackedVector2Array([Vector2(x0, 0), Vector2(x0 + 90, 0), Vector2(x0 + 340, H), Vector2(x0 + 120, H)]), Color(0.7, 0.95, 1.0, 0.035))
+		var x0 := W * (0.16 + 0.25 * i) + sin(t * 0.22 + i) * 24.0
+		var rayo := PackedVector2Array([
+			Vector2(x0, 0), Vector2(x0 + 54.0, 0),
+			Vector2(x0 + 260.0, H * 0.83), Vector2(x0 + 160.0, H * 0.83)
+		])
+		draw_colored_polygon(rayo, Color(0.82, 0.82, 0.66, 0.035))
+	# Una base de madera encuadra el diorama.
+	draw_texture_rect(TemaArtesanal.textura_madera(), Rect2(0.0, H - 9.0, W, 9.0), true, Color(0.90, 0.78, 0.58, 0.72))
 	for b in burbujas:
 		var y := fposmod(b["y"] - t * b["v"], 1.0) * (H + 60.0) - 30.0
 		var x: float = b["x"] * W + sin(t * 0.8 + b["f"]) * 16.0
