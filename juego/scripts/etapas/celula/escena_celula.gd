@@ -26,6 +26,8 @@ var fov_entrada := 70.0
 var escala_celula_entrada := 1.0
 var escala_celula_actual := 1.0
 const DURACION_TRASPASO_CINEMATICA := 2.4
+var pausa: Pausa
+var microcinematica: Microcinematica
 var l_dieta: Label
 var hecho_cap := {}
 var t := 0.0
@@ -85,7 +87,11 @@ func _ready() -> void:
 	camara = Camera3D.new(); camara.far = 1200.0; camara.fov = 70.0; camara.near = 0.05; add_child(camara)
 	_aplicar_traspaso_cinematica()
 	_crear_ui()
-	add_child(Pausa.new())
+	pausa = Pausa.new()
+	add_child(pausa)
+	microcinematica = Microcinematica.new()
+	microcinematica.finalizada.connect(_al_finalizar_microcinematica)
+	add_child(microcinematica)
 	_crear_audio()
 	_aviso("%s.\nReúne lípidos, aminoácidos y nucleótidos. Evita el peligro. A lo lejos, algo late." % entorno["titulo"], 7.0)
 
@@ -255,14 +261,49 @@ func _aviso(texto: String, seg: float) -> void:
 
 # ------------------------------------------------------------------ acciones
 func _accion() -> void:
+	if microcinematica != null and microcinematica.activa:
+		return
 	if sim.fase == "lista":
 		if sim.dividir():
 			b_accion.visible = false
 			_aviso("La membrana se estrecha… y se parte en dos. Ahora hay dos.", 4.0)
 			_hijas()
+			_iniciar_microcinematica_primera_division()
 	elif sim.fase in ["dividida", "completo"]:
 		panel_evo.visible = not panel_evo.visible
 		_refrescar_evo()
+
+## Solo el primer evento de división genera una microcinemática; nunca cada recurso o acción repetida.
+func _iniciar_microcinematica_primera_division() -> void:
+	if captura or sim.divisiones != 1 or microcinematica == null or pausa == null:
+		return
+	if hijas_nodos.size() != 2 or sim.hijas.size() != 2:
+		return
+	var foco := (sim.hijas[0] as Vector3).lerp(sim.hijas[1] as Vector3, 0.5)
+	var iniciada := microcinematica.iniciar(
+		"primera_division",
+		"Una vida se divide",
+		"De una protocélula surgen dos células hijas. El linaje empieza a multiplicarse.",
+		camara,
+		foco,
+		5.4
+	)
+	if not iniciada:
+		return
+	pausa.boton_pausa.visible = false
+	b_sube.visible = false
+	b_baja.visible = false
+	b_accion.visible = false
+	circulo_joy.visible = false
+
+func _al_finalizar_microcinematica(_id: String, _omitida: bool) -> void:
+	if not is_instance_valid(pausa) or not is_instance_valid(microcinematica):
+		return
+	pausa.boton_pausa.visible = true
+	b_sube.visible = true
+	b_baja.visible = true
+	circulo_joy.visible = false
+	_actualizar_ui()
 
 func _hijas() -> void:
 	for h in hijas_nodos: h.queue_free()
@@ -287,6 +328,11 @@ func _evolucionar(pn: String) -> void:
 
 # ------------------------------------------------------------------ entrada
 func _unhandled_input(ev: InputEvent) -> void:
+	if microcinematica != null and microcinematica.activa:
+		if Entrada.es(ev, "accion") or Entrada.es(ev, "atras"):
+			microcinematica.omitir()
+		get_viewport().set_input_as_handled()
+		return
 	var vs := get_viewport().get_visible_rect().size
 	var g := tactil.procesar(ev, vs)
 	Entrada.tactil_mover = tactil.mov
@@ -311,6 +357,9 @@ func _mirar(rel: Vector2) -> void:
 
 # ------------------------------------------------------------------ bucle
 func _process(delta: float) -> void:
+	# La escena se queda inmóvil mientras la cámara del microevento se anima en su propio CanvasLayer.
+	if microcinematica != null and microcinematica.activa:
+		return
 	t += delta
 	_actualizar_entrada_cinematica(delta)
 	var base := Basis.from_euler(Vector3(pitch, yaw, 0.0))
