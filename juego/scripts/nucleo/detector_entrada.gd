@@ -28,6 +28,12 @@ const BOTONES_NINTENDO := {
 	4: "L", 5: "R", 6: "−", 7: "+",
 	8: "L3", 9: "R3"
 }
+const BOTONES_GENERICO := {
+	0: "Botón inferior", 1: "Botón derecho",
+	2: "Botón izquierdo", 3: "Botón superior",
+	4: "Gatillo izq.", 5: "Gatillo der.",
+	6: "Atrás", 7: "Menú", 8: "Stick izq.", 9: "Stick der."
+}
 
 var modo_actual: int = MODO_TECLADO_RATON
 var pantalla_tactil_disponible := false
@@ -184,7 +190,7 @@ func etiqueta_accion(accion: String) -> String:
 	return accion
 
 func _etiqueta_boton(indice: int) -> String:
-	var mapa: Dictionary = BOTONES_XBOX
+	var mapa: Dictionary = BOTONES_GENERICO
 	match familia_mando_actual:
 		"playstation": mapa = BOTONES_PLAYSTATION
 		"nintendo": mapa = BOTONES_NINTENDO
