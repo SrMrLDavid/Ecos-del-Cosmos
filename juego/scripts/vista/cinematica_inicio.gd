@@ -61,18 +61,52 @@ func _ready() -> void:
 	universo = pm["universo"]; mundo = pm["mundo"]; formacion = pm["formacion"]; entorno = pm["entorno"]
 	mundo["datos_sistema"]["planetas"][mundo["planeta"]]["lunas"] = formacion["lunas"]
 	_crear_ambiente()
-	_crear_universo()
-	_crear_galaxia()
-	_crear_sistema_joven()
-	_crear_colision()
-	_crear_origen()
 	_crear_ui()
 	_crear_audio()
+	# Solo se construye la primera fase al inicio. Las demás se preparan antes de entrar en ellas.
+	_preparar_fase(0)
 	_mostrar_fase(0)
 	boton_saltar.grab_focus()
 
 # ------------------------------------------------------------------ construcción
 	add_child(Pausa.new())
+
+func _preparar_fase(indice: int) -> void:
+	if fases_preparadas.get(indice, false):
+		return
+	match indice:
+		0:
+			_crear_universo()
+		1:
+			_crear_galaxia()
+		2:
+			_crear_sistema_joven()
+		3:
+			_crear_colision()
+		4:
+			# La fase «mundo» reutiliza la escena de colisión ya enfriada.
+			if not fases_preparadas.get(3, false):
+				_crear_colision()
+				fases_preparadas[3] = true
+		5:
+			_crear_origen()
+	fases_preparadas[indice] = true
+
+## Tras el fundido, conserva solo la fase actual (la 4 conserva la raíz 3 enfriada).
+func _liberar_fases_anteriores(indice: int) -> void:
+	var conservar := 3 if indice == 4 else indice
+	for clave in raices.keys().duplicate():
+		if int(clave) == conservar:
+			continue
+		var raiz: Node = raices[clave]
+		raices.erase(clave)
+		raiz.queue_free()
+		if int(clave) == 2:
+			planetas_sistema.clear()
+		elif int(clave) == 3:
+			proyectiles.clear()
+			particulas.clear()
+			lunas_nodos.clear()
 
 func _crear_ambiente() -> void:
 	env = Environment.new()
@@ -136,21 +170,29 @@ void fragment() {
 	return mi
 
 func _crear_universo() -> void:
-	var r := Node3D.new(); add_child(r); raices[0] = r
-	var rng := RandomNumberGenerator.new(); rng.seed = SEMILLA
-	var pos := PackedVector3Array(); var col := PackedColorArray()
+	var r := Node3D.new()
+	r.name = "ExpansionDelEspacio"
+	r.scale = Vector3.ONE * 0.12
+	add_child(r)
+	raices[0] = r
+
+	# Motivo visual del universo temprano: el espacio se expande y los patrones se separan.
+	# No se representa como una bomba que explota desde un centro hacia un vacío exterior.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = SEMILLA
+	var pos := PackedVector3Array()
+	var col := PackedColorArray()
 	for f in 90:
 		var a := Vector3(rng.randfn(0, 260), rng.randfn(0, 120), rng.randfn(0, 260))
 		var b := Vector3(rng.randfn(0, 260), rng.randfn(0, 120), rng.randfn(0, 260))
 		for k in 60:
 			var u := rng.randf()
 			pos.append(a.lerp(b, u) + Vector3(rng.randfn(0, 5), rng.randfn(0, 5), rng.randfn(0, 5)))
-			col.append(Color(0.6, 0.7, 1.0).lerp(Color(1.0, 0.85, 0.7), rng.randf()) * rng.randf_range(0.5, 1.0))
+			col.append(Color(0.72, 0.68, 0.62).lerp(Color(0.45, 0.66, 0.92), rng.randf()) * rng.randf_range(0.45, 0.95))
 	r.add_child(_puntos(pos, col, 2.5))
-	# La señal nace lejos: dos frentes de onda esféricos que se expanden desde un punto.
-	var c := Node3D.new(); c.name = "Fuente"; c.position = Vector3(90, 10, -150); r.add_child(c)
-	for i in 3:
-		var s := _concha_onda(Color(0.6, 0.85, 1.0)); s.name = "Onda%d" % i; c.add_child(s)
+	var resplandor := _luz_suave(Color(1.0, 0.78, 0.52), 190.0, 0.42)
+	resplandor.position = Vector3.ZERO
+	r.add_child(resplandor)
 
 func _crear_galaxia() -> void:
 	var r := Node3D.new(); add_child(r); raices[1] = r
@@ -310,13 +352,16 @@ func _crear_audio() -> void:
 
 # ------------------------------------------------------------------ control de fases
 func _mostrar_fase(i: int) -> void:
+	_preparar_fase(i)
 	fase = i
-	for k in raices: raices[k].visible = (k == i or (i == 4 and k == 3))
+	for k in raices:
+		raices[k].visible = (k == i or (i == 4 and k == 3))
 	get_node("LuzEstrella").visible = (i == 2)
 	get_node("LuzSol").visible = (i == 3 or i == 4)
 	env.background_color = FONDO_ORIGEN[entorno["tipo"]] if i == 5 else Color(0.008, 0.01, 0.02)
 	if i == 4:
 		_enfriar_mundo()
+	_liberar_fases_anteriores(i)
 
 func _enfriar_mundo() -> void:
 	cuerpo_central.scale = Vector3.ONE * 2.6 * 1.25
@@ -344,7 +389,7 @@ func _process(delta: float) -> void:
 	t += delta
 	if not en_montaje:
 		_orquestar()
-		_animar_frases()
+	_animar_expansion_primordial()
 	_animar_ondas()
 	_animar_sistema(delta)
 	_animar_colision(delta)
@@ -358,9 +403,19 @@ func _process(delta: float) -> void:
 	if captura: _capturar()
 	if not en_montaje and t >= DURACION: _terminar()
 
+func _animar_expansion_primordial() -> void:
+	if fase != 0 or not raices.has(0):
+		return
+	var progreso := clampf(t / 7.0, 0.0, 1.0)
+	var suave := progreso * progreso * (3.0 - 2.0 * progreso)
+	var escala := lerpf(0.12, 1.0, suave)
+	raices[0].scale = Vector3.ONE * escala
+
 func _orquestar() -> void:
-	# Pide la transición cuando se alcanza el tiempo de cada fase; el cambio ocurre en el pico del efecto.
+	# Preparar la siguiente fase con antelación y liberar la anterior al terminar el fundido.
 	for k in range(1, T_FASES.size()):
+		if fase < k and t >= T_FASES[k] - 2.5:
+			_preparar_fase(k)
 		if t >= T_FASES[k] - 0.75 and fase < k and not transicion.ocupada:
 			var destino := k
 			transicion.salto(camara, func(): _mostrar_fase(destino))
@@ -425,7 +480,7 @@ func _animar_sistema(delta: float) -> void:
 		n.position = Vector3(cos(a) * d, 0.0, sin(a) * d)
 
 func _animar_colision(delta: float) -> void:
-	if fase < 3: return
+	if fase != 3: return
 	for p in proyectiles:
 		if p["hecho"] or fase == 4: continue
 		var u := clampf((t - p["t_salida"]) / (p["t_llegada"] - p["t_salida"]), 0.0, 1.0)
@@ -472,8 +527,8 @@ func _mover_camara() -> void:
 	match fase:
 		0:
 			u = clampf(t / 7.0, 0.0, 1.0)
-			camara.position = Vector3(0, 40, 380).rotated(Vector3.UP, u * 0.6).lerp(Vector3(0, 30, 160).rotated(Vector3.UP, u * 0.6), u)
-			camara.look_at(Vector3(40, 5, -60).lerp(Vector3.ZERO, 0.5))
+			camara.position = Vector3(0, 48, 360).lerp(Vector3(0, 24, 235), u)
+			camara.look_at(Vector3.ZERO)
 		1:
 			u = clampf((t - 7.0) / 6.0, 0.0, 1.0)
 			camara.position = Vector3(0, 150, 260).lerp(Vector3(0, 55, 110), u).rotated(Vector3.UP, u * 0.8)
