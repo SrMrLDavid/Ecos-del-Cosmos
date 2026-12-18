@@ -64,7 +64,7 @@ func _crear_ui() -> void:
 	l_titulo.offset_left = 54; l_titulo.offset_top = -48; l_titulo.offset_right = 610; l_titulo.offset_bottom = 4
 	add_child(l_titulo)
 
-	l_toca = TemaHud.etiqueta("TOCA PARA CONTINUAR", 22, Color(0.20, 0.15, 0.10))
+	l_toca = TemaHud.etiqueta("PULSA O TOCA PARA CONTINUAR", 22, Color(0.20, 0.15, 0.10))
 	l_toca.add_theme_font_override("font", TemaHud.fuente())
 	l_toca.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l_toca.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
@@ -182,12 +182,19 @@ func _process(delta: float) -> void:
 		if t >= 1.4 and not cap.has(1): cap[1] = true; get_viewport().get_texture().get_image().save_png("/tmp/claude-0/carga_1.png")
 		if t >= 3.0 and not cap.has(2): cap[2] = true; get_viewport().get_texture().get_image().save_png("/tmp/claude-0/carga_2.png"); get_tree().quit()
 
+func _es_entrada_para_continuar(ev: InputEvent) -> bool:
+	return (
+		(ev is InputEventScreenTouch and ev.pressed)
+		or (ev is InputEventMouseButton and ev.pressed)
+		or (ev is InputEventKey and ev.pressed)
+		or (ev is InputEventJoypadButton and ev.pressed)
+	)
+
 func _unhandled_input(ev: InputEvent) -> void:
 	if fallo or saliendo:
 		return
-	if listo and tipo == "partida":
-		if (ev is InputEventScreenTouch and ev.pressed) or (ev is InputEventMouseButton and ev.pressed) or (ev is InputEventKey and ev.pressed):
-			_entrar()
+	if listo and tipo == "partida" and _es_entrada_para_continuar(ev):
+		_entrar()
 
 func _mostrar_fallo_carga() -> void:
 	if fallo:
