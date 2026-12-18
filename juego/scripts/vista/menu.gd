@@ -379,8 +379,24 @@ func _crear_creditos(padre: Control) -> void:
 func _crear_partidas(padre: Control) -> void:
 	var v := _fondo_pantalla("partidas", 900, 590, padre)
 	_titulo(v, "Partidas")
-	l_msg_partidas = _texto(v, "", 15, 840, Color(1.0, 0.85, 0.4)); l_msg_partidas.visible = false
-	lista_partidas = VBoxContainer.new(); lista_partidas.add_theme_constant_override("separation", 10); v.add_child(lista_partidas)
+	_texto(v, "Cada ranura conserva su mundo y progreso. Las acciones que reemplazan o borran una partida siempre piden confirmación.", 14, 840, TemaHud.TENUE)
+	l_msg_partidas = _texto(v, "", 15, 840, Color(1.0, 0.85, 0.4))
+	l_msg_partidas.visible = false
+
+	# La lista es la única zona desplazable: el título y «Volver» permanecen accesibles
+	# incluso en móviles o ventanas muy bajas, sin reducir los botones táctiles.
+	var desplazamiento := ScrollContainer.new()
+	desplazamiento.name = "ListaDesplazable"
+	desplazamiento.custom_minimum_size = Vector2(0, 360)
+	desplazamiento.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	desplazamiento.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	desplazamiento.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(desplazamiento)
+
+	lista_partidas = VBoxContainer.new()
+	lista_partidas.add_theme_constant_override("separation", 10)
+	lista_partidas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	desplazamiento.add_child(lista_partidas)
 	_boton_volver(v)
 
 func _crear_codigo(padre: Control) -> void:
