@@ -131,8 +131,9 @@ func _ejecutar() -> void:
 	Input.action_release("mirar_arriba")
 	comprobar(mirar_arriba.y < -0.9, "mirar_arriba genera vector negativo vertical")
 
-	# El autoload cambia el estado visual, y tanto Menú como Pausa actualizan su etiqueta.
-	DetectorEntrada.registrar_evento(tecla)
+	# En una prueba SceneTree el autoload se obtiene por ruta, no como identificador global.
+	var detector_global: Node = root.get_node("DetectorEntrada")
+	detector_global.call("registrar_evento", tecla)
 	var menu: Node = load("res://escenas/menu.tscn").instantiate()
 	root.add_child(menu)
 	for i in 4:
@@ -141,7 +142,7 @@ func _ejecutar() -> void:
 	comprobar(etiqueta_menu != null and etiqueta_menu.text.contains("Teclado y ratón"),
 		"el menú indica el modo de entrada actual")
 
-	DetectorEntrada.registrar_evento(toque)
+	detector_global.call("registrar_evento", toque)
 	comprobar(etiqueta_menu.text.contains("Pantalla táctil"),
 		"el menú actualiza el indicador al cambiar a táctil")
 	menu.queue_free()
@@ -153,7 +154,7 @@ func _ejecutar() -> void:
 	var etiqueta_pausa: Label = pausa.get("l_entrada")
 	comprobar(etiqueta_pausa != null and etiqueta_pausa.text.contains("Pantalla táctil"),
 		"la pausa indica el modo de entrada actual")
-	DetectorEntrada.registrar_evento(boton_mando)
+	detector_global.call("registrar_evento", boton_mando)
 	comprobar(etiqueta_pausa.text.contains("Mando"),
 		"la pausa actualiza el modo al usar un mando")
 	comprobar(etiqueta_pausa.text.contains("Atrás:"),
