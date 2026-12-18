@@ -184,6 +184,20 @@ func _ejecutar() -> void:
 	anfitrion.call("_iniciar_microcinematica_primera_division")
 	comprobar(not micro_anfitrion.activa and pausa_falsa.boton_pausa.visible,
 		"una división posterior no vuelve a disparar la microcinemática")
+
+	# Salir de la escena mientras el momento está activo debe restaurar el manejador externo de Atrás.
+	Microcinematica.limpiar_vistas_sesion()
+	simulacion.divisiones = 1
+	var manejador_externo := func() -> bool: return true
+	Entrada.al_atras = manejador_externo
+	anfitrion.call("_iniciar_microcinematica_primera_division")
+	comprobar(micro_anfitrion.activa and Entrada.al_atras != manejador_externo,
+		"la microcinemática instala temporalmente su manejador de Atrás")
+	anfitrion.call("_exit_tree")
+	comprobar(Entrada.al_atras == manejador_externo,
+		"al abandonar la escena se restaura el manejador externo de Atrás")
+	micro_anfitrion.omitir()
+	Entrada.al_atras = Callable()
 	anfitrion.free()
 	pausa_falsa.boton_pausa.free()
 	for hija in falsas_hijas:
