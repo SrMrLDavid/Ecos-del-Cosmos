@@ -339,6 +339,13 @@ func _evolucionar(pn: String) -> void:
 	_aviso("Algo nuevo crece en tu cuerpo: %s." % Genoma.PARTES[pn]["nombre"], 3.5)
 
 # ------------------------------------------------------------------ entrada
+func _input(ev: InputEvent) -> void:
+	# Interceptar antes del manejador de Pausa: Escape también es «pausa» en el InputMap.
+	if microcinematica != null and microcinematica.activa:
+		if Entrada.es(ev, "accion") or Entrada.es(ev, "atras") or Entrada.es(ev, "pausa"):
+			microcinematica.omitir()
+			get_viewport().set_input_as_handled()
+
 func _unhandled_input(ev: InputEvent) -> void:
 	if microcinematica != null and microcinematica.activa:
 		if Entrada.es(ev, "accion") or Entrada.es(ev, "atras"):
