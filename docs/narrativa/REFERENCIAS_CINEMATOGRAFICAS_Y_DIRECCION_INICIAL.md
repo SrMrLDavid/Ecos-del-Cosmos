@@ -23,9 +23,13 @@ La web oficial de Spore conserva materiales de vídeo y muestra sus cinco grande
 
 **Qué funciona como referencia de estructura:**
 - una escala inmensa que prepara la fantasía de evolución;
-- un puente visual rápido de cosmos/planeta a la escala celular;
+- un puente visual rápido de cosmos/planeta a vida celular;
 - una transición directa desde presentación a control del jugador;
 - una promesa de progresión que el juego luego cumple con sus etapas.
+
+El manual oficial de Spore concreta que el jugador llega al planeta elegido “a lomos” de un meteorito, encuentra una sopa primordial y pasa directamente a competir con otros organismos; también describe un historial que registra decisiones, hitos y consecuencias a lo largo de las generaciones. Fuente primaria: [manual oficial, sección “Your Evolutionary Journey”](https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/17390/manuals/manual.pdf?t=1642702281), páginas impresas 4–5. La descripción de la pantalla de galaxia y el orden visual de la presentación procede de la reseña/transcripción secundaria de LGR, no de documentación oficial.
+
+**Una lección adicional que vale la pena adaptar:** Spore no solo promete evolución en una cinemática; durante el juego mantiene una historia generacional de hitos y consecuencias. Ecos del Cosmos podría convertir la historia de cada linaje en un registro visual de eventos relevantes: cambios del hábitat, adaptaciones, asociaciones, migraciones, extinciones y descubrimientos. Esto sería un sistema narrativo persistente, no una cinemática larga ni una cronología escrita automáticamente sin significado.
 
 **Qué no debemos copiar ni repetir sin corregir:**
 - no reproducir la escena, composición, música, modelos ni recursos de Spore;
