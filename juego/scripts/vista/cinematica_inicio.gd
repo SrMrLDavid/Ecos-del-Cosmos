@@ -18,8 +18,6 @@ const FRASES := [
 	[30.6, "Millones de años después, de los restos nacen un mundo y sus lunas."],
 	[34.8, "En la oscuridad del agua, algo diminuto siente un pulso."],
 ]
-const RESUMEN := "Antes de ti hubo un silencio.\nY en el silencio, una señal: antigua, sin dueño, que recorre las galaxias.\nCuando alcanza un sistema joven, los mundos aún no son mundos. Chocan, se funden, y de sus restos nacen un planeta y sus lunas.\nEntonces, por primera vez, alguien escucha."
-
 var universo: Universo
 var mundo: Dictionary
 var formacion: Dictionary
@@ -29,8 +27,6 @@ var titulo: Label
 var camara: Camera3D
 var etiqueta: Label
 var boton_saltar: Button
-var panel_confirma: PanelContainer
-var panel_resumen: PanelContainer
 var etiqueta_modo: Label
 var transicion: Transicion
 var raices := {}
@@ -73,6 +69,7 @@ func _ready() -> void:
 	_crear_ui()
 	_crear_audio()
 	_mostrar_fase(0)
+	boton_saltar.grab_focus()
 
 # ------------------------------------------------------------------ construcción
 	add_child(Pausa.new())
@@ -278,26 +275,18 @@ func _crear_ui() -> void:
 	etiqueta.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9)); etiqueta.add_theme_constant_override("shadow_offset_x", 2); etiqueta.add_theme_constant_override("shadow_offset_y", 2)
 	etiqueta.modulate.a = 0.0
 	cl.add_child(etiqueta)
-	boton_saltar = Button.new(); boton_saltar.text = "Saltar  ▶▶"
+	# Omitir nunca exige confirmación ni un resumen modal: entrega directamente el control.
+	boton_saltar = Button.new()
+	boton_saltar.text = "Omitir"
+	boton_saltar.tooltip_text = "Omitir la cinemática y entrar directamente al juego"
+	boton_saltar.focus_mode = Control.FOCUS_ALL
+	boton_saltar.custom_minimum_size = Vector2(150, 56)
 	boton_saltar.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	boton_saltar.offset_left = -190.0; boton_saltar.offset_right = -20.0; boton_saltar.offset_top = 18.0; boton_saltar.offset_bottom = 74.0
-	boton_saltar.add_theme_font_size_override("font_size", 22); boton_saltar.modulate = Color(1, 1, 1, 0.75)
-	boton_saltar.pressed.connect(_pedir_saltar)
+	boton_saltar.add_theme_font_size_override("font_size", 22)
+	boton_saltar.modulate = Color(1, 1, 1, 0.82)
+	boton_saltar.pressed.connect(_saltar_cinematica)
 	cl.add_child(boton_saltar)
-	# Confirmación
-	panel_confirma = _panel(cl, "¿Seguro que quieres saltar la cinemática?\nEs breve y cuenta de dónde viene todo.")
-	var fila := HBoxContainer.new(); fila.alignment = BoxContainer.ALIGNMENT_CENTER; fila.add_theme_constant_override("separation", 24)
-	var vbox: VBoxContainer = panel_confirma.get_child(0)
-	vbox.add_child(fila)
-	var b_no := _boton("Seguir viendo"); b_no.pressed.connect(_cancelar_saltar)
-	var b_si := _boton("Sí, saltar"); b_si.pressed.connect(_confirmar_saltar)
-	fila.add_child(b_no); fila.add_child(b_si)
-	panel_confirma.visible = false
-	# Resumen
-	panel_resumen = _panel(cl, RESUMEN)
-	var b_cont := _boton("Continuar"); b_cont.pressed.connect(_continuar_resumen)
-	panel_resumen.get_child(0).add_child(b_cont)
-	panel_resumen.visible = false
 	titulo = Label.new(); titulo.text = "E C O S   D E L   C O S M O S"; titulo.set_anchors_preset(Control.PRESET_CENTER)
 	titulo.offset_left = -560.0; titulo.offset_right = 560.0; titulo.offset_top = -200.0; titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.add_theme_font_size_override("font_size", 54); titulo.add_theme_color_override("font_color", Color(0.8, 0.95, 1.0))
@@ -307,25 +296,6 @@ func _crear_ui() -> void:
 	etiqueta_modo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	etiqueta_modo.add_theme_font_size_override("font_size", 28)
 	cl.add_child(etiqueta_modo)
-
-func _panel(padre: Node, texto: String) -> PanelContainer:
-	var p := PanelContainer.new()
-	TemaHud.centrar(p, 860.0)
-	var sb := StyleBoxFlat.new(); sb.bg_color = Color(0.02, 0.03, 0.07, 0.92); sb.set_corner_radius_all(14); sb.set_border_width_all(2); sb.border_color = Color(0.45, 0.65, 0.95, 0.7)
-	sb.content_margin_left = 30; sb.content_margin_right = 30; sb.content_margin_top = 24; sb.content_margin_bottom = 24
-	p.add_theme_stylebox_override("panel", sb)
-	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 22); p.add_child(v)
-	var l := Label.new(); l.text = texto; l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.add_theme_font_size_override("font_size", 24)
-	l.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0)); l.custom_minimum_size = Vector2(780, 0)
-	v.add_child(l)
-	padre.add_child(p)
-	TemaHud.encajar_siempre(p, padre.get_viewport())
-	return p
-
-func _boton(texto: String) -> Button:
-	var b := Button.new(); b.text = texto; b.custom_minimum_size = Vector2(230, 58); b.add_theme_font_size_override("font_size", 22)
-	return b
 
 func _crear_audio() -> void:
 	musica = AudioStreamPlayer.new(); sting = AudioStreamPlayer.new()
@@ -527,44 +497,34 @@ func _mover_camara() -> void:
 			cuerpo_central.rotation.y = t * 0.12
 			camara.look_at(Vector3.ZERO)
 
-# ------------------------------------------------------------------ saltar, resumen y montaje
-func _pedir_saltar() -> void:
-	if terminado or en_montaje: return
-	pausado = true; musica.stream_paused = true
-	boton_saltar.visible = false; panel_confirma.visible = true
+# ------------------------------------------------------------------ omitir y entregar el control
+func _entrada_omite(ev: InputEvent) -> bool:
+	return Entrada.es(ev, "accion")
 
-func _cancelar_saltar() -> void:
-	panel_confirma.visible = false; boton_saltar.visible = true
-	pausado = false; musica.stream_paused = false
+func _unhandled_input(ev: InputEvent) -> void:
+	if terminado or en_montaje:
+		return
+	if _entrada_omite(ev):
+		get_viewport().set_input_as_handled()
+		_saltar_cinematica()
 
-func _confirmar_saltar() -> void:
-	panel_confirma.visible = false
-	musica.stop()
-	etiqueta.modulate.a = 0.0
-	panel_resumen.visible = true
-
-func _continuar_resumen() -> void:
-	panel_resumen.visible = false
-	pausado = false
-	_montaje_rapido()
-
-func _montaje_rapido() -> void:
+func _saltar_cinematica() -> void:
+	if terminado or en_montaje:
+		return
+	terminado = true
 	en_montaje = true
-	if sting.stream: sting.play()
-	var cortes := [0, 1, 3, 5]
-	for c in cortes:
-		var destino: int = c
-		transicion.salto(camara, func():
-			_mostrar_fase(destino)
-			if destino == 3:
-				t = T_PRIMER_CHOQUE + 0.2
-				for p in proyectiles:
-					p["hecho"] = false
-			if destino == 5: t = 36.0; titulo.modulate.a = 1.0,
-			true)
-		await get_tree().create_timer(1.05).timeout
-	await get_tree().create_timer(0.4).timeout
-	_terminar()
+	pausado = false
+	boton_saltar.visible = false
+	if tween_texto:
+		tween_texto.kill()
+	etiqueta.modulate.a = 0.0
+	if is_instance_valid(musica):
+		musica.stop()
+	# No se transfiere la pose intermedia: se usa el encuadre normal de juego.
+	# El universo, semilla y planeta son los mismos; solo se omite la presentación.
+	Partida.limpiar_traspaso_inicio()
+	await transicion.salto(camara, func(): pass, true)
+	await Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false)
 
 func _terminar() -> void:
 	if terminado: return
