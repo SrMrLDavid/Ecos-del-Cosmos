@@ -414,19 +414,65 @@ func _msg(texto: String) -> void:
 	l_msg_partidas.text = texto; l_msg_partidas.visible = texto != ""
 
 func _refrescar_partidas() -> void:
-	for h in lista_partidas.get_children(): lista_partidas.remove_child(h); h.queue_free()
+	for h in lista_partidas.get_children():
+		lista_partidas.remove_child(h)
+		h.queue_free()
+
 	for e in Partidas.listar():
-		var n: int = e["ranura"]; var acc := Pantallas.acciones_ranura(str(e["estado"]))
-		var tarjeta_r := TemaHud.panel(0.55); lista_partidas.add_child(tarjeta_r)
-		var col := VBoxContainer.new(); col.add_theme_constant_override("separation", 8); tarjeta_r.add_child(col)
-		_texto(col, Pantallas.resumen_ranura(e), 16, 820)
-		var fila := HBoxContainer.new(); fila.add_theme_constant_override("separation", 8); col.add_child(fila)
-		_boton_ranura(fila, "Jugar", acc["jugar"], func(): _jugar(n))
-		_boton_ranura(fila, "Nueva aquí", acc["nueva"], func(): _nueva_en(n))
-		_boton_ranura(fila, "Exportar", acc["exportar"], func(): _abrir_exportar(n))
-		_boton_ranura(fila, "Importar", acc["importar"], func(): _abrir_importar(n))
-		_boton_ranura(fila, "Borrar", acc["borrar"], func(): _borrar(n))
+		var n: int = int(e["ranura"])
+		var estado := str(e["estado"])
+		var acc := Pantallas.acciones_ranura(estado)
+
+		var contenido := VBoxContainer.new()
+		contenido.add_theme_constant_override("separation", 9)
+
+		var cabecera := HBoxContainer.new()
+		cabecera.add_theme_constant_override("separation", 8)
+		cabecera.add_child(TemaHud.insignia("RANURA %d" % n, "papel"))
+		cabecera.add_child(TemaHud.insignia(
+			str(Pantallas.NOMBRES_ESTADO.get(estado, estado)),
+			_variante_estado(estado)
+		))
+		contenido.add_child(cabecera)
+
+		var resumen := Pantallas.resumen_ranura(e)
+		var salto := resumen.find("\n")
+		var detalle := resumen.substr(salto + 1) if salto >= 0 else ""
+		if detalle == "":
+			match estado:
+				"vacia":
+					detalle = "Espacio disponible para comenzar una nueva partida o importar una."
+				"danada":
+					detalle = "No se pudo leer el guardado. Puedes reemplazarlo o importar otra partida."
+				"futura":
+					detalle = "Protegida: esta versión no puede abrir, reemplazar ni borrar este guardado."
+		_texto(contenido, detalle, 15, 840, TemaHud.TENUE)
+
+		var principales := HBoxContainer.new()
+		principales.add_theme_constant_override("separation", 8)
+		contenido.add_child(principales)
+		_boton_ranura(principales, "Jugar", acc["jugar"], func(): _jugar(n))
+		_boton_ranura(principales, "Nueva aquí", acc["nueva"], func(): _nueva_en(n))
+
+		var gestion := HBoxContainer.new()
+		gestion.add_theme_constant_override("separation", 8)
+		contenido.add_child(gestion)
+		_boton_ranura(gestion, "Exportar", acc["exportar"], func(): _abrir_exportar(n))
+		_boton_ranura(gestion, "Importar", acc["importar"], func(): _abrir_importar(n))
+		_boton_ranura(gestion, "Borrar", acc["borrar"], func(): _borrar(n))
+
+		var tarjeta_r := TemaHud.tarjeta_de_contenido(contenido, "carton", 14, 0.94)
+		tarjeta_r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lista_partidas.add_child(tarjeta_r)
+
 	TemaHud.ajustar_toque(lista_partidas, get_viewport())
+
+func _variante_estado(estado: String) -> String:
+	match estado:
+		"ok": return "vida"
+		"copia": return "agua"
+		"danada", "futura": return "alerta"
+		_: return "papel"
 
 func _boton_ranura(fila: HBoxContainer, texto: String, activo: bool, f: Callable) -> void:
 	var b := TemaHud.boton(texto, 17); b.custom_minimum_size = Vector2(150, 0); b.disabled = not activo
@@ -442,7 +488,14 @@ func _entrar_a_partida() -> void:
 
 ## «Continuar»: la ranura activa o, si no se puede leer, la más reciente legible.
 func _continuar() -> void:
-	if not Partida.cargar(): _nueva(); return
+	if not Partida.cargar():
+		# No transformar un fallo de lectura en un inicio nuevo que podría reemplazar un guardado.
+		_confirmar(
+			"No se pudo abrir ninguna partida guardada.\nRevisa el estado de las ranuras en «Partidas» antes de iniciar una nueva.",
+			"",
+			Callable()
+		)
+		return
 	_entrar_a_partida()
 
 func _jugar(n: int) -> void:
