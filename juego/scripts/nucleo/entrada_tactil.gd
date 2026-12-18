@@ -17,6 +17,7 @@ func _init(p_frontera: float = 0.42) -> void: frontera = p_frontera
 ## `excluir`: zonas (botones) donde un toque no debe iniciar gestos.
 func procesar(ev: InputEvent, vista: Vector2, excluir: Array = []) -> Vector2:
 	if ev is InputEventScreenTouch:
+		if ev.device == InputEvent.DEVICE_ID_EMULATION: return Vector2.ZERO
 		if ev.pressed:
 			for r in excluir:
 				if (r as Rect2).has_point(ev.position): return Vector2.ZERO
@@ -28,6 +29,7 @@ func procesar(ev: InputEvent, vista: Vector2, excluir: Array = []) -> Vector2:
 			if ev.index == _id_joy: _id_joy = -1; mov = Vector2.ZERO; activo = false
 			if ev.index == _id_mirar: _id_mirar = -1
 	elif ev is InputEventScreenDrag:
+		if ev.device == InputEvent.DEVICE_ID_EMULATION: return Vector2.ZERO
 		if ev.index == _id_joy:
 			var d: Vector2 = (ev.position - origen) / radio
 			mov = Vector2(d.x, -d.y).limit_length(1.0)
