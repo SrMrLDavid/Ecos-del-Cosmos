@@ -1,0 +1,60 @@
+name: Godot 4.7.2 headless checks
+
+on:
+  push:
+    branches:
+      - "chatgpt/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-headless-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  import-and-tests:
+    name: Import and run headless GDScript tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Godot 4.7.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="Godot_v4.7.2-stable_linux.x86_64.zip"
+          URL="https://github.com/godotengine/godot/releases/download/4.7.2-stable/\${ARCHIVE}"
+          curl --fail --location --retry 3 --retry-delay 2 "$URL" --output "$ARCHIVE"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  \${ARCHIVE}" | sha256sum --check
+          unzip -q "$ARCHIVE" -d .godot-ci
+          chmod +x ".godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          echo "$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64" >> "$GITHUB_PATH"
+
+      - name: Import project resources and script classes
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --version
+          godot --headless --editor --path juego --import --quit
+
+      - name: Run all automated headless tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' TESTS < <(find juego/pruebas -maxdepth 1 -type f -name 'prueba_*.gd' -print0 | sort -z)
+          if [ "\${#TESTS[@]}" -eq 0 ]; then
+            echo "No se encontraron pruebas prueba_*.gd"
+            exit 1
+          fi
+
+          printf 'Pruebas encontradas: %s\n' "\${#TESTS[@]}"
+          for TEST in "\${TESTS[@]}"; do
+            SCRIPT="res://pruebas/$(basename "$TEST")"
+            echo "::group::\${SCRIPT}"
+            godot --headless --path juego --script "$SCRIPT"
+            echo "::endgroup::"
+          done
