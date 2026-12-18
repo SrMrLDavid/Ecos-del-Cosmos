@@ -87,7 +87,7 @@ func _ejecutar() -> void:
 	), "la primera división no vuelve a mostrarse tras omitirla")
 
 	Microcinematica.limpiar_vistas_sesion()
-	get_tree().paused = true
+	paused = true
 	comprobar(not micro.iniciar(
 		"primera_simbiosis",
 		"Una asociación",
@@ -95,7 +95,7 @@ func _ejecutar() -> void:
 		camara,
 		Vector3.ZERO
 	), "no inicia un momento si el juego ya está pausado")
-	get_tree().paused = false
+	paused = false
 
 	comprobar(micro.iniciar(
 		"primera_simbiosis",
