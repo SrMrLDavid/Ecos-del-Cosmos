@@ -28,6 +28,7 @@ var escala_celula_actual := 1.0
 const DURACION_TRASPASO_CINEMATICA := 2.4
 var pausa: Pausa
 var microcinematica: Microcinematica
+var _manejador_atras_micro_anterior := Callable()
 var l_dieta: Label
 var hecho_cap := {}
 var t := 0.0
@@ -290,20 +291,31 @@ func _iniciar_microcinematica_primera_division() -> void:
 	)
 	if not iniciada:
 		return
+	_manejador_atras_micro_anterior = Entrada.al_atras
+	Entrada.al_atras = _omitir_micro_atras
 	pausa.boton_pausa.visible = false
 	b_sube.visible = false
 	b_baja.visible = false
 	b_accion.visible = false
 	circulo_joy.visible = false
 
+func _omitir_micro_atras() -> bool:
+	if microcinematica != null and microcinematica.activa:
+		microcinematica.omitir()
+	return true
+
 func _al_finalizar_microcinematica(_id: String, _omitida: bool) -> void:
+	if Entrada.al_atras == Callable(self, "_omitir_micro_atras"):
+		Entrada.al_atras = _manejador_atras_micro_anterior
+	_manejador_atras_micro_anterior = Callable()
 	if not is_instance_valid(pausa) or not is_instance_valid(microcinematica):
 		return
 	pausa.boton_pausa.visible = true
 	b_sube.visible = true
 	b_baja.visible = true
-	circulo_joy.visible = false
-	_actualizar_ui()
+	circulo_joy.visible = tactil.activo
+	if is_instance_valid(l_obj):
+		_actualizar_ui()
 
 func _hijas() -> void:
 	for h in hijas_nodos: h.queue_free()
