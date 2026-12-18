@@ -103,6 +103,14 @@ static func segundo_plano(si: bool) -> void:
 	var i := AudioServer.get_bus_index("Master")
 	if i >= 0: AudioServer.set_bus_mute(i, si)
 
+## Detiene reproductores y tareas de síntesis y libera el nodo persistente.
+## Se usa al cerrar la aplicación y en pruebas headless para evitar recursos activos al salir.
+static func cerrar() -> void:
+	if not is_instance_valid(_nodo): return
+	_nodo.detener_y_esperar()
+	_nodo.queue_free()
+	_nodo = null
+
 static func estado() -> Dictionary:
 	var e := {"nodo": listo(), "reproducidos": reproducidos, "atenuado": _atenuado, "ambiente": "", "ambiente_generando": "", "musica": "", "efectos_listos": _cache_efectos.size()}
 	if is_instance_valid(_nodo):
@@ -161,11 +169,29 @@ class Nodo extends Node:
 		if Sonido._pendiente_amb != "": pedir_ambiente(Sonido._pendiente_amb); Sonido._pendiente_amb = ""
 		elif amb_pedido != "": var h := amb_pedido; amb_pedido = ""; pedir_ambiente(h)
 
-	func _exit_tree() -> void:      # no cerrar con hilos de síntesis a medias
-		if _tarea != -1: WorkerThreadPool.wait_for_task_completion(_tarea); _tarea = -1
-		for t in _pre_tareas:
-			if t != -1: WorkerThreadPool.wait_for_task_completion(t)
+	func _exit_tree() -> void:
+		detener_y_esperar()
+
+	func detener_y_esperar() -> void:
+		# Detener reproducción antes de liberar los recursos de audio.
+		for p in voces:
+			if is_instance_valid(p): p.stop()
+		for p in amb:
+			if is_instance_valid(p): p.stop()
+		if is_instance_valid(mus): mus.stop()
+
+		# Esperar síntesis en curso antes de liberar los contenedores capturados por los hilos.
+		if _tarea != -1:
+			WorkerThreadPool.wait_for_task_completion(_tarea)
+			_tarea = -1
+		for i in _pre_tareas.size():
+			var tarea: int = _pre_tareas[i]
+			if tarea != -1:
+				WorkerThreadPool.wait_for_task_completion(tarea)
+				_pre_tareas[i] = -1
 		_pre_tareas.clear()
+		_pre_res.clear()
+		_pre_ids.clear()
 
 	func precargar_efectos() -> void:
 		var ids: Array = Sonido.recetas("efectos").keys()
