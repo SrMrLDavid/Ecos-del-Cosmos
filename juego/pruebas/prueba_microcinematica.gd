@@ -131,6 +131,9 @@ func _ejecutar() -> void:
 	var pausa_falsa := Pausa.new()
 	pausa_falsa.boton_pausa = Button.new()
 	anfitrion.set("sim", simulacion)
+	var aviso_division := Label.new()
+	aviso_division.visible = true
+	anfitrion.set("l_aviso", aviso_division)
 	anfitrion.set("hijas_nodos", falsas_hijas)
 	anfitrion.set("camara", camara_anfitrion)
 	anfitrion.set("microcinematica", micro_anfitrion)
@@ -145,6 +148,8 @@ func _ejecutar() -> void:
 	anfitrion.call("_iniciar_microcinematica_primera_division")
 	comprobar(micro_anfitrion.activa and not pausa_falsa.boton_pausa.visible,
 		"la primera división real de la escena celular inicia el momento y oculta pausa")
+	comprobar(not aviso_division.visible,
+		"el aviso ordinario no se superpone con la microcinemática")
 	comprobar(not (anfitrion.get("b_sube") as Button).visible
 		and not (anfitrion.get("b_baja") as Button).visible
 		and not (anfitrion.get("b_accion") as Button).visible,
@@ -164,8 +169,9 @@ func _ejecutar() -> void:
 		"Escape/Atrás y Acción omiten antes de que Pausa capture Escape")
 	comprobar(Entrada.al_atras.is_valid() and Entrada.atras() and not micro_anfitrion.activa,
 		"el botón Atrás del sistema omite el momento sin abrir una pausa oculta")
-	comprobar(not Entrada.al_atras.is_valid() and pausa_falsa.boton_pausa.visible,
-		"al terminar se restaura el manejador anterior y vuelve el botón de pausa")
+	comprobar(not Entrada.al_atras.is_valid() and pausa_falsa.boton_pausa.visible
+		and aviso_division.visible,
+		"al terminar se restaura el manejador, el botón de pausa y el aviso previo")
 	simulacion.divisiones = 2
 	pausa_falsa.boton_pausa.visible = true
 	anfitrion.call("_iniciar_microcinematica_primera_division")
