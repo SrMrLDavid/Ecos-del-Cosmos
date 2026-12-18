@@ -456,7 +456,7 @@ func _process(delta: float) -> void:
 	if mirada_mando.length_squared() > 0.0001:
 		_mirar(mirada_mando * delta * 2.4)
 		base = Basis.from_euler(Vector3(pitch, yaw, 0.0))
-	circulo_joy.visible = DetectorEntrada.usa_controles_tactiles() and tactil.activo
+	circulo_joy.visible = _usa_entrada_tactil() and tactil.activo
 	_actualizar_ayuda_entrada()
 	var mov := Vector3.ZERO
 	var m2 := Entrada.mover()
