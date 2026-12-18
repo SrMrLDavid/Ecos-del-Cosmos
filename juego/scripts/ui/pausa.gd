@@ -19,9 +19,16 @@ func _ready() -> void:
 	boton_pausa.offset_left = -32; boton_pausa.offset_right = 32; boton_pausa.offset_top = 12; boton_pausa.offset_bottom = 76
 	boton_pausa.pressed.connect(alternar); add_child(boton_pausa)
 	panel = TemaHud.panel(0.98); TemaHud.centrar(panel, 620)
+	var desplazamiento := ScrollContainer.new()
+	desplazamiento.name = "PausaDesplazable"
+	desplazamiento.custom_minimum_size = Vector2(0, 340)
+	desplazamiento.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	desplazamiento.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	desplazamiento.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	panel.add_child(desplazamiento)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
-	panel.add_child(v)
+	desplazamiento.add_child(v)
 	v.add_child(TemaHud.insignia("ESTADO DE LA SESIÓN", "agua"))
 	var t := TemaHud.etiqueta("En pausa", 32, TemaHud.ACENTO)
 	t.add_theme_font_override("font", TemaHud.fuente())
@@ -39,8 +46,17 @@ func _ready() -> void:
 		Ajustes.calidad = orden[(orden.find(Ajustes.calidad) + 1) % orden.size()]
 		Ajustes.guardar(); _refrescar())
 	v.add_child(bq)
-	v.add_child(_deslizador("Música", Ajustes.musica, func(x: float): Ajustes.musica = x; Ajustes.aplicar_volumen()))
-	v.add_child(_deslizador("Efectos", Ajustes.efectos, func(x: float): Ajustes.efectos = x; Ajustes.aplicar_volumen()))
+
+	# La pausa ofrece los mismos cuatro buses que la pantalla Opciones.
+	var sonido := VBoxContainer.new()
+	sonido.add_theme_constant_override("separation", 6)
+	sonido.add_child(TemaHud.insignia("SONIDO", "papel"))
+	sonido.add_child(_deslizador("General", Ajustes.maestro, func(x: float): Ajustes.maestro = x; Ajustes.aplicar_volumen()))
+	sonido.add_child(_deslizador("Música", Ajustes.musica, func(x: float): Ajustes.musica = x; Ajustes.aplicar_volumen()))
+	sonido.add_child(_deslizador("Ambiente", Ajustes.ambiente, func(x: float): Ajustes.ambiente = x; Ajustes.aplicar_volumen()))
+	sonido.add_child(_deslizador("Efectos", Ajustes.efectos, func(x: float): Ajustes.efectos = x; Ajustes.aplicar_volumen()))
+	v.add_child(TemaHud.tarjeta_de_contenido(sonido, "papel", 12, 0.98))
+
 	var bm := TemaHud.boton("Guardar y volver al menú", 20)
 	bm.pressed.connect(func():
 		Ajustes.guardar(); (Partida.guardar_ahora() or Partida.guardar()); get_tree().paused = false

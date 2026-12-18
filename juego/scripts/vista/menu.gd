@@ -2,7 +2,7 @@ extends Node3D
 ## Menú principal: escena viva (la célula nada entre partículas y burbujas de luz), logo con brillo,
 ## botones de vidrio con icono, tarjeta de novedades y opciones de calidad y volumen.
 
-const NOVEDADES := "Cada semilla abre un mundo. Explora sus hábitats y descubre cómo empieza la vida."
+const NOVEDADES := "El mismo universo para todos. Cada partida comienza en un planeta virgen distinto y vive su propio origen de vida."
 const SOMBRA_LOGO := """
 shader_type canvas_item;
 uniform float alto = 100.0;
@@ -215,14 +215,33 @@ func _etiqueta_logo(texto: String, tam: int, contorno: bool, padre: Control, sh:
 	padre.add_child(l); return l
 
 func _crear_opciones(padre: Control) -> void:
-	panel_opc = TemaHud.panel(0.9); panel_opc.set_anchors_preset(Control.PRESET_CENTER)
-	TemaHud.centrar(panel_opc, 660); padre.add_child(panel_opc)
-	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 12); panel_opc.add_child(v)
-	var t1 := TemaHud.etiqueta("Opciones", 30, TemaHud.ACENTO); t1.add_theme_font_override("font", TemaHud.fuente()); v.add_child(t1)
-	v.add_child(TemaHud.etiqueta("Calidad gráfica", 16, TemaHud.TENUE))
+	panel_opc = TemaHud.panel(0.9)
+	panel_opc.set_anchors_preset(Control.PRESET_CENTER)
+	TemaHud.centrar(panel_opc, 660)
+	padre.add_child(panel_opc)
+
+	var desplazamiento := ScrollContainer.new()
+	desplazamiento.name = "OpcionesDesplazables"
+	desplazamiento.custom_minimum_size = Vector2(0, 360)
+	desplazamiento.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	desplazamiento.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	desplazamiento.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	panel_opc.add_child(desplazamiento)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	desplazamiento.add_child(v)
+	var t1 := TemaHud.etiqueta("Opciones", 30, TemaHud.ACENTO)
+	t1.add_theme_font_override("font", TemaHud.fuente())
+	v.add_child(t1)
+
+	# Calidad gráfica en una tarjeta propia.
+	var imagen := VBoxContainer.new()
+	imagen.add_theme_constant_override("separation", 9)
+	imagen.add_child(TemaHud.insignia("IMAGEN", "agua"))
+	imagen.add_child(TemaHud.etiqueta("Calidad gráfica", 16, TemaHud.TENUE))
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
-	v.add_child(fila)
+	imagen.add_child(fila)
 	var grupo_calidad := ButtonGroup.new()
 	for par in [["auto", "Automática"], ["baja", "Baja"], ["media", "Media"], ["alta", "Alta"]]:
 		var clave: String = par[0]
@@ -237,18 +256,33 @@ func _crear_opciones(padre: Control) -> void:
 	l_detectado = TemaHud.etiqueta("", 14, TemaHud.TENUE)
 	l_detectado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l_detectado.custom_minimum_size = Vector2(600, 0)
-	v.add_child(TemaHud.tarjeta_de_contenido(l_detectado, "carton", 12, 0.92))
-	v.add_child(TemaHud.separador(0.28))
-	v.add_child(TemaHud.etiqueta("Sonido", 16, TemaHud.TENUE))
-	v.add_child(_deslizador("General", Ajustes.maestro, func(x: float): Ajustes.maestro = x; Ajustes.aplicar_volumen()))
-	v.add_child(_deslizador("Música", Ajustes.musica, func(x: float): Ajustes.musica = x; Ajustes.aplicar_volumen()))
-	v.add_child(_deslizador("Ambiente", Ajustes.ambiente, func(x: float): Ajustes.ambiente = x; Ajustes.aplicar_volumen()))
-	v.add_child(_deslizador("Efectos", Ajustes.efectos, func(x: float): Ajustes.efectos = x; Ajustes.aplicar_volumen(); _sonido(1.0)))
-	var br := TemaHud.boton("Restaurar efectos de fondo desactivados por fallo", 16); br.pressed.connect(func(): Ajustes.reiniciar_etapas(); _refrescar_calidad()); v.add_child(br); boton_restaurar = br
-	var bcr := TemaHud.boton("Créditos", 18); bcr.pressed.connect(func(): _ir("creditos")); v.add_child(bcr)
-	var bc := TemaHud.boton("Volver", 20); bc.pressed.connect(func(): Ajustes.guardar(); _atras()); v.add_child(bc)
-	panel_opc.visible = false; paneles["opciones"] = panel_opc; _refrescar_calidad()
+	imagen.add_child(TemaHud.tarjeta_de_contenido(l_detectado, "papel", 12, 0.98))
+	v.add_child(TemaHud.tarjeta_de_contenido(imagen, "carton", 12, 0.94))
 
+	# Los cuatro buses son iguales en Opciones y en Pausa.
+	var sonido := VBoxContainer.new()
+	sonido.add_theme_constant_override("separation", 7)
+	sonido.add_child(TemaHud.insignia("SONIDO", "papel"))
+	sonido.add_child(_deslizador("General", Ajustes.maestro, func(x: float): Ajustes.maestro = x; Ajustes.aplicar_volumen()))
+	sonido.add_child(_deslizador("Música", Ajustes.musica, func(x: float): Ajustes.musica = x; Ajustes.aplicar_volumen()))
+	sonido.add_child(_deslizador("Ambiente", Ajustes.ambiente, func(x: float): Ajustes.ambiente = x; Ajustes.aplicar_volumen()))
+	sonido.add_child(_deslizador("Efectos", Ajustes.efectos, func(x: float): Ajustes.efectos = x; Ajustes.aplicar_volumen(); _sonido(1.0)))
+	v.add_child(TemaHud.tarjeta_de_contenido(sonido, "papel", 12, 0.98))
+
+	v.add_child(TemaHud.separador(0.28))
+	var br := TemaHud.boton("Restaurar efectos de fondo desactivados por fallo", 16)
+	br.pressed.connect(func(): Ajustes.reiniciar_etapas(); _refrescar_calidad())
+	v.add_child(br)
+	var bcr := TemaHud.boton("Créditos", 18)
+	bcr.pressed.connect(func(): _ir("creditos"))
+	v.add_child(bcr)
+	var bc := TemaHud.boton("Volver", 20)
+	bc.pressed.connect(func(): Ajustes.guardar(); _atras())
+	v.add_child(bc)
+
+	panel_opc.visible = false
+	paneles["opciones"] = panel_opc
+	_refrescar_calidad()
 func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:
 	var f := HBoxContainer.new(); f.add_theme_constant_override("separation", 14)
 	var l := TemaHud.etiqueta(nombre, 18); l.custom_minimum_size = Vector2(110, 0); f.add_child(l)
@@ -379,8 +413,24 @@ func _crear_creditos(padre: Control) -> void:
 func _crear_partidas(padre: Control) -> void:
 	var v := _fondo_pantalla("partidas", 900, 590, padre)
 	_titulo(v, "Partidas")
-	l_msg_partidas = _texto(v, "", 15, 840, Color(1.0, 0.85, 0.4)); l_msg_partidas.visible = false
-	lista_partidas = VBoxContainer.new(); lista_partidas.add_theme_constant_override("separation", 10); v.add_child(lista_partidas)
+	_texto(v, "Cada ranura conserva su mundo y progreso. Las acciones que reemplazan o borran una partida siempre piden confirmación.", 14, 840, TemaHud.TENUE)
+	l_msg_partidas = _texto(v, "", 15, 840, Color(1.0, 0.85, 0.4))
+	l_msg_partidas.visible = false
+
+	# La lista es la única zona desplazable: el título y «Volver» permanecen accesibles
+	# incluso en móviles o ventanas muy bajas, sin reducir los botones táctiles.
+	var desplazamiento := ScrollContainer.new()
+	desplazamiento.name = "ListaDesplazable"
+	desplazamiento.custom_minimum_size = Vector2(0, 360)
+	desplazamiento.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	desplazamiento.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	desplazamiento.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(desplazamiento)
+
+	lista_partidas = VBoxContainer.new()
+	lista_partidas.add_theme_constant_override("separation", 10)
+	lista_partidas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	desplazamiento.add_child(lista_partidas)
 	_boton_volver(v)
 
 func _crear_codigo(padre: Control) -> void:
@@ -414,19 +464,65 @@ func _msg(texto: String) -> void:
 	l_msg_partidas.text = texto; l_msg_partidas.visible = texto != ""
 
 func _refrescar_partidas() -> void:
-	for h in lista_partidas.get_children(): lista_partidas.remove_child(h); h.queue_free()
+	for h in lista_partidas.get_children():
+		lista_partidas.remove_child(h)
+		h.queue_free()
+
 	for e in Partidas.listar():
-		var n: int = e["ranura"]; var acc := Pantallas.acciones_ranura(str(e["estado"]))
-		var tarjeta_r := TemaHud.panel(0.55); lista_partidas.add_child(tarjeta_r)
-		var col := VBoxContainer.new(); col.add_theme_constant_override("separation", 8); tarjeta_r.add_child(col)
-		_texto(col, Pantallas.resumen_ranura(e), 16, 820)
-		var fila := HBoxContainer.new(); fila.add_theme_constant_override("separation", 8); col.add_child(fila)
-		_boton_ranura(fila, "Jugar", acc["jugar"], func(): _jugar(n))
-		_boton_ranura(fila, "Nueva aquí", acc["nueva"], func(): _nueva_en(n))
-		_boton_ranura(fila, "Exportar", acc["exportar"], func(): _abrir_exportar(n))
-		_boton_ranura(fila, "Importar", acc["importar"], func(): _abrir_importar(n))
-		_boton_ranura(fila, "Borrar", acc["borrar"], func(): _borrar(n))
+		var n: int = int(e["ranura"])
+		var estado := str(e["estado"])
+		var acc := Pantallas.acciones_ranura(estado)
+
+		var contenido := VBoxContainer.new()
+		contenido.add_theme_constant_override("separation", 9)
+
+		var cabecera := HBoxContainer.new()
+		cabecera.add_theme_constant_override("separation", 8)
+		cabecera.add_child(TemaHud.insignia("RANURA %d" % n, "papel"))
+		cabecera.add_child(TemaHud.insignia(
+			str(Pantallas.NOMBRES_ESTADO.get(estado, estado)),
+			_variante_estado(estado)
+		))
+		contenido.add_child(cabecera)
+
+		var resumen := Pantallas.resumen_ranura(e)
+		var salto := resumen.find("\n")
+		var detalle := resumen.substr(salto + 1) if salto >= 0 else ""
+		if detalle == "":
+			match estado:
+				"vacia":
+					detalle = "Espacio disponible para comenzar una nueva partida o importar una."
+				"danada":
+					detalle = "No se pudo leer el guardado. Puedes reemplazarlo o importar otra partida."
+				"futura":
+					detalle = "Protegida: esta versión no puede abrir, reemplazar ni borrar este guardado."
+		_texto(contenido, detalle, 15, 840, TemaHud.TENUE)
+
+		var principales := HBoxContainer.new()
+		principales.add_theme_constant_override("separation", 8)
+		contenido.add_child(principales)
+		_boton_ranura(principales, "Jugar", acc["jugar"], func(): _jugar(n))
+		_boton_ranura(principales, "Nueva aquí", acc["nueva"], func(): _nueva_en(n))
+
+		var gestion := HBoxContainer.new()
+		gestion.add_theme_constant_override("separation", 8)
+		contenido.add_child(gestion)
+		_boton_ranura(gestion, "Exportar", acc["exportar"], func(): _abrir_exportar(n))
+		_boton_ranura(gestion, "Importar", acc["importar"], func(): _abrir_importar(n))
+		_boton_ranura(gestion, "Borrar", acc["borrar"], func(): _borrar(n))
+
+		var tarjeta_r := TemaHud.tarjeta_de_contenido(contenido, "carton", 14, 0.94)
+		tarjeta_r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lista_partidas.add_child(tarjeta_r)
+
 	TemaHud.ajustar_toque(lista_partidas, get_viewport())
+
+func _variante_estado(estado: String) -> String:
+	match estado:
+		"ok": return "vida"
+		"copia": return "agua"
+		"danada", "futura": return "alerta"
+		_: return "papel"
 
 func _boton_ranura(fila: HBoxContainer, texto: String, activo: bool, f: Callable) -> void:
 	var b := TemaHud.boton(texto, 17); b.custom_minimum_size = Vector2(150, 0); b.disabled = not activo
@@ -442,7 +538,14 @@ func _entrar_a_partida() -> void:
 
 ## «Continuar»: la ranura activa o, si no se puede leer, la más reciente legible.
 func _continuar() -> void:
-	if not Partida.cargar(): _nueva(); return
+	if not Partida.cargar():
+		# No transformar un fallo de lectura en un inicio nuevo que podría reemplazar un guardado.
+		_confirmar(
+			"No se pudo abrir ninguna partida guardada.\nRevisa el estado de las ranuras en «Partidas» antes de iniciar una nueva.",
+			"",
+			Callable()
+		)
+		return
 	_entrar_a_partida()
 
 func _jugar(n: int) -> void:
