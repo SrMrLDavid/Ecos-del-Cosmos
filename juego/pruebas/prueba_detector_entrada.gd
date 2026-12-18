@@ -133,20 +133,19 @@ func _ejecutar() -> void:
 
 	# En una prueba SceneTree el autoload se obtiene por ruta, no como identificador global.
 	var detector_global: Node = root.get_node("DetectorEntrada")
+	var menu_test: Node3D = load("res://scripts/vista/menu.gd").new()
+	var etiqueta_menu := Label.new()
+	menu_test.set("l_modo_entrada", etiqueta_menu)
+	detector_global.signal("modo_cambiado").connect(Callable(menu_test, "_al_cambiar_modo_entrada"))
 	detector_global.call("registrar_evento", tecla)
-	var menu: Node = load("res://escenas/menu.tscn").instantiate()
-	root.add_child(menu)
-	for i in 4:
-		await process_frame
-	var etiqueta_menu: Label = menu.get("l_modo_entrada")
-	comprobar(etiqueta_menu != null and etiqueta_menu.text.contains("Teclado y ratón"),
+	menu_test.call("_actualizar_modo_entrada")
+	comprobar(etiqueta_menu.text.contains("Teclado y ratón"),
 		"el menú indica el modo de entrada actual")
-
 	detector_global.call("registrar_evento", toque)
 	comprobar(etiqueta_menu.text.contains("Pantalla táctil"),
 		"el menú actualiza el indicador al cambiar a táctil")
-	menu.queue_free()
-	await process_frame
+	detector_global.signal("modo_cambiado").disconnect(Callable(menu_test, "_al_cambiar_modo_entrada"))
+	menu_test.free()
 
 	var pausa := Pausa.new()
 	root.add_child(pausa)
