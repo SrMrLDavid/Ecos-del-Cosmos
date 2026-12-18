@@ -55,6 +55,11 @@ jobs:
           printf '%s\n' "$TESTS" | while IFS= read -r TEST; do
             SCRIPT="res://pruebas/$(basename "$TEST")"
             echo "::group::$SCRIPT"
-            "$GODOT" --headless --path juego --script "$SCRIPT"
+            FIRST_LINE=$(grep -v '^[[:space:]]*#' "$TEST" | sed '/^[[:space:]]*$/d' | head -n 1)
+            if [ "$FIRST_LINE" = "extends Node" ]; then
+              "$GODOT" --headless --path juego --script res://pruebas/ci_node_test_runner.gd -- "$SCRIPT"
+            else
+              "$GODOT" --headless --path juego --script "$SCRIPT"
+            fi
             echo "::endgroup::"
           done
