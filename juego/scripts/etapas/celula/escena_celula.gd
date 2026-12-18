@@ -403,6 +403,11 @@ func _unhandled_input(ev: InputEvent) -> void:
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN: dist_cam = minf(16.0, dist_cam + 0.7)
 
 func _exit_tree() -> void:
+	# Una escena puede abandonarse durante un acontecimiento opcional. No dejar
+	# un Callable apuntando a este nodo como manejador global de Atrás.
+	if Entrada.al_atras == Callable(self, "_omitir_micro_atras"):
+		Entrada.al_atras = _manejador_atras_micro_anterior
+	_manejador_atras_micro_anterior = Callable()
 	Entrada.tactil_mover = Vector2.ZERO
 	Partida.recolector = Callable()
 
