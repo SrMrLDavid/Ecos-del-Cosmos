@@ -220,9 +220,16 @@ func _crear_opciones(padre: Control) -> void:
 	TemaHud.centrar(panel_opc, 660)
 	padre.add_child(panel_opc)
 
+	var desplazamiento := ScrollContainer.new()
+	desplazamiento.name = "OpcionesDesplazables"
+	desplazamiento.custom_minimum_size = Vector2(0, 360)
+	desplazamiento.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	desplazamiento.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	desplazamiento.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	panel_opc.add_child(desplazamiento)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
-	panel_opc.add_child(v)
+	desplazamiento.add_child(v)
 	var t1 := TemaHud.etiqueta("Opciones", 30, TemaHud.ACENTO)
 	t1.add_theme_font_override("font", TemaHud.fuente())
 	v.add_child(t1)
