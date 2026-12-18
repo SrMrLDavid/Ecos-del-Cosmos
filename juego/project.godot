@@ -12,6 +12,7 @@ config/quit_on_go_back=false
 [autoload]
 
 Cargador="*res://scripts/nucleo/cargador.gd"
+DetectorEntrada="*res://scripts/nucleo/detector_entrada.gd"
 
 [display]
 
