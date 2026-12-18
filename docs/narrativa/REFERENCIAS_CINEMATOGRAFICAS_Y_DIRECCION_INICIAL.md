@@ -220,3 +220,10 @@ Los siguientes vídeos son referencias para el análisis de ritmo y lenguaje aud
 | I Am Bread | [Official Full Release Game Trailer](https://www.youtube.com/watch?v=wk3byPNh2gA) | Tráiler de lanzamiento | Cómo se presenta la progresión de espacios y obstáculos. |
 
 Para Spore, la página oficial [Movies and Screens](https://www.spore.com/what/screensmovies) conserva el catálogo general de materiales, mientras que el manual oficial menciona que la aventura comienza llegando al planeta en la cola de un meteorito. La secuencia concreta debe revisarse visualmente; el manual no sustituye un análisis plano por plano.
+
+
+## Adenda — dirección confirmada por el PO (2026-12-18)
+
+El PO confirmó que la cinemática inicial debe poder comenzar con el Big Bang y que, al terminar, debe entregar el control directamente al modo jugable, sin volver al menú ni interponer una pantalla de carga artificial. La propuesta técnica y narrativa detallada está en [Apertura Big Bang → protocélula → gameplay v0.1](APERTURA_BIG_BANG_A_JUGABILIDAD_V0_1.md).
+
+Esta confirmación no aprueba todavía el guion, las frases, la duración exacta, el motivo final del Eco ni los planos definitivos. El diseño sigue siendo v0.1 hasta el storyboard/animatic y la aceptación del PO.
