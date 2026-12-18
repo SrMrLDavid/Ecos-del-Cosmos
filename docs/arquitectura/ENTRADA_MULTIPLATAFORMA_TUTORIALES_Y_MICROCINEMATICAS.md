@@ -20,12 +20,13 @@
 La rama revisada, `claude/origin001-e010p-microbio-sensorial`, ya contiene:
 - `Entrada`: capa común que registra `controles.json` en `InputMap`, combina teclado/mando y expone acciones como mover, subir, bajar, acción y pausa.
 - `EntradaTactil`: joystick flotante, arrastre de cámara y seguimiento de múltiples dedos.
+- El código de la protocélula recibía movimiento y acción de mando, pero no tenía una asignación común para la mirada con stick derecho.
 - controles táctiles concretos en la escena de protocélula.
 - cálculo de tamaño mínimo táctil desde DPI/unidades de pantalla.
 - botón atrás de Android gestionado por la navegación.
 - perfiles de calidad para reducir partículas y efectos.
 
-Lo que todavía no existe:
+Lo que todavía no existía y se aborda en esta subentrega:
 - detector global del último dispositivo de entrada usado;
 - prompts de botones/teclas que cambien automáticamente;
 - iconografía específica para diferentes familias de mandos;
@@ -44,7 +45,7 @@ Se ha añadido `juego/scripts/nucleo/detector_entrada.gd` y su autoload `Detecto
 - expone `modo_actual`, `modo_texto()`, `usa_controles_tactiles()`, `hay_mando_conectado()` y `etiqueta_accion()`;
 - emite `modo_cambiado` cuando cambia el tipo de entrada, para que el HUD pueda reaccionar.
 
-El detector es una capa de presentación: **no cambia ni sustituye `Entrada`**. La etapa celular aún no consume el nuevo estado para mostrar/ocultar botones. Se añadió `prueba_detector_entrada.gd` para pruebas simuladas, pendiente de ejecución con Godot 4.7.2.
+El detector es una capa de presentación: **no cambia ni sustituye `Entrada`**. Se añadieron las acciones `mirar_izq/der/arriba/abajo` en `controles.json`, el método `Entrada.mirar()` y la lectura del stick derecho en la etapa de protocélula. La etapa celular aún no consume el nuevo estado para mostrar/ocultar botones táctiles. Se añadió `prueba_detector_entrada.gd` con comprobaciones de clasificación y vector de cámara, pendiente de ejecución con Godot 4.7.2.
 
 ## 3. Cómo se decide el modo de entrada
 
@@ -78,7 +79,7 @@ Los prompts deben provenir del `InputMap` real. Ejemplos de presentación:
 | Acción | Teclado/ratón | Mando | Táctil |
 |---|---|---|---|
 | Moverse | W A S D | Stick izquierdo | Joystick táctil |
-| Mirar | Ratón | Stick derecho si se configura | Deslizar |
+| Mirar | Ratón | Stick derecho | Deslizar |
 | Acción/interactuar | Espacio o tecla asignada | Botón físico correspondiente | Tocar |
 | Pausa | Esc | Botón de menú | Botón de pausa |
 | Acercar cámara | Rueda | Acción asignada | Gesto configurable |
@@ -255,6 +256,7 @@ El crossplay no se obtiene solo por detectar mando o teclado. Es una capa online
 
 ### Automáticas
 - clasificar tecla, ratón, joystick, botón de mando, toque y arrastre;
+- confirmar que `mirar_izq/der/arriba/abajo` están en InputMap y producen los vectores esperados;
 - ignorar eventos emulados;
 - ignorar repetición de tecla, micro-movimiento y deriva de stick;
 - comprobar que desconectar el mando activo vuelve al modo inicial;
