@@ -97,6 +97,24 @@ func _ejecutar() -> void:
 	comprobar(texto.text == texto_error,
 		"el mensaje de error no es sobrescrito por actualizaciones posteriores")
 
+	var toque := InputEventScreenTouch.new()
+	toque.pressed = true
+	var raton := InputEventMouseButton.new()
+	raton.pressed = true
+	var tecla := InputEventKey.new()
+	tecla.pressed = true
+	var mando := InputEventJoypadButton.new()
+	mando.pressed = true
+	var evento_falso := InputEventJoypadButton.new()
+	evento_falso.pressed = false
+	comprobar(bool(carga.call("_es_entrada_para_continuar", toque))
+		and bool(carga.call("_es_entrada_para_continuar", raton))
+		and bool(carga.call("_es_entrada_para_continuar", tecla)),
+		"la pantalla de carga permite continuar con toque, ratón y teclado")
+	comprobar(bool(carga.call("_es_entrada_para_continuar", mando))
+		and not bool(carga.call("_es_entrada_para_continuar", evento_falso)),
+		"la pantalla de carga permite continuar con mando solo al pulsar un botón")
+
 	var estado_cargado := ResourceLoader.THREAD_LOAD_LOADED
 	var carga_parcial := float(carga.call("_progreso_visible", 0.62, estado_cargado, true))
 	var carga_completa_con_hilo := float(carga.call("_progreso_visible", 1.0, estado_cargado, true))
