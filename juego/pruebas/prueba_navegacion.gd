@@ -156,7 +156,10 @@ func _menu() -> void:
 			if b.custom_minimum_size.y < minimo - 0.01: chicos += 1
 	ok(botones == 15 and chicos == 0, "15 botones de ranura, todos con alto táctil mínimo (%.0f)" % minimo)
 	ok(Entrada.atras() and m.pantalla_actual() == "principal" and m.columna.visible, "«atrás» (por el gancho) vuelve a la principal")
-	m._ir("opciones"); m._ir("creditos")
+	m._ir("opciones")
+	var sliders_opciones := _deslizadores(m.paneles["opciones"])
+	ok(sliders_opciones.size() == 4, "Opciones muestra los cuatro buses de audio")
+	m._ir("creditos")
 	ok(m.nav.profundidad() == 3 and m.paneles["creditos"].visible and not m.paneles["opciones"].visible, "principal → opciones → créditos apila")
 	m._atras(); ok(m.pantalla_actual() == "opciones" and m.paneles["opciones"].visible, "atrás desde créditos vuelve a opciones")
 	m._atras(); ok(m.pantalla_actual() == "principal", "atrás desde opciones vuelve a la principal")
@@ -230,6 +233,12 @@ func _menu() -> void:
 	ok(not Entrada.al_atras.is_valid(), "al liberar el menú se quita el manejador de «atrás»")
 	_vaciar()
 
+func _deslizadores(n: Node) -> Array:
+	var out: Array = []
+	if n is HSlider: out.append(n)
+	for h in n.get_children(): out += _deslizadores(h)
+	return out
+
 func _botones(n: Node) -> Array:
 	var out: Array = []
 	if n is Button: out.append(n)
@@ -241,6 +250,7 @@ func _pausa() -> void:
 	var p := Pausa.new(); add_child(p)
 	await get_tree().process_frame
 	ok(Entrada.al_atras.is_valid(), "la pausa registra «atrás»")
+	ok(_deslizadores(p).size() == 4, "la pausa ofrece los mismos cuatro buses que Opciones")
 	ok(Entrada.atras() and get_tree().paused and p.panel.visible, "«atrás» en juego abre la pausa")
 	ok(Entrada.atras() and not get_tree().paused and not p.panel.visible, "«atrás» otra vez la cierra")
 	p.queue_free(); await get_tree().process_frame; await get_tree().process_frame
