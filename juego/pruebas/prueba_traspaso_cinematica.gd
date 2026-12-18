@@ -89,8 +89,8 @@ func _ejecutar() -> void:
 	Partida.semilla = 7312026
 	comprobar(Partida.registrar_traspaso_inicio(camara, celula),
 		"se puede registrar de nuevo el encuadre para la escena jugable")
-	var mundo_juego := Partida.mundo()
-	var simulacion := SimCelula.new(str(mundo_juego["entorno"]["tipo"]), Partida.semilla)
+	# Para probar la transferencia de cámara no necesitamos generar/buscar un planeta.
+	var simulacion := SimCelula.new("poza_termal", Partida.semilla)
 	var escena_juego := Node3D.new()
 	escena_juego.set_script(load("res://scripts/etapas/celula/escena_celula.gd"))
 	escena_juego.set("sim", simulacion)
