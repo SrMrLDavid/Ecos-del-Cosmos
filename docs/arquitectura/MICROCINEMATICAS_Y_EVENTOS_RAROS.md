@@ -1,7 +1,7 @@
 # Microcinemáticas y acontecimientos raros
 
 **Línea:** ORIGIN 001 / 010A.5.2.  
-**Estado:** arquitectura implementada en rama; pruebas Godot pendientes de resultado final y revisión visual del PO.
+**Estado:** arquitectura implementada y pruebas headless Godot 4.7.2 superadas en CI #50410166470; revisión visual física y aceptación del PO pendientes.
 
 ## 1. Qué es una microcinemática
 
@@ -40,7 +40,7 @@ El primer disparador integrado está en \`escena_celula.gd\`:
 - requiere \`sim.divisiones == 1\`;
 - no se ejecuta en capturas automáticas;
 - posiciona las dos células hijas en el mismo instante en que se crean, antes de congelar la simulación;
-- utiliza como foco el punto medio entre las posiciones visibles de ambas células (no un vector interno que pueda diferir de su presentación);
+- llama a la actualización visual de las hijas antes de congelar la escena y utiliza como foco el punto medio entre sus posiciones globales visibles;
 - muestra un título y una explicación breve sobre el origen común y la aparición de dos hijas.
 
 El mensaje de texto es una primera redacción funcional, no un diálogo ni un canon narrativo. El PO puede sustituirlo en la revisión de experiencia.
@@ -52,7 +52,8 @@ Mientras dura el momento:
 - no avanza el tiempo de juego ni el guardado periódico;
 - se ocultan el botón de pausa y los controles de movimiento/acción;
 - el nodo de microcinemática sigue procesando la cámara y el panel;
-- se conserva el manejador de Atrás previo y se sustituye temporalmente por la acción de omitir.
+- se conserva el manejador de Atrás previo y se sustituye temporalmente por la acción de omitir;
+- `MicrocinematicaDivision.liberar()` restaura ese manejador si la escena se abandona mientras el momento sigue activo.
 
 Al finalizar:
 - se restaura exactamente la transformación global de cámara y su FOV originales;
@@ -92,12 +93,15 @@ La prueba \`prueba_microcinematica.gd\` cubre:
 - rechazo mientras el árbol está pausado;
 - acercamiento de cámara/FOV;
 - restauración exacta al omitir y al finalizar naturalmente;
-- disparo solo en la primera división;
-- ocultación de controles;
+- primera división: actualización y separación real de las dos hijas, foco de cámara, pausa/aviso/controles/joystick;
 - omisión por Atrás del sistema y restauración del manejador anterior;
-- Escape/Atrás y acción principal antes de que el manejador de pausa capture el evento.
+- Escape/Atrás y acción principal antes de que el manejador de pausa capture el evento;
+- liberación del componente mientras el momento sigue activo y restauración de un manejador externo;
+- comprobación de que la escena celular está conectada al componente desacoplado.
 
-La ejecución automatizada de Godot 4.7.2 y el resultado de las aserciones se registrarán en el informe de subentrega. Las pruebas headless no sustituyen la revisión visual del encuadre, los subtítulos y la lectura en pantalla física.
+Ejecución: https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50410166470. Resultado: importación y pruebas dirigidas (cinemática, traspaso y microcinemática) correctas; batería funcional/UI general correcta. El audio sigue registrando aserciones «Fallos: 0», pero Godot termina con código 134 al cerrar el runner; además persisten avisos de recursos/RID retenidos en algunas pruebas antiguas. Son advertencias separadas de los resultados de microcinemática.
+
+Las pruebas headless no sustituyen la revisión visual del encuadre, los subtítulos y la lectura en pantalla física.
 
 ## 9. Extensiones futuras
 
