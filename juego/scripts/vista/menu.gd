@@ -50,6 +50,7 @@ var l_aviso_ranuras: Label
 var lista_partidas: VBoxContainer
 var l_msg_partidas: Label
 var l_aviso_salida: Label
+var l_modo_entrada: Label
 var te_codigo: TextEdit
 var l_codigo_titulo: Label
 var l_codigo_msg: Label
@@ -65,12 +66,18 @@ func _ready() -> void:
 	_crear_escena()
 	_crear_ui()
 	_crear_audio()
+	if not DetectorEntrada.modo_cambiado.is_connected(_actualizar_modo_entrada):
+		DetectorEntrada.modo_cambiado.connect(_actualizar_modo_entrada)
+	_actualizar_modo_entrada()
 	Entrada.al_atras = _atras
 	_mostrar()
 	Cargador.fundir_a(0.0, 0.01)
 
 func _exit_tree() -> void:
-	if Entrada.al_atras == _atras: Entrada.al_atras = Callable()
+	if Entrada.al_atras == _atras:
+		Entrada.al_atras = Callable()
+	if DetectorEntrada.modo_cambiado.is_connected(_actualizar_modo_entrada):
+		DetectorEntrada.modo_cambiado.disconnect(_actualizar_modo_entrada)
 
 # ------------------------------------------------------------------ escena 3D viva
 func _crear_escena() -> void:
@@ -195,6 +202,11 @@ func _crear_ui() -> void:
 	tarjeta.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	tarjeta.offset_left = -380; tarjeta.offset_right = -28; tarjeta.offset_top = -190; tarjeta.offset_bottom = -52
 	ancla.add_child(tarjeta)
+	l_modo_entrada = TemaHud.etiqueta("", 12, TemaHud.TENUE)
+	l_modo_entrada.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	l_modo_entrada.offset_left = 16; l_modo_entrada.offset_top = -60; l_modo_entrada.offset_right = 360; l_modo_entrada.offset_bottom = -38
+	l_modo_entrada.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ancla.add_child(l_modo_entrada)
 	var v := TemaHud.etiqueta("Ecos del Cosmos · " + Version.texto(), 13, TemaHud.TENUE); v.set_anchors_preset(Control.PRESET_BOTTOM_LEFT); v.offset_left = 16; v.offset_top = -34; v.offset_bottom = -8; ancla.add_child(v)
 	_crear_opciones(ancla); _crear_laboratorios(ancla); _crear_partidas(ancla); _crear_codigo(ancla); _crear_creditos(ancla); _crear_confirmacion(ancla)
 	l_aviso_salida = TemaHud.etiqueta("", 18, Color(1.0, 0.9, 0.5)); l_aviso_salida.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
@@ -204,6 +216,11 @@ func _crear_ui() -> void:
 	for id in paneles: TemaHud.encajar_siempre(paneles[id], get_viewport(), 12.0, id == "principal")   # nada se sale de la pantalla, sea cual sea
 	TemaHud.encajar_siempre(panel_conf, get_viewport())
 	_refrescar_principal()
+
+func _actualizar_modo_entrada(_modo: String = "") -> void:
+	if not is_instance_valid(l_modo_entrada):
+		return
+	l_modo_entrada.text = "Control activo: " + DetectorEntrada.modo_texto()
 
 func _etiqueta_logo(texto: String, tam: int, contorno: bool, padre: Control, sh: Shader = null, alto: float = 100.0) -> Label:
 	var l := Label.new(); l.text = texto; l.add_theme_font_override("font", TemaHud.fuente()); l.add_theme_font_size_override("font_size", tam)
