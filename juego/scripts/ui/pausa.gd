@@ -9,6 +9,7 @@ var panel: PanelContainer
 var boton_pausa: Button
 var l_calidad: Label
 var l_fps: Label
+var l_entrada: Label
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -34,6 +35,8 @@ func _ready() -> void:
 	t.add_theme_font_override("font", TemaHud.fuente())
 	v.add_child(t)
 	v.add_child(TemaHud.etiqueta(Version.texto(), 12, TemaHud.TENUE))
+	l_entrada = TemaHud.etiqueta("", 13, TemaHud.TENUE)
+	v.add_child(l_entrada)
 	var br := TemaHud.boton("Reanudar", 24)
 	br.pressed.connect(alternar)
 	v.add_child(br)
@@ -68,7 +71,14 @@ func _ready() -> void:
 	TemaHud.ajustar_toque(self, get_viewport())
 	TemaHud.encajar_siempre(panel, get_viewport())
 	l_fps = TemaHud.etiqueta("", 14, Color(0.7, 1.0, 0.7)); l_fps.position = Vector2(16, 110); l_fps.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(l_fps)
+	if not DetectorEntrada.modo_cambiado.is_connected(_actualizar_entrada):
+		DetectorEntrada.modo_cambiado.connect(_actualizar_entrada)
+	_actualizar_entrada()
 
+
+func _actualizar_entrada(_modo: String = "") -> void:
+	if is_instance_valid(l_entrada):
+		l_entrada.text = "Control activo: " + DetectorEntrada.modo_texto()
 
 func _guardar_y_volver_menu() -> void:
 	Ajustes.guardar()
@@ -117,5 +127,9 @@ func _unhandled_input(ev: InputEvent) -> void:
 		alternar(); get_viewport().set_input_as_handled()
 
 func _exit_tree() -> void:
-	if Entrada.al_atras == _atras: Entrada.al_atras = Callable()
-	if get_tree(): get_tree().paused = false
+	if Entrada.al_atras == _atras:
+		Entrada.al_atras = Callable()
+	if DetectorEntrada.modo_cambiado.is_connected(_actualizar_entrada):
+		DetectorEntrada.modo_cambiado.disconnect(_actualizar_entrada)
+	if get_tree():
+		get_tree().paused = false
