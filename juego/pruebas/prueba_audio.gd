@@ -18,8 +18,6 @@ func _ready() -> void:
 	_ajustes()
 	Ajustes.maestro = aj0[0]; Ajustes.musica = aj0[1]; Ajustes.ambiente = aj0[2]; Ajustes.efectos = aj0[3]
 	Sonido.aplicar_volumen(); Sonido.segundo_plano(false)
-	Sonido.cerrar()
-	await get_tree().process_frame
 	print("Fallos: ", fallos)
 	get_tree().quit(1 if fallos > 0 else 0)
 
