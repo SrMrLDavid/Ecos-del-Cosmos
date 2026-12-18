@@ -189,9 +189,9 @@ func _lamina(
 
 func _mascota(c: Vector2, r: float) -> void:
 	# Sombra de plastilina sobre la plataforma.
-	draw_set_transform(c + Vector2(14.0, r * 0.82), -0.08, Vector2.ONE)
-	draw_ellipse(Vector2.ZERO, Vector2(r * 1.15, r * 0.23), Color(0.02, 0.04, 0.035, 0.26))
-	draw_set_transform(Vector2.ZERO)
+	draw_set_transform(c + Vector2(14.0, r * 0.82), -0.08, Vector2(r * 1.15, r * 0.23))
+	draw_circle(Vector2.ZERO, 1.0, Color(0.02, 0.04, 0.035, 0.26))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	var cuerpo := PackedVector2Array()
 	for p in _blob:
