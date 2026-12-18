@@ -26,6 +26,10 @@ var fov_entrada := 70.0
 var escala_celula_entrada := 1.0
 var escala_celula_actual := 1.0
 const DURACION_TRASPASO_CINEMATICA := 2.4
+var pausa: Pausa
+var microcinematica: Microcinematica
+var _manejador_atras_micro_anterior := Callable()
+var _aviso_visible_antes_micro := true
 var l_dieta: Label
 var hecho_cap := {}
 var t := 0.0
@@ -85,7 +89,11 @@ func _ready() -> void:
 	camara = Camera3D.new(); camara.far = 1200.0; camara.fov = 70.0; camara.near = 0.05; add_child(camara)
 	_aplicar_traspaso_cinematica()
 	_crear_ui()
-	add_child(Pausa.new())
+	pausa = Pausa.new()
+	add_child(pausa)
+	microcinematica = Microcinematica.new()
+	microcinematica.finalizada.connect(_al_finalizar_microcinematica)
+	add_child(microcinematica)
 	_crear_audio()
 	_aviso("%s.\nReúne lípidos, aminoácidos y nucleótidos. Evita el peligro. A lo lejos, algo late." % entorno["titulo"], 7.0)
 
@@ -255,20 +263,95 @@ func _aviso(texto: String, seg: float) -> void:
 
 # ------------------------------------------------------------------ acciones
 func _accion() -> void:
+	if microcinematica != null and microcinematica.activa:
+		return
 	if sim.fase == "lista":
 		if sim.dividir():
 			b_accion.visible = false
 			_aviso("La membrana se estrecha… y se parte en dos. Ahora hay dos.", 4.0)
 			_hijas()
+			_iniciar_microcinematica_primera_division()
 	elif sim.fase in ["dividida", "completo"]:
 		panel_evo.visible = not panel_evo.visible
 		_refrescar_evo()
 
+## Solo el primer evento de división genera una microcinemática; nunca cada recurso o acción repetida.
+func _iniciar_microcinematica_primera_division() -> void:
+	if captura or sim.divisiones != 1 or microcinematica == null or pausa == null:
+		return
+	if hijas_nodos.size() != 2 or sim.hijas.size() != 2:
+		return
+	# Las posiciones visuales deben actualizarse antes de congelar el siguiente frame.
+	_actualizar_visual_hijas()
+	var foco := (hijas_nodos[0].global_position + hijas_nodos[1].global_position) * 0.5
+	var iniciada := microcinematica.iniciar(
+		"primera_division",
+		"Una vida se divide",
+		"De una protocélula surgen dos células hijas. El linaje empieza a multiplicarse.",
+		camara,
+		foco,
+		5.4
+	)
+	if not iniciada:
+		return
+	_manejador_atras_micro_anterior = Entrada.al_atras
+	Entrada.al_atras = _omitir_micro_atras
+	if is_instance_valid(l_aviso):
+		_aviso_visible_antes_micro = l_aviso.visible
+		l_aviso.visible = false
+	pausa.boton_pausa.visible = false
+	b_sube.visible = false
+	b_baja.visible = false
+	b_accion.visible = false
+	circulo_joy.visible = false
+
+func _omitir_micro_atras() -> bool:
+	if microcinematica != null and microcinematica.activa:
+		microcinematica.omitir()
+	return true
+
+func _al_finalizar_microcinematica(_id: String, _omitida: bool) -> void:
+	if Entrada.al_atras == Callable(self, "_omitir_micro_atras"):
+		Entrada.al_atras = _manejador_atras_micro_anterior
+	_manejador_atras_micro_anterior = Callable()
+	if not is_instance_valid(pausa) or not is_instance_valid(microcinematica):
+		return
+	pausa.boton_pausa.visible = true
+	if is_instance_valid(l_aviso):
+		l_aviso.visible = _aviso_visible_antes_micro
+	b_sube.visible = true
+	b_baja.visible = true
+	circulo_joy.visible = tactil.activo
+	if is_instance_valid(l_obj):
+		_actualizar_ui()
+
 func _hijas() -> void:
-	for h in hijas_nodos: h.queue_free()
+	for h in hijas_nodos:
+		h.queue_free()
 	hijas_nodos.clear()
 	for i in 2:
-		var h := Criatura.new(); add_child(h); h.aplicar(genoma); h.scale = Vector3.ONE * 0.85; hijas_nodos.append(h)
+		var h := Criatura.new()
+		add_child(h)
+		h.aplicar(genoma)
+		h.scale = Vector3.ONE * 0.85
+		hijas_nodos.append(h)
+	_actualizar_visual_hijas()
+
+## Actualiza la posición inicial de las dos hijas en el mismo instante en que nacen.
+## También se usa antes de una microcinemática, porque durante ella la simulación no avanza.
+func _actualizar_visual_hijas() -> void:
+	for i in hijas_nodos.size():
+		var h: Node3D = hijas_nodos[i]
+		var off := Vector3(
+			sin(t * 0.8 + i * 3.0) * 2.2 + (3.0 if i == 0 else -3.0),
+			cos(t * 0.6 + i) * 0.9,
+			sin(t * 0.5 + i) * 2.0
+		)
+		h.global_position = sim.pos + off
+		h.global_transform.basis = Basis.looking_at(
+			direccion_nado.rotated(Vector3.UP, 0.4 if i == 0 else -0.4),
+			Vector3.UP
+		).scaled(Vector3.ONE * 0.85)
 
 func _refrescar_evo() -> void:
 	for pn in botones_evo:
@@ -286,7 +369,25 @@ func _evolucionar(pn: String) -> void:
 	_aviso("Algo nuevo crece en tu cuerpo: %s." % Genoma.PARTES[pn]["nombre"], 3.5)
 
 # ------------------------------------------------------------------ entrada
+func _entrada_omite_micro(ev: InputEvent) -> bool:
+	return microcinematica != null and microcinematica.activa and (
+		Entrada.es(ev, "accion")
+		or Entrada.es(ev, "atras")
+		or Entrada.es(ev, "pausa")
+	)
+
+func _input(ev: InputEvent) -> void:
+	# Interceptar antes del manejador de Pausa: Escape también es «pausa» en el InputMap.
+	if _entrada_omite_micro(ev):
+		microcinematica.omitir()
+		get_viewport().set_input_as_handled()
+
 func _unhandled_input(ev: InputEvent) -> void:
+	if microcinematica != null and microcinematica.activa:
+		if Entrada.es(ev, "accion") or Entrada.es(ev, "atras"):
+			microcinematica.omitir()
+		get_viewport().set_input_as_handled()
+		return
 	var vs := get_viewport().get_visible_rect().size
 	var g := tactil.procesar(ev, vs)
 	Entrada.tactil_mover = tactil.mov
@@ -311,6 +412,9 @@ func _mirar(rel: Vector2) -> void:
 
 # ------------------------------------------------------------------ bucle
 func _process(delta: float) -> void:
+	# La escena se queda inmóvil mientras la cámara del microevento se anima en su propio CanvasLayer.
+	if microcinematica != null and microcinematica.activa:
+		return
 	t += delta
 	_actualizar_entrada_cinematica(delta)
 	var base := Basis.from_euler(Vector3(pitch, yaw, 0.0))
@@ -364,11 +468,7 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 	criatura.estrem = sim.estremecimiento
 	l_dieta.text = Genoma.dieta(genoma)
 	criatura.avanzar(sim.vel, delta)
-	for i in hijas_nodos.size():
-		var h: Node3D = hijas_nodos[i]
-		var off := Vector3(sin(t * 0.8 + i * 3.0) * 2.2 + (3.0 if i == 0 else -3.0), cos(t * 0.6 + i) * 0.9, sin(t * 0.5 + i) * 2.0)
-		h.global_position = (sim.hijas[i] as Vector3) if false else sim.pos + off + Vector3(0, 0, 0)
-		h.global_transform.basis = Basis.looking_at(direccion_nado.rotated(Vector3.UP, 0.4 * (1 if i == 0 else -1)), Vector3.UP).scaled(Vector3.ONE * 0.85)
+	_actualizar_visual_hijas()
 	var cuenta := [0, 0, 0]
 	for i in sim.moleculas.size():
 		var k: int = sim.moleculas[i]["tipo"]; var mm: MultiMesh = (multi[k] as MultiMeshInstance3D).multimesh
