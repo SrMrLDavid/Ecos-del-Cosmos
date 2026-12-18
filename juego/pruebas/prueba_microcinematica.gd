@@ -139,6 +139,8 @@ func _ejecutar() -> void:
 	anfitrion.set("b_baja", Button.new())
 	anfitrion.set("b_accion", Button.new())
 	anfitrion.set("circulo_joy", Panel.new())
+	Entrada.al_atras = Callable()
+	micro_anfitrion.finalizada.connect(anfitrion._al_finalizar_microcinematica)
 	anfitrion.call("_iniciar_microcinematica_primera_division")
 	comprobar(micro_anfitrion.activa and not pausa_falsa.boton_pausa.visible,
 		"la primera división real de la escena celular inicia el momento y oculta pausa")
@@ -146,7 +148,10 @@ func _ejecutar() -> void:
 		and not (anfitrion.get("b_baja") as Button).visible
 		and not (anfitrion.get("b_accion") as Button).visible,
 		"la escena oculta controles de movimiento y acción durante el momento")
-	micro_anfitrion.omitir()
+	comprobar(Entrada.al_atras.is_valid() and Entrada.atras() and not micro_anfitrion.activa,
+		"el botón Atrás del sistema omite el momento sin abrir una pausa oculta")
+	comprobar(not Entrada.al_atras.is_valid() and pausa_falsa.boton_pausa.visible,
+		"al terminar se restaura el manejador anterior y vuelve el botón de pausa")
 	simulacion.divisiones = 2
 	pausa_falsa.boton_pausa.visible = true
 	anfitrion.call("_iniciar_microcinematica_primera_division")
