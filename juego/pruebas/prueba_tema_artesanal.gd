@@ -11,8 +11,11 @@ func ok(condicion: bool, mensaje: String) -> void:
 func _init() -> void:
 	var papel := TemaArtesanal.textura_papel()
 	var carton := TemaArtesanal.textura_carton()
+	var plastilina := TemaArtesanal.textura_plastilina()
 	ok(papel != null and papel.get_width() == 96 and papel.get_height() == 96, "textura de papel RGBA8 de 96x96")
 	ok(carton != null and carton.get_width() == 96 and carton.get_height() == 96, "textura de cartón RGBA8 de 96x96")
+	ok(plastilina != null and plastilina.get_width() == 96 and plastilina.get_height() == 96, "textura de plastilina RGBA8 de 96x96")
+	ok(TemaArtesanal.textura_plastilina() == plastilina, "textura de plastilina reutiliza caché")
 	ok(TemaArtesanal.textura_papel() == papel, "textura de papel reutiliza caché")
 	ok(TemaArtesanal.textura_carton() == carton, "textura de cartón reutiliza caché")
 	var panel := TemaArtesanal.panel_carton()

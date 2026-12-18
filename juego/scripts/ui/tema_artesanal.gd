@@ -5,6 +5,7 @@ extends RefCounted
 
 static var _papel: ImageTexture
 static var _carton: ImageTexture
+static var _plastilina: ImageTexture
 
 static func _crear_textura(base: Color, semilla: int, relieve: float, borde: float) -> ImageTexture:
 	const TAM := 96
@@ -44,6 +45,26 @@ static func textura_carton() -> ImageTexture:
 	if _carton == null:
 		_carton = _crear_textura(Color(0.22, 0.16, 0.11), 17012027, 0.10, 0.22)
 	return _carton
+
+static func textura_plastilina() -> ImageTexture:
+	if _plastilina == null:
+		const TAM := 96
+		var img := Image.create(TAM, TAM, false, Image.FORMAT_RGBA8)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 17012028
+		var huellas: Array[Vector3] = []
+		for i in 9:
+			huellas.append(Vector3(rng.randf_range(8.0, 88.0), rng.randf_range(8.0, 88.0), rng.randf_range(3.0, 8.0)))
+		for y in TAM:
+			for x in TAM:
+				var v := rng.randf_range(-0.035, 0.035)
+				for h in huellas:
+					var d := Vector2(float(x), float(y)).distance_to(Vector2(h.x, h.y)) / h.z
+					v -= 0.025 * exp(-d * d * 2.2)
+				var tono := clampf(0.94 + v, 0.82, 1.0)
+				img.set_pixel(x, y, Color(tono, tono, tono, 1.0))
+		_plastilina = ImageTexture.create_from_image(img)
+	return _plastilina
 
 static func panel_carton(alfa: float = 0.88, margen: int = 14) -> StyleBoxTexture:
 	var s := StyleBoxTexture.new()
