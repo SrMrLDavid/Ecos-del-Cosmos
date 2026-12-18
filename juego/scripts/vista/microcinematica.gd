@@ -102,7 +102,7 @@ func _crear_panel(titulo: String, descripcion: String) -> void:
 	contenido.add_child(_descripcion)
 
 	_omitir = TemaHud.boton("Omitir", 16)
-	_omitir.custom_minimum_size = Vector2(120, 44)
+	_omitir.custom_minimum_size = Vector2(150, 52)
 	_omitir.pressed.connect(omitir)
 	contenido.add_child(_omitir)
 
@@ -113,6 +113,7 @@ func _crear_panel(titulo: String, descripcion: String) -> void:
 	_panel.offset_top = -190.0
 	_panel.offset_bottom = -28.0
 	add_child(_panel)
+	TemaHud.ajustar_toque(_panel, get_viewport())
 	TemaHud.encajar_siempre(_panel, get_viewport(), 12.0)
 
 func _process(delta: float) -> void:
