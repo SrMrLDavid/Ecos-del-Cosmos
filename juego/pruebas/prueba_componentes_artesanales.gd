@@ -29,7 +29,6 @@ func _init() -> void:
 	comprobar(linea.mouse_filter == Control.MOUSE_FILTER_IGNORE, "el separador no bloquea la interacción")
 
 	var grupo := ButtonGroup.new()
-	grupo.allow_unpress = false
 	var pestana_a := TemaHud.pestana("Automática", grupo, true, 130.0, 48.0)
 	var pestana_b := TemaHud.pestana("Baja", grupo, false, 130.0, 48.0)
 	comprobar(pestana_a is Button and pestana_a.toggle_mode, "las pestañas son botones seleccionables")
