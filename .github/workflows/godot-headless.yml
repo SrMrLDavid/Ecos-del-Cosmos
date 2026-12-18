@@ -76,8 +76,11 @@ jobs:
           ulimit -c 0 || true
           GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
           LOG="$RUNNER_TEMP/audio-test.log"
-          "$GODOT" --headless --audio-driver Dummy --path juego res://pruebas/escenas_prueba_audio.tscn >"$LOG" 2>&1
-          STATUS=$?
+          if "$GODOT" --headless --audio-driver Dummy --path juego res://pruebas/escenas_prueba_audio.tscn >"$LOG" 2>&1; then
+            STATUS=0
+          else
+            STATUS=$?
+          fi
           cat "$LOG"
 
           if grep -Eq 'Fallos: [1-9][0-9]*' "$LOG"; then
