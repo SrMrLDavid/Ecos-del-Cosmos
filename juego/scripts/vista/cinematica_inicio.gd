@@ -8,16 +8,7 @@ const T_FASES := [0.0, 7.0, 13.0, 20.5, 30.0, 34.2]
 const T_PRIMER_CHOQUE := 24.5   # debe coincidir con tools/componer_tema.py
 const T_ENTRE_CHOQUES := 1.1
 const DURACION := 40.5
-const FRASES := [
-	[0.3, "Antes de que hubiera nombres, hubo un silencio."],
-	[3.6, "Y en el silencio, algo comenzó a llamar."],
-	[7.6, "Una señal recorre las galaxias, sin prisa y sin dueño."],
-	[13.6, "En un sistema joven, los mundos aún no son mundos."],
-	[17.4, "La señal los alcanza…"],
-	[21.0, "Cuando los mundos chocan, el silencio se rompe."],
-	[30.6, "Millones de años después, de los restos nacen un mundo y sus lunas."],
-	[34.8, "En la oscuridad del agua, algo diminuto siente un pulso."],
-]
+
 var universo: Universo
 var mundo: Dictionary
 var formacion: Dictionary
@@ -25,22 +16,17 @@ var entorno: Dictionary
 var env: Environment
 var titulo: Label
 var camara: Camera3D
-var etiqueta: Label
 var boton_saltar: Button
-var etiqueta_modo: Label
 var transicion: Transicion
 var raices := {}
+var fases_preparadas := {}
 var t := 0.0
 var fase := 0
-var pausado := false
 var terminado := false
 var en_montaje := false
 var captura := false
 var capturas_hechas := {}
 var musica: AudioStreamPlayer
-var sting: AudioStreamPlayer
-var frase_actual := -1
-var tween_texto: Tween
 
 # colisión
 var cuerpo_central: Node3D
@@ -307,16 +293,6 @@ func _crear_origen() -> void:
 
 func _crear_ui() -> void:
 	var cl := CanvasLayer.new(); cl.layer = 60; add_child(cl)
-	etiqueta = Label.new()
-	etiqueta.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	etiqueta.offset_top = -150.0; etiqueta.offset_left = -520.0; etiqueta.offset_right = 520.0; etiqueta.offset_bottom = -70.0
-	etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; etiqueta.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	etiqueta.add_theme_font_size_override("font_size", 26)
-	etiqueta.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0))
-	etiqueta.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9)); etiqueta.add_theme_constant_override("shadow_offset_x", 2); etiqueta.add_theme_constant_override("shadow_offset_y", 2)
-	etiqueta.modulate.a = 0.0
-	cl.add_child(etiqueta)
 	# Omitir nunca exige confirmación ni un resumen modal: entrega directamente el control.
 	boton_saltar = Button.new()
 	boton_saltar.text = "Omitir"
@@ -333,22 +309,15 @@ func _crear_ui() -> void:
 	titulo.offset_left = -560.0; titulo.offset_right = 560.0; titulo.offset_top = -200.0; titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.add_theme_font_size_override("font_size", 54); titulo.add_theme_color_override("font_color", Color(0.8, 0.95, 1.0))
 	titulo.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9)); titulo.modulate.a = 0.0; cl.add_child(titulo)
-	etiqueta_modo = Label.new(); etiqueta_modo.text = ""
-	etiqueta_modo.set_anchors_preset(Control.PRESET_CENTER); etiqueta_modo.offset_left = -400.0; etiqueta_modo.offset_right = 400.0
-	etiqueta_modo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	etiqueta_modo.add_theme_font_size_override("font_size", 28)
-	cl.add_child(etiqueta_modo)
 
 func _crear_audio() -> void:
-	musica = AudioStreamPlayer.new(); sting = AudioStreamPlayer.new()
-	var m = load("res://audio/tema_cinematica.ogg"); var s = load("res://audio/sting_salto.ogg")
-	if m: musica.stream = m
-	if s: sting.stream = s
-	musica.bus = &"Musica"; sting.bus = &"Efectos"; add_child(musica); add_child(sting)
-	# Niveles del catálogo (antes sonaban a 0 dB y eran lo más fuerte del juego; mezcla v2).
+	musica = AudioStreamPlayer.new()
+	musica.stream = load("res://audio/tema_cinematica.ogg")
+	musica.bus = &"Musica"
+	add_child(musica)
 	musica.volume_db = float(Sonido.recetas("musica").get("tema_cinematica", {}).get("db", -11.0))
-	sting.volume_db = float(Sonido.recetas("efectos").get("sting", {}).get("db", -14.0))
-	if musica.stream: musica.play()
+	if musica.stream:
+		musica.play()
 
 # ------------------------------------------------------------------ control de fases
 func _mostrar_fase(i: int) -> void:
@@ -385,7 +354,7 @@ func _crear_lunas(listas: bool) -> void:
 		r.add_child(nodo); lunas_nodos.append(nodo); i += 1
 
 func _process(delta: float) -> void:
-	if pausado or terminado: return
+	if terminado: return
 	t += delta
 	if not en_montaje:
 		_orquestar()
@@ -420,20 +389,6 @@ func _orquestar() -> void:
 			var destino := k
 			transicion.salto(camara, func(): _mostrar_fase(destino))
 			break
-
-func _animar_frases() -> void:
-	var idx := -1
-	for i in FRASES.size():
-		if t >= FRASES[i][0]: idx = i
-	if idx != frase_actual and idx >= 0:
-		frase_actual = idx
-		etiqueta.text = FRASES[idx][1]
-		if tween_texto: tween_texto.kill()
-		tween_texto = create_tween()
-		etiqueta.modulate.a = 0.0
-		tween_texto.tween_property(etiqueta, "modulate:a", 1.0, 0.9)
-		tween_texto.tween_interval(maxf(1.4, (FRASES[idx + 1][0] if idx + 1 < FRASES.size() else DURACION) - FRASES[idx][0] - 2.4))
-		tween_texto.tween_property(etiqueta, "modulate:a", 0.0, 0.9)
 
 func _animar_ondas() -> void:
 	# Frentes esféricos: radio crece a velocidad constante; la amplitud cae como 1/r (energía repartida en la esfera).
@@ -570,9 +525,6 @@ func _saltar_cinematica() -> void:
 	en_montaje = true
 	pausado = false
 	boton_saltar.visible = false
-	if tween_texto:
-		tween_texto.kill()
-	etiqueta.modulate.a = 0.0
 	if is_instance_valid(musica):
 		musica.stop()
 	# No se transfiere la pose intermedia: se usa el encuadre normal de juego.
@@ -584,8 +536,6 @@ func _saltar_cinematica() -> void:
 func _terminar() -> void:
 	if terminado: return
 	terminado = true
-	if tween_texto: tween_texto.kill()
-	etiqueta.modulate.a = 0.0
 	boton_saltar.visible = false
 	_mostrar_fase(5)
 	if captura:
