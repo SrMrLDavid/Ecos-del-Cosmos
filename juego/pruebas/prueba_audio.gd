@@ -19,10 +19,7 @@ func _ready() -> void:
 	Ajustes.maestro = aj0[0]; Ajustes.musica = aj0[1]; Ajustes.ambiente = aj0[2]; Ajustes.efectos = aj0[3]
 	Sonido.aplicar_volumen(); Sonido.segundo_plano(false)
 	print("Fallos: ", fallos)
-	get_tree().root.set_meta("ci_test_exit_code", 1 if fallos > 0 else 0)
-	await get_tree().process_frame
-	await get_tree().create_timer(0.25).timeout
-	queue_free()
+	get_tree().quit(1 if fallos > 0 else 0)
 
 func _buses() -> void:
 	for b in Sonido.BUSES:
