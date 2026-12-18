@@ -224,7 +224,6 @@ func _crear_opciones(padre: Control) -> void:
 	fila.add_theme_constant_override("separation", 8)
 	v.add_child(fila)
 	var grupo_calidad := ButtonGroup.new()
-	grupo_calidad.allow_unpress = false
 	for par in [["auto", "Automática"], ["baja", "Baja"], ["media", "Media"], ["alta", "Alta"]]:
 		var clave: String = par[0]
 		var b := TemaHud.pestana(par[1], grupo_calidad, Ajustes.calidad == clave, 140.0, 48.0)
