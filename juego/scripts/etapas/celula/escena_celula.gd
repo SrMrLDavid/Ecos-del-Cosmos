@@ -29,6 +29,10 @@ const DURACION_TRASPASO_CINEMATICA := 2.4
 var pausa: Pausa
 var microcinematica: Microcinematica
 var integracion_microcinematica: MicrocinematicaDivision
+var detector_entrada: Node
+const MODO_TECLADO_RATON := 0
+const MODO_MANDO := 1
+const MODO_TACTIL := 2
 var l_dieta: Label
 var hecho_cap := {}
 var t := 0.0
@@ -94,8 +98,9 @@ func _ready() -> void:
 	microcinematica = Microcinematica.new()
 	add_child(microcinematica)
 	integracion_microcinematica = MicrocinematicaDivision.new(microcinematica)
-	if not DetectorEntrada.modo_cambiado.is_connected(_al_cambiar_modo_entrada):
-		DetectorEntrada.modo_cambiado.connect(_al_cambiar_modo_entrada)
+	detector_entrada = get_node_or_null("/root/DetectorEntrada")
+	if is_instance_valid(detector_entrada) and not detector_entrada.is_connected("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada")):
+		detector_entrada.connect("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada"))
 	_actualizar_ayuda_entrada()
 	_crear_audio()
 	_aviso("%s.\nReúne lípidos, aminoácidos y nucleótidos. Evita el peligro. A lo lejos, algo late." % entorno["titulo"], 7.0)
@@ -368,12 +373,12 @@ func _unhandled_input(ev: InputEvent) -> void:
 		return
 	var vs := get_viewport().get_visible_rect().size
 	var g := Vector2.ZERO
-	if DetectorEntrada.usa_controles_tactiles():
+	if _usa_entrada_tactil():
 		g = tactil.procesar(ev, vs)
 	else:
 		tactil.reiniciar()
 	Entrada.tactil_mover = tactil.mov
-	circulo_joy.visible = DetectorEntrada.usa_controles_tactiles() and tactil.activo
+	circulo_joy.visible = _usa_entrada_tactil() and tactil.activo
 	if tactil.activo: circulo_joy.position = tactil.origen - Vector2(75, 75)
 	_actualizar_ayuda_entrada()
 	if g != Vector2.ZERO: _mirar(g * 0.006)
@@ -386,8 +391,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN: dist_cam = minf(16.0, dist_cam + 0.7)
 
 func _exit_tree() -> void:
-	if DetectorEntrada.modo_cambiado.is_connected(_al_cambiar_modo_entrada):
-		DetectorEntrada.modo_cambiado.disconnect(_al_cambiar_modo_entrada)
+	if is_instance_valid(detector_entrada) and detector_entrada.is_connected("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada")):
+		detector_entrada.disconnect("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada"))
 	if integracion_microcinematica != null:
 		integracion_microcinematica.liberar()
 	tactil.reiniciar()
@@ -395,8 +400,17 @@ func _exit_tree() -> void:
 	Partida.recolector = Callable()
 
 
+func _usa_entrada_tactil() -> bool:
+	return is_instance_valid(detector_entrada) and bool(detector_entrada.call("usa_controles_tactiles"))
+
+func _modo_entrada_actual() -> int:
+	return int(detector_entrada.get("modo_actual")) if is_instance_valid(detector_entrada) else MODO_TECLADO_RATON
+
+func _etiqueta_entrada(accion: String) -> String:
+	return str(detector_entrada.call("etiqueta_accion", accion)) if is_instance_valid(detector_entrada) else accion
+
 func _al_cambiar_modo_entrada(_modo: int, _dispositivo_id: int, _nombre: String) -> void:
-	if not DetectorEntrada.usa_controles_tactiles():
+	if not _usa_entrada_tactil():
 		tactil.reiniciar()
 		Entrada.tactil_mover = Vector2.ZERO
 	_actualizar_ayuda_entrada()
@@ -408,20 +422,20 @@ func _actualizar_ayuda_entrada() -> void:
 		l_ayuda_entrada.visible = false
 		return
 
-	match DetectorEntrada.modo_actual:
-		DetectorEntrada.MODO_TACTIL:
+	match _modo_entrada_actual():
+		MODO_TACTIL:
 			l_ayuda_entrada.text = "Mover: joystick · Mirar: desliza · Acción: toca «Dividir»"
 			l_ayuda_entrada.visible = not tactil.activo
-		DetectorEntrada.MODO_MANDO:
+		MODO_MANDO:
 			l_ayuda_entrada.text = "Mover: stick izq. · Mirar: stick der. · Acción: %s · Pausa: %s" % [
-				DetectorEntrada.etiqueta_accion("accion"),
-				DetectorEntrada.etiqueta_accion("pausa")
+				_etiqueta_entrada("accion"),
+				_etiqueta_entrada("pausa")
 			]
 			l_ayuda_entrada.visible = true
 		_:
 			l_ayuda_entrada.text = "Mover: WASD · Mirar: ratón · Acción: %s · Pausa: %s" % [
-				DetectorEntrada.etiqueta_accion("accion"),
-				DetectorEntrada.etiqueta_accion("pausa")
+				_etiqueta_entrada("accion"),
+				_etiqueta_entrada("pausa")
 			]
 			l_ayuda_entrada.visible = true
 
