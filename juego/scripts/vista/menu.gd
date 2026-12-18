@@ -2,7 +2,7 @@ extends Node3D
 ## Menú principal: escena viva (la célula nada entre partículas y burbujas de luz), logo con brillo,
 ## botones de vidrio con icono, tarjeta de novedades y opciones de calidad y volumen.
 
-const NOVEDADES := "ORIGIN 001 (PROTOTYPE)\\nNueva generación: mundo celular sin paredes, corrientes y escala real, pausa con contador de rendimiento."
+const NOVEDADES := "Cada semilla abre un mundo. Explora sus hábitats y descubre cómo empieza la vida."
 const SOMBRA_LOGO := """
 shader_type canvas_item;
 uniform float alto = 100.0;
@@ -168,7 +168,11 @@ func _crear_ui() -> void:
 	btn_continuar = TemaHud.boton_menu("Continuar", "▶", 400.0, 62.0); btn_continuar.pressed.connect(func(): _sonido(1.0); _continuar()); columna.add_child(btn_continuar)
 	var btn_n := TemaHud.boton_menu("Nueva partida", "✚", 400.0, 62.0); btn_n.pressed.connect(func(): _sonido(1.0); _nueva()); columna.add_child(btn_n)
 	var btn_pa := TemaHud.boton_menu("Partidas", "☰", 400.0, 62.0); btn_pa.pressed.connect(func(): _sonido(1.0); _ir("partidas")); columna.add_child(btn_pa)
-	var btn_l := TemaHud.boton_menu("Laboratorios", "⚗", 400.0, 62.0); btn_l.pressed.connect(func(): _sonido(1.0); _ir("laboratorios")); columna.add_child(btn_l)
+	# Las herramientas de desarrollo no compiten con las acciones de la partida en una compilación pública.
+	if OS.is_debug_build():
+		var btn_l := TemaHud.boton_menu("Laboratorios", "⚗", 400.0, 62.0)
+		btn_l.pressed.connect(func(): _sonido(1.0); _ir("laboratorios"))
+		columna.add_child(btn_l)
 	var btn_o := TemaHud.boton_menu("Opciones", "⚙", 400.0, 62.0); btn_o.pressed.connect(func(): _sonido(1.1); _ir("opciones")); columna.add_child(btn_o)
 	if not OS.has_feature("mobile"):
 		var btn_s := TemaHud.boton_menu("Salir", "✕", 400.0, 62.0); btn_s.pressed.connect(func(): get_tree().quit()); columna.add_child(btn_s)
@@ -183,7 +187,7 @@ func _crear_ui() -> void:
 	tarjeta = TemaHud.panel(0.55); tarjeta.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	tarjeta.offset_left = -380; tarjeta.offset_right = -28; tarjeta.offset_top = -190; tarjeta.offset_bottom = -52; ancla.add_child(tarjeta)
 	var vt := VBoxContainer.new(); tarjeta.add_child(vt)
-	var etiqueta_nuevo := TemaHud.etiqueta("NOVEDADES", 13, Color(1.0, 0.85, 0.4)); etiqueta_nuevo.add_theme_font_override("font", TemaHud.fuente()); vt.add_child(etiqueta_nuevo)
+	var etiqueta_nuevo := TemaHud.etiqueta("UNIVERSO VIVO", 13, TemaHud.ACENTO); etiqueta_nuevo.add_theme_font_override("font", TemaHud.fuente()); vt.add_child(etiqueta_nuevo)
 	var ln := TemaHud.etiqueta(NOVEDADES.replace("\\n", "\n"), 15); ln.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; ln.custom_minimum_size = Vector2(320, 0); vt.add_child(ln)
 	var v := TemaHud.etiqueta("Ecos del Cosmos · " + Version.texto(), 13, TemaHud.TENUE); v.set_anchors_preset(Control.PRESET_BOTTOM_LEFT); v.offset_left = 16; v.offset_top = -34; v.offset_bottom = -8; ancla.add_child(v)
 	_crear_opciones(ancla); _crear_laboratorios(ancla); _crear_partidas(ancla); _crear_codigo(ancla); _crear_creditos(ancla); _crear_confirmacion(ancla)
