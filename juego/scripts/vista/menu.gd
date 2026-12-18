@@ -51,6 +51,7 @@ var lista_partidas: VBoxContainer
 var l_msg_partidas: Label
 var l_aviso_salida: Label
 var l_modo_entrada: Label
+var detector_entrada: Node
 var te_codigo: TextEdit
 var l_codigo_titulo: Label
 var l_codigo_msg: Label
@@ -67,15 +68,16 @@ func _ready() -> void:
 	_crear_ui()
 	_crear_audio()
 	Entrada.al_atras = _atras
-	if not DetectorEntrada.modo_cambiado.is_connected(_al_cambiar_modo_entrada):
-		DetectorEntrada.modo_cambiado.connect(_al_cambiar_modo_entrada)
+	detector_entrada = get_node_or_null("/root/DetectorEntrada")
+	if is_instance_valid(detector_entrada):
+		detector_entrada.connect("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada"))
 	_actualizar_modo_entrada()
 	_mostrar()
 	Cargador.fundir_a(0.0, 0.01)
 
 func _exit_tree() -> void:
-	if DetectorEntrada.modo_cambiado.is_connected(_al_cambiar_modo_entrada):
-		DetectorEntrada.modo_cambiado.disconnect(_al_cambiar_modo_entrada)
+	if is_instance_valid(detector_entrada) and detector_entrada.is_connected("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada")):
+		detector_entrada.disconnect("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada"))
 	if Entrada.al_atras == _atras: Entrada.al_atras = Callable()
 
 func _al_cambiar_modo_entrada(_modo: int, _dispositivo_id: int, _nombre: String) -> void:
@@ -83,7 +85,7 @@ func _al_cambiar_modo_entrada(_modo: int, _dispositivo_id: int, _nombre: String)
 
 func _actualizar_modo_entrada() -> void:
 	if is_instance_valid(l_modo_entrada):
-		l_modo_entrada.text = "Entrada activa: " + DetectorEntrada.modo_texto()
+		l_modo_entrada.text = "Entrada activa: " + (str(detector_entrada.call("modo_texto")) if is_instance_valid(detector_entrada) else "No detectada")
 
 # ------------------------------------------------------------------ escena 3D viva
 func _crear_escena() -> void:
