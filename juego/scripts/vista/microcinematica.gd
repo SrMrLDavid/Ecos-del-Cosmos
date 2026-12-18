@@ -57,7 +57,7 @@ func iniciar(
 		return false
 	if not id in EVENTOS_PERMITIDOS or _vistos_sesion.has(id):
 		return false
-	if not is_instance_valid(camara) or duracion < 3.5:
+	if not is_instance_valid(camara) or duracion < 2.0:
 		return false
 
 	_camara = camara
@@ -71,7 +71,7 @@ func iniciar(
 	_posicion_cercana = foco + vector.normalized() * maxf(1.8, distancia * 0.58)
 	_id_actual = id
 	_tiempo = 0.0
-	_duracion = maxf(duracion, DURACION_ENTRADA + DURACION_PAUSA + DURACION_SALIDA)
+	_duracion = clampf(duracion, 2.0, 8.0)
 	var factor_tiempo := _duracion / (DURACION_ENTRADA + DURACION_PAUSA + DURACION_SALIDA)
 	_duracion_entrada = DURACION_ENTRADA * factor_tiempo
 	_duracion_pausa = DURACION_PAUSA * factor_tiempo
