@@ -9,23 +9,21 @@ uniform sampler2D pantalla : hint_screen_texture, filter_linear;
 uniform float fuerza : hint_range(0.0, 1.0) = 0.0;
 uniform float destello : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 tinte : source_color = vec3(0.55, 0.75, 1.0);
-uniform int calidad = 1;
 void fragment() {
 	vec2 uv = SCREEN_UV;
 	vec2 c = uv - vec2(0.5);
 	float d = length(c);
 	float k = fuerza * (0.25 + d * 0.9);
-	int muestras = calidad <= 0 ? 1 : (calidad == 1 ? 3 : 4);
 	vec3 col = vec3(0.0);
-	for (int i = 0; i < 4; i++) {
-		if (i >= muestras) { break; }
-		float s = muestras == 1 ? 1.0 : float(i) / float(muestras - 1);
+	const int N = 12;
+	for (int i = 0; i < N; i++) {
+		float s = float(i) / float(N - 1);
 		vec2 o = c * s * k;
 		col.r += texture(pantalla, uv - o * 1.00).r;
 		col.g += texture(pantalla, uv - o * 1.07).g;
 		col.b += texture(pantalla, uv - o * 1.15).b;
 	}
-	col /= float(muestras);
+	col /= float(N);
 	col *= 1.0 + fuerza * 0.6;
 	col *= 1.0 - smoothstep(0.35, 0.95, d) * fuerza * 0.7;
 	col = mix(col, tinte, destello * destello);
@@ -40,11 +38,8 @@ var ocupada := false
 func _ready() -> void:
 	layer = 50
 	var sh := Shader.new(); sh.code = CODIGO
-	mat = ShaderMaterial.new()
-	mat.shader = sh
-	mat.set_shader_parameter("calidad", Ajustes.nivel())
-	rect = ColorRect.new()
-	rect.material = mat
+	mat = ShaderMaterial.new(); mat.shader = sh
+	rect = ColorRect.new(); rect.material = mat
 	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rect.visible = false
@@ -53,8 +48,6 @@ func _ready() -> void:
 func salto(camara: Camera3D, al_pico: Callable, rapido: bool = false) -> void:
 	if ocupada: return
 	ocupada = true
-	# La transición reduce las muestras en perfiles modestos para bajar el coste de GPU.
-	mat.set_shader_parameter("calidad", Ajustes.nivel())
 	var t_sube := 0.3 if rapido else 0.75
 	var t_baja := 0.35 if rapido else 0.9
 	rect.visible = true
