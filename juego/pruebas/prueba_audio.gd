@@ -42,7 +42,7 @@ func _buses() -> void:
 		var voces_ui := 0
 		var voces_efectos := 0
 		for i in nodo_audio.voces.size():
-			var voz := nodo_audio.voces[i]
+			var voz: AudioStreamPlayer = nodo_audio.voces[i]
 			var bus_voz := String(Sonido.BUSES_VOZ[i])
 			ok(voz.bus == StringName(bus_voz), "voz %d conserva su bus individual fijo" % i)
 			var categoria := str(Sonido.BUSES_CAPA[bus_voz])
