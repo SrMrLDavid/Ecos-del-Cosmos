@@ -91,6 +91,7 @@ jobs:
           done
 
       - name: Audio assertions (diagnostic shutdown handling)
+        id: audio_assertions
         shell: bash
         run: |
           set -u
@@ -121,3 +122,21 @@ jobs:
             exit 1
           fi
           echo "Aserciones de audio completadas y proceso cerrado normalmente."
+
+      - name: Capture native audio shutdown backtrace
+        if: steps.audio_assertions.outcome == 'failure'
+        shell: bash
+        run: |
+          set -u
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          LOG="$RUNNER_TEMP/audio-gdb.log"
+          if ! command -v gdb >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq gdb
+          fi
+          if command -v gdb >/dev/null 2>&1; then
+            timeout 120s gdb --batch -ex "set pagination off" -ex "set confirm off" -ex "handle SIGABRT stop print nopass" -ex "handle SIGSEGV stop print nopass" -ex "run" -ex "thread apply all bt full" --args "$GODOT" --headless --audio-driver Dummy --path juego res://pruebas/escenas_prueba_audio.tscn >"$LOG" 2>&1 || true
+            cat "$LOG"
+          else
+            echo "::error::No se pudo instalar GDB; no hay traza nativa disponible."
+          fi
