@@ -5,6 +5,8 @@ extends Node
 const ESCENA_CARGA := "res://escenas/carga.tscn"
 var destino := "res://escenas/menu.tscn"
 var tipo_carga := "arranque"      # arranque | partida
+## Contexto temporal de una transición de escena; no forma parte del guardado.
+var contexto_entrada: Dictionary = {}
 var cambiando := false
 var capa: CanvasLayer
 var velo: ColorRect
@@ -49,8 +51,15 @@ func fundir_a(alfa: float, seg: float) -> void:
 	await tw.finished
 
 ## Cambia de escena. Con `con_carga` pasa por la pantalla de carga (progreso real y consejos).
-func ir_a(ruta: String, con_carga: bool = true, tipo: String = "partida") -> void:
+## El contexto es efímero: solo existe para que la escena destino continúe una puesta en escena anterior.
+func ir_a(
+	ruta: String,
+	con_carga: bool = true,
+	tipo: String = "partida",
+	contexto: Dictionary = {}
+) -> void:
 	if cambiando: return
+	contexto_entrada = contexto.duplicate(true)
 	cambiando = true
 	Eventos.emitir(Eventos.ESCENA_CAMBIA, {"a": ruta, "con_carga": con_carga})
 	Registro.volcar()
@@ -64,6 +73,12 @@ func ir_a(ruta: String, con_carga: bool = true, tipo: String = "partida") -> voi
 	await get_tree().process_frame
 	await fundir_a(0.0, 0.5)
 	cambiando = false
+
+## Devuelve el contexto de entrada una sola vez y lo elimina de memoria.
+func consumir_contexto_entrada() -> Dictionary:
+	var resultado := contexto_entrada.duplicate(true)
+	contexto_entrada.clear()
+	return resultado
 
 ## La escena de carga lo llama al terminar.
 func entrar(escena: PackedScene) -> void:
