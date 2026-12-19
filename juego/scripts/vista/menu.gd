@@ -167,8 +167,8 @@ func _process(delta: float) -> void:
 		var d: Dictionary = mols[i]; var c: Vector3 = d["c"]
 		var p := c + Vector3(sin(t * d["v"] + d["f"]) * 0.5, sin(t * d["v"] * 1.3 + d["f"]) * 0.4, 0)
 		(d["n"] as Node3D).transform = Transform3D(Basis.from_euler(Vector3(t * d["v"], d["f"], t * 0.3)), p)
-	logo_b.position.y = 8.0 + sin(t * 1.2) * 3.0; logo_a.position.y = logo_b.position.y
-	logo_d.position.y = 108.0 + sin(t * 1.2) * 3.0; logo_c.position.y = logo_d.position.y
+	logo_b.position.y = 2.0 + sin(t * 1.2) * 2.0; logo_a.position.y = logo_b.position.y
+	logo_d.position.y = 96.0 + sin(t * 1.2) * 2.0; logo_c.position.y = logo_d.position.y
 	prox_eco -= delta
 	if prox_eco <= 0.0: prox_eco = rng.randf_range(14.0, 22.0); Sonido.efecto("pulso", -9.0)
 	if captura: _capturar()
