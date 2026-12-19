@@ -87,6 +87,10 @@ El PO indicó que la historia y su presentación actuales no le satisfacen. Por 
 
 El siguiente diseño narrativo deberá presentar varias propuestas sustancialmente distintas, evaluarlas con el PO y recién entonces convertir una de ellas en guion y escenas.
 
+### Aclaración sobre E008 y «Escucha» (estado al 2026-12-19)
+
+La propuesta E008 v3 «Escucha» (punto medio de trabajo entre Claude y ChatGPT, misterio del Eco y apertura aproximada de 45 segundos) **no consta como guion aprobado ni como canon**. Se conserva como candidata/base de comparación, no se descarta ni se eleva a decisión definitiva. La exigencia de esta sección complementa la revisión: antes de cerrar el relato se presentarán varias propuestas narrativas sustancialmente distintas —incluida, si sigue siendo útil, «Escucha»— y el PO elegirá o combinará elementos expresamente. Ninguna IA debe escribir o fijar el guion final/cinemática definitiva sin ese visto bueno.
+
 ## 8. Relación con ciencia y ecología
 
 El estilo no debe esconder la plausibilidad. Células, membranas, flagelos, pseudópodos, tejidos, esqueletos, extremidades, órganos sensoriales, reproducción y ecología deben responder a un modelo biológico legible. Las licencias creativas deben declararse en el diseño científico y no confundirse con hechos.
@@ -114,3 +118,15 @@ Una escena está alineada cuando:
 - se percibe parte del mismo universo que las otras pantallas;
 - no copia un asset ni un diseño identificable de una referencia;
 - funciona en el modo Compatibility previsto y conserva buena legibilidad en el teléfono.
+
+## 11. Dirección sonora artesanal — propuesta pendiente
+
+La identidad artesanal también debe oírse, pero no significa imitar una banda sonora concreta ni reutilizar audios de referencia ajenos. Como línea de exploración se propone:
+- texturas sonoras táctiles y orgánicas (membranas, gel, agua, burbujas, fricción, aire, resonancia mineral) elegidas por el material y el entorno;
+- capas ambientales que cambien con hábitat, escala, actividad y proximidad, sin saturar ni ocultar señales importantes;
+- transitorios suaves, variación controlada y pausas con intención, evitando el exceso de brillo digital;
+- sincronía entre contacto, movimiento, alimentación, división, descubrimiento y respuesta del mundo;
+- música y ambiente que apoyen el misterio y la emoción sin dictar una única interpretación de la historia;
+- síntesis procedural, grabaciones propias o recursos licenciados de forma verificable.
+
+**Estado:** propuesta de diseño, no especificación aprobada. La batería headless de audio comprueba estructura/valores y cierre de proceso, no calidad perceptiva. La aceptación requiere escucha real, balance y accesibilidad en PC y Android. Las nueve referencias externas indicadas por el PO no son de su propiedad y no se incorporarán al juego, repositorio ni ZIP; su inventario exacto permanece pendiente de recuperar.
