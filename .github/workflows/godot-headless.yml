@@ -97,13 +97,17 @@ jobs:
           ulimit -c 0 || true
           GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
           LOG="$RUNNER_TEMP/audio-test.log"
-          if "$GODOT" --headless --audio-driver Dummy --path juego res://pruebas/escenas_prueba_audio.tscn >"$LOG" 2>&1; then
+          if timeout 120s "$GODOT" --headless --audio-driver Dummy --path juego res://pruebas/escenas_prueba_audio.tscn >"$LOG" 2>&1; then
             STATUS=0
           else
             STATUS=$?
           fi
           cat "$LOG"
 
+          if [ "$STATUS" -eq 124 ]; then
+            echo "::error::La prueba de audio superó el límite de 120 segundos."
+            exit 1
+          fi
           if grep -Eq 'Fallos: [1-9][0-9]*' "$LOG"; then
             echo "::error::La prueba de audio encontró una o más aserciones fallidas."
             exit 1
@@ -113,7 +117,7 @@ jobs:
             exit 1
           fi
           if [ "$STATUS" -ne 0 ]; then
-            echo "::warning::Las aserciones de audio terminaron con Fallos: 0, pero Godot cerró con código $STATUS (aborto del runner al salir). Se registra como problema de apagado headless, no como prueba de cierre superada."
-          else
-            echo "Aserciones de audio completadas y proceso cerrado normalmente."
+            echo "::error::Las aserciones de audio pasaron, pero Godot no cerró normalmente (código $STATUS)."
+            exit 1
           fi
+          echo "Aserciones de audio completadas y proceso cerrado normalmente."
