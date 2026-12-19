@@ -94,3 +94,39 @@ El valor de estos proyectos no depende de adoptar el motor original. Podemos tra
 Para una adopción real se crea una entrada en `docs/CREDITOS.md` con autor, URL, licencia, commit/tag, archivos exactos utilizados, cambios realizados, dependencias y dónde aparece en el juego. En el pull request de implementación se adjunta la prueba de importación/ejecución, medición y destino del asset/código.
 
 **Estado general:** revisión inicial. Ningún paquete externo de esta matriz se ha integrado en el proyecto por este documento.
+
+
+## 8. Verificación de licencias: evidencia mínima obligatoria
+
+Las etiquetas MIT, GPL, CC0, CC BY y similares de las tablas son **resultados de una revisión inicial**, no autorización automática para importar. Antes de adoptar un componente, registrar en su ficha:
+- quién verificó y fecha de la comprobación;
+- URL directa del archivo LICENSE/COPYING o página oficial de términos;
+- tag/versión y commit SHA revisados;
+- alcance de la licencia: código, assets, modelos, fuentes, sonidos, datasets, pesos y submódulos por separado;
+- avisos, atribuciones, obligaciones de compartir modificaciones, restricciones comerciales/territoriales y condiciones de redistribución;
+- evidencia de que el archivo/asset específico pertenece a esa licencia.
+
+Si la licencia no está presente o no se puede vincular al archivo concreto, cambiar su estado a **no verificada / solo ideas**. No deducir licencia de la página principal, de un nombre de repositorio, de un badge o de una licencia de otra carpeta. La fecha de consulta y el commit evitan que una revisión antigua se presente como vigente.
+
+## 9. Referencias de audio externas: restricción de uso y trazabilidad pendiente
+
+El PO indicó que existen **nueve audios de referencia externos que no son de su propiedad**. Son material de referencia/estudio, no assets autorizados para el juego. Se aplican estas restricciones:
+- no copiar, editar, samplear, extraer, convertir ni incorporar esos audios al juego;
+- no subirlos al repositorio público ni incluirlos en ZIP, builds, demos o material distribuible;
+- no tratar el hecho de tener acceso o haberlos escuchado como licencia;
+- usar únicamente las observaciones generales de diseño sonoro que puedan expresarse sin reproducir el audio ni elementos protegidos identificables;
+- crear el sonido final mediante síntesis/código propio o fuentes con licencia expresa compatible, registrando procedencia y atribuciones.
+
+**Brecha documental:** los documentos y el historial recuperado en esta revisión no contienen todavía los nombres exactos, autores, URLs/ubicaciones ni propósito individual de las nueve referencias. No se inventan fichas ni se asume que todas proceden de una misma biblioteca. Cuando se recuperen los datos originales, registrar cada referencia en un inventario privado o una ficha de metadatos sin adjuntar el audio. Hasta entonces, la existencia y las restricciones quedan documentadas, pero la identificación individual permanece pendiente.
+
+## 10. Propuesta de dirección sonora artesanal (no aprobada como especificación final)
+
+Para que «hecho a mano» incluya el sonido sin imitar referencias externas, se propone trabajar con:
+- transitorios suaves y orgánicos, con pequeñas variaciones controladas en lugar de efectos digitales estridentes;
+- capas de aire, agua, burbujas, membranas, fricción, vibración y resonancia mineral según el entorno;
+- música y ambientes que evolucionen con el hábitat, la escala y los eventos, sin saturar el espacio sonoro;
+- eventos sincronizados con contacto, alimentación, división celular, crecimiento, descubrimiento, locomoción y transiciones;
+- dinámica clara y mezcla que preserve legibilidad, confort y opciones de volumen;
+- síntesis procedural y grabaciones propias/licenciadas, con pruebas auditivas reales.
+
+Esta es una **propuesta de diseño**, no una decisión aprobada ni una afirmación de que los sonidos actuales ya cumplan la dirección. La prueba headless valida estructura y valores numéricos, no calidad auditiva. La aceptación requiere escucha en el juego y revisión en PC/Android.
