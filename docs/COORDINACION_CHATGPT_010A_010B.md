@@ -113,3 +113,9 @@ Solo al terminar y documentar las entregas acordadas:
 - el PO autoriza la reanudación de Claude.
 
 **Estado:** coordinación actualizada por instrucción expresa del PO. El progreso de cada subentrega debe mantenerse en sus propios PR y reportes.
+
+## 6.1. Dependencia visual 010A.1 actualizada — 2026-12-19
+
+PR #39 avanzó desde su base anterior cf394ccc hacia c0e953d0 con correcciones de menú, bordes irregulares RGBA y pruebas automatizadas. CI #50485568226 (SHA 331749a1) terminó success: importación Godot 4.7.2, test de tema y test de menú a 1280×720, ambos con Fallos: 0; separación geométrica de 11 px entre columna y pie.
+
+**Importante:** PR #46–#51 y esta rama #53 se crearon sobre versiones anteriores de la cadena 010A.1. Las mejoras visuales nuevas de PR #39 no deben darse por presentes en el código de #53 hasta reconciliar/rebasar la secuencia dependiente. No se han fusionado PR ni actualizado las ramas dependientes; la propagación queda pendiente para una operación controlada posterior. El PR #53 sigue dedicado al cierre de audio y no debe usarse como prueba de la última UI.
