@@ -57,6 +57,45 @@ func _ejecutar() -> void:
 	comprobar(primera_estrella == segunda_estrella and primera_isla == segunda_isla,
 		"la misma semilla reconstruye el mismo diseño de lámina")
 
+	var otra_semilla := Control.new()
+	otra_semilla.set_script(script_lamina)
+	otra_semilla.set("semilla", 24122027)
+	otra_semilla.size = Vector2(1280, 720)
+	root.add_child(otra_semilla)
+	await process_frame
+	comprobar(lamina.get("_islas") != otra_semilla.get("_islas"),
+		"una semilla distinta produce una geometría planetaria distinta")
+
+	var script_carga: Script = load("res://scripts/vista/carga.gd")
+	var carga := Control.new()
+	carga.set_script(script_carga)
+	var orden_a: Array = carga.call("_orden_determinista", 731)
+	var orden_b: Array = carga.call("_orden_determinista", 731)
+	var orden_c: Array = carga.call("_orden_determinista", 732)
+	comprobar(orden_a == orden_b and orden_a.size() == 4,
+		"el orden de láminas es determinista para la misma semilla")
+	comprobar(orden_a != orden_c,
+		"semillas de partida diferentes pueden presentar un orden de láminas distinto")
+	comprobar(carga.call("_semilla_lamina", 731, 0) == 731
+		and carga.call("_semilla_lamina", 731, 3) == 731 + 3 * 7919,
+		"cada lámina deriva su semilla visual de la semilla de partida")
+
+	var progreso_carga: float = carga.call(
+		"_progreso_visible", 0.63, ResourceLoader.THREAD_LOAD_IN_PROGRESS, false
+	)
+	var progreso_preparacion: float = carga.call(
+		"_progreso_visible", 1.0, ResourceLoader.THREAD_LOAD_LOADED, true
+	)
+	var progreso_listo: float = carga.call(
+		"_progreso_visible", 1.0, ResourceLoader.THREAD_LOAD_LOADED, false
+	)
+	comprobar(is_equal_approx(progreso_carga, 0.63),
+		"el progreso sigue el valor de ResourceLoader mientras carga")
+	comprobar(is_equal_approx(progreso_preparacion, 0.94),
+		"el progreso reserva el tramo final para precalentar la partida")
+	comprobar(is_equal_approx(progreso_listo, 1.0),
+		"el progreso llega al 100 % solo cuando terminan ambas tareas")
+
 	var transicion := Transicion.new()
 	root.add_child(transicion)
 	await process_frame
@@ -128,6 +167,8 @@ func _ejecutar() -> void:
 		"el progreso llega a 100 solo cuando el recurso y el precalentamiento terminan")
 
 	transicion.queue_free()
+	carga.free()
+	otra_semilla.queue_free()
 	segunda.queue_free()
 	lamina.queue_free()
 	await process_frame
