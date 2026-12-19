@@ -60,6 +60,20 @@ Reglas prácticas:
 
 Esta política amplía la rutina de `00_INICIO.md` y no autoriza a borrar, sobrescribir, fusionar PR ni cambiar la configuración del repositorio sin autorización expresa.
 
+## 5. Puerta obligatoria de entrega, prueba del PO y cierre de 010A
+
+El PO confirmó el 2026-12-19 que no aceptará 010A solo revisando PR o una afirmación de finalización. ChatGPT debe primero alcanzar y documentar preparación interna suficiente; después debe entregar un ZIP completo y verificable del juego junto con una guía paso a paso de pruebas; el PO ejecuta las pruebas y comunica incidencias; ChatGPT corrige y vuelve a empaquetar cuando corresponda. Solo tras pruebas satisfactorias y aceptación expresa del PO se puede declarar 010A cerrada.
+
+Documento normativo: [`docs/PROCESO_ACEPTACION_Y_PAQUETE_010A.md`](PROCESO_ACEPTACION_Y_PAQUETE_010A.md).
+
+Condiciones invariables:
+- No pedir al PO que depure una versión todavía incompleta ni entregar como candidata final una rama que tenga errores de compilación, CI crítica fallida, dependencias ausentes o recorrido esencial roto.
+- El ZIP debe provenir de un SHA exacto, incluir el proyecto fuente completo de Godot 4.7.2 y, cuando pueda exportarse/verificarse, build Windows del mismo SHA. Debe incluir manifiesto, licencias/atribuciones necesarias y hash SHA-256.
+- Acompañar el paquete con instrucciones concretas y resultados esperados de menú, partidas, navegación, opciones, pausa, carga, cámara, cinemáticas, controles y revisión visual/rendimiento en dispositivos disponibles.
+- Diferenciar evidencia de CI, inspección estática, ejecución real en PC y prueba física en Android. No declarar certificado un dispositivo no ensayado.
+- Resolver las incidencias del PO y repetir el paquete hasta obtener aceptación.
+- No iniciar implementación 010B hasta que el PO acepte explícitamente la revisión exacta de 010A y queden registrados SHA, ZIP y evidencia. La investigación/documentación preparatoria de 010B puede continuar separadamente, sin integración de código.
+
 ## 4. Reglas de ejecución
 
 - Cada bloque comienza desde un SHA concreto y mantiene una rama de respaldo.
