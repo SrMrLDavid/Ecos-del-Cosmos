@@ -135,7 +135,7 @@ jobs:
             sudo apt-get install -y -qq gdb
           fi
           if command -v gdb >/dev/null 2>&1; then
-            timeout 120s gdb --batch -ex "set pagination off" -ex "set confirm off" -ex "handle SIGABRT stop print nopass" -ex "handle SIGSEGV stop print nopass" -ex "run" -ex "thread apply all bt full" --args "$GODOT" --headless --audio-driver Dummy --path juego res://pruebas/escenas_prueba_audio.tscn >"$LOG" 2>&1 || true
+            timeout 120s gdb --batch -ex "set pagination off" -ex "set confirm off" -ex "handle SIGABRT stop print nopass" -ex "handle SIGSEGV stop print nopass" -ex "run" -ex "info threads" -ex "bt full" -ex "frame 1" -ex "info registers" -ex "x/24i \\$pc-64" -ex "info symbol \\$pc" -ex "thread apply all bt full" --args "$GODOT" --headless --audio-driver Dummy --path juego res://pruebas/escenas_prueba_audio.tscn >"$LOG" 2>&1 || true
             cat "$LOG"
           else
             echo "::error::No se pudo instalar GDB; no hay traza nativa disponible."
