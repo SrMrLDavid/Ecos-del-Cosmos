@@ -33,6 +33,7 @@ var cap_hecho := {}
 var rng := RandomNumberGenerator.new()
 var prox_eco := 6.0
 var columna: VBoxContainer
+var l_version: Label
 var logo_a: Label
 var logo_b: Label
 var logo_c: Label
@@ -212,7 +213,7 @@ func _crear_ui() -> void:
 	var vt := VBoxContainer.new(); tarjeta.add_child(vt)
 	var etiqueta_nuevo := TemaHud.etiqueta("UNIVERSO VIVO", 13, TemaHud.ACENTO); etiqueta_nuevo.add_theme_font_override("font", TemaHud.fuente()); vt.add_child(etiqueta_nuevo)
 	var ln := TemaHud.etiqueta(NOVEDADES.replace("\\n", "\n"), 15); ln.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; ln.custom_minimum_size = Vector2(320, 0); vt.add_child(ln)
-	var v := TemaHud.etiqueta("Ecos del Cosmos · " + Version.texto(), 13, TemaHud.TENUE); v.set_anchors_preset(Control.PRESET_BOTTOM_LEFT); v.offset_left = 16; v.offset_top = -28; v.offset_bottom = -6; ancla.add_child(v)
+	l_version = TemaHud.etiqueta("Ecos del Cosmos · " + Version.texto(), 13, TemaHud.TENUE); l_version.set_anchors_preset(Control.PRESET_BOTTOM_LEFT); l_version.offset_left = 16; l_version.offset_top = -28; l_version.offset_bottom = -6; ancla.add_child(l_version)
 	_crear_opciones(ancla); _crear_laboratorios(ancla); _crear_partidas(ancla); _crear_codigo(ancla); _crear_creditos(ancla); _crear_confirmacion(ancla)
 	l_aviso_salida = TemaHud.etiqueta("", 18, Color(1.0, 0.9, 0.5)); l_aviso_salida.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	l_aviso_salida.offset_left = -240; l_aviso_salida.offset_right = 240; l_aviso_salida.offset_top = -90; l_aviso_salida.offset_bottom = -50
