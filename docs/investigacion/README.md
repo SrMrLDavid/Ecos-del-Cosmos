@@ -51,3 +51,8 @@ No se descarta una fuente sin evaluarla. Tampoco se incorpora algo únicamente p
 La matriz inicial incluye los repositorios que compartió el PO, varios candidatos adicionales para IA de comportamiento y animación procedural y las restricciones conocidas de Godot 4.7.2 Compatibility. Es una evaluación inicial, no una auditoría línea por línea de todos los repositorios.
 
 La prioridad inmediata es completar **010A** antes de entrar en **010B**. La investigación de fuentes continúa en paralelo, pero no debe retrasar la creación de una experiencia visual y jugable coherente.
+
+
+## Ampliación del 19-12-2026
+
+- [Referencias stop-motion, recursos reutilizables y dirección sonora](REFERENCIAS_STOP_MOTION_RECURSOS_Y_DIRECCION_SONORA.md): procesos de The Midnight Walk, Harold Halibut y Papetura; fuentes CC0/MIT y licencias de audio; criterios de diseño sonoro expresados por el PO.
