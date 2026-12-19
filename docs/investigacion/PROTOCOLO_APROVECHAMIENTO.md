@@ -111,7 +111,22 @@ Antes de depender de una web o IA generativa, revisar:
 
 Una herramienta de IA es auxiliar y reemplazable; no debe ser requisito para abrir, compilar o jugar Ecos del Cosmos.
 
-## 10. Entrega documental mínima
+## 10. Clasificación obligatoria del conocimiento
+
+Cada registro, comentario de revisión y decisión de implementación debe usar una categoría explícita. No mezclar categorías ni presentar una hipótesis como hecho:
+
+- **Hecho:** dato respaldado por fuente, archivo, ejecución o evidencia identificable.
+- **Idea:** posibilidad creativa todavía sin evaluar suficientemente.
+- **Hipótesis:** explicación o relación provisional, con evidencia parcial y una forma prevista de comprobarla o refutarla.
+- **Propuesta:** solución concreta presentada para evaluación; no se implementa ni se considera aprobada por estar escrita.
+- **Decisión aprobada:** instrucción o criterio aceptado expresamente por el PO, con fecha y alcance.
+- **Implementado:** cambio presente en una rama/commit identificable; no implica que esté probado.
+- **Prueba:** ejecución concreta con entorno, SHA, procedimiento y resultado. Distinguir CI, inspección estática, ejecución real en PC y prueba física en Android.
+- **Pendiente / descartado:** tarea abierta o alternativa rechazada, con motivo cuando se conozca.
+
+Una relación entre categorías puede documentarse como: hecho → hipótesis → prueba → decisión → implementación. Una prueba fallida no se borra al corregir; se conserva el historial y se enlaza la nueva evidencia.
+
+## 11. Entrega documental mínima
 
 Una investigación termina solo cuando existe:
 1. matriz comparativa y fuentes;
@@ -121,4 +136,4 @@ Una investigación termina solo cuando existe:
 5. responsable/entrada de trabajo y criterio de aceptación;
 6. registro en GitHub y referencia desde el índice de investigación.
 
-**Estado de este protocolo:** propuesto para aprobación del PO.
+**Estado de este protocolo:** en uso operativo para orientar investigaciones y PR, pero **pendiente de aprobación formal del PO**. Su uso provisional no convierte sus criterios en una licencia o autorización para descargar, instalar, conectar o integrar herramientas/recursos; esas acciones siguen requiriendo autorización previa.
