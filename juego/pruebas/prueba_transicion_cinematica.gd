@@ -91,11 +91,15 @@ func _ejecutar() -> void:
 	# El servicio cargador entrega el contexto una sola vez, sin serializarlo.
 	var script_cargador: Script = load("res://scripts/nucleo/cargador.gd")
 	var cargador_prueba: Node = script_cargador.new()
-	cargador_prueba.set("contexto_entrada", contexto.duplicate(true))
+	cargador_prueba.call("preparar_contexto_entrada", contexto)
 	var recibido: Dictionary = cargador_prueba.call("consumir_contexto_entrada")
 	var segundo_consumo: Dictionary = cargador_prueba.call("consumir_contexto_entrada")
 	comprobar(recibido == contexto and segundo_consumo.is_empty(),
-		"el contexto de entrada se consume una sola vez")
+		"el contexto de entrada se prepara y consume una sola vez")
+	cargador_prueba.call("preparar_contexto_entrada", contexto)
+	cargador_prueba.call("preparar_contexto_entrada", {})
+	comprobar(cargador_prueba.call("consumir_contexto_entrada").is_empty(),
+		"una transición posterior sin contexto elimina el anterior")
 	comprobar(not Partida.a_diccionario().has("contexto_entrada"),
 		"el contexto visual no se escribe dentro del guardado")
 
