@@ -60,6 +60,9 @@ func _init() -> void:
 	TemaHud.aplicar_casilla(casilla)
 
 	comprobar(hud_panel != null, "TemaHud conserva fábrica de paneles")
+	var estilo_panel := hud_panel.get_theme_stylebox("panel") as StyleBoxTexture if hud_panel != null else null
+	comprobar(estilo_panel != null and is_equal_approx(estilo_panel.modulate_color.a, 1.0),
+		"panel compartido evita transparencia excesiva por defecto")
 	comprobar(hud_boton is Button, "TemaHud conserva fábrica de botones")
 	comprobar(menu_boton is Button, "TemaHud conserva botón de menú")
 	comprobar(hud_boton.focus_mode == Control.FOCUS_ALL, "botón genérico admite foco de teclado/mando")
