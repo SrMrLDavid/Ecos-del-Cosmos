@@ -565,6 +565,35 @@ func _montaje_rapido() -> void:
 	await get_tree().create_timer(0.4).timeout
 	_terminar()
 
+## Captura únicamente valores numéricos de la puesta en escena final.
+## La escena de juego consume este contexto una vez; nunca se serializa en el guardado.
+func _contexto_entrada_jugable() -> Dictionary:
+	if not is_instance_valid(camara) or not is_instance_valid(celula_cin):
+		return {}
+	var direccion := -camara.global_transform.basis.z.normalized()
+	var yaw_inicio := atan2(-direccion.x, -direccion.z)
+	var pitch_inicio := asin(clampf(direccion.y, -1.0, 1.0))
+	var distancia_cinematica := camara.global_position.distance_to(celula_cin.global_position)
+	var escala_cinematica := maxf(absf(celula_cin.scale.x), 0.01)
+	var escala_jugable := 1.5
+	# Igualar el tamaño aparente de la célula al pasar de FOV 60° a FOV 70°.
+	var distancia_inicio := maxf(distancia_cinematica, 0.1) * escala_jugable / escala_cinematica
+	var fov_inicio := camara.fov
+	var fov_final := 70.0
+	var distancia_final := distancia_inicio * tan(deg_to_rad(fov_final * 0.5)) / tan(deg_to_rad(fov_inicio * 0.5))
+	return {
+		"tipo": "protocelula",
+		"yaw": yaw_inicio,
+		"pitch": pitch_inicio,
+		"dist_cam": distancia_inicio,
+		"fov_inicio": fov_inicio,
+		"fov_final": fov_final,
+		"dist_cam_final": distancia_final,
+		"altura_inicio": 0.0,
+		"altura_final": 0.45,
+		"duracion": 1.1
+	}
+
 func _terminar() -> void:
 	if terminado: return
 	terminado = true
@@ -576,7 +605,11 @@ func _terminar() -> void:
 		_capturar_final()
 		return
 	await get_tree().create_timer(1.2).timeout
-	transicion.salto(camara, func(): Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false))
+	var contexto := _contexto_entrada_jugable()
+	# La capa global del cargador funde la escena en el pico; Transicion no vuelve a tocar esta cámara.
+	transicion.salto_escena(camara, func():
+		Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false, "partida", contexto)
+	)
 
 func _capturar() -> void:
 	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:
