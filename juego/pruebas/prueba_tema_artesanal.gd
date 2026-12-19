@@ -33,6 +33,8 @@ func _init() -> void:
 	comprobar(papel_claro != null and papel_claro.get_width() == 96 and papel_claro.get_height() == 96, "textura de papel claro RGBA8 96x96")
 	comprobar(carton != null and carton.get_width() == 96 and carton.get_height() == 96, "textura de cartón RGBA8 96x96")
 	comprobar(madera != null and madera.get_width() == 96 and madera.get_height() == 96, "textura de madera RGBA8 96x96")
+	var img_carton := carton.get_image() if carton != null else null
+	comprobar(img_carton != null and img_carton.get_pixel(0, 48).a < 0.1 and img_carton.get_pixel(48, 48).a > 0.99, "cartón conserva borde irregular y centro opaco")
 	comprobar(TemaArtesanal.textura_papel() == papel, "papel cacheado")
 	comprobar(TemaArtesanal.textura_papel_claro() == papel_claro, "papel claro cacheado")
 	comprobar(TemaArtesanal.textura_carton() == carton, "cartón cacheado")
