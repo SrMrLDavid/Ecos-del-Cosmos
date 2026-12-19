@@ -18,6 +18,42 @@ static var _cache_sem := -1
 ## La escena en juego la registra para que `guardar_ahora()` (pausa, segundo plano) recoja el estado vivo antes de escribir.
 static var recolector: Callable = Callable()
 
+# Traspaso efímero desde la cinemática de apertura a la primera escena jugable.
+# Nunca se serializa en los archivos de partida.
+static var _traspaso_inicio: Dictionary = {}
+
+## Guarda la composición final de cámara/célula para reconstruirla al entrar en la etapa jugable.
+static func registrar_traspaso_inicio(camara: Camera3D, celula: Node3D) -> bool:
+	if camara == null or celula == null or semilla <= 0:
+		return false
+	var objetivo := celula.global_position + Vector3(0.0, 0.45, 0.0)
+	var offset := camara.global_position - objetivo
+	if offset.length_squared() < 0.01:
+		return false
+	_traspaso_inicio = {
+		"version": 1,
+		"semilla": semilla,
+		"camara_base": camara.global_transform.basis.orthonormalized(),
+		"camara_offset": offset,
+		"camara_distancia": offset.length(),
+		"camara_fov": camara.fov,
+		"escala_celula": maxf(celula.scale.x, 0.01)
+	}
+	return true
+
+## Entrega el traspaso una sola vez y solo a la misma semilla que lo generó.
+static func consumir_traspaso_inicio() -> Dictionary:
+	var datos := _traspaso_inicio
+	_traspaso_inicio = {}
+	if datos.is_empty() or int(datos.get("version", 0)) != 1:
+		return {}
+	if int(datos.get("semilla", -1)) != semilla:
+		return {}
+	return datos
+
+static func limpiar_traspaso_inicio() -> void:
+	_traspaso_inicio = {}
+
 ## ¿Hay alguna ranura con una partida que se pueda continuar?
 static func hay_guardada() -> bool:
 	Partidas.preparar(); return Partidas.mas_reciente() != -1
@@ -42,6 +78,7 @@ static func nueva(ranura: int = 0) -> bool:
 	if n == -1:
 		Registro.anotar("aviso", "nueva partida bloqueada: las 3 ranuras son de un formato más nuevo y no se pisan"); return false
 	Partidas.elegir(n)
+	limpiar_traspaso_inicio()
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	semilla = rng.randi_range(1, 2000000000)
@@ -100,7 +137,9 @@ static func cargar(n: int = 0) -> bool:
 		var d: Dictionary = migrar(l["datos"])
 		if int(d.get("version", VERSION)) > VERSION or not d.has("semilla"):
 			Registro.anotar("aviso", "cargar: la ranura %d es de una versión más nueva o está incompleta" % r); continue
-		semilla = int(d["semilla"]); etapa = str(d.get("etapa", "protocelula")); completadas = d.get("completadas", [])
+		semilla = int(d["semilla"])
+		limpiar_traspaso_inicio()
+		etapa = str(d.get("etapa", "protocelula")); completadas = d.get("completadas", [])
 		pulsos = int(d.get("pulsos", 0)); mejoras = d.get("mejoras", []); adn = int(d.get("adn", 0))
 		var m: Array = d.get("macro", [0, 0, 0]); macro = Vector3(m[0], m[1], m[2]) if m.size() == 3 else Vector3.ZERO
 		segundos_jugados = float(d.get("segundos", 0.0))

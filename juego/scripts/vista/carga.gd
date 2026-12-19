@@ -24,20 +24,21 @@ var l_texto: Label
 var barra: ProgressBar
 var l_toca: Label
 var l_pct: Label
-var l_semilla: Label
 var panel_consejo: PanelContainer
 var btn_fallo: Button
 var fallo := false
+var captura := false
 var lam_a: Control
 var lam_b: Control
 var orden: Array = [0, 1, 2, 3]
-var semilla_visual := 0
 var lam_i := 0
 var t_lam := 0.0
 const CAMBIO_LAMINA := 5.5
+var cap := {}
 
 func _ready() -> void:
 	rng.randomize()
+	captura = "--captura" in OS.get_cmdline_user_args()
 	Ajustes.preparar_buses()
 	destino = Cargador.destino; tipo = Cargador.tipo_carga
 	Cargador.velo.color.a = 1.0
@@ -62,18 +63,6 @@ func _crear_ui() -> void:
 	l_titulo.set_anchors_preset(Control.PRESET_CENTER_LEFT)
 	l_titulo.offset_left = 54; l_titulo.offset_top = -48; l_titulo.offset_right = 610; l_titulo.offset_bottom = 4
 	add_child(l_titulo)
-	TemaHud.encajar_siempre(l_titulo, get_viewport(), 12.0)
-
-	l_semilla = TemaHud.etiqueta("", 12, Color(0.91, 0.79, 0.61))
-	l_semilla.add_theme_font_override("font", TemaHud.fuente())
-	l_semilla.set_anchors_preset(Control.PRESET_CENTER_LEFT)
-	l_semilla.offset_left = 56; l_semilla.offset_top = -82
-	l_semilla.offset_right = 520; l_semilla.offset_bottom = -54
-	l_semilla.visible = tipo == "partida" and Partida.semilla > 0
-	if l_semilla.visible:
-		l_semilla.text = "PLANETA VIRGEN  ·  SEMILLA %d" % Partida.semilla
-	add_child(l_semilla)
-	TemaHud.encajar_siempre(l_semilla, get_viewport(), 12.0)
 
 	l_toca = TemaHud.etiqueta("PULSA O TOCA PARA CONTINUAR", 22, Color(0.20, 0.15, 0.10))
 	l_toca.add_theme_font_override("font", TemaHud.fuente())
@@ -82,7 +71,6 @@ func _crear_ui() -> void:
 	l_toca.offset_left = -320; l_toca.offset_right = 320; l_toca.offset_top = -188; l_toca.offset_bottom = -142
 	l_toca.visible = false
 	add_child(l_toca)
-	TemaHud.encajar_siempre(l_toca, get_viewport(), 12.0)
 
 	var consejo := VBoxContainer.new()
 	consejo.add_theme_constant_override("separation", 5)
@@ -121,81 +109,29 @@ func _crear_ui() -> void:
 	barra.offset_left = -420; barra.offset_right = 420
 	barra.offset_top = -34; barra.offset_bottom = -24
 	add_child(barra)
-	_ajustar_barra_progreso()
-	get_viewport().size_changed.connect(_ajustar_barra_progreso)
 
 	l_pct = TemaHud.etiqueta("0 %", 13, Color(0.96, 0.87, 0.69))
 	l_pct.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	l_pct.offset_left = -120; l_pct.offset_top = -62; l_pct.offset_right = -24; l_pct.offset_bottom = -30
 	l_pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(l_pct)
-	TemaHud.encajar_siempre(l_pct, get_viewport(), 10.0)
-
-func _ancho_barra_progreso(ancho_viewport: float) -> float:
-	return clampf(ancho_viewport - 48.0, 160.0, 840.0)
-
-func _ajustar_barra_progreso() -> void:
-	if barra == null:
-		return
-	var ancho := _ancho_barra_progreso(get_viewport_rect().size.x)
-	barra.custom_minimum_size = Vector2(ancho, 10.0)
-	barra.offset_left = -ancho * 0.5
-	barra.offset_right = ancho * 0.5
-
-func _orden_determinista(semilla_base: int) -> Array:
-	var rng_orden := RandomNumberGenerator.new()
-	rng_orden.seed = semilla_base
-	var salida: Array = [0, 1, 2, 3]
-	for i in range(salida.size() - 1, 0, -1):
-		var j := rng_orden.randi_range(0, i)
-		var temporal: int = salida[i]
-		salida[i] = salida[j]
-		salida[j] = temporal
-	return salida
-
-func _semilla_lamina(semilla_base: int, indice: int) -> int:
-	return semilla_base + indice * 7919
-
-func _preparar_lamina_entrante(indice: int) -> void:
-	# Solo se toca la lámina que está transparente y va a aparecer.
-	lam_a.set("idx", indice)
-	lam_a.set("semilla", _semilla_lamina(semilla_visual, indice))
-	lam_a.call("_preparar_detalles")
 
 func _crear_laminas() -> void:
-	semilla_visual = Partida.semilla if tipo == "partida" and Partida.semilla > 0 else Partida.UNIVERSO
-	orden = _orden_determinista(semilla_visual)
+	orden.shuffle()
 	var L := load("res://scripts/vista/carga_lamina.gd")
-	lam_a = Control.new()
-	lam_a.set_script(L)
-	lam_a.set("idx", orden[0])
-	lam_a.set("semilla", _semilla_lamina(semilla_visual, orden[0]))
-	lam_b = Control.new()
-	lam_b.set_script(L)
-	lam_b.set("idx", orden[1])
-	lam_b.set("semilla", _semilla_lamina(semilla_visual, orden[1]))
-	lam_b.modulate.a = 0.0
-
+	lam_a = Control.new(); lam_a.set_script(L); lam_b = Control.new(); lam_b.set_script(L)
 	for l in [lam_a, lam_b]:
-		l.set_anchors_preset(Control.PRESET_FULL_RECT)
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(l)
+		l.set_anchors_preset(Control.PRESET_FULL_RECT); l.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(l)
+	lam_a.set("idx", orden[0]); lam_b.modulate.a = 0.0; lam_b.set("idx", orden[1])
 
 func _ciclar_laminas(delta: float) -> void:
 	t_lam += delta
 	lam_a.set("t", t); lam_b.set("t", t)
 	if t_lam > CAMBIO_LAMINA:
-		t_lam = 0.0
-		lam_i = (lam_i + 1) % orden.size()
-		var temporal := lam_a
-		lam_a = lam_b
-		lam_b = temporal
-
-		# lam_a es la lámina que estaba transparente: se prepara ahí la siguiente imagen.
-		_preparar_lamina_entrante(orden[lam_i])
-
-		move_child(lam_a, 0)
-		move_child(lam_b, 1)
+		t_lam = 0.0; lam_i = (lam_i + 1) % orden.size()
+		var tmp := lam_a; lam_a = lam_b; lam_b = tmp
+		lam_b.set("idx", orden[(lam_i + 1) % orden.size()])
+		move_child(lam_a, 0); move_child(lam_b, 1)
 		create_tween().tween_property(lam_a, "modulate:a", 1.0, 1.2)
 		create_tween().tween_property(lam_b, "modulate:a", 0.0, 1.2)
 
@@ -242,6 +178,9 @@ func _process(delta: float) -> void:
 		else: _entrar()
 	if listo and l_toca.visible: l_toca.modulate.a = 0.55 + 0.45 * sin(t * 4.0)
 	queue_redraw()
+	if captura:
+		if t >= 1.4 and not cap.has(1): cap[1] = true; get_viewport().get_texture().get_image().save_png("/tmp/claude-0/carga_1.png")
+		if t >= 3.0 and not cap.has(2): cap[2] = true; get_viewport().get_texture().get_image().save_png("/tmp/claude-0/carga_2.png"); get_tree().quit()
 
 func _es_entrada_para_continuar(ev: InputEvent) -> bool:
 	return (
