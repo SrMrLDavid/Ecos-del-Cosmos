@@ -66,7 +66,7 @@ func salto(camara: Camera3D, al_pico: Callable, rapido: bool = false) -> void:
 	if ocupada: return
 	ocupada = true
 	# La transición reduce las muestras en perfiles modestos para bajar el coste de GPU.
-	mat.set_shader_parameter("calidad", Ajustes.nivel())
+	_actualizar_calidad()
 	var t_sube := 0.3 if rapido else 0.75
 	var t_baja := 0.35 if rapido else 0.9
 	rect.visible = true
