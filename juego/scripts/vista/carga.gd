@@ -28,18 +28,15 @@ var l_semilla: Label
 var panel_consejo: PanelContainer
 var btn_fallo: Button
 var fallo := false
-var captura := false
 var lam_a: Control
 var lam_b: Control
 var orden: Array = [0, 1, 2, 3]
 var lam_i := 0
 var t_lam := 0.0
 const CAMBIO_LAMINA := 5.5
-var cap := {}
 
 func _ready() -> void:
 	rng.randomize()
-	captura = "--captura" in OS.get_cmdline_user_args()
 	Ajustes.preparar_buses()
 	destino = Cargador.destino; tipo = Cargador.tipo_carga
 	Cargador.velo.color.a = 1.0
@@ -231,26 +228,6 @@ func _process(delta: float) -> void:
 		else: _entrar()
 	if listo and l_toca.visible: l_toca.modulate.a = 0.55 + 0.45 * sin(t * 4.0)
 	queue_redraw()
-	if captura:
-		if t >= 1.4 and not cap.has(1):
-			cap[1] = true
-			_guardar_captura("carga_1.png")
-		if t >= 3.0 and not cap.has(2):
-			cap[2] = true
-			_guardar_captura("carga_2.png")
-			get_tree().quit()
-
-func _guardar_captura(nombre: String) -> void:
-	var carpeta := ProjectSettings.globalize_path("user://capturas")
-	var ruta := ProjectSettings.globalize_path("user://capturas/" + nombre)
-	var error := DirAccess.make_dir_recursive_absolute(carpeta)
-	if error != OK and error != ERR_ALREADY_EXISTS:
-		Registro.anotar("aviso", "captura de carga: no se pudo crear user://capturas")
-		return
-	var imagen := get_viewport().get_texture().get_image()
-	var guardado := imagen.save_png(ruta)
-	if guardado != OK:
-		Registro.anotar("aviso", "captura de carga: no se pudo guardar %s (código %d)" % [nombre, guardado])
 
 func _es_entrada_para_continuar(ev: InputEvent) -> bool:
 	return (
