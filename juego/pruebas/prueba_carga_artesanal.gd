@@ -78,6 +78,10 @@ func _ejecutar() -> void:
 	comprobar(carga_semillas.call("_semilla_lamina", 731, 0) == 731
 		and carga_semillas.call("_semilla_lamina", 731, 3) == 731 + 3 * 7919,
 		"cada lámina deriva su semilla visual de la semilla de partida")
+	comprobar(is_equal_approx(float(carga_semillas.call("_ancho_barra_progreso", 1280.0)), 840.0)
+		and is_equal_approx(float(carga_semillas.call("_ancho_barra_progreso", 800.0)), 752.0)
+		and is_equal_approx(float(carga_semillas.call("_ancho_barra_progreso", 360.0)), 312.0),
+		"la barra se ajusta al ancho disponible y conserva márgenes laterales")
 
 	var progreso_carga: float = carga_semillas.call(
 		"_progreso_visible", 0.63, ResourceLoader.THREAD_LOAD_IN_PROGRESS, false
