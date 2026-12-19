@@ -46,6 +46,20 @@ El plan PLAN_010A_010B.md define dos líneas de trabajo de ChatGPT:
 
 Los PR siguen como borradores mientras no se validen y el PO los acepte. Ningún PR se fusiona automáticamente. Los PR #35 y #36 son borradores históricos de 010A/010B y no se consideran aceptados.
 
+## 0. Política permanente de memoria y trazabilidad solicitada por el PO
+
+GitHub es la fuente de continuidad del proyecto entre conversaciones y sesiones de IA. **Todo resultado útil para Ecos del Cosmos debe quedar registrado en el repositorio**, aunque todavía sea pequeño, provisional o no se convierta en código: ideas y propuestas, hipótesis de diseño, investigaciones, fuentes y enlaces, consultas relevantes, comparaciones, alternativas, criterios, decisiones y motivos, cambios de código/escenas/recursos, pruebas y resultados, capturas, errores, limitaciones, riesgos, descartes y pendientes.
+
+Reglas prácticas:
+- Antes de cerrar una tarea, dejar un informe o actualización en la rama de trabajo y enlazarlo desde el relevo/bitácora correspondiente.
+- Distinguir expresamente hechos, hipótesis, propuestas, decisiones aprobadas y asuntos pendientes; no registrar una idea como función implementada ni una prueba como aprobada si no se ejecutó.
+- Conservar fuentes y datos suficientes para repetir o verificar una investigación, sin copiar contenido protegido innecesario.
+- Registrar conclusiones técnicas útiles en forma resumida y comprobable; no almacenar transcripciones de razonamiento privado ni pensamientos internos que no constituyan un resultado del proyecto.
+- Mantener la trazabilidad mediante ramas, respaldos y PR; nunca integrar en `main` sin autorización del PO.
+- Si una sesión termina o cambia de IA, el relevo debe indicar el estado exacto, la rama/PR, la evidencia, los riesgos y el siguiente paso.
+
+Esta política amplía la rutina de `00_INICIO.md` y no autoriza a borrar, sobrescribir, fusionar PR ni cambiar la configuración del repositorio sin autorización expresa.
+
 ## 4. Reglas de ejecución
 
 - Cada bloque comienza desde un SHA concreto y mantiene una rama de respaldo.
