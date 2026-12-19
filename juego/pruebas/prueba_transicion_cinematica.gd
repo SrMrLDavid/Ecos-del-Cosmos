@@ -149,6 +149,7 @@ func _ejecutar() -> void:
 
 	transicion.queue_free()
 	transicion_escena.queue_free()
+	cargador_prueba.free()
 	camara.queue_free()
 	camara_salida.queue_free()
 	camara_cine.queue_free()
