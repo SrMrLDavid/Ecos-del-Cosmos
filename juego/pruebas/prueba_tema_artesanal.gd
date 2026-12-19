@@ -73,5 +73,9 @@ func _init() -> void:
 	comprobar(_contraste(TemaHud.TINTA, TemaArtesanal.PAPEL_BASE) >= 4.5, "tinta sobre papel cumple contraste AA")
 	comprobar(_contraste(TemaHud.ACENTO, TemaArtesanal.CARTON_BASE) >= 3.0, "acento de foco sobre cartón es distinguible")
 
+	# Liberar los controles temporales creados por la prueba para no dejar ObjectDB/RID vivos.
+	for control in [hud_panel, hud_boton, menu_boton, deslizador, campo, casilla]:
+		if is_instance_valid(control):
+			control.free()
 	print("Fallos: ", fallos)
 	quit(1 if fallos > 0 else 0)
