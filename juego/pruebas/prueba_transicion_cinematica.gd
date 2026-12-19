@@ -66,10 +66,12 @@ func _ejecutar() -> void:
 		and is_equal_approx(float(contexto.get("fov_final", 0.0)), 70.0),
 		"el FOV inicial procede de la apertura y vuelve después al FOV de juego")
 
-	# El cargador entrega el contexto una sola vez y no lo convierte en datos de partida.
-	Cargador.contexto_entrada = contexto.duplicate(true)
-	var recibido := Cargador.consumir_contexto_entrada()
-	var segundo_consumo := Cargador.consumir_contexto_entrada()
+	# El servicio cargador entrega el contexto una sola vez, sin serializarlo.
+	var script_cargador: Script = load("res://scripts/nucleo/cargador.gd")
+	var cargador_prueba: Node = script_cargador.new()
+	cargador_prueba.set("contexto_entrada", contexto.duplicate(true))
+	var recibido: Dictionary = cargador_prueba.call("consumir_contexto_entrada")
+	var segundo_consumo: Dictionary = cargador_prueba.call("consumir_contexto_entrada")
 	comprobar(recibido == contexto and segundo_consumo.is_empty(),
 		"el contexto de entrada se consume una sola vez")
 	comprobar(not Partida.a_diccionario().has("contexto_entrada"),
