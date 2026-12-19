@@ -9,23 +9,23 @@ uniform sampler2D pantalla : hint_screen_texture, filter_linear;
 uniform float fuerza : hint_range(0.0, 1.0) = 0.0;
 uniform float destello : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 tinte : source_color = vec3(0.55, 0.75, 1.0);
-uniform int calidad = 1;
+uniform int muestras = 3;
 void fragment() {
 	vec2 uv = SCREEN_UV;
 	vec2 c = uv - vec2(0.5);
 	float d = length(c);
 	float k = fuerza * (0.25 + d * 0.9);
-	int muestras = calidad <= 0 ? 1 : (calidad == 1 ? 3 : 4);
+	int total = clamp(muestras, 1, 4);
 	vec3 col = vec3(0.0);
 	for (int i = 0; i < 4; i++) {
-		if (i >= muestras) { break; }
-		float s = muestras == 1 ? 1.0 : float(i) / float(muestras - 1);
+		if (i >= total) { break; }
+		float s = total == 1 ? 1.0 : float(i) / float(total - 1);
 		vec2 o = c * s * k;
 		col.r += texture(pantalla, uv - o * 1.00).r;
 		col.g += texture(pantalla, uv - o * 1.07).g;
 		col.b += texture(pantalla, uv - o * 1.15).b;
 	}
-	col /= float(muestras);
+	col /= float(total);
 	col *= 1.0 + fuerza * 0.6;
 	col *= 1.0 - smoothstep(0.35, 0.95, d) * fuerza * 0.7;
 	col = mix(col, tinte, destello * destello);
@@ -37,12 +37,24 @@ var rect: ColorRect
 var mat: ShaderMaterial
 var ocupada := false
 
+static func muestras_por_nivel(nivel: int) -> int:
+	if nivel <= 0:
+		return 1
+	if nivel == 1:
+		return 3
+	return 4
+
+func _actualizar_calidad() -> void:
+	if mat == null:
+		return
+	mat.set_shader_parameter("muestras", muestras_por_nivel(Ajustes.nivel()))
+
 func _ready() -> void:
 	layer = 50
 	var sh := Shader.new(); sh.code = CODIGO
 	mat = ShaderMaterial.new()
 	mat.shader = sh
-	mat.set_shader_parameter("calidad", Ajustes.nivel())
+	_actualizar_calidad()
 	rect = ColorRect.new()
 	rect.material = mat
 	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -54,7 +66,7 @@ func salto(camara: Camera3D, al_pico: Callable, rapido: bool = false) -> void:
 	if ocupada: return
 	ocupada = true
 	# La transición reduce las muestras en perfiles modestos para bajar el coste de GPU.
-	mat.set_shader_parameter("calidad", Ajustes.nivel())
+	_actualizar_calidad()
 	var t_sube := 0.3 if rapido else 0.75
 	var t_baja := 0.35 if rapido else 0.9
 	rect.visible = true
