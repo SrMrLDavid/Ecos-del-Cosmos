@@ -1,0 +1,60 @@
+extends SceneTree
+## Regresión visual estructural del menú en 1280×720.
+## No sustituye una captura ni la inspección visual del PO.
+
+var fallos := 0
+
+func comprobar(condicion: bool, mensaje: String) -> void:
+	print(("OK   " if condicion else "FALLO ") + mensaje)
+	if not condicion:
+		fallos += 1
+
+func _initialize() -> void:
+	call_deferred("_ejecutar")
+
+func _ejecutar() -> void:
+	root.size = Vector2i(1280, 720)
+	var escena := load("res://escenas/menu.tscn") as PackedScene
+	comprobar(escena != null, "la escena de menú se carga")
+	if escena == null:
+		quit(1)
+		return
+	var menu := escena.instantiate()
+	root.add_child(menu)
+	await process_frame
+	await process_frame
+
+	var columna := menu.get("columna") as Control
+	var pie := menu.get("l_version") as Control
+	comprobar(columna != null and pie != null, "menú y pie de versión disponibles")
+	if columna != null and pie != null:
+		var alto := columna.get_combined_minimum_size().y * columna.scale.y
+		var limite_inferior := columna.position.y + alto
+		var pie_superior := pie.get_global_rect().position.y
+		comprobar(limite_inferior + 4.0 <= pie_superior,
+			"la columna del menú no invade el pie a 1280×720 (%.1f / %.1f)" % [limite_inferior, pie_superior])
+
+	var hay_salir := false
+	for hijo in columna.get_children():
+		if hijo is Button and hijo.text == "Salir":
+			hay_salir = true
+	comprobar(hay_salir, "el botón Salir existe en la versión de escritorio")
+
+	var logo := menu.get("logo_b") as Label
+	var material := logo.material as ShaderMaterial if logo != null else null
+	var codigo_shader := material.shader.code if material != null and material.shader != null else ""
+	comprobar(codigo_shader.contains("0.66, 0.31, 0.20"), "el logotipo usa la paleta arcilla/terracota")
+	comprobar(not codigo_shader.contains("0.3, 0.95, 0.95"), "el logotipo no conserva el degradado turquesa neón")
+
+	menu.call("_et_criatura")
+	var criatura := menu.get("criatura") as Criatura
+	comprobar(criatura != null, "la célula decorativa del menú se crea")
+	if criatura != null:
+		comprobar(criatura.mat_cuerpo.roughness >= 0.5, "la membrana decorativa tiene acabado mate")
+		comprobar(criatura.mat_cuerpo.albedo_color.r > criatura.mat_cuerpo.albedo_color.b,
+			"la membrana decorativa usa una paleta cálida")
+
+	print("Fallos: ", fallos)
+	menu.queue_free()
+	await process_frame
+	quit(1 if fallos > 0 else 0)
