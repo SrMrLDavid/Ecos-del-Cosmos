@@ -55,6 +55,12 @@ func _ejecutar() -> void:
 			"la membrana decorativa usa una paleta cálida")
 
 	print("Fallos: ", fallos)
+	# El menú inicia música ambiental: detener y soltar el stream para que el test no deje playback activo.
+	Sonido.musica("")
+	var nodo_sonido = Sonido._nodo
+	if is_instance_valid(nodo_sonido) and is_instance_valid(nodo_sonido.mus):
+		nodo_sonido.mus.stop()
+		nodo_sonido.mus.stream = null
 	# Liberación inmediata: evita que la escena y su criatura decorativa sobrevivan al cierre del test.
 	menu.free()
 	menu = null
