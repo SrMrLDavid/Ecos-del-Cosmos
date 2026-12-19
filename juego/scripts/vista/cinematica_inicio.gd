@@ -313,9 +313,12 @@ func _crear_ui() -> void:
 func _crear_audio() -> void:
 	musica = AudioStreamPlayer.new()
 	musica.stream = load("res://audio/tema_cinematica.ogg")
-	musica.bus = &"Musica"
+	musica.bus = &"MusicaCinematica"
 	add_child(musica)
-	musica.volume_db = float(Sonido.recetas("musica").get("tema_cinematica", {}).get("db", -11.0))
+	# La ganancia va al bus dedicado, no a volume_db del reproductor.
+	var indice_bus := AudioServer.get_bus_index("MusicaCinematica")
+	if indice_bus >= 0:
+		AudioServer.set_bus_volume_db(indice_bus, float(Sonido.recetas("musica").get("tema_cinematica", {}).get("db", -11.0)))
 	if musica.stream:
 		musica.play()
 
