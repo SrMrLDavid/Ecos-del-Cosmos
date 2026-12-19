@@ -19,7 +19,7 @@ static func estilo(
 ) -> StyleBox:
 	return TemaArtesanal.panel_carton(alfa, margen)
 
-static func panel(alfa: float = 0.96) -> PanelContainer:
+static func panel(alfa: float = 1.0) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", estilo(alfa))
 	return p
@@ -234,6 +234,20 @@ static func boton_menu(
 	b.add_theme_stylebox_override("pressed", down)
 	b.add_theme_stylebox_override("disabled", off)
 	b.add_theme_stylebox_override("focus", TemaArtesanal.estilo_foco())
+
+	# Capa inferior desplazada: su borde visible aporta espesor y sombra de contacto.
+	# Se mantiene como hijo con z negativo para no alterar el layout ni interceptar el ratón.
+	var sombra := Panel.new()
+	sombra.name = "SombraMaterial"
+	sombra.position = Vector2(3, 5)
+	sombra.size = Vector2(ancho - 6.0, alto - 5.0)
+	sombra.z_index = -1
+	sombra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sombra.add_theme_stylebox_override(
+		"panel",
+		TemaArtesanal.boton_papel(1.0, Color(0.22, 0.14, 0.08, 0.94), 16)
+	)
+	b.add_child(sombra)
 
 	var sello := Panel.new()
 	sello.position = Vector2(7, 7)
