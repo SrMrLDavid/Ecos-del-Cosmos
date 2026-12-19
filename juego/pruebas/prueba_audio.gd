@@ -28,6 +28,24 @@ func _buses() -> void:
 		ok(i >= 0, "existe el bus %s" % b)
 		if i >= 0: ok(AudioServer.get_bus_send(i) == &"Master", "el bus %s envía a Master" % b)
 	ok(AudioServer.get_bus_effect_count(0) >= 1, "Master tiene limitador")
+	for nombre in Sonido.BUSES_CAPA:
+		var indice_capa := AudioServer.get_bus_index(nombre)
+		ok(indice_capa >= 0, "existe el bus de fundido %s" % nombre)
+		if indice_capa >= 0:
+			ok(AudioServer.get_bus_send(indice_capa) == StringName(Sonido.BUSES_CAPA[nombre]), "%s envía a su bus principal" % nombre)
+	var nodo_audio = Sonido._nodo
+	ok(is_instance_valid(nodo_audio), "existe el nodo persistente de audio")
+	if is_instance_valid(nodo_audio):
+		ok(nodo_audio.mus.bus == StringName(Sonido.BUS_MUSICA_CAPA), "música conserva un bus de fundido fijo")
+		for i in 2:
+			ok(nodo_audio.amb[i].bus == StringName(Sonido.BUSES_AMBIENTE_CAPAS[i]), "ambiente %d conserva su bus de fundido fijo" % i)
+		var voces_ui := 0
+		var voces_efectos := 0
+		for voz in nodo_audio.voces:
+			if voz.bus == &"Interfaz": voces_ui += 1
+			elif voz.bus == &"Efectos": voces_efectos += 1
+		ok(voces_ui == Sonido.VOCES_INTERFAZ, "banco de voces de interfaz con bus fijo")
+		ok(voces_efectos == Sonido.VOCES - Sonido.VOCES_INTERFAZ, "banco de voces de efectos con bus fijo")
 	Ajustes.maestro = 1.0; Ajustes.musica = 0.5; Ajustes.ambiente = 0.25; Ajustes.efectos = 1.0
 	Sonido.aplicar_volumen()
 	ok(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Musica")) + 6.02) < 0.05, "música 0.5 → -6.02 dB")
