@@ -100,7 +100,9 @@ func _preparar_detalles() -> void:
 		_blob.append(Vector2(cos(a) * 1.12, sin(a) * 0.92 * (1.0 + 0.045 * sin(a * 3.0 + 0.7))))
 
 func _process(_d: float) -> void:
-	queue_redraw()
+	# La lámina transparente del fundido no necesita redibujarse; se reactiva al comenzar a aparecer.
+	if modulate.a > 0.01:
+		queue_redraw()
 
 func _draw() -> void:
 	var W := size.x
