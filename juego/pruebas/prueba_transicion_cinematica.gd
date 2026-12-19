@@ -44,6 +44,8 @@ func _ejecutar() -> void:
 	Ajustes.calidad = calidad_original
 	Ajustes.cargado = cargado_original
 	transicion.call("_actualizar_calidad")
+	comprobar(int(transicion.mat.get_shader_parameter("muestras")) == Transicion.muestras_por_nivel(Ajustes.nivel()),
+		"la transición aplica el perfil efectivo actual, incluido el modo automático")
 
 	# Transición dentro de una misma escena: la cámara recupera su FOV y la capa se libera.
 	var camara := Camera3D.new()
@@ -58,6 +60,13 @@ func _ejecutar() -> void:
 	# La apertura construye un paquete numérico a partir de la cámara y de la célula visibles.
 	var script_cine: Script = load("res://scripts/vista/cinematica_inicio.gd")
 	var cine: Node3D = script_cine.new()
+	comprobar(is_equal_approx(float(cine.call("_suavizar_toma", 0.0)), 0.0)
+		and is_equal_approx(float(cine.call("_suavizar_toma", 0.5)), 0.5)
+		and is_equal_approx(float(cine.call("_suavizar_toma", 1.0)), 1.0),
+		"la curva de cámara conserva inicio, punto medio y final")
+	comprobar(float(cine.call("_suavizar_toma", 0.25)) < 0.25
+		and float(cine.call("_suavizar_toma", 0.75)) > 0.75,
+		"la cámara acelera y desacelera de forma suave en cada toma")
 	var celula_cine := Node3D.new()
 	celula_cine.position = Vector3(-0.4, 0.2, 3.0)
 	celula_cine.scale = Vector3.ONE * 0.4
