@@ -24,6 +24,7 @@ var l_texto: Label
 var barra: ProgressBar
 var l_toca: Label
 var l_pct: Label
+var l_semilla: Label
 var panel_consejo: PanelContainer
 var btn_fallo: Button
 var fallo := false
@@ -63,6 +64,16 @@ func _crear_ui() -> void:
 	l_titulo.set_anchors_preset(Control.PRESET_CENTER_LEFT)
 	l_titulo.offset_left = 54; l_titulo.offset_top = -48; l_titulo.offset_right = 610; l_titulo.offset_bottom = 4
 	add_child(l_titulo)
+
+	l_semilla = TemaHud.etiqueta("", 12, Color(0.91, 0.79, 0.61))
+	l_semilla.add_theme_font_override("font", TemaHud.fuente())
+	l_semilla.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	l_semilla.offset_left = 56; l_semilla.offset_top = -82
+	l_semilla.offset_right = 520; l_semilla.offset_bottom = -54
+	l_semilla.visible = tipo == "partida" and Partida.semilla > 0
+	if l_semilla.visible:
+		l_semilla.text = "PLANETA VIRGEN  ·  SEMILLA %d" % Partida.semilla
+	add_child(l_semilla)
 
 	l_toca = TemaHud.etiqueta("PULSA O TOCA PARA CONTINUAR", 22, Color(0.20, 0.15, 0.10))
 	l_toca.add_theme_font_override("font", TemaHud.fuente())
@@ -117,12 +128,31 @@ func _crear_ui() -> void:
 	add_child(l_pct)
 
 func _crear_laminas() -> void:
-	orden.shuffle()
+	var semilla_base := Partida.semilla if tipo == "partida" and Partida.semilla > 0 else Partida.UNIVERSO
+	var rng_orden := RandomNumberGenerator.new()
+	rng_orden.seed = semilla_base
+	orden = [0, 1, 2, 3]
+	for i in range(orden.size() - 1, 0, -1):
+		var j := rng_orden.randi_range(0, i)
+		var temporal: int = orden[i]
+		orden[i] = orden[j]
+		orden[j] = temporal
+
 	var L := load("res://scripts/vista/carga_lamina.gd")
-	lam_a = Control.new(); lam_a.set_script(L); lam_b = Control.new(); lam_b.set_script(L)
+	lam_a = Control.new()
+	lam_a.set_script(L)
+	lam_a.set("idx", orden[0])
+	lam_a.set("semilla", semilla_base + orden[0] * 7919)
+	lam_b = Control.new()
+	lam_b.set_script(L)
+	lam_b.set("idx", orden[1])
+	lam_b.set("semilla", semilla_base + orden[1] * 7919)
+	lam_b.modulate.a = 0.0
+
 	for l in [lam_a, lam_b]:
-		l.set_anchors_preset(Control.PRESET_FULL_RECT); l.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(l)
-	lam_a.set("idx", orden[0]); lam_b.modulate.a = 0.0; lam_b.set("idx", orden[1])
+		l.set_anchors_preset(Control.PRESET_FULL_RECT)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(l)
 
 func _ciclar_laminas(delta: float) -> void:
 	t_lam += delta
