@@ -66,6 +66,9 @@ func _init() -> void:
 	comprobar(menu_boton.focus_mode == Control.FOCUS_ALL, "botón principal admite foco de teclado/mando")
 	comprobar(hud_boton.get_theme_stylebox("normal") is StyleBoxTexture, "botón genérico usa papel")
 	comprobar(menu_boton.get_theme_stylebox("normal") is StyleBoxTexture, "botón principal usa papel")
+	var sombra_menu := menu_boton.get_node_or_null("SombraMaterial") as Panel
+	comprobar(sombra_menu != null, "botón principal incluye capa inferior de material")
+	comprobar(sombra_menu != null and sombra_menu.z_index < 0, "la sombra queda detrás del botón sin cambiar el orden de controles")
 	comprobar(deslizador.focus_mode == Control.FOCUS_ALL, "deslizador admite foco")
 	comprobar(deslizador.get_theme_stylebox("slider") is StyleBoxFlat, "pista del deslizador usa estilo artesanal")
 	comprobar(deslizador.get_theme_icon("grabber") is Texture2D, "deslizador usa pomo procedural")
