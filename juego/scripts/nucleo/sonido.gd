@@ -45,23 +45,25 @@ static var _atenuado := false
 # ------------------------------------------------------------------ preparación
 static func preparar_buses() -> void:
 	if not Ajustes.cargado: Ajustes.cargar()
+	# La topología se declara en default_bus_layout.tres antes de iniciar el hilo de audio.
+	# Nunca crear buses dinámicamente: Godot 4.7.2 tiene una carrera en add_bus() bajo carga.
 	for nombre in BUSES:
-		if AudioServer.get_bus_index(nombre) == -1:
-			AudioServer.add_bus(); AudioServer.set_bus_name(AudioServer.bus_count - 1, nombre)
-			AudioServer.set_bus_send(AudioServer.bus_count - 1, &"Master")
+		var indice := AudioServer.get_bus_index(nombre)
+		if indice == -1:
+			push_error("Falta el bus de audio obligatorio '%s' en default_bus_layout.tres." % nombre)
+			return
 	for nombre in BUSES_CAPA:
 		var indice := AudioServer.get_bus_index(nombre)
 		if indice == -1:
-			AudioServer.add_bus()
-			indice = AudioServer.bus_count - 1
-			AudioServer.set_bus_name(indice, nombre)
-			AudioServer.set_bus_volume_db(indice, SILENCIO_DB if nombre in [BUS_MUSICA_CAPA, "AmbienteA", "AmbienteB"] else 0.0)
-		AudioServer.set_bus_send(indice, StringName(BUSES_CAPA[nombre]))
-	if AudioServer.get_bus_effect_count(0) == 0:   # limitador en la salida: sumar capas nunca satura
-		var lim: AudioEffect
-		if ClassDB.class_exists("AudioEffectHardLimiter"): lim = ClassDB.instantiate("AudioEffectHardLimiter")
-		else: lim = ClassDB.instantiate("AudioEffectLimiter")
-		AudioServer.add_bus_effect(0, lim)
+			push_error("Falta el bus de audio obligatorio '%s' en default_bus_layout.tres." % nombre)
+			return
+		var destino := StringName(BUSES_CAPA[nombre])
+		if AudioServer.get_bus_send(indice) != destino:
+			push_error("El bus '%s' debe enviar a '%s'." % [nombre, destino])
+			return
+	if AudioServer.get_bus_effect_count(0) == 0:
+		push_error("El bus Master no tiene el limitador declarado en default_bus_layout.tres.")
+		return
 	aplicar_volumen()
 
 static func aplicar_volumen() -> void:
