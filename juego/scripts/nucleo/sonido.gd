@@ -16,6 +16,7 @@ const BUSES_VOZ := [
 ]
 const BUSES_CAPA := {
 	"MusicaCapa": "Musica",
+	"MusicaCinematica": "Musica",
 	"AmbienteA": "Ambiente",
 	"AmbienteB": "Ambiente",
 	"VozInterfaz01": "Interfaz",
