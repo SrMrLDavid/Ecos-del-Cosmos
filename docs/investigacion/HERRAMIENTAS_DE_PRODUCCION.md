@@ -18,6 +18,14 @@ Preferimos:
 
 Una aplicación gratuita no convierte automáticamente sus modelos, plugins, packs, datos de entrenamiento o resultados en recursos libres.
 
+## Autorización obligatoria antes de descargar o instalar
+
+**No descargar, clonar, instalar, ejecutar instaladores, añadir addons, conectar cuentas/servicios, aceptar términos, pagar ni subir archivos a una herramienta externa sin autorización previa y expresa del PO para esa herramienta y ese propósito.** La investigación documental puede consultar páginas públicas y describir opciones sin descargar sus paquetes.
+
+Antes de solicitar autorización, presentar una ficha breve con: nombre y URL oficial; qué problema del proyecto resolvería; versión exacta; tamaño y requisitos; sistema operativo; dependencias; licencia del programa, addons, modelos y recursos; términos comerciales/privacidad si es servicio web; qué se descargará y desde dónde; destino previsto; riesgos de seguridad y compatibilidad; alternativa sin instalación. La autorización debe identificar herramienta, versión/fuente y alcance permitido. Si cambian la versión, el origen, los términos o el tipo de descarga, volver a consultar.
+
+La autorización para descargar no equivale a permiso para integrar, publicar, redistribuir o incluir el resultado en el ZIP del juego. La adopción requiere su propia revisión de licencia, procedencia, pruebas y aceptación.
+
 ## 1. Arte 2D, pintura y preparación de imágenes
 
 | Herramienta | Uso previsto | Ventajas | Límites / comprobación pendiente |
@@ -102,7 +110,7 @@ Ninguna de estas herramientas se ha instalado o probado por este documento. Si n
 
 **010B, después:** Blockbench/Wings 3D para piezas simples; Blender solo si el otro equipo lo soporta; Godot para rigs/animación jugable; GdUnit4 y pruebas propias para regresiones. Beehave y fuentes de animación procedural se evalúan como componentes técnicos.
 
-**Principio de accesibilidad:** no exigir una herramienta pesada para cada tarea. Mantener formatos de intercambio y una ruta alternativa ligera. Ninguna herramienta se instala, paga o conecta sin autorización del PO.
+**Principio de accesibilidad:** no exigir una herramienta pesada para cada tarea. Mantener formatos de intercambio y una ruta alternativa ligera. Ninguna herramienta se descarga, clona, instala, paga, ejecuta o conecta sin autorización previa y expresa del PO, conforme a la sección «Autorización obligatoria antes de descargar o instalar».
 
 ## 9. Registro
 
