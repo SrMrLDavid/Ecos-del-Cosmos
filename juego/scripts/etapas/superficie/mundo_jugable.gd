@@ -303,7 +303,9 @@ func _recoger(b: Dictionary) -> void:
 	s_recoger.play()
 	if recogidas < N_BALIZAS:
 		var sig: Dictionary = balizas[recogidas]
-		sig["activa"] = true; (sig["nodo"] as Node3D).visible = true; (sig["snd"] as AudioStreamPlayer3D).play()
+		sig["activa"] = true
+		(sig["nodo"] as Node3D).visible = true
+		# El reproductor único s_baliza sigue la nueva baliza en _actualizar_audio_baliza().
 		_aviso("Un eco responde. (%d de %d) Hay otro más allá." % [recogidas, N_BALIZAS], 4.0)
 	else:
 		_aviso("Los tres ecos se reúnen en ti. La señal sabe que estás aquí.\n— Continuará en la Entrada 004 —", 9.0)
