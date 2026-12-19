@@ -228,12 +228,11 @@ class Nodo extends Node:
 				inicio = i
 				break
 		var elegido := indices[inicio]
-		var hay_libre := false
+		# Si no hay una voz libre, se reutiliza la más antigua del banco.
 		for k in indices.size():
 			var candidato := indices[(inicio + k) % indices.size()]
 			if not voces[candidato].playing:
 				elegido = candidato
-				hay_libre = true
 				break
 		var p := voces[elegido]
 		# Si se roba una voz, se detiene antes de cambiar el flujo o la ganancia.
