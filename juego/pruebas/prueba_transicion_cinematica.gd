@@ -33,6 +33,18 @@ func _ejecutar() -> void:
 	comprobar(shader.code.contains("total == 1 ? 1.0"),
 		"el perfil bajo conserva el desplazamiento radial con una muestra")
 
+	var calidad_original := Ajustes.calidad
+	var cargado_original := Ajustes.cargado
+	Ajustes.cargado = true
+	for par in [["baja", 1], ["media", 3], ["alta", 4]]:
+		Ajustes.calidad = str(par[0])
+		transicion.call("_actualizar_calidad")
+		comprobar(int(transicion.mat.get_shader_parameter("muestras")) == int(par[1]),
+			"el perfil %s aplica %d muestras al shader" % [par[0], par[1]])
+	Ajustes.calidad = calidad_original
+	Ajustes.cargado = cargado_original
+	transicion.call("_actualizar_calidad")
+
 	# Transición dentro de una misma escena: la cámara recupera su FOV y la capa se libera.
 	var camara := Camera3D.new()
 	root.add_child(camara)
