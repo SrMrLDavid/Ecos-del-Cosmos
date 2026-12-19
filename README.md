@@ -20,3 +20,11 @@ Este repositorio es independiente del proyecto universitario CISPPH.
 
 1. Abre `juego/project.godot` con Godot 4.7.2 y ejecuta. La cinemática empieza sola; Espacio la salta.
 2. Pruebas del generador: `godot --headless --path juego --script res://pruebas/prueba_universo.gd`.
+
+
+## Investigación, fuentes y dirección artística
+
+- [Centro de investigación y aprovechamiento de fuentes](docs/investigacion/README.md)
+- [Matriz de fuentes, licencias y oportunidades](docs/investigacion/MATRIZ_FUENTES_Y_REUSO.md)
+- [Dirección artística artesanal y experiencia](docs/DIRECCION_ARTISTICA_Y_EXPERIENCIA.md)
+- [Plan secuencial 010A → 010B](docs/PLAN_010A_010B.md)

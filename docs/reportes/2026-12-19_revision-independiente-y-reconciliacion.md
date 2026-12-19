@@ -1,0 +1,103 @@
+# Revisión independiente de Claude y reconciliación documental — 2026-12-19
+
+**Proyecto:** Ecos del Cosmos / ORIGIN 001-PROTOTYPE  
+**Rama documental:** chatgpt/investigacion-fuentes-aprovechamiento-20261218  
+**Estado:** informe de seguimiento. No cambia decisiones que requieren autorización del PO.
+
+## 1. Audio — resultado actualizado
+
+La causa del aborto 134 en la prueba automatizada fue localizada por Claude: se perdían identificadores de tareas de WorkerThreadPool al repetir la precarga de efectos. ChatGPT aplicó precarga idempotente y métodos estáticos con bind en PR #53.
+
+- Corrección: cd51d4603816aabdf598c1bbf93edfd219563dac.
+- Regresión: 1fcc65544f35a08b0209e3ff370d49ff0d2c936a.
+- CI #50480866412: success, importación, apertura/microcinemáticas, detección de entrada, funcional/UI y audio correctos; el paso GDB se omitió porque no hubo fallo.
+- El workflow exige Fallos: 0 y código de salida 0.
+- Pendiente: escucha real, Windows, PC antiguo, Moto G54 y recorrido de las tres balizas.
+
+No se considera certificado el audio perceptivo ni la compatibilidad física por el resultado headless.
+
+## 2. E008 y narrativa
+
+La propuesta E008 v3 «Escucha» (misterio del Eco, aproximadamente 45 segundos, punto medio de trabajo Claude/ChatGPT) es candidata y base de comparación, no guion aprobado ni canon. La dirección artística exige presentar varias propuestas narrativas sustancialmente distintas antes de cerrar el relato. Se conserva «Escucha» para compararla, pero no se da por aprobada. No se escribirá el guion final ni se fijarán cinemáticas sin aprobación expresa del PO.
+
+## 3. 010B y entradas oficiales
+
+010A/010B son etiquetas internas del plan de dirección artística y experiencia. No renumeran entradas oficiales. No existe equivalencia aprobada entre 010B y E011/E012.
+
+El registro histórico GENESIS del 14-10-2026 que está en archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt describe E011 como vista previa fantasma de colocación/encaje a cuadrícula y E012 como conexiones estructurales/resistencia de materiales. Es un documento histórico y no basta para establecer la numeración oficial ORIGIN vigente. La equivalencia queda pendiente de contrastar con el registro maestro ORIGIN actual. No reasignar ni renumerar.
+
+## 4. Licencia del repositorio público
+
+La raíz de main consultada el 2026-12-19 no contiene archivo LICENSE. El repositorio es público, pero la visibilidad de GitHub no concede permiso general para reutilizar o redistribuir el código. No se añadirá una licencia sin decisión expresa del PO. Hasta entonces, tratar el código propio como sin licencia concedida y revisar cada recurso externo por separado.
+
+## 5. Biblioteca privada de Spore P1/P2
+
+El inventario privado observado contiene 49.994 archivos. El repositorio privado no equivale a licencia para redistribuir contenido de Spore. Mantenerlo separado del repositorio público, del juego, de builds y de ZIP. No copiar modelos, texturas, iconos, animaciones, audio, vídeos, scripts ni recursos propietarios. Los informes pueden describir estructura, patrones y oportunidades funcionales sin adjuntar originales. Los cambios de color, recortes o conversiones no otorgan permiso.
+
+## 6. Nueve audios externos de referencia
+
+El PO indicó que existen nueve audios externos que no son de su propiedad. No se copiarán, editarán, samplearán, extraerán, convertirán, subirán al repositorio ni incluirán en juego, build, demo o ZIP. Pueden estudiarse solo como referencia conceptual sin reproducir elementos protegidos.
+
+La revisión de documentos e historial disponible no permitió recuperar los nombres, autores, URLs/ubicaciones ni propósito individual. No inventar fichas ni asumir que proceden de una misma biblioteca. La existencia y las restricciones quedan documentadas; la identificación individual sigue pendiente.
+
+## 7. Protocolo de aprovechamiento
+
+El protocolo está en uso operativo para estructurar investigaciones y PR, pero sigue pendiente de aprobación formal del PO. Se añadió la categoría «hipótesis» y la clasificación de hecho, idea, hipótesis, propuesta, decisión aprobada, implementado, prueba y pendiente/descartado. La taxonomía no convierte una hipótesis en hecho ni una propuesta en decisión.
+
+## 8. Autorización antes de descargar herramientas
+
+Se añadió a HERRAMIENTAS_DE_PRODUCCION una puerta obligatoria: no descargar, clonar, instalar, ejecutar instaladores, conectar cuentas/servicios, aceptar términos, pagar ni subir archivos a herramientas externas sin autorización previa y expresa del PO para la herramienta, versión, fuente y propósito. Autorizar una descarga no autoriza integrar ni redistribuir sus resultados.
+
+## 9. Licencias de fuentes externas
+
+Las etiquetas de licencia en la matriz son revisiones iniciales, no permisos automáticos. Antes de adoptar un componente, registrar verificador/fecha, URL directa de LICENSE/términos, versión y commit, alcance exacto (código/assets/modelos/audio/datasets/submódulos), obligaciones y evidencia del archivo concreto. Si no se puede vincular una licencia al componente específico, queda «no verificado / solo ideas».
+
+## 10. Dirección sonora artesanal
+
+Se añadió una propuesta no aprobada: sonido táctil y orgánico según material/hábitat (membranas, gel, agua, burbujas, fricción, aire, resonancia mineral), capas ambientales adaptativas, transitorios suaves, sincronía con eventos y mezcla legible. Los sonidos finales deben ser síntesis propia, grabaciones propias o recursos licenciados. La prueba headless no valida calidad auditiva.
+
+## 11. Iteración visual del menú
+
+PR #39 recibió una corrección inicial:
+- logotipo con paleta cálida ocre/arcilla y grano discreto, sin barrido turquesa neón;
+- célula decorativa más cálida y mate, sin alterar el material global de criaturas;
+- moléculas menos emisivas;
+- encabezado/columna/botones compactados según viewport para reservar espacio al pie a 1280×720.
+
+Commits de rama: 010904648c6df30c0a819079f0d9f667bdb983e2, 1829c9f7833a6741c01d981400d4012ec5d7fd5f (intento de sombra posteriormente revertido por compatibilidad), 79f9cab6eab48f21c6e3961237c6764854e33d98 y 242719d9e487cf8255bce2b3330bab7b9c83becd. La revisión visual todavía no se ha ejecutado en Godot 4.7.2 ni se ha producido una captura nueva; no declarar resuelto el solapamiento hasta comprobarlo.
+
+La cadena PR #46–#51 se apila sobre versiones anteriores de #39. Los cambios correctivos nuevos deben propagarse/reconciliarse con las ramas dependientes antes de integrar la cadena. No fusionar PR ni tocar main.
+
+## 12. Actividad observada en main
+
+GitHub registra dos commits del 2026-12-18:
+- 77345bafef8347685ba0df5ac71ddc961ae7b21f, 03:33:18 UTC, añadió un reporte documental.
+- 1f4bba70aa49ca4734e99071df4ee1b4797fa24b, 03:34:24 UTC, revirtió ese archivo.
+
+Ambos aparecen atribuidos a la cuenta del PO. La evidencia confirma publicación accidental y reversión documental; no identifica qué cliente o IA originó la acción. No se cambió la protección de ramas. La revisión de protección queda pendiente del PO/administración del repositorio.
+
+## 13. Estado de decisiones
+
+| Tema | Estado |
+|---|---|
+| Audio automatizado | Corregido en CI Linux/headless; pruebas físicas/auditivas pendientes |
+| E008 «Escucha» | Candidata; no aprobada; presentar alternativas |
+| 010B ↔ E011/E012 | Sin equivalencia aprobada; reconciliar registro ORIGIN vigente |
+| Licencia del juego | Sin licencia declarada; decisión del PO pendiente |
+| Biblioteca Spore | Separación estricta; no redistribuir ni integrar |
+| Nueve audios | Restricciones documentadas; identificación individual pendiente |
+| Protocolo de aprovechamiento | En uso, pendiente de aprobación |
+| Descargas de herramientas | Autorización previa obligatoria |
+| Menú 1280×720 | Código ajustado; validación visual pendiente |
+| Protección de main | No modificada; revisión administrativa pendiente |
+
+## 14. Límites de esta revisión
+
+Claude declaró que no leyó línea por línea los cuatro documentos de investigación ni el código de #38, #39 y #51. Su revisión visual fue una captura del menú a 1280×720 por render de software. No se ha probado Moto G54, PC real ni audio al oído. Sus informes son una segunda auditoría valiosa, pero sus observaciones deben contrastarse con los archivos y las pruebas correspondientes.
+
+
+## 15. Resultado posterior de la iteración visual 010A.1
+
+Después de redactar este informe, PR #39 añadió perímetros transparentes irregulares a las texturas RGBA8 de papel/cartón/madera y una prueba de regresión del menú a 1280×720. CI [#50485568226](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50485568226), SHA 331749a1166ce7ec8ba35e62ffc44a9478d63165, terminó **success**: importación Godot 4.7.2, test del tema y test de menú, ambos con 0 fallos. La medición da 11 px entre el final de la columna y el pie de versión. El test detiene la música que inicia el menú y la ejecución final ya no informa recursos/instancias filtradas.
+
+Este resultado es estructural y headless. No es una captura ni una evaluación visual de la calidad de material; siguen pendientes volumen/espesor/capas, inspección visual en ventana, resoluciones adicionales y pruebas en PC antiguo/Moto G54.
