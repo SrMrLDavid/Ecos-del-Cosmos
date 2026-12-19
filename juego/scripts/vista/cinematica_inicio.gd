@@ -28,6 +28,7 @@ var env: Environment
 var titulo: Label
 var camara: Camera3D
 var etiqueta: Label
+var panel_subtitulos: PanelContainer
 var boton_saltar: Button
 var panel_confirma: PanelContainer
 var panel_resumen: PanelContainer
@@ -268,20 +269,28 @@ func _crear_origen() -> void:
 
 func _crear_ui() -> void:
 	var cl := CanvasLayer.new(); cl.layer = 60; add_child(cl)
-	etiqueta = Label.new()
-	etiqueta.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	etiqueta.offset_top = -150.0; etiqueta.offset_left = -520.0; etiqueta.offset_right = 520.0; etiqueta.offset_bottom = -70.0
-	etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; etiqueta.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	etiqueta = TemaHud.etiqueta("", 25, TemaHud.TINTA)
+	etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	etiqueta.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	etiqueta.add_theme_font_size_override("font_size", 26)
-	etiqueta.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0))
-	etiqueta.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9)); etiqueta.add_theme_constant_override("shadow_offset_x", 2); etiqueta.add_theme_constant_override("shadow_offset_y", 2)
-	etiqueta.modulate.a = 0.0
-	cl.add_child(etiqueta)
-	boton_saltar = Button.new(); boton_saltar.text = "Saltar  ▶▶"
+	etiqueta.custom_minimum_size = Vector2(760, 0)
+	var contenido_subtitulos := VBoxContainer.new()
+	contenido_subtitulos.add_theme_constant_override("separation", 0)
+	contenido_subtitulos.add_child(etiqueta)
+	panel_subtitulos = TemaHud.tarjeta_de_contenido(contenido_subtitulos, "papel", 18, 0.97)
+	panel_subtitulos.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	panel_subtitulos.offset_left = -430.0; panel_subtitulos.offset_right = 430.0
+	panel_subtitulos.offset_top = -154.0; panel_subtitulos.offset_bottom = -66.0
+	panel_subtitulos.modulate.a = 0.0
+	cl.add_child(panel_subtitulos)
+	TemaHud.encajar_siempre(panel_subtitulos, cl.get_viewport(), 12.0)
+
+	boton_saltar = TemaHud.boton("Saltar  ▶▶", 19)
+	boton_saltar.custom_minimum_size = Vector2(164, 52)
 	boton_saltar.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	boton_saltar.offset_left = -190.0; boton_saltar.offset_right = -20.0; boton_saltar.offset_top = 18.0; boton_saltar.offset_bottom = 74.0
-	boton_saltar.add_theme_font_size_override("font_size", 22); boton_saltar.modulate = Color(1, 1, 1, 0.75)
+	boton_saltar.offset_left = -188.0; boton_saltar.offset_right = -20.0
+	boton_saltar.offset_top = 18.0; boton_saltar.offset_bottom = 70.0
+	boton_saltar.modulate = Color(1.0, 1.0, 1.0, 0.90)
 	boton_saltar.pressed.connect(_pedir_saltar)
 	cl.add_child(boton_saltar)
 	# Confirmación
@@ -309,22 +318,22 @@ func _crear_ui() -> void:
 	cl.add_child(etiqueta_modo)
 
 func _panel(padre: Node, texto: String) -> PanelContainer:
-	var p := PanelContainer.new()
-	TemaHud.centrar(p, 860.0)
-	var sb := StyleBoxFlat.new(); sb.bg_color = Color(0.02, 0.03, 0.07, 0.92); sb.set_corner_radius_all(14); sb.set_border_width_all(2); sb.border_color = Color(0.45, 0.65, 0.95, 0.7)
-	sb.content_margin_left = 30; sb.content_margin_right = 30; sb.content_margin_top = 24; sb.content_margin_bottom = 24
-	p.add_theme_stylebox_override("panel", sb)
-	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 22); p.add_child(v)
-	var l := Label.new(); l.text = texto; l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.add_theme_font_size_override("font_size", 24)
-	l.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0)); l.custom_minimum_size = Vector2(780, 0)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 22)
+	var l := TemaHud.etiqueta(texto, 23, TemaHud.TINTA)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size = Vector2(780, 0)
 	v.add_child(l)
+	var p := TemaHud.tarjeta_de_contenido(v, "papel", 24, 0.98)
+	TemaHud.centrar(p, 860.0)
 	padre.add_child(p)
-	TemaHud.encajar_siempre(p, padre.get_viewport())
+	TemaHud.encajar_siempre(p, padre.get_viewport(), 12.0)
 	return p
 
 func _boton(texto: String) -> Button:
-	var b := Button.new(); b.text = texto; b.custom_minimum_size = Vector2(230, 58); b.add_theme_font_size_override("font_size", 22)
+	var b := TemaHud.boton(texto, 20)
+	b.custom_minimum_size = Vector2(230, 58)
 	return b
 
 func _crear_audio() -> void:
@@ -405,10 +414,10 @@ func _animar_frases() -> void:
 		etiqueta.text = FRASES[idx][1]
 		if tween_texto: tween_texto.kill()
 		tween_texto = create_tween()
-		etiqueta.modulate.a = 0.0
-		tween_texto.tween_property(etiqueta, "modulate:a", 1.0, 0.9)
+		panel_subtitulos.modulate.a = 0.0
+		tween_texto.tween_property(panel_subtitulos, "modulate:a", 1.0, 0.9)
 		tween_texto.tween_interval(maxf(1.4, (FRASES[idx + 1][0] if idx + 1 < FRASES.size() else DURACION) - FRASES[idx][0] - 2.4))
-		tween_texto.tween_property(etiqueta, "modulate:a", 0.0, 0.9)
+		tween_texto.tween_property(panel_subtitulos, "modulate:a", 0.0, 0.9)
 
 func _animar_ondas() -> void:
 	# Frentes esféricos: radio crece a velocidad constante; la amplitud cae como 1/r (energía repartida en la esfera).
@@ -497,31 +506,35 @@ func _impacto(p: Dictionary) -> void:
 	pm.material = mat; pa.mesh = pm; pa.position = p["fin"]
 	r.add_child(pa); pa.emitting = true; particulas.append(pa)
 
+func _suavizar_toma(progreso: float) -> float:
+	var u := clampf(progreso, 0.0, 1.0)
+	return u * u * (3.0 - 2.0 * u)
+
 func _mover_camara() -> void:
 	var u: float
 	match fase:
 		0:
-			u = clampf(t / 7.0, 0.0, 1.0)
+			u = _suavizar_toma(t / 7.0)
 			camara.position = Vector3(0, 40, 380).rotated(Vector3.UP, u * 0.6).lerp(Vector3(0, 30, 160).rotated(Vector3.UP, u * 0.6), u)
 			camara.look_at(Vector3(40, 5, -60).lerp(Vector3.ZERO, 0.5))
 		1:
-			u = clampf((t - 7.0) / 6.0, 0.0, 1.0)
+			u = _suavizar_toma((t - 7.0) / 6.0)
 			camara.position = Vector3(0, 150, 260).lerp(Vector3(0, 55, 110), u).rotated(Vector3.UP, u * 0.8)
 			camara.look_at(Vector3.ZERO)
 		2:
-			u = clampf((t - 13.0) / 7.5, 0.0, 1.0)
+			u = _suavizar_toma((t - 13.0) / 7.5)
 			camara.position = Vector3(0, 70, 105).lerp(Vector3(0, 28, 62), u).rotated(Vector3.UP, u * 0.6)
 			camara.look_at(Vector3.ZERO)
 		3:
-			u = clampf((t - 20.5) / 9.5, 0.0, 1.0)
+			u = _suavizar_toma((t - 20.5) / 9.5)
 			camara.position = Vector3(0, 9, 30).lerp(Vector3(-3, 5, 15), u)
 			camara.look_at(Vector3.ZERO)
 		5:
-			u = clampf((t - 34.2) / 6.0, 0.0, 1.0)
+			u = _suavizar_toma((t - 34.2) / 6.0)
 			camara.position = Vector3(-0.2, 0.5, 6.2).lerp(Vector3(-0.35, 0.3, 4.6), u)
 			camara.look_at(Vector3(-0.4, 0.2, 3.0))
 		_:
-			u = clampf((t - 30.0) / 9.0, 0.0, 1.0)
+			u = _suavizar_toma((t - 30.0) / 9.0)
 			camara.position = Vector3(-6, 3, 17).lerp(Vector3(-3.5, 1.5, 11), u)
 			cuerpo_central.rotation.y = t * 0.12
 			camara.look_at(Vector3.ZERO)
@@ -539,7 +552,7 @@ func _cancelar_saltar() -> void:
 func _confirmar_saltar() -> void:
 	panel_confirma.visible = false
 	musica.stop()
-	etiqueta.modulate.a = 0.0
+	panel_subtitulos.modulate.a = 0.0
 	panel_resumen.visible = true
 
 func _continuar_resumen() -> void:
@@ -565,18 +578,51 @@ func _montaje_rapido() -> void:
 	await get_tree().create_timer(0.4).timeout
 	_terminar()
 
+## Captura únicamente valores numéricos de la puesta en escena final.
+## La escena de juego consume este contexto una vez; nunca se serializa en el guardado.
+func _contexto_entrada_jugable() -> Dictionary:
+	if not is_instance_valid(camara) or not is_instance_valid(celula_cin):
+		return {}
+	var direccion := -camara.global_transform.basis.z.normalized()
+	var yaw_inicio := atan2(-direccion.x, -direccion.z)
+	var pitch_inicio := asin(clampf(direccion.y, -1.0, 1.0))
+	var distancia_cinematica := camara.global_position.distance_to(celula_cin.global_position)
+	var escala_cinematica := maxf(absf(celula_cin.scale.x), 0.01)
+	var escala_jugable := 1.5
+	# Igualar el tamaño aparente de la célula al pasar de FOV 60° a FOV 70°.
+	var distancia_inicio := maxf(distancia_cinematica, 0.1) * escala_jugable / escala_cinematica
+	var fov_inicio := camara.fov
+	var fov_final := 70.0
+	var distancia_final := distancia_inicio * tan(deg_to_rad(fov_final * 0.5)) / tan(deg_to_rad(fov_inicio * 0.5))
+	return {
+		"tipo": "protocelula",
+		"yaw": yaw_inicio,
+		"pitch": pitch_inicio,
+		"dist_cam": distancia_inicio,
+		"fov_inicio": fov_inicio,
+		"fov_final": fov_final,
+		"dist_cam_final": distancia_final,
+		"altura_inicio": 0.0,
+		"altura_final": 0.45,
+		"duracion": 1.1
+	}
+
 func _terminar() -> void:
 	if terminado: return
 	terminado = true
 	if tween_texto: tween_texto.kill()
-	etiqueta.modulate.a = 0.0
+	panel_subtitulos.modulate.a = 0.0
 	boton_saltar.visible = false
 	_mostrar_fase(5)
 	if captura:
 		_capturar_final()
 		return
 	await get_tree().create_timer(1.2).timeout
-	transicion.salto(camara, func(): Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false))
+	var contexto := _contexto_entrada_jugable()
+	# La capa global del cargador funde la escena en el pico; Transicion no vuelve a tocar esta cámara.
+	transicion.salto_escena(camara, func():
+		Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false, "partida", contexto)
+	)
 
 func _capturar() -> void:
 	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:
