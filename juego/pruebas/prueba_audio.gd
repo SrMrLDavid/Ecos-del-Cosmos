@@ -18,6 +18,7 @@ func _ready() -> void:
 	_ajustes()
 	Ajustes.maestro = aj0[0]; Ajustes.musica = aj0[1]; Ajustes.ambiente = aj0[2]; Ajustes.efectos = aj0[3]
 	Sonido.aplicar_volumen(); Sonido.segundo_plano(false)
+	await _cerrar_audio_de_prueba()
 	print("Fallos: ", fallos)
 	get_tree().quit(1 if fallos > 0 else 0)
 
@@ -136,3 +137,53 @@ func _ajustes() -> void:
 	Ajustes.maestro = 1.0; Ajustes.ambiente = 1.0; Ajustes.cargar()
 	ok(absf(Ajustes.maestro - 0.4) < 0.001 and absf(Ajustes.ambiente - 0.35) < 0.001, "maestro y ambiente se guardan y se leen")
 	Ajustes.maestro = 1.0; Ajustes.ambiente = 0.8; Ajustes.guardar()
+
+
+## Cierre explícito del entorno de prueba. No se usa en el juego normal.
+func _hay_reproductores_activos() -> bool:
+	var nodo = Sonido._nodo
+	if not is_instance_valid(nodo):
+		return false
+	for reproductor in nodo.voces:
+		if is_instance_valid(reproductor) and reproductor.playing:
+			return true
+	for reproductor in nodo.amb:
+		if is_instance_valid(reproductor) and reproductor.playing:
+			return true
+	if is_instance_valid(nodo.mus) and nodo.mus.playing:
+		return true
+	return false
+
+func _cerrar_audio_de_prueba() -> void:
+	# Pide el fundido normal y da tiempo a que los reproductores terminen.
+	Sonido.ambiente("")
+	Sonido.musica("")
+	var espera := 0.0
+	while _hay_reproductores_activos() and espera < 3.0:
+		await get_tree().create_timer(0.1).timeout
+		espera += 0.1
+	ok(not _hay_reproductores_activos(), "los reproductores terminan antes de cerrar la prueba")
+
+	# La prueba termina el proceso; libera voces y referencias antes del quit.
+	var nodo = Sonido._nodo
+	if is_instance_valid(nodo):
+		for reproductor in nodo.voces:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		for reproductor in nodo.amb:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		if is_instance_valid(nodo.mus):
+			nodo.mus.stop()
+			nodo.mus.stream = null
+		nodo.queue_free()
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+	Sonido._nodo = null
+	Sonido._cache_efectos.clear()
+	Sonido._cache_amb.clear()
+	Sonido._ultimo_ms.clear()
+	ok(not Sonido.listo(), "el nodo persistente se libera al terminar la prueba")
