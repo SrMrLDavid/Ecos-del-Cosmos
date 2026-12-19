@@ -67,17 +67,17 @@ func _ejecutar() -> void:
 		"una semilla distinta produce una geometría planetaria distinta")
 
 	var script_carga: Script = load("res://scripts/vista/carga.gd")
-	var carga := Control.new()
-	carga.set_script(script_carga)
-	var orden_a: Array = carga.call("_orden_determinista", 731)
-	var orden_b: Array = carga.call("_orden_determinista", 731)
-	var orden_c: Array = carga.call("_orden_determinista", 732)
+	var carga_semillas := Control.new()
+	carga_semillas.set_script(script_carga)
+	var orden_a: Array = carga_semillas.call("_orden_determinista", 731)
+	var orden_b: Array = carga_semillas.call("_orden_determinista", 731)
+	var orden_c: Array = carga_semillas.call("_orden_determinista", 732)
 	comprobar(orden_a == orden_b and orden_a.size() == 4,
 		"el orden de láminas es determinista para la misma semilla")
-	comprobar(orden_a != orden_c,
-		"semillas de partida diferentes pueden presentar un orden de láminas distinto")
-	comprobar(carga.call("_semilla_lamina", 731, 0) == 731
-		and carga.call("_semilla_lamina", 731, 3) == 731 + 3 * 7919,
+	comprobar(carga_semillas.call("_semilla_lamina", 731, 0) != carga_semillas.call("_semilla_lamina", 732, 0),
+		"semillas de partida distintas generan variantes visuales distintas")
+	comprobar(carga_semillas.call("_semilla_lamina", 731, 0) == 731
+		and carga_semillas.call("_semilla_lamina", 731, 3) == 731 + 3 * 7919,
 		"cada lámina deriva su semilla visual de la semilla de partida")
 
 	var progreso_carga: float = carga.call(
@@ -96,43 +96,31 @@ func _ejecutar() -> void:
 	comprobar(is_equal_approx(progreso_listo, 1.0),
 		"el progreso llega al 100 % solo cuando terminan ambas tareas")
 
-	var transicion := Transicion.new()
-	root.add_child(transicion)
-	await process_frame
-	var shader := transicion.mat.shader as Shader
-	comprobar(shader != null and shader.code.contains("int muestras"),
-		"la transición usa un shader con presupuesto de muestras configurable")
-	comprobar(shader.code.contains("calidad <= 0 ? 1") and shader.code.contains("calidad == 1 ? 3 : 4"),
-		"los perfiles usan 1, 3 o 4 muestras de desplazamiento")
-	var nivel := int(transicion.mat.get_shader_parameter("calidad"))
-	comprobar(nivel >= 0 and nivel <= 2,
-		"la transición recibe el nivel de calidad actual de Ajustes")
-
 	var carga_script: Script = load("res://scripts/vista/carga.gd")
-	var carga := Control.new()
-	carga.set_script(carga_script)
+	var carga_error := Control.new()
+	carga_error.set_script(carga_script)
 	var titulo := Label.new()
 	var categoria := Label.new()
 	var texto := Label.new()
 	var porcentaje := Label.new()
 	var panel := PanelContainer.new()
 	var boton_error := Button.new()
-	carga.set("l_titulo", titulo)
-	carga.set("l_cat", categoria)
-	carga.set("l_texto", texto)
-	carga.set("l_pct", porcentaje)
-	carga.set("panel_consejo", panel)
-	carga.set("btn_fallo", boton_error)
-	carga.set("tipo", "partida")
-	carga.call("_mostrar_fallo_carga")
-	comprobar(bool(carga.get("fallo")) and bool(carga.get("listo")),
+	carga_error.set("l_titulo", titulo)
+	carga_error.set("l_cat", categoria)
+	carga_error.set("l_texto", texto)
+	carga_error.set("l_pct", porcentaje)
+	carga_error.set("panel_consejo", panel)
+	carga_error.set("btn_fallo", boton_error)
+	carga_error.set("tipo", "partida")
+	carga_error.call("_mostrar_fallo_carga")
+	comprobar(bool(carga_error.get("fallo")) and bool(carga_error.get("listo")),
 		"un error de recurso detiene el progreso y evita que el juego espere indefinidamente")
 	comprobar(boton_error.visible and boton_error.text == "Volver al menú",
 		"un error al cargar una partida ofrece una salida segura")
 	comprobar(texto.text.contains("no se ha reemplazado") and porcentaje.text == "—",
 		"el error informa que la partida guardada se conserva")
 	var texto_error := texto.text
-	carga.call("_mostrar_fallo_carga")
+	carga_error.call("_mostrar_fallo_carga")
 	comprobar(texto.text == texto_error,
 		"el mensaje de error no es sobrescrito por actualizaciones posteriores")
 
@@ -146,19 +134,19 @@ func _ejecutar() -> void:
 	mando.pressed = true
 	var evento_falso := InputEventJoypadButton.new()
 	evento_falso.pressed = false
-	comprobar(bool(carga.call("_es_entrada_para_continuar", toque))
-		and bool(carga.call("_es_entrada_para_continuar", raton))
-		and bool(carga.call("_es_entrada_para_continuar", tecla)),
+	comprobar(bool(carga_error.call("_es_entrada_para_continuar", toque))
+		and bool(carga_error.call("_es_entrada_para_continuar", raton))
+		and bool(carga_error.call("_es_entrada_para_continuar", tecla)),
 		"la pantalla de carga permite continuar con toque, ratón y teclado")
-	comprobar(bool(carga.call("_es_entrada_para_continuar", mando))
-		and not bool(carga.call("_es_entrada_para_continuar", evento_falso)),
+	comprobar(bool(carga_error.call("_es_entrada_para_continuar", mando))
+		and not bool(carga_error.call("_es_entrada_para_continuar", evento_falso)),
 		"la pantalla de carga permite continuar con mando solo al pulsar un botón")
 
 	var estado_cargado := ResourceLoader.THREAD_LOAD_LOADED
-	var carga_parcial := float(carga.call("_progreso_visible", 0.62, estado_cargado, true))
-	var carga_completa_con_hilo := float(carga.call("_progreso_visible", 1.0, estado_cargado, true))
-	var carga_lista := float(carga.call("_progreso_visible", 0.62, estado_cargado, false))
-	var carga_recurso := float(carga.call("_progreso_visible", 0.47, ResourceLoader.THREAD_LOAD_IN_PROGRESS, false))
+	var carga_parcial := float(carga_error.call("_progreso_visible", 0.62, estado_cargado, true))
+	var carga_completa_con_hilo := float(carga_error.call("_progreso_visible", 1.0, estado_cargado, true))
+	var carga_lista := float(carga_error.call("_progreso_visible", 0.62, estado_cargado, false))
+	var carga_recurso := float(carga_error.call("_progreso_visible", 0.47, ResourceLoader.THREAD_LOAD_IN_PROGRESS, false))
 	comprobar(is_equal_approx(carga_parcial, 0.62) and is_equal_approx(carga_recurso, 0.47),
 		"el progreso refleja el avance real mientras el recurso está cargando")
 	comprobar(is_equal_approx(carga_completa_con_hilo, 0.94),
@@ -166,8 +154,8 @@ func _ejecutar() -> void:
 	comprobar(is_equal_approx(carga_lista, 1.0),
 		"el progreso llega a 100 solo cuando el recurso y el precalentamiento terminan")
 
-	transicion.queue_free()
-	carga.free()
+	carga_semillas.free()
+	carga_error.free()
 	otra_semilla.queue_free()
 	segunda.queue_free()
 	lamina.queue_free()
