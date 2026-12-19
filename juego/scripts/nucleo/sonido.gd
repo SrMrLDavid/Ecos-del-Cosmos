@@ -159,6 +159,13 @@ static func a_wav(m: PackedFloat32Array, tasa: int, bucle: bool) -> AudioStreamW
 
 static func _semilla(id: String) -> int: return absi(id.hash()) % 100000 + 1
 
+## Callables estables para WorkerThreadPool: evitar lambdas de GDScript en tareas no ligadas a una escena.
+static func _tarea_efecto(resultado: Array, receta: Dictionary, semilla: int) -> void:
+	resultado[0] = Sintesis.efecto(receta, Sintesis.TASA_EFECTOS, semilla)
+
+static func _tarea_ambiente(resultado: Array, receta: Dictionary, semilla: int) -> void:
+	resultado[0] = Sintesis.ambiente(receta, Sintesis.TASA_AMBIENTE, semilla)
+
 # ------------------------------------------------------------------ nodo que mantiene el sonido vivo entre escenas
 class Nodo extends Node:
 	var voces: Array[AudioStreamPlayer] = []
@@ -175,6 +182,7 @@ class Nodo extends Node:
 	var mus_db := -9.0
 	var atenuar := false
 	var _pre_tareas: Array = []
+	var _precarga_iniciada := false
 	var _pre_res: Array = []
 	var _pre_ids: Array = []
 	var _amb_db := -2.0
@@ -209,21 +217,37 @@ class Nodo extends Node:
 		elif amb_pedido != "": var h := amb_pedido; amb_pedido = ""; pedir_ambiente(h)
 
 	func _exit_tree() -> void:      # no cerrar con hilos de síntesis a medias
-		if _tarea != -1: WorkerThreadPool.wait_for_task_completion(_tarea); _tarea = -1
+		if _tarea != -1:
+			WorkerThreadPool.wait_for_task_completion(_tarea)
+			_tarea = -1
 		for t in _pre_tareas:
-			if t != -1: WorkerThreadPool.wait_for_task_completion(t)
+			if t != -1:
+				WorkerThreadPool.wait_for_task_completion(t)
 		_pre_tareas.clear()
+		_pre_res.clear()
+		_pre_ids.clear()
 
 	func precargar_efectos() -> void:
+		# preparar() puede llamarse desde el autoload y desde pruebas/escenas.
+		# No se deben perder identificadores de tareas que todavía están en vuelo.
+		if _precarga_iniciada:
+			return
+		_precarga_iniciada = true
 		var ids: Array = Sonido.recetas("efectos").keys()
-		_pre_ids = ids; _pre_res.clear(); _pre_tareas.clear()   # cada tarea escribe en su propio contenedor: nada compartido entre hilos
+		_pre_ids = ids
+		_pre_res.clear()
+		_pre_tareas.clear()
 		for k in ids.size():
 			var id: String = ids[k]
 			var r: Dictionary = Sonido.recetas("efectos")[id]
-			var cont: Array = [null]; _pre_res.append(cont)
-			if r.has("archivo") or Sonido._cache_efectos.has(id): _pre_tareas.append(-1); continue
-			var rr := r.duplicate(true); var sem := Sonido._semilla(id)
-			_pre_tareas.append(WorkerThreadPool.add_task(func(): cont[0] = Sintesis.efecto(rr, Sintesis.TASA_EFECTOS, sem)))
+			var cont: Array = [null]
+			_pre_res.append(cont)
+			if r.has("archivo") or Sonido._cache_efectos.has(id):
+				_pre_tareas.append(-1)
+				continue
+			var rr: Dictionary = r.duplicate(true)
+			var sem: int = Sonido._semilla(id)
+			_pre_tareas.append(WorkerThreadPool.add_task(Sonido._tarea_efecto.bind(cont, rr, sem)))
 
 	func tocar(id: String, db: float, tono: float) -> bool:
 		var s: AudioStream = Sonido.generar_efecto(id)
@@ -273,10 +297,10 @@ class Nodo extends Node:
 		if Sonido._cache_amb.has(clave): _entrar_ambiente(h, Sonido._cache_amb[clave]); return
 		if _tarea != -1: return      # ya se está generando otro; al terminar se mira qué se pidió al final
 		amb_generando = clave
-		var r: Dictionary = Sonido.recetas("ambientes").get(clave, {}).duplicate(true); var sem := Sonido._semilla(clave)
+		var r: Dictionary = Sonido.recetas("ambientes").get(clave, {}).duplicate(true)
+		var sem: int = Sonido._semilla(clave)
 		_resultado = [null]
-		var res := _resultado
-		_tarea = WorkerThreadPool.add_task(func(): res[0] = Sintesis.ambiente(r, Sintesis.TASA_AMBIENTE, sem))
+		_tarea = WorkerThreadPool.add_task(Sonido._tarea_ambiente.bind(_resultado, r, sem))
 
 	func _entrar_ambiente(h: String, s: AudioStream) -> void:
 		var nuevo_idx := 1 - amb_idx
