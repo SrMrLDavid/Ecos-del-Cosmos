@@ -79,13 +79,13 @@ func _ejecutar() -> void:
 		and carga_semillas.call("_semilla_lamina", 731, 3) == 731 + 3 * 7919,
 		"cada lámina deriva su semilla visual de la semilla de partida")
 
-	var progreso_carga: float = carga_error.call(
+	var progreso_carga: float = carga_semillas.call(
 		"_progreso_visible", 0.63, ResourceLoader.THREAD_LOAD_IN_PROGRESS, false
 	)
-	var progreso_preparacion: float = carga_error.call(
+	var progreso_preparacion: float = carga_semillas.call(
 		"_progreso_visible", 1.0, ResourceLoader.THREAD_LOAD_LOADED, true
 	)
-	var progreso_listo: float = carga_error.call(
+	var progreso_listo: float = carga_semillas.call(
 		"_progreso_visible", 1.0, ResourceLoader.THREAD_LOAD_LOADED, false
 	)
 	comprobar(is_equal_approx(progreso_carga, 0.63),
