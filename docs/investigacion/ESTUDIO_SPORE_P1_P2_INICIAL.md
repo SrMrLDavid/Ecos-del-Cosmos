@@ -130,3 +130,20 @@ También se leyó un archivo de localización de biblioteca que contiene etiquet
 El repositorio de referencia es una biblioteca privada del PO, no una licencia para redistribuir activos de Spore ni una autorización para incluirlos en el juego. Este informe documenta propiedades, patrones y oportunidades funcionales; no contiene copias de las imágenes, modelos, audios ni scripts originales. La implementación final debe usar código/arte propio o recursos cuya licencia permita expresamente el uso previsto.
 
 **Fuente de consulta:** [biblioteca privada P1/P2](https://github.com/SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos). El análisis ampliado y los inventarios de trabajo están en el [PR #5 del repositorio privado](https://github.com/SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos/pull/5), que sigue como borrador y no se ha integrado en su `main` al momento de esta revisión. Este documento es la síntesis canónica disponible en el repositorio principal del juego.
+
+
+## 10. Barrera de uso y riesgo de la biblioteca privada (revisión 2026-12-19)
+
+La biblioteca privada contiene material extraído/relacionado con Spore y su inventario observado es de 49.994 archivos. Su condición de repositorio privado y el hecho de que el PO tenga acceso no demuestran que los archivos puedan redistribuirse, publicarse, transformarse o incorporarse a un juego independiente. Mantenerla privada reduce exposición, pero no convierte el contenido en material libre ni elimina por sí solo los riesgos de derechos de autor.
+
+Reglas operativas:
+- no copiar ni sincronizar la biblioteca completa o subconjuntos de assets al repositorio público Ecos-del-Cosmos;
+- no incluir modelos, texturas, iconos, animaciones, audio, vídeos, scripts o archivos propietarios en builds, demos o ZIP;
+- no considerar recoloración, recorte, conversión de formato, traducción o edición como autorización para redistribuir;
+- no subir al repositorio público capturas que revelen recursos protegidos de forma sustitutiva;
+- conservar los informes como análisis de estructura, patrones y propiedades funcionales, sin adjuntar los originales;
+- reconstruir modelos, materiales, animaciones y sonidos finales de forma independiente o usar recursos con licencias compatibles verificadas.
+
+La investigación puede registrar rutas internas para que el PO localice material en su biblioteca privada, pero no debe convertir esas rutas en dependencias del juego. Los nueve audios de referencia externos indicados por el PO tampoco se incorporan ni se adjuntan; la identificación individual está pendiente en la matriz de fuentes.
+
+**Estado:** regla de separación y no redistribución reafirmada. Cualquier duda sobre titularidad o permiso de un archivo concreto lo mantiene fuera del juego y del ZIP hasta resolverla; no se presume permiso por disponibilidad privada.
