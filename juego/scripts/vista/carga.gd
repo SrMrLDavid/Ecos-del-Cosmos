@@ -127,26 +127,32 @@ func _crear_ui() -> void:
 	l_pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(l_pct)
 
-func _crear_laminas() -> void:
-	var semilla_base := Partida.semilla if tipo == "partida" and Partida.semilla > 0 else Partida.UNIVERSO
+func _orden_determinista(semilla_base: int) -> Array:
 	var rng_orden := RandomNumberGenerator.new()
 	rng_orden.seed = semilla_base
-	orden = [0, 1, 2, 3]
-	for i in range(orden.size() - 1, 0, -1):
+	var salida: Array = [0, 1, 2, 3]
+	for i in range(salida.size() - 1, 0, -1):
 		var j := rng_orden.randi_range(0, i)
-		var temporal: int = orden[i]
-		orden[i] = orden[j]
-		orden[j] = temporal
+		var temporal: int = salida[i]
+		salida[i] = salida[j]
+		salida[j] = temporal
+	return salida
 
+func _semilla_lamina(semilla_base: int, indice: int) -> int:
+	return semilla_base + indice * 7919
+
+func _crear_laminas() -> void:
+	var semilla_base := Partida.semilla if tipo == "partida" and Partida.semilla > 0 else Partida.UNIVERSO
+	orden = _orden_determinista(semilla_base)
 	var L := load("res://scripts/vista/carga_lamina.gd")
 	lam_a = Control.new()
 	lam_a.set_script(L)
 	lam_a.set("idx", orden[0])
-	lam_a.set("semilla", semilla_base + orden[0] * 7919)
+	lam_a.set("semilla", _semilla_lamina(semilla_base, orden[0]))
 	lam_b = Control.new()
 	lam_b.set_script(L)
 	lam_b.set("idx", orden[1])
-	lam_b.set("semilla", semilla_base + orden[1] * 7919)
+	lam_b.set("semilla", _semilla_lamina(semilla_base, orden[1]))
 	lam_b.modulate.a = 0.0
 
 	for l in [lam_a, lam_b]:
