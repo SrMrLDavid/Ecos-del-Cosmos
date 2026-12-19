@@ -1,5 +1,5 @@
 extends SceneTree
-## ORIGIN 001 — 010A.4: láminas de carga y transición adaptativa.
+## ORIGIN 001 — 010A.4: láminas de carga y progreso real.
 ## Ejecutar: godot --headless --audio-driver Dummy --path juego --script res://pruebas/prueba_carga_artesanal.gd
 
 var fallos := 0
@@ -71,7 +71,6 @@ func _ejecutar() -> void:
 	carga_semillas.set_script(script_carga)
 	var orden_a: Array = carga_semillas.call("_orden_determinista", 731)
 	var orden_b: Array = carga_semillas.call("_orden_determinista", 731)
-	var orden_c: Array = carga_semillas.call("_orden_determinista", 732)
 	comprobar(orden_a == orden_b and orden_a.size() == 4,
 		"el orden de láminas es determinista para la misma semilla")
 	comprobar(carga_semillas.call("_semilla_lamina", 731, 0) != carga_semillas.call("_semilla_lamina", 732, 0),
@@ -80,13 +79,13 @@ func _ejecutar() -> void:
 		and carga_semillas.call("_semilla_lamina", 731, 3) == 731 + 3 * 7919,
 		"cada lámina deriva su semilla visual de la semilla de partida")
 
-	var progreso_carga: float = carga.call(
+	var progreso_carga: float = carga_error.call(
 		"_progreso_visible", 0.63, ResourceLoader.THREAD_LOAD_IN_PROGRESS, false
 	)
-	var progreso_preparacion: float = carga.call(
+	var progreso_preparacion: float = carga_error.call(
 		"_progreso_visible", 1.0, ResourceLoader.THREAD_LOAD_LOADED, true
 	)
-	var progreso_listo: float = carga.call(
+	var progreso_listo: float = carga_error.call(
 		"_progreso_visible", 1.0, ResourceLoader.THREAD_LOAD_LOADED, false
 	)
 	comprobar(is_equal_approx(progreso_carga, 0.63),
