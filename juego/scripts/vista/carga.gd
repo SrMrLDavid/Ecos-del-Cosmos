@@ -31,6 +31,7 @@ var fallo := false
 var lam_a: Control
 var lam_b: Control
 var orden: Array = [0, 1, 2, 3]
+var semilla_visual := 0
 var lam_i := 0
 var t_lam := 0.0
 const CAMBIO_LAMINA := 5.5
@@ -156,17 +157,17 @@ func _semilla_lamina(semilla_base: int, indice: int) -> int:
 	return semilla_base + indice * 7919
 
 func _crear_laminas() -> void:
-	var semilla_base := Partida.semilla if tipo == "partida" and Partida.semilla > 0 else Partida.UNIVERSO
-	orden = _orden_determinista(semilla_base)
+	semilla_visual = Partida.semilla if tipo == "partida" and Partida.semilla > 0 else Partida.UNIVERSO
+	orden = _orden_determinista(semilla_visual)
 	var L := load("res://scripts/vista/carga_lamina.gd")
 	lam_a = Control.new()
 	lam_a.set_script(L)
 	lam_a.set("idx", orden[0])
-	lam_a.set("semilla", _semilla_lamina(semilla_base, orden[0]))
+	lam_a.set("semilla", _semilla_lamina(semilla_visual, orden[0]))
 	lam_b = Control.new()
 	lam_b.set_script(L)
 	lam_b.set("idx", orden[1])
-	lam_b.set("semilla", _semilla_lamina(semilla_base, orden[1]))
+	lam_b.set("semilla", _semilla_lamina(semilla_visual, orden[1]))
 	lam_b.modulate.a = 0.0
 
 	for l in [lam_a, lam_b]:
@@ -178,10 +179,20 @@ func _ciclar_laminas(delta: float) -> void:
 	t_lam += delta
 	lam_a.set("t", t); lam_b.set("t", t)
 	if t_lam > CAMBIO_LAMINA:
-		t_lam = 0.0; lam_i = (lam_i + 1) % orden.size()
-		var tmp := lam_a; lam_a = lam_b; lam_b = tmp
-		lam_b.set("idx", orden[(lam_i + 1) % orden.size()])
-		move_child(lam_a, 0); move_child(lam_b, 1)
+		t_lam = 0.0
+		lam_i = (lam_i + 1) % orden.size()
+		var temporal := lam_a
+		lam_a = lam_b
+		lam_b = temporal
+
+		# lam_a es la lámina que estaba transparente: se prepara ahí la siguiente imagen.
+		var indice_nuevo: int = orden[lam_i]
+		lam_a.set("idx", indice_nuevo)
+		lam_a.set("semilla", _semilla_lamina(semilla_visual, indice_nuevo))
+		lam_a.call("_preparar_detalles")
+
+		move_child(lam_a, 0)
+		move_child(lam_b, 1)
 		create_tween().tween_property(lam_a, "modulate:a", 1.0, 1.2)
 		create_tween().tween_property(lam_b, "modulate:a", 0.0, 1.2)
 
