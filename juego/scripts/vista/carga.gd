@@ -64,6 +64,7 @@ func _crear_ui() -> void:
 	l_titulo.set_anchors_preset(Control.PRESET_CENTER_LEFT)
 	l_titulo.offset_left = 54; l_titulo.offset_top = -48; l_titulo.offset_right = 610; l_titulo.offset_bottom = 4
 	add_child(l_titulo)
+	TemaHud.encajar_siempre(l_titulo, get_viewport(), 12.0)
 
 	l_semilla = TemaHud.etiqueta("", 12, Color(0.91, 0.79, 0.61))
 	l_semilla.add_theme_font_override("font", TemaHud.fuente())
@@ -74,6 +75,7 @@ func _crear_ui() -> void:
 	if l_semilla.visible:
 		l_semilla.text = "PLANETA VIRGEN  ·  SEMILLA %d" % Partida.semilla
 	add_child(l_semilla)
+	TemaHud.encajar_siempre(l_semilla, get_viewport(), 12.0)
 
 	l_toca = TemaHud.etiqueta("PULSA O TOCA PARA CONTINUAR", 22, Color(0.20, 0.15, 0.10))
 	l_toca.add_theme_font_override("font", TemaHud.fuente())
@@ -82,6 +84,7 @@ func _crear_ui() -> void:
 	l_toca.offset_left = -320; l_toca.offset_right = 320; l_toca.offset_top = -188; l_toca.offset_bottom = -142
 	l_toca.visible = false
 	add_child(l_toca)
+	TemaHud.encajar_siempre(l_toca, get_viewport(), 12.0)
 
 	var consejo := VBoxContainer.new()
 	consejo.add_theme_constant_override("separation", 5)
@@ -120,12 +123,26 @@ func _crear_ui() -> void:
 	barra.offset_left = -420; barra.offset_right = 420
 	barra.offset_top = -34; barra.offset_bottom = -24
 	add_child(barra)
+	_ajustar_barra_progreso()
+	get_viewport().size_changed.connect(_ajustar_barra_progreso)
 
 	l_pct = TemaHud.etiqueta("0 %", 13, Color(0.96, 0.87, 0.69))
 	l_pct.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	l_pct.offset_left = -120; l_pct.offset_top = -62; l_pct.offset_right = -24; l_pct.offset_bottom = -30
 	l_pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(l_pct)
+	TemaHud.encajar_siempre(l_pct, get_viewport(), 10.0)
+
+func _ancho_barra_progreso(ancho_viewport: float) -> float:
+	return clampf(ancho_viewport - 48.0, 160.0, 840.0)
+
+func _ajustar_barra_progreso() -> void:
+	if barra == null:
+		return
+	var ancho := _ancho_barra_progreso(get_viewport_rect().size.x)
+	barra.custom_minimum_size = Vector2(ancho, 10.0)
+	barra.offset_left = -ancho * 0.5
+	barra.offset_right = ancho * 0.5
 
 func _orden_determinista(semilla_base: int) -> Array:
 	var rng_orden := RandomNumberGenerator.new()
