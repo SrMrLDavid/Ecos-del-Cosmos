@@ -78,6 +78,25 @@ func _ejecutar() -> void:
 	comprobar(carga_semillas.call("_semilla_lamina", 731, 0) == 731
 		and carga_semillas.call("_semilla_lamina", 731, 3) == 731 + 3 * 7919,
 		"cada lámina deriva su semilla visual de la semilla de partida")
+
+	var capa_saliente := Control.new()
+	capa_saliente.set_script(script_lamina)
+	capa_saliente.set("idx", 0)
+	capa_saliente.set("semilla", 731)
+	var capa_entrante := Control.new()
+	capa_entrante.set_script(script_lamina)
+	capa_entrante.set("idx", 1)
+	capa_entrante.set("semilla", 731 + 7919)
+	carga_semillas.set("semilla_visual", 731)
+	carga_semillas.set("lam_a", capa_entrante)
+	carga_semillas.set("lam_b", capa_saliente)
+	carga_semillas.call("_preparar_lamina_entrante", 2)
+	comprobar(int(capa_entrante.get("idx")) == 2
+		and int(capa_entrante.get("semilla")) == 731 + 2 * 7919,
+		"la capa transparente recibe el siguiente diorama y su semilla")
+	comprobar(int(capa_saliente.get("idx")) == 0,
+		"la capa que está saliendo conserva su imagen durante el fundido")
+
 	comprobar(is_equal_approx(float(carga_semillas.call("_ancho_barra_progreso", 1280.0)), 840.0)
 		and is_equal_approx(float(carga_semillas.call("_ancho_barra_progreso", 800.0)), 752.0)
 		and is_equal_approx(float(carga_semillas.call("_ancho_barra_progreso", 360.0)), 312.0),
