@@ -156,6 +156,12 @@ func _orden_determinista(semilla_base: int) -> Array:
 func _semilla_lamina(semilla_base: int, indice: int) -> int:
 	return semilla_base + indice * 7919
 
+func _preparar_lamina_entrante(indice: int) -> void:
+	# Solo se toca la lámina que está transparente y va a aparecer.
+	lam_a.set("idx", indice)
+	lam_a.set("semilla", _semilla_lamina(semilla_visual, indice))
+	lam_a.call("_preparar_detalles")
+
 func _crear_laminas() -> void:
 	semilla_visual = Partida.semilla if tipo == "partida" and Partida.semilla > 0 else Partida.UNIVERSO
 	orden = _orden_determinista(semilla_visual)
@@ -186,10 +192,7 @@ func _ciclar_laminas(delta: float) -> void:
 		lam_b = temporal
 
 		# lam_a es la lámina que estaba transparente: se prepara ahí la siguiente imagen.
-		var indice_nuevo: int = orden[lam_i]
-		lam_a.set("idx", indice_nuevo)
-		lam_a.set("semilla", _semilla_lamina(semilla_visual, indice_nuevo))
-		lam_a.call("_preparar_detalles")
+		_preparar_lamina_entrante(orden[lam_i])
 
 		move_child(lam_a, 0)
 		move_child(lam_b, 1)
