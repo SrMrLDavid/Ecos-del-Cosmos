@@ -108,10 +108,6 @@ static func _superficie(
 	estilo.texture_margin_top = margen_textura
 	estilo.texture_margin_bottom = margen_textura
 	estilo.modulate_color = tono
-	# Sombra baja y cálida: la placa se separa del fondo como una pieza física.
-	estilo.shadow_color = Color(0.025, 0.018, 0.012, 0.48)
-	estilo.shadow_size = 5
-	estilo.shadow_offset = Vector2(0.0, 4.0)
 	estilo.content_margin_left = margen_contenido
 	estilo.content_margin_right = margen_contenido
 	estilo.content_margin_top = margen_contenido - 3
