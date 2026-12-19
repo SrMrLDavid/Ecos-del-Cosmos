@@ -52,6 +52,10 @@ func fundir_a(alfa: float, seg: float) -> void:
 
 ## Cambia de escena. Con `con_carga` pasa por la pantalla de carga (progreso real y consejos).
 ## El contexto es efímero: solo existe para que la escena destino continúe una puesta en escena anterior.
+## Reemplaza cualquier contexto anterior. Un diccionario vacío limpia un relevo que ya no se usará.
+func preparar_contexto_entrada(contexto: Dictionary) -> void:
+	contexto_entrada = contexto.duplicate(true)
+
 func ir_a(
 	ruta: String,
 	con_carga: bool = true,
@@ -59,7 +63,7 @@ func ir_a(
 	contexto: Dictionary = {}
 ) -> void:
 	if cambiando: return
-	contexto_entrada = contexto.duplicate(true)
+	preparar_contexto_entrada(contexto)
 	cambiando = true
 	Eventos.emitir(Eventos.ESCENA_CAMBIA, {"a": ruta, "con_carga": con_carga})
 	Registro.volcar()
