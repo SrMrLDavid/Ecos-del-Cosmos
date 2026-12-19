@@ -63,11 +63,13 @@ func _ejecutar() -> void:
 	var shader := transicion.mat.shader as Shader
 	comprobar(shader != null and shader.code.contains("int muestras"),
 		"la transición usa un shader con presupuesto de muestras configurable")
-	comprobar(shader.code.contains("calidad <= 0 ? 1") and shader.code.contains("calidad == 1 ? 3 : 4"),
-		"los perfiles usan 1, 3 o 4 muestras de desplazamiento")
-	var nivel := int(transicion.mat.get_shader_parameter("calidad"))
-	comprobar(nivel >= 0 and nivel <= 2,
-		"la transición recibe el nivel de calidad actual de Ajustes")
+	comprobar(shader.code.contains("int total = clamp(muestras, 1, 4)")
+		and shader.code.contains("for (int i = 0; i < 4; i++)"),
+		"el shader limita el desplazamiento a cuatro muestras como máximo")
+	var muestras := int(transicion.mat.get_shader_parameter("muestras"))
+	comprobar(muestras == Transicion.muestras_por_nivel(Ajustes.nivel())
+		and muestras in [1, 3, 4],
+		"el material recibe el presupuesto 1/3/4 del perfil gráfico actual")
 
 	var carga_script: Script = load("res://scripts/vista/carga.gd")
 	var carga := Control.new()
