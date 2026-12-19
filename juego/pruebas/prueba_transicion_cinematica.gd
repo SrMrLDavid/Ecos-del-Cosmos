@@ -60,7 +60,8 @@ func _ejecutar() -> void:
 	var contexto: Dictionary = cine.call("_contexto_entrada_jugable")
 	comprobar(contexto.get("tipo", "") == "protocelula",
 		"la apertura identifica la escena destino como protocélula")
-	comprobar(is_equal_approx(float(contexto.get("dist_cam", 0.0)), 6.0),
+	var distancia_esperada := camara_cine.global_position.distance_to(celula_cine.global_position) * 1.5 / 0.4
+	comprobar(is_equal_approx(float(contexto.get("dist_cam", 0.0)), distancia_esperada),
 		"la distancia se escala para conservar el tamaño aparente de la criatura")
 	comprobar(is_equal_approx(float(contexto.get("fov_inicio", 0.0)), 60.0)
 		and is_equal_approx(float(contexto.get("fov_final", 0.0)), 70.0),
@@ -82,6 +83,7 @@ func _ejecutar() -> void:
 	var escena: Node3D = script_escena.new()
 	var sim := SimCelula.new("fumarola_hidrotermal", 731)
 	var camara_juego := Camera3D.new()
+	root.add_child(camara_juego)
 	escena.set("sim", sim)
 	escena.set("camara", camara_juego)
 	escena.call("_aplicar_contexto_entrada", contexto)
@@ -125,6 +127,7 @@ func _ejecutar() -> void:
 	camara.queue_free()
 	camara_salida.queue_free()
 	camara_cine.queue_free()
+	camara_juego.queue_free()
 	celula_cine.queue_free()
 	cine.free()
 	escena.free()
