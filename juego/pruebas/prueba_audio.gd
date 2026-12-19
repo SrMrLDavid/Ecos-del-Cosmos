@@ -28,6 +28,11 @@ func _buses() -> void:
 		ok(i >= 0, "existe el bus %s" % b)
 		if i >= 0: ok(AudioServer.get_bus_send(i) == &"Master", "el bus %s envía a Master" % b)
 	ok(AudioServer.get_bus_effect_count(0) >= 1, "Master tiene limitador")
+	var bus_baliza := AudioServer.get_bus_index("BalizaEspacial")
+	ok(bus_baliza >= 0, "existe el bus espacial de baliza")
+	if bus_baliza >= 0:
+		ok(AudioServer.get_bus_effect_count(bus_baliza) == 1, "baliza tiene un único panner en su bus")
+		ok(AudioServer.get_bus_effect(bus_baliza, 0) is AudioEffectPanner, "baliza usa AudioEffectPanner de bus")
 	for nombre in Sonido.BUSES_CAPA:
 		var indice_capa := AudioServer.get_bus_index(nombre)
 		ok(indice_capa >= 0, "existe el bus de fundido %s" % nombre)
