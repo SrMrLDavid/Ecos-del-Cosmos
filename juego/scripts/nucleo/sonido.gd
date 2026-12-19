@@ -10,15 +10,26 @@ extends RefCounted
 
 const BUSES := ["Musica", "Ambiente", "Efectos", "Interfaz"]
 ## Buses intermedios: sus ganancias controlan fundidos sin modificar reproductores activos.
+const BUSES_VOZ := [
+	"VozInterfaz01", "VozInterfaz02", "VozInterfaz03",
+	"VozEfectos01", "VozEfectos02", "VozEfectos03", "VozEfectos04", "VozEfectos05"
+]
 const BUSES_CAPA := {
 	"MusicaCapa": "Musica",
 	"AmbienteA": "Ambiente",
-	"AmbienteB": "Ambiente"
+	"AmbienteB": "Ambiente",
+	"VozInterfaz01": "Interfaz",
+	"VozInterfaz02": "Interfaz",
+	"VozInterfaz03": "Interfaz",
+	"VozEfectos01": "Efectos",
+	"VozEfectos02": "Efectos",
+	"VozEfectos03": "Efectos",
+	"VozEfectos04": "Efectos",
+	"VozEfectos05": "Efectos"
 }
 const BUS_MUSICA_CAPA := "MusicaCapa"
 const BUSES_AMBIENTE_CAPAS := ["AmbienteA", "AmbienteB"]
 const VOCES := 8
-const VOCES_INTERFAZ := 3
 const MIN_REPETICION_MS := 35
 const FUNDIDO_DB_S := 36.0     # velocidad de los fundidos
 const SILENCIO_DB := -60.0
@@ -44,7 +55,7 @@ static func preparar_buses() -> void:
 			AudioServer.add_bus()
 			indice = AudioServer.bus_count - 1
 			AudioServer.set_bus_name(indice, nombre)
-			AudioServer.set_bus_volume_db(indice, SILENCIO_DB)
+			AudioServer.set_bus_volume_db(indice, SILENCIO_DB if nombre in [BUS_MUSICA_CAPA, "AmbienteA", "AmbienteB"] else 0.0)
 		AudioServer.set_bus_send(indice, StringName(BUSES_CAPA[nombre]))
 	if AudioServer.get_bus_effect_count(0) == 0:   # limitador en la salida: sumar capas nunca satura
 		var lim: AudioEffect
@@ -168,8 +179,8 @@ class Nodo extends Node:
 		process_mode = Node.PROCESS_MODE_ALWAYS     # sigue sonando con el juego en pausa
 		for i in Sonido.VOCES:
 			var p := AudioStreamPlayer.new()
-			# Cada voz conserva siempre su bus. La UI dispone de 3 voces y los efectos de 5.
-			p.bus = &"Interfaz" if i < Sonido.VOCES_INTERFAZ else &"Efectos"
+			# Cada voz conserva siempre su bus de ganancia individual; el bus enruta a UI o efectos.
+			p.bus = StringName(Sonido.BUSES_VOZ[i])
 			add_child(p)
 			voces.append(p)
 		# La ganancia inicial/fundidos vive en buses dedicados, nunca en volume_db de reproductores activos.
@@ -219,8 +230,8 @@ class Nodo extends Node:
 		# Los reproductores se crean en bancos con bus fijo; nunca se reasigna el bus
 		# de una voz activa (ni al robarla). Se conserva la rotación entre voces del banco.
 		var indices: Array[int] = []
-		for i in voces.size():
-			if str(voces[i].bus) == bus_objetivo: indices.append(i)
+		for i in Sonido.BUSES_VOZ.size():
+			if str(Sonido.BUSES_CAPA[Sonido.BUSES_VOZ[i]]) == bus_objetivo: indices.append(i)
 		if indices.is_empty(): return false
 		var inicio := 0
 		for i in indices.size():
@@ -228,18 +239,21 @@ class Nodo extends Node:
 				inicio = i
 				break
 		var elegido := indices[inicio]
-		# Si no hay una voz libre, se reutiliza la más antigua del banco.
+		# Si no hay una voz libre, se reutiliza la siguiente del banco.
 		for k in indices.size():
 			var candidato := indices[(inicio + k) % indices.size()]
 			if not voces[candidato].playing:
 				elegido = candidato
 				break
 		var p := voces[elegido]
-		# Si se roba una voz, se detiene antes de cambiar el flujo o la ganancia.
 		if p.playing: p.stop()
 		p.stream = s
 		p.pitch_scale = clampf(tono, 0.25, 4.0)
-		p.volume_db = float(r.get("db", 0.0)) + db
+		# Ganancia individual desde un bus; nunca se escribe volume_db del reproductor.
+		var nombre_bus := Sonido.BUSES_VOZ[elegido]
+		var indice_bus := AudioServer.get_bus_index(nombre_bus)
+		if indice_bus >= 0:
+			AudioServer.set_bus_volume_db(indice_bus, clampf(float(r.get("db", 0.0)) + db, -80.0, 24.0))
 		siguiente = (elegido + 1) % Sonido.VOCES
 		p.play()
 		Sonido.reproducidos += 1
