@@ -18,6 +18,16 @@ var env: Environment
 var yaw := 0.0
 var pitch := -0.25
 var dist_cam := 7.0
+var altura_camara := 0.45
+var _relevo_camara_activo := false
+var _relevo_t := 0.0
+var _relevo_duracion := 1.1
+var _relevo_dist_inicio := 7.0
+var _relevo_dist_final := 7.0
+var _relevo_altura_inicio := 0.45
+var _relevo_altura_final := 0.45
+var _relevo_fov_inicio := 70.0
+var _relevo_fov_final := 70.0
 var captura := false
 var l_dieta: Label
 var hecho_cap := {}
@@ -76,6 +86,7 @@ func _ready() -> void:
 	_crear_microbios()
 	criatura = Criatura.new(); add_child(criatura); criatura.aplicar(genoma)
 	camara = Camera3D.new(); camara.far = 1200.0; camara.fov = 70.0; camara.near = 0.05; add_child(camara)
+	_aplicar_contexto_entrada(Cargador.consumir_contexto_entrada())
 	_crear_ui()
 	add_child(Pausa.new())
 	_crear_audio()
@@ -260,6 +271,42 @@ func _exit_tree() -> void:
 	Entrada.tactil_mover = Vector2.ZERO
 	Partida.recolector = Callable()
 
+func _aplicar_contexto_entrada(contexto: Dictionary) -> void:
+	if str(contexto.get("tipo", "")) != "protocelula":
+		return
+
+	yaw = float(contexto.get("yaw", yaw))
+	pitch = clampf(float(contexto.get("pitch", pitch)), -1.3, 1.3)
+	dist_cam = clampf(float(contexto.get("dist_cam", 6.0)), 4.5, 16.0)
+	altura_camara = float(contexto.get("altura_inicio", 0.0))
+	camara.fov = clampf(float(contexto.get("fov_inicio", 60.0)), 40.0, 100.0)
+
+	_relevo_dist_inicio = dist_cam
+	_relevo_dist_final = clampf(float(contexto.get("dist_cam_final", 7.0)), 4.5, 16.0)
+	_relevo_altura_inicio = altura_camara
+	_relevo_altura_final = float(contexto.get("altura_final", 0.45))
+	_relevo_fov_inicio = camara.fov
+	_relevo_fov_final = clampf(float(contexto.get("fov_final", 70.0)), 40.0, 100.0)
+	_relevo_duracion = maxf(float(contexto.get("duracion", 1.1)), 0.1)
+	_relevo_t = 0.0
+	_relevo_camara_activo = true
+
+	# Coloca la cámara directamente en la pose de entrada antes del primer cuadro visible.
+	var base := Basis.from_euler(Vector3(pitch, yaw, 0.0))
+	var objetivo := sim.pos + base.z * dist_cam + Vector3(0.0, altura_camara, 0.0)
+	camara.global_transform = Transform3D(base, objetivo)
+
+func _actualizar_relevo_camara(delta: float) -> void:
+	if not _relevo_camara_activo:
+		return
+	_relevo_t = minf(_relevo_t + delta, _relevo_duracion)
+	var u := smoothstep(0.0, 1.0, _relevo_t / _relevo_duracion)
+	dist_cam = lerpf(_relevo_dist_inicio, _relevo_dist_final, u)
+	altura_camara = lerpf(_relevo_altura_inicio, _relevo_altura_final, u)
+	camara.fov = lerpf(_relevo_fov_inicio, _relevo_fov_final, u)
+	if _relevo_t >= _relevo_duracion:
+		_relevo_camara_activo = false
+
 func _mirar(rel: Vector2) -> void:
 	yaw -= rel.x
 	pitch = clampf(pitch - rel.y, -1.3, 1.3)
@@ -267,6 +314,7 @@ func _mirar(rel: Vector2) -> void:
 # ------------------------------------------------------------------ bucle
 func _process(delta: float) -> void:
 	t += delta
+	_actualizar_relevo_camara(delta)
 	var base := Basis.from_euler(Vector3(pitch, yaw, 0.0))
 	var mov := Vector3.ZERO
 	var m2 := Entrada.mover()
@@ -333,7 +381,7 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 		mm.set_instance_transform(j, Transform3D(b, sim.molecula_visual(i)))
 	_actualizar_microbios()
 	# cámara en tercera persona con suavizado
-	var objetivo := sim.pos + base.z * dist_cam + Vector3(0, 0.45, 0)
+	var objetivo := sim.pos + base.z * dist_cam + Vector3(0, altura_camara, 0)
 	camara.global_position = camara.global_position.lerp(objetivo, clampf(delta * 6.0, 0.0, 1.0))
 	camara.global_transform.basis = base
 	if sim.estremecimiento > 0.0:
