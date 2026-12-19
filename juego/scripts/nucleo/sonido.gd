@@ -9,6 +9,28 @@ extends RefCounted
 ## Buses: Master (limitador) → Musica, Ambiente, Efectos, Interfaz. Volúmenes en Ajustes (maestro, musica, ambiente, efectos).
 
 const BUSES := ["Musica", "Ambiente", "Efectos", "Interfaz"]
+## Buses intermedios: sus ganancias controlan fundidos sin modificar reproductores activos.
+const BUSES_VOZ := [
+	"VozInterfaz01", "VozInterfaz02", "VozInterfaz03",
+	"VozEfectos01", "VozEfectos02", "VozEfectos03", "VozEfectos04", "VozEfectos05"
+]
+const BUSES_CAPA := {
+	"MusicaCapa": "Musica",
+	"MusicaCinematica": "Musica",
+	"BalizaEspacial": "Ambiente",
+	"AmbienteA": "Ambiente",
+	"AmbienteB": "Ambiente",
+	"VozInterfaz01": "Interfaz",
+	"VozInterfaz02": "Interfaz",
+	"VozInterfaz03": "Interfaz",
+	"VozEfectos01": "Efectos",
+	"VozEfectos02": "Efectos",
+	"VozEfectos03": "Efectos",
+	"VozEfectos04": "Efectos",
+	"VozEfectos05": "Efectos"
+}
+const BUS_MUSICA_CAPA := "MusicaCapa"
+const BUSES_AMBIENTE_CAPAS := ["AmbienteA", "AmbienteB"]
 const VOCES := 8
 const MIN_REPETICION_MS := 35
 const FUNDIDO_DB_S := 36.0     # velocidad de los fundidos
@@ -25,15 +47,25 @@ static var _atenuado := false
 # ------------------------------------------------------------------ preparación
 static func preparar_buses() -> void:
 	if not Ajustes.cargado: Ajustes.cargar()
+	# La topología se declara en default_bus_layout.tres antes de iniciar el hilo de audio.
+	# Nunca crear buses dinámicamente: Godot 4.7.2 tiene una carrera en add_bus() bajo carga.
 	for nombre in BUSES:
-		if AudioServer.get_bus_index(nombre) == -1:
-			AudioServer.add_bus(); AudioServer.set_bus_name(AudioServer.bus_count - 1, nombre)
-			AudioServer.set_bus_send(AudioServer.bus_count - 1, &"Master")
-	if AudioServer.get_bus_effect_count(0) == 0:   # limitador en la salida: sumar capas nunca satura
-		var lim: AudioEffect
-		if ClassDB.class_exists("AudioEffectHardLimiter"): lim = ClassDB.instantiate("AudioEffectHardLimiter")
-		else: lim = ClassDB.instantiate("AudioEffectLimiter")
-		AudioServer.add_bus_effect(0, lim)
+		var indice := AudioServer.get_bus_index(nombre)
+		if indice == -1:
+			push_error("Falta el bus de audio obligatorio '%s' en default_bus_layout.tres." % nombre)
+			return
+	for nombre in BUSES_CAPA:
+		var indice := AudioServer.get_bus_index(nombre)
+		if indice == -1:
+			push_error("Falta el bus de audio obligatorio '%s' en default_bus_layout.tres." % nombre)
+			return
+		var destino := StringName(BUSES_CAPA[nombre])
+		if AudioServer.get_bus_send(indice) != destino:
+			push_error("El bus '%s' debe enviar a '%s'." % [nombre, destino])
+			return
+	if AudioServer.get_bus_effect_count(0) == 0:
+		push_error("El bus Master no tiene el limitador declarado en default_bus_layout.tres.")
+		return
 	aplicar_volumen()
 
 static func aplicar_volumen() -> void:
@@ -127,6 +159,13 @@ static func a_wav(m: PackedFloat32Array, tasa: int, bucle: bool) -> AudioStreamW
 
 static func _semilla(id: String) -> int: return absi(id.hash()) % 100000 + 1
 
+## Callables estables para WorkerThreadPool: evitar lambdas de GDScript en tareas no ligadas a una escena.
+static func _tarea_efecto(resultado: Array, receta: Dictionary, semilla: int) -> void:
+	resultado[0] = Sintesis.efecto(receta, Sintesis.TASA_EFECTOS, semilla)
+
+static func _tarea_ambiente(resultado: Array, receta: Dictionary, semilla: int) -> void:
+	resultado[0] = Sintesis.ambiente(receta, Sintesis.TASA_AMBIENTE, semilla)
+
 # ------------------------------------------------------------------ nodo que mantiene el sonido vivo entre escenas
 class Nodo extends Node:
 	var voces: Array[AudioStreamPlayer] = []
@@ -143,6 +182,7 @@ class Nodo extends Node:
 	var mus_db := -9.0
 	var atenuar := false
 	var _pre_tareas: Array = []
+	var _precarga_iniciada := false
 	var _pre_res: Array = []
 	var _pre_ids: Array = []
 	var _amb_db := -2.0
@@ -150,10 +190,25 @@ class Nodo extends Node:
 	func _init() -> void:      # los reproductores existen desde que se crea el nodo, aunque aún no esté en el árbol
 		process_mode = Node.PROCESS_MODE_ALWAYS     # sigue sonando con el juego en pausa
 		for i in Sonido.VOCES:
-			var p := AudioStreamPlayer.new(); add_child(p); voces.append(p)
+			var p := AudioStreamPlayer.new()
+			# Cada voz conserva siempre su bus de ganancia individual; el bus enruta a UI o efectos.
+			p.bus = StringName(Sonido.BUSES_VOZ[i])
+			add_child(p)
+			voces.append(p)
+		# La ganancia inicial/fundidos vive en buses dedicados, nunca en volume_db de reproductores activos.
+		var indice_musica := AudioServer.get_bus_index(Sonido.BUS_MUSICA_CAPA)
+		if indice_musica >= 0: AudioServer.set_bus_volume_db(indice_musica, Sonido.SILENCIO_DB)
 		for i in 2:
-			var p := AudioStreamPlayer.new(); p.bus = &"Ambiente"; p.volume_db = Sonido.SILENCIO_DB; add_child(p); amb.append(p)
-		mus = AudioStreamPlayer.new(); mus.bus = &"Musica"; mus.volume_db = Sonido.SILENCIO_DB; add_child(mus)
+			var nombre_bus: String = Sonido.BUSES_AMBIENTE_CAPAS[i]
+			var indice_bus := AudioServer.get_bus_index(nombre_bus)
+			if indice_bus >= 0: AudioServer.set_bus_volume_db(indice_bus, Sonido.SILENCIO_DB)
+			var p := AudioStreamPlayer.new()
+			p.bus = StringName(nombre_bus)
+			add_child(p)
+			amb.append(p)
+		mus = AudioStreamPlayer.new()
+		mus.bus = StringName(Sonido.BUS_MUSICA_CAPA)
+		add_child(mus)
 
 	var _mus_pend: Array = []
 	func _ready() -> void:
@@ -162,34 +217,73 @@ class Nodo extends Node:
 		elif amb_pedido != "": var h := amb_pedido; amb_pedido = ""; pedir_ambiente(h)
 
 	func _exit_tree() -> void:      # no cerrar con hilos de síntesis a medias
-		if _tarea != -1: WorkerThreadPool.wait_for_task_completion(_tarea); _tarea = -1
+		if _tarea != -1:
+			WorkerThreadPool.wait_for_task_completion(_tarea)
+			_tarea = -1
 		for t in _pre_tareas:
-			if t != -1: WorkerThreadPool.wait_for_task_completion(t)
+			if t != -1:
+				WorkerThreadPool.wait_for_task_completion(t)
 		_pre_tareas.clear()
+		_pre_res.clear()
+		_pre_ids.clear()
 
 	func precargar_efectos() -> void:
+		# preparar() puede llamarse desde el autoload y desde pruebas/escenas.
+		# No se deben perder identificadores de tareas que todavía están en vuelo.
+		if _precarga_iniciada:
+			return
+		_precarga_iniciada = true
 		var ids: Array = Sonido.recetas("efectos").keys()
-		_pre_ids = ids; _pre_res.clear(); _pre_tareas.clear()   # cada tarea escribe en su propio contenedor: nada compartido entre hilos
+		_pre_ids = ids
+		_pre_res.clear()
+		_pre_tareas.clear()
 		for k in ids.size():
 			var id: String = ids[k]
 			var r: Dictionary = Sonido.recetas("efectos")[id]
-			var cont: Array = [null]; _pre_res.append(cont)
-			if r.has("archivo") or Sonido._cache_efectos.has(id): _pre_tareas.append(-1); continue
-			var rr := r.duplicate(true); var sem := Sonido._semilla(id)
-			_pre_tareas.append(WorkerThreadPool.add_task(func(): cont[0] = Sintesis.efecto(rr, Sintesis.TASA_EFECTOS, sem)))
+			var cont: Array = [null]
+			_pre_res.append(cont)
+			if r.has("archivo") or Sonido._cache_efectos.has(id):
+				_pre_tareas.append(-1)
+				continue
+			var rr: Dictionary = r.duplicate(true)
+			var sem: int = Sonido._semilla(id)
+			_pre_tareas.append(WorkerThreadPool.add_task(Sonido._tarea_efecto.bind(cont, rr, sem)))
 
 	func tocar(id: String, db: float, tono: float) -> bool:
 		var s: AudioStream = Sonido.generar_efecto(id)
 		if s == null: return false
 		var r: Dictionary = Sonido.recetas("efectos")[id]
-		var p: AudioStreamPlayer = null
-		for k in Sonido.VOCES:       # voz libre; si no hay, roba la más antigua
-			var c := voces[(siguiente + k) % Sonido.VOCES]
-			if not c.playing: p = c; break
-		if p == null: p = voces[siguiente]
-		siguiente = (siguiente + 1) % Sonido.VOCES
-		p.stream = s; p.bus = StringName(str(r.get("bus", "Efectos"))); p.pitch_scale = clampf(tono, 0.25, 4.0)
-		p.volume_db = float(r.get("db", 0.0)) + db; p.play()
+		var bus_objetivo := str(r.get("bus", "Efectos"))
+		if bus_objetivo != "Interfaz": bus_objetivo = "Efectos"
+		# Los reproductores se crean en bancos con bus fijo; nunca se reasigna el bus
+		# de una voz activa (ni al robarla). Se conserva la rotación entre voces del banco.
+		var indices: Array[int] = []
+		for i in Sonido.BUSES_VOZ.size():
+			if str(Sonido.BUSES_CAPA[Sonido.BUSES_VOZ[i]]) == bus_objetivo: indices.append(i)
+		if indices.is_empty(): return false
+		var inicio := 0
+		for i in indices.size():
+			if indices[i] >= siguiente:
+				inicio = i
+				break
+		var elegido := indices[inicio]
+		# Si no hay una voz libre, se reutiliza la siguiente del banco.
+		for k in indices.size():
+			var candidato := indices[(inicio + k) % indices.size()]
+			if not voces[candidato].playing:
+				elegido = candidato
+				break
+		var p := voces[elegido]
+		if p.playing: p.stop()
+		p.stream = s
+		p.pitch_scale = clampf(tono, 0.25, 4.0)
+		# Ganancia individual desde un bus; nunca se escribe volume_db del reproductor.
+		var nombre_bus: String = Sonido.BUSES_VOZ[elegido]
+		var indice_bus := AudioServer.get_bus_index(nombre_bus)
+		if indice_bus >= 0:
+			AudioServer.set_bus_volume_db(indice_bus, clampf(float(r.get("db", 0.0)) + db, -80.0, 24.0))
+		siguiente = (elegido + 1) % Sonido.VOCES
+		p.play()
 		Sonido.reproducidos += 1
 		return true
 
@@ -203,15 +297,21 @@ class Nodo extends Node:
 		if Sonido._cache_amb.has(clave): _entrar_ambiente(h, Sonido._cache_amb[clave]); return
 		if _tarea != -1: return      # ya se está generando otro; al terminar se mira qué se pidió al final
 		amb_generando = clave
-		var r: Dictionary = Sonido.recetas("ambientes").get(clave, {}).duplicate(true); var sem := Sonido._semilla(clave)
+		var r: Dictionary = Sonido.recetas("ambientes").get(clave, {}).duplicate(true)
+		var sem: int = Sonido._semilla(clave)
 		_resultado = [null]
-		var res := _resultado
-		_tarea = WorkerThreadPool.add_task(func(): res[0] = Sintesis.ambiente(r, Sintesis.TASA_AMBIENTE, sem))
+		_tarea = WorkerThreadPool.add_task(Sonido._tarea_ambiente.bind(_resultado, r, sem))
 
 	func _entrar_ambiente(h: String, s: AudioStream) -> void:
+		var nuevo_idx := 1 - amb_idx
+		var nuevo := amb[nuevo_idx]
+		if nuevo.playing: nuevo.stop()
+		nuevo.stream = s
+		var indice_bus := AudioServer.get_bus_index(Sonido.BUSES_AMBIENTE_CAPAS[nuevo_idx])
+		if indice_bus >= 0: AudioServer.set_bus_volume_db(indice_bus, Sonido.SILENCIO_DB)
+		amb_idx = nuevo_idx
 		amb_actual = h
-		var nuevo := amb[1 - amb_idx]; amb_idx = 1 - amb_idx
-		nuevo.stream = s; nuevo.volume_db = Sonido.SILENCIO_DB; nuevo.play()
+		nuevo.play()
 
 	func pedir_musica(id: String, db: Variant) -> void:
 		if not is_inside_tree(): _mus_pend = [id, db]; return
@@ -225,7 +325,13 @@ class Nodo extends Node:
 		var s = load(str(cat["archivo"]))
 		if s == null: return
 		if s is AudioStreamOggVorbis: s.loop = true
-		mus.stream = s; mus.volume_db = Sonido.SILENCIO_DB; mus.play(); mus_actual = id
+		# Cambiar de tema nunca reasigna stream mientras el reproductor anterior sigue activo.
+		if mus.playing: mus.stop()
+		mus.stream = s
+		var indice_musica := AudioServer.get_bus_index(Sonido.BUS_MUSICA_CAPA)
+		if indice_musica >= 0: AudioServer.set_bus_volume_db(indice_musica, Sonido.SILENCIO_DB)
+		mus.play()
+		mus_actual = id
 
 	func _process(dt: float) -> void:
 		_revisar_tareas()
@@ -233,14 +339,22 @@ class Nodo extends Node:
 		var duck := -8.0 if atenuar else 0.0
 		for i in 2:       # el ambiente activo sube; el otro baja y se detiene
 			var p := amb[i]
-			if not p.playing: continue
+			var indice_bus := AudioServer.get_bus_index(Sonido.BUSES_AMBIENTE_CAPAS[i])
+			if indice_bus < 0: continue
 			var objetivo := (_amb_db + duck) if (i == amb_idx and amb_actual != "") else Sonido.SILENCIO_DB
-			p.volume_db = move_toward(p.volume_db, objetivo, paso)
-			if p.volume_db <= Sonido.SILENCIO_DB + 0.5 and objetivo == Sonido.SILENCIO_DB: p.stop()
+			var actual_db := AudioServer.get_bus_volume_db(indice_bus)
+			var nuevo_db := move_toward(actual_db, objetivo, paso)
+			AudioServer.set_bus_volume_db(indice_bus, nuevo_db)
+			if p.playing and nuevo_db <= Sonido.SILENCIO_DB + 0.5 and objetivo == Sonido.SILENCIO_DB:
+				p.stop()
 		var obj_m := (mus_db + duck) if mus_actual != "" else Sonido.SILENCIO_DB
-		if mus.playing:
-			mus.volume_db = move_toward(mus.volume_db, obj_m, paso)
-			if mus_actual == "" and mus.volume_db <= Sonido.SILENCIO_DB + 0.5: mus.stop()
+		var indice_musica := AudioServer.get_bus_index(Sonido.BUS_MUSICA_CAPA)
+		if indice_musica >= 0:
+			var actual_musica := AudioServer.get_bus_volume_db(indice_musica)
+			var nueva_ganancia := move_toward(actual_musica, obj_m, paso)
+			AudioServer.set_bus_volume_db(indice_musica, nueva_ganancia)
+			if mus.playing and mus_actual == "" and nueva_ganancia <= Sonido.SILENCIO_DB + 0.5:
+				mus.stop()
 
 	func _revisar_tareas() -> void:
 		if _tarea != -1 and WorkerThreadPool.is_task_completed(_tarea):

@@ -43,7 +43,37 @@ El plan PLAN_010A_010B.md define dos líneas de trabajo de ChatGPT:
 | #51 | 010A.6 — integración global y entrada multiplataforma | [PR #51](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/51), borrador abierto, apilado sobre #50; `mergeable=true`. Detector global de dispositivo, mirada con stick derecho, filtrado de eventos emulados y prompts adaptativos en menú/pausa/protocélula. Refinamiento incluido: shader de transición con parámetro explícito de 1/3/4 muestras, curvas de cámara smoothstep y botón Omitir con material artesanal. CI #50434648327: importación; apertura/traspaso/microcinemática; detector 34/34; 19 pruebas funcionales/UI y `prueba_transicion_visual` 0 fallos. Audio mantiene warning 134 y hay avisos de ObjectDB/recursos/RID en pruebas antiguas. Sin validación física PC/Moto G54. |
 | #52 | Exploración paralela de 010A.5 — transición/cámara | [PR #52](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/52), borrador abierto sobre #48. **No integrar por separado**: duplicaba el traspaso con un contexto temporal de Cargador, mientras #49 ya aporta un traspaso más completo asociado a semilla/Partida; el shader adaptativo ya estaba en la rama acumulada de #51. Las mejoras útiles (muestras explícitas y smoothstep/botón artesanal) se portaron a #51. Se conserva PR/rama por trazabilidad, no forma parte de la cadena canónica. |
 
+| #53 | 010A.6.1 — cierre headless de audio y mitigación Godot 4.7.2 | [PR #53](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/53), borrador apilado sobre #51. Layout estático, buses de fundido dedicados, voces en buses fijos, retirada de AudioStreamPlayer3D de balizas y cierre explícito. Diagnóstico independiente de Claude: `Cargador` preparaba audio y la prueba repetía `Sonido.preparar()`; `_pre_tareas.clear()` podía descartar IDs de tareas WorkerThreadPool activas. Corrección en `cd51d46` (precarga idempotente y métodos estáticos con `bind()`); regresión en `1fcc655`. CI #50480866412: **success**, importación, apertura/microcinemáticas, entrada, funcional/UI y audio completados con salida 0. El aborto 134 queda resuelto en Linux/headless/Dummy para esta revisión; no implica validación auditiva ni Windows/PC antiguo/Moto G54. Recorrido de las tres balizas y escucha física siguen pendientes. Informe actualizado en `docs/reportes/2026-12-18_ORIGIN001-010A.6.1-audio-shutdown.md`. |
+
 Los PR siguen como borradores mientras no se validen y el PO los acepte. Ningún PR se fusiona automáticamente. Los PR #35 y #36 son borradores históricos de 010A/010B y no se consideran aceptados.
+
+## 0. Política permanente de memoria y trazabilidad solicitada por el PO
+
+GitHub es la fuente de continuidad del proyecto entre conversaciones y sesiones de IA. **Todo resultado útil para Ecos del Cosmos debe quedar registrado en el repositorio**, aunque todavía sea pequeño, provisional o no se convierta en código: ideas y propuestas, hipótesis de diseño, investigaciones, fuentes y enlaces, consultas relevantes, comparaciones, alternativas, criterios, decisiones y motivos, cambios de código/escenas/recursos, pruebas y resultados, capturas, errores, limitaciones, riesgos, descartes y pendientes.
+
+Reglas prácticas:
+- Antes de cerrar una tarea, dejar un informe o actualización en la rama de trabajo y enlazarlo desde el relevo/bitácora correspondiente.
+- Distinguir expresamente hechos, hipótesis, propuestas, decisiones aprobadas y asuntos pendientes; no registrar una idea como función implementada ni una prueba como aprobada si no se ejecutó.
+- Conservar fuentes y datos suficientes para repetir o verificar una investigación, sin copiar contenido protegido innecesario.
+- Registrar conclusiones técnicas útiles en forma resumida y comprobable; no almacenar transcripciones de razonamiento privado ni pensamientos internos que no constituyan un resultado del proyecto.
+- Mantener la trazabilidad mediante ramas, respaldos y PR; nunca integrar en `main` sin autorización del PO.
+- Si una sesión termina o cambia de IA, el relevo debe indicar el estado exacto, la rama/PR, la evidencia, los riesgos y el siguiente paso.
+
+Esta política amplía la rutina de `00_INICIO.md` y no autoriza a borrar, sobrescribir, fusionar PR ni cambiar la configuración del repositorio sin autorización expresa.
+
+## 5. Puerta obligatoria de entrega, prueba del PO y cierre de 010A
+
+El PO confirmó el 2026-12-19 que no aceptará 010A solo revisando PR o una afirmación de finalización. ChatGPT debe primero alcanzar y documentar preparación interna suficiente; después debe entregar un ZIP completo y verificable del juego junto con una guía paso a paso de pruebas; el PO ejecuta las pruebas y comunica incidencias; ChatGPT corrige y vuelve a empaquetar cuando corresponda. Solo tras pruebas satisfactorias y aceptación expresa del PO se puede declarar 010A cerrada.
+
+Documento normativo: [`docs/PROCESO_ACEPTACION_Y_PAQUETE_010A.md`](PROCESO_ACEPTACION_Y_PAQUETE_010A.md).
+
+Condiciones invariables:
+- No pedir al PO que depure una versión todavía incompleta ni entregar como candidata final una rama que tenga errores de compilación, CI crítica fallida, dependencias ausentes o recorrido esencial roto.
+- El ZIP debe provenir de un SHA exacto, incluir el proyecto fuente completo de Godot 4.7.2 y, cuando pueda exportarse/verificarse, build Windows del mismo SHA. Debe incluir manifiesto, licencias/atribuciones necesarias y hash SHA-256.
+- Acompañar el paquete con instrucciones concretas y resultados esperados de menú, partidas, navegación, opciones, pausa, carga, cámara, cinemáticas, controles y revisión visual/rendimiento en dispositivos disponibles.
+- Diferenciar evidencia de CI, inspección estática, ejecución real en PC y prueba física en Android. No declarar certificado un dispositivo no ensayado.
+- Resolver las incidencias del PO y repetir el paquete hasta obtener aceptación.
+- No iniciar implementación 010B hasta que el PO acepte explícitamente la revisión exacta de 010A y queden registrados SHA, ZIP y evidencia. La investigación/documentación preparatoria de 010B puede continuar separadamente, sin integración de código.
 
 ## 4. Reglas de ejecución
 
@@ -84,3 +114,9 @@ Solo al terminar y documentar las entregas acordadas:
 - el PO autoriza la reanudación de Claude.
 
 **Estado:** coordinación actualizada por instrucción expresa del PO. El progreso de cada subentrega debe mantenerse en sus propios PR y reportes.
+
+## 6.1. Dependencia visual 010A.1 actualizada — 2026-12-19
+
+PR #39 avanzó desde su base anterior cf394ccc hacia c0e953d0 con correcciones de menú, bordes irregulares RGBA y pruebas automatizadas. CI #50485568226 (SHA 331749a1) terminó success: importación Godot 4.7.2, test de tema y test de menú a 1280×720, ambos con Fallos: 0; separación geométrica de 11 px entre columna y pie.
+
+**Importante:** PR #46–#51 y esta rama #53 se crearon sobre versiones anteriores de la cadena 010A.1. Las mejoras visuales nuevas de PR #39 no deben darse por presentes en el código de #53 hasta reconciliar/rebasar la secuencia dependiente. No se han fusionado PR ni actualizado las ramas dependientes; la propagación queda pendiente para una operación controlada posterior. El PR #53 sigue dedicado al cierre de audio y no debe usarse como prueba de la última UI.
