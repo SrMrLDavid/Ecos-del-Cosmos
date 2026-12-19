@@ -250,7 +250,7 @@ class Nodo extends Node:
 		p.stream = s
 		p.pitch_scale = clampf(tono, 0.25, 4.0)
 		# Ganancia individual desde un bus; nunca se escribe volume_db del reproductor.
-		var nombre_bus := Sonido.BUSES_VOZ[elegido]
+		var nombre_bus: String = Sonido.BUSES_VOZ[elegido]
 		var indice_bus := AudioServer.get_bus_index(nombre_bus)
 		if indice_bus >= 0:
 			AudioServer.set_bus_volume_db(indice_bus, clampf(float(r.get("db", 0.0)) + db, -80.0, 24.0))
