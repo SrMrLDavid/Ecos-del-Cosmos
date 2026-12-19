@@ -127,3 +127,24 @@ Se compararon refs remotas actuales, sin modificar ninguna rama:
 Esto confirma que no basta con propagar visualmente los últimos commits de #39: antes de integrar o preparar el paquete 010A se debe reconciliar la secuencia completa, conservando cambios funcionales de cada rama y revisando conflictos por etapas. No se han creado commits de fusión, no se han actualizado refs, no se han cambiado bases de PR y no se ha modificado `main`.
 
 **Siguiente trabajo técnico:** revisar la materialidad de paneles/botones y producir una captura renderizada real del menú/cargas/transiciones; la prueba actual de #39 es estructural/headless y no sustituye esa inspección. Después, reconciliar ramas en una secuencia controlada y volver a ejecutar las suites sobre el árbol combinado.
+
+
+## 17. Primera inspección renderizada del menú y opciones (2026-12-19)
+
+Se añadió `juego/pruebas/captura_menu_visual.gd` y un segundo job en `.github/workflows/010a1-menu.yml` que usa Godot 4.7.2, Xvfb y renderizador OpenGL Compatibility para guardar capturas PNG de menú y opciones a 1280×720. Los PNG se publican como artefacto temporal de Actions, no como recursos del juego.
+
+- Commit de captura: `cca7bd45823d8013de7aae9ae753845c4cd62787`.
+- Commit de workflow: `d7ea7e9e5571a0eb613c1b653d645bf94febc988`.
+- CI: [#50539766268](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50539766268), **success**. Job de pruebas estructurales: success; job de render/captura: success.
+- Artefacto `menu-visual-1280x720`: dos imágenes PNG, menú y opciones, 1280×720; SHA-256 del ZIP: `8d08d974fae682d4174f5ce8502c3113496a1c2a0cf0406521230b128a1c765e`.
+
+### Observaciones visuales directas
+
+1. El logotipo ya tiene la paleta cálida ocre/terracota y los botones presentan una silueta irregular de papel.
+2. Los botones siguen leyéndose como placas planas: falta espesor visible, sombra de contacto, borde lateral y una respuesta de presión con desplazamiento/asentamiento.
+3. El panel de Opciones es legible, pero su superficie se ve demasiado uniforme/oscura y translúcida; la célula del fondo compite visualmente con el texto y los controles.
+4. El fondo y la criatura decorativa siguen teniendo un aspecto más tecnológico/genérico y geométrico que el lenguaje de maqueta artesanal buscado. Esta observación afecta solo la escena de menú y no autoriza cambiar el material biológico global.
+5. La tarjeta de novedades aún muestra «Cada semilla abre un mundo», texto antiguo que contradice la regla del universo compartido/planetas vírgenes. El cambio de texto está en la rama dependiente #47, no en el head aislado de #39 usado para esta captura; se debe conservar al reconciliar.
+6. La captura verifica renderizado de software en CI, no Windows, el PC antiguo ni Moto G54; tampoco sustituye una prueba de interacción real con ratón/táctil.
+
+**Conclusión:** la primera captura confirma que el nuevo flujo de render funciona y permite inspección real de composición. No se declara terminado el sistema visual. La próxima iteración debe priorizar materialidad física de paneles/botones (capas, borde, espesor, sombra y estados) y después reconciliar el texto y los cambios funcionales de las ramas dependientes antes de capturar la experiencia integrada.
