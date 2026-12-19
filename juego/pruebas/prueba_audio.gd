@@ -41,11 +41,15 @@ func _buses() -> void:
 			ok(nodo_audio.amb[i].bus == StringName(Sonido.BUSES_AMBIENTE_CAPAS[i]), "ambiente %d conserva su bus de fundido fijo" % i)
 		var voces_ui := 0
 		var voces_efectos := 0
-		for voz in nodo_audio.voces:
-			if voz.bus == &"Interfaz": voces_ui += 1
-			elif voz.bus == &"Efectos": voces_efectos += 1
-		ok(voces_ui == Sonido.VOCES_INTERFAZ, "banco de voces de interfaz con bus fijo")
-		ok(voces_efectos == Sonido.VOCES - Sonido.VOCES_INTERFAZ, "banco de voces de efectos con bus fijo")
+		for i in nodo_audio.voces.size():
+			var voz := nodo_audio.voces[i]
+			var bus_voz := String(Sonido.BUSES_VOZ[i])
+			ok(voz.bus == StringName(bus_voz), "voz %d conserva su bus individual fijo" % i)
+			var categoria := str(Sonido.BUSES_CAPA[bus_voz])
+			if categoria == "Interfaz": voces_ui += 1
+			elif categoria == "Efectos": voces_efectos += 1
+		ok(voces_ui == 3, "banco de voces de interfaz con buses individuales")
+		ok(voces_efectos == Sonido.VOCES - 3, "banco de voces de efectos con buses individuales")
 	Ajustes.maestro = 1.0; Ajustes.musica = 0.5; Ajustes.ambiente = 0.25; Ajustes.efectos = 1.0
 	Sonido.aplicar_volumen()
 	ok(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Musica")) + 6.02) < 0.05, "música 0.5 → -6.02 dB")
