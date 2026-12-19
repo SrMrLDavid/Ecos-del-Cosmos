@@ -94,3 +94,10 @@ Ambos aparecen atribuidos a la cuenta del PO. La evidencia confirma publicación
 ## 14. Límites de esta revisión
 
 Claude declaró que no leyó línea por línea los cuatro documentos de investigación ni el código de #38, #39 y #51. Su revisión visual fue una captura del menú a 1280×720 por render de software. No se ha probado Moto G54, PC real ni audio al oído. Sus informes son una segunda auditoría valiosa, pero sus observaciones deben contrastarse con los archivos y las pruebas correspondientes.
+
+
+## 15. Resultado posterior de la iteración visual 010A.1
+
+Después de redactar este informe, PR #39 añadió perímetros transparentes irregulares a las texturas RGBA8 de papel/cartón/madera y una prueba de regresión del menú a 1280×720. CI [#50485568226](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50485568226), SHA 331749a1166ce7ec8ba35e62ffc44a9478d63165, terminó **success**: importación Godot 4.7.2, test del tema y test de menú, ambos con 0 fallos. La medición da 11 px entre el final de la columna y el pie de versión. El test detiene la música que inicia el menú y la ejecución final ya no informa recursos/instancias filtradas.
+
+Este resultado es estructural y headless. No es una captura ni una evaluación visual de la calidad de material; siguen pendientes volumen/espesor/capas, inspección visual en ventana, resoluciones adicionales y pruebas en PC antiguo/Moto G54.
