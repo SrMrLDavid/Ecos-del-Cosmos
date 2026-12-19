@@ -9,6 +9,10 @@ func ok(c: bool, m: String) -> void:
 func _ready() -> void:
 	var aj0 := [Ajustes.maestro, Ajustes.musica, Ajustes.ambiente, Ajustes.efectos]
 	Sonido.preparar()
+	# El autoload ya preparó el sonido: repetir preparar() no debe borrar ni duplicar tareas.
+	var tareas_antes: Array = Sonido._nodo._pre_tareas.duplicate()
+	Sonido.preparar()
+	ok(Sonido._nodo._pre_tareas == tareas_antes, "preparar() repetido conserva los identificadores de precarga")
 	await get_tree().process_frame; await get_tree().process_frame
 	_buses()
 	_efectos()
