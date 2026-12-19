@@ -124,7 +124,7 @@ jobs:
           echo "Aserciones de audio completadas y proceso cerrado normalmente."
 
       - name: Capture native audio shutdown backtrace
-        if: steps.audio_assertions.outcome == 'failure'
+        if: ${{ failure() && steps.audio_assertions.outcome == 'failure' }}
         shell: bash
         run: |
           set -u
