@@ -129,4 +129,21 @@ La identidad artesanal también debe oírse, pero no significa imitar una banda 
 - música y ambiente que apoyen el misterio y la emoción sin dictar una única interpretación de la historia;
 - síntesis procedural, grabaciones propias o recursos licenciados de forma verificable.
 
-**Estado:** propuesta de diseño, no especificación aprobada. La batería headless de audio comprueba estructura/valores y cierre de proceso, no calidad perceptiva. La aceptación requiere escucha real, balance y accesibilidad en PC y Android. Las nueve referencias externas indicadas por el PO no son de su propiedad y no se incorporarán al juego, repositorio ni ZIP; su inventario exacto permanece pendiente de recuperar.
+**Estado:** la dirección general de diseño sonoro sigue siendo una propuesta en desarrollo; sin embargo, el PO aprobó expresamente el siguiente criterio negativo el 2026-12-19: evitar que pitidos sintéticos, blips y motivos electrónicos genéricos/repetitivos dominen la identidad sonora. Se prefieren sonidos naturales, orgánicos, variados y contextuales. Los tonos electrónicos siguen permitidos cuando su función los justifique, pero no como recurso automático. La batería headless comprueba estructura/valores y cierre de proceso, no calidad perceptiva. La aceptación requiere escucha real, balance y accesibilidad en PC y Android. Las nueve referencias externas indicadas por el PO no son de su propiedad y no se incorporarán al juego, repositorio ni ZIP; su inventario exacto permanece pendiente de recuperar.
+
+
+### 11.1. Criterio sonoro explícito del PO (2026-12-19)
+
+El PO comunicó que los pitidos, blips y tonos electrónicos repetitivos utilizados en efectos recientes le resultan artificiales, previsibles y molestos. Por tanto, no deben convertirse en la firma sonora del juego ni repetirse como solución universal para botones, eventos, criaturas o descubrimientos.
+
+Se priorizarán:
+- sonidos con cuerpo y textura, vinculados al material, acción, entorno y escala;
+- capas orgánicas y variaciones controladas, sin ruido aleatorio ni saturación;
+- ambientes que cambien con el hábitat y la actividad;
+- vocalizaciones diferenciadas por especie y conducta;
+- señales de interfaz breves, táctiles y discretas;
+- silencio y espacio sonoro cuando aporten atmósfera.
+
+Spore es una referencia de estudio importante para analizar la función de voces, ambientes y señales de criaturas, pero sus bancos, muestras, música y voces son material propietario y no se reutilizarán. La documentación complementaria de referencias, licencias y arquitectura sonora queda en `docs/investigacion/REFERENCIAS_STOP_MOTION_RECURSOS_Y_DIRECCION_SONORA.md`.
+
+La preferencia de evitar la sonoridad genérica repetitiva queda aceptada como criterio del PO. La paleta sonora completa, sus fuentes y la implementación siguen pendientes de diseño, pruebas y aprobación.
