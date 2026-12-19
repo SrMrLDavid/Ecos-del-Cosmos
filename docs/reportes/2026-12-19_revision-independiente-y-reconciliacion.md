@@ -101,3 +101,29 @@ Claude declaró que no leyó línea por línea los cuatro documentos de investig
 Después de redactar este informe, PR #39 añadió perímetros transparentes irregulares a las texturas RGBA8 de papel/cartón/madera y una prueba de regresión del menú a 1280×720. CI [#50485568226](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50485568226), SHA 331749a1166ce7ec8ba35e62ffc44a9478d63165, terminó **success**: importación Godot 4.7.2, test del tema y test de menú, ambos con 0 fallos. La medición da 11 px entre el final de la columna y el pie de versión. El test detiene la música que inicia el menú y la ejecución final ya no informa recursos/instancias filtradas.
 
 Este resultado es estructural y headless. No es una captura ni una evaluación visual de la calidad de material; siguen pendientes volumen/espesor/capas, inspección visual en ventana, resoluciones adicionales y pruebas en PC antiguo/Moto G54.
+
+
+## 16. Relectura de la biblioteca Spore y estado de la cadena de implementación (2026-12-19)
+
+Se volvió a consultar directamente el repositorio privado `SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos`:
+- Repositorio confirmado como privado; README indica que conserva P1/P2 sin modificar y separa originales, manifiestos, estudios y reconstrucciones independientes.
+- PR privado #5 (`study/01-inventario-y-analisis-inicial`, head `c91aa604ddc97ad4c1378fac1a20650d7c8a7e38`) sigue en borrador. Contiene `INDICE_MAESTRO.md`, Estudio 001, Estudio 002 y manifiestos de inventario.
+- Se releyeron los dos estudios. Hallazgos útiles para el trabajo actual: componentes de UI separados por tareas/estados; escalas de iconos; botones, marcos, barras, cápsulas y paneles como familias; canales de animación coordinados con eventos; materiales descritos por mapas con funciones distintas; efectos parametrizados por duración, contexto y LOD.
+- Los binarios SPUI/RW4/GMSH no se consideran decodificados; la inspección visual de PNG y DDS es por muestras, no de todos los recursos. No se copiarán assets, código, animaciones, sonidos ni diseños expresivos.
+
+La aplicación inmediata a 010A sigue siendo estructural: mejorar componentes propios de papel/cartón/madera, jerarquía y estados de botones, paneles con capas y espesor, navegación, cargas y transiciones. Las referencias Spore orientan preguntas y organización funcional; la estética final, geometría, texturas, código y puesta en escena deben ser independientes y artesanales.
+
+### Estado de ramas dependientes verificado por comparación Git
+
+Se compararon refs remotas actuales, sin modificar ninguna rama:
+- #39 → #46: divergencia respecto a la base común `cf394ccc1eeac94d65e0ab73dfbc4fd864d1a4b4`; #46 está 40 commits por delante y la rama base visual #39 15 por delante. No es una cadena lineal actual.
+- #46 → #47: lineal, 12 commits de #47.
+- #47 → #48: lineal, 39 commits de #48.
+- #48 → #49: lineal, 20 commits de #49.
+- #49 → #50: divergencia; #50 tiene 1 commit propio y #49 tiene 19 commits posteriores respecto al ancestro común.
+- #50 → #51: lineal, 51 commits de #51.
+- #51 → #53: divergencia; #53 tiene 58 commits propios y #51 tiene 7 commits posteriores respecto al ancestro común.
+
+Esto confirma que no basta con propagar visualmente los últimos commits de #39: antes de integrar o preparar el paquete 010A se debe reconciliar la secuencia completa, conservando cambios funcionales de cada rama y revisando conflictos por etapas. No se han creado commits de fusión, no se han actualizado refs, no se han cambiado bases de PR y no se ha modificado `main`.
+
+**Siguiente trabajo técnico:** revisar la materialidad de paneles/botones y producir una captura renderizada real del menú/cargas/transiciones; la prueba actual de #39 es estructural/headless y no sustituye esa inspección. Después, reconciliar ramas en una secuencia controlada y volver a ejecutar las suites sobre el árbol combinado.
