@@ -18,6 +18,7 @@ const BUSES_CAPA := {
 const BUS_MUSICA_CAPA := "MusicaCapa"
 const BUSES_AMBIENTE_CAPAS := ["AmbienteA", "AmbienteB"]
 const VOCES := 8
+const VOCES_INTERFAZ := 3
 const MIN_REPETICION_MS := 35
 const FUNDIDO_DB_S := 36.0     # velocidad de los fundidos
 const SILENCIO_DB := -60.0
@@ -166,7 +167,11 @@ class Nodo extends Node:
 	func _init() -> void:      # los reproductores existen desde que se crea el nodo, aunque aún no esté en el árbol
 		process_mode = Node.PROCESS_MODE_ALWAYS     # sigue sonando con el juego en pausa
 		for i in Sonido.VOCES:
-			var p := AudioStreamPlayer.new(); add_child(p); voces.append(p)
+			var p := AudioStreamPlayer.new()
+			# Cada voz conserva siempre su bus. La UI dispone de 3 voces y los efectos de 5.
+			p.bus = &"Interfaz" if i < Sonido.VOCES_INTERFAZ else &"Efectos"
+			add_child(p)
+			voces.append(p)
 		# La ganancia inicial/fundidos vive en buses dedicados, nunca en volume_db de reproductores activos.
 		var indice_musica := AudioServer.get_bus_index(Sonido.BUS_MUSICA_CAPA)
 		if indice_musica >= 0: AudioServer.set_bus_volume_db(indice_musica, Sonido.SILENCIO_DB)
@@ -209,19 +214,34 @@ class Nodo extends Node:
 		var s: AudioStream = Sonido.generar_efecto(id)
 		if s == null: return false
 		var r: Dictionary = Sonido.recetas("efectos")[id]
-		var p: AudioStreamPlayer = null
-		for k in Sonido.VOCES:       # voz libre; si no hay, roba la más antigua
-			var c := voces[(siguiente + k) % Sonido.VOCES]
-			if not c.playing: p = c; break
-		if p == null: p = voces[siguiente]
-		siguiente = (siguiente + 1) % Sonido.VOCES
-		# Si se roba una voz, se detiene antes de cambiar stream/bus/ganancia.
-		# Godot 4.7.2 tiene una carrera documentada al cambiar bus/volumen de un player activo.
+		var bus_objetivo := str(r.get("bus", "Efectos"))
+		if bus_objetivo != "Interfaz": bus_objetivo = "Efectos"
+		# Los reproductores se crean en bancos con bus fijo; nunca se reasigna el bus
+		# de una voz activa (ni al robarla). Se conserva la rotación entre voces del banco.
+		var indices: Array[int] = []
+		for i in voces.size():
+			if str(voces[i].bus) == bus_objetivo: indices.append(i)
+		if indices.is_empty(): return false
+		var inicio := 0
+		for i in indices.size():
+			if indices[i] >= siguiente:
+				inicio = i
+				break
+		var elegido := indices[inicio]
+		var hay_libre := false
+		for k in indices.size():
+			var candidato := indices[(inicio + k) % indices.size()]
+			if not voces[candidato].playing:
+				elegido = candidato
+				hay_libre = true
+				break
+		var p := voces[elegido]
+		# Si se roba una voz, se detiene antes de cambiar el flujo o la ganancia.
 		if p.playing: p.stop()
 		p.stream = s
-		p.bus = StringName(str(r.get("bus", "Efectos")))
 		p.pitch_scale = clampf(tono, 0.25, 4.0)
 		p.volume_db = float(r.get("db", 0.0)) + db
+		siguiente = (elegido + 1) % Sonido.VOCES
 		p.play()
 		Sonido.reproducidos += 1
 		return true
@@ -267,6 +287,8 @@ class Nodo extends Node:
 		# Cambiar de tema nunca reasigna stream mientras el reproductor anterior sigue activo.
 		if mus.playing: mus.stop()
 		mus.stream = s
+		var indice_musica := AudioServer.get_bus_index(Sonido.BUS_MUSICA_CAPA)
+		if indice_musica >= 0: AudioServer.set_bus_volume_db(indice_musica, Sonido.SILENCIO_DB)
 		mus.play()
 		mus_actual = id
 
