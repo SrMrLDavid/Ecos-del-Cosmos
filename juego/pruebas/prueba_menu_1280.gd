@@ -55,6 +55,14 @@ func _ejecutar() -> void:
 			"la membrana decorativa usa una paleta cálida")
 
 	print("Fallos: ", fallos)
-	menu.queue_free()
+	# Liberación inmediata: evita que la escena y su criatura decorativa sobrevivan al cierre del test.
+	menu.free()
+	menu = null
+	escena = null
+	columna = null
+	pie = null
+	logo = null
+	material = null
+	criatura = null
 	await process_frame
 	quit(1 if fallos > 0 else 0)
