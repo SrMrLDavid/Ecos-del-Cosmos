@@ -649,3 +649,19 @@ Hallazgos prioritarios:
 - S-011–S-014: las pruebas cubren una base útil, pero no verifican esos sistemas ni sustituyen validación física/auditiva.
 
 Estas son observaciones estáticas sobre `main`, no una prueba nueva ni un diagnóstico de las ramas 010A. Se deben cotejar con PR #55–#62 y con la coordinación vigente antes de planificar cambios.
+
+
+### 14.23 Auditoría estática de planeta, superficie, interfaz y audio
+
+Se creó [docs/auditorias/AUDITORIA_ESTATICA_PLANETA_UI_AUDIO_2026-12-20.md](auditorias/AUDITORIA_ESTATICA_PLANETA_UI_AUDIO_2026-12-20.md), con SHA de los scripts revisados, rutas de renderizado, perfiles de calidad, UI, cinematics y los siete OGG.
+
+Hallazgos destacados:
+- `PlanetaProc` construye malla procedural en hilo y monta en hilo principal; `FormasPlaneta` ofrece una segunda ruta de geometría/materiales; `Terreno` es una tercera ruta de superficie jugable reducida.
+- El laboratorio de planetas es una muestra de dos galaxias/160 sistemas, no cobertura estadística exhaustiva.
+- La superficie jugable usa radio/relieve reducidos y gravedad 1.6× para sensación; es una concesión de prototipo.
+- La calidad automática no consulta RAM/VRAM ni mide FPS; en móviles usa número de núcleos, no la GPU.
+- El menú evita MultiMesh por un riesgo conocido en Compatibility, mientras la escena celular sí lo usa para las moléculas; requiere validación en Moto g54.
+- Los siete OGG se generan con scripts propios y sin muestras externas, pero la síntesis usa campanas sinusoidales, tonos, barridos y chirridos. La identidad sonora no debe considerarse final; falta escucha del PO y rediseño orgánico.
+- La cinemática de inicio conserva frases y una historia fija; PR #38 indica que la narrativa actual no es canon final.
+
+Estas observaciones son estáticas. No se ejecutó Godot ni se reprodujo audio.
