@@ -36,6 +36,7 @@ El plan PLAN_010A_010B.md define dos líneas de trabajo de ChatGPT:
 | #44 | Evolución ramificada y prioridades del bucle jugable | Documento complementario con auditoría estática; no cambia código. |
 | #45 | Corrección fotorreceptor/fototrofia | Borrador independiente; el mismo cambio se incorpora a la nueva rama 010A.2 para mantener coherencia. |
 | #46 | 010A.2 — componentes UI reutilizables | Borrador abierto, apilado sobre #39. CI Godot 4.7.2: importación y 17 pruebas funcionales/UI correctas; `prueba_componentes_artesanales` y `prueba_genoma_dieta` con 0 fallos. Diagnóstico audio: aserciones 0 fallos, pero aborto al salir (código 134), advertencia documentada. Revisión visual PC/Moto G54 pendiente. |
+| #47 | 010A.3 — menú, partidas, opciones y pausa | PR borrador apilado sobre #46. Selector de ranuras en tarjetas con dos filas y scroll; protege Continuar ante fallos; cuatro buses de audio en menú/pausa; opciones/pausa desplazables. CI Godot 4.7.2 #50398654205: éxito, incl. 800×360. Audio conserva aviso de cierre 134. Revisión visual física pendiente. |
 
 Los PR siguen como borradores mientras no se validen y el PO los acepte. Ningún PR se fusiona automáticamente. Los PR #35 y #36 son borradores históricos de 010A/010B y no se consideran aceptados.
 
@@ -78,3 +79,13 @@ Solo al terminar y documentar las entregas acordadas:
 - el PO autoriza la reanudación de Claude.
 
 **Estado:** coordinación actualizada por instrucción expresa del PO. El progreso de cada subentrega debe mantenerse en sus propios PR y reportes.
+
+## Reconciliación 010A.3 sobre el sistema visual actualizado — 2026-12-20
+- PR activo: #55 — `chatgpt/ORIGIN001-010A3-reconciliada-20261220`.
+- Base correcta: PR #46 / 010A.2, SHA `b7025bd722c48f5b4095970aa9867cb012cc24ad`.
+- Head: `39381845a33b8f7a4a69684c028150eb9f32efb7`.
+- CI #50560315085: importación y suite funcional completadas con éxito. `prueba_navegacion.gd` terminó con `Fallos: 0`, incluida la lista de ranuras desplazable, los cuatro buses en Opciones y Pausa, y Continuar seguro.
+- La prueba de audio registró `Fallos: 0`, pero el proceso Godot abortó con código 134 al salir. No se considera cierre limpio; se mantiene como pendiente asociado a la corrección de #53.
+- PR #47 queda como registro histórico porque GitHub lo marcó automáticamente como merged al detectar ancestry durante un intento temporal de integración en dirección incorrecta. La rama #46 se restauró al SHA anterior y este PR #55 contiene el trabajo funcional de 010A.3 sobre la base correcta.
+- La dirección visual cálida, la opacidad del panel, el ajuste dinámico del pie, la célula decorativa de flagelo corto y la desactivación temporal de tonos genéricos del menú se conservan.
+- Pendiente: inspección física en Windows/PC antiguo y Moto G54; la CI virtual no sustituye esas pruebas.
