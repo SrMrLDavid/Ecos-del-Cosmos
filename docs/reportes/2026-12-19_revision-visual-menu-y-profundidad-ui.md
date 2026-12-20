@@ -1,35 +1,110 @@
-# Revisión visual del menú y segunda iteración de profundidad UI
+# Revisión visual del menú, profundidad UI y material de la criatura decorativa
 
-**Fecha:** 2026-12-19  
+**Fecha de actualización:** 2026-12-19  
 **PR:** [#39 — sistema visual artesanal](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/39)  
-**Estado:** cambios experimentales en rama; CI y captura posterior pendientes.
+**Commit de código/pruebas inspeccionado:** `6e4ad8a209422c0d176460d30af16c3a8b2ff2d8`  
+**CI:** [#50558339444](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50558339444)  
+**Estado:** importación, pruebas estructurales y captura renderizada completadas con éxito; revisión visual realizada. Continúa siendo una iteración de 010A.1, no la aceptación de 010A.
 
-## 1. Capturas examinadas
+## 1. Capturas renderizadas examinadas
 
-Se descargó y abrió el artefacto real de CI #50539766268 (menu-visual-1280x720), con menu_1280x720.png y opciones_1280x720.png.
+Se descargó el artefacto `menu-visual-1280x720` de CI #50558339444 y se abrieron ambas imágenes:
 
-- Menú: la silueta de papel y paleta cálida ya se leen, pero los botones todavía parecen láminas planas; la insignia de madera no basta para comunicar espesor.
-- Opciones: el panel se percibe oscuro y algo translúcido frente al fondo; los controles conservan claridad, pero falta una capa física más definida.
-- Fondo: la criatura y los objetos flotantes siguen teniendo apariencia de prototipo 3D; necesitan revisión de silueta, material, iluminación y composición, sin reemplazar la escena funcional de golpe.
-- El texto «Cada semilla abre un mundo» sigue visible en el artefacto de esta rama. La corrección funcional de la rama dependiente #47 debe conservarse al reconciliar.
+- `menu_1280x720.png`
+- `opciones_1280x720.png`
 
-## 2. Iteración aplicada
+Las capturas se generaron con Godot 4.7.2 en un runner Linux con pantalla virtual. Se inspeccionaron los píxeles renderizados, no solo las medidas de controles o las salidas de pruebas headless.
 
-En juego/scripts/ui/tema_hud.gd:
-- TemaHud.panel() ahora usa opacidad completa por defecto (1.0), manteniendo el parámetro para llamadas que requieran transparencia explícita.
-- TemaHud.boton_menu() incorpora una capa inferior de papel oscurecido, desplazada y con z_index = -1, para probar espesor/sombra sin añadir controles interactivos ni cambiar el layout.
+### 1.1 Menú
 
-En juego/pruebas/prueba_tema_artesanal.gd:
-- Se comprueba que el panel compartido mantiene opacidad completa por defecto.
-- Se comprueba que el botón principal contiene una capa inferior no interactiva detrás de su superficie.
+- La paleta cálida y el logotipo de arcilla/terracota ya se distinguen de la estética neón anterior.
+- Los botones de papel tienen borde irregular y una segunda capa desplazada. La capa ahora rebasa la superficie principal y se aprecia como un borde inferior/lateral, aunque la profundidad todavía es sutil; se puede reforzar después con sombra de contacto y una reacción de presión más física.
+- El menú conserva una jerarquía legible: logotipo, acciones y tarjeta informativa.
+- La columna termina en Y=681 y el pie empieza en Y=692: separación medida de 11 px a 1280×720.
+- La criatura decorativa ahora tiene una membrana opaca y mate, y ya no parece una esfera de vidrio. Sin embargo, en la captura sigue leyéndose como una masa casi esférica muy lisa, de silueta poco distintiva; el flagelo asciende y sale del encuadre superior, por lo que parece un tubo recortado. Esto es ahora la limitación visual más evidente del menú.
+- Las pequeñas moléculas y puntos de luz todavía se sienten más como marcadores de prototipo que como elementos físicos de una maqueta.
+- La tarjeta informativa oscura se lee correctamente, pero puede desarrollar mejor capas, borde, sombra y jerarquía material.
 
-Commits:
-- 2dd1bbaaa546ea3dbd7c07212118d6eeda97007d — capa inferior de sombra.
-- 90dfdc5ce196e6c16113a9e2f824849915293126 — prueba de la capa.
-- 1953f56bdf79dc5fd7241ee10c8e189f59c050d3 — prueba de opacidad.
+### 1.2 Opciones
 
-## 3. Validación pendiente
+- El panel central ahora es opaco: el fondo cósmico ya no se transparenta a través de él.
+- Su textura oscura comunica cartón o placa de soporte y mantiene legibilidad del texto y los controles.
+- Los botones de calidad, deslizadores y controles conservan tamaños y jerarquía; el pomo del deslizador funciona como elemento de madera/material cálido.
+- La composición aún puede mejorar en profundidad física, capas internas y tratamiento del estado seleccionado, pero no hace falta rehacer el panel desde cero.
 
-La consulta de ejecuciones asociadas a 1953f56bdf79dc5fd7241ee10c8e189f59c050d3 no devolvió todavía una ejecución CI. Por tanto, la nueva sombra/opacidad no se declaran probadas ni visualmente aceptadas. Debe ejecutarse CI y revisarse una nueva captura antes de conservar esta iteración como mejora confirmada.
+## 2. Cambios implementados en esta iteración
 
-No se tocó main ni se fusionó ningún PR. Esta iteración no completa 010A.
+### 2.1 Botones: espesor visible
+
+En `juego/scripts/ui/tema_hud.gd`, el botón principal incorpora una segunda placa oscura desplazada. La dimensión se amplió de `(ancho - 6, alto - 5)` a `(ancho, alto)`, manteniendo posición `(3, 5)`, para que el borde inferior y derecho sobresalga de la superficie frontal.
+
+La prueba verifica que:
+- existe la capa inferior;
+- queda detrás del botón;
+- no intercepta el ratón;
+- sobresale por los bordes derecho e inferior.
+
+### 2.2 Paneles: opacidad predeterminada y Opciones
+
+- `TemaHud.panel()` tiene opacidad predeterminada 1.0; las llamadas que requieran translucidez pueden pedirla explícitamente.
+- La pantalla de Opciones del menú se cambió de `TemaHud.panel(0.9)` a `TemaHud.panel(1.0)`.
+- `prueba_menu_1280.gd` verifica explícitamente la opacidad completa del panel de Opciones.
+
+### 2.3 Célula decorativa del menú: tratamiento localizado
+
+La inspección de `juego/scripts/etapas/celula/criatura.gd` confirmó que el material base general de Criatura usa transparencia, rugosidad baja y especularidad alta, algo que puede ser válido para otras representaciones biológicas. No se modificó ese material global.
+
+Solo el organismo decorativo del menú recibe estas modificaciones después de crearse:
+- cuerpo opaco, con roughness 0.78, especularidad 0.06 y rim reducido a 0.12;
+- apéndices casi opacos y con roughness 0.82;
+- emisión reducida.
+
+La prueba verifica opacidad, rugosidad alta, especularidad/rim bajos y paleta cálida. La captura confirma que ya no se percibe como gel de vidrio, pero también revela que la silueta aún necesita personalidad y detalles orgánicos.
+
+## 3. Evidencia de CI #50558339444
+
+Ambos trabajos concluyeron correctamente:
+
+1. **Import and test handcrafted menu/UI** — success.
+2. **Render menu and options for visual inspection** — success.
+
+Las pruebas de consola registraron `Fallos: 0` para las dos suites. Se confirmaron:
+- carga de escena de menú;
+- panel de Opciones con alfa 1.0;
+- columna no invasiva del pie (681 / 692);
+- botón Salir en escritorio;
+- paleta arcilla/terracota y ausencia del degradado turquesa antiguo;
+- criatura decorativa mate, opaca y poco especular;
+- capa inferior del botón visible por su geometría de desbordamiento.
+
+La captura se abrió manualmente después de la ejecución. La revisión visual confirma la opacidad del panel y el cambio general del material, pero también identifica la criatura recortada/sin rasgos de superficie como pendiente.
+
+## 4. Próxima iteración recomendada
+
+Prioridad inmediata: mejorar el organismo decorativo sin alterar la clase global `Criatura` ni el material común de las criaturas del juego.
+
+Propuesta de trabajo:
+1. Revisar el encuadre y la trayectoria para que el flagelo no entre/salga del borde superior de forma accidental.
+2. Hacer que la silueta tenga una lectura biológica intencional, no una esfera con un tubo recto.
+3. Evaluar deformación superficial sutil, órganos visibles o membrana con irregularidad de escala apropiada; evitar añadir una textura genérica uniforme.
+4. Conservar una opción de calidad baja para sistemas antiguos: pocos vértices/órganos, sin mapas pesados ni procesos caros por cuadro.
+5. Crear una nueva captura y comparar antes/después.
+
+Después se revisará la tarjeta informativa y el fondo. No se aplicará un acabado global de arcilla a tejidos, agua, minerales u otros materiales que deben conservar identidad propia.
+
+## 5. Limitaciones y aceptación
+
+- CI se ejecutó en Ubuntu con pantalla virtual; no equivale a pruebas en Windows con la Radeon HD 4300/4500 ni en el Moto G54.
+- La captura a 1280×720 verifica una resolución de escritorio, no todas las proporciones ni densidades de pantalla.
+- No se ha demostrado rendimiento en el hardware mínimo.
+- El aspecto de la criatura decorativa necesita otra iteración visual.
+- PR #39 sigue abierto y en borrador; no se fusionó.
+- No se modificó `main`.
+- 010A no está completa ni aceptada. No se genera ZIP final de aceptación y 010B permanece bloqueada.
+
+## 6. Capturas de referencia de esta iteración
+
+Artefacto de CI: [menu-visual-1280x720, ejecución #50558339444](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50558339444).
+
+---
+Este informe registra pruebas y observaciones de una iteración experimental. No declara la dirección artística terminada ni la aceptación del producto por el PO.
