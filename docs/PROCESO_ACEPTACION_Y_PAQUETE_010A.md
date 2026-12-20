@@ -141,3 +141,16 @@ La reconciliación PR #61 obtuvo CI #50566960442 en éxito con el test estricto 
 La CI integrada [#50570018140](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50570018140) en el head 8ca05be029abcc0e2c9a221c8e311f17ad1a24e7 pasó importación, suites dirigidas, detector, batería funcional/UI, diagnósticos detallados de recursos y audio estricto (cero fallos y código de salida 0). La revisión renderizada [#50570018124](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50570018124) subió seis capturas 1280×720: menú, opciones (dos posiciones), protocélula teclado, protocélula táctil y pausa.
 
 Estas evidencias respaldan una revisión interna de 010A. No son una build Windows ni una prueba en el PC antiguo/Moto G54. No demuestran tacto físico, mando real, rendimiento de hardware objetivo ni calidad auditiva. Por tanto no se ha preparado ni entregado ZIP de aceptación y no se declara 010A aceptada. El siguiente paso es integrar y auditar el resto del alcance 010A, revisar las limitaciones pendientes y solo después preparar el paquete exacto y la guía para el PO.
+
+
+## 10. Continuación de 010A.6.2 — evidencia y cambios (2026-12-20)
+
+- PR #62 continúa sobre PR #61 y permanece en borrador. No se ha fusionado nada ni se ha alterado \`main\`.
+- CI headless #50574412845 (run 258) terminó en éxito con cero fallos, cierre limpio de audio y sin diagnósticos de ObjectDB/RID al finalizar.
+- CI headless #50574788522 (run 259) también terminó en éxito sobre el cambio del criterio de luminancia.
+- La revisión renderizada #50574788578 (run 20) guardó las 13 marcas de la apertura y permitió inspeccionar las marcas 23/26/28 s. Sus objetos son visibles, pero el fondo oscuro y los cuerpos pequeños no alcanzaban el umbral inicial de píxeles brillantes. El registro confirma fase 3 activa, raíz visible y transición apagada; no era un fundido negro.
+- El arnés se ajustó para comprobar detalle central y luminancia media, evitando rechazar por defecto escenas de espacio profundo. No se rebajó la validación a una mera comprobación de archivo existente.
+- Se incorporó un fondo estelar procedural determinista de una sola malla de 900 puntos y dos brumas discretas a la fase de impacto/enfriamiento. La prueba de fases verifica el número de puntos, su tipo de malla y su persistencia en la fase 4.
+- CI #50575112627 (run 262) y revisión renderizada #50575112633 (run 23) validan la nueva malla, el código de prueba y las capturas completas; los resultados deben registrarse cuando terminen.
+- La Puerta A sigue abierta: falta cerrar la inspección de capturas, revisar composición final, completar el recorrido funcional interno, preparar el ZIP y la guía, y declarar los límites de las pruebas físicas que no puedo ejecutar en el PC antiguo/Moto G54.
+- 010B sigue bloqueada hasta que el PO reciba y pruebe la revisión exacta y la acepte expresamente.
