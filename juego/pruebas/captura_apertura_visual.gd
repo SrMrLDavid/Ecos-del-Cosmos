@@ -25,6 +25,14 @@ func _ejecutar() -> void:
 		quit(1)
 		return
 
+	Partida.semilla = 731
+	Partida.etapa = "protocelula"
+	Partida.completadas = []
+	Partida.pulsos = 0
+	Partida.mejoras = []
+	Partida.adn = 0
+	Partida.macro = Vector3.ZERO
+
 	var packed := load("res://escenas/inicio.tscn") as PackedScene
 	if packed == null:
 		push_error("No se pudo cargar la escena real de apertura.")
