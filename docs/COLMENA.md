@@ -204,3 +204,166 @@ Trello muestra trabajo y estado; GitHub conserva el contenido y la trazabilidad 
 ## 13. Próxima actualización
 
 La versión 1.0 de esta Colmena será considerada completa solo cuando A-001 a A-009 hayan sido revisadas o cada pendiente tenga alcance, evidencia y razón de aplazamiento. Esta versión inicial sirve para navegar y coordinar el trabajo, no certifica que todos los repositorios estén completamente auditados.
+
+
+---
+
+## 14. Actualización de auditoría — 2026-12-20 (segunda pasada)
+
+Esta sección amplía y corrige la primera lectura. La Colmena se mantiene como índice acumulativo: no reemplaza los informes originales ni convierte PR abiertos en canon.
+
+### 14.1 Autoridad y alcance de ORIGIN: precisión del registro de versiones
+
+La lectura completa de `docs/REGISTRO_DE_VERSIONES.md` (blob `e2ef7a3cd3857a814851609576f83ac64c015d9c`) establece:
+
+- Una **generación** es una ronda con arquitectura propia (GENESIS, EON, ORIGIN).
+- Una **versión** (ORIGIN 001, 002…) solo se termina cuando todas sus entradas están implementadas, integradas, probadas y documentadas y existe una compilación entregable.
+- Una **entrada** no se cierra solo porque exista código: requiere implementación, prueba automática, integración en el flujo, documentación y nota de entorno real (PC/Moto g54) y límites.
+- La fase actual documentada es **PROTOTYPE**.
+- PRE-ALPHA exige una partida jugable desde Nueva partida hasta el final de la segunda etapa, guardado/carga, menús y transiciones estables en PC y teléfono, núcleo estable, rendimiento medido y ningún sistema principal provisional sin plan.
+- GENESIS se conserva hasta Entrada 023; el documento indica que 024–025 no están en el respaldo disponible.
+- EON 001–012 figura cerrado, con diferencias de validación física entre entradas.
+- ORIGIN 001 continúa en curso; el registro oficial enumera las entradas 001–013. Las 010A.x son subdivisiones internas, no nuevas entradas oficiales.
+
+**Corrección importante de auditoría:** el primer inventario describió el progreso como parcialmente leído, pero la revisión ampliada confirma que el registro de versiones y `PROGRESO.md` contienen veredictos de prueba muy detallados. Deben leerse en conjunto, no resumirse como un único estado global.
+
+### 14.2 Progreso ORIGIN y evidencia de 010A
+
+Los PR #55–#62 contienen una cadena reconciliada y evidencias posteriores a la auditoría fechada 12-dic. No se debe repetir que toda la parte visual/audio está sin validar; hay pruebas internas nuevas. Tampoco se debe confundir CI renderizada con validación física.
+
+**Cadena de linaje documentada por PR #61:**
+
+`#39 (1bf2c365) → #46 (b7025bd7) → #55 (05a7b42b) → #57 (481944fa) → #58 (00df0ef2) → #59 (d2555922) → #60 (9cbc9f81) → #61`.
+
+- #56 fue una línea inicial de 010A.4 basada en #55; #57 es la reconciliación activa sobre la cadena actual. #48 es una línea histórica previa y #56 conserva otra iteración. No se integran en paralelo.
+- #58: transferencia de cámara/semilla y fases de apertura (010A.5.1).
+- #59: primera división/microcinemática (010A.5.2).
+- #60: entrada multiplataforma, detección de entrada y UI adaptable (010A.6).
+- #61: audio y mezcla fija, hijo de #60.
+- #62: revisión renderizada de apertura/primera división y paquete de revisión de 010A, hijo exacto de #61.
+
+**Evidencia registrada por #61 y #62:**
+- CI #50570018140 sobre el código de #61: éxito global; importación, pruebas dirigidas, 34 comprobaciones de detección de entrada, batería funcional/UI, diagnósticos de recursos y audio estricto con cero fallos/código de salida 0.
+- Revisión renderizada #50570018124: seis capturas 1280×720; inspección de menú, opciones, protocélula, pausa y controles táctiles simulados.
+- CI #50575463888 sobre la revisión de #62: éxito; importación, pruebas dirigidas, detector, batería funcional/UI, diagnóstico y cierre de audio.
+- Revisión renderizada #50575463857: éxito; artefacto 17344812958 con menú, opciones, protocélula, pausa, carga/dioramas, 13 fases de apertura y cuatro capturas de primera división.
+- Empaquetado #50576833973, ejecución 13: éxito sobre SHA `b42f17f1a99c7ad09fe4d69debfd1bc54e649a43`. Artefacto 17345772513 contiene ZIP fuente, manifiesto y SHA-256. ZIP interior de 273 archivos fuente, `unzip -t` correcto, SHA-256 `4be88b2d6fef484e9f55de60f8d31541224cb641460e475d21bddad9ce8b2257`.
+
+**Límites que siguen vigentes:**
+- No es build ejecutable Windows/Android; no se verificó un export preset.
+- No hay prueba física en Windows, PC Radeon antiguo ni Moto g54.
+- No hay prueba física de mando ni tacto real; el toque visual se simuló.
+- No hay escucha auditiva real de ambientes, efectos ni espacialización.
+- La revisión visual es un render virtual Linux/Xvfb/Mesa; no garantiza equivalencia en los dispositivos objetivo.
+- #62 permanece abierto/en borrador y 010A no está aceptada. El PO debe probar el ZIP exacto y aceptar expresamente. 010B permanece bloqueada.
+
+Enlaces de evidencia:
+- [PR #61 — audio integrado](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/61)
+- [PR #62 — revisión renderizada y paquete fuente](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/62)
+- [CI headless #50575463888](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50575463888)
+- [CI render #50575463857](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50575463857)
+- [Paquete #50576833973](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50576833973)
+
+### 14.3 Ideas I-001–I-028: procedencia corregida
+
+La rama `docs/memoria-y-coordinacion` contiene un `docs/IDEAS.md` con I-001–I-020. El diff completo de PR #14 confirma I-021–I-024:
+
+- **I-021:** catástrofes naturales multiescala (terremotos, lluvias de meteoros/impactos, ciclones, tsunamis y fenómenos geológicos, atmosféricos y oceánicos), representadas según lo que la criatura puede percibir en su etapa. Dirección futura aceptada, no implementada ni asignada a entrada.
+- **I-022:** fenómenos estelares, galácticos y cosmológicos en etapas futuras de exploración espacial. Visión futura aceptada, sin etapa/mecánica definida.
+- **I-023:** especies inteligentes/sapientes capaces de formar grupos, fabricar objetos, construir refugios, desarrollar tecnología/naves y explorar el espacio; no necesariamente humanoides ni con anatomía terrestre. Visión de largo plazo; progresión pendiente.
+- **I-024:** trazabilidad en GitHub de ideas, investigación, búsquedas, cambios, pruebas y decisiones con procedencia, fuente, responsable, estado y enlaces. Directriz aprobada; procedimiento iniciado.
+
+PR #33 confirma:
+- **I-025:** editor anatómico basado en rasgos y conectores.
+- **I-026:** generador de apéndices paramétricos mediante curvas/perfiles.
+- **I-027:** recetas originales de efectos.
+- **I-028:** catálogo visual de descubrimientos y recursos.
+
+I-025–I-028 son propuestas, no decisiones de implementación ni sistemas existentes. R-25/R-26/R-27 describen el análisis por lotes, briefs originales y revisión de licencias/procedencia; T-ARCH-01 permanece bloqueada hasta turno expreso de código del PO. Esta restricción de coordinación debe prevalecer sobre cualquier interpretación del contenido técnico de los PR.
+
+### 14.4 PR de diseño y decisiones importantes posteriores
+
+Se inspeccionaron los metadatos, descripciones y diffs de #38, #42, #43 y #44. Todos permanecen como PR abiertos en borrador; su documentación no está en main y no equivale a integración. Sin embargo, sus cuerpos registran aclaraciones del PO y hallazgos de auditoría estática que deben permanecer visibles en Colmena.
+
+**PR #38 — investigación y dirección artística**
+- Consolida investigación, fuentes, herramientas, protocolos de aprovechamiento, dirección artística y plan 010A → 010B.
+- La dirección artística descrita como aprobada por el PO es materialidad artesanal/stop-motion, semi-realista estilizada/cartoon: plastilina, arcilla, papel/cartón, madera, tela, vidrio artesanal y materiales biológicos.
+- Historia, menús y cinemáticas actuales no se consideran definitivos.
+- Mantener como fuente de investigación no integrada, pendiente de reconciliar con documentos actuales.
+
+**PR #42 — universo canónico compartido**
+- Aclaración del PO del 18-dic: existe un único universo compartido; los jugadores no generan un universo, galaxia, sistema ni planeta diferente por partida.
+- Cada partida selecciona una ubicación de inicio dentro de ese universo; IDs estables y la historia planetaria no se vuelven a sortear por jugador.
+- Distinguir semilla maestra del universo y selección de punto de inicio.
+- Estado: especificación documental en PR abierto; no implementa servidores, red, persistencia online ni crossplay.
+- Requiere reconciliar `docs/DISENO_CONTINUIDAD_ESCALAS.md`, que en main describe una galaxia fija, con la aclaración posterior del PO sobre múltiples galaxias dentro del universo canónico.
+
+**PR #43 — planetas vírgenes, nacimiento y catástrofes**
+- Regla del PO: partida nueva comienza en planeta biológicamente virgen, sin vida previa en ninguna región; excepción futura: nacer como descendiente real de una criatura de un amigo en planeta habitado.
+- Incluye estados de elegibilidad, reserva de planetas, jerarquía de catástrofes y simulación ecológica por proximidad/LOD.
+- Auditoría estática detectó que el selector actual pasa galaxia 0; el filtro de inicio exige atmósfera N₂/O₂ (incompatible con atmósfera primordial); solo acepta planetas rocosos/oceánicos y excluye rutas de hábitats bajo hielo/gotas; la etapa de estrella se sortea independiente de masa/edad.
+- Estos son hallazgos estáticos del alcance descrito, no una auditoría exhaustiva de todos los consumidores ni prueba ejecutada.
+- No implementa catástrofes, multijugador, LOD ecológico ni red.
+
+**PR #44 — evolución ramificada**
+- Principio confirmado por el PO: la evolución de cada planeta tiene historia propia y no debe conducir obligatoriamente a primates, humanos o formas humanoides.
+- Evolución ramificada debe incluir variación heredable, reproducción, selección, deriva, contingencia, simbiosis, aislamiento, migración y extinción.
+- Auditoría estática del prototipo identificado en el PR encontró: tres contadores convertidos en ADN/puntos de compra; ausencia de reserva energética metabólica general; movimiento activo sin flagelo/cilios; etiqueta de fotorreceptor que indica mixotrofia sin producción de energía por luz; espinas antes de amenazas ecológicas; hijas visuales sin autonomía ni variación heredable efectiva; lisis reinicia el organismo; estrés ambiental agregado; panel final sugiere una ruta lineal bacteria → célula compleja.
+- El documento divide prioridades P0/P1/P2/P3. No ejecutó Godot ni midió hardware; no autoriza implementación automática. Debe coordinarse con la entrega E010 v2/E011 y con la autorización del PO.
+
+### 14.5 Spore P1/P2: qué está realmente verificado
+
+El índice maestro de Spore consultado en la rama de estudio (commit `654c775177044faa5a523bb6a4bef4caeb1b66f2`) confirma:
+- P1: 15.413 archivos regulares; 1.094.948.714 bytes descomprimidos.
+- P2: 34.581 archivos regulares; 742.233.044 bytes descomprimidos.
+- Total: 49.994 archivos; 1.837.181.758 bytes descomprimidos.
+- Los ZIP no se guardaron como contenedores en el repositorio; se subió contenido extraído.
+- El repositorio registra 21.366 objetos LFS transferidos (~1,7 GB); la validación del proveedor fue por muestra aleatoria de 10.000 objetos, no inspección individual de cada recurso.
+- El árbol contiene 50.565 entradas incluyendo directorios y blobs raíz.
+- Familias destacadas: animaciones, efectos, editor rigblock, criaturas, pintura de piel, modelos LOD, UI y shaders.
+
+Estudio 001 inspeccionó una muestra de archivos de texto:
+- Clips de animación y eventos de sonido/VFX; unidades temporales no confirmadas.
+- Datos gait con parámetros de paso, amplitud y orientación; interpretación de unidades pendiente.
+- Metadatos de piezas que conectan función/capacidad, complejidad, simetría, malla, escala, huesos y mapas.
+- Plantillas de editor con conectores bola/socket, colisión, LOD, paleta, miniatura, orientación y feedback.
+- Efectos con parámetros, contexto, distancia y LOD.
+- Localización del navegador de recursos; no es evidencia del layout visual completo.
+- No se decodificaron binarios .rw4/.gmsh/.dds/.spui ni se renderizaron modelos/texturas.
+
+**Arquitectura propia sugerida, no copiada:** rasgo biológico separado de geometría, rig, animación, material y UI; conectores anatómicos tipados; locomoción contextual; animación por eventos; efectos con presupuestos y LOD; catálogo de rasgos con compatibilidad/coste biológico. Relacionar con I-019 e I-025–I-028.
+
+Enlaces:
+- [Índice maestro Spore](https://github.com/SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos/blob/study/01-inventario-y-analisis-inicial/INDICE_MAESTRO.md)
+- [Estudio 001](https://github.com/SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos/blob/study/01-inventario-y-analisis-inicial/estudios/2026-12-18_ESTUDIO_001_primera_lectura.md)
+- [PR #33 — análisis y protocolo de reconstrucción original](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/33)
+
+### 14.6 Correcciones a la primera versión de la Colmena
+
+1. **No describir la cadena #55 → #57 como si #56 no existiera.** #56 es la primera línea de 010A.4; #57 es la reconciliación que continúa la cadena activa. #48 es una línea anterior. Registrar los linajes por separado.
+2. **No declarar que 010A carece de evidencia visual/audio reciente.** #61/#62 tienen CI, capturas y artefactos; los límites son las pruebas físicas y la escucha real, además de la aceptación del PO.
+3. **No usar el estado de `docs/AUDITORIA.md` de 12-dic como el último estado de pruebas.** Actualizar su veredicto con los PR posteriores sin borrar el histórico.
+4. **No tratar PR #42–#44 como canon integrado.** Sus decisiones y hallazgos tienen procedencia PO, pero las especificaciones siguen abiertas y no integradas.
+5. **No presentar la inspección de Spore como exhaustiva.** El estudio cubre muestras y estructuras de carpetas; faltan binarios, renderizado y análisis temático por lotes.
+6. **No mezclar el registro GENESIS/EON con el progreso ORIGIN.** Cada generación conserva su archivo y su función documental.
+
+### 14.7 Nuevas tareas de auditoría derivadas
+
+| ID | Tarea | Dependencia | Estado |
+|---|---|---|---|
+| AUD-010 | Reconciliar continuidad de escalas con universo canónico compartido (PR #42) | Aclaración PO 18-dic | Pendiente |
+| AUD-011 | Convertir hallazgos estáticos de PR #43 en matriz de verificación de código y requisitos | #42/#43 | Pendiente |
+| AUD-012 | Reconciliar auditoría evolutiva de #44 con E010 v2/E011 y la autorización vigente | PO/Claude | Pendiente; no implementar aún |
+| AUD-013 | Añadir evidencias de #61/#62 al mapa de verificación 010A | #61/#62 | Documentado aquí; falta reconciliar documentos de progreso |
+| AUD-014 | Estudio temático por lotes de animación, anatomía, efectos, piel y UI de Spore | Estudio 001 | En curso documental |
+| AUD-015 | Verificar físicamente ZIP de revisión, Windows, PC antiguo, Moto g54, mando/tacto y audio | Entrega PO | Pendiente del PO |
+| AUD-016 | Reconciliar PR #38 con inventario actual de herramientas/licencias y dirección artística | #38 | Pendiente |
+
+### 14.8 Próximo bloque de trabajo
+
+1. Completar la matriz de los PR #1–#63 y paginar las ramas restantes, registrando relaciones y no solo títulos.
+2. Leer el resto de `PROGRESO.md` por entradas y reconciliar cada estado con commits/PR y evidencias.
+3. Revisar archivos de `juego/` para relacionar cada módulo con la entrada oficial, pruebas y PR que lo introdujo; no modificar código.
+4. Leer el contenido completo de las ramas `chatgpt/*` de investigación, en especial #38 y documentos 010A/010B.
+5. Completar Trello con las tareas reales, dependencias y enlaces a PR/archivos; no marcar tareas como terminadas sin aceptación.
+6. Mantener 010B bloqueada y no iniciar cambios de código hasta una autorización expresa posterior del PO.
