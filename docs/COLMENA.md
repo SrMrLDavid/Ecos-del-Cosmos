@@ -94,11 +94,11 @@ Una idea documentada no es una función implementada. Una PR abierta no es una e
 
 ## 6. Árbol de PR y ramas — primera reconstrucción
 
-En el momento de la consulta se observaron 96 ramas y 61 PR en el historial consultado. El árbol requiere una matriz completa de base, head, commits, archivos, merge y estado; los números no representan tareas independientes.
+El inventario API paginado del 20-dic-2026 devuelve **97 ramas** (25 backup, 56 chatgpt, 12 claude, 2 docs, 1 eon-respaldo y main) y **62 PR** (61 abiertas, 1 cerrada/fusionada). La cifra anterior de 96 ramas/61 PR quedó desactualizada al incorporar el trabajo de Colmena. El árbol requiere una matriz completa de base, head, commits, archivos, merge y estado; los números no representan tareas independientes.
 
 ### PR que forman una secuencia reciente de ORIGIN 001
 - #55 010A.3 reconciliada.
-- #56 y #57 son dos líneas de 010A.4 sobre una misma base; no integrar ambas por separado.
+- #56 y #57 son dos líneas de 010A.4 sobre la misma base reconciliada de #55; #57 es la línea activa de reconciliación, #56 conserva una iteración alternativa. No integrar ambas por separado.
 - #58 010A.5.1 reconciliada.
 - #59 010A.5.2 reconciliada.
 - #60 010A.6 reconciliada.
@@ -114,6 +114,7 @@ En el momento de la consulta se observaron 96 ramas y 61 PR en el historial cons
 - #43 — planetas vírgenes, catástrofes y renovación ecológica.
 - #44 — evolución ramificada y prioridades del bucle jugable.
 - #1 — documentación de memoria y coordinación.
+- #63 — Documento Colmena; borrador abierto, base main, rama docs/documento-colmena-auditoria-20261220.
   
 La matriz completa de PR debe registrar para cada uno: número, título, estado, draft, base, head, commits, archivos cambiados, PR padre/hijo, duplicidad, evidencia CI, artefactos, aprobación del PO y recomendación (conservar, reconciliar, cerrar por supersesión o mantener pendiente). No ejecutar cierres ni fusiones como parte de la auditoría.
 
@@ -367,3 +368,22 @@ Enlaces:
 4. Leer el contenido completo de las ramas `chatgpt/*` de investigación, en especial #38 y documentos 010A/010B.
 5. Completar Trello con las tareas reales, dependencias y enlaces a PR/archivos; no marcar tareas como terminadas sin aceptación.
 6. Mantener 010B bloqueada y no iniciar cambios de código hasta una autorización expresa posterior del PO.
+
+
+### 14.9 Inventario paginado completo de ramas y PR (corte 20-dic-2026)
+
+La consulta paginada del endpoint de ramas devuelve 97 ramas:
+- 25 `backup/*`: respaldos previos a cambios o reconciliaciones. Conservar.
+- 56 `chatgpt/*`: investigación, documentación, prototipos y líneas ORIGIN 010A.
+- 12 `claude/*`: entradas y entregas de Claude, más revisión independiente.
+- 2 `docs/*`: memoria/coordinación y Documento Colmena.
+- 1 `eon-respaldo`: respaldo de la generación EON.
+- `main`: rama principal.
+
+El endpoint de PR devuelve 62 PR en total: 61 abiertas y una cerrada/fusionada (#47). No significa que las 61 abiertas sean activas ni que todas deban integrarse; hay borradores históricos, líneas alternativas, propuestas documentales y cadenas de implementación.
+
+**Precisión sobre PR #47:** GitHub la registra cerrada/fusionada el 20-dic-2026 con merge commit `90ebccd40dfafca30927f944264dc34651c87729`, pero su base era la rama `chatgpt/ORIGIN001-010A2-componentes-ui-artesanal-20261218`, no `main`. Por tanto, el merge no equivale a integración en main ni a aceptación de 010A. La cadena reconciliada actual parte de #46 y continúa por #55/#57; #47 se conserva como evento histórico de una línea antigua.
+
+**PR #63:** abierto/en borrador, base `main`, head `docs/documento-colmena-auditoria-20261220`, commit actual `ee18b97594b29e8313e6a7bceeb48e97a7324e9b`. Contiene el Documento Colmena en `docs/COLMENA.md`; solo documentación, sin cambios en código de juego.
+
+La lista completa de ramas y PR debe conservarse como inventario consultable, pero esta sección resume familias y excepciones para que la Colmena no se convierta en una lista inmanejable. La matriz individual sigue pendiente en AUD-017.
