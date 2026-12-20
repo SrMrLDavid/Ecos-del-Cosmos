@@ -734,3 +734,13 @@ Cadena verificada: #39 → #46 → #55 → #57 → #58 → #59 → #60 → #61 �
 **Hallazgo crítico:** el check de paquete del PR #62 falla en `prueba_cinematica_fases.gd`: Godot 4.7.2 informa asignación inválida de `radial_segments` en `TorusMesh`, en `cinematica_inicio.gd:251`, y falla la aserción de cuerpos orbitales registrados. El proceso sale con código 1 y deja avisos de recursos de renderizado. Por el `set -e` del workflow, no se ejecutan los dos tests posteriores de ese job.
 
 No corregí código ni reintenté el run. #62 sigue abierto/en borrador y no debe tratarse como paquete aceptado. El informe separa checks exitosos de headless de validación física y aprobación del PO.
+
+
+### 14.29 Revisión del punto de partida para I-029
+
+Se amplió el documento I-029 con evidencia del menú, carga y cinemática actuales:
+- Menú: célula 3D procedural, partículas CPU, moléculas como nodos, destellos, cámara con paralaje leve y movimiento de célula; no recorre escalas cósmicas.
+- Carga: cuatro láminas procedurales (célula, planeta, galaxia y microorganismos), alternadas con fundidos, más progreso real y consejos. Es una base reutilizable para evolucionar a microescenas contextuales.
+- Cinemática: secuencia fija de 40,5 s y cinco escalas (universo, galaxia, sistema, colisión, origen celular); texto fijo y semilla fija. No es canon final y el check de PR #62 presenta fallo en el constructor de sistema orbital.
+
+I-029 debe diseñarse como director procedural nuevo y desacoplado, no como aleatorizador de la cinemática existente. Puede reutilizar técnicas generales de cámara, transiciones y LOD, pero necesita composición, ritmo, eventos y recursos propios.
