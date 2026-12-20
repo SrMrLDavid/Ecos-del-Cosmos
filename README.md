@@ -16,6 +16,13 @@ Este repositorio es independiente del proyecto universitario CISPPH.
 | `docs/` | Concepto completo, diseño del origen (el Eco) y capturas. |
 | `archivo/` | Respaldos de GENESIS y EON (ver `archivo/README.md`). |
 
+## Diseño y planificación
+
+- [Convención de versiones y subentregas](docs/PLAN_VERSIONADO_ENTRADAS.md)
+- [Referencias cinematográficas y dirección narrativa inicial](docs/narrativa/REFERENCIAS_CINEMATOGRAFICAS_Y_DIRECCION_INICIAL.md)
+- [Apertura Big Bang → protocélula → gameplay](docs/narrativa/APERTURA_BIG_BANG_A_JUGABILIDAD_V0_1.md)
+- [Storyboard 001 — Big Bang a la primera experiencia jugable](docs/narrativa/STORYBOARD_001_BIG_BANG_A_PROTOCELULA.md)
+
 ## Cómo probar
 
 1. Abre `juego/project.godot` con Godot 4.7.2 y ejecuta. La cinemática empieza sola; Espacio la salta.
