@@ -58,8 +58,17 @@ func _ejecutar() -> void:
 	comprobar(not codigo_shader.contains("0.3, 0.95, 0.95"), "el logotipo no conserva el degradado turquesa neón")
 
 	menu.call("_et_criatura")
+	await process_frame
 	var criatura := menu.get("criatura") as Criatura
 	comprobar(criatura != null, "la célula decorativa del menú se crea")
+	if criatura != null:
+		var escala_celula := criatura.global_transform.basis.get_scale()
+		comprobar(absf(escala_celula.x - 1.15) < 0.02,
+			"la célula decorativa usa una escala contenida para no dominar el menú")
+		var tiempo_menu := float(menu.get("t"))
+		var y_esperada := sin(tiempo_menu * 0.53) * 0.9 - 0.35
+		comprobar(absf(criatura.global_position.y - y_esperada) < 0.04,
+			"la trayectoria baja la célula para mantener el flagelo dentro del encuadre")
 	if criatura != null:
 		comprobar(criatura.mat_cuerpo.roughness >= 0.7, "la membrana decorativa tiene acabado mate")
 		comprobar(criatura.mat_cuerpo.metallic_specular <= 0.1, "la membrana decorativa evita el brillo metálico")
