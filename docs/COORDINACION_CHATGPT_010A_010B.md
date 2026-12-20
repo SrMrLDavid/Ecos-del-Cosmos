@@ -201,3 +201,16 @@ Por tanto, **el head vigente de #46 ya estaba basado directamente en el head act
 Las ramas históricas #47/#48, la rama experimental #52, el camino antiguo #49–#51 y el audio original #53/#54 se conservan como historial y antecedentes; no deben confundirse con la cadena canónica reconciliada anterior ni integrarse otra vez sin una auditoría específica.
 
 No hay merge pendiente autorizado. Todos los PR de la cadena actual siguen como borradores abiertos; PR #47 figura históricamente cerrado/merged, y no se intenta revertir ni reescribir ese registro.
+
+
+## Reanudación de 010A.6.2 — 2026-12-20
+
+- PR #62: \`chatgpt/ORIGIN001-010A6.2-revision-visual-cinematica-20261220\`, hija de #61, sin fusionar.
+- Añade captura renderizada de la apertura completa, arnés de primera división, validación de contenido de imágenes y logging de fase/transición/cámara.
+- Incidencias de arnés corregidas durante la revisión: el autoload Cargador se resuelve por ruta desde SceneTree, se limpia el velo que el arranque normal retira, el viewport se calienta antes de capturar, los tiempos cinematográficos no se miden por cantidad fija de frames y la luminancia se calcula con \`Image.get_pixel()\`.
+- La prueba de apertura identificó que las marcas 23/26/28 s pertenecen a fase 3 con transición apagada; las capturas eran oscuras pero tenían planeta y escombros. El umbral se cambió a detalle central más luminancia media.
+- Cambios visuales actuales: campo estelar determinista de 900 puntos y dos brumas suaves en la fase de colisión, reutilizados al enfriar el mundo.
+- La prueba \`prueba_cinematica_fases.gd\` cubre el fondo procedural y su persistencia.
+- CI headless #50574412845 y #50574788522 concluyeron en éxito global, incluida validación estricta de audio (Fallos: 0 y código de salida 0).
+- CI #50575112627 y revisión renderizada #50575112633 están comprobando la última revisión sobre el SHA que incorpora el campo estelar.
+- Sigue pendiente la aceptación de 010A, el paquete fuente verificable y la guía. No iniciar 010B ni reanudar Claude.
