@@ -17,7 +17,7 @@ Todos los siguientes PR permanecen abiertos, en borrador y sin fusionar al momen
 
 | PR | Trabajo | Head SHA | Base declarada | Base SHA declarada | Estado de dependencia |
 |---|---|---|---|---|---|
-| [#39](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/39) | 010A.1 visual artesanal | `6e4ad8a209422c0d176460d30af16c3a8b2ff2d8` | `claude/origin001-e010p-microbio-sensorial` | `568b9a265df0f1b3872f95f217d1db024fa69956` | Base de la línea visual actual |
+| [#39](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/39) | 010A.1 visual artesanal | `500fa0f42425863d7b7a778bc50ea28eb19b7481` | `claude/origin001-e010p-microbio-sensorial` | `568b9a265df0f1b3872f95f217d1db024fa69956` | Base de la línea visual actual |
 | [#46](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/46) | 010A.2 componentes UI | `49e4bab42b81e2504d77e08fa027f421b7c676e0` | rama #39 | `cf394ccc1eeac94d65e0ab73dfbc4fd864d1a4b4` | Base antigua: 25 commits y 9 archivos posteriores de #39 pendientes |
 | [#47](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/47) | 010A.3 menú/partidas/pausa | `4e5c1dc4c8dbb6628ab62e1d9232211d170677c4` | rama #46 | `49e4bab42b81e2504d77e08fa027f421b7c676e0` | Alineada con el head actual de #46 |
 | [#48](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/48) | 010A.4 láminas/carga | `09461267eed7a4cec4b6d765d41fb915bb6d6e09` | rama #47 | `4e5c1dc4c8dbb6628ab62e1d9232211d170677c4` | Alineada con el head actual de #47 |
@@ -30,7 +30,7 @@ Todos los siguientes PR permanecen abiertos, en borrador y sin fusionar al momen
 
 ### 3.1 PR #39 → PR #46: integración con solapamientos
 
-La comparación entre la base que declara #46 y el head de #39 identificó 25 commits y nueve archivos:
+La comparación entre la base que declara #46 y el head actualizado de #39 identificó 31 commits y nueve archivos. Los seis commits adicionales incorporan comprobaciones de material, revisión renderizada y la retirada temporal de los tonos sintéticos del menú; los nueve archivos solapados siguen siendo los mismos:
 
 - `.github/workflows/010a1-menu.yml`
 - `docs/reportes/2026-12-18_ORIGIN001-010A.1-sistema-visual-artesanal.md`
@@ -96,9 +96,13 @@ Cada paso debe ser reversible y mantener los PR en borrador. Si aparece un confl
 - Commit `99803ed48ad826a1ffa591b5a2aef1a9770e5ffc`: la capa inferior del botón se extiende más allá del rectángulo del botón; la prueba ya verifica el desbordamiento por los bordes derecho e inferior.
 - CI #50557995652: pruebas e importación y captura completadas correctamente; se inspeccionó la captura y se vio la capa inferior.
 - Commit `abba4acf0b4cdcf595120c7aa4e5bc8047d96fab`: panel de Opciones con opacidad completa y prueba específica; CI #50558197582 reportó cero fallos en las dos suites estructurales. Captura generada en esa ejecución.
-- Commit `6e4ad8a209422c0d176460d30af16c3a8b2ff2d8`: añade comprobaciones de material mate/opaco para la célula decorativa del menú. CI #50558339444 terminó con los dos trabajos en `success`: importación y pruebas estructurales, más captura renderizada.
-- El artefacto #50558339444 fue descargado y las imágenes `menu_1280x720.png` y `opciones_1280x720.png` fueron abiertas. Se confirma capa inferior visible en botones, panel Opciones opaco y material de célula menos cristalino. Pendiente: la criatura sigue teniendo una silueta lisa y el flagelo sale del encuadre superior; también quedan por desarrollar las moléculas flotantes.
-- El informe visual de PR #39 se actualizó en `docs/reportes/2026-12-19_revision-visual-menu-y-profundidad-ui.md`, commit `2e007f23bec337902ba773c2d3997ae92845aeb1`.
+- Commit `6e4ad8a209422c0d176460d30af16c3a8b2ff2d8`: añade comprobaciones de material mate/opaco para la célula decorativa del menú. CI #50558339444 terminó con los dos trabajos en `success`.
+- Commit `3c2e2f8ec644620af904d3f53de963f962e39043`: desactiva en el menú el pulso tonal que sonaba cada 14–22 segundos y deja temporalmente silencioso el click sintético de interfaz. Las recetas del catálogo y la música de menú no se modificaron.
+- Commit de pruebas `b1f274ed149b63554eb6836f45a49b83aafcc03a`: añade guardas para impedir que se vuelvan a llamar esos dos efectos desde el menú.
+- CI #50558636304 terminó con ambos trabajos en `success`: las dos suites de pruebas (ambas con `Fallos: 0`) y la captura renderizada. La consola confirma «el menú no dispara automáticamente el pulso sintético» y «el menú no reproduce el click electrónico genérico».
+- La cabeza actual de PR #39 es `500fa0f42425863d7b7a778bc50ea28eb19b7481`; los últimos commits posteriores al código son documentales. PR #39 sigue abierto y en borrador.
+- La captura #50558339444 fue abierta y mostró botones con capa inferior visible, panel de Opciones opaco y célula menos cristalina. Pendiente: la criatura sigue teniendo silueta lisa y el flagelo sale del encuadre superior; las moléculas flotantes aún parecen marcadores de prototipo.
+- El informe visual de PR #39 se actualizó en `docs/reportes/2026-12-19_revision-visual-menu-y-profundidad-ui.md`, con los resultados de CI y la nueva decisión temporal de silencio de UI.
 
 Las pruebas en CI usan Godot 4.7.2 y entorno virtual Linux. No equivalen a validación en el PC antiguo del PO ni en el Moto G54.
 
