@@ -257,19 +257,20 @@ func _crear_colision() -> void:
 			direccion = Vector3.UP
 		direccion = direccion.normalized()
 		estrellas.append(direccion * rng_fondo.randf_range(95.0, 175.0))
-		var tono := Color(0.28, 0.40, 0.66).lerp(
-			Color(0.72, 0.58, 0.40), rng_fondo.randf()
+		var tono := Color(0.42, 0.53, 0.78).lerp(
+			Color(0.9, 0.76, 0.56), rng_fondo.randf()
 		)
-		colores.append(tono * rng_fondo.randf_range(0.18, 0.42))
-	var fondo_estelar := _puntos(estrellas, colores, 1.25)
+		# Se mantiene un rango amplio pero legible: estrellas no uniformemente blancas.
+		colores.append(tono * rng_fondo.randf_range(0.36, 0.68))
+	var fondo_estelar := _puntos(estrellas, colores, 1.8)
 	fondo_estelar.name = "FondoEstelar"
 	r.add_child(fondo_estelar)
 
-	var bruma_azul := _luz_suave(Color(0.18, 0.32, 0.58), 105.0, 0.13)
+	var bruma_azul := _luz_suave(Color(0.18, 0.32, 0.58), 118.0, 0.16)
 	bruma_azul.name = "NebulosaLejanaAzul"
 	bruma_azul.position = Vector3(-38.0, 16.0, -100.0)
 	r.add_child(bruma_azul)
-	var bruma_cobre := _luz_suave(Color(0.52, 0.24, 0.14), 82.0, 0.09)
+	var bruma_cobre := _luz_suave(Color(0.52, 0.24, 0.14), 94.0, 0.11)
 	bruma_cobre.name = "NebulosaLejanaCobre"
 	bruma_cobre.position = Vector3(48.0, -22.0, -120.0)
 	r.add_child(bruma_cobre)
