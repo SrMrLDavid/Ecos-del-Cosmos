@@ -458,3 +458,62 @@ Por tanto, no son dos líneas de progreso paralelas ni una prueba de dos ramas d
 | AUD-021 | Crear matriz de brechas de la protocélula: diseño esperado vs código/PR/prueba real | Pendiente |
 | AUD-022 | Reconciliar referencias externas y candidatos de integración con licencias/dependencias actuales | Pendiente |
 | AUD-023 | Clasificar la narrativa actual como histórica/provisional y registrar la puerta de aprobación del PO | Pendiente |
+
+
+### 14.12 Auditoría ampliada del repositorio de referencias Spore: ramas y audio
+
+Se inspeccionaron las seis ramas del repositorio `ArchivosUtilesDeSporeParaEcosDelCosmos`, no solo `main`:
+
+| Rama | Contenido estructural observado | Estado |
+|---|---|---|
+| `main` | README, .gitattributes y carpeta `Spore (Game & Graphics)` | Contiene la biblioteca gráfica extraída; no incluye el árbol de audio |
+| `study/01-inventario-y-analisis-inicial` | Biblioteca gráfica, índice maestro, estudios y manifiestos | Rama de investigación; el índice/estudios se encuentran aquí |
+| `carga/referencias-spore-p1-p2` | Biblioteca gráfica, carpeta `Spore Audio`, carpeta `Player Creations`, README y .gitattributes | Rama con la carga ampliada; no se debe asumir consolidada en main |
+| `setup/git-lfs-extraidos-p1-p2` | README y .gitattributes en raíz | Rama de configuración LFS; no contiene árbol extraído en su raíz |
+| `setup/git-lfs-referencias-spore` | README y .gitattributes en raíz | Rama de configuración LFS; no contiene árbol extraído en su raíz |
+| `Spore-(Game-&-Graphics)` | README y .gitattributes en raíz | Rama de preparación/configuración; no contiene árbol extraído en su raíz |
+
+**Inventario exacto por subárbol en `carga/referencias-spore-p1-p2`:**
+- `Spore (Game & Graphics)`: 49.994 archivos, 568 carpetas; árbol recursivo completo y no truncado.
+- `Spore Audio`: 29.771 archivos, 4 carpetas; árbol recursivo completo y no truncado.
+- `Player Creations`: un único archivo `config.properties`; no se encontró un conjunto de creaciones exportadas dentro de ese árbol.
+- Total de los dos grandes subárboles: 79.765 archivos, sin contar README, .gitattributes ni el config de Player Creations.
+
+**Extensiones del subárbol Spore Audio:**
+- `.snr`: 20.411
+- `.prop_t`: 8.848
+- `.pd`: 289
+- `.pdr`: 79
+- `.instrument`: 65
+- `.sns`: 41
+- `.eapdPixie`: 10
+- `.mp3`: 8
+- `.voice`: 7
+- `.snd`: 6
+- `.mrk`: 3
+- además de un `.log`, un `.properties` y un `.wav`.
+
+La diferencia entre el índice de audio de PR #38 (que informa 29.485 archivos en `audio~` más 275 definiciones vocales y recursos auxiliares) y el recuento total del subárbol (29.771) se explica por sus carpetas y archivos adicionales. No sumar ambos números como si fueran bibliotecas distintas.
+
+**Hallazgos de estructura de audio, no de escucha:** el estudio en PR #38 identifica bibliotecas de variantes semánticas, perfiles de vocalización, mapas de boca, capas ambientales, patrones rítmicos probabilísticos, envolventes de instrumentos y eventos sincronizados con animación. Es arquitectura y metadatos estudiados; no se reprodujeron samples ni se incorporaron audios de Spore al juego.
+
+**Diferencia de ramas:** la documentación de estudio de audio está en PR #38 (rama `chatgpt/investigacion-fuentes-aprovechamiento-20261218`) y el árbol fuente de audio está en la rama `carga/referencias-spore-p1-p2` del repositorio de referencias. No se confirmó que la carpeta Spore Audio esté presente en `main` del repositorio de referencias. Mantener esta distinción y no describir la biblioteca de audio como consolidada en main.
+
+**Procedencia y derechos:** el README de la rama `carga` describe el repositorio como privado, pero la privacidad no concede licencia. Los recursos de Spore siguen siendo de terceros; no copiarlos a Ecos ni al repositorio público. El README también describe `originales/` como estructura prevista, pero no aparece en la raíz observada de la rama `carga`; por tanto, no afirmar que los ZIP originales estén almacenados en GitHub. El índice maestro de la rama de estudio confirma que se subió contenido extraído y que los ZIP originales no se guardaron como contenedores.
+
+Enlaces:
+- [Rama de carga ampliada](https://github.com/SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos/tree/carga/referencias-spore-p1-p2)
+- [Rama de estudio e índice maestro](https://github.com/SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos/tree/study/01-inventario-y-analisis-inicial)
+- [PR #38 — estudio de audio, animación, criaturas y herramientas](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/38)
+
+### 14.13 C.I.S.P.P.H.: límite de auditoría
+
+El repositorio `CISPPH` se mantiene como proyecto independiente. El árbol principal consultado contiene 137 archivos y 18 carpetas (155 entradas). En esta auditoría solo se clasifica como repositorio separado y se verifica su estructura general; no se realiza una revisión funcional detallada de sus sistemas porque no pertenecen al videojuego. No trasladar sus historias, scripts de parqueaderos, UML, requisitos o documentación al repositorio Ecos del Cosmos. Si se necesita estudiar una técnica metodológica, citarla como referencia externa y documentar una propuesta nueva, sin mezclar proyectos.
+
+### 14.14 Nuevas tareas derivadas de la biblioteca de audio
+
+| ID | Tarea | Estado |
+|---|---|---|
+| AUD-024 | Reconciliar la rama de audio Spore `carga/referencias-spore-p1-p2` con los estudios PR #38 y el índice de referencia | Pendiente |
+| AUD-025 | Crear especificación sonora original por eventos, capas, variaciones y sincronización, respetando la preferencia orgánica del PO | Pendiente |
+| AUD-026 | Verificar ramas de referencia y estado de LFS/ZIP sin volver a subir ni redistribuir activos protegidos | Pendiente |
