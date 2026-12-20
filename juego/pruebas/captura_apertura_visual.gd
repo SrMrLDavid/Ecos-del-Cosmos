@@ -129,7 +129,7 @@ func _ejecutar() -> void:
 			" luminancia_promedio=", luminancia_promedio)
 		# Un espacio profundo puede tener pocos puntos luminosos, pero no debe ser negro:
 		# exigimos detalle en el centro (cuerpo/impacto) y luz media por encima del fondo puro.
-		if puntos_centro < 1 or luminancia_promedio <= 0.015:
+		if puntos_centro < 8 or luminancia_promedio <= 0.010:
 			push_error("La captura de apertura parece negra: %s." % nombre)
 			fallos += 1
 			continue
