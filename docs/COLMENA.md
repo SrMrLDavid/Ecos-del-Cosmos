@@ -693,3 +693,17 @@ Hallazgos:
 - T-002–T-006: vitrinas no equivalen a aceptación visual; falta integración de flujo completo, cobertura de menús, validación física, táctil y auditiva, y tests científicos más amplios.
 
 Esta es lectura estática, no se ejecutó Godot ni se inspeccionaron artefactos CI en esta pasada.
+
+
+### 14.26 Auditoría de archivos históricos y repositorios relacionados
+
+Se creó [AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md](auditorias/AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md), que compara el árbol de main y EON, describe la snapshot GENESIS/E023, verifica el inventario del archivo Spore y registra el límite de separación de C.I.S.P.P.H.
+
+Hallazgos:
+- GENESIS/E023 conserva sistemas valiosos para estudiar (Ecos 3D, supervivencia, recolección, industria, refugios, derrumbes, construcción fantasma, audio por notas/capas, misiones), pero son prototipos históricos; requieren fichas y rediseño, no integración directa.
+- El concepto completo antiguo propone 2D/top-down, mientras que la dirección posterior es 3D continuo; se debe conservar el primero como historia, no autoridad actual.
+- `eon-respaldo` no es copia exacta de main: 11 archivos comunes tienen SHA diferente; 74 rutas están solo en main y 48 solo en EON.
+- El repositorio Spore main tiene 49.996 archivos; el README describe ZIP originales previstos, pero no aparecen en el árbol main observado. Los estudios previos son muestreo, no inspección funcional total.
+- C.I.S.P.P.H. tiene 137 archivos y sigue siendo proyecto académico independiente; no incorporar su código, datos, historia o sistemas a Ecos.
+
+El informe distingue inventario exhaustivo de rutas y lectura semántica por muestras; no afirma haber leído todos los binarios ni los 49.996 archivos de Spore.
