@@ -72,6 +72,12 @@ func _init() -> void:
 	var sombra_menu := menu_boton.get_node_or_null("SombraMaterial") as Panel
 	comprobar(sombra_menu != null, "botón principal incluye capa inferior de material")
 	comprobar(sombra_menu != null and sombra_menu.z_index < 0, "la sombra queda detrás del botón sin cambiar el orden de controles")
+	comprobar(
+		sombra_menu != null
+		and sombra_menu.position.x + sombra_menu.size.x > menu_boton.custom_minimum_size.x
+		and sombra_menu.position.y + sombra_menu.size.y > menu_boton.custom_minimum_size.y,
+		"la capa inferior sobresale por los bordes derecho e inferior del botón"
+	)
 	comprobar(deslizador.focus_mode == Control.FOCUS_ALL, "deslizador admite foco")
 	comprobar(deslizador.get_theme_stylebox("slider") is StyleBoxFlat, "pista del deslizador usa estilo artesanal")
 	comprobar(deslizador.get_theme_icon("grabber") is Texture2D, "deslizador usa pomo procedural")
