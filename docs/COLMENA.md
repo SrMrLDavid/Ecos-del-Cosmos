@@ -835,7 +835,7 @@ Se confirmó que algunos `.prop_t` son texto con curvas de amplitud/lip-sync; lo
 Addendum en la auditoría histórica:
 - El árbol exacto de Game & Graphics tiene 8.851 PNG; PR #38 §13.1 dice 8.759, discrepancia de 92 que queda anotada para corregir sin reescribir el historial.
 - `Spore Audio` contiene 29.770 archivos en cuatro subdirectorios y un `config.properties` raíz: 29.771 total.
-- En main, el menú usa `burbuja.ogg` como clic/hover; carga `pulso_eco.ogg` pero no lo reproduce en la escena de menú inspeccionada. PR #39 deja `_sonido()` sin reproducción y retira un pulso periódico de una versión anterior, pero sigue abierto/no integrado. No se escuchó subjetivamente el audio.
+- En main, el menú usa `burbuja.ogg` como clic/hover y reproduce `pulso_eco.ogg` automáticamente cada 14–22 s. PR #39 deja `_sonido()` sin reproducción y elimina el pulso periódico, pero sigue abierto/no integrado. Main aún conserva ambos sonidos; no se escucharon subjetivamente.
 
 
 ### 14.39 Investigación de herramientas: PR #28 frente a PR #38
