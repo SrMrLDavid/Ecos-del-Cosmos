@@ -29,8 +29,15 @@ func _ejecutar() -> void:
 	root.size = Vector2i(1280, 720)
 	await process_frame
 	Partida.semilla = 731
-	Cargador.destino = "res://escenas/menu.tscn"
-	Cargador.tipo_carga = "partida"
+	# En un script de SceneTree el autoload no está disponible como identificador global;
+	# se obtiene desde el árbol para no acoplar la prueba al compilador del script.
+	var cargador := root.get_node_or_null("Cargador")
+	if cargador == null:
+		push_error("No se encontró el autoload Cargador.")
+		quit(1)
+		return
+	cargador.set("destino", "res://escenas/menu.tscn")
+	cargador.set("tipo_carga", "partida")
 	var escena := load("res://escenas/carga.tscn") as PackedScene
 	if escena == null:
 		push_error("No se pudo cargar res://escenas/carga.tscn")
