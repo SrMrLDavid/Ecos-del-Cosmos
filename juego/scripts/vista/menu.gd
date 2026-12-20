@@ -233,7 +233,7 @@ func _etiqueta_logo(texto: String, tam: int, contorno: bool, padre: Control, sh:
 	padre.add_child(l); return l
 
 func _crear_opciones(padre: Control) -> void:
-	panel_opc = TemaHud.panel(0.9); panel_opc.set_anchors_preset(Control.PRESET_CENTER)
+	panel_opc = TemaHud.panel(1.0); panel_opc.set_anchors_preset(Control.PRESET_CENTER)
 	TemaHud.centrar(panel_opc, 660); padre.add_child(panel_opc)
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 12); panel_opc.add_child(v)
 	var t1 := TemaHud.etiqueta("Opciones", 30, TemaHud.ACENTO); t1.add_theme_font_override("font", TemaHud.fuente()); v.add_child(t1)
