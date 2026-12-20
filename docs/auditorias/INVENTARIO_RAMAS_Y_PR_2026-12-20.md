@@ -344,3 +344,99 @@
 
 - `docs/propuestas/2026-12-15_nota-po-claude-direccion-experiencia-y-mecanicas-007-010.md`
 
+
+## Archivos modificados por PR — parte 3 (#26–#37)
+
+### PR #26
+
+- `docs/reportes/2026-12-15_R-01-revision-cientifica-protocelula.md`
+
+### PR #27
+
+- `docs/COORDINACION.md`
+- `docs/propuestas/2026-12-15_respuesta-claude-nota-po-experiencia-007-010.md`
+
+### PR #28
+
+- `docs/RECURSOS_EXTERNOS.md`
+- `docs/TAREAS.md`
+- `docs/reportes/2026-12-15_R-22-investigacion-herramientas-gratuitas-produccion.md`
+
+### PR #29
+
+- `docs/COORDINACION.md`
+- `docs/reportes/2026-12-16_auditoria-herencia-eon-y-revision-de-propuestas.md`
+
+### PR #30
+
+- `docs/COORDINACION.md`
+- `docs/DECISIONES_DEL_PO.md`
+- `docs/TAREAS.md`
+- `docs/propuestas/2026-12-16_E008_guion_v1_para_revision_del_PO.md`
+- `docs/propuestas/2026-12-16_microbio_sensorial_y_hija_con_energia_propuesta.md`
+- `docs/propuestas/2026-12-16_reglas_muerte_linaje_y_herencia_propuesta.md`
+- `docs/reportes/2026-12-16_comparacion-profunda-eon-origen-experiencia.md`
+
+### PR #31
+
+- `docs/ARQUITECTURA.md`
+- `juego/datos/microbios.json`
+- `juego/pruebas/captura_microbios.gd`
+- `juego/pruebas/escenas_captura_microbios.tscn`
+- `juego/pruebas/prueba_arquitectura.gd`
+- `juego/pruebas/prueba_microbios.gd`
+- `juego/pruebas/prueba_microbios.gd.uid`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/etapas/celula/microbios.gd`
+- `juego/scripts/etapas/celula/microbios.gd.uid`
+- `juego/scripts/etapas/celula/sim_celula.gd`
+- `juego/scripts/nucleo/version.gd`
+
+### PR #32
+
+- `docs/COORDINACION.md`
+- `docs/DECISIONES_DEL_PO.md`
+- `docs/TAREAS.md`
+- `docs/propuestas/2026-12-17_E008_guion_v2_propuesta.md`
+- `docs/propuestas/2026-12-17_R0-R6_v2_muerte-descendencia-linaje.md`
+- `docs/propuestas/2026-12-17_direccion-artistica-cosmic-handcrafted.md`
+- `docs/propuestas/2026-12-17_direccion-sonora-original.md`
+- `docs/reportes/2026-12-17_revision_chatgpt_microbio-protocelula-habitats-y-herencia.md`
+
+### PR #33
+
+- `docs/COORDINACION.md`
+- `docs/IDEAS.md`
+- `docs/RECURSOS_EXTERNOS.md`
+- `docs/TAREAS.md`
+- `docs/propuestas/2026-12-17_arquitectura-clean-room_editor-anatomia-animacion-efectos.md`
+- `docs/propuestas/2026-12-17_protocolo-uso-referencias-Spore-y-reconstruccion-original.md`
+- `docs/reportes/2026-12-17_inventario-y-riesgos_archivos-Spore-P1-P2.md`
+
+### PR #34
+
+- `docs/COORDINACION.md`
+- `docs/TAREAS.md`
+- `docs/propuestas/2026-12-17_E008_guion_v3_punto_medio.md`
+- `docs/propuestas/2026-12-17_E010_v2_preparacion_y_clasificacion.md`
+
+### PR #35
+
+- `docs/reportes/2026-12-17_ORIGIN001-010A-identidad-visual-artesanal.md`
+- `docs/reportes/2026-12-17_inventario-verificado-Spore-P1-P2.md`
+- `juego/pruebas/prueba_tema_artesanal.gd`
+- `juego/scripts/ui/tema_artesanal.gd`
+- `juego/scripts/ui/tema_hud.gd`
+
+### PR #36
+
+- `docs/reportes/2026-12-17_ORIGIN001-010B-materialidad-plastilina-celula.md`
+- `juego/pruebas/prueba_tema_artesanal.gd`
+- `juego/scripts/etapas/celula/criatura.gd`
+- `juego/scripts/ui/tema_artesanal.gd`
+
+### PR #37
+
+- `docs/archivo-maestro-spore/README.md`
+- `docs/archivo-maestro-spore/resumen-verificacion.json`
+
