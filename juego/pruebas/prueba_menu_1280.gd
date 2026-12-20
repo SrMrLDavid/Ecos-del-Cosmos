@@ -14,6 +14,11 @@ func _initialize() -> void:
 
 func _ejecutar() -> void:
 	root.size = Vector2i(1280, 720)
+	var codigo_menu := FileAccess.get_file_as_string("res://scripts/vista/menu.gd")
+	comprobar(not codigo_menu.contains('Sonido.efecto("pulso"'),
+		"el menú no dispara automáticamente el pulso sintético")
+	comprobar(not codigo_menu.contains('Sonido.efecto("ui_click"'),
+		"el menú no reproduce el click electrónico genérico")
 	var escena := load("res://escenas/menu.tscn") as PackedScene
 	comprobar(escena != null, "la escena de menú se carga")
 	if escena == null:
