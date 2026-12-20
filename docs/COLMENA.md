@@ -25,7 +25,7 @@ Capas de trabajo:
 
 **Inventario estructural consultado en esta auditoría (rama main):**
 - Ecos del Cosmos: 273 entradas en el árbol recursivo (240 archivos, 33 carpetas).
-- Archivo Spore: 50.565 entradas (49.996 archivos, 569 carpetas).
+- Archivo Spore main: 50.565 entradas (49.996 archivos, 569 carpetas). La rama `carga/referencias-spore-p1-p2` añade además `Spore Audio` (29.771 archivos); no está en main.
 - CISPPH: 155 entradas (137 archivos, 18 carpetas).
 
 Estos conteos describen árboles de Git consultados, no validan el contenido interno de cada archivo ni garantizan que cada recurso sea utilizable.
@@ -36,22 +36,22 @@ Estos conteos describen árboles de Git consultados, no validan el contenido int
 
 | Documento | Función / autoridad | Estado de lectura |
 |---|---|---|
-| `README.md` | Entrada pública al repositorio | Identificado; revisar coherencia con decisiones posteriores |
-| `docs/ORIGIN_001.md` | Contrato y alcance de ORIGIN 001 PROTOTYPE; define objetivo, entradas y criterios de cierre | Leído parcialmente; autoridad para alcance de la versión |
+| `README.md` | Entrada pública al repositorio | Leído; revisar coherencia con decisiones posteriores |
+| `docs/ORIGIN_001.md` | Contrato y alcance de ORIGIN 001 PROTOTYPE; define objetivo, entradas y criterios de cierre | Leído; autoridad para alcance de la versión |
 | `docs/HOJA_DE_RUTA.md` | Mapa de versiones ORIGIN 001+ y etapas posteriores | Leído; plan de alto nivel |
 | `docs/REGISTRO_DE_VERSIONES.md` | Semántica de generación, versión, entrada, build y criterios de fase | Leído; autoridad para nomenclatura y cierre |
 | `docs/ARQUITECTURA.md` | Organización técnica y reglas de separación simulación/vista/datos | Leído; describe reconstrucción EON/ORIGIN de main |
 | `docs/AUDITORIA.md` | Veredictos de sistemas heredados, pruebas y limitaciones conocidas | Leído; fechado 12-dic-2026 |
-| `docs/DISENO_PROTOCELULA.md` | Experiencia, verbos, necesidades, alimentación, locomoción y diseño de etapa | Leído parcialmente |
+| `docs/DISENO_PROTOCELULA.md` | Experiencia, verbos, necesidades, alimentación, locomoción y diseño de etapa | Leído; requisitos contrastados con main |
 | `docs/PROGRESO.md` | Continuación de la bitácora EON, Entrada 012 (reconstrucción de cimientos) | Leído; completa la secuencia del progreso raíz |
 | `PROGRESO.md` | Bitácora histórica EON, Entradas 001–011 | Leído íntegramente; no es el progreso ORIGIN actual |
-| `docs/PLAN_MAESTRO.md` | Documento histórico/plan previo; comprobar migración de contenido | Identificado; lectura pendiente |
-| `docs/ESTUDIO_REPOSITORIOS.md` | Evaluación de repositorios externos y reutilización | Identificado; lectura pendiente |
-| `docs/INVENTARIO_RECURSOS.md` | Inventario y veredictos de recursos heredados | Identificado; lectura pendiente |
-| `docs/CALIDAD_VISUAL_Y_RENDIMIENTO.md` | Criterios visuales, presupuestos y degradación | Identificado; lectura pendiente |
-| `docs/DISENO_CONTINUIDAD_ESCALAS.md` | Continuidad causal y transición de escalas | Identificado; lectura pendiente |
-| `docs/Registro_de_Desarrollo_001.md` | Registro histórico complementario | Identificado; lectura pendiente |
-| `docs/CREDITOS.md`, `docs/ESTILO_Y_PORTABILIDAD.md`, `docs/NECESIDADES_CELULARES.md` | Procedencia, portabilidad y necesidades de diseño | Identificados; lectura pendiente |
+| `docs/PLAN_MAESTRO.md` | Documento histórico/plan previo; comprobar migración de contenido | Leído; rotulado como sustituido por HOJA_DE_RUTA y ORIGIN_001 |
+| `docs/ESTUDIO_REPOSITORIOS.md` | Evaluación de repositorios externos y reutilización | Leído; estudio histórico de 18 repositorios, licencias a revalidar |
+| `docs/INVENTARIO_RECURSOS.md` | Inventario y veredictos de recursos heredados | Leído; inventario histórico, contrastado con árbol y auditorías |
+| `docs/CALIDAD_VISUAL_Y_RENDIMIENTO.md` | Criterios visuales, presupuestos y degradación | Leído; presupuestos provisionales, no benchmark físico |
+| `docs/DISENO_CONTINUIDAD_ESCALAS.md` | Continuidad causal y transición de escalas | Leído; contiene hallazgos 3/5 hábitats y atmósfera primordial |
+| `docs/Registro_de_Desarrollo_001.md` | Registro histórico complementario | Leído; histórico, no autoridad ORIGIN actual |
+| `docs/CREDITOS.md`, `docs/ESTILO_Y_PORTABILIDAD.md`, `docs/NECESIDADES_CELULARES.md` | Procedencia, portabilidad y necesidades de diseño | Leídos; créditos incompletos, portabilidad sin benchmark, necesidades metabólicas parcialmente no implementadas |
 
 ### 3.2 Documentación histórica y ramas
 
@@ -94,7 +94,7 @@ Una idea documentada no es una función implementada. Una PR abierta no es una e
 
 ## 6. Árbol de PR y ramas — primera reconstrucción
 
-El inventario API paginado del 20-dic-2026 devuelve **97 ramas** (25 backup, 56 chatgpt, 12 claude, 2 docs, 1 eon-respaldo y main) y **62 PR** (61 abiertas, 1 cerrada/fusionada). La cifra anterior de 96 ramas/61 PR quedó desactualizada al incorporar el trabajo de Colmena. El árbol requiere una matriz completa de base, head, commits, archivos, merge y estado; los números no representan tareas independientes.
+El inventario API paginado del 20-dic-2026 devuelve **97 ramas** (25 backup, 56 chatgpt, 12 claude, 2 docs, 1 eon-respaldo y main) y **63 PR** (62 abiertas, 1 cerrada/fusionada). La cifra anterior de 96 ramas/61 PR quedó desactualizada al incorporar el trabajo de Colmena. El árbol requiere una matriz completa de base, head, commits, archivos, merge y estado; los números no representan tareas independientes.
 
 ### PR que forman una secuencia reciente de ORIGIN 001
 - #55 010A.3 reconciliada.
@@ -114,18 +114,18 @@ El inventario API paginado del 20-dic-2026 devuelve **97 ramas** (25 backup, 56 
 - #43 — planetas vírgenes, catástrofes y renovación ecológica.
 - #44 — evolución ramificada y prioridades del bucle jugable.
 - #1 — documentación de memoria y coordinación.
-- #63 — Documento Colmena; borrador abierto, base main, rama docs/documento-colmena-auditoria-20261220.
+- #63 — Documento Colmena; borrador abierto, base main, rama docs/documento-colmena-auditoria-20261220. Último HEAD debe consultarse en GitHub; sin checks publicados al corte.
   
 La matriz completa de PR debe registrar para cada uno: número, título, estado, draft, base, head, commits, archivos cambiados, PR padre/hijo, duplicidad, evidencia CI, artefactos, aprobación del PO y recomendación (conservar, reconciliar, cerrar por supersesión o mantener pendiente). No ejecutar cierres ni fusiones como parte de la auditoría.
 
 ## 7. Ideas con IDs persistentes
 
-- `docs/IDEAS.md` existe en `docs/memoria-y-coordinacion`, no se confirmó en main.
-- I-001–I-020 están en ese documento; la lectura confirma principios de continuidad 3D, escalas, ciencia, rendimiento Moto g54, sonido, flujo open source, animación y editor de criatura.
-- I-019: editor anatómico libre aprobado como concepto por el PO el 13-dic; es propuesta no implementada y requiere decidir arquitectura/ubicación. No reducirlo a una lista de mejoras comprables.
-- I-021–I-024, confirmadas en el diff de PR #14: catástrofes naturales multiescala; fenómenos estelares/galácticos/cosmológicos futuros; especies inteligentes/civilizaciones no necesariamente humanoides; trazabilidad de ideas, búsquedas, pruebas y decisiones.
-- I-025–I-028, descritas por PR #33: editor anatómico basado en rasgos y conectores; generador paramétrico de apéndices por curvas; recetas originales de efectos; catálogo visual de descubrimientos y recursos.
-- Los estados de estas ideas deben verificarse contra sus documentos y decisiones del PO; no convertir propuestas en requisitos aprobados por inferencia.
+`docs/IDEAS.md` existe en `docs/memoria-y-coordinacion`, no en main; se leyó íntegramente la versión I-001–I-020.
+- I-001–I-020: catálogo histórico de ideas; I-019 es el editor anatómico libre aprobado como concepto por el PO, no implementado. No reducirlo a una lista de mejoras comprables.
+- PR #14 añade I-021–I-024 (catástrofes multiescala, fenómenos cosmológicos, civilizaciones no humanoides, trazabilidad).
+- PR #33 añade I-025–I-028 (editor por rasgos/conectores, apéndices por curvas, recetas originales de efectos, catálogo visual), pero su copia de `IDEAS.md` omite I-021–I-024 porque parte de otra base.
+- I-029 — Ventana viva al universo — está registrada en `docs/ideas/I-029_VENTANA_VIVA_UNIVERSO_MENU_CARGA.md` en la rama de Colmena.
+- PR #14 y #33 siguen abiertos/no integrados; reconciliar I-001–I-029 en un libro canónico sin borrar procedencia ni convertir propuestas en decisiones.
 
 ## 8. Referencias Spore: protocolo de aprovechamiento original
 
@@ -167,6 +167,8 @@ Cada tarjeta debe contener:
 - Evidencia y decisión del PO cuando corresponda.
 
 Trello muestra trabajo y estado; GitHub conserva el contenido y la trazabilidad completa. Mover a **Terminado** solo cuando se cumplan los criterios y pruebas y exista la aprobación requerida. No usar etiquetas genéricas de plantilla como única fuente de estado.
+
+**Estado al 20-dic-2026:** tablero con 8 listas de flujo y 51 tarjetas abiertas: Bandeja 1; Por investigar 40; Por decidir 7; En progreso 2; En revisión 1; Planificado 0; Terminado 0; Archivado 0. Las 51 tarjetas abiertas tienen al menos una etiqueta por tipo. La tarea OPS-001 sigue en progreso; falta completar prioridad/dependencias/fuentes en varias descripciones y revisar duplicados/históricos. No archivar ni borrar tarjetas durante la auditoría.
 
 ## 10. Registro de contradicciones y riesgos detectados
 
