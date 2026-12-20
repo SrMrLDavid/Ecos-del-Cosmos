@@ -240,7 +240,7 @@ static func boton_menu(
 	var sombra := Panel.new()
 	sombra.name = "SombraMaterial"
 	sombra.position = Vector2(3, 5)
-	sombra.size = Vector2(ancho - 6.0, alto - 5.0)
+	sombra.size = Vector2(ancho, alto)
 	sombra.z_index = -1
 	sombra.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sombra.add_theme_stylebox_override(
