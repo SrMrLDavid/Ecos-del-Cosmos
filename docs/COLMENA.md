@@ -678,3 +678,18 @@ La propuesta también explora pantallas de carga con microescenas relacionadas c
 **Reglas:** proceduralidad contextual y ponderada, variedad sin repetición evidente, plausibilidad física, equilibrio entre calma y sucesos extraordinarios, LOD/fallback y presupuestos compatibles con PC modesto y Moto g54. Decidir si cada evento es una viñeta decorativa o un acontecimiento persistente del universo; no fingir consecuencias en la partida si es solo ambientación.
 
 **Estado:** idea registrada por solicitud del PO el 20-dic-2026. Pendiente de investigación, prototipo visual y decisión. No implementar aún ni modificar el menú actual.
+
+
+### 14.25 Auditoría estática de escenas, sistemas auxiliares y pruebas
+
+Se creó [AUDITORIA_ESTATICA_ESCENAS_SISTEMAS_PRUEBAS_2026-12-20.md](auditorias/AUDITORIA_ESTATICA_ESCENAS_SISTEMAS_PRUEBAS_2026-12-20.md), cubriendo configuración Godot, escenas, consejos, aviso, transición, SDF, decorado micro, versión y pruebas.
+
+Hallazgos:
+- X-001: revisar consejos de carga contra mecánicas reales y grado de incertidumbre científica.
+- X-002: aviso inicial aún tiene nombre provisional y mensajes cuya correspondencia con guardado/opciones debe verificarse.
+- X-003: transición radial es un efecto de salto reutilizable, no el lenguaje definitivo para cada escala.
+- X-004/X-005: SDF y decorado micro son bases útiles, pero no editor de escultura ni simulación por sí mismos.
+- T-001: varias pruebas imprimen fallos, pero terminan con `quit()` sin código de error condicionado; normalizar para que CI no dé falsos positivos.
+- T-002–T-006: vitrinas no equivalen a aceptación visual; falta integración de flujo completo, cobertura de menús, validación física, táctil y auditiva, y tests científicos más amplios.
+
+Esta es lectura estática, no se ejecutó Godot ni se inspeccionaron artefactos CI en esta pasada.
