@@ -308,3 +308,17 @@ La prueba de menú ahora comprueba que `menu.gd` no vuelva a llamar directamente
 No introducir otro tono sintético como sustituto. Para la interfaz artesanal, investigar sonidos discretos de papel, madera, cartón y contacto físico —con origen y licencia verificados— y evaluar si realmente mejoran la respuesta. El silencio es preferible a un sonido genérico molesto.
 
 Este cambio no significa que el resto de los efectos del juego estén auditados. La revisión debe continuar por categoría: interfaz, biología, locomoción/contacto, herramientas, ambiente, música y cinemáticas.
+
+
+## 12. Aplicación independiente: crecimiento parametrizado de partes biológicas
+
+La inspección de las plantillas modulares de Spore reforzó una idea para Ecos del Cosmos: que la presencia de una parte no tenga que significar siempre que se muestra al 100 %. Una parte puede estar presente en el genoma y conservar un nivel de desarrollo, escala o maduración.
+
+Se hizo un primer cambio de código independiente:
+- `Genoma.con_parte(g, tipo, crecimiento = 1.0)` permite declarar el crecimiento inicial entre 0 y 1;
+- `Criatura._crear_partes()` utiliza el campo `crec` cuando está presente; los genomas antiguos o partes que no tengan ese campo siguen usando 1.0;
+- el menú usa crecimiento 0.35 en el flagelo de su organismo decorativo, para ajustar longitud y lectura de silueta sin introducir excepciones de geometría ni modificar el material global.
+
+**Validación:** CI #50559023525 terminó con éxito en importación, pruebas estructurales y captura renderizada. Las pruebas comprobaron que el valor 0.35 aparece en el genoma y es respetado por la criatura. La captura mostró que el flagelo ya no se corta por el borde superior.
+
+Este cambio es una primera capacidad de datos propia de Ecos del Cosmos, no una copia de los sistemas o assets de Spore. Más adelante puede utilizarse para crecimiento gradual, regeneración, maduración y variación morfológica; esas posibilidades siguen siendo propuestas, no implementación terminada.
