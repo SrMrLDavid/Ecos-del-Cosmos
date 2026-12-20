@@ -57,3 +57,4 @@ La prioridad inmediata es completar **010A** antes de entrar en **010B**. La inv
 
 - [Referencias stop-motion, recursos reutilizables y dirección sonora](REFERENCIAS_STOP_MOTION_RECURSOS_Y_DIRECCION_SONORA.md): procesos de The Midnight Walk, Harold Halibut y Papetura; fuentes CC0/MIT y licencias de audio; criterios de diseño sonoro expresados por el PO.
 - [Estudio de Spore: audio, animación, criaturas, efectos y arquitectura de sistemas](ESTUDIO_SPORE_AUDIO_ANIMACION_Y_SISTEMAS.md): inventario recursivo de P1/P2, arquitectura de audio por eventos y capas, sincronización de animación/sonido/partículas, locomoción, componentes modulares, LOD y límites de propiedad/almacenamiento.
+- [Mapa de dependencias y reconciliación controlada de 010A](../reportes/2026-12-19_mapa-de-dependencias-y-reconciliacion-010A.md): relación real entre PR #39 y #46–#53, bases antiguas, diferencias de código/documentación y secuencia segura de integración.
