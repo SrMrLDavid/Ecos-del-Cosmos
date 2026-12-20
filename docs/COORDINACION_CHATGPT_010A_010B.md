@@ -131,3 +131,11 @@ Solo al terminar y documentar las entregas acordadas:
 - Se incorporan pruebas de detección de entrada (34 aserciones) y transición visual/cinemática. La batería de #60 debe ejecutarse sobre esta base nueva; las CI históricas de #51 no sustituyen la nueva ejecución.
 - Pendiente: CI propia, capturas renderizadas de los flujos integrados, pruebas con mando real, PC Windows, PC antiguo y Moto G54.
 - El sistema de entrada adapta la presentación, no altera la simulación ni reinicia la escena al cambiar de dispositivo.
+
+
+## Reconciliación 010A.6.1 sobre la integración global actual — 2026-12-20
+- PR #53 queda como registro histórico del arreglo de audio sobre la rama antigua #51.
+- El seguimiento activo es PR #61, rama `chatgpt/ORIGIN001-010A6.1-audio-reconciliada-20261220`, basada en PR #60.
+- Se portan la precarga idempotente, las tareas estáticas WorkerThreadPool, el layout de buses fijo, los bancos de voces, los buses de fundido, la espacialización propia de la baliza y la música de cinemática.
+- El test de audio ahora requiere `Fallos: 0` y cierre de Godot con código 0; timeout 120 s y GDB diagnóstico en fallo. No se convierte el aborto 134 en advertencia.
+- CI propia de #61 pendiente. La escucha real y las pruebas de hardware siguen pendientes.

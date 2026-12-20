@@ -1,0 +1,132 @@
+# Protocolo de finalización, paquete ZIP y aceptación del PO — 010A
+
+**Proyecto:** Ecos del Cosmos / ORIGIN 001-PROTOTYPE  
+**Fecha de registro:** 2026-12-19  
+**Estado:** regla de trabajo confirmada por el Product Owner. Este documento define un procedimiento obligatorio; no certifica que 010A esté terminada.
+
+## 1. Instrucción expresa del Product Owner
+
+El PO aclaró que la aceptación de 010A no consiste en revisar una lista de PR ni en aceptar una afirmación de ChatGPT. El orden correcto es:
+
+1. ChatGPT debe completar el alcance de 010A y realizar una revisión interna seria de código, escenas, recursos, experiencia, integración, pruebas y riesgos.
+2. ChatGPT solo puede anunciar que la versión está lista para revisión cuando tenga evidencia suficiente y no conozca bloqueadores pendientes que hagan prematura la entrega.
+3. En ese momento debe preparar y entregar un **ZIP completo del juego correspondiente a una revisión exacta y trazable**.
+4. Junto al ZIP debe entregar una guía de prueba concreta: qué abrir, qué recorrer, qué acciones ejecutar, qué controles probar, qué comportamiento debe observar el PO y qué incidencias/capturas debe devolver.
+5. El PO probará la entrega. Si encuentra problemas, ChatGPT los corregirá y generará un nuevo paquete de prueba vinculado a otro SHA exacto.
+6. Solo después de que las pruebas del PO resulten satisfactorias y el PO confirme expresamente que acepta 010A podrá iniciarse la implementación de 010B.
+
+**No basta con que CI esté verde. No basta con que el proyecto importe. No basta con que ChatGPT considere visualmente correcta una captura aislada. No se inicia 010B por calendario, por terminar una subentrega ni por tener muchos PR abiertos.**
+
+## 2. Dos puertas de aceptación distintas
+
+### Puerta A — Preparación interna de ChatGPT
+
+Antes de crear el paquete para el PO se deben cumplir y documentar estos puntos:
+
+- **Base de código:** identificar y reconciliar los commits/ramas/PR que realmente componen la versión; comprobar que no se han omitido cambios útiles ni duplicado funcionalidades. Usar un commit SHA exacto y crear respaldo.
+- **Integridad del proyecto:** abrir/importar el proyecto completo en Godot 4.7.2; comprobar escenas, scripts, autoloads, recursos, catálogos, rutas y dependencias.
+- **Compilación:** no dejar errores de parseo, dependencias que fallen al cargar, advertencias críticas ignoradas ni recursos esenciales ausentes.
+- **Pruebas automatizadas:** ejecutar las pruebas específicas y la batería funcional/UI; registrar comando, versión del motor, resultado y enlaces a CI. Las suites de diagnóstico no pueden convertir abortos o salidas no nulas en un éxito.
+- **Recorrido funcional completo:** iniciar el juego, navegar, crear/continuar/borrar/importar/exportar partidas cuando esas funciones existan, modificar opciones, pausar/reanudar/guardar/salir y entrar/salir de las etapas cubiertas por 010A. No basta con probar scripts aislados.
+- **Experiencia de entrada:** revisar teclado/ratón, mando y táctil según corresponda; foco, prompts, botón atrás, navegación y comportamiento al cambiar de dispositivo.
+- **Arte e interacción:** revisar menú, ranuras, opciones, pausa, carga, HUD, transiciones, apertura, microcinemáticas y escenas representativas. Confirmar que comparten la identidad artesanal y que los estados de control se entienden.
+- **Dirección visual:** materialidad de arcilla/plastilina, papel/cartón/madera y materiales orgánicos según el contexto; volumen, composición, iluminación, legibilidad y movimiento. No aplicar una limitación global de FPS para simular stop-motion; los controles/cámara deben conservar respuesta.
+- **Cinemática/narrativa:** comprobar continuidad, salto, subtítulos y retorno a juego. La historia actual no se debe presentar como canon mientras no haya sido aceptada por el PO; si una parte narrativa es necesaria para cerrar la experiencia, debe presentarse como decisión pendiente y resolverse con el PO antes de declarar final esa parte.
+- **Accesibilidad y escalado:** revisar resoluciones, relaciones de aspecto, tamaños de controles, contraste, áreas táctiles, opción de reducir movimiento/sonido cuando esté implementada y lectura en pantallas pequeñas.
+- **Rendimiento/compatibilidad:** medir, no adivinar. Documentar FPS, memoria, CPU/GPU, tiempos de carga, temperatura/estabilidad cuando existan datos. Los resultados de CI headless no certifican el PC antiguo ni Android.
+- **Revisión de regresiones:** verificar que la nueva capa visual no rompa guardados, navegación, controles, carga, simulación ni audio preexistentes.
+- **Informe de límites:** enumerar honestamente lo que se probó, lo que no se pudo probar y los riesgos residuales. No describir una prueba simulada como prueba en dispositivo real.
+
+Si algún punto esencial no se cumple, la versión todavía no está lista para presentarse como candidata final. Se continúa trabajando; no se pide al PO que actúe como depurador de una entrega incompleta.
+
+### Puerta B — Prueba y aceptación del Product Owner
+
+Una vez superada la Puerta A, ChatGPT entrega el ZIP y una guía. El PO ejecuta las pruebas en sus equipos disponibles y devuelve resultados. ChatGPT atiende los fallos y, si hace falta, publica otra revisión.
+
+El estado pasa por estos términos sin confundirlos:
+
+- **Desarrollo:** trabajo activo; no entregar como versión final.
+- **Candidata interna:** ChatGPT está revisando; todavía no se entrega al PO.
+- **Lista para revisión del PO:** Puerta A satisfecha; paquete y guía preparados.
+- **En prueba del PO:** el usuario está ejecutando el paquete.
+- **Correcciones solicitadas:** se detectaron problemas; el paquete anterior no queda aceptado.
+- **Aceptada por el PO:** el usuario declara expresamente que la versión cumple.
+- **010A cerrada:** la aceptación del PO, el SHA aceptado, el ZIP y el informe final quedan registrados.
+
+Una frase de cortesía, el silencio, la descarga del ZIP o el inicio de la prueba no equivalen a aceptación.
+
+## 3. Qué debe incluir el ZIP
+
+El objetivo es entregar un paquete autosuficiente y verificable:
+
+### Proyecto fuente Godot
+- Carpeta completa e importable de Godot 4.7.2.
+- `project.godot`, escenas, scripts, recursos, datos, fuentes, texturas, audio, shaders y addons usados.
+- Estructura de carpetas y rutas intactas.
+- README de apertura, versión exacta del motor y cómo ejecutar el juego.
+- Avisos/licencias y atribuciones de recursos de terceros cuando corresponda.
+- Manifiesto con nombre de versión, commit SHA, fecha, base, contenido y límites conocidos.
+- Hash SHA-256 del ZIP para comprobar integridad.
+
+### Build ejecutable para pruebas
+Siempre que se pueda exportar y verificar de forma reproducible, incluir también una build Windows compatible con el entorno objetivo. La build y el proyecto fuente deben corresponder al mismo SHA y configuración. Si la exportación no está disponible o falla, indicarlo expresamente; no sustituir un ejecutable no probado por la promesa de que existe.
+
+### Limpieza y procedencia
+- Excluir `.git`, cachés locales de importación (`.godot`), temporales, logs personales y archivos ajenos al juego.
+- No eliminar recursos fuente necesarios para importar o ejecutar.
+- No incluir archivos propietarios de Spore ni assets cuya licencia/procedencia no permita redistribución.
+- Generar el ZIP desde una revisión congelada, no desde un árbol de trabajo que siga cambiando.
+- Verificar que el ZIP se puede listar y extraer; comprobar rutas, tamaños y hash. Si es posible, importarlo desde la carpeta extraída como una comprobación independiente.
+
+## 4. Guía de prueba que acompaña al ZIP
+
+La guía no será una petición vaga de “prueba el juego”. Tendrá pasos numerados, resultado esperado y datos que debe devolver el PO. Como mínimo cubrirá:
+
+1. Abrir el proyecto en Godot 4.7.2 o ejecutar la build Windows incluida; confirmar que no aparecen errores críticos.
+2. Recorrer el menú principal y probar todas las opciones visibles.
+3. Crear una partida, entrar a jugar, salir y continuar; comprobar persistencia y las ranuras de guardado disponibles.
+4. Abrir/cerrar pausa, cambiar opciones, guardar, reanudar y volver a menús sin perder el estado.
+5. Probar navegación por teclado/ratón y, cuando el dispositivo esté disponible, mando y controles táctiles; confirmar prompts y foco.
+6. Revisar carga, transiciones, cámara, cinemáticas, subtítulos y opción de saltar.
+7. Examinar la identidad artística en pantalla completa y en la resolución/aspecto del dispositivo.
+8. Observar fluidez, tirones, consumo perceptible, tiempos de carga, bloqueos, cierres y errores.
+9. Repetir los recorridos principales después de cambiar opciones o dispositivo, para buscar regresiones.
+10. Registrar incidencia con paso exacto, resultado esperado/obtenido, dispositivo, resolución, captura/vídeo si ayuda y log cuando exista.
+
+La guía priorizará los equipos que el PO tenga disponibles, incluido el PC antiguo y el Motorola Moto G54 si puede probar en ambos. Nunca se afirmará que esos dispositivos están certificados solo porque el paquete arranque en CI.
+
+## 5. Evidencia para declarar 010A cerrada
+
+El informe de cierre debe enlazar:
+- SHA exacto de la revisión candidata y de la revisión aceptada.
+- PR/ramas que componen el contenido.
+- Resultados CI y de pruebas locales, con fecha y versión de Godot.
+- ZIP entregado, tamaño, SHA-256 y manifiesto.
+- Guía de prueba enviada.
+- Respuestas del PO, incidencias encontradas y correcciones aplicadas.
+- Declaración expresa de aceptación del PO.
+- Limitaciones residuales aceptadas conscientemente.
+
+Si el PO rechaza la candidata o pide cambios, se abre otra revisión y se repite el proceso pertinente.
+
+## 6. Bloqueo de 010B
+
+**010B no puede comenzar como implementación hasta que se cumplan todas las condiciones siguientes:**
+
+1. Puerta A superada y documentada.
+2. ZIP y guía entregados al PO.
+3. Pruebas del PO completadas y problemas esenciales corregidos.
+4. El PO expresa que acepta la versión concreta de 010A.
+5. El SHA aceptado y los artefactos finales quedan registrados en GitHub.
+
+Después se prepara un relevo a 010B con la base exacta aceptada. Las ideas e investigaciones de 010B pueden documentarse antes; no se debe confundir preparación documental con empezar la implementación.
+
+## 7. Regla de honestidad
+
+ChatGPT debe preferir retrasar una entrega a presentar como terminada una versión incompleta. Debe reconocer explícitamente cuando no pudo ejecutar una prueba, inspeccionar una escena, escuchar audio o medir un dispositivo. Las pruebas automatizadas, la revisión estática, las capturas y los ensayos físicos son evidencias diferentes y ninguna sustituye automáticamente a las demás.
+
+**Fuente de esta regla:** aclaración expresa del Product Owner en la conversación del 2026-12-19. Esta política complementa el plan 010A → 010B y prevalece sobre cualquier interpretación anterior que permitiera pasar a 010B al terminar simplemente los PR o subentregas.
+
+
+## 8. Aplicación a la cadena reconciliada
+Este protocolo sigue vigente para el seguimiento #60/#61. Las CI de subentregas y PR apilados validan sus respectivos SHAs, pero no sustituyen la revisión integrada, la preparación del ZIP, la guía concreta ni la aceptación expresa del PO. 010B continúa bloqueada hasta superar la Puerta A, probar el paquete y obtener la aceptación explícita.

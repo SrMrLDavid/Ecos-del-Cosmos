@@ -39,6 +39,9 @@ var l_ayuda: Label
 var b_saltar: Button
 var circulo_joy: Panel
 var s_recoger: AudioStreamPlayer
+var s_baliza: AudioStreamPlayer
+var panner_baliza: AudioEffectPanner
+var bus_baliza_idx := -1
 
 func _ready() -> void:
 	captura = "--captura" in OS.get_cmdline_user_args()
@@ -118,14 +121,23 @@ func _crear_balizas() -> void:
 		concha.mesh = sm; concha.position = n.basis.y * 6.0
 		var msh := ShaderMaterial.new(); msh.shader = sh; concha.material_override = msh; concha.name = "Concha"; n.add_child(concha)
 		var luz_b := OmniLight3D.new(); luz_b.light_color = Color(0.6, 0.85, 1.0); luz_b.light_energy = 2.5; luz_b.omni_range = 22.0; luz_b.position = n.basis.y * 8.0; n.add_child(luz_b)
-		var snd := AudioStreamPlayer3D.new(); var st = load("res://audio/baliza_eco.ogg")
-		if st: st.loop = true; snd.stream = st
-		snd.unit_size = 6.0; snd.max_distance = 260.0; snd.volume_db = 2.0; snd.position = n.basis.y * 6.0
-		snd.autoplay = true; n.add_child(snd)
 		add_child(n)
-		balizas.append({"nodo": n, "activa": i == 0, "concha": concha, "snd": snd, "dir": dir})
+		balizas.append({"nodo": n, "activa": i == 0, "concha": concha, "dir": dir})
 		n.visible = (i == 0)
-		if i != 0: snd.autoplay = false; snd.stop()
+	# Solo hay una baliza activa a la vez. Un reproductor no espacial evita el
+	# AudioStreamPlayer3D, que en Godot 4.7.2 actualiza datos de mezcla por panning.
+	s_baliza = AudioStreamPlayer.new()
+	var st = load("res://audio/baliza_eco.ogg")
+	if st:
+		if st is AudioStreamOggVorbis: st.loop = true
+		s_baliza.stream = st
+	s_baliza.bus = &"BalizaEspacial"
+	add_child(s_baliza)
+	bus_baliza_idx = AudioServer.get_bus_index("BalizaEspacial")
+	if bus_baliza_idx >= 0 and AudioServer.get_bus_effect_count(bus_baliza_idx) > 0:
+		panner_baliza = AudioServer.get_bus_effect(bus_baliza_idx, 0) as AudioEffectPanner
+	if s_baliza.stream != null:
+		s_baliza.play()
 
 func _crear_ui() -> void:
 	var cl := CanvasLayer.new(); add_child(cl)
@@ -198,6 +210,7 @@ func _process(delta: float) -> void:
 	camara.global_transform = Transform3D(base.rotated(der, pitch), jugador.pos + up * jugador.altura_ojos)
 	_ciclo_dia()
 	_mover_lunas(delta)
+	_actualizar_audio_baliza()
 	_balizas(delta)
 	_hud()
 	if captura: _capturar()
@@ -243,6 +256,36 @@ func _mover_lunas(delta: float) -> void:
 		var o: float = m.get_meta("orb"); var inc: float = m.get_meta("incl")
 		m.position = Vector3(cos(a) * o, sin(a) * o * sin(inc), sin(a) * o * cos(inc))
 
+func _actualizar_audio_baliza() -> void:
+	if not is_instance_valid(s_baliza) or bus_baliza_idx < 0:
+		return
+	var activa: Dictionary = {}
+	for b in balizas:
+		if b["activa"]:
+			activa = b
+			break
+	if activa.is_empty():
+		if s_baliza.playing: s_baliza.stop()
+		AudioServer.set_bus_volume_db(bus_baliza_idx, -60.0)
+		return
+	var nodo: Node3D = activa["nodo"]
+	var origen := nodo.global_position + nodo.global_transform.basis.y * 6.0
+	var delta := origen - camara.global_position
+	var distancia := delta.length()
+	var pan := 0.0
+	if distancia > 0.001:
+		pan = delta.normalized().dot(camara.global_transform.basis.x.normalized())
+	if is_instance_valid(panner_baliza):
+		panner_baliza.pan = clampf(pan, -1.0, 1.0)
+	# Aproximación auditable del modelo inverso: tamaño de fuente 6 y corte a 260 m.
+	var distancia_base := maxf(distancia, 6.0)
+	var ganancia := minf(1.0, 6.0 / distancia_base)
+	ganancia *= clampf((260.0 - distancia) / 40.0, 0.0, 1.0)
+	var db := maxf(linear_to_db(maxf(ganancia, 0.0001)) + 2.0, -60.0)
+	AudioServer.set_bus_volume_db(bus_baliza_idx, db)
+	if s_baliza.stream != null and not s_baliza.playing:
+		s_baliza.play()
+
 func _balizas(_delta: float) -> void:
 	for b in balizas:
 		if not b["activa"]: continue
@@ -255,13 +298,14 @@ func _balizas(_delta: float) -> void:
 
 func _recoger(b: Dictionary) -> void:
 	b["activa"] = false
-	(b["snd"] as AudioStreamPlayer3D).stop()
 	(b["nodo"] as Node3D).visible = false
 	recogidas += 1
 	s_recoger.play()
 	if recogidas < N_BALIZAS:
 		var sig: Dictionary = balizas[recogidas]
-		sig["activa"] = true; (sig["nodo"] as Node3D).visible = true; (sig["snd"] as AudioStreamPlayer3D).play()
+		sig["activa"] = true
+		(sig["nodo"] as Node3D).visible = true
+		# El reproductor único s_baliza sigue la nueva baliza en _actualizar_audio_baliza().
 		_aviso("Un eco responde. (%d de %d) Hay otro más allá." % [recogidas, N_BALIZAS], 4.0)
 	else:
 		_aviso("Los tres ecos se reúnen en ti. La señal sabe que estás aquí.\n— Continuará en la Entrada 004 —", 9.0)
