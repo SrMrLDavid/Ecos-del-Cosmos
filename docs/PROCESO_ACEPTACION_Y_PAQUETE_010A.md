@@ -192,3 +192,10 @@ Corrección inicial aplicada en la rama del PR #62:
 - Commit de regresión: 70a67a40ab343529c1e67d903c6773b65561dea3.
 
 Estado: corrección propuesta, todavía no validada por CI ni por inspección renderizada. No se declara resuelto hasta comprobar la transición entre todas las fases en capturas secuenciales y, posteriormente, en el equipo del PO. El paquete ZIP anterior no contiene esta corrección y debe considerarse obsoleto para una prueba de aceptación. No pedir al PO que evalúe la apertura usando ese ZIP como versión corregida.
+
+
+## 14. Observación del PO: identidad sonora sin renovación — 2026-12-20
+
+El PO informa que el sonido de la candidata sigue percibiéndose igual al material que había dejado Claude. La inspección del paquete confirma que el catálogo de sonidos sigue identificado como recetas de ORIGIN001-E007 y que el tema de apertura usa el archivo tema_cinematica.ogg ya existente. La CI previa comprobó el funcionamiento técnico y la liberación de reproductores con Audio Dummy; no creó una nueva identidad sonora ni evaluó timbres mediante escucha humana.
+
+Por tanto, no se considera cumplido el objetivo de dirección sonora acordado para Ecos del Cosmos. Sigue pendiente una revisión auditiva real y una propuesta de sonido original, orgánico y contextual, evitando depender de pitidos sintéticos repetitivos o de una capa de sonidos genéricos. No se afirmará que el audio está renovado por el mero hecho de que el test técnico pase.
