@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: 010a-source-package-\${{ github.ref }}
+  group: 010a-source-package-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -223,7 +223,7 @@ jobs:
       - name: Upload source package and integrity hashes
         uses: actions/upload-artifact@v4
         with:
-          name: ecos-del-cosmos-origin001-010a-source-\${{ github.sha }}
+          name: ecos-del-cosmos-origin001-010a-source-${{ github.sha }}
           path: |
             artifacts/*.zip
             artifacts/SHA256SUM.txt
