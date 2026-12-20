@@ -103,7 +103,7 @@ Para respetar el criterio sonoro indicado por el PO, en el commit `3c2e2f8ec6446
 - la función local de sonido de interfaz quedó temporalmente silenciosa, así que los botones no emiten ese click genérico;
 - se conservaron las recetas del catálogo y la música `ambiente_origen.ogg` sin cambios.
 
-El commit `b1f274ed149b63554eb6836f45a49b83aafcc03a` añade pruebas para evitar que `menu.gd` vuelva a invocar directamente esos dos efectos. No se considera una solución sonora final: el reemplazo deberá basarse en sonidos táctiles/orgánicos originales o con licencia verificada. El resto de efectos y la música aún necesitan una auditoría por separado.
+El commit `b1f274ed149b63554eb6836f45a49b83aafcc03a` añade pruebas para evitar que `menu.gd` vuelva a invocar directamente esos dos efectos. CI #50558636304 terminó correctamente con ambos trabajos en `success`: importación, pruebas estructurales y nueva captura renderizada. El log confirma ambas comprobaciones de silencio y `Fallos: 0`. El artefacto más reciente también fue descargado y la captura de menú se abrió; no cambia visualmente respecto a la versión anterior. No se considera una solución sonora final: el reemplazo deberá basarse en sonidos táctiles/orgánicos originales o con licencia verificada. El resto de efectos y la música aún necesitan una auditoría por separado.
 
 ## 6. Limitaciones y aceptación
 
