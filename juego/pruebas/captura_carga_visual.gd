@@ -50,16 +50,19 @@ func _ejecutar() -> void:
 	var aviso := carga.get("panel_toca") as PanelContainer
 	var texto_aviso := carga.get("l_toca") as Label
 	var tarjeta := carga.get("panel_consejo") as Control
-	if aviso == null or texto_aviso == null or tarjeta == null:
-		push_error("Falta la etiqueta de continuación o la tarjeta de consejos.")
+	var capa_a := carga.get("lam_a") as Control
+	var capa_b := carga.get("lam_b") as Control
+	if aviso == null or texto_aviso == null or tarjeta == null or capa_a == null or capa_b == null:
+		push_error("Falta la etiqueta de continuación, la tarjeta o las capas del diorama.")
 		correcto = false
 	else:
 		var superficie_aviso := aviso.get_theme_stylebox("panel") as StyleBoxTexture
-		if superficie_aviso == null or aviso.offset_bottom >= tarjeta.offset_top or aviso.mouse_filter != Control.MOUSE_FILTER_IGNORE or not is_equal_approx(superficie_aviso.modulate_color.a, 1.0):
-			push_error("El aviso necesita superficie propia, espacio y paso de entrada al juego.")
+		var capas_debajo_ui := capa_a.z_index < aviso.z_index and capa_b.z_index < aviso.z_index
+		if superficie_aviso == null or aviso.offset_bottom >= tarjeta.offset_top or aviso.mouse_filter != Control.MOUSE_FILTER_IGNORE or not is_equal_approx(superficie_aviso.modulate_color.a, 1.0) or not capas_debajo_ui:
+			push_error("El aviso requiere papel opaco, separación, entrada no bloqueada y dioramas detrás de la UI.")
 			correcto = false
 		else:
-			print("AVISO_CARGA_OK placa de papel, separación y entrada no bloqueada")
+			print("AVISO_CARGA_OK placa opaca, jerarquía visual y entrada no bloqueada")
 
 	for i in 120:
 		if bool(carga.get("listo")):

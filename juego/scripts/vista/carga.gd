@@ -186,6 +186,9 @@ func _crear_laminas() -> void:
 	for l in [lam_a, lam_b]:
 		l.set_anchors_preset(Control.PRESET_FULL_RECT)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		# Las láminas se reordenan durante el fundido; mantenerlas bajo la UI
+		# impide que planetas/anillos se dibujen encima de botones y etiquetas.
+		l.z_index = -1
 		add_child(l)
 
 func _ciclar_laminas(delta: float) -> void:
