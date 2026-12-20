@@ -9,7 +9,28 @@ func comprobar(condicion: bool, mensaje: String) -> void:
 	if not condicion:
 		fallos += 1
 
+func _hay_reproductores_activos() -> bool:
+	var nodo = Sonido._nodo
+	if not is_instance_valid(nodo):
+		return false
+	for reproductor in nodo.voces:
+		if is_instance_valid(reproductor) and reproductor.playing:
+			return true
+	for reproductor in nodo.amb:
+		if is_instance_valid(reproductor) and reproductor.playing:
+			return true
+	if is_instance_valid(nodo.mus) and nodo.mus.playing:
+		return true
+	return false
+
 func _liberar_audio_de_prueba() -> void:
+	# Pide el cierre por el mismo camino de fundido que usa el juego normal.
+	Sonido.ambiente("")
+	Sonido.musica("")
+	var espera := 0.0
+	while _hay_reproductores_activos() and espera < 3.0:
+		await create_timer(0.1).timeout
+		espera += 0.1
 	var nodo = Sonido._nodo
 	if is_instance_valid(nodo):
 		for reproductor in nodo.voces:

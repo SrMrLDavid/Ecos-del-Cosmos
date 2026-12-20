@@ -13,7 +13,28 @@ func _dentro(c: Control, vista: Vector2) -> bool:
 	return r.position.x >= -0.5 and r.position.y >= -0.5 and r.end.x <= vista.x + 0.5 and r.end.y <= vista.y + 0.5
 
 
+func _hay_reproductores_activos() -> bool:
+	var nodo = Sonido._nodo
+	if not is_instance_valid(nodo):
+		return false
+	for reproductor in nodo.voces:
+		if is_instance_valid(reproductor) and reproductor.playing:
+			return true
+	for reproductor in nodo.amb:
+		if is_instance_valid(reproductor) and reproductor.playing:
+			return true
+	if is_instance_valid(nodo.mus) and nodo.mus.playing:
+		return true
+	return false
+
 func _liberar_audio_de_prueba() -> void:
+	# Pide el cierre por el mismo camino de fundido que usa el juego normal.
+	Sonido.ambiente("")
+	Sonido.musica("")
+	var espera := 0.0
+	while _hay_reproductores_activos() and espera < 3.0:
+		await get_tree().create_timer(0.1).timeout
+		espera += 0.1
 	var nodo = Sonido._nodo
 	if is_instance_valid(nodo):
 		for reproductor in nodo.voces:
@@ -37,6 +58,7 @@ func _liberar_audio_de_prueba() -> void:
 	Sonido._cache_efectos.clear()
 	Sonido._cache_amb.clear()
 	Sonido._ultimo_ms.clear()
+
 
 func _ready() -> void:
 	var carpeta0 := Partidas.carpeta
