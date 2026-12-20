@@ -179,3 +179,16 @@ Se corrigió:
 3. La rama #62 contiene la guía en el commit `1f6d0283019991dcda39054a4c5b45d5f246f99a`, posteriormente corregida en formato Markdown mediante `8004e68162ce0e9c00e990e04e0afeae646d81ee`.
 
 El contenido actual de `main` vuelve a no incluir la guía; los dos commits de añadir y retirar permanecen en el historial. No se reescribió el historial ni se alteró código del juego en `main`. No se ejecutará ninguna otra escritura en `main` durante esta entrega.
+
+
+## 13. Incidencia reportada por el PO: fases de apertura superpuestas — 2026-12-20
+
+El PO informó que, antes de cargar cada parte de la cinemática inicial, parece comenzar a mostrarse/interponerse una escena sobre la anterior. La revisión del código de juego/scripts/vista/cinematica_inicio.gd identificó una causa concreta compatible con el síntoma: _orquestar() llama a _preparar_fase(k) con 2.5 segundos de anticipación; cada constructor añade una raíz nueva al árbol mediante add_child(), que queda visible por defecto. La raíz futura podía renderizarse durante el intervalo previo al fundido aunque la fase lógica aún no hubiera cambiado.
+
+Corrección inicial aplicada en la rama del PR #62:
+- Al terminar de preparar una raíz futura, se oculta inmediatamente si su índice no coincide con la fase activa.
+- Se añadió una aserción a prueba_cinematica_fases.gd para comprobar que la fase futura queda oculta mientras se precarga.
+- Commit de corrección: 1beb020ecb85a8c26a5343e1f5fdf09f92283d34.
+- Commit de regresión: 70a67a40ab343529c1e67d903c6773b65561dea3.
+
+Estado: corrección propuesta, todavía no validada por CI ni por inspección renderizada. No se declara resuelto hasta comprobar la transición entre todas las fases en capturas secuenciales y, posteriormente, en el equipo del PO. El paquete ZIP anterior no contiene esta corrección y debe considerarse obsoleto para una prueba de aceptación. No pedir al PO que evalúe la apertura usando ese ZIP como versión corregida.
