@@ -201,8 +201,8 @@ jobs:
           test -f "$PKG_DIR/juego/project.godot"
           test -f "$PKG_DIR/docs/GUIA_PRUEBA_PO_010A.md"
           test -f "$PKG_DIR/MANIFIESTO_VERSION.txt"
-          if find "$PKG_DIR" \( -path '*/.git' -o -path '*/.godot' -o -path '*/capturas' \) -print -quit | grep -q .; then
-            echo "::error::Se encontró una caché o captura temporal en el paquete."
+          if [ -d "$PKG_DIR/.git" ] || find "$PKG_DIR/juego" -type d \( -name '.godot' -o -name 'capturas' \) -print -quit | grep -q .; then
+            echo "::error::Se encontró una caché o captura temporal dentro del proyecto de juego."
             exit 1
           fi
 
@@ -210,8 +210,8 @@ jobs:
           ZIP_PATH="$OUT/$ZIP_NAME"
           (cd "$PKG_ROOT" && zip -qr "$ZIP_PATH" "$PKG_NAME")
           unzip -tq "$ZIP_PATH"
-          if unzip -Z1 "$ZIP_PATH" | grep -E '(^|/)(\.git|\.godot|capturas)(/|$)' ; then
-            echo "::error::El ZIP contiene datos excluidos."
+          if unzip -Z1 "$ZIP_PATH" | grep -E '(^|/)(\.git|\.godot)(/|$)|^Ecos-del-Cosmos-ORIGIN001-010A/juego/capturas(/|$)' ; then
+            echo "::error::El ZIP contiene caché o capturas temporales del juego."
             exit 1
           fi
           HASH="$(sha256sum "$ZIP_PATH" | awk '{print $1}')"
