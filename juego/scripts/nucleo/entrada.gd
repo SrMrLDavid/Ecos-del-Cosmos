@@ -47,6 +47,11 @@ static func vertical() -> float:
 	preparar()
 	return Input.get_action_strength("subir") - Input.get_action_strength("bajar")
 
+## Mirada con stick derecho. Ratón y tacto conservan sus rutas específicas.
+static func mirar() -> Vector2:
+	preparar()
+	return Input.get_vector("mirar_izq", "mirar_der", "mirar_arriba", "mirar_abajo")
+
 ## ¿Este evento es la acción pedida (al pulsar, sin repetición)?
 static func es(ev: InputEvent, accion: String) -> bool:
 	preparar()

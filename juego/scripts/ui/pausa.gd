@@ -8,6 +8,8 @@ signal reanudado
 var panel: PanelContainer
 var boton_pausa: Button
 var l_calidad: Label
+var l_entrada: Label
+var detector_entrada: Node
 var l_fps: Label
 
 func _ready() -> void:
@@ -34,6 +36,12 @@ func _ready() -> void:
 	t.add_theme_font_override("font", TemaHud.fuente())
 	v.add_child(t)
 	v.add_child(TemaHud.etiqueta(Version.texto(), 12, TemaHud.TENUE))
+	l_entrada = TemaHud.etiqueta("", 12, TemaHud.TENUE)
+	v.add_child(l_entrada)
+	detector_entrada = get_node_or_null("/root/DetectorEntrada")
+	if is_instance_valid(detector_entrada):
+		detector_entrada.connect("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada"))
+	_actualizar_modo_entrada()
 	var br := TemaHud.boton("Reanudar", 24)
 	br.pressed.connect(alternar)
 	v.add_child(br)
@@ -117,5 +125,18 @@ func _unhandled_input(ev: InputEvent) -> void:
 		alternar(); get_viewport().set_input_as_handled()
 
 func _exit_tree() -> void:
+	if is_instance_valid(detector_entrada) and detector_entrada.is_connected("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada")):
+		detector_entrada.disconnect("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada"))
 	if Entrada.al_atras == _atras: Entrada.al_atras = Callable()
 	if get_tree(): get_tree().paused = false
+
+func _al_cambiar_modo_entrada(_modo: int, _dispositivo_id: int, _nombre: String) -> void:
+	_actualizar_modo_entrada()
+
+func _actualizar_modo_entrada() -> void:
+	if not is_instance_valid(l_entrada):
+		return
+	l_entrada.text = "Entrada activa: %s · Atrás: %s" % [
+		str(detector_entrada.call("modo_texto")) if is_instance_valid(detector_entrada) else "No detectada",
+		str(detector_entrada.call("etiqueta_accion", "atras")) if is_instance_valid(detector_entrada) else "Atrás"
+	]
