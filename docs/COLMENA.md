@@ -935,3 +935,12 @@ Se inspeccionó el directorio central de los cuatro ZIP archivados:
 - Prototipo octubre: 139/104 (6 GD, 3 TSCN) y 83 cachés .godot.
 
 **Verificación:** los 55 archivos del ZIP 023 coinciden en ruta y CRC32 con los 55 archivos extraídos bajo archivo/GENESIS/proyecto_entrada_023/ (55/55). Es copia exacta en rutas y contenido CRC32, no una versión independiente. ZIP 009/010/octubre solo tienen inventario central; no se descomprimieron ni ejecutaron. Conservar todo; no eliminar cachés de los ZIP históricos, pero excluirlas de futuras entregas limpias salvo necesidad.
+
+
+### 14.46 Auditoría de módulos y datos de GENESIS Entrada 023
+
+Se creó [AUDITORIA_GENESIS_E023_MODULOS_Y_DATOS_2026-12-20.md](auditorias/AUDITORIA_GENESIS_E023_MODULOS_Y_DATOS_2026-12-20.md), con clasificación de los 21 scripts y 11 JSON del snapshot.
+
+Sistemas históricos identificados: audio por notas/capas, supervivencia del jugador, cuaderno, derrumbes/granularidad, ecos 3D y especies, construcción fantasma, industria/recetas/tecnologías, HUD, recolección (42 nodos/planeta), refugios (4 niveles), nave, planeta procedural y superficie. Son prototipos históricos, no sistemas que deban reactivarse automáticamente. Energía del jugador no equivale a metabolismo celular; catálogo de especies no equivale a evolución autónoma.
+
+Los JSON declaran límites explícitos: 21 elementos (no 118), perfiles planetarios ilustrativos, recetas industriales como abstracciones, suelos relativos y 8 especies de prueba. El archivo Puerta Umbral y el control de parqueaderos son C.I.S.P.P.H. y deben permanecer separados.
