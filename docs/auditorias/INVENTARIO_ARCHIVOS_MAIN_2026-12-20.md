@@ -313,3 +313,18 @@ Este documento enumera rutas y formatos para navegación y auditoría. No afirma
 ## Límites y siguiente paso
 
 La lista de rutas es exhaustiva para el árbol `main` consultado, pero no es una auditoría semántica de los 240 archivos. El siguiente trabajo es revisar por módulos `juego/scripts`, `juego/datos`, `juego/escenas`, `juego/pruebas` y `archivo/GENESIS`, relacionando cada archivo con entradas, PR, pruebas y veredictos. No se modifica código ni se elimina archivo alguno.
+
+## Addendum — cobertura semántica de la auditoría (20-dic-2026)
+
+La lectura semántica de `juego/` ya cubre:
+- 42/42 scripts GDScript;
+- 11/11 escenas TSCN (9 escenas principales/vitrinas + 2 escenas de prueba);
+- 4/4 catálogos JSON;
+- `project.godot`, icono SVG y licencia de la fuente DejaVu Sans;
+- metadatos de importación asociados.
+
+Distribución exacta de los 119 archivos bajo `juego/`: 42 GDScript, 11 TSCN, 4 JSON, 41 UID y 21 recursos/configuración/importación (incluye 7 OGG y sus 7 `.import`, fuente TTF, licencia, icono SVG y configuración). Los 7 OGG están inventariados por hash/tamaño, pero no se han escuchado; por tanto, no se certifica su calidad ni mezcla.
+
+En `docs/` se leyeron los 19 Markdown y se revisó el documento `Ecos_del_Cosmos_concepto_completo.txt` (683 líneas, 108.699 caracteres) por índice y secciones. Las 22 capturas PNG están inventariadas, pero no todas han sido inspeccionadas visualmente en esta pasada. Los 4 ZIP bajo `archivo/` y los binarios históricos no se han extraído ni validado byte a byte en esta auditoría.
+
+La auditoría semántica de `archivo/` sigue parcial; ver `AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md`. Este addendum actualiza el alcance: los scripts, escenas y datos activos de main sí han sido leídos, pero los recursos binarios y el archivo histórico no se consideran totalmente auditados.
