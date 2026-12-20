@@ -238,7 +238,42 @@ func _crear_sistema_joven() -> void:
 		var s2 := _concha_onda(Color(0.6, 0.85, 1.0)); s2.name = "Onda%d" % i; c.add_child(s2)
 
 func _crear_colision() -> void:
-	var r := Node3D.new(); add_child(r); raices[3] = r
+	var r := Node3D.new(); r.name = "ColisionYEnfriamiento"; add_child(r); raices[3] = r
+
+	# Fondo de espacio profundo: una sola malla de puntos y dos brumas aditivas.
+	# La semilla fija la distribución; no depende de procesos aleatorios globales.
+	# Se mantiene ligero para el renderizador Compatibility y dispositivos modestos.
+	var rng_fondo := RandomNumberGenerator.new()
+	rng_fondo.seed = Partida.semilla + 211
+	var estrellas := PackedVector3Array()
+	var colores := PackedColorArray()
+	for _i in 900:
+		var direccion := Vector3(
+			rng_fondo.randf_range(-1.0, 1.0),
+			rng_fondo.randf_range(-1.0, 1.0),
+			rng_fondo.randf_range(-1.0, 1.0)
+		)
+		if direccion.length_squared() < 0.001:
+			direccion = Vector3.UP
+		direccion = direccion.normalized()
+		estrellas.append(direccion * rng_fondo.randf_range(95.0, 175.0))
+		var tono := Color(0.28, 0.40, 0.66).lerp(
+			Color(0.72, 0.58, 0.40), rng_fondo.randf()
+		)
+		colores.append(tono * rng_fondo.randf_range(0.18, 0.42))
+	var fondo_estelar := _puntos(estrellas, colores, 1.25)
+	fondo_estelar.name = "FondoEstelar"
+	r.add_child(fondo_estelar)
+
+	var bruma_azul := _luz_suave(Color(0.18, 0.32, 0.58), 105.0, 0.13)
+	bruma_azul.name = "NebulosaLejanaAzul"
+	bruma_azul.position = Vector3(-38.0, 16.0, -100.0)
+	r.add_child(bruma_azul)
+	var bruma_cobre := _luz_suave(Color(0.52, 0.24, 0.14), 82.0, 0.09)
+	bruma_cobre.name = "NebulosaLejanaCobre"
+	bruma_cobre.position = Vector3(48.0, -22.0, -120.0)
+	r.add_child(bruma_cobre)
+
 	var p: Dictionary = mundo["datos_sistema"]["planetas"][mundo["planeta"]]
 	cuerpo_central = FormasPlaneta.construir(p, Partida.semilla + 99)
 	cuerpo_central.scale = Vector3.ONE * 0.7 * 2.6
