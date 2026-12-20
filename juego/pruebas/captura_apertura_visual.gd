@@ -14,8 +14,17 @@ func _ejecutar() -> void:
 	root.size = Vector2i(1280, 720)
 	# El arranque normal (aviso.gd) retira el velo opaco del autoload Cargador.
 	# Estas capturas abren la escena directamente, así que reproducen ese mismo estado.
-	if is_instance_valid(Cargador.velo):
-		Cargador.velo.color.a = 0.0
+	var cargador := root.get_node_or_null("Cargador")
+	if is_instance_valid(cargador):
+		var velo := cargador.get("velo") as ColorRect
+		if is_instance_valid(velo):
+			velo.color.a = 0.0
+		else:
+			push_error("No se encontró el velo de Cargador para mostrar la escena.")
+			fallos += 1
+	else:
+		push_error("No se encontró el autoload Cargador en el árbol de pruebas.")
+		fallos += 1
 	for _i in 8:
 		await process_frame
 	await RenderingServer.frame_post_draw
