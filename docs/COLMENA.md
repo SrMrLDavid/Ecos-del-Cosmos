@@ -655,7 +655,7 @@ Distribución:
 
 Extensiones más frecuentes: 72 `.gd`, 51 `.uid`, 23 `.md`, 22 `.png`, 18 `.tscn`, 15 `.json`, 7 `.ogg`, 4 `.zip`, entre otras.
 
-**Alcance actualizado 20-dic:** inventario de rutas completo para main. La lectura semántica de `juego/` cubre 42/42 scripts GDScript, 11/11 escenas TSCN, 4/4 JSON, `project.godot`, icono y licencia de fuente. Los 19 Markdown de `docs/` y el TXT histórico fueron leídos/revisados. Las 22 capturas están inventariadas pero no todas inspeccionadas visualmente; los 7 OGG no se escucharon; los 4 ZIP y binarios históricos no se extrajeron ni validaron byte a byte. `archivo/` sigue en auditoría parcial. Ver addendum de INVENTARIO_ARCHIVOS_MAIN y auditoría histórica. No borrar ni modificar recursos.
+**Alcance actualizado 20-dic:** inventario de rutas completo para main. La lectura semántica de `juego/` cubre 42/42 scripts GDScript, 11/11 escenas TSCN, 4/4 JSON, `project.godot`, icono y licencia de fuente. Los 19 Markdown de `docs/` fueron revisados (lectura de documentos clave y contraste de estructura/secciones de los demás); el TXT histórico se revisó por índice, secciones y búsquedas temáticas, no línea por línea. Las 22 capturas están inventariadas pero no todas inspeccionadas visualmente; los 7 OGG no se escucharon; los 4 ZIP y binarios históricos no se extrajeron ni validaron byte a byte. `archivo/` sigue en auditoría parcial. Ver addendum de INVENTARIO_ARCHIVOS_MAIN y auditoría histórica. No borrar ni modificar recursos.
 
 
 ### 14.22 Primera auditoría estática del núcleo y la etapa celular
