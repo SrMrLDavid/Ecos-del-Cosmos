@@ -247,7 +247,7 @@ func _process(delta: float) -> void:
 		l_titulo.text = "Listo"
 		if tipo == "partida": panel_toca.visible = true
 		else: _entrar()
-	if listo and panel_toca.visible: panel_toca.modulate.a = 0.82 + 0.18 * sin(t * 4.0)
+	# La placa de papel permanece opaca; no debe transparentar el diorama al pulsar.
 	queue_redraw()
 
 func _es_entrada_para_continuar(ev: InputEvent) -> bool:

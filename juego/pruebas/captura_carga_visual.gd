@@ -57,9 +57,9 @@ func _ejecutar() -> void:
 		correcto = false
 	else:
 		var superficie_aviso := aviso.get_theme_stylebox("panel") as StyleBoxTexture
-		var capas_debajo_ui := capa_a.get_index() < aviso.get_index() and capa_b.get_index() < aviso.get_index()
+		var capas_debajo_ui := capa_a.get_index() < aviso.get_index() and capa_b.get_index() < aviso.get_index() and is_equal_approx(aviso.modulate.a, 1.0)
 		if superficie_aviso == null or aviso.offset_bottom >= tarjeta.offset_top or aviso.mouse_filter != Control.MOUSE_FILTER_IGNORE or not is_equal_approx(superficie_aviso.modulate_color.a, 1.0) or not capas_debajo_ui:
-			push_error("El aviso requiere papel opaco, separación, entrada no bloqueada y dioramas delante del fondo pero detrás de la UI.")
+			push_error("El aviso requiere papel opaco y constante, separación, entrada no bloqueada y dioramas detrás de la UI.")
 			correcto = false
 		else:
 			print("AVISO_CARGA_OK placa opaca, jerarquía visual y entrada no bloqueada")
