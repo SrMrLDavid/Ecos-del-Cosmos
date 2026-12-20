@@ -386,4 +386,4 @@ El endpoint de PR devuelve 62 PR en total: 61 abiertas y una cerrada/fusionada (
 
 **PR #63:** abierto/en borrador, base `main`, head `docs/documento-colmena-auditoria-20261220`, commit actual `ee18b97594b29e8313e6a7bceeb48e97a7324e9b`. Contiene el Documento Colmena en `docs/COLMENA.md`; solo documentación, sin cambios en código de juego.
 
-La lista completa de ramas y PR debe conservarse como inventario consultable, pero esta sección resume familias y excepciones para que la Colmena no se convierta en una lista inmanejable. La matriz individual sigue pendiente en AUD-017.
+El inventario completo de nombres de ramas y metadatos básicos de las 62 PR se ha generado en [docs/auditorias/INVENTARIO_RAMAS_Y_PR_2026-12-20.md](auditorias/INVENTARIO_RAMAS_Y_PR_2026-12-20.md), en esta misma rama de trabajo. Incluye las 97 ramas, familias, PR, base/head, commits, archivos y fecha de actualización. La revisión individual de diffs, comentarios, aprobaciones, CI y artefactos sigue pendiente en AUD-017.
