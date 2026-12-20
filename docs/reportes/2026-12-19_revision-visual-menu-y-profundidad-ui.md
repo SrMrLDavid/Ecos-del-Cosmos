@@ -105,7 +105,25 @@ Para respetar el criterio sonoro indicado por el PO, en el commit `3c2e2f8ec6446
 
 El commit `b1f274ed149b63554eb6836f45a49b83aafcc03a` añade pruebas para evitar que `menu.gd` vuelva a invocar directamente esos dos efectos. CI #50558636304 terminó correctamente con ambos trabajos en `success`: importación, pruebas estructurales y nueva captura renderizada. El log confirma ambas comprobaciones de silencio y `Fallos: 0`. El artefacto más reciente también fue descargado y la captura de menú se abrió; no cambia visualmente respecto a la versión anterior. No se considera una solución sonora final: el reemplazo deberá basarse en sonidos táctiles/orgánicos originales o con licencia verificada. El resto de efectos y la música aún necesitan una auditoría por separado.
 
-## 6. Limitaciones y aceptación
+## 6. Iteración de encuadre y crecimiento del flagelo
+
+La primera corrección de escala/posición redujo la célula, pero la captura #50558827882 mostró que el flagelo aún salía del borde superior. No se dio por resuelto hasta revisar los parámetros anatómicos.
+
+Se encontró que `Genoma.con_parte()` asignaba `crec=1.0` de forma fija, y `Criatura._crear_partes()` ignoraba cualquier valor inicial distinto. Se implementó una extensión compatible:
+- `Genoma.con_parte(g, tipo, crecimiento = 1.0)` admite un valor inicial opcional y lo limita a 0..1;
+- `Criatura._crear_partes()` lee `crec` cuando existe y utiliza 1.0 como valor predeterminado;
+- las partes existentes sin campo `crec` mantienen su crecimiento anterior;
+- el menú crea su flagelo con crecimiento 0.35, escala decorativa 1.15 y desplazamiento vertical -0.35; todo el ajuste visual sigue limitado a la criatura decorativa.
+
+La prueba de menú comprueba el valor del genoma, el crecimiento realmente aplicado, la escala y la posición vertical esperada.
+
+**CI #50559023525:** ambos trabajos terminaron en `success`:
+- importación y pruebas de interfaz;
+- captura renderizada de menú y Opciones.
+
+Las suites registraron `Fallos: 0`, incluyendo las comprobaciones de crecimiento del flagelo. La captura de 1280×720 se descargó y abrió: el flagelo queda ahora completamente dentro del encuadre; el cuerpo es más pequeño y la composición se siente menos saturada. La silueta aún necesita más carácter orgánico y detalles de membrana/estructura celular; el flagelo sigue teniendo una lectura algo rígida y puede recibir una animación más natural en una iteración posterior.
+
+## 7. Limitaciones y aceptación
 
 - CI se ejecutó en Ubuntu con pantalla virtual; no equivale a pruebas en Windows con la Radeon HD 4300/4500 ni en el Moto G54.
 - La captura a 1280×720 verifica una resolución de escritorio, no todas las proporciones ni densidades de pantalla.
@@ -115,9 +133,9 @@ El commit `b1f274ed149b63554eb6836f45a49b83aafcc03a` añade pruebas para evitar 
 - No se modificó `main`.
 - 010A no está completa ni aceptada. No se genera ZIP final de aceptación y 010B permanece bloqueada.
 
-## 7. Capturas de referencia de esta iteración
+## 8. Capturas de referencia de esta iteración
 
-Artefacto de CI: [menu-visual-1280x720, ejecución #50558339444](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50558339444).
+Artefacto de CI: [menu-visual-1280x720, ejecución #50559023525](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50558339444).
 
 ---
 Este informe registra pruebas y observaciones de una iteración experimental. No declara la dirección artística terminada ni la aceptación del producto por el PO.
