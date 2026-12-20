@@ -103,3 +103,135 @@
 - [Repositorio principal](https://github.com/SrMrLDavid/Ecos-del-Cosmos)
 - [Pull Requests](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pulls)
 - [Branches](https://github.com/SrMrLDavid/Ecos-del-Cosmos/branches)
+
+## Archivos modificados por PR — parte 1 (#1–#13)
+
+### PR #1
+
+- `.github/ISSUE_TEMPLATE/informe.yml`
+- `.github/ISSUE_TEMPLATE/revision.yml`
+- `.github/ISSUE_TEMPLATE/tarea.yml`
+- `.github/pull_request_template.md`
+- `AGENTS.md`
+- `CLAUDE.md`
+- `README.md`
+- `docs/00_INICIO.md`
+- `docs/CONTENIDO_CIENTIFICO.md`
+- `docs/CONTEXTO_MAESTRO.md`
+- `docs/COORDINACION.md`
+- `docs/DECISIONES.md`
+- `docs/DISENO_EDITOR_CRIATURA.md`
+- `docs/ESTADO.md`
+- `docs/GUIA_CHATGPT.md`
+- `docs/HISTORIA.md`
+- `docs/HOJA_DE_RUTA.md`
+- `docs/IDEAS.md`
+- `docs/INVENTARIO_ARCHIVOS_ANTIGUOS.md`
+- `docs/ORIGIN_001.md`
+- `docs/RECURSOS_EXTERNOS.md`
+- `docs/REGISTRO_DE_VERSIONES.md`
+- `docs/TAREAS.md`
+
+### PR #3
+
+- `docs/ARQUITECTURA.md`
+- `juego/pruebas/prueba_arquitectura.gd`
+- `juego/pruebas/prueba_nucleo.gd`
+- `juego/pruebas/prueba_nucleo.gd.uid`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/nucleo/ajustes.gd`
+- `juego/scripts/nucleo/cargador.gd`
+- `juego/scripts/nucleo/escala.gd`
+- `juego/scripts/nucleo/etapas.gd`
+- `juego/scripts/nucleo/eventos.gd`
+- `juego/scripts/nucleo/eventos.gd.uid`
+- `juego/scripts/nucleo/partida.gd`
+- `juego/scripts/nucleo/registro.gd`
+- `juego/scripts/nucleo/registro.gd.uid`
+- `juego/scripts/nucleo/version.gd`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/vista/cinematica_inicio.gd`
+- `juego/scripts/vista/menu.gd`
+
+### PR #4
+
+- `docs/ARQUITECTURA.md`
+- `juego/datos/calidad.json`
+- `juego/datos/controles.json`
+- `juego/escenas/lab_rendimiento.tscn`
+- `juego/pruebas/prueba_arquitectura.gd`
+- `juego/pruebas/prueba_plataforma.gd`
+- `juego/pruebas/prueba_plataforma.gd.uid`
+- `juego/scripts/etapas/celula/criatura.gd`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/etapas/superficie/mundo_jugable.gd`
+- `juego/scripts/nucleo/ajustes.gd`
+- `juego/scripts/nucleo/calidad.gd`
+- `juego/scripts/nucleo/calidad.gd.uid`
+- `juego/scripts/nucleo/cargador.gd`
+- `juego/scripts/nucleo/datos.gd`
+- `juego/scripts/nucleo/entrada.gd`
+- `juego/scripts/nucleo/entrada.gd.uid`
+- `juego/scripts/nucleo/entrada_tactil.gd`
+- `juego/scripts/nucleo/entrada_tactil.gd.uid`
+- `juego/scripts/nucleo/eventos.gd`
+- `juego/scripts/nucleo/registro.gd`
+- `juego/scripts/nucleo/version.gd`
+- `juego/scripts/nucleo/vigilante_calidad.gd`
+- `juego/scripts/nucleo/vigilante_calidad.gd.uid`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/vista/lab_rendimiento.gd`
+- `juego/scripts/vista/lab_rendimiento.gd.uid`
+- `juego/scripts/vista/menu.gd`
+
+### PR #5
+
+- `docs/ARQUITECTURA.md`
+- `juego/pruebas/prueba_arquitectura.gd`
+- `juego/pruebas/prueba_nucleo.gd`
+- `juego/pruebas/prueba_persistencia.gd`
+- `juego/pruebas/prueba_persistencia.gd.uid`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/nucleo/cargador.gd`
+- `juego/scripts/nucleo/eventos.gd`
+- `juego/scripts/nucleo/partida.gd`
+- `juego/scripts/nucleo/partidas.gd`
+- `juego/scripts/nucleo/partidas.gd.uid`
+- `juego/scripts/nucleo/version.gd`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/vista/lab_rendimiento.gd`
+- `juego/scripts/vista/menu.gd`
+
+### PR #6
+
+- `docs/reportes/2026-12-13_prueba_escritura_chatgpt.md`
+
+### PR #7
+
+- `docs/reportes/2026-12-13_revision-ciencia-y-auditoria-chatgpt.md`
+
+### PR #8
+
+- `docs/PLAN_REVISION_CHATGPT_CICLICA.md`
+- `docs/reportes/2026-12-13_revision-visual-procedural-E005A.md`
+
+### PR #9
+
+- `docs/reportes/2026-12-14_plan-cerrado-bloque-005.md`
+
+### PR #10
+
+- `docs/propuestas/005B-ciencia-protocelula-atmosfera-evolucion.md`
+
+### PR #11
+
+- `docs/propuestas/005C-atlas-visual-y-ambiental-cinco-habitats.md`
+
+### PR #12
+
+- `docs/propuestas/005D-catalogo-biota-alimentos-y-ecosistemas-tempranos.md`
+
+### PR #13
+
+- `docs/propuestas/005E-direccion-visual-menus-hud-y-animacion.md`
+
