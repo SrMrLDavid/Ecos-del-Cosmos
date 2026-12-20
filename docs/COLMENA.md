@@ -793,3 +793,8 @@ Puntos que deben gobernar las fichas de E010/E011:
 PR #31 contiene microbio sensorial experimental abierto/no integrado. Claude reportó paso fijo 1/30 s, detección de frente barrido y pruebas headless en PC software; la corriente local se corrigió en documentación a agitación aleatoria. Moto G54, PC real y legibilidad en movimiento siguen sin validar. La mecanosensibilidad es [R]; la localización de fuente/huida direccional sigue [X].
 
 PR #32 es documental; no implementa código. Las instrucciones históricas de turnos de código se reconcilian con la autorización posterior de 010A, pero esta auditoría no modifica juego.
+
+
+### 14.34 Estado verificable de PR #31
+
+El HEAD actual de PR #31 es `568b9a265df0f1b3872f95f217d1db024fa69956`, base `claude/origin001-e007`, abierto/en borrador y mergeable/clean. No tiene check-runs publicados en ese HEAD. Los resultados de pruebas descritos en el comentario de Claude son pruebas headless/manuales reportadas por el autor en PC de software, no CI verificable para ese HEAD. Moto G54 y revisión visual del PO siguen pendientes. Añadido al informe de decisiones PR #32.
