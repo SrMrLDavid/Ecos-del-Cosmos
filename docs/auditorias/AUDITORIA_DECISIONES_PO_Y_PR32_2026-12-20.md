@@ -79,3 +79,8 @@ Propuesta de materialidad táctil (plastilina, papel, cartón, tela/fieltro, min
 3. Auditar PR #31 en su HEAD actual, su CI y pruebas; mantener Moto G54/PO pendientes.
 4. Completar dirección sonora y artística solo tras muestras y decisión del PO.
 5. Mantener exclusión explícita de `Sonidos.zip` de cualquier build/repo.
+
+
+### Verificación adicional de PR #31 (20-dic-2026)
+
+HEAD consultado: `568b9a265df0f1b3872f95f217d1db024fa69956`; base `claude/origin001-e007`; PR abierto/en borrador, mergeable/clean. El HEAD no tiene check-runs publicados (0 checks). Por tanto, los resultados descritos en el comentario de Claude son pruebas manuales/headless reportadas por el autor en PC de software, no un CI verificable en ese HEAD. La integración y validación del PO siguen pendientes.
