@@ -1,30 +1,31 @@
 # Mapa de dependencias y reconciliación controlada de ramas 010A
 
-**Fecha de auditoría:** 2026-12-19  
+**Fecha de actualización:** 2026-12-20  
 **Alcance:** PR #39 y cadena de PR #46–#53.  
-**Estado:** auditoría de dependencias completada; reconciliación pendiente por integración manual de cambios solapados y validación en CI.  
-**Regla:** no fusionar PR, no modificar `main`, no reescribir historial compartido ni usar force-push como atajo.
+**Estado:** PR #39→#46 reconciliado y validado en CI; PR #46→#55 (reemplazo funcional de #47) reconciliado y validado en CI. La siguiente dependencia pendiente es #48 sobre la nueva base #55.  
+**Regla:** no fusionar PR deliberadamente ni modificar `main`. Las actualizaciones de ramas utilizan SHA esperado; una incidencia de detección automática de merge en #47 se documenta explícitamente y se conserva un PR sustituto.
 
 ## 1. Resumen
 
-La cadena de trabajo no está completamente sincronizada. Los PR #46, #49, #50 y #53 tienen bases que apuntan a commits anteriores a los heads actuales de sus ramas padre. En algunos puntos hay cambios solapados entre la rama visual y la rama de componentes UI; en otros hay diferencias de documentación, carga/transición o cinemáticas.
+La cadena aún requiere trabajo aguas abajo. PR #39 y #46 ya comparten la última iteración visual, y la funcionalidad de #47 se trasladó a un nuevo PR #55 basado correctamente en #46. PR #48 sigue apuntando a la rama histórica #47, y #49–#53 también tienen bases antiguas.
 
-No es seguro solucionar esto copiando carpetas o cambiando bases de PR de forma automática. La estrategia correcta es reconciliar en orden, conservar cambios exclusivos de cada etapa, crear commits de integración no destructivos sobre las ramas hijas y validar cada resultado antes de continuar con el siguiente.
+La integración se hace en dirección padre→hija: la base actualizada debe ser el primer padre del commit de reconciliación, y la rama de trabajo anterior se conserva como segundo padre. Los solapamientos en `menu.gd`, `tema_hud.gd`, carga y transiciones se combinan por bloque, no mediante sobrescritura ciega.
 
 ## 2. Estado observado
 
-Todos los siguientes PR permanecen abiertos, en borrador y sin fusionar al momento de la auditoría.
+Estado actualizado al 2026-12-20. #47 figura cerrado/merged por una detección automática de GitHub durante un intento temporal en dirección inversa; el head de #46 se restauró al SHA anterior y el trabajo 010A.3 se conservó en el PR sustituto #55.
 
 | PR | Trabajo | Head SHA | Base declarada | Base SHA declarada | Estado de dependencia |
 |---|---|---|---|---|---|
-| [#39](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/39) | 010A.1 visual artesanal | `cee27b1b9ed9ca2a2b4b1d4930801a727b0ac74d` | `claude/origin001-e010p-microbio-sensorial` | `568b9a265df0f1b3872f95f217d1db024fa69956` | Base de la línea visual actual |
-| [#46](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/46) | 010A.2 componentes UI | `49e4bab42b81e2504d77e08fa027f421b7c676e0` | rama #39 | `cf394ccc1eeac94d65e0ab73dfbc4fd864d1a4b4` | Base antigua: 25 commits y 9 archivos posteriores de #39 pendientes |
-| [#47](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/47) | 010A.3 menú/partidas/pausa | `4e5c1dc4c8dbb6628ab62e1d9232211d170677c4` | rama #46 | `49e4bab42b81e2504d77e08fa027f421b7c676e0` | Alineada con el head actual de #46 |
-| [#48](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/48) | 010A.4 láminas/carga | `09461267eed7a4cec4b6d765d41fb915bb6d6e09` | rama #47 | `4e5c1dc4c8dbb6628ab62e1d9232211d170677c4` | Alineada con el head actual de #47 |
+| [#39](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/39) | 010A.1 visual artesanal | `1bf2c3658a37fbb6848fca16b53ed126a6f3b220` | `claude/origin001-e010p-microbio-sensorial` | `568b9a265df0f1b3872f95f217d1db024fa69956` | UI con encaje dinámico de alertas; CI #50559909510 success |
+| [#46](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/46) | 010A.2 componentes UI | `b7025bd722c48f5b4095970aa9867cb012cc24ad` | rama #39 | `1bf2c3658a37fbb6848fca16b53ed126a6f3b220` | PR #39 integrado; CI #50559946043 success; advertencia de apagado headless 134 |
+| [#47](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/47) | 010A.3 histórico | `4e5c1dc4c8dbb6628ab62e1d9232211d170677c4` | rama #46 | `49e4bab42b81e2504d77e08fa027f421b7c676e0` | Cerrado/merged automáticamente durante intento de integración inversa; no usar como rama activa |
+| [#48](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/48) | 010A.4 láminas/carga | `09461267eed7a4cec4b6d765d41fb915bb6d6e09` | rama histórica #47 | `4e5c1dc4c8dbb6628ab62e1d9232211d170677c4` | Pendiente trasladar a rama hija basada en #55 |
 | [#49](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/49) | 010A.5.1 continuidad de cámara | `e4c1423264cdce09ee27fe5b5bf043d796d62140` | rama #48 | `95e3c1aad486843fef811623b4bb75fe7c4cf804` | Base antigua: 18 commits y 7 archivos de #48 pendientes |
 | [#50](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/50) | 010A.5.2 microcinemáticas | `87f14fb8045d741b8ea127ee52e967b04f6af8a2` | rama #49 | `4e30275f430a3cbe75e275d4e8c7bf2a1df1bcc7` | Base anterior por 19 commits; la comparación detecta cambios de documentación, no cambios de código en esa diferencia concreta |
 | [#51](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/51) | 010A.6 integración global | `8f372b79d5f58bbd3dbef35db1c9f59902c13571` | rama #50 | `87f14fb8045d741b8ea127ee52e967b04f6af8a2` | Alineada con el head actual de #50 |
 | [#53](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/53) | 010A.6.1 cierre limpio de audio | `cf5789d9dec81f2626cce87bc5d09c4df8b144e0` | rama #51 | `b526d5b3e0bee89948e0a32978b0dc6ae84b2f3d` | Base antigua: 7 commits y 6 archivos de #51 pendientes |
+| [#55](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/55) | 010A.3 reconciliada | `39381845a33b8f7a4a69684c028150eb9f32efb7` | rama #46 | `b7025bd722c48f5b4095970aa9867cb012cc24ad` | Reemplazo activo de #47; CI #50560315085 success; warning de apagado 134 |
 
 ## 3. Diferencias confirmadas
 
@@ -46,7 +47,7 @@ La comparación entre la base que declara #46 y el head actualizado de #39 ident
 
 Hay solapamiento real en `tema_hud.gd` y `menu.gd`. #46 añade a `TemaHud` helpers para tarjetas, insignias, pestañas y separadores, y los usa en el menú y en pausa. #39 aporta la iteración visual posterior: superficies de papel/cartón con borde, ajustes de logo/material, distribución compacta, fondo y pruebas/capturas.
 
-**Resolución requerida:** integrar las mejoras visuales de #39 sin borrar los helpers ni el trabajo de composición de #46. No sustituir de forma ciega `tema_hud.gd` ni `menu.gd` por una copia.
+**Resolución realizada:** commit de integración `ffb910283f820ce9c52c4fb3c09c04db6781dc98` (padres #46 y #39). La integración conservó tarjetas/insignias/pestañas/separadores y añadió la iteración visual de #39. La rama #46 actual recibió además la corrección de clasificación de dieta y el encaje dinámico del menú. CI #50559946043 validó ambos conjuntos funcionales; quedó una advertencia no fatal de apagado headless 134.
 
 ### 3.2 PR #48 → PR #49: continuidad de carga/transición
 
@@ -80,16 +81,15 @@ La base declarada de #53 está siete commits detrás del head de #51. La compara
 
 **Resolución requerida:** incorporar los cambios de integración global, pruebas de transición y cinemática de #51 en #53 sin perder el arreglo probado de cierre de audio.
 
-## 4. Secuencia de reconciliación propuesta
+## 4. Reconciliación ya completada y secuencia siguiente
 
-1. Terminar la validación de #39 (pruebas, importación y capturas renderizadas) y conservar un SHA estable.
-2. Integrar #39 en #46 con un commit de merge o integración explícita, combinando manualmente `tema_hud.gd` y `menu.gd`. Añadir los archivos de prueba/render necesarios.
-3. Validar #46 antes de propagarlo a #47.
-4. Propagar #46 → #47 y #47 → #48 en orden, comprobando cada diff y las pruebas de menú/pausa.
-5. Integrar #48 en #49, resolver cualquier conflicto en carga/transición/cinemática y validar.
-6. Integrar los registros documentales pendientes de #49 en #50.
-7. Propagar #50 → #51 y, después, integrar el head completo de #51 en #53 preservando el arreglo de audio.
-8. Comparar todos los PR contra sus bases finales y comprobar que cada rama contiene los cambios esperados, sin eliminar documentación ni alterar la numeración oficial.
+1. #39: cambios de interfaz, opacidad, material, sonido silencioso del menú y crecimiento anatómico; se actualizó el encaje dinámico para avisos/Continuar.
+2. #39 → #46: integrado manualmente en `ffb910283f820ce9c52c4fb3c09c04db6781dc98`, con #46 como primer padre y #39 como segundo. La primera CI detectó una regresión de dieta; se restauró la clasificación sensorial correcta y se integró de nuevo. La primera reconciliación provisional que incluyó #47 se revirtió con SHA esperado para devolver #46 a `b7025bd...`.
+3. #46 → #55: trabajo 010A.3 rebasado funcionalmente sobre #46 en `39381845a33b8f7a4a69684c028150eb9f32efb7`. #55 es el PR activo de 010A.3; CI #50560315085 success.
+4. #47 se conserva como historial (GitHub lo marcó merged por ancestry temporal), sin usarlo como base activa. No hubo llamada de merge API ni se modificó `main`.
+5. Siguiente: #55 → rama/PR sustituto de #48. Inspeccionar diffs de carga/progreso/transición; conservar el orden de capas y el comportamiento de cámara/cinemáticas.
+6. Después reconciliar la cadena 010A.5/#49–#50–#51 y finalmente propagar la corrección de cierre de audio de #53 sobre la integración global.
+7. Cada rama hija debe incluir al padre actualizado como primer ancestro, pasar CI y conservar sus cambios específicos antes de continuar.
 
 Cada paso debe ser reversible y mantener los PR en borrador. Si aparece un conflicto que no pueda resolverse con evidencia, detener esa etapa y documentar el conflicto; no forzar el avance.
 
@@ -106,7 +106,7 @@ Cada paso debe ser reversible y mantener los PR en borrador. Si aparece un confl
 - Commit `251a5890842cf48f4fdae126b103eaa0c6f24466`: el flagelo decorativo del menú usa crecimiento 0.35.
 - Commit de pruebas `45299004c9bb8759cd7fab687c97958a1db5414c`: comprueba genoma, crecimiento aplicado, escala y desplazamiento.
 - CI #50559023525 terminó con ambos trabajos en `success`: importación/pruebas estructurales y captura renderizada. Ambas suites registraron `Fallos: 0`. La captura fue abierta y confirma que el flagelo queda dentro del encuadre.
-- Head actual de PR #39: `cee27b1b9ed9ca2a2b4b1d4930801a727b0ac74d`; los commits posteriores al último CI son solo documentales. PR #39 sigue abierto y en borrador.
+- Head actual de PR #39: `1bf2c3658a37fbb6848fca16b53ed126a6f3b220`; CI #50559909510 terminó correctamente. PR #39 sigue abierto y en borrador.
 - Pendiente visual: la célula aún tiene una silueta bastante lisa y el flagelo puede animarse con una ondulación más orgánica; las moléculas flotantes todavía necesitan una lectura material más intencional.
 - El informe visual de PR #39 se actualizó en `docs/reportes/2026-12-19_revision-visual-menu-y-profundidad-ui.md`, commit `cee27b1b9ed9ca2a2b4b1d4930801a727b0ac74d`.
 
@@ -114,12 +114,15 @@ Las pruebas en CI usan Godot 4.7.2 y entorno virtual Linux. No equivalen a valid
 
 ## 6. Límites y garantías
 
-- No se ha fusionado ningún PR.
+- No se llamó a la acción de fusión de PR ni se fusionó nada en `main`.
+- GitHub sí marcó #47 como `merged` automáticamente al detectar su commit temporalmente en la rama base de #46. La referencia de #46 se restauró con lease, y el contenido de #47 quedó reconstituido en PR #55. Este estado histórico de #47 no pudo revertirse mediante la restauración de la referencia.
 - No se ha modificado `main` ni la protección de ramas.
 - No se ha generado ZIP de aceptación.
 - 010B continúa bloqueada.
 - El arreglo de audio de #53 conserva su propia evidencia de CI; esta auditoría no reabre ni reemplaza ese resultado.
-- El trabajo de reconciliación descrito aquí es una propuesta de ejecución controlada, no una autorización para integrar a `main`.
+- PR #55 es la rama activa de 010A.3. Está abierto y en borrador; no se ha fusionado.
+- CI #50559946043 (#46) y #50560315085 (#55) reportaron éxito y `Fallos: 0` en las pruebas. Ambos registraron warning de salida de Godot con código 134 durante las aserciones de audio; no contar eso como validación limpia del cierre del proceso.
+- El trabajo de reconciliación no autoriza a integrar a `main`.
 
 ---
 **Regla de cierre:** la cadena solo se considerará reconciliada cuando cada rama hija incluya a su padre actualizado, preserve sus propios cambios, pase sus pruebas relevantes y quede documentada mediante SHA y CI.
