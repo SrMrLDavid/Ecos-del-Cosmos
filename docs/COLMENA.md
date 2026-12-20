@@ -821,3 +821,10 @@ Se creó [ESTADO_PUERTA_ACEPTACION_010A_2026-12-20.md](auditorias/ESTADO_PUERTA_
 - La guía del PO vive en la rama #62; un archivo fue añadido accidentalmente a main y luego retirado, dejando commits históricos. No está en main.
 - Observaciones del PO: evolución conectada a función real; órbitas estables y separadas; planetas con identidad/historia fuera de cámara; colisiones con transferencia de masa y reacreción, sin repetir una historia universal.
 - **010A no está aceptada; 010B sigue bloqueada hasta aceptación expresa del PO.** La auditoría no abre turno de código ni cambia la coordinación actual.
+
+
+### 14.37 Rama privada de audio Spore
+
+La rama `carga/referencias-spore-p1-p2` del repositorio privado contiene el mismo árbol Game & Graphics de main (SHA idéntico) y una carpeta adicional `Spore Audio` con 29.771 archivos: 20.411 `.snr`, 8.848 `.prop_t`, 289 `.pd`, 79 `.pdr`, 65 `.instrument`, 41 `.sns`, 8 MP3, 7 `.voice`, 6 `.snd`, 1 WAV, entre otros.
+
+Se confirmó que algunos `.prop_t` son texto con curvas de amplitud/lip-sync; los `.snr` son binarios y no se han reproducido ni decodificado. Es un inventario estructural, no estudio auditivo de los 29.771 recursos. Estudiar arquitectura/metadatos si aporta; no copiar ni extraer voces, música, muestras o bancos. La identidad sonora de Ecos debe ser original y licenciada, con escucha del PO.
