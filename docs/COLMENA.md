@@ -723,3 +723,14 @@ Se creó [AUDITORIA_DISENO_CIENCIA_PORTABILIDAD_2026-12-20.md](auditorias/AUDITO
 - D-008: Registro 001 es histórico, no estado ORIGIN.
 
 La matriz del informe distingue documento, propuesta, implementación y autoridad. No se sobrescribió ningún texto histórico.
+
+
+### 14.28 Verificación de linaje y CI de PR #55–#63
+
+Se creó [VERIFICACION_CI_Y_LINAJE_PR55_63_2026-12-20.md](auditorias/VERIFICACION_CI_Y_LINAJE_PR55_63_2026-12-20.md), con bases/heads y checks publicados.
+
+Cadena verificada: #39 → #46 → #55 → #57 → #58 → #59 → #60 → #61 → #62. PR #56 es rama alternativa de 010A.4 basada en #55; no es la continuación de #57. PR #63 es documental y parte de main.
+
+**Hallazgo crítico:** el check de paquete del PR #62 falla en `prueba_cinematica_fases.gd`: Godot 4.7.2 informa asignación inválida de `radial_segments` en `TorusMesh`, en `cinematica_inicio.gd:251`, y falla la aserción de cuerpos orbitales registrados. El proceso sale con código 1 y deja avisos de recursos de renderizado. Por el `set -e` del workflow, no se ejecutan los dos tests posteriores de ese job.
+
+No corregí código ni reintenté el run. #62 sigue abierto/en borrador y no debe tratarse como paquete aceptado. El informe separa checks exitosos de headless de validación física y aprobación del PO.
