@@ -55,7 +55,7 @@ func _ejecutar() -> void:
 		correcto = false
 	else:
 		var superficie_aviso := aviso.get_theme_stylebox("panel") as StyleBoxTexture
-		if superficie_aviso == null or aviso.offset_bottom >= tarjeta.offset_top or aviso.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+		if superficie_aviso == null or aviso.offset_bottom >= tarjeta.offset_top or aviso.mouse_filter != Control.MOUSE_FILTER_IGNORE or not is_equal_approx(superficie_aviso.modulate_color.a, 1.0):
 			push_error("El aviso necesita superficie propia, espacio y paso de entrada al juego.")
 			correcto = false
 		else:

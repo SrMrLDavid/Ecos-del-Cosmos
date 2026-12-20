@@ -81,7 +81,7 @@ func _crear_ui() -> void:
 	l_toca.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l_toca.custom_minimum_size = Vector2(420, 30)
 	l_toca.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel_toca = TemaHud.tarjeta_de_contenido(l_toca, "papel", 10, 0.98)
+	panel_toca = TemaHud.tarjeta_de_contenido(l_toca, "papel", 10, 1.0)
 	panel_toca.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	panel_toca.offset_left = -290; panel_toca.offset_right = 290
 	panel_toca.offset_top = -214; panel_toca.offset_bottom = -158
