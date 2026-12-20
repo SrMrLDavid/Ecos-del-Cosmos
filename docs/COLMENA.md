@@ -556,3 +556,65 @@ La memoria histórica contiene dos formulaciones que deben reconciliarse sin per
 | AUD-028 | Especificar el contrato de interacción del editor libre guiado (I-019/D-23 y decisión 16-dic) | Pendiente |
 | AUD-029 | Reconciliar la numeración/ubicación del editor con ORIGIN_001 vigente | Pendiente |
 | AUD-030 | Validar las afirmaciones científicas CC-01 en adelante con fuentes primarias actuales y etiquetas [R]/[H]/[X]/[F] | Pendiente |
+
+
+### 14.17 Reconstrucción de PR históricos de investigación y E010 v2 (#21–#38)
+
+Se revisaron metadatos y cuerpos de PR, junto con los archivos cambiados de la secuencia #1–#63. Las PR #21–#38 no deben agruparse como una sola entrega:
+
+| PR | Contenido principal | Estado/limitación |
+|---|---|---|
+| #21 | R-02: atmósferas primordiales y selección de hábitats | Solo informe; sin Godot ni código |
+| #22 | R-01 protocélula + dossier de experiencia curiosa | Solo documentos; sin fuentes primarias nuevas en esa entrega |
+| #23 | Directriz del PO sobre criaturas autónomas, comunicación y cierre significativo de ORIGIN | Directriz documentada; no implementación ni aprobación de cada mecánica |
+| #24 | Reproducción, desarrollo y filogenia por planeta | Propuesta documental; no implementación |
+| #25 | Nota del PO para experiencia y mecánicas E007–E010 | Documento de dirección; no cambia alcance automáticamente |
+| #26 | Revisión científica R-01 de protocélula | Informe; no código ni prueba |
+| #27 | Respuesta de Claude a la nota del PO | Documentación de evaluación; no implementación |
+| #28 | R-22 herramientas gratuitas/open source y pipeline | Investigación documental; ninguna herramienta se instaló o probó |
+| #29 | Auditoría de herencia EON y propuestas | Auditoría basada en historial de Git; no lectura línea por línea de todos los sistemas |
+| #30 | Decisiones del PO 16-dic, comparación EON, E008 v1, muerte/linaje y microbio sensorial | Documentación; no implementar guion ni propuestas sin revisión |
+| #31 | E010p microbio sensorial acotado | Código en rama de Claude, PR abierto; pruebas reportadas en PC con render software/audio Dummy, no Moto g54 ni hardware real |
+| #32 | Revisión integral ChatGPT previa a E010 v2: ciencia, R0–R6, guion E008 v2, dirección sonora/artística | Solo documentación; su descripción indicaba que el turno de código aún esperaba secuencia PO/Claude |
+| #33 | Análisis Spore P1/P2, protocolo y arquitectura clean-room | Investigación documental y propuesta; no integra recursos Spore |
+| #34 | Preparación y clasificación documental E010 v2 | Solo documentos; no implementa R0–R6 ni guion |
+| #35/#36 | Primeras propuestas de 010A/010B | Borradores iniciales históricos, apilados sobre Claude; no aceptación |
+| #37 | Archivo maestro Spore: README + resumen de verificación | Documenta ZIP/manifiestos generados en sesión, pero los CSV completos no se incorporaron a GitHub |
+| #38 | Investigación de fuentes, herramientas, dirección artística y plan secuencial 010A→010B | PR abierto en borrador; documento guía no integrado en main |
+
+#### PR #31 y #45: código de prototipo vs corrección científica
+
+- PR #31 implementa un microbio sensorial acotado con 3–8 agentes deterministas por semilla y estados DERIVA → SOBRESALTO → ALEJAMIENTO al recibir el pulso. No come, no se reproduce ni ataca. El informe dice que las pruebas pasaron en PC sin pantalla y audio Dummy; el coste por agente no se extrapola al Moto g54.
+- PR #45 corrige una etiqueta científica: un fotorreceptor detecta luz, pero no implementa fototrofia. Cambia `Genoma.dieta()` y añade pruebas, pero el propio informe indica que Godot 4.7.2 no estaba disponible y no ejecutó la prueba. No afirma que la fototrofia exista.
+- Ambos PR están abiertos/en borrador, sobre ramas distintas de la cadena 010A. No integrarlos automáticamente en main ni asumir que la corrección #45 está en el código de PR #62.
+
+#### Secuencia de coordinación del PO
+
+- La documentación de #32 y #34 refleja la coordinación previa a la autorización posterior del PO.
+- El 18-dic el PO modificó expresamente el reparto: Claude pausado y ChatGPT responsable de completar 010A.1–010A.6 antes de ORIGIN 001 Entrada 011; 010B solo después de aceptación de 010A.
+- Esa instrucción posterior prevalece sobre el reparto inicial de `TAREAS.md` y el texto de #32. No obstante, la autorización para código no implica que cada tarea documental actual autorice cambios de juego; la petición actual es Colmena/Trello y se mantiene sin modificar `juego/`.
+
+### 14.18 Archivo maestro P1/P2: precisión de almacenamiento
+
+PR #37 incluye un resumen verificable de los ZIP P1/P2:
+- P1: SHA-256 `be069f45322bcf296c7b7631cc813dd0a9bda5eca3d15404d9cee90cc61651eb`, 15.413 archivos regulares, 1.094.948.714 bytes descomprimidos.
+- P2: SHA-256 `4c53ca9a6a59f9be928b1ede86659a269888838b3ecd4592ea17a9308e987afa`, 34.581 archivos regulares, 742.233.044 bytes descomprimidos.
+- Total Game & Graphics: 49.994 archivos, 568 directorios y 1.837.181.758 bytes descomprimidos.
+- Ambos ZIP pasaron `ZipFile.testzip()` en la sesión de generación del informe.
+- Los CSV completos con SHA-256 por archivo se generaron en el entorno de esa sesión, pero el informe dice expresamente que aún no se habían subido a GitHub.
+- El README de PR #37 no demuestra que los bytes de ZIP estén almacenados en GitHub; el repositorio de referencia confirma que se subió contenido extraído, no los ZIP como contenedores.
+- PR #37 es un índice en el repositorio público, no una copia autorizada de los binarios ni de los CSV completos.
+
+Enlace: [PR #37 — archivo maestro de referencia Spore](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/37).
+
+### 14.19 Inventario de rutas modificadas por PR
+
+El archivo [INVENTARIO_RAMAS_Y_PR_2026-12-20.md](auditorias/INVENTARIO_RAMAS_Y_PR_2026-12-20.md) se amplió con las rutas de archivos cambiados para las 62 PR consultadas, incluidas las PR #63 de Colmena. Esto permite navegar desde cada PR a su huella de archivos sin copiar su contenido. La lectura de nombres/rutas no equivale a una revisión semántica de cada archivo; la matriz de diffs, comentarios, CI y aceptación sigue siendo el trabajo de AUD-017.
+
+### 14.20 Nuevas tareas derivadas de PR históricos
+
+| ID | Tarea | Estado |
+|---|---|---|
+| AUD-031 | Revisar linaje documental y autoridad de PR #21–#38, incluidos R-01/R-02, E010 v2, PR #31/#45 y PR #37 | Pendiente |
+| AUD-032 | Determinar si los CSV completos de P1/P2 siguen disponibles en archivos del PO y cómo conservar sus hashes sin redistribuir contenido propietario | Pendiente |
+| AUD-033 | Reconciliar PR #31 microbio sensorial y #45 fotodetección con la base E010 v2 y los contratos actuales | Pendiente |
