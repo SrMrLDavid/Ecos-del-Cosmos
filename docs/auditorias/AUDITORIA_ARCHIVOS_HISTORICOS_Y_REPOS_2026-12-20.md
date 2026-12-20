@@ -79,3 +79,16 @@ La revisión de rutas y referencias detectó material del proyecto C.I.S.P.P.H. 
 - La entrega ZIP archivada incluye «Parqueadero Integrado Protocolo Umbral» en el nombre.
 
 **Clasificación:** material histórico relacionado con C.I.S.P.P.H., no sistema de Ecos del Cosmos. Mantenerlo archivado para trazabilidad, etiquetarlo como ajeno al canon/juego y no incorporarlo a arquitectura, narrativa, mecánicas, datos o código de Ecos. No borrar los archivos ni el ZIP durante esta auditoría; cualquier movimiento o segregación física requerirá aprobación del PO y un plan que preserve hashes y enlaces.
+
+
+## Addendum — comparación de main y rama de estudio del repositorio Spore
+
+Comparación de árboles por ruta y SHA:
+- `main`: 49.996 archivos.
+- `study/01-inventario-y-analisis-inicial`: 50.010 archivos.
+- 14 archivos adicionales en la rama de estudio: `INDICE_MAESTRO.md`, dos estudios, README de manifiestos y diez CSV.
+- No se detectaron rutas exclusivas de main ni blobs de recursos modificados entre ambas ramas; la diferencia es la capa de inventario/estudio.
+
+Los diez CSV tienen estas columnas: `ruta, extension, tamano_blob_git_bytes, git_blob_sha, regla_lfs_por_extension`. No incluyen SHA-256 del contenido original. Para LFS, `tamano_blob_git_bytes` y `git_blob_sha` describen el puntero/blob Git, no el recurso binario real. El índice indica que el manifiesto fuente separado de P1/P2 debe preservarse, pero no aparece dentro del árbol de esta rama.
+
+**Conclusión:** el inventario de rutas remotas está completo para el commit consultado; no constituye un manifiesto criptográfico de cada archivo LFS ni prueba la integridad individual de todos los objetos. AUD-032 debe recuperar o reconstruir los manifiestos SHA-256 originales desde los ZIP/entorno del PO si siguen disponibles.
