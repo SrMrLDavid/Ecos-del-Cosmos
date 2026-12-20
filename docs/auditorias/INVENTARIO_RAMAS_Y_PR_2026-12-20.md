@@ -558,3 +558,189 @@
 - `juego/scripts/nucleo/partida.gd`
 - `juego/scripts/vista/cinematica_inicio.gd`
 
+
+## Archivos modificados por PR — parte 5 (#50–#63)
+
+### PR #50
+
+- `.github/workflows/godot-headless.yml`
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/arquitectura/MICROCINEMATICAS_Y_EVENTOS_RAROS.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.5.1-apertura-continuidad.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.5.2-microcinematicas.md`
+- `juego/pruebas/prueba_microcinematica.gd`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/etapas/celula/microcinematica_division.gd`
+- `juego/scripts/nucleo/eventos.gd`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/vista/microcinematica.gd`
+
+### PR #51
+
+- `.github/workflows/godot-headless.yml`
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/arquitectura/INTEGRACION_ENTRADA_MULTIPLATAFORMA_010A6.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.5.2-microcinematicas.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.6-integracion-global.md`
+- `juego/datos/controles.json`
+- `juego/project.godot`
+- `juego/pruebas/prueba_carga_artesanal.gd`
+- `juego/pruebas/prueba_detector_entrada.gd`
+- `juego/pruebas/prueba_transicion_visual.gd`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/nucleo/detector_entrada.gd`
+- `juego/scripts/nucleo/entrada.gd`
+- `juego/scripts/nucleo/entrada_tactil.gd`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/vista/cinematica_inicio.gd`
+- `juego/scripts/vista/menu.gd`
+- `juego/scripts/vista/transicion.gd`
+
+### PR #52
+
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/reportes/2026-12-19_ORIGIN001-010A.5-transiciones-camara.md`
+- `juego/pruebas/prueba_transicion_cinematica.gd`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/nucleo/cargador.gd`
+- `juego/scripts/vista/cinematica_inicio.gd`
+- `juego/scripts/vista/transicion.gd`
+
+### PR #53
+
+- `.github/workflows/godot-headless.yml`
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/PROCESO_ACEPTACION_Y_PAQUETE_010A.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.6.1-audio-shutdown.md`
+- `juego/default_bus_layout.tres`
+- `juego/project.godot`
+- `juego/pruebas/prueba_audio.gd`
+- `juego/scripts/etapas/superficie/mundo_jugable.gd`
+- `juego/scripts/nucleo/sonido.gd`
+- `juego/scripts/vista/cinematica_inicio.gd`
+
+### PR #54
+
+- `docs/diagnosticos/audio_cierre_20261219/README.md`
+- `docs/diagnosticos/audio_cierre_20261219/repro_tareas_sin_esperar.gd.txt`
+- `docs/reportes/2026-12-19_CLAUDE_A_informe-tecnico-audio-cierre.md`
+- `docs/reportes/2026-12-19_CLAUDE_B_informe-direccion-del-proyecto.md`
+
+### PR #55
+
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.3-flujos-menu-partidas.md`
+- `juego/pruebas/prueba_navegacion.gd`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/vista/menu.gd`
+
+### PR #56
+
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.4-laminas-carga-progreso.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.4-laminas-carga-transicion.md`
+- `juego/pruebas/prueba_carga_artesanal.gd`
+- `juego/scripts/vista/carga.gd`
+- `juego/scripts/vista/carga_lamina.gd`
+
+### PR #57
+
+- `.github/workflows/010a4-carga.yml`
+- `.github/workflows/godot-headless.yml`
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.4-laminas-carga-progreso.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.4-laminas-carga-transicion.md`
+- `juego/pruebas/captura_carga_visual.gd`
+- `juego/pruebas/prueba_carga_artesanal.gd`
+- `juego/scripts/vista/carga.gd`
+- `juego/scripts/vista/carga_lamina.gd`
+
+### PR #58
+
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.5.1-apertura-continuidad.md`
+- `juego/pruebas/prueba_cinematica_fases.gd`
+- `juego/pruebas/prueba_traspaso_cinematica.gd`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/nucleo/partida.gd`
+- `juego/scripts/vista/cinematica_inicio.gd`
+
+### PR #59
+
+- `.github/workflows/godot-headless.yml`
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/arquitectura/MICROCINEMATICAS_Y_EVENTOS_RAROS.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.5.2-microcinematicas.md`
+- `juego/pruebas/prueba_microcinematica.gd`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/etapas/celula/microcinematica_division.gd`
+- `juego/scripts/nucleo/eventos.gd`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/vista/microcinematica.gd`
+
+### PR #60
+
+- `.github/workflows/godot-headless.yml`
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/arquitectura/INTEGRACION_ENTRADA_MULTIPLATAFORMA_010A6.md`
+- `docs/reportes/2026-12-20_ORIGIN001-010A.6-integracion-global.md`
+- `juego/datos/controles.json`
+- `juego/project.godot`
+- `juego/pruebas/prueba_detector_entrada.gd`
+- `juego/pruebas/prueba_transicion_visual.gd`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/etapas/celula/microcinematica_division.gd`
+- `juego/scripts/nucleo/detector_entrada.gd`
+- `juego/scripts/nucleo/entrada.gd`
+- `juego/scripts/nucleo/entrada_tactil.gd`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/vista/cinematica_inicio.gd`
+- `juego/scripts/vista/menu.gd`
+- `juego/scripts/vista/transicion.gd`
+
+### PR #61
+
+- `.github/workflows/010a-rendered-preview.yml`
+- `.github/workflows/godot-headless.yml`
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/PROCESO_ACEPTACION_Y_PAQUETE_010A.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.6.1-audio-shutdown.md`
+- `docs/reportes/2026-12-20_ORIGIN001-010A.6-integracion-global.md`
+- `juego/default_bus_layout.tres`
+- `juego/project.godot`
+- `juego/pruebas/captura_revision_visual.gd`
+- `juego/pruebas/prueba_audio.gd`
+- `juego/pruebas/prueba_carga_artesanal.gd`
+- `juego/pruebas/prueba_componentes_artesanales.gd`
+- `juego/pruebas/prueba_detector_entrada.gd`
+- `juego/pruebas/prueba_menu_1280.gd`
+- `juego/pruebas/prueba_navegacion.gd`
+- `juego/pruebas/prueba_pantalla.gd`
+- `juego/pruebas/prueba_pausa.gd`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/etapas/superficie/mundo_jugable.gd`
+- `juego/scripts/nucleo/sonido.gd`
+- `juego/scripts/vista/cinematica_inicio.gd`
+
+### PR #62
+
+- `.github/workflows/010a-package-review.yml`
+- `.github/workflows/010a-rendered-preview.yml`
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/GUIA_PRUEBA_PO_010A.md`
+- `docs/PROCESO_ACEPTACION_Y_PAQUETE_010A.md`
+- `docs/reportes/2026-12-20_ORIGIN001-010A.6.2-revision-renderizada-y-diagnostico.md`
+- `docs/reportes/2026-12-20_observaciones_PO_evolucion_colision_orbitas_y_planificacion.md`
+- `juego/pruebas/captura_apertura_visual.gd`
+- `juego/pruebas/captura_microcinematica_visual.gd`
+- `juego/pruebas/prueba_cinematica_fases.gd`
+- `juego/pruebas/prueba_microbios.gd`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/etapas/celula/microbios.gd`
+- `juego/scripts/vista/cinematica_inicio.gd`
+
+### PR #63
+
+- `docs/COLMENA.md`
+- `docs/auditorias/INVENTARIO_RAMAS_Y_PR_2026-12-20.md`
+
