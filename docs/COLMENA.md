@@ -655,7 +655,7 @@ Distribución:
 
 Extensiones más frecuentes: 72 `.gd`, 51 `.uid`, 23 `.md`, 22 `.png`, 18 `.tscn`, 15 `.json`, 7 `.ogg`, 4 `.zip`, entre otras.
 
-**Alcance actualizado 20-dic:** inventario de rutas completo para main. La lectura semántica de `juego/` cubre 42/42 scripts GDScript, 11/11 escenas TSCN, 4/4 JSON, `project.godot`, icono y licencia de fuente. Los 19 Markdown de `docs/` fueron revisados (lectura de documentos clave y contraste de estructura/secciones de los demás); el TXT histórico se revisó por índice, secciones y búsquedas temáticas, no línea por línea. Las 22 capturas están inventariadas pero no todas inspeccionadas visualmente; los 7 OGG no se escucharon; los 4 ZIP y binarios históricos no se extrajeron ni validaron byte a byte. `archivo/` sigue en auditoría parcial. Ver addendum de INVENTARIO_ARCHIVOS_MAIN y auditoría histórica. No borrar ni modificar recursos.
+**Alcance actualizado 20-dic:** inventario de rutas completo para main. La lectura semántica de `juego/` cubre 42/42 scripts GDScript, 11/11 escenas TSCN, 4/4 JSON, `project.godot`, icono y licencia de fuente. Los 19 Markdown de `docs/` fueron revisados (lectura de documentos clave y contraste de estructura/secciones de los demás); el TXT histórico se revisó por índice, secciones y búsquedas temáticas, no línea por línea. Las 22 capturas fueron inspeccionadas visualmente (informe AUDITORIA_VISUAL_CAPTURAS_HISTORICAS); los 7 OGG no se escucharon; los 4 ZIP y binarios históricos no se extrajeron ni validaron byte a byte. `archivo/` sigue en auditoría parcial. Ver addendum de INVENTARIO_ARCHIVOS_MAIN y auditoría histórica. No borrar ni modificar recursos.
 
 
 ### 14.22 Primera auditoría estática del núcleo y la etapa celular
@@ -915,3 +915,12 @@ Puntos de autoridad:
 - La división inicial Claude-implementa/ChatGPT-investiga fue modificada por instrucciones posteriores específicas que dieron a ChatGPT el turno de entregas 010A. No es permiso perpetuo fuera de ese alcance.
 - CONTENIDO_CIENTIFICO declara clasificación preliminar sin fuentes primarias consultadas; CC-01–CC-49 no son hechos ya validados.
 - C-10 mantiene pendiente la correspondencia de numeración ZIP 000–022 frente a GENESIS 001–023.
+
+
+### 14.44 Revisión visual de las 22 capturas históricas
+
+Se creó [AUDITORIA_VISUAL_CAPTURAS_HISTORICAS_2026-12-20.md](auditorias/AUDITORIA_VISUAL_CAPTURAS_HISTORICAS_2026-12-20.md). Se inspeccionaron 22/22 capturas de Entrada 006, 008, 009, 010, 012 y las entradas históricas 001–005.
+
+Hallazgos: la pantalla de evolución histórica presenta una lista de partes/desbloqueos, no el editor inmersivo aprobado después; la captura de modelado solo compara dos formas, no prueba esculpido libre; las escenas de colisión son imágenes fijas y no demuestran transferencia de masa/reacreción; los hábitats tienen diferenciación visual, pero las capturas no prueban mecánicas distintas; la captura oceánica de laboratorio muestra 2,25 g, fuera del rango del selector inicial en main. Las capturas de tacto son representación visual, no prueba física.
+
+Las imágenes son evidencia histórica, no validación del HEAD actual ni de PC/Moto g54. La revisión renderizada de PR #61/#62 es una puerta distinta.
