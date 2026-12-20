@@ -810,3 +810,14 @@ Se creó [RECONCILIACION_PR42_45_2026-12-20.md](auditorias/RECONCILIACION_PR42_4
 - #45 cambia solo las etiquetas de dieta para separar ingestión/percepción; no implementa fototrofia. Prueba escrita de cinco casos, no ejecutada; HEAD sin checks.
 
 Los cuatro PR están abiertos/en borrador, no integrados. #42–#44 parten de main; #45 parte de la rama experimental #31. No fusionar automáticamente ni confundir especificación con implementación.
+
+
+### 14.36 Estado real de la puerta de aceptación 010A
+
+Se creó [ESTADO_PUERTA_ACEPTACION_010A_2026-12-20.md](auditorias/ESTADO_PUERTA_ACEPTACION_010A_2026-12-20.md).
+
+- PR #61 tuvo CI headless exitoso y seis capturas renderizadas en Linux/Xvfb/Mesa; no son pruebas en Windows, PC antiguo ni Moto g54. Tacto fue simulado; escucha auditiva del PO pendiente.
+- PR #62 sigue abierto/en borrador y su check de paquete falla por `TorusMesh.radial_segments` inválido en `cinematica_inicio.gd:251` y una aserción orbital. No hay paquete de aceptación validado.
+- La guía del PO vive en la rama #62; un archivo fue añadido accidentalmente a main y luego retirado, dejando commits históricos. No está en main.
+- Observaciones del PO: evolución conectada a función real; órbitas estables y separadas; planetas con identidad/historia fuera de cámara; colisiones con transferencia de masa y reacreción, sin repetir una historia universal.
+- **010A no está aceptada; 010B sigue bloqueada hasta aceptación expresa del PO.** La auditoría no abre turno de código ni cambia la coordinación actual.
