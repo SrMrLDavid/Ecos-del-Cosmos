@@ -102,3 +102,12 @@ Solo al terminar y documentar las entregas acordadas:
 - CI visual #50562286677: éxito; seis capturas 1280×720 generadas y abiertas. Se corrigieron la textura de mosaico, la placa del aviso y el z-order de las dos láminas.
 - Pendiente revisión real en Windows/PC antiguo y Moto G54, además de aceptación explícita del PO.
 - Ningún PR se fusiona; 010B sigue bloqueada.
+
+
+## Reconciliación de 010A.5.1 sobre 010A.4 actualizada — 2026-12-20
+- PR #49 original se conserva como registro sobre la antigua rama #48, base `95e3c1aad486843fef811623b4bb75fe7c4cf804`.
+- El seguimiento activo de 010A.5.1 se prepara en la rama `chatgpt/ORIGIN001-010A5.1-reconciliada-20261220`, basada en PR #57, head de base `481944fa32af56baf3da40f4209aeb3855bb9974`.
+- Se trasladan `cinematica_inicio.gd`, `Partida` (estado efímero de transferencia), `escena_celula.gd`, y las pruebas de fases/traspaso.
+- Se conserva la pantalla de carga y los dioramas ya validados en PR #57; no se copia la implementación antigua de 010A.4 ni se altera la transición funcional de carga.
+- La apertura es técnica/procedural y en tiempo real. No fija guion, voces, duración definitiva ni canon narrativo; E008 «Escucha» sigue siendo candidata no final.
+- CI propio pendiente sobre la base #57; la validación histórica #50408190761 no se toma como validación del nuevo branch.

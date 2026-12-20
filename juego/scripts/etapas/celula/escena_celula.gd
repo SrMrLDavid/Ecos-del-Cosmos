@@ -19,6 +19,13 @@ var yaw := 0.0
 var pitch := -0.25
 var dist_cam := 7.0
 var captura := false
+var entrada_cinematica_activa := false
+var tiempo_entrada_cinematica := 0.0
+var distancia_camara_entrada := 7.0
+var fov_entrada := 70.0
+var escala_celula_entrada := 1.0
+var escala_celula_actual := 1.0
+const DURACION_TRASPASO_CINEMATICA := 2.4
 var l_dieta: Label
 var hecho_cap := {}
 var t := 0.0
@@ -76,10 +83,48 @@ func _ready() -> void:
 	_crear_microbios()
 	criatura = Criatura.new(); add_child(criatura); criatura.aplicar(genoma)
 	camara = Camera3D.new(); camara.far = 1200.0; camara.fov = 70.0; camara.near = 0.05; add_child(camara)
+	_aplicar_traspaso_cinematica()
 	_crear_ui()
 	add_child(Pausa.new())
 	_crear_audio()
 	_aviso("%s.\nReúne lípidos, aminoácidos y nucleótidos. Evita el peligro. A lo lejos, algo late." % entorno["titulo"], 7.0)
+
+
+## Consume el encuadre final de la cinemática sin guardar ese estado en la partida.
+func _aplicar_traspaso_cinematica() -> void:
+	var datos := Partida.consumir_traspaso_inicio()
+	if datos.is_empty():
+		return
+	var base: Basis = datos.get("camara_base", Basis.IDENTITY)
+	var rotacion := base.get_euler()
+	yaw = rotacion.y
+	pitch = clampf(rotacion.x, -1.3, 1.3)
+	distancia_camara_entrada = clampf(float(datos.get("camara_distancia", 7.0)), 1.2, 16.0)
+	dist_cam = distancia_camara_entrada
+	fov_entrada = clampf(float(datos.get("camara_fov", 70.0)), 45.0, 85.0)
+	camara.fov = fov_entrada
+	escala_celula_entrada = clampf(float(datos.get("escala_celula", 1.5)) / 1.5, 0.12, 1.0)
+	escala_celula_actual = escala_celula_entrada
+	var objetivo := sim.pos + Vector3(0.0, 0.45, 0.0)
+	camara.global_transform = Transform3D(base, objetivo + base.z * dist_cam)
+	tiempo_entrada_cinematica = 0.0
+	entrada_cinematica_activa = true
+
+## La cámara y la célula crecen desde el mismo encuadre hasta sus valores normales de juego.
+func _actualizar_entrada_cinematica(delta: float) -> void:
+	if not entrada_cinematica_activa:
+		return
+	tiempo_entrada_cinematica += delta
+	var u := clampf(tiempo_entrada_cinematica / DURACION_TRASPASO_CINEMATICA, 0.0, 1.0)
+	var suave := u * u * (3.0 - 2.0 * u)
+	dist_cam = lerpf(distancia_camara_entrada, 7.0, suave)
+	escala_celula_actual = lerpf(escala_celula_entrada, 1.0, suave)
+	camara.fov = lerpf(fov_entrada, 70.0, suave)
+	if u >= 1.0:
+		entrada_cinematica_activa = false
+		escala_celula_actual = 1.0
+		dist_cam = 7.0
+		camara.fov = 70.0
 
 # ------------------------------------------------------------------ mundo
 func _crear_mundo() -> void:
@@ -267,6 +312,7 @@ func _mirar(rel: Vector2) -> void:
 # ------------------------------------------------------------------ bucle
 func _process(delta: float) -> void:
 	t += delta
+	_actualizar_entrada_cinematica(delta)
 	var base := Basis.from_euler(Vector3(pitch, yaw, 0.0))
 	var mov := Vector3.ZERO
 	var m2 := Entrada.mover()
@@ -314,7 +360,7 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 	if sim.vel.length() > 0.8:
 		direccion_nado = direccion_nado.slerp(sim.vel.normalized(), clampf(delta * 5.0, 0.0, 1.0)).normalized()
 	var arriba := Vector3.UP if absf(direccion_nado.dot(Vector3.UP)) < 0.97 else Vector3.RIGHT
-	criatura.global_transform = Transform3D(Basis.looking_at(direccion_nado, arriba).scaled(Vector3.ONE * 1.5), sim.pos)
+	criatura.global_transform = Transform3D(Basis.looking_at(direccion_nado, arriba).scaled(Vector3.ONE * 1.5 * escala_celula_actual), sim.pos)
 	criatura.estrem = sim.estremecimiento
 	l_dieta.text = Genoma.dieta(genoma)
 	criatura.avanzar(sim.vel, delta)

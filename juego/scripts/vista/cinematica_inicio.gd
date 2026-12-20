@@ -1,24 +1,13 @@
 extends Node3D
-## Cinemática de inicio (Entrada 002). Historia: una señal antigua cruza el cosmos, llega a un sistema joven,
-## varios protoplanetas chocan y se funden en un mundo con lunas, y "algo escucha".
-## Fases: 0 universo, 1 galaxia, 2 sistema joven, 3 colisión, 4 mundo. Cada cambio usa la transición de salto.
+## Apertura en tiempo real: presenta escalas cósmicas y lleva el mundo generado por la semilla hasta la protocélula.
+## La historia, los diálogos y el motivo narrativo siguen abiertos; aquí solo se implementa la puesta en escena técnica.
+## Fases: 0 expansión, 1 galaxia, 2 sistema joven, 3 colisión, 4 mundo, 5 origen celular.
 
 const SEMILLA := 20261206
 const T_FASES := [0.0, 7.0, 13.0, 20.5, 30.0, 34.2]
 const T_PRIMER_CHOQUE := 24.5   # debe coincidir con tools/componer_tema.py
 const T_ENTRE_CHOQUES := 1.1
 const DURACION := 40.5
-const FRASES := [
-	[0.3, "Antes de que hubiera nombres, hubo un silencio."],
-	[3.6, "Y en el silencio, algo comenzó a llamar."],
-	[7.6, "Una señal recorre las galaxias, sin prisa y sin dueño."],
-	[13.6, "En un sistema joven, los mundos aún no son mundos."],
-	[17.4, "La señal los alcanza…"],
-	[21.0, "Cuando los mundos chocan, el silencio se rompe."],
-	[30.6, "Millones de años después, de los restos nacen un mundo y sus lunas."],
-	[34.8, "En la oscuridad del agua, algo diminuto siente un pulso."],
-]
-const RESUMEN := "Antes de ti hubo un silencio.\nY en el silencio, una señal: antigua, sin dueño, que recorre las galaxias.\nCuando alcanza un sistema joven, los mundos aún no son mundos. Chocan, se funden, y de sus restos nacen un planeta y sus lunas.\nEntonces, por primera vez, alguien escucha."
 
 var universo: Universo
 var mundo: Dictionary
@@ -27,24 +16,17 @@ var entorno: Dictionary
 var env: Environment
 var titulo: Label
 var camara: Camera3D
-var etiqueta: Label
 var boton_saltar: Button
-var panel_confirma: PanelContainer
-var panel_resumen: PanelContainer
-var etiqueta_modo: Label
 var transicion: Transicion
 var raices := {}
+var fases_preparadas := {}
 var t := 0.0
 var fase := 0
-var pausado := false
 var terminado := false
 var en_montaje := false
 var captura := false
 var capturas_hechas := {}
 var musica: AudioStreamPlayer
-var sting: AudioStreamPlayer
-var frase_actual := -1
-var tween_texto: Tween
 
 # colisión
 var cuerpo_central: Node3D
@@ -65,17 +47,52 @@ func _ready() -> void:
 	universo = pm["universo"]; mundo = pm["mundo"]; formacion = pm["formacion"]; entorno = pm["entorno"]
 	mundo["datos_sistema"]["planetas"][mundo["planeta"]]["lunas"] = formacion["lunas"]
 	_crear_ambiente()
-	_crear_universo()
-	_crear_galaxia()
-	_crear_sistema_joven()
-	_crear_colision()
-	_crear_origen()
 	_crear_ui()
 	_crear_audio()
+	# Solo se construye la primera fase al inicio. Las demás se preparan antes de entrar en ellas.
+	_preparar_fase(0)
 	_mostrar_fase(0)
+	boton_saltar.grab_focus()
 
 # ------------------------------------------------------------------ construcción
 	add_child(Pausa.new())
+
+func _preparar_fase(indice: int) -> void:
+	if fases_preparadas.get(indice, false):
+		return
+	match indice:
+		0:
+			_crear_universo()
+		1:
+			_crear_galaxia()
+		2:
+			_crear_sistema_joven()
+		3:
+			_crear_colision()
+		4:
+			# La fase «mundo» reutiliza la escena de colisión ya enfriada.
+			if not fases_preparadas.get(3, false):
+				_crear_colision()
+				fases_preparadas[3] = true
+		5:
+			_crear_origen()
+	fases_preparadas[indice] = true
+
+## Tras el fundido, conserva solo la fase actual (la 4 conserva la raíz 3 enfriada).
+func _liberar_fases_anteriores(indice: int) -> void:
+	var conservar := 3 if indice == 4 else indice
+	for clave in raices.keys().duplicate():
+		if int(clave) == conservar:
+			continue
+		var raiz: Node = raices[clave]
+		raices.erase(clave)
+		raiz.queue_free()
+		if int(clave) == 2:
+			planetas_sistema.clear()
+		elif int(clave) == 3:
+			proyectiles.clear()
+			particulas.clear()
+			lunas_nodos.clear()
 
 func _crear_ambiente() -> void:
 	env = Environment.new()
@@ -139,21 +156,29 @@ void fragment() {
 	return mi
 
 func _crear_universo() -> void:
-	var r := Node3D.new(); add_child(r); raices[0] = r
-	var rng := RandomNumberGenerator.new(); rng.seed = SEMILLA
-	var pos := PackedVector3Array(); var col := PackedColorArray()
+	var r := Node3D.new()
+	r.name = "ExpansionDelEspacio"
+	r.scale = Vector3.ONE * 0.12
+	add_child(r)
+	raices[0] = r
+
+	# Motivo visual del universo temprano: el espacio se expande y los patrones se separan.
+	# No se representa como una bomba que explota desde un centro hacia un vacío exterior.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = SEMILLA
+	var pos := PackedVector3Array()
+	var col := PackedColorArray()
 	for f in 90:
 		var a := Vector3(rng.randfn(0, 260), rng.randfn(0, 120), rng.randfn(0, 260))
 		var b := Vector3(rng.randfn(0, 260), rng.randfn(0, 120), rng.randfn(0, 260))
 		for k in 60:
 			var u := rng.randf()
 			pos.append(a.lerp(b, u) + Vector3(rng.randfn(0, 5), rng.randfn(0, 5), rng.randfn(0, 5)))
-			col.append(Color(0.6, 0.7, 1.0).lerp(Color(1.0, 0.85, 0.7), rng.randf()) * rng.randf_range(0.5, 1.0))
+			col.append(Color(0.72, 0.68, 0.62).lerp(Color(0.45, 0.66, 0.92), rng.randf()) * rng.randf_range(0.45, 0.95))
 	r.add_child(_puntos(pos, col, 2.5))
-	# La señal nace lejos: dos frentes de onda esféricos que se expanden desde un punto.
-	var c := Node3D.new(); c.name = "Fuente"; c.position = Vector3(90, 10, -150); r.add_child(c)
-	for i in 3:
-		var s := _concha_onda(Color(0.6, 0.85, 1.0)); s.name = "Onda%d" % i; c.add_child(s)
+	var resplandor := _luz_suave(Color(1.0, 0.78, 0.52), 190.0, 0.42)
+	resplandor.position = Vector3.ZERO
+	r.add_child(resplandor)
 
 func _crear_galaxia() -> void:
 	var r := Node3D.new(); add_child(r); raices[1] = r
@@ -268,85 +293,44 @@ func _crear_origen() -> void:
 
 func _crear_ui() -> void:
 	var cl := CanvasLayer.new(); cl.layer = 60; add_child(cl)
-	etiqueta = Label.new()
-	etiqueta.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	etiqueta.offset_top = -150.0; etiqueta.offset_left = -520.0; etiqueta.offset_right = 520.0; etiqueta.offset_bottom = -70.0
-	etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; etiqueta.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	etiqueta.add_theme_font_size_override("font_size", 26)
-	etiqueta.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0))
-	etiqueta.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9)); etiqueta.add_theme_constant_override("shadow_offset_x", 2); etiqueta.add_theme_constant_override("shadow_offset_y", 2)
-	etiqueta.modulate.a = 0.0
-	cl.add_child(etiqueta)
-	boton_saltar = Button.new(); boton_saltar.text = "Saltar  ▶▶"
+	# Omitir nunca exige confirmación ni un resumen modal: entrega directamente el control.
+	boton_saltar = Button.new()
+	boton_saltar.text = "Omitir"
+	boton_saltar.tooltip_text = "Omitir la cinemática y entrar directamente al juego"
+	boton_saltar.focus_mode = Control.FOCUS_ALL
+	boton_saltar.custom_minimum_size = Vector2(150, 56)
 	boton_saltar.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	boton_saltar.offset_left = -190.0; boton_saltar.offset_right = -20.0; boton_saltar.offset_top = 18.0; boton_saltar.offset_bottom = 74.0
-	boton_saltar.add_theme_font_size_override("font_size", 22); boton_saltar.modulate = Color(1, 1, 1, 0.75)
-	boton_saltar.pressed.connect(_pedir_saltar)
+	boton_saltar.add_theme_font_size_override("font_size", 22)
+	boton_saltar.modulate = Color(1, 1, 1, 0.82)
+	boton_saltar.pressed.connect(_saltar_cinematica)
 	cl.add_child(boton_saltar)
-	# Confirmación
-	panel_confirma = _panel(cl, "¿Seguro que quieres saltar la cinemática?\nEs breve y cuenta de dónde viene todo.")
-	var fila := HBoxContainer.new(); fila.alignment = BoxContainer.ALIGNMENT_CENTER; fila.add_theme_constant_override("separation", 24)
-	var vbox: VBoxContainer = panel_confirma.get_child(0)
-	vbox.add_child(fila)
-	var b_no := _boton("Seguir viendo"); b_no.pressed.connect(_cancelar_saltar)
-	var b_si := _boton("Sí, saltar"); b_si.pressed.connect(_confirmar_saltar)
-	fila.add_child(b_no); fila.add_child(b_si)
-	panel_confirma.visible = false
-	# Resumen
-	panel_resumen = _panel(cl, RESUMEN)
-	var b_cont := _boton("Continuar"); b_cont.pressed.connect(_continuar_resumen)
-	panel_resumen.get_child(0).add_child(b_cont)
-	panel_resumen.visible = false
 	titulo = Label.new(); titulo.text = "E C O S   D E L   C O S M O S"; titulo.set_anchors_preset(Control.PRESET_CENTER)
 	titulo.offset_left = -560.0; titulo.offset_right = 560.0; titulo.offset_top = -200.0; titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.add_theme_font_size_override("font_size", 54); titulo.add_theme_color_override("font_color", Color(0.8, 0.95, 1.0))
 	titulo.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9)); titulo.modulate.a = 0.0; cl.add_child(titulo)
-	etiqueta_modo = Label.new(); etiqueta_modo.text = ""
-	etiqueta_modo.set_anchors_preset(Control.PRESET_CENTER); etiqueta_modo.offset_left = -400.0; etiqueta_modo.offset_right = 400.0
-	etiqueta_modo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	etiqueta_modo.add_theme_font_size_override("font_size", 28)
-	cl.add_child(etiqueta_modo)
-
-func _panel(padre: Node, texto: String) -> PanelContainer:
-	var p := PanelContainer.new()
-	TemaHud.centrar(p, 860.0)
-	var sb := StyleBoxFlat.new(); sb.bg_color = Color(0.02, 0.03, 0.07, 0.92); sb.set_corner_radius_all(14); sb.set_border_width_all(2); sb.border_color = Color(0.45, 0.65, 0.95, 0.7)
-	sb.content_margin_left = 30; sb.content_margin_right = 30; sb.content_margin_top = 24; sb.content_margin_bottom = 24
-	p.add_theme_stylebox_override("panel", sb)
-	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 22); p.add_child(v)
-	var l := Label.new(); l.text = texto; l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.add_theme_font_size_override("font_size", 24)
-	l.add_theme_color_override("font_color", Color(0.88, 0.94, 1.0)); l.custom_minimum_size = Vector2(780, 0)
-	v.add_child(l)
-	padre.add_child(p)
-	TemaHud.encajar_siempre(p, padre.get_viewport())
-	return p
-
-func _boton(texto: String) -> Button:
-	var b := Button.new(); b.text = texto; b.custom_minimum_size = Vector2(230, 58); b.add_theme_font_size_override("font_size", 22)
-	return b
 
 func _crear_audio() -> void:
-	musica = AudioStreamPlayer.new(); sting = AudioStreamPlayer.new()
-	var m = load("res://audio/tema_cinematica.ogg"); var s = load("res://audio/sting_salto.ogg")
-	if m: musica.stream = m
-	if s: sting.stream = s
-	musica.bus = &"Musica"; sting.bus = &"Efectos"; add_child(musica); add_child(sting)
-	# Niveles del catálogo (antes sonaban a 0 dB y eran lo más fuerte del juego; mezcla v2).
+	musica = AudioStreamPlayer.new()
+	musica.stream = load("res://audio/tema_cinematica.ogg")
+	musica.bus = &"Musica"
+	add_child(musica)
 	musica.volume_db = float(Sonido.recetas("musica").get("tema_cinematica", {}).get("db", -11.0))
-	sting.volume_db = float(Sonido.recetas("efectos").get("sting", {}).get("db", -14.0))
-	if musica.stream: musica.play()
+	if musica.stream:
+		musica.play()
 
 # ------------------------------------------------------------------ control de fases
 func _mostrar_fase(i: int) -> void:
+	_preparar_fase(i)
 	fase = i
-	for k in raices: raices[k].visible = (k == i or (i == 4 and k == 3))
+	for k in raices:
+		raices[k].visible = (k == i or (i == 4 and k == 3))
 	get_node("LuzEstrella").visible = (i == 2)
 	get_node("LuzSol").visible = (i == 3 or i == 4)
 	env.background_color = FONDO_ORIGEN[entorno["tipo"]] if i == 5 else Color(0.008, 0.01, 0.02)
 	if i == 4:
 		_enfriar_mundo()
+	_liberar_fases_anteriores(i)
 
 func _enfriar_mundo() -> void:
 	cuerpo_central.scale = Vector3.ONE * 2.6 * 1.25
@@ -370,11 +354,11 @@ func _crear_lunas(listas: bool) -> void:
 		r.add_child(nodo); lunas_nodos.append(nodo); i += 1
 
 func _process(delta: float) -> void:
-	if pausado or terminado: return
+	if terminado: return
 	t += delta
 	if not en_montaje:
 		_orquestar()
-		_animar_frases()
+	_animar_expansion_primordial()
 	_animar_ondas()
 	_animar_sistema(delta)
 	_animar_colision(delta)
@@ -388,27 +372,23 @@ func _process(delta: float) -> void:
 	if captura: _capturar()
 	if not en_montaje and t >= DURACION: _terminar()
 
+func _animar_expansion_primordial() -> void:
+	if fase != 0 or not raices.has(0):
+		return
+	var progreso := clampf(t / 7.0, 0.0, 1.0)
+	var suave := progreso * progreso * (3.0 - 2.0 * progreso)
+	var escala := lerpf(0.12, 1.0, suave)
+	raices[0].scale = Vector3.ONE * escala
+
 func _orquestar() -> void:
-	# Pide la transición cuando se alcanza el tiempo de cada fase; el cambio ocurre en el pico del efecto.
+	# Preparar la siguiente fase con antelación y liberar la anterior al terminar el fundido.
 	for k in range(1, T_FASES.size()):
+		if fase < k and t >= T_FASES[k] - 2.5:
+			_preparar_fase(k)
 		if t >= T_FASES[k] - 0.75 and fase < k and not transicion.ocupada:
 			var destino := k
 			transicion.salto(camara, func(): _mostrar_fase(destino))
 			break
-
-func _animar_frases() -> void:
-	var idx := -1
-	for i in FRASES.size():
-		if t >= FRASES[i][0]: idx = i
-	if idx != frase_actual and idx >= 0:
-		frase_actual = idx
-		etiqueta.text = FRASES[idx][1]
-		if tween_texto: tween_texto.kill()
-		tween_texto = create_tween()
-		etiqueta.modulate.a = 0.0
-		tween_texto.tween_property(etiqueta, "modulate:a", 1.0, 0.9)
-		tween_texto.tween_interval(maxf(1.4, (FRASES[idx + 1][0] if idx + 1 < FRASES.size() else DURACION) - FRASES[idx][0] - 2.4))
-		tween_texto.tween_property(etiqueta, "modulate:a", 0.0, 0.9)
 
 func _animar_ondas() -> void:
 	# Frentes esféricos: radio crece a velocidad constante; la amplitud cae como 1/r (energía repartida en la esfera).
@@ -455,7 +435,7 @@ func _animar_sistema(delta: float) -> void:
 		n.position = Vector3(cos(a) * d, 0.0, sin(a) * d)
 
 func _animar_colision(delta: float) -> void:
-	if fase < 3: return
+	if fase != 3: return
 	for p in proyectiles:
 		if p["hecho"] or fase == 4: continue
 		var u := clampf((t - p["t_salida"]) / (p["t_llegada"] - p["t_salida"]), 0.0, 1.0)
@@ -502,8 +482,8 @@ func _mover_camara() -> void:
 	match fase:
 		0:
 			u = clampf(t / 7.0, 0.0, 1.0)
-			camara.position = Vector3(0, 40, 380).rotated(Vector3.UP, u * 0.6).lerp(Vector3(0, 30, 160).rotated(Vector3.UP, u * 0.6), u)
-			camara.look_at(Vector3(40, 5, -60).lerp(Vector3.ZERO, 0.5))
+			camara.position = Vector3(0, 48, 360).lerp(Vector3(0, 24, 235), u)
+			camara.look_at(Vector3.ZERO)
 		1:
 			u = clampf((t - 7.0) / 6.0, 0.0, 1.0)
 			camara.position = Vector3(0, 150, 260).lerp(Vector3(0, 55, 110), u).rotated(Vector3.UP, u * 0.8)
@@ -519,64 +499,52 @@ func _mover_camara() -> void:
 		5:
 			u = clampf((t - 34.2) / 6.0, 0.0, 1.0)
 			camara.position = Vector3(-0.2, 0.5, 6.2).lerp(Vector3(-0.35, 0.3, 4.6), u)
-			camara.look_at(Vector3(-0.4, 0.2, 3.0))
+			# El objetivo final coincide con el punto de mira de la cámara jugable.
+			camara.look_at(Vector3(-0.4, 0.65, 3.0))
 		_:
 			u = clampf((t - 30.0) / 9.0, 0.0, 1.0)
 			camara.position = Vector3(-6, 3, 17).lerp(Vector3(-3.5, 1.5, 11), u)
 			cuerpo_central.rotation.y = t * 0.12
 			camara.look_at(Vector3.ZERO)
 
-# ------------------------------------------------------------------ saltar, resumen y montaje
-func _pedir_saltar() -> void:
-	if terminado or en_montaje: return
-	pausado = true; musica.stream_paused = true
-	boton_saltar.visible = false; panel_confirma.visible = true
+# ------------------------------------------------------------------ omitir y entregar el control
+func _entrada_omite(ev: InputEvent) -> bool:
+	return Entrada.es(ev, "accion")
 
-func _cancelar_saltar() -> void:
-	panel_confirma.visible = false; boton_saltar.visible = true
-	pausado = false; musica.stream_paused = false
+func _unhandled_input(ev: InputEvent) -> void:
+	if terminado or en_montaje:
+		return
+	if _entrada_omite(ev):
+		get_viewport().set_input_as_handled()
+		_saltar_cinematica()
 
-func _confirmar_saltar() -> void:
-	panel_confirma.visible = false
-	musica.stop()
-	etiqueta.modulate.a = 0.0
-	panel_resumen.visible = true
-
-func _continuar_resumen() -> void:
-	panel_resumen.visible = false
-	pausado = false
-	_montaje_rapido()
-
-func _montaje_rapido() -> void:
+func _saltar_cinematica() -> void:
+	if terminado or en_montaje:
+		return
+	terminado = true
 	en_montaje = true
-	if sting.stream: sting.play()
-	var cortes := [0, 1, 3, 5]
-	for c in cortes:
-		var destino: int = c
-		transicion.salto(camara, func():
-			_mostrar_fase(destino)
-			if destino == 3:
-				t = T_PRIMER_CHOQUE + 0.2
-				for p in proyectiles:
-					p["hecho"] = false
-			if destino == 5: t = 36.0; titulo.modulate.a = 1.0,
-			true)
-		await get_tree().create_timer(1.05).timeout
-	await get_tree().create_timer(0.4).timeout
-	_terminar()
+	boton_saltar.visible = false
+	if is_instance_valid(musica):
+		musica.stop()
+	# No se transfiere la pose intermedia: se usa el encuadre normal de juego.
+	# El universo, semilla y planeta son los mismos; solo se omite la presentación.
+	Partida.limpiar_traspaso_inicio()
+	await transicion.salto(camara, func(): pass, true)
+	await Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false)
 
 func _terminar() -> void:
 	if terminado: return
 	terminado = true
-	if tween_texto: tween_texto.kill()
-	etiqueta.modulate.a = 0.0
 	boton_saltar.visible = false
 	_mostrar_fase(5)
 	if captura:
 		_capturar_final()
 		return
 	await get_tree().create_timer(1.2).timeout
-	transicion.salto(camara, func(): Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false))
+	# Capturamos cámara y escala ANTES del zoom de transición, para no transferir el FOV alterado.
+	Partida.registrar_traspaso_inicio(camara, celula_cin)
+	await transicion.salto(camara, func(): pass, true)
+	await Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false)
 
 func _capturar() -> void:
 	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:
