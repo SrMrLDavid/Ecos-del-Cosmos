@@ -32,8 +32,11 @@ Todos los PR consultados siguen abiertos y en borrador al corte; ninguno está f
 | #60 | `9cbc9f81f67c02c1caa6ddf2e1a56d63705036da` | 1 | éxito |
 | #61 | `59a3800b480e20aabc944e340af8fc42be10bf60` | 0 | sin checks publicados |
 | #62 | `3833f25f2619e2467560fdba80bf8ec293d66744` | 1 | **fallo** |
-| #63 | `29792acc18b540b9e2a6517d60f522258f772a8c` | 0 | sin checks publicados |
+| #63 | `535de8d3df5a257b81f00f5294a2c05a75c14e9e` | 0 | sin checks publicados |
 
+**Aclaración adicional PR #61:** el HEAD actual `59a3800b480e20aabc944e340af8fc42be10bf60` no tiene check-runs publicados. Sin embargo, la CI #50570018140 pasó sobre el HEAD de código `8ca05be029abcc0e2c9a221c8e311f17ad1a24e7`; la comparación de commits confirma que los dos commits posteriores hasta 59a3800 solo cambiaron documentación, sin cambios de código. La evidencia valida el código, no un check nuevo sobre el HEAD documental.
+
+**PR #63:** HEAD actual `535de8d3df5a257b81f00f5294a2c05a75c14e9e`, 91 commits, 18 archivos, solo documentación, sin check-runs. No confundir mergeable/clean con CI aprobado.
 El estado combinado de commit aparecía como `pending` con 0 status contexts para varios HEAD. Eso no equivale a éxito ni a CI aprobado. La existencia de checks completados se debe reportar por run/check, no inferirla del estado combinado.
 
 ## 3. Fallo reproducido en PR #62
