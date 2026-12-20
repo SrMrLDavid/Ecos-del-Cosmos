@@ -836,3 +836,14 @@ Addendum en la auditoría histórica:
 - El árbol exacto de Game & Graphics tiene 8.851 PNG; PR #38 §13.1 dice 8.759, discrepancia de 92 que queda anotada para corregir sin reescribir el historial.
 - `Spore Audio` contiene 29.770 archivos en cuatro subdirectorios y un `config.properties` raíz: 29.771 total.
 - En main, el menú usa `burbuja.ogg` como clic/hover; carga `pulso_eco.ogg` pero no lo reproduce en la escena de menú inspeccionada. PR #39 deja `_sonido()` sin reproducción y retira un pulso periódico de una versión anterior, pero sigue abierto/no integrado. No se escuchó subjetivamente el audio.
+
+
+### 14.39 Investigación de herramientas: PR #28 frente a PR #38
+
+Se recuperó el informe completo R-22 de PR #28 (`docs/reportes/2026-12-15_R-22-investigacion-herramientas-gratuitas-produccion.md`, 370 líneas) y se comparó con `docs/investigacion/HERRAMIENTAS_DE_PRODUCCION.md` de PR #38.
+
+- PR #28 parte de `docs/memoria-y-coordinacion`, está abierto/en borrador; contiene evaluación extensa de Krita, GIMP, Inkscape, Pixelorama, Blockbench, Wings 3D, Blender condicionado al otro equipo, Material Maker, Poly Haven, ambientCG, Quaternius, Kenney, OpenToonz, Synfig, Mixamo, Penpot, Audacity, LMMS, Surge XT, Kdenlive, GdUnit4 y servicios IA.
+- PR #38 parte de main y vuelve a organizar el flujo por prioridades 010A/010B, con Krita/Inkscape/GIMP, Penpot, Material Maker, Kdenlive/OpenToonz, Blockbench/Wings 3D, Blender condicionado al hardware, Godot y GdUnit4.
+- Ambos prohíben instalar, descargar, pagar, conectar o integrar herramientas sin autorización expresa; los planes gratuitos/IA y licencias requieren verificación actualizada antes de producción.
+
+**Conflicto de autoridad:** dos listas de herramientas con bases y fechas diferentes no deben copiarse juntas a un documento nuevo ni tratarse como stack aprobado. PR #38 es una reorganización posterior en main, pero también está abierto/no integrado. Se debe consolidar una única matriz de herramientas con propósito, alternativa ligera, sistema operativo, hardware mínimo, licencia comercial, costes/limites, formato de exportación, prueba realizada y autorización del PO. No instalar ni conectar nada durante esta auditoría.
