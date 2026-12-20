@@ -90,6 +90,12 @@ func _ejecutar() -> void:
 			and malla.surface_get_primitive_type(0) == Mesh.PRIMITIVE_POINTS
 			and vertices.size() == 900 and colores.size() == 900,
 			"el campo usa una única malla de 900 puntos y sus colores")
+		var luminancia_total := 0.0
+		for color in colores:
+			luminancia_total += color.get_luminance()
+		var luminancia_media := luminancia_total / float(maxi(colores.size(), 1))
+		comprobar(luminancia_media > 0.15,
+			"las estrellas conservan brillo suficiente para distinguirse del fondo")
 	comprobar(colision.get_node_or_null("NebulosaLejanaAzul") != null
 		and colision.get_node_or_null("NebulosaLejanaCobre") != null,
 		"el fondo incorpora dos brumas de color discretas")
