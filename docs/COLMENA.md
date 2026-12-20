@@ -828,3 +828,11 @@ Se creó [ESTADO_PUERTA_ACEPTACION_010A_2026-12-20.md](auditorias/ESTADO_PUERTA_
 La rama `carga/referencias-spore-p1-p2` del repositorio privado contiene el mismo árbol Game & Graphics de main (SHA idéntico) y una carpeta adicional `Spore Audio` con 29.771 archivos: 20.411 `.snr`, 8.848 `.prop_t`, 289 `.pd`, 79 `.pdr`, 65 `.instrument`, 41 `.sns`, 8 MP3, 7 `.voice`, 6 `.snd`, 1 WAV, entre otros.
 
 Se confirmó que algunos `.prop_t` son texto con curvas de amplitud/lip-sync; los `.snr` son binarios y no se han reproducido ni decodificado. Es un inventario estructural, no estudio auditivo de los 29.771 recursos. Estudiar arquitectura/metadatos si aporta; no copiar ni extraer voces, música, muestras o bancos. La identidad sonora de Ecos debe ser original y licenciada, con escucha del PO.
+
+
+### 14.38 Corrección de recuentos y estado del sonido de menú
+
+Addendum en la auditoría histórica:
+- El árbol exacto de Game & Graphics tiene 8.851 PNG; PR #38 §13.1 dice 8.759, discrepancia de 92 que queda anotada para corregir sin reescribir el historial.
+- `Spore Audio` contiene 29.770 archivos en cuatro subdirectorios y un `config.properties` raíz: 29.771 total.
+- En main, el menú usa `burbuja.ogg` como clic/hover; carga `pulso_eco.ogg` pero no lo reproduce en la escena de menú inspeccionada. PR #39 deja `_sonido()` sin reproducción y retira un pulso periódico de una versión anterior, pero sigue abierto/no integrado. No se escuchó subjetivamente el audio.
