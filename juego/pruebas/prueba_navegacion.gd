@@ -131,7 +131,24 @@ func _menu() -> void:
 	m._ir("partidas"); await get_tree().process_frame
 	ok(m.pantalla_actual() == "partidas" and m.paneles["partidas"].visible and not m.columna.visible and not m.paneles["opciones"].visible, "Partidas se abre y oculta la principal")
 	await get_tree().process_frame
+	var columna_partidas: VBoxContainer = m.paneles["partidas"].get_child(0)
+	var tiene_desplazamiento := false
+	for hijo in columna_partidas.get_children():
+		if hijo is ScrollContainer:
+			tiene_desplazamiento = true
+	ok(tiene_desplazamiento, "la lista de ranuras usa desplazamiento vertical independiente")
 	ok(m.lista_partidas.get_child_count() == 3, "el selector muestra las 3 ranuras")
+	var primera_tarjeta: Control = m.lista_partidas.get_child(0)
+	ok(primera_tarjeta is PanelContainer and primera_tarjeta.get_theme_stylebox("panel") is StyleBoxTexture,
+		"cada ranura se presenta en una tarjeta artesanal de cartón")
+	var contenido_tarjeta: VBoxContainer = primera_tarjeta.get_child(0)
+	ok(contenido_tarjeta.get_child_count() == 4 and contenido_tarjeta.get_child(0) is HBoxContainer
+		and contenido_tarjeta.get_child(2) is HBoxContainer and contenido_tarjeta.get_child(3) is HBoxContainer,
+		"la tarjeta separa estado, resumen, acciones principales y gestión")
+	var acciones_principales := _botones(contenido_tarjeta.get_child(2))
+	var acciones_gestion := _botones(contenido_tarjeta.get_child(3))
+	ok(acciones_principales.size() == 2 and acciones_gestion.size() == 3,
+		"las acciones se distribuyen en dos filas sin perder ninguna opción")
 	var botones := 0; var chicos := 0; var minimo := TemaHud.minimo_toque(get_viewport())
 	for tarj in m.lista_partidas.get_children():
 		for b in _botones(tarj):
@@ -139,7 +156,10 @@ func _menu() -> void:
 			if b.custom_minimum_size.y < minimo - 0.01: chicos += 1
 	ok(botones == 15 and chicos == 0, "15 botones de ranura, todos con alto táctil mínimo (%.0f)" % minimo)
 	ok(Entrada.atras() and m.pantalla_actual() == "principal" and m.columna.visible, "«atrás» (por el gancho) vuelve a la principal")
-	m._ir("opciones"); m._ir("creditos")
+	m._ir("opciones")
+	var sliders_opciones := _deslizadores(m.paneles["opciones"])
+	ok(sliders_opciones.size() == 4, "Opciones muestra los cuatro buses de audio")
+	m._ir("creditos")
 	ok(m.nav.profundidad() == 3 and m.paneles["creditos"].visible and not m.paneles["opciones"].visible, "principal → opciones → créditos apila")
 	m._atras(); ok(m.pantalla_actual() == "opciones" and m.paneles["opciones"].visible, "atrás desde créditos vuelve a opciones")
 	m._atras(); ok(m.pantalla_actual() == "principal", "atrás desde opciones vuelve a la principal")
@@ -192,9 +212,32 @@ func _menu() -> void:
 		if b.disabled: bloqueadas += 1
 	ok(bloqueadas == 5, "la ranura de versión futura tiene las 5 acciones desactivadas")
 	m._atras()
+
+	# Continuar nunca debe crear una partida nueva ni reemplazar archivos si ninguna ranura puede leerse.
+	_vaciar()
+	var futuros_antes: Array[String] = []
+	for n in range(1, Partidas.RANURAS + 1):
+		_txt(Partidas.ruta(n), JSON.stringify({"formato": 99, "suma": "x", "datos": {}}))
+		futuros_antes.append(FileAccess.get_file_as_string(Partidas.ruta(n)))
+	var semilla_antes := Partida.semilla
+	m._continuar()
+	ok(m.panel_conf.visible and not m.b_si.visible and Partida.semilla == semilla_antes,
+		"Continuar informa del fallo de lectura sin iniciar otra partida")
+	var futuros_intactos := true
+	for n in range(1, Partidas.RANURAS + 1):
+		futuros_intactos = futuros_intactos and FileAccess.get_file_as_string(Partidas.ruta(n)) == futuros_antes[n - 1]
+	ok(futuros_intactos, "Continuar no modifica ninguna ranura de una versión futura")
+	m._cerrar_modal()
+
 	m.queue_free(); await get_tree().process_frame
 	ok(not Entrada.al_atras.is_valid(), "al liberar el menú se quita el manejador de «atrás»")
 	_vaciar()
+
+func _deslizadores(n: Node) -> Array:
+	var out: Array = []
+	if n is HSlider: out.append(n)
+	for h in n.get_children(): out += _deslizadores(h)
+	return out
 
 func _botones(n: Node) -> Array:
 	var out: Array = []
@@ -207,6 +250,7 @@ func _pausa() -> void:
 	var p := Pausa.new(); add_child(p)
 	await get_tree().process_frame
 	ok(Entrada.al_atras.is_valid(), "la pausa registra «atrás»")
+	ok(_deslizadores(p).size() == 4, "la pausa ofrece los mismos cuatro buses que Opciones")
 	ok(Entrada.atras() and get_tree().paused and p.panel.visible, "«atrás» en juego abre la pausa")
 	ok(Entrada.atras() and not get_tree().paused and not p.panel.visible, "«atrás» otra vez la cierra")
 	p.queue_free(); await get_tree().process_frame; await get_tree().process_frame
