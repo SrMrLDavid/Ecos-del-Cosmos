@@ -847,3 +847,10 @@ Se recuperó el informe completo R-22 de PR #28 (`docs/reportes/2026-12-15_R-22-
 - Ambos prohíben instalar, descargar, pagar, conectar o integrar herramientas sin autorización expresa; los planes gratuitos/IA y licencias requieren verificación actualizada antes de producción.
 
 **Conflicto de autoridad:** dos listas de herramientas con bases y fechas diferentes no deben copiarse juntas a un documento nuevo ni tratarse como stack aprobado. PR #38 es una reorganización posterior en main, pero también está abierto/no integrado. Se debe consolidar una única matriz de herramientas con propósito, alternativa ligera, sistema operativo, hardware mínimo, licencia comercial, costes/limites, formato de exportación, prueba realizada y autorización del PO. No instalar ni conectar nada durante esta auditoría.
+
+
+### 14.40 Relación de I-029 con el trabajo visual 010A.1 / PR #39
+
+PR #39 ya propone un menú artesanal: paneles papel/cartón con bordes irregulares, botones con espesor, paleta arcilla/terracota, célula decorativa mate y crecimiento parametrizado del flagelo. Tiene CI/capturas en Linux/Xvfb, pero sigue abierto/no integrado y no está validado en hardware físico. No es aún el viaje multiescala de I-029.
+
+I-029 se plantea como evolución complementaria: conservar la interfaz artesanal y convertir el espacio visual detrás/en torno a ella en un observatorio procedural vivo, con cámara y eventos a escalas variables. No regresar a un menú genérico de galaxia ni copiar Spore.
