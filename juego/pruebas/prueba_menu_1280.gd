@@ -56,7 +56,12 @@ func _ejecutar() -> void:
 	var criatura := menu.get("criatura") as Criatura
 	comprobar(criatura != null, "la célula decorativa del menú se crea")
 	if criatura != null:
-		comprobar(criatura.mat_cuerpo.roughness >= 0.5, "la membrana decorativa tiene acabado mate")
+		comprobar(criatura.mat_cuerpo.roughness >= 0.7, "la membrana decorativa tiene acabado mate")
+		comprobar(criatura.mat_cuerpo.metallic_specular <= 0.1, "la membrana decorativa evita el brillo metálico")
+		comprobar(criatura.mat_cuerpo.rim <= 0.15, "la membrana decorativa evita un contorno luminoso excesivo")
+		comprobar(criatura.mat_cuerpo.albedo_color.a >= 0.99, "la membrana del cuerpo evita transparencia cristalina")
+		comprobar(criatura.mat_fino.albedo_color.a >= 0.9 and criatura.mat_fino.roughness >= 0.75,
+			"los apéndices conservan un acabado orgánico mate")
 		comprobar(criatura.mat_cuerpo.albedo_color.r > criatura.mat_cuerpo.albedo_color.b,
 			"la membrana decorativa usa una paleta cálida")
 
