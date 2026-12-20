@@ -763,3 +763,15 @@ Se leyeron íntegramente las versiones de `docs/IDEAS.md` en:
 **Conflicto documental:** PR #33 no contiene I-021–I-024 porque su rama parte de otra base, no de PR #14. Los dos PR están abiertos/en borrador y no integrados. No se debe reemplazar un libro por el otro ni asumir que la fusión automática conservará todas las ideas.
 
 Reconciliación requerida: crear una edición canónica que conserve I-001–I-028 con sus estados/procedencias y enlaces, añadir I-029 en la misma secuencia, respetar estados (decisión aprobada, propuesta, aplazada, en evaluación, autorizada no ejecutada) y mantener los documentos/PR originales como historial. No marcar todas las ideas como aprobadas ni implementadas.
+
+
+### 14.32 Estado real de los manifiestos P1/P2
+
+Comparación de ramas del repositorio privado Spore:
+- `main`: 49.996 archivos.
+- `study/01-inventario-y-analisis-inicial`: 50.010 archivos.
+- La rama de estudio añade 14 documentos de índice/estudio/manifiestos; no cambia los 49.996 recursos.
+
+Los CSV remotos incluyen ruta, extensión, tamaño de blob Git, SHA de blob Git y regla LFS; **no contienen SHA-256 del contenido original**. Para objetos LFS, el tamaño/SHA visible del blob Git corresponde al puntero, no al recurso binario. El índice dice que deben preservarse manifiestos fuente P1/P2, pero no están presentes en el árbol estudiado.
+
+El inventario de rutas está completo para el commit consultado; la integridad individual de todos los binarios LFS y el SHA-256 de cada archivo siguen sin verificar. AUD-032 permanece pendiente.
