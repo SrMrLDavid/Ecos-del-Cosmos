@@ -190,9 +190,13 @@ func _actualizar_microbios() -> void:
 	var mm := micro_mm.multimesh
 	for i in sim.microbios.cantidad():
 		var e := sim.microbios.excitacion(i)
-		var esc := 1.0 - 0.35 * e                       # se contrae al sobresaltarse
-		mm.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * esc), sim.microbios.posicion_visual(i, sim.pos)))
-		mm.set_instance_color(i, Color(0.7 + 0.3 * e, 0.9 + 0.1 * e, 0.8 + 0.2 * e, 1.0))
+		var contraccion := 1.0 - 0.35 * e
+		var escala: Vector3 = sim.microbios.escala_visual(i)
+		# Cada individuo conserva su morfología y pigmento, incluso al reaccionar al pulso.
+		var forma := Vector3(escala.x, escala.y, escala.z) * contraccion
+		mm.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(forma), sim.microbios.posicion_visual(i, sim.pos)))
+		var pigmento: Color = sim.microbios.pigmento_visual(i)
+		mm.set_instance_color(i, pigmento.lerp(Color(1.0, 0.98, 0.72), e * 0.72))
 
 # ------------------------------------------------------------------ interfaz
 func _crear_ui() -> void:
