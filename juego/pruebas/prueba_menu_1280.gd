@@ -62,6 +62,13 @@ func _ejecutar() -> void:
 	var criatura := menu.get("criatura") as Criatura
 	comprobar(criatura != null, "la célula decorativa del menú se crea")
 	if criatura != null:
+		var partes_genoma: Array = criatura.genoma.get("partes", [])
+		var crecimiento_flagelo := float(partes_genoma[0].get("crec", 1.0)) if not partes_genoma.is_empty() else -1.0
+		var crecimiento_actual: Dictionary = criatura.get("_crec")
+		comprobar(absf(crecimiento_flagelo - 0.35) < 0.001,
+			"el genoma decorativo conserva un flagelo corto")
+		comprobar(absf(float(crecimiento_actual.get("flagelo", -1.0)) - 0.35) < 0.001,
+			"la criatura respeta el crecimiento inicial definido para su flagelo")
 		var escala_celula := criatura.global_transform.basis.get_scale()
 		comprobar(absf(escala_celula.x - 1.15) < 0.02,
 			"la célula decorativa usa una escala contenida para no dominar el menú")
