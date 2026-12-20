@@ -92,3 +92,10 @@ Antes de implementar, elaborar:
 - La cámara del menú y la cinemática son dos sistemas distintos. I-029 propone un director procedural propio que puede reutilizar ideas técnicas generales (cámara, escenas, LOD, fundidos) sin convertir la cinemática actual en una secuencia aleatoria ni copiar la composición de Spore.
 
 **Archivos de referencia:** `juego/scripts/vista/menu.gd`, `carga.gd`, `carga_lamina.gd`, `cinematica_inicio.gd`, `juego/scripts/vista/transicion.gd`. Ver también auditorías estáticas y fallo PR #62.
+
+
+### Relación con la línea visual 010A.1
+
+La rama experimental PR #39 (`chatgpt/ORIGIN001-010A-artesanal-v2`) ya explora una identidad artesanal para el menú: paneles de papel/cartón con borde irregular, botones con espesor, paleta arcilla/terracota, célula decorativa mate y flagelo con crecimiento parametrizado. Su cámara/escena todavía no realiza el viaje multiescala de I-029. La rama sigue abierta/no integrada y sus capturas CI son de Linux/Xvfb, no validación física.
+
+I-029 no reemplaza esa dirección visual ni propone volver a un menú de galaxia genérico. Propone que la composición artesanal se convierta en un observatorio vivo: la materialidad propia de la interfaz convive con un fondo/escena 3D procedural de escala variable. El contraste entre UI táctil hecha a mano y universo dinámico puede convertirse en parte de la identidad original.
