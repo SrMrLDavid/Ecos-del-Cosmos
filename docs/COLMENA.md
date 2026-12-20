@@ -744,3 +744,10 @@ Se amplió el documento I-029 con evidencia del menú, carga y cinemática actua
 - Cinemática: secuencia fija de 40,5 s y cinco escalas (universo, galaxia, sistema, colisión, origen celular); texto fijo y semilla fija. No es canon final y el check de PR #62 presenta fallo en el constructor de sistema orbital.
 
 I-029 debe diseñarse como director procedural nuevo y desacoplado, no como aleatorizador de la cinemática existente. Puede reutilizar técnicas generales de cámara, transiciones y LOD, pero necesita composición, ritmo, eventos y recursos propios.
+
+
+### 14.30 Material C.I.S.P.P.H. detectado dentro de GENESIS/E023
+
+Addendum en `AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md`: dentro de la snapshot GENESIS/E023 aparecen una demostración explícita `cispph_control_parqueaderos`, una misión `terminal_expediciones` que carga `puerta_umbral.json` y lógica de asignación de parqueaderos, además de un ZIP archivado con «Parqueadero Integrado Protocolo Umbral» en su nombre.
+
+**Clasificación:** artefactos históricos relacionados con C.I.S.P.P.H., no contenido de Ecos del Cosmos. Conservarlos intactos para trazabilidad, excluirlos del canon y de cualquier integración de código/datos/narrativa. No borrar ni mover archivos hasta aprobación expresa del PO y plan de preservación de hashes.
