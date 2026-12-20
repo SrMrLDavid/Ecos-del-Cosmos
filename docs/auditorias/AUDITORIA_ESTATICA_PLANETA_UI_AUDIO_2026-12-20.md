@@ -139,3 +139,13 @@ La auditoría `docs/AUDITORIA.md` del 12-dic indica que los siete OGG no habían
 - No se midió GPU, VRAM, RAM, FPS ni temperatura en PC/Moto g54.
 - No se comprobó el input táctil en un dispositivo físico.
 - Las conclusiones son estáticas y se deben cruzar con PR #55–#62 antes de decidir cambios.
+
+
+### A-007 — Menú main conserva dos sonidos automáticos/sintéticos
+
+La lectura completa de `juego/scripts/vista/menu.gd` en main confirma:
+- `burbuja.ogg` se reproduce al pulsar botones y al pasar el ratón (con cambios de pitch/ganancia);
+- `pulso_eco.ogg` se reproduce automáticamente cada 14–22 segundos;
+- `ambiente_origen.ogg` se reproduce en bucle como cama musical/ambiental.
+
+La rama PR #39 (`chatgpt/ORIGIN001-010A-artesanal-v2`) desactiva temporalmente `_sonido()` y retira el pulso periódico, pero sigue abierta/no integrada. Por tanto, main mantiene esos sonidos. El cambio de PR #39 es una mitigación experimental coherente con la preferencia del PO, no una solución final aprobada. No se escuchó el audio ni se juzgó su calidad subjetiva.
