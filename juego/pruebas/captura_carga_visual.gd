@@ -47,6 +47,18 @@ func _ejecutar() -> void:
 	root.add_child(carga)
 	await create_timer(1.1).timeout
 	var correcto := _guardar("carga_progreso_1280x720.png")
+	var aviso := carga.get("l_toca") as Label
+	var tarjeta := carga.get("panel_consejo") as Control
+	if aviso == null or tarjeta == null:
+		push_error("Falta el aviso de continuación o la tarjeta de consejos.")
+		correcto = false
+	else:
+		var color_aviso := aviso.get_theme_color("font_color")
+		if color_aviso.r < 0.80 or color_aviso.g < 0.70 or aviso.offset_bottom >= tarjeta.offset_top:
+			push_error("El aviso de continuación necesita más contraste o espacio frente a la tarjeta.")
+			correcto = false
+		else:
+			print("AVISO_CARGA_OK contraste y separación confirmados")
 
 	for i in 120:
 		if bool(carga.get("listo")):

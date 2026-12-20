@@ -75,11 +75,11 @@ func _crear_ui() -> void:
 	add_child(l_semilla)
 	TemaHud.encajar_siempre(l_semilla, get_viewport(), 12.0)
 
-	l_toca = TemaHud.etiqueta("PULSA O TOCA PARA CONTINUAR", 22, Color(0.20, 0.15, 0.10))
+	l_toca = TemaHud.etiqueta("PULSA O TOCA PARA CONTINUAR", 22, Color(0.95, 0.87, 0.70))
 	l_toca.add_theme_font_override("font", TemaHud.fuente())
 	l_toca.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l_toca.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	l_toca.offset_left = -320; l_toca.offset_right = 320; l_toca.offset_top = -188; l_toca.offset_bottom = -142
+	l_toca.offset_left = -320; l_toca.offset_right = 320; l_toca.offset_top = -210; l_toca.offset_bottom = -164
 	l_toca.visible = false
 	add_child(l_toca)
 	TemaHud.encajar_siempre(l_toca, get_viewport(), 12.0)
@@ -298,7 +298,7 @@ func _draw() -> void:
 		var tono := Color(0.055, 0.10, 0.105).lerp(Color(0.13, 0.22, 0.19), pow(u, 1.2))
 		draw_rect(Rect2(0.0, H * float(i) / 12.0, W, H / 12.0 + 1.0), tono)
 	# Textura repetida y tenue para que el fondo también parezca papel teñido.
-	draw_texture_rect(TemaArtesanal.textura_papel(), Rect2(Vector2.ZERO, Vector2(W, H)), true, Color(0.84, 0.78, 0.63, 0.12))
+	draw_texture_rect(TemaArtesanal.textura_papel(), Rect2(Vector2.ZERO, Vector2(W, H)), false, Color(0.84, 0.78, 0.63, 0.07))
 	# Luz suave de escenario; evita bloom y shaders de pantalla completa.
 	for i in 3:
 		var x0 := W * (0.16 + 0.25 * i) + sin(t * 0.22 + i) * 24.0
@@ -308,7 +308,7 @@ func _draw() -> void:
 		])
 		draw_colored_polygon(rayo, Color(0.82, 0.82, 0.66, 0.035))
 	# Una base de madera encuadra el diorama.
-	draw_texture_rect(TemaArtesanal.textura_madera(), Rect2(0.0, H - 9.0, W, 9.0), true, Color(0.90, 0.78, 0.58, 0.72))
+	draw_texture_rect(TemaArtesanal.textura_madera(), Rect2(0.0, H - 9.0, W, 9.0), false, Color(0.90, 0.78, 0.58, 0.58))
 	for b in burbujas:
 		var y := fposmod(b["y"] - t * b["v"], 1.0) * (H + 60.0) - 30.0
 		var x: float = b["x"] * W + sin(t * 0.8 + b["f"]) * 16.0

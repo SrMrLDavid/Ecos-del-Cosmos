@@ -127,10 +127,10 @@ func _fondo_diorama(W: float, H: float) -> void:
 
 	# Fibras suaves de papel en el escenario; son una textura pequeña y cacheada.
 	if _papel != null:
-		draw_texture_rect(_papel, Rect2(Vector2.ZERO, size), true, Color(0.92, 0.86, 0.70, 0.12))
+		draw_texture_rect(_papel, Rect2(Vector2.ZERO, size), false, Color(0.92, 0.86, 0.70, 0.06))
 	if _madera != null:
-		draw_texture_rect(_madera, Rect2(0.0, 0.0, W, 13.0), true, Color(1.0, 1.0, 1.0, 0.42))
-		draw_texture_rect(_madera, Rect2(0.0, H - 11.0, W, 11.0), true, Color(0.8, 0.65, 0.42, 0.54))
+		draw_texture_rect(_madera, Rect2(0.0, 0.0, W, 13.0), false, Color(1.0, 1.0, 1.0, 0.34))
+		draw_texture_rect(_madera, Rect2(0.0, H - 11.0, W, 11.0), false, Color(0.8, 0.65, 0.42, 0.44))
 
 	# Gran hoja recortada detrás del objeto principal.
 	var marco := PackedVector2Array([
