@@ -154,3 +154,16 @@ Estas evidencias respaldan una revisión interna de 010A. No son una build Windo
 - CI #50575112627 (run 262) y revisión renderizada #50575112633 (run 23) validan la nueva malla, el código de prueba y las capturas completas; los resultados deben registrarse cuando terminen.
 - La Puerta A sigue abierta: falta cerrar la inspección de capturas, revisar composición final, completar el recorrido funcional interno, preparar el ZIP y la guía, y declarar los límites de las pruebas físicas que no puedo ejecutar en el PC antiguo/Moto G54.
 - 010B sigue bloqueada hasta que el PO reciba y pruebe la revisión exacta y la acepte expresamente.
+
+
+## 11. Estado de la puerta interna tras 010A.6.2 — 2026-12-20
+
+- Revisión de código: \`a59359ddd41358f6d0f68fb40b074c1164ed2f9e\`.
+- CI headless #50575463888 / run 265: success, cero fallos, importación limpia y audio con cierre normal.
+- CI renderizada #50575463857 / run 26: success; menú, opciones, protocélula teclado/táctil, pausa, carga/dioramas, 13 marcas de apertura y cuatro momentos de primera división renderizados.
+- Se inspeccionó el artefacto CI #17344812958; es evidencia temporal y no el paquete fuente de entrega.
+- Existe guía de pruebas en \`docs/GUIA_PRUEBA_PO_010A.md\`.
+- Sigue faltando generar, verificar y entregar el ZIP fuente completo con su manifiesto y hash SHA-256. No hay preset de exportación en \`juego/export_presets.cfg\`, por lo que no se afirma que exista una build Windows/Android.
+- No se han ejecutado pruebas físicas en Windows, el PC con Radeon antigua ni el Moto G54. La escucha de audio real tampoco se ha hecho.
+- La Puerta A no se declara cerrada hasta completar empaquetado, verificación independiente del ZIP, última revisión estática y documentación de los límites. El PO aún no ha probado ni aceptado esta versión.
+- 010B permanece bloqueada hasta la prueba del PO y su aceptación expresa.
