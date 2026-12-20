@@ -92,7 +92,20 @@ Propuesta de trabajo:
 
 Después se revisará la tarjeta informativa y el fondo. No se aplicará un acabado global de arcilla a tejidos, agua, minerales u otros materiales que deben conservar identidad propia.
 
-## 5. Limitaciones y aceptación
+## 5. Dirección sonora: eliminación temporal de pitidos del menú
+
+La inspección de `juego/datos/sonidos.json` confirmó que el menú disparaba dos efectos tonales sintéticos:
+- `pulso`: tres capas de onda seno alrededor de 196 Hz, separadas por retardos y repetidas automáticamente cada 14–22 segundos;
+- `ui_click`: onda triangular de 900 a 640 Hz, utilizada en interacción de botones.
+
+Para respetar el criterio sonoro indicado por el PO, en el commit `3c2e2f8ec644620af904d3f53de963f962e39043`:
+- se quitó el pulso automático del menú;
+- la función local de sonido de interfaz quedó temporalmente silenciosa, así que los botones no emiten ese click genérico;
+- se conservaron las recetas del catálogo y la música `ambiente_origen.ogg` sin cambios.
+
+El commit `b1f274ed149b63554eb6836f45a49b83aafcc03a` añade pruebas para evitar que `menu.gd` vuelva a invocar directamente esos dos efectos. No se considera una solución sonora final: el reemplazo deberá basarse en sonidos táctiles/orgánicos originales o con licencia verificada. El resto de efectos y la música aún necesitan una auditoría por separado.
+
+## 6. Limitaciones y aceptación
 
 - CI se ejecutó en Ubuntu con pantalla virtual; no equivale a pruebas en Windows con la Radeon HD 4300/4500 ni en el Moto G54.
 - La captura a 1280×720 verifica una resolución de escritorio, no todas las proporciones ni densidades de pantalla.
@@ -102,7 +115,7 @@ Después se revisará la tarjeta informativa y el fondo. No se aplicará un acab
 - No se modificó `main`.
 - 010A no está completa ni aceptada. No se genera ZIP final de aceptación y 010B permanece bloqueada.
 
-## 6. Capturas de referencia de esta iteración
+## 7. Capturas de referencia de esta iteración
 
 Artefacto de CI: [menu-visual-1280x720, ejecución #50558339444](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50558339444).
 
