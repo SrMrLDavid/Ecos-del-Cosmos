@@ -868,3 +868,12 @@ Criterios de autoridad:
 - cambios de código en rama no equivalen a integración;
 - CI/capturas no equivalen a aceptación del PO;
 - 010B solo puede comenzar tras aceptación explícita de 010A.
+
+
+### 14.42 Matriz del contrato ORIGIN 001 frente a main
+
+Se creó [MATRIZ_CUMPLIMIENTO_ORIGIN001_MAIN_2026-12-20.md](auditorias/MATRIZ_CUMPLIMIENTO_ORIGIN001_MAIN_2026-12-20.md), cruzando `ORIGIN_001.md`, `DISENO_PROTOCELULA.md`, continuidad, calidad y hoja de ruta con el código integrado en main.
+
+Veredicto: main es una base de prototipo útil, pero no cumple aún el contrato completo de ORIGIN 001. Entre las brechas: 3/5 hábitats alcanzables; atmósfera inicial N₂/O₂; falta de energía metabólica; 4 mecanismos de locomoción definidos y solo parte aplicada; 6 partes frente a 10 previstas; hijas no autónomas; lisis reinicia; guardado de una ranura; input no unificado; audio global no contextual por hábitat; cinemática fija no ligada al contexto de partida; sin bot end-to-end ni validación física.
+
+Esta matriz separa contrato, implementación en main, PR no integrados y aceptación. No modifica código ni reabre el turno de desarrollo.
