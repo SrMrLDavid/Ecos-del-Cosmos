@@ -618,3 +618,19 @@ El archivo [INVENTARIO_RAMAS_Y_PR_2026-12-20.md](auditorias/INVENTARIO_RAMAS_Y_P
 | AUD-031 | Revisar linaje documental y autoridad de PR #21–#38, incluidos R-01/R-02, E010 v2, PR #31/#45 y PR #37 | Pendiente |
 | AUD-032 | Determinar si los CSV completos de P1/P2 siguen disponibles en archivos del PO y cómo conservar sus hashes sin redistribuir contenido propietario | Pendiente |
 | AUD-033 | Reconciliar PR #31 microbio sensorial y #45 fotodetección con la base E010 v2 y los contratos actuales | Pendiente |
+
+
+### 14.21 Inventario estructural exhaustivo de `main`
+
+Se creó [docs/auditorias/INVENTARIO_ARCHIVOS_MAIN_2026-12-20.md](auditorias/INVENTARIO_ARCHIVOS_MAIN_2026-12-20.md), con las 240 rutas de archivos de `main`, agrupadas por área y extensión. El árbol consultado tiene 273 entradas (240 archivos, 33 carpetas), no está truncado.
+
+Distribución:
+- `juego/`: 119 archivos.
+- `archivo/`: 74.
+- `docs/`: 42.
+- `herramientas/`: 2.
+- raíz: 3.
+
+Extensiones más frecuentes: 72 `.gd`, 51 `.uid`, 23 `.md`, 22 `.png`, 18 `.tscn`, 15 `.json`, 7 `.ogg`, 4 `.zip`, entre otras.
+
+**Alcance:** el inventario de rutas es completo para el árbol `main`; la lectura semántica de los 240 archivos todavía no está terminada. El siguiente bloque debe recorrer scripts, datos, escenas, pruebas, recursos y archivos GENESIS, enlazándolos con entradas/PR y pruebas. No borrar ni modificar archivos durante la clasificación.
