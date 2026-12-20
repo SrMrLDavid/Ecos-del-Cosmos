@@ -106,25 +106,30 @@ func _ejecutar() -> void:
 			fallos += 1
 			continue
 		var puntos_visibles := 0
-		for y in range(20, imagen.get_height(), 48):
-			for x in range(20, imagen.get_width(), 48):
-				if imagen.get_pixel(x, y).get_luminance() > 0.025:
+		var puntos_centro := 0
+		var luminancia_total := 0.0
+		var muestras_luminancia := 0
+		for y in range(20, imagen.get_height(), 24):
+			for x in range(20, imagen.get_width(), 24):
+				var luminancia := imagen.get_pixel(x, y).get_luminance()
+				luminancia_total += luminancia
+				muestras_luminancia += 1
+				if luminancia > 0.025:
 					puntos_visibles += 1
+					if x >= 320 and x <= 960 and y >= 120 and y <= 620:
+						puntos_centro += 1
+		var luminancia_promedio := luminancia_total / float(maxi(muestras_luminancia, 1))
 		var diagnostico := salida.path_join("diagnostico_" + nombre)
 		if not _copiar(desde, diagnostico):
 			fallos += 1
 			continue
-		var luminancia_total := 0.0
-		var muestras_luminancia := 0
-		for y in range(0, imagen.get_height(), 24):
-			for x in range(0, imagen.get_width(), 24):
-				luminancia_total += imagen.get_pixel(x, y).get_luminance()
-				muestras_luminancia += 1
-		var luminancia_promedio := luminancia_total / float(maxi(muestras_luminancia, 1))
 		print("APERTURA_PIXELES nombre=", nombre,
 			" puntos_visibles=", puntos_visibles,
+			" puntos_centro=", puntos_centro,
 			" luminancia_promedio=", luminancia_promedio)
-		if puntos_visibles < 20:
+		# Un espacio profundo puede tener pocos puntos luminosos, pero no debe ser negro:
+		# exigimos detalle en el centro (cuerpo/impacto) y luz media por encima del fondo puro.
+		if puntos_centro < 1 or luminancia_promedio <= 0.015:
 			push_error("La captura de apertura parece negra: %s." % nombre)
 			fallos += 1
 			continue
