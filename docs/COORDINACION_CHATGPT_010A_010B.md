@@ -214,3 +214,15 @@ No hay merge pendiente autorizado. Todos los PR de la cadena actual siguen como 
 - CI headless #50574412845 y #50574788522 concluyeron en éxito global, incluida validación estricta de audio (Fallos: 0 y código de salida 0).
 - CI #50575112627 y revisión renderizada #50575112633 están comprobando la última revisión sobre el SHA que incorpora el campo estelar.
 - Sigue pendiente la aceptación de 010A, el paquete fuente verificable y la guía. No iniciar 010B ni reanudar Claude.
+
+
+## Estado de 010A.6.2 y relevo a 010B — 2026-12-20
+
+- PR #62 / rama \`chatgpt/ORIGIN001-010A6.2-revision-visual-cinematica-20261220\` sigue abierto y en borrador, hija exacta de PR #61.
+- SHA validado de código: \`a59359ddd41358f6d0f68fb40b074c1164ed2f9e\`.
+- CI headless #50575463888 y revisión renderizada #50575463857 terminaron ambas en success.
+- El test de fases comprueba el fondo estelar procedural, brillo mínimo, dos brumas y persistencia; la revisión visual confirmó las 13 marcas de apertura y las cuatro capturas de microcinemática.
+- Guía de pruebas del PO añadida: \`docs/GUIA_PRUEBA_PO_010A.md\`.
+- Siguiente trabajo: empaquetar proyecto fuente completo, verificar ZIP/hash y confirmar que el manifiesto referencia el SHA exacto; después terminar Puerta A y ofrecer el paquete al PO.
+- No hay ejecutable Windows/Android configurado; no hay pruebas físicas ni escucha real de audio; deben figurar como límites.
+- Claude sigue pausado. No integrar #62, no modificar \`main\` y no iniciar 010B antes de la aceptación explícita del PO.
