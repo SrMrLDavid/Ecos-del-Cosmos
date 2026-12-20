@@ -79,3 +79,13 @@ Solo al terminar y documentar las entregas acordadas:
 - el PO autoriza la reanudación de Claude.
 
 **Estado:** coordinación actualizada por instrucción expresa del PO. El progreso de cada subentrega debe mantenerse en sus propios PR y reportes.
+
+## Reconciliación 010A.3 sobre el sistema visual actualizado — 2026-12-20
+- PR activo: #55 — `chatgpt/ORIGIN001-010A3-reconciliada-20261220`.
+- Base correcta: PR #46 / 010A.2, SHA `b7025bd722c48f5b4095970aa9867cb012cc24ad`.
+- Head: `39381845a33b8f7a4a69684c028150eb9f32efb7`.
+- CI #50560315085: importación y suite funcional completadas con éxito. `prueba_navegacion.gd` terminó con `Fallos: 0`, incluida la lista de ranuras desplazable, los cuatro buses en Opciones y Pausa, y Continuar seguro.
+- La prueba de audio registró `Fallos: 0`, pero el proceso Godot abortó con código 134 al salir. No se considera cierre limpio; se mantiene como pendiente asociado a la corrección de #53.
+- PR #47 queda como registro histórico porque GitHub lo marcó automáticamente como merged al detectar ancestry durante un intento temporal de integración en dirección incorrecta. La rama #46 se restauró al SHA anterior y este PR #55 contiene el trabajo funcional de 010A.3 sobre la base correcta.
+- La dirección visual cálida, la opacidad del panel, el ajuste dinámico del pie, la célula decorativa de flagelo corto y la desactivación temporal de tonos genéricos del menú se conservan.
+- Pendiente: inspección física en Windows/PC antiguo y Moto G54; la CI virtual no sustituye esas pruebas.
