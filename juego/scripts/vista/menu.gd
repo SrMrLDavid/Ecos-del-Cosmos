@@ -222,7 +222,10 @@ func _crear_ui() -> void:
 	l_aviso_salida.offset_left = -240; l_aviso_salida.offset_right = 240; l_aviso_salida.offset_top = -90; l_aviso_salida.offset_bottom = -50
 	l_aviso_salida.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l_aviso_salida.visible = false; ancla.add_child(l_aviso_salida)
 	TemaHud.ajustar_toque(ancla, get_viewport())
-	for id in paneles: TemaHud.encajar_siempre(paneles[id], get_viewport(), 12.0, id == "principal")   # nada se sale de la pantalla, sea cual sea
+	for id in paneles:
+		# La columna principal comparte el borde inferior con el pie de versión.
+		var margen_encaje := 32.0 if id == "principal" else 12.0
+		TemaHud.encajar_siempre(paneles[id], get_viewport(), margen_encaje, id == "principal")
 	TemaHud.encajar_siempre(panel_conf, get_viewport())
 	_refrescar_principal()
 
@@ -414,7 +417,12 @@ func _refrescar_principal() -> void:
 			"copia": avisos.append("La ranura %d se recuperó de su copia de seguridad." % e["ranura"])
 			"danada": avisos.append("La ranura %d está dañada; revísala en Partidas." % e["ranura"])
 			"futura": avisos.append("La ranura %d es de una versión más nueva del juego." % e["ranura"])
-	l_aviso_ranuras.text = "\n".join(avisos); l_aviso_ranuras.visible = not avisos.is_empty()
+	l_aviso_ranuras.text = "\n".join(avisos)
+	l_aviso_ranuras.visible = not avisos.is_empty()
+	# El contenido del aviso y el botón Continuar pueden aparecer después del encaje inicial.
+	# Recalcular ahora evita que la columna invada el pie de versión con partidas recuperadas.
+	if is_instance_valid(columna) and is_inside_tree():
+		TemaHud.encajar(columna, get_viewport(), 32.0, true)
 
 func _msg(texto: String) -> void:
 	l_msg_partidas.text = texto; l_msg_partidas.visible = texto != ""
