@@ -1,0 +1,64 @@
+name: ORIGIN 001 — 010A.4 loading screen visual review
+
+on:
+  push:
+    branches:
+      - "chatgpt/ORIGIN001-010A4-reconciliada-20261220"
+    paths:
+      - ".github/workflows/010a4-carga.yml"
+      - "juego/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 010a4-carga-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture-loading:
+    name: Render loading UI and handcrafted dioramas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes xvfb
+
+      - name: Download Godot 4.7.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="Godot_v4.7.2-stable_linux.x86_64.zip"
+          URL="https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          curl --fail --location --retry 3 --retry-delay 2 "$URL" --output "$ARCHIVE"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  Godot_v4.7.2-stable_linux.x86_64.zip" | sha256sum --check
+          unzip -q "$ARCHIVE" -d .godot-ci
+          chmod +x ".godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+
+      - name: Import project
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          "$GODOT" --headless --audio-driver Dummy --editor --path juego --import --quit
+
+      - name: Capture loading screen and four dioramas
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          timeout 120s xvfb-run -a "$GODOT" --path juego --audio-driver Dummy --rendering-method gl_compatibility --rendering-driver opengl3 --resolution 1280x720 --script res://pruebas/captura_carga_visual.gd
+
+      - name: Upload rendered screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carga-visual-1280x720
+          path: juego/capturas/*.png
+          if-no-files-found: error

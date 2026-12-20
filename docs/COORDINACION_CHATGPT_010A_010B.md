@@ -35,8 +35,8 @@ El plan PLAN_010A_010B.md define dos líneas de trabajo de ChatGPT:
 | #43 | Planetas vírgenes, catástrofes y renovación ecológica | Documento complementario con auditoría estática; no cambia código. |
 | #44 | Evolución ramificada y prioridades del bucle jugable | Documento complementario con auditoría estática; no cambia código. |
 | #45 | Corrección fotorreceptor/fototrofia | Borrador independiente; el mismo cambio se incorpora a la nueva rama 010A.2 para mantener coherencia. |
-| #46 | 010A.2 — componentes UI reutilizables | Borrador abierto, apilado sobre #39. CI Godot 4.7.2: importación y 17 pruebas funcionales/UI correctas; `prueba_componentes_artesanales` y `prueba_genoma_dieta` con 0 fallos. Diagnóstico audio: aserciones 0 fallos, pero aborto al salir (código 134), advertencia documentada. Revisión visual PC/Moto G54 pendiente. |
-| #47 | 010A.3 — menú, partidas, opciones y pausa | PR borrador apilado sobre #46. Selector de ranuras en tarjetas con dos filas y scroll; protege Continuar ante fallos; cuatro buses de audio en menú/pausa; opciones/pausa desplazables. CI Godot 4.7.2 #50398654205: éxito, incl. 800×360. Audio conserva aviso de cierre 134. Revisión visual física pendiente. |
+| #46 | 010A.2 — componentes UI reutilizables | Borrador abierto sobre #39, con la iteración visual actualizada de #39 integrada en `b7025bd722c48f5b4095970aa9867cb012cc24ad`. CI #50559946043: importación y pruebas funcionales correctas; audio informa `Fallos: 0` pero Godot aborta al salir con 134. Revisión PC/Moto G54 pendiente. |
+| #47 | 010A.3 histórico | GitHub lo marcó cerrado/merged al entrar temporalmente su commit en la base durante una reconciliación en dirección incorrecta. La rama #46 se restauró al SHA anterior; el trabajo se conservó en el PR sustituto #55. |
 
 Los PR siguen como borradores mientras no se validen y el PO los acepte. Ningún PR se fusiona automáticamente. Los PR #35 y #36 son borradores históricos de 010A/010B y no se consideran aceptados.
 
@@ -89,3 +89,12 @@ Solo al terminar y documentar las entregas acordadas:
 - PR #47 queda como registro histórico porque GitHub lo marcó automáticamente como merged al detectar ancestry durante un intento temporal de integración en dirección incorrecta. La rama #46 se restauró al SHA anterior y este PR #55 contiene el trabajo funcional de 010A.3 sobre la base correcta.
 - La dirección visual cálida, la opacidad del panel, el ajuste dinámico del pie, la célula decorativa de flagelo corto y la desactivación temporal de tonos genéricos del menú se conservan.
 - Pendiente: inspección física en Windows/PC antiguo y Moto G54; la CI virtual no sustituye esas pruebas.
+
+
+## Reconciliación de 010A.3 y 010A.4 — 2026-12-20
+- PR #55 es el seguimiento activo de 010A.3, basado en #46: rama `chatgpt/ORIGIN001-010A3-reconciliada-20261220`, head `05a7b42b07890fa140d4203a6725a57b4b854ea3`.
+- PR #47 se conserva como registro histórico y no debe usarse como base de los siguientes bloques.
+- PR #56 será el seguimiento activo de 010A.4, basado en #55: rama `chatgpt/ORIGIN001-010A4-reconciliada-20261220`.
+- #56 conserva los dioramas artesanales, progreso real de ResourceLoader y precalentamiento, semillas derivadas, fundido cruzado seguro, estados de error no destructivos, soporte ratón/teclado/mando/táctil y las pruebas correspondientes.
+- La pantalla de carga no es una cinemática narrativa. Las transiciones/cámara siguen dentro de 010A.5.
+- Ningún PR se fusiona; #56 requiere CI y revisión visual del artefacto antes de darse por validado. La revisión en PC antiguo/Moto G54 sigue pendiente.
