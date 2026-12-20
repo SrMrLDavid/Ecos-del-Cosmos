@@ -262,27 +262,29 @@ Los PR #55–#62 contienen una cadena reconciliada y evidencias posteriores a la
 - #61: audio y mezcla fija, hijo de #60.
 - #62: revisión renderizada de apertura/primera división y paquete de revisión de 010A, hijo exacto de #61.
 
-**Evidencia registrada por #61 y #62:**
-- CI #50570018140 sobre el código de #61: éxito global; importación, pruebas dirigidas, 34 comprobaciones de detección de entrada, batería funcional/UI, diagnósticos de recursos y audio estricto con cero fallos/código de salida 0.
-- Revisión renderizada #50570018124: seis capturas 1280×720; inspección de menú, opciones, protocélula, pausa y controles táctiles simulados.
-- CI #50575463888 sobre la revisión de #62: éxito; importación, pruebas dirigidas, detector, batería funcional/UI, diagnóstico y cierre de audio.
-- Revisión renderizada #50575463857: éxito; artefacto 17344812958 con menú, opciones, protocélula, pausa, carga/dioramas, 13 fases de apertura y cuatro capturas de primera división.
-- Empaquetado #50576833973, ejecución 13: éxito sobre SHA `b42f17f1a99c7ad09fe4d69debfd1bc54e649a43`. Artefacto 17345772513 contiene ZIP fuente, manifiesto y SHA-256. ZIP interior de 273 archivos fuente, `unzip -t` correcto, SHA-256 `4be88b2d6fef484e9f55de60f8d31541224cb641460e475d21bddad9ce8b2257`.
+**Evidencia registrada por #61 y por versiones anteriores de #62:**
+- CI #50570018140 sobre el HEAD histórico de #61: éxito global; importación, pruebas dirigidas, 34 comprobaciones de detección de entrada, batería funcional/UI, diagnósticos de recursos y audio estricto con cero fallos/código de salida 0.
+- Revisión renderizada #50570018124: seis capturas 1280×720; menú, opciones, protocélula, pausa y controles táctiles simulados.
+- En un HEAD anterior de #62, CI #50575463888 y revisión renderizada #50575463857 completaron con éxito; artefacto 17344812958 incluía menú, opciones, protocélula, pausa, carga/dioramas, 13 fases de apertura y cuatro capturas de primera división.
+- En un HEAD anterior de #62, empaquetado #50576833973 tuvo éxito sobre SHA `b42f17f1a99c7ad09fe4d69debfd1bc54e649a43`; artefacto 17345772513 contenía ZIP fuente de 273 archivos, manifiesto y SHA-256 `4be88b2d6fef484e9f55de60f8d31541224cb641460e475d21bddad9ce8b2257`.
+- **Corrección al corte actual (20-dic):** el HEAD actual de #62 es `3833f25f2619e2467560fdba80bf8ec293d66744`. Su check de paquete #50663620548 falla en `prueba_cinematica_fases.gd` por asignación inválida de `radial_segments` en `TorusMesh` (`cinematica_inicio.gd:251`) y por aserción orbital. El workflow se detiene antes de ejecutar los dos tests posteriores. Por tanto, el ZIP del HEAD anterior no valida el HEAD actual; debe reconstruirse después de corregirlo.
 
 **Límites que siguen vigentes:**
+- Los éxitos anteriores son de HEADs históricos, no del HEAD actual de #62.
 - No es build ejecutable Windows/Android; no se verificó un export preset.
 - No hay prueba física en Windows, PC Radeon antiguo ni Moto g54.
 - No hay prueba física de mando ni tacto real; el toque visual se simuló.
 - No hay escucha auditiva real de ambientes, efectos ni espacialización.
 - La revisión visual es un render virtual Linux/Xvfb/Mesa; no garantiza equivalencia en los dispositivos objetivo.
-- #62 permanece abierto/en borrador y 010A no está aceptada. El PO debe probar el ZIP exacto y aceptar expresamente. 010B permanece bloqueada.
+- Avisos ObjectDB/RID en pruebas antiguas quedan como deuda independiente.
 
 Enlaces de evidencia:
 - [PR #61 — audio integrado](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/61)
 - [PR #62 — revisión renderizada y paquete fuente](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/62)
-- [CI headless #50575463888](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50575463888)
-- [CI render #50575463857](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50575463857)
-- [Paquete #50576833973](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50576833973)
+- [CI headless #50575463888 (HEAD anterior)](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50575463888)
+- [CI render #50575463857 (HEAD anterior)](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50575463857)
+- [Paquete #50576833973 (HEAD anterior)](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50576833973)
+- [CI paquete #50663620548 (HEAD actual, fallido)](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50663620548)
 
 ### 14.3 Ideas I-001–I-028: procedencia corregida
 
