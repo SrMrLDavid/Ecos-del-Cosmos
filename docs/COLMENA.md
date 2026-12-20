@@ -53,6 +53,7 @@ Estos conteos describen árboles de Git consultados, no validan el contenido int
 | `docs/Registro_de_Desarrollo_001.md` | Registro histórico complementario | Leído; histórico, no autoridad ORIGIN actual |
 | `docs/CREDITOS.md`, `docs/ESTILO_Y_PORTABILIDAD.md`, `docs/NECESIDADES_CELULARES.md` | Procedencia, portabilidad y necesidades de diseño | Leídos; créditos incompletos, portabilidad sin benchmark, necesidades metabólicas parcialmente no implementadas |
 | `docs/DISENO_Movimiento_Origen_y_Escala.md`, `docs/DISENO_Origen_Eco.md`, `docs/DISENO_Origen_Vida.md` | Hipótesis de origen, locomoción y narrativa | Leídos; separar hipótesis científicas de ficción y propuesta narrativa |
+| `docs/Ecos_del_Cosmos_concepto_completo.txt` | Registro histórico consolidado de visión, sistemas, prototipos, Entradas 001–010 y principios | Leído por secciones/índice y contrastado; 683 líneas, aspiraciones y prototipos históricos, no autoridad ORIGIN actual |
 
 
 ### 3.2 Documentación recuperada en ramas y PR abiertos
@@ -722,7 +723,7 @@ Se creó [AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md](auditorias/AUDITO
 
 Hallazgos:
 - GENESIS/E023 conserva sistemas valiosos para estudiar (Ecos 3D, supervivencia, recolección, industria, refugios, derrumbes, construcción fantasma, audio por notas/capas, misiones), pero son prototipos históricos; requieren fichas y rediseño, no integración directa.
-- El concepto completo antiguo propone 2D/top-down, mientras que la dirección posterior es 3D continuo; se debe conservar el primero como historia, no autoridad actual.
+- `Ecos_del_Cosmos_concepto_completo.txt` tiene 683 líneas y 25 secciones: recoge la visión histórica amplia, prototipo 2D inicial, pruebas 3D aisladas, metas de 2D/2.5D/3D, ciencia, arte, accesibilidad y bitácora 001–010. No es solo un concepto 2D; debe conservarse como historia y no autoridad actual frente a la dirección posterior de 3D continuo.
 - `eon-respaldo` no es copia exacta de main: 11 archivos comunes tienen SHA diferente; 74 rutas están solo en main y 48 solo en EON.
 - El repositorio Spore main tiene 49.996 archivos; el README describe ZIP originales previstos, pero no aparecen en el árbol main observado. Los estudios previos son muestreo, no inspección funcional total.
 - C.I.S.P.P.H. tiene 137 archivos y sigue siendo proyecto académico independiente; no incorporar su código, datos, historia o sistemas a Ecos.
