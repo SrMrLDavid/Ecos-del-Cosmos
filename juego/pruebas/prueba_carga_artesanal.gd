@@ -178,6 +178,15 @@ func _ejecutar() -> void:
 	comprobar(is_equal_approx(carga_lista, 1.0),
 		"el progreso llega a 100 solo cuando el recurso y el precalentamiento terminan")
 
+	# Los controles asignados como propiedades no son hijos de carga_error: se liberan por separado.
+	titulo.free()
+	categoria.free()
+	texto.free()
+	porcentaje.free()
+	panel.free()
+	boton_error.free()
+	capa_saliente.free()
+	capa_entrante.free()
 	carga_semillas.free()
 	panel_prompt.free()
 	carga_error.free()

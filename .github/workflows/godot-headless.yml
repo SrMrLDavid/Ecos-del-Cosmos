@@ -90,20 +90,60 @@ jobs:
             echo "::endgroup::"
           done
 
-      - name: Audio assertions (diagnostic shutdown handling)
+      - name: Diagnose remaining navigation and display resource references
+        shell: bash
+        run: |
+          set -uo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          for TEST in prueba_navegacion.gd prueba_pantalla.gd prueba_pausa.gd; do
+            LOG="$RUNNER_TEMP/${TEST%.gd}-verbose.log"
+            SCENE="res://pruebas/escenas_${TEST%.gd}.tscn"
+            if timeout 180s "$GODOT" --headless --audio-driver Dummy --verbose --path juego "$SCENE" >"$LOG" 2>&1; then
+              STATUS=0
+            else
+              STATUS=$?
+            fi
+            echo "Diagnóstico de $TEST (código $STATUS):"
+            grep -E -A 5 -B 1 'ObjectDB instances were leaked|resources still in use|Leaked instance:|Leaked resource:|RID allocations' "$LOG" || true
+            if [ "$STATUS" -ne 0 ] || grep -Eq 'Fallos: [1-9][0-9]*' "$LOG" || ! grep -q 'Fallos: 0' "$LOG"; then
+              cat "$LOG"
+              exit 1
+            fi
+          done
+
+          # Esta prueba hereda de SceneTree y se ejecuta directamente, no como escena Node.
+          LOG="$RUNNER_TEMP/menu-1280-verbose.log"
+          if timeout 180s "$GODOT" --headless --audio-driver Dummy --verbose --path juego --script res://pruebas/prueba_menu_1280.gd >"$LOG" 2>&1; then
+            STATUS=0
+          else
+            STATUS=$?
+          fi
+          echo "Diagnóstico de prueba_menu_1280.gd (código $STATUS):"
+          grep -E -A 5 -B 1 'ObjectDB instances were leaked|resources still in use|Leaked instance:|Leaked resource:|RID allocations' "$LOG" || true
+          if [ "$STATUS" -ne 0 ] || grep -Eq 'Fallos: [1-9][0-9]*' "$LOG" || ! grep -q 'Fallos: 0' "$LOG"; then
+            cat "$LOG"
+            exit 1
+          fi
+
+      - name: Audio assertions (strict shutdown validation)
+        id: audio_assertions
         shell: bash
         run: |
           set -u
           ulimit -c 0 || true
           GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
           LOG="$RUNNER_TEMP/audio-test.log"
-          if "$GODOT" --headless --audio-driver Dummy --path juego res://pruebas/escenas_prueba_audio.tscn >"$LOG" 2>&1; then
+          if timeout 120s "$GODOT" --headless --audio-driver Dummy --path juego res://pruebas/escenas_prueba_audio.tscn >"$LOG" 2>&1; then
             STATUS=0
           else
             STATUS=$?
           fi
           cat "$LOG"
 
+          if [ "$STATUS" -eq 124 ]; then
+            echo "::error::La prueba de audio superó el límite de 120 segundos."
+            exit 1
+          fi
           if grep -Eq 'Fallos: [1-9][0-9]*' "$LOG"; then
             echo "::error::La prueba de audio encontró una o más aserciones fallidas."
             exit 1
@@ -113,7 +153,25 @@ jobs:
             exit 1
           fi
           if [ "$STATUS" -ne 0 ]; then
-            echo "::warning::Las aserciones de audio terminaron con Fallos: 0, pero Godot cerró con código $STATUS (aborto del runner al salir). Se registra como problema de apagado headless, no como prueba de cierre superada."
+            echo "::error::Las aserciones de audio pasaron, pero Godot no cerró normalmente (código $STATUS)."
+            exit 1
+          fi
+          echo "Aserciones de audio completadas y proceso cerrado normalmente."
+
+      - name: Capture native audio shutdown backtrace
+        if: ${{ failure() && steps.audio_assertions.outcome == 'failure' }}
+        shell: bash
+        run: |
+          set -u
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          LOG="$RUNNER_TEMP/audio-gdb.log"
+          if ! command -v gdb >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq gdb
+          fi
+          if command -v gdb >/dev/null 2>&1; then
+            timeout 120s gdb --batch -ex "set pagination off" -ex "set confirm off" -ex "handle SIGABRT stop print nopass" -ex "handle SIGSEGV stop print nopass" -ex "run" -ex "info threads" -ex "bt full" -ex "frame 1" -ex "info registers" -ex "x/100i \$pc-64" -ex "info symbol \$pc" -ex "thread apply all bt full" --args "$GODOT" --headless --audio-driver Dummy --path juego res://pruebas/escenas_prueba_audio.tscn >"$LOG" 2>&1 || true
+            cat "$LOG"
           else
-            echo "Aserciones de audio completadas y proceso cerrado normalmente."
+            echo "::error::No se pudo instalar GDB; no hay traza nativa disponible."
           fi

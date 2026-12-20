@@ -9,6 +9,54 @@ func comprobar(condicion: bool, mensaje: String) -> void:
 	if not condicion:
 		fallos += 1
 
+func _hay_reproductores_activos() -> bool:
+	var nodo = Sonido._nodo
+	if not is_instance_valid(nodo):
+		return false
+	for reproductor in nodo.voces:
+		if is_instance_valid(reproductor) and reproductor.playing:
+			return true
+	for reproductor in nodo.amb:
+		if is_instance_valid(reproductor) and reproductor.playing:
+			return true
+	if is_instance_valid(nodo.mus) and nodo.mus.playing:
+		return true
+	return false
+
+func _liberar_audio_de_prueba() -> void:
+	# Pide el cierre por el mismo camino de fundido que usa el juego normal.
+	Sonido.ambiente("")
+	Sonido.musica("")
+	var espera := 0.0
+	while _hay_reproductores_activos() and espera < 3.0:
+		await create_timer(0.1).timeout
+		espera += 0.1
+	await create_timer(0.45).timeout
+	var nodo = Sonido._nodo
+	if is_instance_valid(nodo):
+		for reproductor in nodo.voces:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		for reproductor in nodo.amb:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		if is_instance_valid(nodo.mus):
+			nodo.mus.stop()
+			nodo.mus.stream = null
+		if nodo.is_inside_tree():
+			nodo.queue_free()
+			await process_frame
+			await process_frame
+		else:
+			nodo.free()
+	Sonido._nodo = null
+	Sonido._cache_efectos.clear()
+	Sonido._cache_amb.clear()
+	Sonido._ultimo_ms.clear()
+
+
 func _initialize() -> void:
 	call_deferred("_ejecutar")
 
@@ -87,12 +135,6 @@ func _ejecutar() -> void:
 			"la membrana decorativa usa una paleta cálida")
 
 	print("Fallos: ", fallos)
-	# El menú inicia música ambiental: detener y soltar el stream para que el test no deje playback activo.
-	Sonido.musica("")
-	var nodo_sonido = Sonido._nodo
-	if is_instance_valid(nodo_sonido) and is_instance_valid(nodo_sonido.mus):
-		nodo_sonido.mus.stop()
-		nodo_sonido.mus.stream = null
 	# Liberación inmediata: evita que la escena y su criatura decorativa sobrevivan al cierre del test.
 	menu.free()
 	menu = null
@@ -103,4 +145,5 @@ func _ejecutar() -> void:
 	material = null
 	criatura = null
 	await process_frame
+	await _liberar_audio_de_prueba()
 	quit(1 if fallos > 0 else 0)

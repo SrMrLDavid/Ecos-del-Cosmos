@@ -9,6 +9,10 @@ func ok(c: bool, m: String) -> void:
 func _ready() -> void:
 	var aj0 := [Ajustes.maestro, Ajustes.musica, Ajustes.ambiente, Ajustes.efectos]
 	Sonido.preparar()
+	# El autoload ya preparó el sonido: repetir preparar() no debe borrar ni duplicar tareas.
+	var tareas_antes: Array = Sonido._nodo._pre_tareas.duplicate()
+	Sonido.preparar()
+	ok(Sonido._nodo._pre_tareas == tareas_antes, "preparar() repetido conserva los identificadores de precarga")
 	await get_tree().process_frame; await get_tree().process_frame
 	_buses()
 	_efectos()
@@ -18,6 +22,7 @@ func _ready() -> void:
 	_ajustes()
 	Ajustes.maestro = aj0[0]; Ajustes.musica = aj0[1]; Ajustes.ambiente = aj0[2]; Ajustes.efectos = aj0[3]
 	Sonido.aplicar_volumen(); Sonido.segundo_plano(false)
+	await _cerrar_audio_de_prueba()
 	print("Fallos: ", fallos)
 	get_tree().quit(1 if fallos > 0 else 0)
 
@@ -27,6 +32,33 @@ func _buses() -> void:
 		ok(i >= 0, "existe el bus %s" % b)
 		if i >= 0: ok(AudioServer.get_bus_send(i) == &"Master", "el bus %s envía a Master" % b)
 	ok(AudioServer.get_bus_effect_count(0) >= 1, "Master tiene limitador")
+	var bus_baliza := AudioServer.get_bus_index("BalizaEspacial")
+	ok(bus_baliza >= 0, "existe el bus espacial de baliza")
+	if bus_baliza >= 0:
+		ok(AudioServer.get_bus_effect_count(bus_baliza) == 1, "baliza tiene un único panner en su bus")
+		ok(AudioServer.get_bus_effect(bus_baliza, 0) is AudioEffectPanner, "baliza usa AudioEffectPanner de bus")
+	for nombre in Sonido.BUSES_CAPA:
+		var indice_capa := AudioServer.get_bus_index(nombre)
+		ok(indice_capa >= 0, "existe el bus de fundido %s" % nombre)
+		if indice_capa >= 0:
+			ok(AudioServer.get_bus_send(indice_capa) == StringName(Sonido.BUSES_CAPA[nombre]), "%s envía a su bus principal" % nombre)
+	var nodo_audio = Sonido._nodo
+	ok(is_instance_valid(nodo_audio), "existe el nodo persistente de audio")
+	if is_instance_valid(nodo_audio):
+		ok(nodo_audio.mus.bus == StringName(Sonido.BUS_MUSICA_CAPA), "música conserva un bus de fundido fijo")
+		for i in 2:
+			ok(nodo_audio.amb[i].bus == StringName(Sonido.BUSES_AMBIENTE_CAPAS[i]), "ambiente %d conserva su bus de fundido fijo" % i)
+		var voces_ui := 0
+		var voces_efectos := 0
+		for i in nodo_audio.voces.size():
+			var voz: AudioStreamPlayer = nodo_audio.voces[i]
+			var bus_voz := String(Sonido.BUSES_VOZ[i])
+			ok(voz.bus == StringName(bus_voz), "voz %d conserva su bus individual fijo" % i)
+			var categoria := str(Sonido.BUSES_CAPA[bus_voz])
+			if categoria == "Interfaz": voces_ui += 1
+			elif categoria == "Efectos": voces_efectos += 1
+		ok(voces_ui == 3, "banco de voces de interfaz con buses individuales")
+		ok(voces_efectos == Sonido.VOCES - 3, "banco de voces de efectos con buses individuales")
 	Ajustes.maestro = 1.0; Ajustes.musica = 0.5; Ajustes.ambiente = 0.25; Ajustes.efectos = 1.0
 	Sonido.aplicar_volumen()
 	ok(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Musica")) + 6.02) < 0.05, "música 0.5 → -6.02 dB")
@@ -136,3 +168,53 @@ func _ajustes() -> void:
 	Ajustes.maestro = 1.0; Ajustes.ambiente = 1.0; Ajustes.cargar()
 	ok(absf(Ajustes.maestro - 0.4) < 0.001 and absf(Ajustes.ambiente - 0.35) < 0.001, "maestro y ambiente se guardan y se leen")
 	Ajustes.maestro = 1.0; Ajustes.ambiente = 0.8; Ajustes.guardar()
+
+
+## Cierre explícito del entorno de prueba. No se usa en el juego normal.
+func _hay_reproductores_activos() -> bool:
+	var nodo = Sonido._nodo
+	if not is_instance_valid(nodo):
+		return false
+	for reproductor in nodo.voces:
+		if is_instance_valid(reproductor) and reproductor.playing:
+			return true
+	for reproductor in nodo.amb:
+		if is_instance_valid(reproductor) and reproductor.playing:
+			return true
+	if is_instance_valid(nodo.mus) and nodo.mus.playing:
+		return true
+	return false
+
+func _cerrar_audio_de_prueba() -> void:
+	# Pide el fundido normal y da tiempo a que los reproductores terminen.
+	Sonido.ambiente("")
+	Sonido.musica("")
+	var espera := 0.0
+	while _hay_reproductores_activos() and espera < 3.0:
+		await get_tree().create_timer(0.1).timeout
+		espera += 0.1
+	ok(not _hay_reproductores_activos(), "los reproductores terminan antes de cerrar la prueba")
+
+	# La prueba termina el proceso; libera voces y referencias antes del quit.
+	var nodo = Sonido._nodo
+	if is_instance_valid(nodo):
+		for reproductor in nodo.voces:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		for reproductor in nodo.amb:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		if is_instance_valid(nodo.mus):
+			nodo.mus.stop()
+			nodo.mus.stream = null
+		nodo.queue_free()
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+	Sonido._nodo = null
+	Sonido._cache_efectos.clear()
+	Sonido._cache_amb.clear()
+	Sonido._ultimo_ms.clear()
+	ok(not Sonido.listo(), "el nodo persistente se libera al terminar la prueba")

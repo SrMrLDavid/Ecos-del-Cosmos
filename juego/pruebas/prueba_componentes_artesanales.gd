@@ -44,7 +44,12 @@ func _init() -> void:
 	contenedor.add_child(pestana_b)
 	pestana_b.button_pressed = true
 	comprobar(not pestana_a.button_pressed and pestana_b.button_pressed, "el grupo mantiene una única pestaña seleccionada")
-	contenedor.queue_free()
+	contenedor.free()
+	# Tarjeta, insignias y separador se crearon fuera de un árbol y necesitan liberación explícita.
+	tarjeta.free()
+	sello_vida.free()
+	sello_alerta.free()
+	linea.free()
 
 	print("RESULTADO fallos=", fallos)
 	quit(1 if fallos > 0 else 0)

@@ -131,3 +131,73 @@ Solo al terminar y documentar las entregas acordadas:
 - Se incorporan pruebas de detección de entrada (34 aserciones) y transición visual/cinemática. La batería de #60 debe ejecutarse sobre esta base nueva; las CI históricas de #51 no sustituyen la nueva ejecución.
 - Pendiente: CI propia, capturas renderizadas de los flujos integrados, pruebas con mando real, PC Windows, PC antiguo y Moto G54.
 - El sistema de entrada adapta la presentación, no altera la simulación ni reinicia la escena al cambiar de dispositivo.
+
+
+## Reconciliación 010A.6.1 — Audio sobre la versión corregida de PR #60 (2026-12-20)
+
+- La corrección de cámara/entrada de PR #60 está en el head `9cbc9f81f67c02c1caa6ddf2e1a56d63705036da`.
+- CI #50566665611 terminó globalmente en success: importación, pruebas de apertura/traspaso/microcinemática, detector de entrada y batería funcional/UI pasaron.
+- La prueba de audio registró `Fallos: 0`, pero Godot terminó con código 134. El workflow heredado lo dejó como warning; no acredita cierre limpio.
+- PR #61 es el seguimiento reconciliado de audio, basado en el head corregido de #60. Incluye una CI de audio estricta: timeout 120 s, `Fallos: 0` y código de salida 0 obligatorios; ante fallo se intentará recoger backtrace GDB.
+- PR #53 queda como referencia histórica; su CI antigua no valida la nueva base.
+
+
+## Resultado de CI de audio reconciliado PR #61 — 2026-12-20
+
+- CI [#50566960442](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50566960442), head `a39ab9911dcda6ae79710d1df8ae3861f3a850ba`: **success global**.
+- Importación, pruebas dirigidas de apertura/traspaso/microcinemática, detector, batería funcional/UI y audio estricto: completados.
+- El paso de audio reportó `Fallos: 0`, confirmó que los reproductores terminaron antes de cerrar y que el nodo persistente se liberó; el proceso Godot terminó normalmente. El paso GDB se omitió porque no hubo fallo.
+- En otras pruebas funcionales aún aparecen avisos de recursos/ObjectDB/RID retenidos. No son una señal de aborto del test de audio y quedan como deuda de limpieza separada.
+- Validación auditiva real, mezcla espacial de balizas y hardware objetivo siguen pendientes.
+
+
+## Consolidación de 010A.6 / 010A.6.1 tras CI y revisión renderizada — 2026-12-20
+
+**Seguimiento:** PR #60 (integración global) + PR #61 (audio reconciliado).  
+**Head de PR #61 validado:** 8ca05be029abcc0e2c9a221c8e311f17ad1a24e7.
+
+### CI integrada
+[Godot 4.7.2 — #50570018140](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50570018140) terminó en **success**:
+- importación de recursos y clases correcta;
+- apertura, transferencia y microcinemática: suites dirigidas correctas;
+- detector de entrada: 34 comprobaciones y cero fallos;
+- batería funcional/UI: cero aserciones fallidas;
+- diagnóstico verbose de navegación, pantalla, pausa y menú 1280: código 0 y sin reportes de ObjectDB, recursos, RIDs o streams retenidos;
+- audio estricto: Fallos: 0, reproductores terminados, nodo persistente liberado y cierre normal con código 0; GDB omitido porque no hubo aborto.
+
+### Revisión renderizada
+[Capturas OpenGL 1280×720 — #50570018124](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50570018124) · [Artefacto ZIP de seis capturas](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50570018124/artifacts/17343250513).
+
+La revisión confirma:
+- menú con la criatura decorativa presente y la identidad cálida de papel/cartón;
+- opciones capturadas en la parte superior y en la sección de sonido desplazada;
+- aviso de protocélula dentro de la vista;
+- flechas ▲/▼ ocultas en teclado y visibles al entrar en modo táctil;
+- pausa con el modo activo y el prompt Atrás actualizado.
+
+### Límites pendientes
+La captura se hizo en CI con Xvfb/Mesa llvmpipe a 1280×720. No certifica el PC antiguo, Windows, Moto G54, mando físico, táctil real ni rendimiento en esos equipos. El audio no se ha escuchado ni calibrado en hardware objetivo; la espacialización de balizas sigue siendo aproximada. 010A no está aceptada ni lista todavía para ZIP de entrega al PO.
+
+No se fusionó ninguna PR y no se modificó main. 010B continúa bloqueada hasta que se cumpla el proceso de aceptación del PO.
+
+
+## 10. Verificación de la cadena canónica de integración — 2026-12-20
+
+Se comprobaron los SHA base/head de los PR abiertos. La cadena reconciliada es continua y cada descendiente toma exactamente el head de su predecesor como base:
+
+| Paso | PR | Head que pasa al siguiente |
+|---|---:|---|
+| 010A.1, identidad visual artesanal | #39 | `1bf2c3658a37fbb6848fca16b53ed126a6f3b220` |
+| 010A.2, componentes UI | #46 | `b7025bd722c48f5b4095970aa9867cb012cc24ad` |
+| 010A.3, flujos de menú y partidas reconciliados | #55 | `05a7b42b07890fa140d4203a6725a57b4b854ea3` |
+| 010A.4, láminas/carga reconciliadas | #57 | `481944fa32af56baf3da40f4209aeb3855bb9974` |
+| 010A.5.1, apertura/cámara | #58 | `00df0ef2332674870f4cb5ca8d1f10c71aa82e48` |
+| 010A.5.2, microcinemáticas | #59 | `d255592204708e430434bca5501d98b41eb8f641` |
+| 010A.6, integración global | #60 | `9cbc9f81f67c02c1caa6ddf2e1a56d63705036da` |
+| 010A.6.1, audio reconciliado | #61 | `8ca2dc156bf3a5f067bdb3bc6eaae545adbe68f4` (head actual, documentación añadida tras el head de código validado `8ca05be`) |
+
+Por tanto, **el head vigente de #46 ya estaba basado directamente en el head actual de #39**, y la continuidad se mantiene hasta #61. La iteración visual artesanal más reciente de #39 no necesita copiarse de nuevo ni integrarse por separado en #60/#61.
+
+Las ramas históricas #47/#48, la rama experimental #52, el camino antiguo #49–#51 y el audio original #53/#54 se conservan como historial y antecedentes; no deben confundirse con la cadena canónica reconciliada anterior ni integrarse otra vez sin una auditoría específica.
+
+No hay merge pendiente autorizado. Todos los PR de la cadena actual siguen como borradores abiertos; PR #47 figura históricamente cerrado/merged, y no se intenta revertir ni reescribir ese registro.

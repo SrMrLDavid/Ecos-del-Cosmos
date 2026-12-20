@@ -12,6 +12,56 @@ func _dentro(c: Control, vista: Vector2) -> bool:
 	var r := c.get_global_rect()
 	return r.position.x >= -0.5 and r.position.y >= -0.5 and r.end.x <= vista.x + 0.5 and r.end.y <= vista.y + 0.5
 
+
+func _hay_reproductores_activos() -> bool:
+	var nodo = Sonido._nodo
+	if not is_instance_valid(nodo):
+		return false
+	for reproductor in nodo.voces:
+		if is_instance_valid(reproductor) and reproductor.playing:
+			return true
+	for reproductor in nodo.amb:
+		if is_instance_valid(reproductor) and reproductor.playing:
+			return true
+	if is_instance_valid(nodo.mus) and nodo.mus.playing:
+		return true
+	return false
+
+func _liberar_audio_de_prueba() -> void:
+	# Pide el cierre por el mismo camino de fundido que usa el juego normal.
+	Sonido.ambiente("")
+	Sonido.musica("")
+	var espera := 0.0
+	while _hay_reproductores_activos() and espera < 3.0:
+		await get_tree().create_timer(0.1).timeout
+		espera += 0.1
+	# Deja que el hilo de mezcla libere el playback Vorbis tras el fundido.
+	await get_tree().create_timer(0.45).timeout
+	var nodo = Sonido._nodo
+	if is_instance_valid(nodo):
+		for reproductor in nodo.voces:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		for reproductor in nodo.amb:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		if is_instance_valid(nodo.mus):
+			nodo.mus.stop()
+			nodo.mus.stream = null
+		if nodo.is_inside_tree():
+			nodo.queue_free()
+			await get_tree().process_frame
+			await get_tree().process_frame
+		else:
+			nodo.free()
+	Sonido._nodo = null
+	Sonido._cache_efectos.clear()
+	Sonido._cache_amb.clear()
+	Sonido._ultimo_ms.clear()
+
+
 func _ready() -> void:
 	var carpeta0 := Partidas.carpeta
 	Partidas.carpeta = TMP; Partidas.preparado = false; Partidas.activa = 1; Partidas.preparar()
@@ -32,6 +82,7 @@ func _ready() -> void:
 	DirAccess.remove_absolute(TMP)
 	TemaHud.dpi_prueba = 0.0; TemaHud.pantalla_prueba = Vector2.ZERO
 	Partidas.carpeta = carpeta0; Partidas.preparado = false
+	await _liberar_audio_de_prueba()
 	print("Fallos: ", fallos)
 	get_tree().quit(1 if fallos > 0 else 0)
 
@@ -54,11 +105,11 @@ func _caso(nombre: String, dpi: float, fisica: Vector2, vista: Vector2) -> void:
 	ok(fuera.is_empty(), "%s: todas las pantallas del menú caben en la vista %s%s" % [nombre, vista, "" if fuera.is_empty() else " — fuera: " + str(fuera)])
 	if dpi >= 400.0:
 		ok(TemaHud.minimo_toque(sv) >= 48.0, "%s: el mínimo táctil es grande (%.0f), es decir, la prueba sí fuerza el caso difícil" % [nombre, TemaHud.minimo_toque(sv)])
-	m._cerrar_modal(); m.queue_free()
+	m._cerrar_modal(); m.free()
 	# pausa
 	var p := Pausa.new(); sv.add_child(p); for i in 3: await get_tree().process_frame
 	p.alternar(); for i in 3: await get_tree().process_frame
 	ok(_dentro(p.panel, vista), "%s: la pausa cabe en la vista (panel %s)" % [nombre, p.panel.get_global_rect()])
-	p.alternar(); p.queue_free()
+	p.alternar(); p.free()
 	await get_tree().process_frame
-	sv.queue_free(); await get_tree().process_frame
+	sv.free(); await get_tree().process_frame

@@ -178,7 +178,9 @@ func _ejecutar() -> void:
 		"la pausa incluye el prompt lógico de Atrás")
 	detector_global.disconnect("modo_cambiado", Callable(pausa_test, "_al_cambiar_modo_entrada"))
 	pausa_test.free()
-
+	etiqueta_pausa.free()
+	# Las etiquetas se asignaron como propiedades, no como hijos de los nodos simulados.
+	etiqueta_menu.free()
 	detector.queue_free()
 	await process_frame
 	print("RESULTADO pruebas=", pruebas, " fallos=", fallos)
