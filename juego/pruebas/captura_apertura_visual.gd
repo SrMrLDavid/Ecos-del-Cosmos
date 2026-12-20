@@ -61,10 +61,30 @@ func _ejecutar() -> void:
 	# La escena avanza con su propio _process y la semilla/datos reales de Partida.
 	# Llamamos a su capturador interno después del render para conservar las fases reales.
 	var fotogramas := 0
+	var marcas_diagnosticadas: Dictionary = {}
 	while is_instance_valid(apertura) and float(apertura.get("t")) < 39.8 and fotogramas < 12000:
 		await process_frame
 		await RenderingServer.frame_post_draw
 		apertura.call("_capturar")
+		var hechas: Dictionary = apertura.get("capturas_hechas")
+		for marca in TIEMPOS:
+			if hechas.has(marca) and not marcas_diagnosticadas.has(marca):
+				marcas_diagnosticadas[marca] = true
+				var transicion = apertura.get("transicion")
+				var rect: CanvasItem = transicion.get("rect") if is_instance_valid(transicion) else null
+				var raices: Dictionary = apertura.get("raices")
+				var visibles: Array = []
+				for clave in raices:
+					var raiz: Node = raices[clave]
+					if is_instance_valid(raiz) and raiz.visible:
+						visibles.append(str(clave))
+				print("APERTURA_ESTADO marca=", marca,
+					" t_real=", apertura.get("t"),
+					" fase=", apertura.get("fase"),
+					" transicion_ocupada=", transicion.get("ocupada") if is_instance_valid(transicion) else false,
+					" rect_visible=", rect.visible if is_instance_valid(rect) else false,
+					" raices_visibles=", visibles,
+					" camara=", (apertura.get("camara") as Camera3D).global_position if is_instance_valid(apertura.get("camara")) else Vector3.INF)
 		fotogramas += 1
 
 	if is_instance_valid(apertura) and float(apertura.get("t")) < 39.6:
@@ -90,6 +110,13 @@ func _ejecutar() -> void:
 			for x in range(20, imagen.get_width(), 48):
 				if imagen.get_pixel(x, y).get_luminance() > 0.025:
 					puntos_visibles += 1
+		var diagnostico := salida.path_join("diagnostico_" + nombre)
+		if not _copiar(desde, diagnostico):
+			fallos += 1
+			continue
+		print("APERTURA_PIXELES nombre=", nombre,
+			" puntos_visibles=", puntos_visibles,
+			" luminancia_promedio=", imagen.get_average_color().get_luminance())
 		if puntos_visibles < 20:
 			push_error("La captura de apertura parece negra: %s." % nombre)
 			fallos += 1
