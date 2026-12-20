@@ -76,6 +76,10 @@ func _preparar_fase(indice: int) -> void:
 				fases_preparadas[3] = true
 		5:
 			_crear_origen()
+	# Las fases futuras se construyen con antelación, pero nunca deben renderizarse
+	# antes de su transición. add_child() las deja visibles por defecto.
+	if indice != fase and raices.has(indice):
+		raices[indice].visible = false
 	fases_preparadas[indice] = true
 
 ## Tras el fundido, conserva solo la fase actual (la 4 conserva la raíz 3 enfriada).
