@@ -37,12 +37,36 @@ El documento `Ecos_del_Cosmos_concepto_completo.txt` (683 líneas, 108.699 carac
 
 ## 3. EON — Snapshot de respaldo
 
-La rama `eon-respaldo` tiene 214 archivos, frente a 240 en main. Comparación por ruta y SHA:
-- 11 archivos comunes tienen SHA distinto: `README.md`, `docs/ARQUITECTURA.md`, `docs/PLAN_MAESTRO.md`, `juego/project.godot`, `decorado_micro.gd`, `genoma.gd`, `mundo_micro.gd`, `sim_celula.gd`, `escala.gd`, `pausa.gd`, `menu.gd`.
-- main contiene 74 rutas que no están en la rama EON; incluye documentación ORIGIN, archivos GENESIS y mejoras/catálogos/pruebas posteriores.
-- EON contiene 48 rutas que no están en main, en su mayoría el snapshot GENESIS bajo `archivo/ecos_023` y sus scripts de origen 2D/SDF en rutas históricas.
+La rama eon-respaldo tiene 214 archivos / 242 entradas, frente a 240 archivos / 273 entradas en main. Comparación exhaustiva por ruta y SHA:
+- 155 rutas comunes; 11 blobs con SHA distinto.
+- 85 rutas solo en main; 59 rutas solo en EON.
+- Bajo juego/: main 119 archivos, EON 109; 109 rutas comunes, 8 blobs distintos, 10 archivos adicionales en main y 0 exclusivos de EON.
+- Bajo docs/: main 42, EON 35; 35 rutas comunes, 2 blobs distintos, 7 documentos nuevos en main y 0 exclusivos de EON.
+- Bajo archivo/: main 74, EON 65; las diferencias de ruta incluyen archivos trasladados/renombrados, no necesariamente contenido perdido.
 
-La rama EON no debe tratarse como una copia exacta del código actual. Es una fotografía de una etapa anterior. Antes de recuperar algo, comparar commits y diffs concretos y establecer qué versión representa el comportamiento deseado.
+### 3.1 Los 11 archivos cuyo contenido cambió
+
+1. README.md — EON habla del reinicio/Entrada 001; main identifica ORIGIN 001 y el archivo GENESIS/EON.
+2. docs/ARQUITECTURA.md — main añade convenciones de separación simulación/UI/entrada, acceso a archivos, catálogos JSON y esquemas.
+3. docs/PLAN_MAESTRO.md — main lo marca sustituido por HOJA_DE_RUTA.md y ORIGIN_001.md.
+4. juego/project.godot — main añade config/version="origin-001-prototype".
+5. juego/scripts/etapas/celula/decorado_micro.gd — main obtiene perfil de hábitat desde Datos JSON; EON usaba MundoMicro.HABITATS hardcodeado.
+6. genoma.gd — main carga PARTES desde datos/partes.json; EON las define en una constante local.
+7. mundo_micro.gd — main lee perfiles desde datos/habitats.json; EON mantiene los cinco perfiles dentro del script.
+8. sim_celula.gd — cambio de comentario/contrato de acceso a locomoción; requiere revisión de diff completa antes de atribuir cambio funcional.
+9. escala.gd — main lee niveles y locomoción desde JSON; EON los define como constantes.
+10. pausa.gd — main añade el texto de versión.
+11. menu.gd — main actualiza novedades a ORIGIN 001 y muestra Version.texto(); EON muestra Entrada 012/versión de pruebas.
+
+### 3.2 Contenido trasladado, no perdido
+
+Se comprobó que las 55 rutas de archivo/ecos_023 en EON coinciden 55/55 por Git blob SHA con archivo/GENESIS/proyecto_entrada_023 en main. Además, los tres scripts EON (origen_vida.gd, sim_origen.gd y criatura_sdf.gd) coinciden por SHA con las mismas rutas bajo archivo/EON/ en main. El registro maestro de 001–023 en la raíz del archivo EON coincide por SHA con la copia fechada bajo archivo/GENESIS/documentos/ en main.
+
+Por tanto, las 59 rutas exclusivas de EON son copias de contenido reubicadas en main (55 archivos E023 + 3 scripts EON + 1 registro maestro), no código perdido. Las seis rutas comunes restantes son los scripts de referencia C.I.S.P.P.H. y conservan el mismo SHA.
+
+### 3.3 Conclusión
+
+main es una evolución posterior de EON: su carpeta juego/ conserva todos los 109 archivos EON, añade 10 archivos (Datos, versión, cuatro catálogos JSON, prueba de arquitectura y UIDs) y cambia ocho blobs para hacer la etapa celular más data-driven y actualizar interfaz/versión. La documentación main añade siete documentos ORIGIN/continuidad/calidad/protocélula/hoja de ruta/recursos/versiones. EON sigue siendo respaldo histórico, no rama para reemplazar main. La auditoría de los 11 diffs estáticos identifica el sentido de los cambios, pero no sustituye revisar el linaje de commits y ejecutar pruebas.
 
 ## 4. Repositorio de referencias Spore
 
