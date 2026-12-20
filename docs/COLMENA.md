@@ -70,7 +70,7 @@ Estos conteos describen árboles de Git consultados, no validan el contenido int
 | `docs/investigacion/*` en PR #38 | Estudios de audio/animación, herramientas, procedencia y reconstrucción original | Muestras y propuestas; no aprobación de recursos |
 | `docs/ideas/I-029_...` y auditorías | Documento Colmena y auditoría actual | Rama PR #63, abierta/en borrador |
 
-### 3.2 Documentación histórica y ramas
+### 3.3 Documentación histórica y ramas
 
 - `archivo/GENESIS/`: respaldos y documentos de la generación GENESIS; contiene registros, conceptos, ZIP de entregas y una instantánea de proyecto. No equivale al estado activo.
 - `archivo/EON/`: piezas descartadas/archivadas de EON; conservar como historial recuperable, no reincorporar automáticamente.
