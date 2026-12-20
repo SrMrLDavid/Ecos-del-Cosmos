@@ -114,3 +114,23 @@ Al comparar directamente el árbol recursivo de `Spore (Game & Graphics)` se con
 La raíz de `Spore Audio` contiene cuatro subdirectorios (29.770 archivos) más `config.properties` en la raíz, total **29.771**. Esto explica la diferencia entre el inventario de audio~ (29.485) y el árbol completo.
 
 **Aclaración sobre el menú:** en `main`, `menu.gd` carga `burbuja.ogg` para botones/hover y `pulso_eco.ogg` para un pulso ambiental automático cada 14–22 segundos. La rama PR #39 deja `_sonido()` temporalmente sin reproducción y elimina la reproducción periódica del pulso; PR #39 está abierto/no integrado. Por tanto, main todavía contiene clic de burbuja y pulso ambiental periódico. No se ha escuchado subjetivamente ninguno de estos sonidos.
+
+
+## Addendum — inspección de los cuatro ZIP GENESIS
+
+Se parseó el directorio central ZIP de los cuatro archivos sin extraer ni modificar el repositorio. Recuento:
+
+| Archivo | Bytes ZIP | Entradas ZIP | Archivos | Hallazgos |
+|---|---:|---:|---:|---|
+| Entrada 009 Estabilidad Soportes | 81.096 | 51 | 47 | 17 MD, 9 GD, 5 TSCN, 3 JSON; no contiene caché .godot |
+| Entrada 010 | 731.705 | 143 | 106 | 18 MD, 9 GD, 5 TSCN, 3 JSON; 56 archivos de caché/editor/shader .godot |
+| Entrada 023 Parqueadero Integrado Protocolo Umbral | 196.664 | 55 | 55 | 21 GD, 11 JSON, 9 UID, 7 TSCN; incluye demo C.I.S.P.P.H. y misión Puerta Umbral |
+| Prototipo temprano octubre | 704.281 | 139 | 104 | 6 GD, 3 TSCN, 83 archivos de caché/editor/shader .godot |
+
+### Verificación byte a byte del ZIP Entrada 023
+
+Se compararon los 55 archivos del ZIP con los 55 archivos bajo `archivo/GENESIS/proyecto_entrada_023/` mediante CRC32 de contenido. **55/55 CRC coinciden**, y las rutas son idénticas tras quitar el prefijo `ecos-del-cosmos/`. Por tanto, el ZIP 023 es una copia exacta del árbol extraído en cuanto a rutas y contenido CRC32; no es una versión adicional independiente. Esta verificación no sustituye SHA-256, pero sí detecta diferencias accidentales de contenido con alta confianza.
+
+Los ZIP 009, 010 y octubre se inventariaron por directorio central, pero no tienen una carpeta extraída equivalente en main para comparar contenido. El ZIP 010 y el prototipo de octubre incluyen cachés .godot que no deben formar parte de futuras entregas limpias salvo necesidad explícita; conservarlos en el archivo histórico intactos.
+
+**Límite:** no se descomprimieron ni ejecutaron los ZIP 009/010/octubre. Sus listas de archivos y tamaños son evidencia estructural, no validación de ejecución.
