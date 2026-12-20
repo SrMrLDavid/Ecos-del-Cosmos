@@ -27,6 +27,12 @@ func _ejecutar() -> void:
 	var columna := menu.get("columna") as Control
 	var pie := menu.get("l_version") as Control
 	comprobar(columna != null and pie != null, "menú y pie de versión disponibles")
+	var panel_opciones := menu.get("panel_opc") as PanelContainer
+	var estilo_opciones := panel_opciones.get_theme_stylebox("panel") as StyleBoxTexture if panel_opciones != null else null
+	comprobar(
+		estilo_opciones != null and is_equal_approx(estilo_opciones.modulate_color.a, 1.0),
+		"el panel de Opciones es completamente opaco"
+	)
 	if columna != null and pie != null:
 		var alto := columna.get_combined_minimum_size().y * columna.scale.y
 		var limite_inferior := columna.position.y + alto
