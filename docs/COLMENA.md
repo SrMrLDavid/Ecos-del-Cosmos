@@ -112,7 +112,7 @@ Una idea documentada no es una función implementada. Una PR abierta no es una e
 
 ## 6. Árbol de PR y ramas — primera reconstrucción
 
-El inventario API paginado del 20-dic-2026 devuelve **97 ramas** (25 backup, 56 chatgpt, 12 claude, 2 docs, 1 eon-respaldo y main) y **63 PR** (62 abiertas, 1 cerrada/fusionada). La cifra anterior de 96 ramas/61 PR quedó desactualizada al incorporar el trabajo de Colmena. El árbol requiere una matriz completa de base, head, commits, archivos, merge y estado; los números no representan tareas independientes.
+El inventario API paginado del 20-dic-2026 devuelve **97 ramas** (25 backup, 56 chatgpt, 12 claude, 2 docs, 1 eon-respaldo y main) y **62 PR** (61 abiertas, 1 cerrada/fusionada). La cifra anterior de 96 ramas/61 PR quedó desactualizada al incorporar el trabajo de Colmena. El árbol requiere una matriz completa de base, head, commits, archivos, merge y estado; los números no representan tareas independientes.
 
 ### PR que forman una secuencia reciente de ORIGIN 001
 - #55 010A.3 reconciliada.
