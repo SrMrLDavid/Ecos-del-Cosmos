@@ -199,3 +199,17 @@ Estado: corrección propuesta, todavía no validada por CI ni por inspección re
 El PO informa que el sonido de la candidata sigue percibiéndose igual al material que había dejado Claude. La inspección del paquete confirma que el catálogo de sonidos sigue identificado como recetas de ORIGIN001-E007 y que el tema de apertura usa el archivo tema_cinematica.ogg ya existente. La CI previa comprobó el funcionamiento técnico y la liberación de reproductores con Audio Dummy; no creó una nueva identidad sonora ni evaluó timbres mediante escucha humana.
 
 Por tanto, no se considera cumplido el objetivo de dirección sonora acordado para Ecos del Cosmos. Sigue pendiente una revisión auditiva real y una propuesta de sonido original, orgánico y contextual, evitando depender de pitidos sintéticos repetitivos o de una capa de sonidos genéricos. No se afirmará que el audio está renovado por el mero hecho de que el test técnico pase.
+
+
+## 15. Cambio visible de ecosistema: fenotipos individuales de microbios — 2026-12-20
+
+Se inició el giro de trabajo hacia contenido jugable/visible en lugar de dedicar la entrega solo a infraestructura. El parche microscópico ahora asigna a cada microbio, de forma determinista por semilla, una escala tridimensional y un pigmento propios. El renderizador aplica esa forma individual y conserva la respuesta de contracción/brillo al sobresalto. No se añadieron nodos por individuo: se mantiene MultiMesh para contener el coste de dibujo.
+
+Archivos:
+- `juego/scripts/etapas/celula/microbios.gd`: genera y expone escala/pigmento individuales con el RNG de la semilla.
+- `juego/scripts/etapas/celula/escena_celula.gd`: representa la variación mediante transformaciones y colores por instancia.
+- `juego/pruebas/prueba_microbios.gd`: comprueba que la misma semilla reproduce los fenotipos y que existe variación entre individuos.
+
+Commits: `bcb2a24f06486acbd1dd61024e4fa3ca5609bf52`, `9e34904aedfb361017480d2351163353fed647d8`, `d77d1959f7cb0883a09abcb81181d24bba62db8d`.
+
+Estado: implementación subida a la rama del PR #62; CI headless, revisión renderizada y empaquetado están en curso. No se declara validado hasta que terminen y se inspeccionen sus resultados. Es una ampliación visual acotada del ecosistema, no una etapa nueva ni una afirmación de que la evolución completa esté implementada.
