@@ -89,10 +89,36 @@ func _ejecutar() -> void:
 		return
 	var foco: Vector3 = (hijas[0].global_position + hijas[1].global_position) * 0.5
 	var distancia_original := camara.global_position.distance_to(foco)
-	escena.call("_iniciar_microcinematica_primera_division")
+	Microcinematica.limpiar_vistas_sesion()
+	var integracion := escena.get("integracion_microcinematica") as MicrocinematicaDivision
+	var aviso := escena.get("l_aviso") as CanvasItem
+	var joy := escena.get("circulo_joy") as CanvasItem
+	var tactil_estado = escena.get("tactil")
+	var controls_tipados: Array[CanvasItem] = [subir, bajar, accion, ayuda]
+	var inicio_aceptado := integracion.iniciar_primera_division(
+		simulacion,
+		bool(escena.get("captura")),
+		hijas,
+		camara,
+		Callable(escena, "_actualizar_visual_hijas"),
+		pausa.boton_pausa,
+		aviso,
+		controls_tipados,
+		joy,
+		bool(tactil_estado.get("activo")) if tactil_estado != null else false
+	)
+	print("MICRO_DIAGNOSTICO inicio=", inicio_aceptado,
+		" divisiones=", simulacion.divisiones,
+		" captura=", bool(escena.get("captura")),
+		" pausado=", paused,
+		" camara_valida=", is_instance_valid(camara),
+		" distancia_foco=", distancia_original,
+		" integracion=", is_instance_valid(integracion),
+		" micro_activa=", micro.activa,
+		" micro_visible=", micro.visible)
 	await _esperar(3)
 
-	if not micro.activa:
+	if not inicio_aceptado or not micro.activa:
 		push_error("La primera división no inició el overlay cinematográfico.")
 		fallos += 1
 	else:
