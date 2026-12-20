@@ -149,3 +149,33 @@ Solo al terminar y documentar las entregas acordadas:
 - El paso de audio reportó `Fallos: 0`, confirmó que los reproductores terminaron antes de cerrar y que el nodo persistente se liberó; el proceso Godot terminó normalmente. El paso GDB se omitió porque no hubo fallo.
 - En otras pruebas funcionales aún aparecen avisos de recursos/ObjectDB/RID retenidos. No son una señal de aborto del test de audio y quedan como deuda de limpieza separada.
 - Validación auditiva real, mezcla espacial de balizas y hardware objetivo siguen pendientes.
+
+
+## Consolidación de 010A.6 / 010A.6.1 tras CI y revisión renderizada — 2026-12-20
+
+**Seguimiento:** PR #60 (integración global) + PR #61 (audio reconciliado).  
+**Head de PR #61 validado:** 8ca05be029abcc0e2c9a221c8e311f17ad1a24e7.
+
+### CI integrada
+[Godot 4.7.2 — #50570018140](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50570018140) terminó en **success**:
+- importación de recursos y clases correcta;
+- apertura, transferencia y microcinemática: suites dirigidas correctas;
+- detector de entrada: 34 comprobaciones y cero fallos;
+- batería funcional/UI: cero aserciones fallidas;
+- diagnóstico verbose de navegación, pantalla, pausa y menú 1280: código 0 y sin reportes de ObjectDB, recursos, RIDs o streams retenidos;
+- audio estricto: Fallos: 0, reproductores terminados, nodo persistente liberado y cierre normal con código 0; GDB omitido porque no hubo aborto.
+
+### Revisión renderizada
+[Capturas OpenGL 1280×720 — #50570018124](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50570018124) · [Artefacto ZIP de seis capturas](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50570018124/artifacts/17343250513).
+
+La revisión confirma:
+- menú con la criatura decorativa presente y la identidad cálida de papel/cartón;
+- opciones capturadas en la parte superior y en la sección de sonido desplazada;
+- aviso de protocélula dentro de la vista;
+- flechas ▲/▼ ocultas en teclado y visibles al entrar en modo táctil;
+- pausa con el modo activo y el prompt Atrás actualizado.
+
+### Límites pendientes
+La captura se hizo en CI con Xvfb/Mesa llvmpipe a 1280×720. No certifica el PC antiguo, Windows, Moto G54, mando físico, táctil real ni rendimiento en esos equipos. El audio no se ha escuchado ni calibrado en hardware objetivo; la espacialización de balizas sigue siendo aproximada. 010A no está aceptada ni lista todavía para ZIP de entrega al PO.
+
+No se fusionó ninguna PR y no se modificó main. 010B continúa bloqueada hasta que se cumpla el proceso de aceptación del PO.

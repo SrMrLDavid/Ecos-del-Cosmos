@@ -134,3 +134,10 @@ El audio se considera validado técnicamente solo si `prueba_audio.gd` produce `
 
 ## 9. Evidencia automatizada de audio en la cadena 010A.6
 La reconciliación PR #61 obtuvo CI #50566960442 en éxito con el test estricto de audio: `Fallos: 0`, reproductores finalizados, nodo persistente liberado y proceso Godot con código 0. Aun así, esto valida el arnés Linux/headless/Dummy, no la calidad auditiva. Siguen obligatorias las pruebas de escucha en PC/Android, la revisión de mezcla y los recorridos integrados del PO. Los avisos ObjectDB/RID restantes en pruebas no-audio deben conservarse en el informe de deuda técnica.
+
+
+## 9. Evidencia reciente de CI y capturas (2026-12-20)
+
+La CI integrada [#50570018140](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50570018140) en el head 8ca05be029abcc0e2c9a221c8e311f17ad1a24e7 pasó importación, suites dirigidas, detector, batería funcional/UI, diagnósticos detallados de recursos y audio estricto (cero fallos y código de salida 0). La revisión renderizada [#50570018124](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50570018124) subió seis capturas 1280×720: menú, opciones (dos posiciones), protocélula teclado, protocélula táctil y pausa.
+
+Estas evidencias respaldan una revisión interna de 010A. No son una build Windows ni una prueba en el PC antiguo/Moto G54. No demuestran tacto físico, mando real, rendimiento de hardware objetivo ni calidad auditiva. Por tanto no se ha preparado ni entregado ZIP de aceptación y no se declara 010A aceptada. El siguiente paso es integrar y auditar el resto del alcance 010A, revisar las limitaciones pendientes y solo después preparar el paquete exacto y la guía para el PO.
