@@ -130,3 +130,10 @@ Para que «hecho a mano» incluya el sonido sin imitar referencias externas, se 
 - síntesis procedural y grabaciones propias/licenciadas, con pruebas auditivas reales.
 
 Esta es una **propuesta de diseño**, no una decisión aprobada ni una afirmación de que los sonidos actuales ya cumplan la dirección. La prueba headless valida estructura y valores numéricos, no calidad auditiva. La aceptación requiere escucha en el juego y revisión en PC/Android.
+
+
+## Auditoría de la carga ampliada del archivo privado — 2026-12-19
+
+**Hecho observado:** la rama `carga/referencias-spore-p1-p2` expone árboles recursivos de Game & Graphics y Spore Audio. Se contaron 49.994 archivos gráficos/técnicos y 29.771 archivos de audio. Se leyeron definiciones de texto de perfiles de voz celular, VFX 3D, ambiente y animaciones celulares con eventos temporizados.
+
+**Propuesta para Ecos del Cosmos:** reconstruir de forma independiente perfiles de voz/ambiente, eventos semánticos ligados a animación, capas por hábitat y UI táctil/material. La matriz no autoriza reutilizar ningún archivo del repositorio privado. Los binarios, grabaciones, texturas, iconos, modelos, shaders y scripts originales siguen excluidos del repositorio público, builds y ZIP.

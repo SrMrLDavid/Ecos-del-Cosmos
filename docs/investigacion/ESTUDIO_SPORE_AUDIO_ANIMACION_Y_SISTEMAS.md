@@ -322,3 +322,77 @@ Se hizo un primer cambio de código independiente:
 **Validación:** CI #50559023525 terminó con éxito en importación, pruebas estructurales y captura renderizada. Las pruebas comprobaron que el valor 0.35 aparece en el genoma y es respetado por la criatura. La captura mostró que el flagelo ya no se corta por el borde superior.
 
 Este cambio es una primera capacidad de datos propia de Ecos del Cosmos, no una copia de los sistemas o assets de Spore. Más adelante puede utilizarse para crecimiento gradual, regeneración, maduración y variación morfológica; esas posibilidades siguen siendo propuestas, no implementación terminada.
+
+
+## 13. Auditoría del árbol ampliado subido por el PO (rama carga/referencias-spore-p1-p2)
+
+**Fecha de consulta:** 2026-12-19. **Referencia privada:** `SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos`, rama `carga/referencias-spore-p1-p2`. Se consultaron árboles Git recursivos y definiciones de texto seleccionadas. Los binarios de audio, modelos, texturas y animaciones no se reprodujeron ni se extrajeron.
+
+### 13.1 Inventario observado
+
+- `Spore (Game & Graphics)`: 50.562 entradas en el árbol recursivo, 49.994 archivos.
+  - 11.989 `.prop.prop_t`
+  - 9.016 `.pfx`
+  - 8.759 `.png`
+  - 5.130 `.rw4.dds`
+  - 4.295 `.rw4`
+  - 2.422 `.gmsh`
+  - 2.223 `.animation.anim_t`
+  - 1.955 `.locale`
+  - 1.549 `.blockdata`
+  - 397 `.spui`
+  - 230 `.shader`
+  - 223 `.cell.cell_t`
+  - 171 `.vertex_fragment` y 153 `.pixel_fragment`
+- `Spore Audio`: 29.775 entradas, 29.771 archivos.
+  - 20.411 `.snr`
+  - 8.461 `.audioProp.prop_t`
+  - 289 `.pd`
+  - 278 `.prop.prop_t`
+  - 79 `.pdr`
+  - 65 `.instrument`
+  - 48 `.children.prop_t`
+  - 43 `.mode.prop_t`
+  - 41 `.sns`
+  - 18 `.submix.prop_t`
+  - 10 `.eapdPixie`
+  - También aparecen 8 MP3, 1 WAV y otros archivos auxiliares bajo `extra~`; no se consideran recursos autorizados para el juego.
+- `Player Creations` contiene únicamente `config.properties` en este árbol; no se debe asumir que el contenido completo de creaciones de jugadores está almacenado aquí.
+
+Estos recuentos proceden del árbol Git de la rama consultada, no de una descarga ni de un recuento de archivos locales. Son inventario estructural; no equivalen a inspección semántica completa.
+
+### 13.2 Evidencia directa en definiciones de audio
+
+Se leyeron definiciones de texto concretas:
+- `_cell_vox_base.audioProp.prop_t`: declara padre `vo_base`, ganancia, agregación y envío a un submix específico de voz celular.
+- `_cell_vfx_base.audioProp.prop_t`: declara audio 3D, distancia mínima/máxima, prioridad, grupo y curvas de parámetros. Es evidencia de un perfil espacial/mezcla con parámetros, no de la calidad auditiva de los samples.
+- `ambience_base.audioProp.prop_t`: declara grupos separados de ambiente y varios estados de pausa.
+- `ambience_dawn_dusk.audioProp.prop_t` y `ambience_dawn_dusk.children.prop_t`: conectan un hijo a la jerarquía de ambiente, con ganancia y nivel wet explícitos.
+- Los archivos `.pd`, `.pdr`, `.sns` y `.snr` no se interpretaron como audio reproducible ni se copiaron.
+
+### 13.3 Evidencia directa en animación
+
+Se leyeron `Cell_mov_cil_180_v2.animation.anim_t` y `Cell_eat_prob_retract_npc.animation.anim_t`. Las definiciones contienen canales separados para raíz, cabeza/boca, morfologías de boca, ojos y movimiento, además de eventos temporizados de sonido y efectos. En la animación de retracción de probóscide hay desplazamiento y rotación por claves, evento de sonido al inicio, evento de efecto posterior y un evento que actualiza posición/rotación/escala del efecto.
+
+**Oportunidad independiente para Ecos del Cosmos:** definir animaciones como secuencias de intención y contacto (anticipación → acción → contacto → recuperación), con eventos de audio/VFX ligados a marcadores semánticos. Esto permite que el sonido corresponda a la acción real y no sea un pitido añadido al final. La implementación propia debe usar recursos originales, nombres y datos propios, y simplificar los canales a lo que realmente use el motor.
+
+### 13.4 Arquitectura propuesta para Ecos del Cosmos (no aprobada como implementación)
+
+1. **Voz biológica:** perfiles por especie/individuo/estado; variaciones no repetitivas con límites de repetición, rango tonal y timbre.
+2. **Ambiente:** capas independientes de hábitat (aire/agua/plasma/mineral), actividad biológica, clima/eventos y distancia; mezcla contextual con presupuestos de CPU/voz.
+3. **Acción:** eventos semánticos emitidos desde locomoción, alimentación, contacto, división, crecimiento, daño y descubrimiento.
+4. **Espacialización:** distancia y panoramización solo donde aporten lectura; priorizar buses compartidos y límites de voces para equipos modestos.
+5. **Interfaz:** clics y confirmaciones discretos con sensación táctil/material; no asignar el mismo tono electrónico a cada botón.
+6. **Variación:** bancos originales con selección ponderada sin repetición inmediata, variación pequeña de tono/velocidad/ganancia solo cuando no distorsione la identidad, y silencios deliberados.
+7. **Prueba:** escucha comparativa en PC y Android, control de picos/volumen, prueba de fatiga por repetición y opción de reducir/desactivar capas.
+
+### 13.5 Aplicación visual, UI y cinemática
+
+El inventario de Game & Graphics muestra familias separadas de animaciones, efectos PFX, materiales/shaders, modelos/rigblocks, iconografía y layouts SPUI. Esto confirma que la referencia está compuesta por subsistemas especializados y no por una sola capa artística. Las oportunidades para Ecos del Cosmos son:
+- UI: estados, jerarquía, grupos y navegación coherentes, reconstruidos con nuestros paneles de papel/cartón/madera y accesibilidad.
+- Animación: reutilizar el principio de canales y eventos sincronizados, no las curvas ni los movimientos concretos.
+- VFX: efectos por propósito y material (membrana, fluido, mineral, gas), con límites de partículas y shaders ligeros.
+- Entornos: separar datos de escena, materiales, iluminación y efectos; construir nuestros dioramas y escenarios con identidad propia.
+- Carga/cinemática: tratar progreso, composición visual y eventos de transición como sistemas distintos pero coordinados.
+
+No se copiaron texturas, modelos, shaders, iconos, layouts, scripts ni datos propietarios. Los nombres de archivo se conservan únicamente como referencias privadas de auditoría.
