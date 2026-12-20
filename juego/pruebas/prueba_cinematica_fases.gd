@@ -18,7 +18,8 @@ func _ejecutar() -> void:
 	# Datos mínimos deterministas: esta prueba cubre el montaje, no la búsqueda de un mundo habitable.
 	var universo := Universo.new(Partida.UNIVERSO)
 	var estrella := {"radio_rsol": 1.0, "color": Color(1.0, 0.82, 0.58)}
-	var datos_sistema := {"estrella": estrella}
+	var planeta := {"familia": "rocoso", "forma": "esfera", "anillos": false}
+	var datos_sistema := {"estrella": estrella, "planetas": [planeta]}
 	var mundo := {"galaxia": 0, "sistema": 0, "planeta": 0, "datos_sistema": datos_sistema}
 	var formacion := {"cuerpos": 3, "masas": [1.0, 1.4, 2.0]}
 	var entorno := {"tipo": "poza_termal"}
@@ -72,6 +73,33 @@ func _ejecutar() -> void:
 		"al entrar al sistema se liberan las geometrías de la galaxia anterior")
 	comprobar((cinematica.get("planetas_sistema") as Array).size() > 0,
 		"los cuerpos orbitales de la fase activa siguen registrados")
+
+	# La fase de impacto comparte un fondo estelar procedural de un solo draw call.
+	cinematica.call("_preparar_fase", 3)
+	raices = cinematica.get("raices")
+	var colision: Node3D = raices[3]
+	var fondo_estelar := colision.get_node_or_null("FondoEstelar") as MeshInstance3D
+	comprobar(is_instance_valid(fondo_estelar) and fondo_estelar.mesh is ArrayMesh,
+		"la fase de impacto incluye un fondo estelar procedural")
+	if is_instance_valid(fondo_estelar) and fondo_estelar.mesh is ArrayMesh:
+		var malla := fondo_estelar.mesh as ArrayMesh
+		var datos_malla := malla.surface_get_arrays(0)
+		var vertices: PackedVector3Array = datos_malla[Mesh.ARRAY_VERTEX]
+		var colores: PackedColorArray = datos_malla[Mesh.ARRAY_COLOR]
+		comprobar(malla.get_surface_count() == 1
+			and malla.surface_get_primitive_type(0) == Mesh.PRIMITIVE_POINTS
+			and vertices.size() == 900 and colores.size() == 900,
+			"el campo usa una única malla de 900 puntos y sus colores")
+	comprobar(colision.get_node_or_null("NebulosaLejanaAzul") != null
+		and colision.get_node_or_null("NebulosaLejanaCobre") != null,
+		"el fondo incorpora dos brumas de color discretas")
+
+	cinematica.call("_preparar_fase", 4)
+	cinematica.call("_liberar_fases_anteriores", 4)
+	raices = cinematica.get("raices")
+	comprobar(raices.size() == 1 and raices.has(3)
+		and is_instance_valid(raices[3].get_node_or_null("FondoEstelar")),
+		"el fondo estelar permanece durante la fase de enfriamiento del mundo")
 
 	cinematica.free()
 	Partida.semilla = semilla_anterior
