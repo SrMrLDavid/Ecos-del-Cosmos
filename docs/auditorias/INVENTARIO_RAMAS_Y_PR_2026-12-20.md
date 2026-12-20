@@ -235,3 +235,112 @@
 
 - `docs/propuestas/005E-direccion-visual-menus-hud-y-animacion.md`
 
+
+## Archivos modificados por PR — parte 2 (#14–#25)
+
+### PR #14
+
+- `docs/IDEAS.md`
+- `docs/propuestas/005F-sistema-procedural-y-presupuesto-de-rendimiento.md`
+- `docs/reportes/2026-12-14_bitacora-trazabilidad-investigacion-005A-005F.md`
+
+### PR #15
+
+- `docs/COORDINACION.md`
+- `docs/reportes/2026-12-14_autorizacion-po-modificaciones-con-respaldo.md`
+
+### PR #16
+
+- `docs/CONTENIDO_CIENTIFICO.md`
+- `docs/TAREAS.md`
+- `docs/reportes/2026-12-14_R-08-componentes-fundamentales-del-universo.md`
+
+### PR #17
+
+- `docs/reportes/2026-12-14_referencias_externas_simulacion_editor_y_generacion.md`
+
+### PR #18
+
+- `docs/ARQUITECTURA.md`
+- `juego/datos/controles.json`
+- `juego/project.godot`
+- `juego/pruebas/captura_menu.gd`
+- `juego/pruebas/escenas_captura_menu.tscn`
+- `juego/pruebas/escenas_prueba_navegacion.tscn`
+- `juego/pruebas/prueba_arquitectura.gd`
+- `juego/pruebas/prueba_navegacion.gd`
+- `juego/pruebas/prueba_plataforma.gd`
+- `juego/scripts/nucleo/cargador.gd`
+- `juego/scripts/nucleo/entrada.gd`
+- `juego/scripts/nucleo/eventos.gd`
+- `juego/scripts/nucleo/pantallas.gd`
+- `juego/scripts/nucleo/pantallas.gd.uid`
+- `juego/scripts/nucleo/partida.gd`
+- `juego/scripts/nucleo/partidas.gd`
+- `juego/scripts/nucleo/version.gd`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/ui/tema_hud.gd`
+- `juego/scripts/vista/lab_rendimiento.gd`
+- `juego/scripts/vista/menu.gd`
+
+### PR #19
+
+- `docs/ARQUITECTURA.md`
+- `juego/pruebas/captura_menu.gd`
+- `juego/pruebas/escenas_prueba_pantalla.tscn`
+- `juego/pruebas/prueba_pantalla.gd`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/nucleo/version.gd`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/ui/tema_hud.gd`
+- `juego/scripts/vista/cinematica_inicio.gd`
+- `juego/scripts/vista/menu.gd`
+
+### PR #20
+
+- `docs/ARQUITECTURA.md`
+- `herramientas/audio_muestras_reales.py`
+- `juego/datos/sonidos.json`
+- `juego/pruebas/captura_menu.gd.uid`
+- `juego/pruebas/escenas_prueba_audio.tscn`
+- `juego/pruebas/exportar_audio.gd`
+- `juego/pruebas/exportar_audio.gd.uid`
+- `juego/pruebas/prueba_arquitectura.gd`
+- `juego/pruebas/prueba_audio.gd`
+- `juego/pruebas/prueba_audio.gd.uid`
+- `juego/pruebas/prueba_navegacion.gd.uid`
+- `juego/pruebas/prueba_pantalla.gd.uid`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/nucleo/ajustes.gd`
+- `juego/scripts/nucleo/cargador.gd`
+- `juego/scripts/nucleo/sintesis.gd`
+- `juego/scripts/nucleo/sintesis.gd.uid`
+- `juego/scripts/nucleo/sonido.gd`
+- `juego/scripts/nucleo/sonido.gd.uid`
+- `juego/scripts/nucleo/version.gd`
+- `juego/scripts/vista/aviso.gd`
+- `juego/scripts/vista/carga.gd`
+- `juego/scripts/vista/cinematica_inicio.gd`
+- `juego/scripts/vista/menu.gd`
+
+### PR #21
+
+- `docs/reportes/2026-12-14_R-02-atmosferas-primordiales-y-seleccion-de-habitats.md`
+
+### PR #22
+
+- `docs/propuestas/2026-12-15-dossier-experiencia-curiosa-ecos-del-cosmos.md`
+- `docs/reportes/2026-12-15_R-01-revision-cientifica-protocelula.md`
+
+### PR #23
+
+- `docs/propuestas/2026-12-15-directriz-po-vision-criaturas-comunicacion-y-cierre-015.md`
+
+### PR #24
+
+- `docs/propuestas/2026-12-15-reproduccion-filogenia-y-ciclo-de-vida.md`
+
+### PR #25
+
+- `docs/propuestas/2026-12-15_nota-po-claude-direccion-experiencia-y-mecanicas-007-010.md`
+
