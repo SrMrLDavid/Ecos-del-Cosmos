@@ -131,3 +131,12 @@ Solo al terminar y documentar las entregas acordadas:
 - Se incorporan pruebas de detección de entrada (34 aserciones) y transición visual/cinemática. La batería de #60 debe ejecutarse sobre esta base nueva; las CI históricas de #51 no sustituyen la nueva ejecución.
 - Pendiente: CI propia, capturas renderizadas de los flujos integrados, pruebas con mando real, PC Windows, PC antiguo y Moto G54.
 - El sistema de entrada adapta la presentación, no altera la simulación ni reinicia la escena al cambiar de dispositivo.
+
+
+## Reconciliación 010A.6.1 — Audio sobre la versión corregida de PR #60 (2026-12-20)
+
+- La corrección de cámara/entrada de PR #60 está en el head `9cbc9f81f67c02c1caa6ddf2e1a56d63705036da`.
+- CI #50566665611 terminó globalmente en success: importación, pruebas de apertura/traspaso/microcinemática, detector de entrada y batería funcional/UI pasaron.
+- La prueba de audio registró `Fallos: 0`, pero Godot terminó con código 134. El workflow heredado lo dejó como warning; no acredita cierre limpio.
+- PR #61 es el seguimiento reconciliado de audio, basado en el head corregido de #60. Incluye una CI de audio estricta: timeout 120 s, `Fallos: 0` y código de salida 0 obligatorios; ante fallo se intentará recoger backtrace GDB.
+- PR #53 queda como referencia histórica; su CI antigua no valida la nueva base.
