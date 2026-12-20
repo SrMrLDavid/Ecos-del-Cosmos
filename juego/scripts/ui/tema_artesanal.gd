@@ -25,7 +25,8 @@ static func _crear_textura(
 	semilla: int,
 	variacion: float,
 	borde: float,
-	grano_horizontal: bool = false
+	grano_horizontal: bool = false,
+	irregularidad_borde: float = 0.0
 ) -> ImageTexture:
 	const TAM := 96
 	var img := Image.create(TAM, TAM, false, Image.FORMAT_RGBA8)
@@ -61,6 +62,15 @@ static func _crear_textura(
 			var sombra_borde := 1.0 - borde * (1.0 - clampf(distancia_borde / 13.0, 0.0, 1.0))
 			var fibra := -variacion * 0.5 if fibras[y * TAM + x] == 1 else 0.0
 			var brillo := clampf(1.0 + ruido + veta + fibra, 0.70, 1.24) * sombra_borde
+			# Borde cortado a mano: la transparencia irregular se conserva en los márgenes del nueve-parches.
+			var fase := float(semilla % 997) * 0.013
+			var borde_izq := 2.0 + irregularidad_borde * (sin(float(y) * 0.19 + fase) * 0.55 + sin(float(y) * 0.43 + fase * 1.7) * 0.25)
+			var borde_der := 2.0 + irregularidad_borde * (sin(float(y) * 0.17 + fase * 1.3) * 0.48 + sin(float(y) * 0.39 + fase) * 0.27)
+			var borde_sup := 2.0 + irregularidad_borde * (sin(float(x) * 0.18 + fase * 0.8) * 0.52 + sin(float(x) * 0.41 + fase * 1.4) * 0.23)
+			var borde_inf := 2.0 + irregularidad_borde * (sin(float(x) * 0.16 + fase * 1.5) * 0.50 + sin(float(x) * 0.37 + fase * 0.6) * 0.24)
+			var alfa := 1.0
+			if irregularidad_borde > 0.0 and (float(x) < borde_izq or float(TAM - 1 - x) < borde_der or float(y) < borde_sup or float(TAM - 1 - y) < borde_inf):
+				alfa = 0.0
 			img.set_pixel(
 				x,
 				y,
@@ -68,7 +78,7 @@ static func _crear_textura(
 					clampf(base.r * brillo, 0.0, 1.0),
 					clampf(base.g * brillo, 0.0, 1.0),
 					clampf(base.b * brillo, 0.0, 1.0),
-					1.0
+					alfa
 				)
 			)
 
@@ -76,22 +86,22 @@ static func _crear_textura(
 
 static func textura_papel() -> ImageTexture:
 	if _papel == null:
-		_papel = _crear_textura(PAPEL_BASE, 18122026, 0.055, 0.055)
+		_papel = _crear_textura(PAPEL_BASE, 18122026, 0.055, 0.055, false, 1.4)
 	return _papel
 
 static func textura_papel_claro() -> ImageTexture:
 	if _papel_claro == null:
-		_papel_claro = _crear_textura(PAPEL_CLARO, 18122027, 0.035, 0.025)
+		_papel_claro = _crear_textura(PAPEL_CLARO, 18122027, 0.035, 0.025, false, 1.0)
 	return _papel_claro
 
 static func textura_carton() -> ImageTexture:
 	if _carton == null:
-		_carton = _crear_textura(CARTON_BASE, 18122028, 0.075, 0.16)
+		_carton = _crear_textura(CARTON_BASE, 18122028, 0.075, 0.16, false, 2.4)
 	return _carton
 
 static func textura_madera() -> ImageTexture:
 	if _madera == null:
-		_madera = _crear_textura(MADERA_BASE, 18122029, 0.11, 0.12, true)
+		_madera = _crear_textura(MADERA_BASE, 18122029, 0.11, 0.12, true, 1.3)
 	return _madera
 
 static func _superficie(
