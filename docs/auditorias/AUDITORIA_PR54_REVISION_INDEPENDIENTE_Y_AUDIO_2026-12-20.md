@@ -38,11 +38,11 @@ Estos puntos deben contrastarse con la línea artesanal de PR #39 y la revisión
 
 ## 3. Incidente de escritura directa en main
 
-El historial de GitHub registra dos commits directos a main, ambos con autor/committer SrMrLDavid:
-- 77345ba: añadió temporalmente docs/reportes/2026-12-19_CLAUDE_A_informe-tecnico-audio-cierre.md;
-- 1f4bba7: eliminó/revirtió ese mismo archivo aproximadamente un minuto después.
+El historial de GitHub registra dos pares de commits directos a main, todos con autor/committer SrMrLDavid:
+- 77345ba: añadió temporalmente docs/reportes/2026-12-19_CLAUDE_A_informe-tecnico-audio-cierre.md; 1f4bba7 lo revirtió.
+- d64ed28: añadió docs/GUIA_PRUEBA_PO_010A.md (178 líneas); adb730f lo retiró seis minutos después con mensaje de reversión accidental y conservó la guía en la rama PR #62.
 
-No se modificó código de juego en esos dos commits y el archivo no está presente en el árbol actual de main. La API registra la cuenta del usuario como autor/committer; no se puede determinar desde el historial si fue acción manual o automatizada. El episodio refuerza la conveniencia de protección de rama, pero no autoriza a cambiar configuración.
+No se modificó código de juego en esos cuatro commits y ninguno de los dos documentos permanece en el árbol actual de main. La API registra la cuenta del usuario como autor/committer; no se puede determinar desde el historial si fueron acciones manuales o automatizadas. El episodio refuerza la conveniencia de protección de rama, pero no autoriza a cambiar configuración.
 
 ## 4. Recomendaciones
 
