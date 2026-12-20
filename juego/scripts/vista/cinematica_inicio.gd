@@ -233,9 +233,32 @@ func _crear_sistema_joven() -> void:
 		var nodo := MeshInstance3D.new(); var s := SphereMesh.new(); s.radius = rad_p; s.height = rad_p * 2.0; nodo.mesh = s
 		var m := StandardMaterial3D.new(); m.albedo_color = Color(0.45, 0.35, 0.3).lerp(Color(0.7, 0.55, 0.4), float(i) / 5.0); m.emission_enabled = true; m.emission = Color(0.5, 0.2, 0.05) * 0.35
 		nodo.material_override = m
-		var dist := 22.0 + float(i) * 2.6
-		nodo.set_meta("dist", dist); nodo.set_meta("ang", float(i) * 0.9 + 0.4); nodo.set_meta("vel", 0.35 / sqrt(dist / 22.0))
-		r.add_child(nodo); planetas_sistema.append(nodo)
+		var dist := 22.0 + float(i) * 5.2
+		var excentricidad := 0.015 + 0.012 * float(i % 4)
+		var inclinacion := deg_to_rad(-5.0 + float(i) * 2.1)
+		var fase_orbital := float(i) * 0.9 + 0.4
+		nodo.set_meta("dist", dist)
+		nodo.set_meta("ang", fase_orbital)
+		nodo.set_meta("vel", 0.35 / sqrt(dist / 22.0))
+		nodo.set_meta("excentricidad", excentricidad)
+		nodo.set_meta("inclinacion", inclinacion)
+		# Carril orbital tenue: hace legible que cada mundo tiene su propia órbita.
+		var orbita := MeshInstance3D.new()
+		var anillo := TorusMesh.new()
+		anillo.inner_radius = dist - 0.035
+		anillo.outer_radius = dist + 0.035
+		anillo.rings = 4
+		anillo.radial_segments = 96
+		orbita.mesh = anillo
+		orbita.rotation.x = PI * 0.5 + inclinacion
+		var mo := StandardMaterial3D.new()
+		mo.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mo.albedo_color = Color(0.42, 0.58, 0.72, 0.22)
+		mo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		orbita.material_override = mo
+		r.add_child(orbita)
+		r.add_child(nodo)
+		planetas_sistema.append(nodo)
 	# Una onda entra al sistema desde fuera.
 	var c := Node3D.new(); c.name = "Fuente"; c.position = Vector3(-130, 10, -70); r.add_child(c)
 	for i in 3:
@@ -471,10 +494,13 @@ func _animar_sistema(delta: float) -> void:
 	for n in planetas_sistema:
 		var a: float = n.get_meta("ang") + delta * n.get_meta("vel")
 		n.set_meta("ang", a)
-		var d: float = n.get_meta("dist")
-		# El sistema se contrae hacia el punto de encuentro: los orbitales se acercan.
-		d = lerpf(d, d * 0.8, clampf((t - 13.0) / 8.0, 0.0, 1.0))
-		n.position = Vector3(cos(a) * d, 0.0, sin(a) * d)
+		var semieje: float = n.get_meta("dist")
+		var e: float = n.get_meta("excentricidad")
+		var inclinacion: float = n.get_meta("inclinacion")
+		# Órbita kepleriana simplificada: cada planeta conserva su semieje y su carril.
+		var radio := semieje * (1.0 - e * e) / (1.0 + e * cos(a))
+		var plano := Vector3(cos(a) * radio, 0.0, sin(a) * radio)
+		n.position = Vector3(plano.x, sin(a) * radio * sin(inclinacion), plano.z)
 
 func _animar_colision(delta: float) -> void:
 	if fase != 3: return
