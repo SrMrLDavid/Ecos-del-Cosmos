@@ -33,7 +33,7 @@ Se inspeccionaron `principal.gd`, `planeta_procedural.gd`, `superficie_planeta.g
 
 ### Documentación de concepto histórica
 
-El documento `Ecos_del_Cosmos_concepto_completo.txt` (904 líneas) conserva una visión antigua de enorme alcance y describe expresamente una base 2D/top-down pixel art y objetivos de RAM/instalación muy ambiciosos. Esto es histórico, no la autoridad actual: debe leerse junto a decisiones posteriores de 3D continuo, accesibilidad y pruebas de hardware. El registro de desarrollo 11-oct clasifica el prototipo inicial como prueba de concepto y distingue claramente lo implementado de lo no implementado; es útil como modelo de trazabilidad.
+El documento `Ecos_del_Cosmos_concepto_completo.txt` (683 líneas, 108.699 caracteres) es un registro histórico consolidado de 25 secciones, no solo un concepto 2D. Incluye visión de ecos, supervivencia, evolución, construcción, ciencia, paleontología, cataclismos, civilizaciones, multijugador, accesibilidad, economía, dirección artística, física, materiales, arquitectura, análisis de prototipo HTML/código, bitácora Entradas 001–010, pruebas, archivos y principios. Registra una base 2D temprana, prototipos 3D aislados y una visión que contempla 2D/2.5D/3D. Es histórico, no autoridad actual: la dirección posterior de 3D continuo y el registro ORIGIN vigente prevalecen. El documento distingue aspiraciones de funciones implementadas; no inferir que todo lo descrito existe en main. El objetivo de 2 GB de RAM y menos de 500 MB de instalación se presenta como aspiración no medida. El Registro de Desarrollo 001 clasifica el prototipo inicial como prueba de concepto y distingue lo implementado de lo no implementado.
 
 ## 3. EON — Snapshot de respaldo
 
