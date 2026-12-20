@@ -141,6 +141,7 @@ jobs:
         run: |
           set -euo pipefail
           REVISION="$(git rev-parse HEAD)"
+          PACKAGE_DATE_UTC="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
           EXPECTED="$GITHUB_SHA"
           if [ "$REVISION" != "$EXPECTED" ]; then
             echo "::error::El checkout no coincide con el SHA del evento."
@@ -172,6 +173,7 @@ jobs:
           Pull request: #62 (borrador, sin fusionar)
           Rama: $GITHUB_REF_NAME
           Commit SHA exacto: $REVISION
+          Fecha de preparación UTC: $PACKAGE_DATE_UTC
           Commit base 010A.6.1 / PR #61: 59a3800b480e20aabc944e340af8fc42be10bf60
           Godot: 4.7.2 estable
           Renderizador: Compatibility
@@ -189,6 +191,7 @@ jobs:
           - No se incluye una build ejecutable Windows ni APK Android.
           - No existe export_presets.cfg versionado en esta revisión y no se certificó una exportación.
           - No se incluyen cachés de importación .godot, .git, capturas temporales ni logs de CI.
+          - El SHA-256 del ZIP se entrega en el archivo externo SHA256SUM.txt del mismo artefacto.
 
           Límites de validación:
           - CI Ubuntu/Xvfb/Mesa a 1280x720; no certifica Windows, Radeon HD 4300/4500 ni Moto G54.
