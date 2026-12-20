@@ -27,6 +27,8 @@ func _liberar_audio_de_prueba() -> void:
 	while _hay_reproductores_activos() and espera < 3.0:
 		await get_tree().create_timer(0.1).timeout
 		espera += 0.1
+	# Deja que el hilo de mezcla libere el playback Vorbis tras el fundido.
+	await get_tree().create_timer(0.45).timeout
 	var nodo = Sonido._nodo
 	if is_instance_valid(nodo):
 		for reproductor in nodo.voces:

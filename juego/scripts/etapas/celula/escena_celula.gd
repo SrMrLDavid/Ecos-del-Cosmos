@@ -252,13 +252,13 @@ func _crear_ui() -> void:
 	ayuda.add_theme_constant_override("separation", 2)
 	l_ayuda_entrada = TemaHud.etiqueta("", 12, TemaArtesanal.TINTA)
 	l_ayuda_entrada.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l_ayuda_entrada.custom_minimum_size = Vector2(310, 0)
+	l_ayuda_entrada.custom_minimum_size = Vector2(340, 0)
 	l_ayuda_entrada.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ayuda.add_child(l_ayuda_entrada)
 	tarjeta_ayuda_entrada = TemaHud.tarjeta_de_contenido(ayuda, "papel", 9, 0.88)
 	tarjeta_ayuda_entrada.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	tarjeta_ayuda_entrada.offset_left = 14
-	tarjeta_ayuda_entrada.offset_right = 420
+	tarjeta_ayuda_entrada.offset_right = 380
 	tarjeta_ayuda_entrada.offset_top = -102
 	tarjeta_ayuda_entrada.offset_bottom = -14
 	tarjeta_ayuda_entrada.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -434,10 +434,10 @@ func _actualizar_ayuda_entrada() -> void:
 			l_ayuda_entrada.text = "Mover: joystick · Altura: ▲/▼ · Mirar: desliza · Acción: Dividir"
 			l_ayuda_entrada.visible = not tactil.activo
 		MODO_MANDO:
-			l_ayuda_entrada.text = "Mover: stick izq. · Mirar: stick der. · Acción: %s · Pausa: %s" % [_etiqueta_entrada("accion"), _etiqueta_entrada("pausa")]
+			l_ayuda_entrada.text = "Stick izq. mover · Der. mirar · %s acción · %s pausa" % [_etiqueta_entrada("accion"), _etiqueta_entrada("pausa")]
 			l_ayuda_entrada.visible = true
 		_:
-			l_ayuda_entrada.text = "Mover: WASD · Mirar: ratón · Acción: %s · Pausa: %s" % [_etiqueta_entrada("accion"), _etiqueta_entrada("pausa")]
+			l_ayuda_entrada.text = "WASD mover · Ratón mirar · %s acción · %s pausa" % [_etiqueta_entrada("accion"), _etiqueta_entrada("pausa")]
 			l_ayuda_entrada.visible = true
 	# Las flechas ▲/▼ son controles táctiles, no botones flotantes sobre teclado o mando.
 	if is_instance_valid(b_sube):
