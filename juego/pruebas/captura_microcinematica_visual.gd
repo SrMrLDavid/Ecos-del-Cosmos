@@ -71,7 +71,6 @@ func _ejecutar() -> void:
 	var pausa_visible_antes := pausa.boton_pausa.visible
 	var camara_original := camara.global_transform
 	var fov_original := camara.fov
-	var distancia_original := camara.global_position.distance_to(Vector3.ZERO)
 
 	_guardar("micro_00_protocelula_tactil")
 
@@ -79,6 +78,15 @@ func _ejecutar() -> void:
 	# El montaje de dos hijas y el gestor invocados son los métodos reales de escena.
 	simulacion.divisiones = 1
 	escena.call("_hijas")
+	var hijas: Array = escena.get("hijas_nodos")
+	if hijas.size() != 2 or not is_instance_valid(hijas[0]) or not is_instance_valid(hijas[1]):
+		push_error("No se pudieron crear las dos células hijas para la revisión.")
+		fallos += 1
+		await _limpiar(escena)
+		quit(1)
+		return
+	var foco: Vector3 = (hijas[0].global_position + hijas[1].global_position) * 0.5
+	var distancia_original := camara.global_position.distance_to(foco)
 	escena.call("_iniciar_microcinematica_primera_division")
 	await _esperar(3)
 
@@ -99,7 +107,7 @@ func _ejecutar() -> void:
 		await _esperar(72)
 		_guardar("micro_02_primera_division_acercamiento")
 
-		var distancia_durante := camara.global_position.distance_to(Vector3.ZERO)
+		var distancia_durante := camara.global_position.distance_to(foco)
 		if distancia_durante >= distancia_original:
 			push_error("La cámara no se acercó durante el momento de descubrimiento.")
 			fallos += 1
