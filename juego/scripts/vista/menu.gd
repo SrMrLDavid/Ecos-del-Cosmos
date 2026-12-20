@@ -109,7 +109,7 @@ func _et_luz() -> void:
 
 func _et_criatura() -> void:
 	var g := Genoma.inicial(Partida.semilla if Partida.semilla != 0 else 4242)
-	g = Genoma.con_parte(g, "flagelo")      # masa blanda con cola; sin espinas rígidas
+	g = Genoma.con_parte(g, "flagelo", 0.35)      # flagelo corto para que el organismo decorativo se lea completo
 	criatura = Criatura.new()
 	add_child(criatura)
 	criatura.aplicar(g)
