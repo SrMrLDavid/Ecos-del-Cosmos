@@ -105,3 +105,12 @@ Se inspeccionó la rama `carga/referencias-spore-p1-p2` del repositorio privado:
 **Aplicación de estudio:** las definiciones de audio pueden aportar información sobre perfiles, lip-sync, categorías, eventos y vinculación entre metadatos y sonidos. No autorizan a copiar o extraer muestras, voces, música, bancos, archivos SNR ni metadatos protegidos para la build. La rama es un archivo privado de referencia; la identidad sonora final debe ser original, con licencias verificadas y escucha/aprobación del PO.
 
 La auditoría de 29.771 archivos es estructural. No se ha inspeccionado cada audio ni se ha determinado la licencia individual de los recursos.
+
+
+## Addendum — corrección de recuentos y estado de sonidos de menú
+
+Al comparar directamente el árbol recursivo de `Spore (Game & Graphics)` se confirma que el número exacto de PNG es **8.851**, no 8.759 como aparece en la sección 13.1 del estudio `ESTUDIO_SPORE_AUDIO_ANIMACION_Y_SISTEMAS.md` de PR #38. El resto de extensiones principales coincide con el índice maestro. Debe corregirse en la siguiente actualización del estudio original, sin alterar su historial; este informe usa el recuento verificado 8.851.
+
+La raíz de `Spore Audio` contiene cuatro subdirectorios (29.770 archivos) más `config.properties` en la raíz, total **29.771**. Esto explica la diferencia entre el inventario de audio~ (29.485) y el árbol completo.
+
+**Aclaración sobre el menú:** en `main`, `menu.gd` carga `burbuja.ogg` como efecto de interfaz para botones/hover; también carga `pulso_eco.ogg` pero no lo reproduce en el menú inspeccionado. La rama PR #39 deja `_sonido()` temporalmente sin reproducción y retira el disparo periódico de pulso de una versión previa. PR #39 está abierto/no integrado; por tanto, main sigue con el efecto de burbuja como clic. No se ha escuchado subjetivamente ninguno de estos sonidos.
