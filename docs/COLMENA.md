@@ -707,3 +707,19 @@ Hallazgos:
 - C.I.S.P.P.H. tiene 137 archivos y sigue siendo proyecto académico independiente; no incorporar su código, datos, historia o sistemas a Ecos.
 
 El informe distingue inventario exhaustivo de rutas y lectura semántica por muestras; no afirma haber leído todos los binarios ni los 49.996 archivos de Spore.
+
+
+### 14.27 Auditoría de documentos complementarios de diseño, ciencia y portabilidad
+
+Se creó [AUDITORIA_DISENO_CIENCIA_PORTABILIDAD_2026-12-20.md](auditorias/AUDITORIA_DISENO_CIENCIA_PORTABILIDAD_2026-12-20.md), con SHA y veredictos de siete documentos adicionales.
+
+- D-001: el origen de la vida en fumarolas/charcas sigue siendo una familia de hipótesis, no un hecho resuelto.
+- D-002: cinco hábitats están definidos, pero el selector no permite todos.
+- D-003: locomoción del prototipo es una abstracción, no implementación de flagelo/pili/cilios/pseudópodos a nivel físico.
+- D-004: el catálogo metabólico contempla C/N/P/S, energía, micronutrientes, osmolaridad y tipos de nutrición; el código solo tiene tres tipos de moléculas y ADN.
+- D-005: el Eco narrativo es una propuesta; PR #38 deja guion y cinemática abiertos.
+- D-006: los tres niveles de calidad son intención; falta benchmark en PC/Moto g54.
+- D-007: `CREDITOS.md` solo registra DejaVu Sans; inventario de licencias incompleto.
+- D-008: Registro 001 es histórico, no estado ORIGIN.
+
+La matriz del informe distingue documento, propuesta, implementación y autoridad. No se sobrescribió ningún texto histórico.
