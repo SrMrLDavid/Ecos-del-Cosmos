@@ -22,6 +22,14 @@ func _init() -> void:
 	for i in a.cantidad(): igual = igual and a.lista[i]["pos"].is_equal_approx(b.lista[i]["pos"])
 	ok(igual, "misma semilla y mismos pasos = mismas posiciones")
 	ok(not (c.cantidad() == a.cantidad() and c.lista[0]["pos"].is_equal_approx(a.lista[0]["pos"])), "otra semilla = otro parche de microbios")
+	# Fenotipos visibles: una misma semilla reproduce forma y pigmento; dentro del parche hay variedad.
+	var fenotipo_repetible := true
+	var formas_distintas := false
+	for i in a.cantidad():
+		fenotipo_repetible = fenotipo_repetible and a.escala_visual(i).is_equal_approx(b.escala_visual(i)) and a.pigmento_visual(i).is_equal_approx(b.pigmento_visual(i))
+		if i > 0 and (not a.escala_visual(i).is_equal_approx(a.escala_visual(0)) or not a.pigmento_visual(i).is_equal_approx(a.pigmento_visual(0))): formas_distintas = true
+	ok(fenotipo_repetible, "la misma semilla reproduce morfología y pigmento individual")
+	ok(formas_distintas, "los individuos del mismo parche presentan variación visible")
 	# sin pulso no reaccionan
 	ok(a.reacciones == 0, "sin pulso no hay sobresaltos")
 	# nunca salen del parche
