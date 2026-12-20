@@ -114,9 +114,16 @@ func _ejecutar() -> void:
 		if not _copiar(desde, diagnostico):
 			fallos += 1
 			continue
+		var luminancia_total := 0.0
+		var muestras_luminancia := 0
+		for y in range(0, imagen.get_height(), 24):
+			for x in range(0, imagen.get_width(), 24):
+				luminancia_total += imagen.get_pixel(x, y).get_luminance()
+				muestras_luminancia += 1
+		var luminancia_promedio := luminancia_total / float(maxi(muestras_luminancia, 1))
 		print("APERTURA_PIXELES nombre=", nombre,
 			" puntos_visibles=", puntos_visibles,
-			" luminancia_promedio=", imagen.get_average_color().get_luminance())
+			" luminancia_promedio=", luminancia_promedio)
 		if puntos_visibles < 20:
 			push_error("La captura de apertura parece negra: %s." % nombre)
 			fallos += 1
