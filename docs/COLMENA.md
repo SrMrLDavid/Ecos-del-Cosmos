@@ -854,3 +854,17 @@ Se recuperó el informe completo R-22 de PR #28 (`docs/reportes/2026-12-15_R-22-
 PR #39 ya propone un menú artesanal: paneles papel/cartón con bordes irregulares, botones con espesor, paleta arcilla/terracota, célula decorativa mate y crecimiento parametrizado del flagelo. Tiene CI/capturas en Linux/Xvfb, pero sigue abierto/no integrado y no está validado en hardware físico. No es aún el viaje multiescala de I-029.
 
 I-029 se plantea como evolución complementaria: conservar la interfaz artesanal y convertir el espacio visual detrás/en torno a ella en un observatorio procedural vivo, con cámara y eventos a escalas variables. No regresar a un menú genérico de galaxia ni copiar Spore.
+
+
+### 14.41 PR #38 y autoridad de las fases 010A/010B
+
+PR #38 (base main, abierto/en borrador) agrupa dirección artística, plan de experiencia, estudios Spore, protocolo de reconstrucción original, matriz de fuentes, herramientas y auditorías visuales. Su valor es como paquete de propuestas y fuentes; no se considera integrado ni canon aprobado por el mero hecho de existir.
+
+El propio `PLAN_010A_010B.md` advierte que 010A/010B son etiquetas internas de organización del trabajo, no renumeran entradas ORIGIN/EON/GENESIS. No existe equivalencia aprobada entre 010B y E011/E012. Las definiciones oficiales se deben contrastar con el registro ORIGIN vigente y conservar sin sobrescritura.
+
+Criterios de autoridad:
+- entrada oficial y decisión explícita del PO prevalecen para numeración/canon;
+- PR/documentos de ChatGPT o Claude son propuestas/entregas hasta revisión;
+- cambios de código en rama no equivalen a integración;
+- CI/capturas no equivalen a aceptación del PO;
+- 010B solo puede comenzar tras aceptación explícita de 010A.
