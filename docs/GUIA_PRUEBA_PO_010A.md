@@ -3,11 +3,11 @@
 **Estado:** borrador de guía para la candidata interna de 010A. No entregar como versión final hasta que la Puerta A se cierre.  
 **Motor:** Godot 4.7.2 estable.  
 **Renderizador:** Compatibility.  
-**Revisión exacta:** consultar \`MANIFIESTO_VERSION.txt\` incluido en la raíz del ZIP que acompañe esta guía. No usar esta guía con otro ZIP o SHA sin comprobar el manifiesto.
+**Revisión exacta:** consultar `MANIFIESTO_VERSION.txt` incluido en la raíz del ZIP que acompañe esta guía. No usar esta guía con otro ZIP o SHA sin comprobar el manifiesto.
 
 ## 1. Qué se entrega
 
-La candidata de revisión debe incluir el proyecto fuente Godot completo dentro de \`juego/\`, esta guía y un manifiesto que identifique:
+La candidata de revisión debe incluir el proyecto fuente Godot completo dentro de `juego/`, esta guía y un manifiesto que identifique:
 - commit SHA exacto;
 - fecha de preparación;
 - versión del motor;
@@ -22,9 +22,9 @@ Esta revisión no debe presentarse como una versión final del juego. La apertur
 
 1. Descomprime el ZIP completo en una carpeta normal de tu PC. No ejecutes el proyecto directamente desde dentro del ZIP.
 2. Abre Godot **4.7.2 estable**.
-3. En el gestor de proyectos elige **Importar** y selecciona \`juego/project.godot\`.
+3. En el gestor de proyectos elige **Importar** y selecciona `juego/project.godot`.
 4. Espera a que termine la importación inicial de recursos. La primera importación puede tardar más que los siguientes arranques.
-5. Abre el proyecto y pulsa **F6** solo si estás ejecutando una escena individual para diagnóstico. Para la prueba normal, usa **F5 / Ejecutar proyecto**, que inicia la escena principal \`aviso.tscn\`.
+5. Abre el proyecto y pulsa **F6** solo si estás ejecutando una escena individual para diagnóstico. Para la prueba normal, usa **F5 / Ejecutar proyecto**, que inicia la escena principal `aviso.tscn`.
 6. En la primera prueba usa calidad **Auto** o **Baja**, especialmente en el PC antiguo. No cambies todavía ajustes avanzados del controlador gráfico.
 
 **Resultado esperado:** la importación termina sin errores rojos de scripts o recursos ausentes; aparece el aviso inicial y después el menú principal.
@@ -54,7 +54,7 @@ Realiza esta secuencia con cuidado:
 2. Inicia la partida.
 3. Después de avanzar un poco en la etapa celular, abre Pausa y selecciona **Guardar y volver al menú**.
 4. Regresa a **Partidas** y comprueba que la ranura muestra la etapa, la duración y la semilla.
-5. Usa **Exportar** en esa ranura. Copia el texto que empieza por \`ECOS1:\` y guárdalo en un archivo de texto fuera de la carpeta del juego.
+5. Usa **Exportar** en esa ranura. Copia el texto que empieza por `ECOS1:` y guárdalo en un archivo de texto fuera de la carpeta del juego.
 6. Si tienes otra ranura vacía, usa **Importar**, pega el código y confirma. Debe aparecer una copia de la partida en la ranura elegida.
 7. No borres tu única partida de prueba hasta confirmar que la exportación/importación funcionó.
 
@@ -62,7 +62,7 @@ Pruebas adicionales, solo si tienes una copia de seguridad:
 - Borrar una ranura debe pedir confirmación.
 - Reemplazar una ranura ocupada debe pedir confirmación e indicar cuál se reemplazará.
 - Una ranura de versión futura debe quedar protegida; esta versión no debe borrarla ni sobrescribirla.
-- Una ranura recuperada desde \`.bak\` debe mostrarse como copia recuperada.
+- Una ranura recuperada desde `.bak` debe mostrarse como copia recuperada.
 
 **Resultado esperado:** crear, guardar, continuar, exportar e importar no destruye una partida sin confirmación. La exportación es una cadena de respaldo, no una firma de seguridad.
 
