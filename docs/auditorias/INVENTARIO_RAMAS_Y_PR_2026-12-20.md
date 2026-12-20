@@ -440,3 +440,121 @@
 - `docs/archivo-maestro-spore/README.md`
 - `docs/archivo-maestro-spore/resumen-verificacion.json`
 
+
+## Archivos modificados por PR — parte 4 (#38–#49)
+
+### PR #38
+
+- `README.md`
+- `docs/DIRECCION_ARTISTICA_Y_EXPERIENCIA.md`
+- `docs/ESTUDIO_REPOSITORIOS.md`
+- `docs/PLAN_010A_010B.md`
+- `docs/investigacion/ESTUDIO_SPORE_AUDIO_ANIMACION_Y_SISTEMAS.md`
+- `docs/investigacion/ESTUDIO_SPORE_P1_P2_INICIAL.md`
+- `docs/investigacion/HERRAMIENTAS_DE_PRODUCCION.md`
+- `docs/investigacion/MATRIZ_FUENTES_Y_REUSO.md`
+- `docs/investigacion/PROTOCOLO_APROVECHAMIENTO.md`
+- `docs/investigacion/README.md`
+- `docs/investigacion/REFERENCIAS_STOP_MOTION_RECURSOS_Y_DIRECCION_SONORA.md`
+- `docs/reportes/2026-12-18_auditoria-base-visual-funcional-010A.md`
+- `docs/reportes/2026-12-19_estado-010A-y-auditoria-ampliada-spore.md`
+- `docs/reportes/2026-12-19_mapa-de-dependencias-y-reconciliacion-010A.md`
+- `docs/reportes/2026-12-19_revision-independiente-y-reconciliacion.md`
+
+### PR #39
+
+- `.github/workflows/010a1-menu.yml`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.1-sistema-visual-artesanal.md`
+- `docs/reportes/2026-12-19_revision-visual-menu-y-profundidad-ui.md`
+- `juego/pruebas/captura_menu_visual.gd`
+- `juego/pruebas/prueba_menu_1280.gd`
+- `juego/pruebas/prueba_tema_artesanal.gd`
+- `juego/scripts/etapas/celula/criatura.gd`
+- `juego/scripts/etapas/celula/genoma.gd`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/ui/tema_artesanal.gd`
+- `juego/scripts/ui/tema_hud.gd`
+- `juego/scripts/vista/menu.gd`
+
+### PR #40
+
+- `README.md`
+- `docs/PLAN_VERSIONADO_ENTRADAS.md`
+- `docs/narrativa/APERTURA_BIG_BANG_A_JUGABILIDAD_V0_1.md`
+- `docs/narrativa/REFERENCIAS_CINEMATOGRAFICAS_Y_DIRECCION_INICIAL.md`
+- `docs/narrativa/STORYBOARD_001_BIG_BANG_A_PROTOCELULA.md`
+
+### PR #41
+
+- `README.md`
+- `docs/arquitectura/ENTRADA_MULTIPLATAFORMA_TUTORIALES_Y_MICROCINEMATICAS.md`
+- `docs/reportes/2026-12-18_ORIGIN001-004.1-detector-entrada.md`
+- `juego/datos/controles.json`
+- `juego/project.godot`
+- `juego/pruebas/prueba_detector_entrada.gd`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/nucleo/detector_entrada.gd`
+- `juego/scripts/nucleo/entrada.gd`
+
+### PR #42
+
+- `docs/arquitectura/UNIVERSO_CANONICO_COMPARTIDO_Y_ORIGEN_DE_PARTIDA.md`
+
+### PR #43
+
+- `docs/arquitectura/PLANETAS_VIRGENES_CATASTROFES_Y_RENOVACION_ECOLOGICA.md`
+
+### PR #44
+
+- `docs/arquitectura/EVOLUCION_RAMIFICADA_Y_BUCLE_JUGABLE.md`
+
+### PR #45
+
+- `docs/reportes/2026-12-18_ORIGIN001-correccion-fotodeteccion-v0-1.md`
+- `juego/pruebas/prueba_genoma_dieta.gd`
+- `juego/scripts/etapas/celula/genoma.gd`
+
+### PR #46
+
+- `.github/workflows/godot-headless.yml`
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.2-componentes-ui.md`
+- `juego/pruebas/prueba_audio.gd`
+- `juego/pruebas/prueba_componentes_artesanales.gd`
+- `juego/pruebas/prueba_genoma_dieta.gd`
+- `juego/pruebas/prueba_navegacion.gd`
+- `juego/pruebas/prueba_pantalla.gd`
+- `juego/pruebas/prueba_pausa.gd`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/ui/tema_hud.gd`
+- `juego/scripts/vista/menu.gd`
+
+### PR #47
+
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.3-flujos-menu-partidas.md`
+- `juego/pruebas/prueba_navegacion.gd`
+- `juego/scripts/ui/pausa.gd`
+- `juego/scripts/vista/menu.gd`
+
+### PR #48
+
+- `.github/workflows/godot-headless.yml`
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.4-laminas-carga-progreso.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.4-laminas-carga-transicion.md`
+- `juego/pruebas/prueba_carga_artesanal.gd`
+- `juego/scripts/vista/carga.gd`
+- `juego/scripts/vista/carga_lamina.gd`
+
+### PR #49
+
+- `docs/COORDINACION_CHATGPT_010A_010B.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.4-laminas-carga-progreso.md`
+- `docs/reportes/2026-12-18_ORIGIN001-010A.5.1-apertura-continuidad.md`
+- `juego/pruebas/prueba_cinematica_fases.gd`
+- `juego/pruebas/prueba_traspaso_cinematica.gd`
+- `juego/scripts/etapas/celula/escena_celula.gd`
+- `juego/scripts/nucleo/partida.gd`
+- `juego/scripts/vista/cinematica_inicio.gd`
+
