@@ -226,3 +226,8 @@ No hay merge pendiente autorizado. Todos los PR de la cadena actual siguen como 
 - Siguiente trabajo: empaquetar proyecto fuente completo, verificar ZIP/hash y confirmar que el manifiesto referencia el SHA exacto; después terminar Puerta A y ofrecer el paquete al PO.
 - No hay ejecutable Windows/Android configurado; no hay pruebas físicas ni escucha real de audio; deben figurar como límites.
 - Claude sigue pausado. No integrar #62, no modificar \`main\` y no iniciar 010B antes de la aceptación explícita del PO.
+
+
+## Incidencia de documentación en main — 2026-12-20
+
+La creación inicial de \`docs/GUIA_PRUEBA_PO_010A.md\` omitió el parámetro de rama y GitHub usó \`main\` por defecto. Se detectó por la ausencia de la guía en el workflow de empaquetado. El archivo se copió a la rama PR #62 y se retiró de \`main\` en \`adb730f0e43a707a2f03fbbbdd351fd02f2f6241\`. La eliminación afectó solo ese documento; los commits de añadir/eliminar permanecen en el historial, sin reescritura. El contenido de la guía en PR #62 se corrigió después para eliminar 12 escapes Markdown indebidos en \`8004e68162ce0e9c00e990e04e0afeae646d81ee\`. El árbol actual de \`main\` no contiene el documento ni recibió código del juego en esta incidencia.
