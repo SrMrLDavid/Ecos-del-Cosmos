@@ -1,0 +1,14 @@
+extends Node
+func _ready() -> void:
+	var m := OS.get_cmdline_user_args()[0]
+	match m:
+		"lambda_sin_esperar": WorkerThreadPool.add_task(func(): var x := 1)
+		"metodo_sin_esperar": WorkerThreadPool.add_task(_vacia)
+		"metodo_bind_sin_esperar": WorkerThreadPool.add_task(_con_args.bind(1, [2]))
+		"lambda_sin_esperar_larga": WorkerThreadPool.add_task(func(): OS.delay_msec(200))
+		"metodo_sin_esperar_larga": WorkerThreadPool.add_task(_larga)
+	await get_tree().create_timer(0.6).timeout
+	get_tree().quit()
+func _vacia() -> void: pass
+func _larga() -> void: OS.delay_msec(200)
+func _con_args(_a: int, _b: Array) -> void: pass
