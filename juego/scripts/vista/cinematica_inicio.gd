@@ -374,7 +374,7 @@ func _process(delta: float) -> void:
 func _animar_expansion_primordial() -> void:
 	if fase != 0 or not raices.has(0):
 		return
-	var progreso := _suavizar_toma(t / 7.0, 0.0, 1.0)
+	var progreso := _suavizar_toma(t / 7.0)
 	var suave := progreso * progreso * (3.0 - 2.0 * progreso)
 	var escala := lerpf(0.12, 1.0, suave)
 	raices[0].scale = Vector3.ONE * escala
@@ -484,28 +484,28 @@ func _mover_camara() -> void:
 	var u: float
 	match fase:
 		0:
-			u = _suavizar_toma(t / 7.0, 0.0, 1.0)
+			u = _suavizar_toma(t / 7.0)
 			camara.position = Vector3(0, 48, 360).lerp(Vector3(0, 24, 235), u)
 			camara.look_at(Vector3.ZERO)
 		1:
-			u = _suavizar_toma((t - 7.0) / 6.0, 0.0, 1.0)
+			u = _suavizar_toma((t - 7.0) / 6.0)
 			camara.position = Vector3(0, 150, 260).lerp(Vector3(0, 55, 110), u).rotated(Vector3.UP, u * 0.8)
 			camara.look_at(Vector3.ZERO)
 		2:
-			u = _suavizar_toma((t - 13.0) / 7.5, 0.0, 1.0)
+			u = _suavizar_toma((t - 13.0) / 7.5)
 			camara.position = Vector3(0, 70, 105).lerp(Vector3(0, 28, 62), u).rotated(Vector3.UP, u * 0.6)
 			camara.look_at(Vector3.ZERO)
 		3:
-			u = _suavizar_toma((t - 20.5) / 9.5, 0.0, 1.0)
+			u = _suavizar_toma((t - 20.5) / 9.5)
 			camara.position = Vector3(0, 9, 30).lerp(Vector3(-3, 5, 15), u)
 			camara.look_at(Vector3.ZERO)
 		5:
-			u = _suavizar_toma((t - 34.2) / 6.0, 0.0, 1.0)
+			u = _suavizar_toma((t - 34.2) / 6.0)
 			camara.position = Vector3(-0.2, 0.5, 6.2).lerp(Vector3(-0.35, 0.3, 4.6), u)
 			# El objetivo final coincide con el punto de mira de la cámara jugable.
 			camara.look_at(Vector3(-0.4, 0.65, 3.0))
 		_:
-			u = _suavizar_toma((t - 30.0) / 9.0, 0.0, 1.0)
+			u = _suavizar_toma((t - 30.0) / 9.0)
 			camara.position = Vector3(-6, 3, 17).lerp(Vector3(-3.5, 1.5, 11), u)
 			cuerpo_central.rotation.y = t * 0.12
 			camara.look_at(Vector3.ZERO)
