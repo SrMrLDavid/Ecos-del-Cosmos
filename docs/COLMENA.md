@@ -517,3 +517,42 @@ El repositorio `CISPPH` se mantiene como proyecto independiente. El árbol princ
 | AUD-024 | Reconciliar la rama de audio Spore `carga/referencias-spore-p1-p2` con los estudios PR #38 y el índice de referencia | Pendiente |
 | AUD-025 | Crear especificación sonora original por eventos, capas, variaciones y sincronización, respetando la preferencia orgánica del PO | Pendiente |
 | AUD-026 | Verificar ramas de referencia y estado de LFS/ZIP sin volver a subir ni redistribuir activos protegidos | Pendiente |
+
+
+### 14.15 Memoria histórica y decisiones: documentos recuperados de `docs/memoria-y-coordinacion`
+
+Se revisaron `CONTEXTO_MAESTRO.md`, `DECISIONES.md`, `HISTORIA.md`, `CONTENIDO_CIENTIFICO.md` y `TAREAS.md` en la rama `docs/memoria-y-coordinacion`. No se confirmaron en `main`; son memoria recuperable y deben conservar su procedencia.
+
+- **CONTEXTO_MAESTRO:** confirma visión de un solo juego 3D continuo, ciencia con etiquetas de certeza, adaptaciones que cambian funciones reales, rendimiento medido en Moto g54, Godot Compatibility y separación total de C.I.S.P.P.H.
+- **DECISIONES:** D-09/D-10 fijan diferencia entre entradas/versiones y respaldos GENESIS/EON; D-11–D-15 documentan GitHub como coordinación, trabajo por ramas/PR, no integrar a main, no cambiar configuración ni hacer pruebas de escritura sin autorización; D-17 prioriza flujo gratuito/open source y prohíbe pagos sin autorización; D-21 confirma Blender en otro equipo, especificaciones pendientes; D-23 registra el concepto del editor y una opción de diseño aprobada.
+- **HISTORIA:** confirma que EON 001–012 es una generación cerrada y que `PROGRESO.md` raíz más `docs/PROGRESO.md` forman su secuencia histórica; ORIGIN es la generación actual. Registra también que las pruebas antiguas de Moto g54 fueron comunicadas por el PO y deben conservarse como tales, con evidencia pendiente de archivar/verificar.
+- **CONTENIDO_CIENTIFICO:** es material de diseño con validación declarada preliminar; el propio documento dice que no se consultaron fuentes primarias en aquella sesión. Los contenidos CC-01 en adelante deben validarse antes de presentarlos como hechos confirmados o convertirlos en reglas del juego. El texto incluye la corrección de Theia como explicación predominante con detalles aún discutidos; no se debe confundir con un hecho cerrado.
+- **TAREAS:** contiene una matriz antigua de responsabilidades e investigaciones R-01 a R-21. Su reparto inicial (Claude implementa, ChatGPT investiga) fue posteriormente modificado por la instrucción del PO del 18-dic: Claude pausado y ChatGPT responsable de 010A.1–010A.6 y después 010B solo con aceptación de 010A. La matriz histórica no prevalece sobre la instrucción posterior, pero sus tareas científicas y de recursos siguen siendo útiles para recuperar.
+
+#### C-015: editor de criatura — libertad de forma vs evolución guiada
+
+La memoria histórica contiene dos formulaciones que deben reconciliarse sin perder ninguna:
+- I-019 / D-23 (13-dic): editor inmersivo y libre, moldeado y colocación de partes con presupuesto de ADN; el concepto y una opción de diseño fueron registrados como aprobados.
+- DECISIONES del 16-dic: combinación de libertad guiada por historia y herencia; la reproducción genera variaciones automáticas y el jugador orienta el linaje escogiendo entre variaciones disponibles según condiciones; no todas las partes están disponibles para todos; el editor se desbloquea tras la primera división exitosa y se amplía con la evolución.
+- **Lectura provisional:** la libertad de esculpir/colocar debe existir dentro de restricciones de desarrollo, anatomía, linaje, compatibilidad y presupuesto; la selección de variaciones heredables sigue siendo parte del proceso evolutivo. Falta un contrato de interacción que defina cuándo el jugador esculpe libremente, cuándo elige entre variantes y cómo se valida que la forma resultante sea biológicamente heredable.
+- No reducir el concepto a una tienda de órganos ni a una selección lineal de mejoras.
+
+#### C-016: ubicación/numeración del editor
+
+- D-23 menciona una renumeración antigua de Entrada 012→013 y 013→014.
+- `ORIGIN_001.md` actual en main enumera Entrada 011 como Célula y etapa, 012 como Integración y pruebas, y 013 como Validación y cierre.
+- `PLAN_010A_010B.md` y `COORDINACION_CHATGPT_010A_010B.md` aclaran que 010A/010B son subentregas internas y no renumeran entradas oficiales.
+- **Regla provisional vigente:** respetar el registro ORIGIN_001 de main y no asignar el editor a un número nuevo hasta reconciliar la decisión D-23, la especificación de diseño y el contrato vigente de ORIGIN. No inferir que D-23 autoriza renumerar el plan actual.
+
+#### C-017: grado de aprobación de decisiones técnicas antiguas
+
+`DECISIONES.md` advierte que D-01 a D-08 fueron sembradas desde auditoría/arquitectura y que su aprobación explícita individual está pendiente de comprobar; D-09/D-10 y decisiones posteriores sí tienen procedencia expresa del PO. La Colmena debe conservar el estado que declara cada fila, no elevar implícitamente todas las decisiones técnicas a aprobaciones explícitas.
+
+### 14.16 Nuevas tareas derivadas de la memoria histórica
+
+| ID | Tarea | Estado |
+|---|---|---|
+| AUD-027 | Recuperar y reconciliar CONTEXTO_MAESTRO, DECISIONES, HISTORIA, CONTENIDO_CIENTIFICO y TAREAS con documentos vigentes | Pendiente |
+| AUD-028 | Especificar el contrato de interacción del editor libre guiado (I-019/D-23 y decisión 16-dic) | Pendiente |
+| AUD-029 | Reconciliar la numeración/ubicación del editor con ORIGIN_001 vigente | Pendiente |
+| AUD-030 | Validar las afirmaciones científicas CC-01 en adelante con fuentes primarias actuales y etiquetas [R]/[H]/[X]/[F] | Pendiente |
