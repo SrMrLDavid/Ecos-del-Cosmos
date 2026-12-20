@@ -94,7 +94,11 @@ Solo al terminar y documentar las entregas acordadas:
 ## Reconciliación de 010A.3 y 010A.4 — 2026-12-20
 - PR #55 es el seguimiento activo de 010A.3, basado en #46: rama `chatgpt/ORIGIN001-010A3-reconciliada-20261220`, head `05a7b42b07890fa140d4203a6725a57b4b854ea3`.
 - PR #47 se conserva como registro histórico y no debe usarse como base de los siguientes bloques.
-- PR #56 será el seguimiento activo de 010A.4, basado en #55: rama `chatgpt/ORIGIN001-010A4-reconciliada-20261220`.
-- #56 conserva los dioramas artesanales, progreso real de ResourceLoader y precalentamiento, semillas derivadas, fundido cruzado seguro, estados de error no destructivos, soporte ratón/teclado/mando/táctil y las pruebas correspondientes.
+- PR #57 es el seguimiento activo de 010A.4, basado en #55: rama `chatgpt/ORIGIN001-010A4-reconciliada-20261220`.
+- #57 conserva los dioramas artesanales, progreso real de ResourceLoader y precalentamiento, semillas derivadas, fundido cruzado seguro, estados de error no destructivos, soporte ratón/teclado/mando/táctil y las pruebas correspondientes.
 - La pantalla de carga no es una cinemática narrativa. Las transiciones/cámara siguen dentro de 010A.5.
-- Ningún PR se fusiona; #56 requiere CI y revisión visual del artefacto antes de darse por validado. La revisión en PC antiguo/Moto G54 sigue pendiente.
+- PR #57: head `0cd283b1f856ee5ebe223816311f5aa6732324e6`, base #55 SHA `05a7b42b07890fa140d4203a6725a57b4b854ea3`, abierto/en borrador y sin fusionar.
+- CI funcional #50562286835: éxito, todas las suites con `Fallos: 0`; advertencia de audio exit 134 y recursos/RID retenidos en algunas pruebas.
+- CI visual #50562286677: éxito; seis capturas 1280×720 generadas y abiertas. Se corrigieron la textura de mosaico, la placa del aviso y el z-order de las dos láminas.
+- Pendiente revisión real en Windows/PC antiguo y Moto G54, además de aceptación explícita del PO.
+- Ningún PR se fusiona; 010B sigue bloqueada.
