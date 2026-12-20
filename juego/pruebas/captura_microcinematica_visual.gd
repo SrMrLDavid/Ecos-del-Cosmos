@@ -130,9 +130,13 @@ func _ejecutar() -> void:
 				push_error("Un control de la protocélula permaneció visible durante la microcinemática.")
 				fallos += 1
 
-		await _esperar(18)
+		# Espera por tiempo del motor, no por cantidad fija de cuadros:
+		# llvmpipe puede tardar mucho más en presentar cada cuadro que un dispositivo real.
+		await create_timer(0.30).timeout
+		await RenderingServer.frame_post_draw
 		_guardar("micro_01_primera_division_entrada")
-		await _esperar(72)
+		await create_timer(0.85).timeout
+		await RenderingServer.frame_post_draw
 		_guardar("micro_02_primera_division_acercamiento")
 
 		var distancia_durante := camara.global_position.distance_to(foco)
