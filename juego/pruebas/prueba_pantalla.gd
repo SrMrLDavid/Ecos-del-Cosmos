@@ -81,11 +81,11 @@ func _caso(nombre: String, dpi: float, fisica: Vector2, vista: Vector2) -> void:
 	ok(fuera.is_empty(), "%s: todas las pantallas del menú caben en la vista %s%s" % [nombre, vista, "" if fuera.is_empty() else " — fuera: " + str(fuera)])
 	if dpi >= 400.0:
 		ok(TemaHud.minimo_toque(sv) >= 48.0, "%s: el mínimo táctil es grande (%.0f), es decir, la prueba sí fuerza el caso difícil" % [nombre, TemaHud.minimo_toque(sv)])
-	m._cerrar_modal(); m.queue_free()
+	m._cerrar_modal(); m.free()
 	# pausa
 	var p := Pausa.new(); sv.add_child(p); for i in 3: await get_tree().process_frame
 	p.alternar(); for i in 3: await get_tree().process_frame
 	ok(_dentro(p.panel, vista), "%s: la pausa cabe en la vista (panel %s)" % [nombre, p.panel.get_global_rect()])
-	p.alternar(); p.queue_free()
+	p.alternar(); p.free()
 	await get_tree().process_frame
-	sv.queue_free(); await get_tree().process_frame
+	sv.free(); await get_tree().process_frame

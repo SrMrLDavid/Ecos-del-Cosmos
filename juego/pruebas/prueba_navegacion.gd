@@ -256,7 +256,7 @@ func _menu() -> void:
 	ok(futuros_intactos, "Continuar no modifica ninguna ranura de una versión futura")
 	m._cerrar_modal()
 
-	m.queue_free(); await get_tree().process_frame
+	m.free(); await get_tree().process_frame
 	ok(not Entrada.al_atras.is_valid(), "al liberar el menú se quita el manejador de «atrás»")
 	_vaciar()
 
@@ -280,6 +280,6 @@ func _pausa() -> void:
 	ok(_deslizadores(p).size() == 4, "la pausa ofrece los mismos cuatro buses que Opciones")
 	ok(Entrada.atras() and get_tree().paused and p.panel.visible, "«atrás» en juego abre la pausa")
 	ok(Entrada.atras() and not get_tree().paused and not p.panel.visible, "«atrás» otra vez la cierra")
-	p.queue_free(); await get_tree().process_frame; await get_tree().process_frame
+	p.free(); await get_tree().process_frame
 	ok(not Entrada.al_atras.is_valid(), "al salir la pausa quita su manejador")
 	ok(not get_tree().paused, "el árbol no queda pausado")
