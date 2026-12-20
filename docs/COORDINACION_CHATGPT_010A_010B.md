@@ -140,3 +140,12 @@ Solo al terminar y documentar las entregas acordadas:
 - La prueba de audio registró `Fallos: 0`, pero Godot terminó con código 134. El workflow heredado lo dejó como warning; no acredita cierre limpio.
 - PR #61 es el seguimiento reconciliado de audio, basado en el head corregido de #60. Incluye una CI de audio estricta: timeout 120 s, `Fallos: 0` y código de salida 0 obligatorios; ante fallo se intentará recoger backtrace GDB.
 - PR #53 queda como referencia histórica; su CI antigua no valida la nueva base.
+
+
+## Resultado de CI de audio reconciliado PR #61 — 2026-12-20
+
+- CI [#50566960442](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50566960442), head `a39ab9911dcda6ae79710d1df8ae3861f3a850ba`: **success global**.
+- Importación, pruebas dirigidas de apertura/traspaso/microcinemática, detector, batería funcional/UI y audio estricto: completados.
+- El paso de audio reportó `Fallos: 0`, confirmó que los reproductores terminaron antes de cerrar y que el nodo persistente se liberó; el proceso Godot terminó normalmente. El paso GDB se omitió porque no hubo fallo.
+- En otras pruebas funcionales aún aparecen avisos de recursos/ObjectDB/RID retenidos. No son una señal de aborto del test de audio y quedan como deuda de limpieza separada.
+- Validación auditiva real, mezcla espacial de balizas y hardware objetivo siguen pendientes.

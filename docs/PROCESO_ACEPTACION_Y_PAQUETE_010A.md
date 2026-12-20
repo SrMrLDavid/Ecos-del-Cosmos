@@ -130,3 +130,7 @@ ChatGPT debe preferir retrasar una entrega a presentar como terminada una versi�
 
 ## 8. Audio en la candidata integrada
 El audio se considera validado técnicamente solo si `prueba_audio.gd` produce `Fallos: 0` y el proceso Godot termina con código 0. El código 134, timeout u otra salida no nula bloquean la Puerta A. Después aún se requiere escucha real para valorar timbre, volumen, fatiga por repetición y espacialización en PC y Android.
+
+
+## 9. Evidencia automatizada de audio en la cadena 010A.6
+La reconciliación PR #61 obtuvo CI #50566960442 en éxito con el test estricto de audio: `Fallos: 0`, reproductores finalizados, nodo persistente liberado y proceso Godot con código 0. Aun así, esto valida el arnés Linux/headless/Dummy, no la calidad auditiva. Siguen obligatorias las pruebas de escucha en PC/Android, la revisión de mezcla y los recorridos integrados del PO. Los avisos ObjectDB/RID restantes en pruebas no-audio deben conservarse en el informe de deuda técnica.
