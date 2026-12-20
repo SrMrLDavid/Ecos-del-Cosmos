@@ -27,6 +27,8 @@ var nieve: CPUParticles3D
 var luces: CPUParticles3D
 var mols: Array = []
 var t := 0.0
+const ESCALA_CRIATURA_MENU := 1.15
+const AJUSTE_VERTICAL_CRIATURA_MENU := -0.35
 var tp_prev := Vector3.ZERO
 var captura := false
 var cap_hecho := {}
@@ -159,7 +161,10 @@ func _process(delta: float) -> void:
 	var dir := Vector3(cos(t * 0.37) * 1.6 * 0.37, cos(t * 0.53) * 0.9 * 0.53, -sin(t * 0.29) * 1.2 * 0.29).normalized()
 	var v_prev := tp_prev
 	if criatura: criatura.avanzar((tp - tp_prev) / maxf(delta, 0.001), delta); tp_prev = tp
-	if criatura: criatura.global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP).scaled(Vector3.ONE * 1.5), tp)
+	if criatura:
+		var posicion_criatura := tp + Vector3(0.0, AJUSTE_VERTICAL_CRIATURA_MENU, 0.0)
+		var orientacion_criatura := Basis.looking_at(dir, Vector3.UP).scaled(Vector3.ONE * ESCALA_CRIATURA_MENU)
+		criatura.global_transform = Transform3D(orientacion_criatura, posicion_criatura)
 	var m := get_viewport().get_mouse_position() / Vector2(get_viewport().get_visible_rect().size) - Vector2(0.5, 0.5)
 	camara.position = Vector3(m.x * 0.8, 0.4 - m.y * 0.5, 7.0 + sin(t * 0.2) * 0.3)
 	camara.look_at(Vector3(0, 0.1, 0) + Vector3(-m.x * 0.3, 0, 0))
