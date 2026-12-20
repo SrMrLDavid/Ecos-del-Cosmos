@@ -126,7 +126,9 @@ func _ejecutar() -> void:
 	var texto := Label.new()
 	var porcentaje := Label.new()
 	var panel := PanelContainer.new()
+	var panel_prompt := PanelContainer.new()
 	var boton_error := Button.new()
+	carga_error.set("panel_toca", panel_prompt)
 	carga_error.set("l_titulo", titulo)
 	carga_error.set("l_cat", categoria)
 	carga_error.set("l_texto", texto)
@@ -177,6 +179,7 @@ func _ejecutar() -> void:
 		"el progreso llega a 100 solo cuando el recurso y el precalentamiento terminan")
 
 	carga_semillas.free()
+	panel_prompt.free()
 	carga_error.free()
 	otra_semilla.queue_free()
 	segunda.queue_free()
