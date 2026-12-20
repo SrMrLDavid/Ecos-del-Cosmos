@@ -31,7 +31,6 @@ var tp_prev := Vector3.ZERO
 var captura := false
 var cap_hecho := {}
 var rng := RandomNumberGenerator.new()
-var prox_eco := 6.0
 var columna: VBoxContainer
 var l_version: Label
 var logo_a: Label
@@ -170,8 +169,7 @@ func _process(delta: float) -> void:
 		(d["n"] as Node3D).transform = Transform3D(Basis.from_euler(Vector3(t * d["v"], d["f"], t * 0.3)), p)
 	logo_b.position.y = 2.0 + sin(t * 1.2) * 2.0; logo_a.position.y = logo_b.position.y
 	logo_d.position.y = 96.0 + sin(t * 1.2) * 2.0; logo_c.position.y = logo_d.position.y
-	prox_eco -= delta
-	if prox_eco <= 0.0: prox_eco = rng.randf_range(14.0, 22.0); Sonido.efecto("pulso", -9.0)
+	# Los sonidos sintéticos de interfaz están desactivados hasta sustituirlos por efectos táctiles propios.
 	if captura: _capturar()
 
 # ------------------------------------------------------------------ interfaz
@@ -299,8 +297,9 @@ func _crear_audio() -> void:
 	Sonido.musica("ambiente_origen")      # no se reinicia si ya sonaba en el aviso o la carga
 
 ## Sonido de interfaz. `tono` cambia la altura (1 = normal); `db` lo baja o sube respecto al valor de la receta.
-func _sonido(tono: float, db: float = 0.0) -> void:
-	Sonido.efecto("ui_click", db, tono)
+func _sonido(_tono: float, _db: float = 0.0) -> void:
+	# Silencio temporal: no reemplazar papel/madera por tonos electrónicos genéricos.
+	pass
 
 # ------------------------------------------------------------------ navegación
 func pantalla_actual() -> String: return nav.actual()
