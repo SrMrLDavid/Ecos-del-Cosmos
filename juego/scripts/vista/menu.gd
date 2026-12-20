@@ -114,17 +114,17 @@ func _et_criatura() -> void:
 	criatura.aplicar(g)
 	# El organismo del menú tiene una membrana cálida y mate, como una pieza orgánica modelada a mano.
 	# Este tratamiento solo afecta a la criatura decorativa del menú, no al material global de la biología.
-	criatura.mat_cuerpo.albedo_color = Color(0.72, 0.53, 0.39, 0.72)
-	criatura.mat_cuerpo.roughness = 0.52
-	criatura.mat_cuerpo.metallic_specular = 0.24
-	criatura.mat_cuerpo.rim = 0.34
-	criatura.mat_cuerpo.rim_tint = 0.22
-	criatura.mat_cuerpo.emission = Color(0.16, 0.075, 0.035)
-	criatura.mat_cuerpo.emission_energy_multiplier = 0.08
-	criatura.mat_fino.albedo_color = Color(0.86, 0.67, 0.49, 0.78)
-	criatura.mat_fino.roughness = 0.62
-	criatura.mat_fino.emission = Color(0.22, 0.11, 0.055)
-	criatura.mat_fino.emission_energy_multiplier = 0.08
+	criatura.mat_cuerpo.albedo_color = Color(0.72, 0.53, 0.39, 1.0)
+	criatura.mat_cuerpo.roughness = 0.78
+	criatura.mat_cuerpo.metallic_specular = 0.06
+	criatura.mat_cuerpo.rim = 0.12
+	criatura.mat_cuerpo.rim_tint = 0.18
+	criatura.mat_cuerpo.emission = Color(0.08, 0.035, 0.018)
+	criatura.mat_cuerpo.emission_energy_multiplier = 0.03
+	criatura.mat_fino.albedo_color = Color(0.86, 0.67, 0.49, 0.94)
+	criatura.mat_fino.roughness = 0.82
+	criatura.mat_fino.emission = Color(0.12, 0.055, 0.025)
+	criatura.mat_fino.emission_energy_multiplier = 0.03
 	criatura.scale = Vector3.ONE * 1.5
 
 func _et_nieve() -> void:
