@@ -944,3 +944,14 @@ Se creó [AUDITORIA_GENESIS_E023_MODULOS_Y_DATOS_2026-12-20.md](auditorias/AUDIT
 Sistemas históricos identificados: audio por notas/capas, supervivencia del jugador, cuaderno, derrumbes/granularidad, ecos 3D y especies, construcción fantasma, industria/recetas/tecnologías, HUD, recolección (42 nodos/planeta), refugios (4 niveles), nave, planeta procedural y superficie. Son prototipos históricos, no sistemas que deban reactivarse automáticamente. Energía del jugador no equivale a metabolismo celular; catálogo de especies no equivale a evolución autónoma.
 
 Los JSON declaran límites explícitos: 21 elementos (no 118), perfiles planetarios ilustrativos, recetas industriales como abstracciones, suelos relativos y 8 especies de prueba. El archivo Puerta Umbral y el control de parqueaderos son C.I.S.P.P.H. y deben permanecer separados.
+
+
+### 14.47 Revisión independiente PR #54 y cierre técnico de audio
+
+Se creó [AUDITORIA_PR54_REVISION_INDEPENDIENTE_Y_AUDIO_2026-12-20.md](auditorias/AUDITORIA_PR54_REVISION_INDEPENDIENTE_Y_AUDIO_2026-12-20.md).
+
+- Claude A identificó la condición de tareas asíncronas/WorkerThreadPool y cierre prematuro de audio en la línea PR #53. PR #61 incorpora precarga idempotente, métodos estáticos para tareas, espera en _exit_tree y prueba que llama a Sonido.preparar dos veces.
+- CI #50570018140 pasó en el código HEAD 8ca05be. HEAD actual PR #61 (59a3800) está dos commits adelante, solo con documentación; no hay cambios de código posteriores, aunque no se volvió a ejecutar CI.
+- Claude B dejó observaciones visuales históricas: paneles rectangulares, acentos neón, célula demasiado brillante y posible solapamiento del botón Salir. Contrastar con PR #39 y capturas actuales antes de tratarlas como defectos vigentes.
+- El historial de main registra commits directos 77345ba (añadió informe temporal) y 1f4bba7 (lo revirtió un minuto después), ambos atribuidos a la cuenta del PO. No se puede inferir si fueron manuales o automatizados; el archivo no está en main y no hubo cambios de código. Evaluar protección de rama como decisión, no activarla sin autorización.
+- Cierre técnico del arnés de audio ≠ aprobación auditiva/artística ≠ prueba física en PC/Moto g54.
