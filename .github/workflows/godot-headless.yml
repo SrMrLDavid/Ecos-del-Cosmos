@@ -111,6 +111,20 @@ jobs:
             fi
           done
 
+          # Esta prueba hereda de SceneTree y se ejecuta directamente, no como escena Node.
+          LOG="$RUNNER_TEMP/menu-1280-verbose.log"
+          if timeout 180s "$GODOT" --headless --audio-driver Dummy --verbose --path juego --script res://pruebas/prueba_menu_1280.gd >"$LOG" 2>&1; then
+            STATUS=0
+          else
+            STATUS=$?
+          fi
+          echo "Diagnóstico de prueba_menu_1280.gd (código $STATUS):"
+          grep -E -A 5 -B 1 'ObjectDB instances were leaked|resources still in use|Leaked instance:|Leaked resource:|RID allocations' "$LOG" || true
+          if [ "$STATUS" -ne 0 ] || grep -Eq 'Fallos: [1-9][0-9]*' "$LOG" || ! grep -q 'Fallos: 0' "$LOG"; then
+            cat "$LOG"
+            exit 1
+          fi
+
       - name: Audio assertions (strict shutdown validation)
         id: audio_assertions
         shell: bash

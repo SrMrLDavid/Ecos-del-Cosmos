@@ -31,6 +31,7 @@ func _liberar_audio_de_prueba() -> void:
 	while _hay_reproductores_activos() and espera < 3.0:
 		await create_timer(0.1).timeout
 		espera += 0.1
+	await create_timer(0.45).timeout
 	var nodo = Sonido._nodo
 	if is_instance_valid(nodo):
 		for reproductor in nodo.voces:
@@ -134,12 +135,6 @@ func _ejecutar() -> void:
 			"la membrana decorativa usa una paleta cálida")
 
 	print("Fallos: ", fallos)
-	# El menú inicia música ambiental: detener y soltar el stream para que el test no deje playback activo.
-	Sonido.musica("")
-	var nodo_sonido = Sonido._nodo
-	if is_instance_valid(nodo_sonido) and is_instance_valid(nodo_sonido.mus):
-		nodo_sonido.mus.stop()
-		nodo_sonido.mus.stream = null
 	# Liberación inmediata: evita que la escena y su criatura decorativa sobrevivan al cierre del test.
 	menu.free()
 	menu = null
