@@ -186,9 +186,6 @@ func _crear_laminas() -> void:
 	for l in [lam_a, lam_b]:
 		l.set_anchors_preset(Control.PRESET_FULL_RECT)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		# Las láminas se reordenan durante el fundido; mantenerlas bajo la UI
-		# impide que planetas/anillos se dibujen encima de botones y etiquetas.
-		l.z_index = -1
 		add_child(l)
 
 func _ciclar_laminas(delta: float) -> void:
@@ -204,8 +201,8 @@ func _ciclar_laminas(delta: float) -> void:
 		# lam_a es la lámina que estaba transparente: se prepara ahí la siguiente imagen.
 		_preparar_lamina_entrante(orden[lam_i])
 
-		move_child(lam_a, 0)
-		move_child(lam_b, 1)
+		# Las láminas ya se añadieron antes de los controles UI.
+		# Mantener ese orden: se dibujan delante del fondo y detrás de la interfaz.
 		create_tween().tween_property(lam_a, "modulate:a", 1.0, 1.2)
 		create_tween().tween_property(lam_b, "modulate:a", 0.0, 1.2)
 
