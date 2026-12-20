@@ -90,6 +90,26 @@ jobs:
             echo "::endgroup::"
           done
 
+      - name: Diagnose remaining navigation and display resource references
+        shell: bash
+        run: |
+          set -uo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          for TEST in prueba_navegacion.gd prueba_pantalla.gd; do
+            LOG="$RUNNER_TEMP/${TEST%.gd}-verbose.log"
+            if timeout 180s "$GODOT" --headless --audio-driver Dummy --verbose --path juego --script "res://pruebas/$TEST" >"$LOG" 2>&1; then
+              STATUS=0
+            else
+              STATUS=$?
+            fi
+            echo "Diagnóstico de $TEST (código $STATUS):"
+            grep -E -A 5 -B 1 'ObjectDB instances were leaked|resources still in use|Leaked instance:|Leaked resource:|RID allocations' "$LOG" || true
+            if [ "$STATUS" -ne 0 ] || grep -Eq 'Fallos: [1-9][0-9]*' "$LOG" || ! grep -q 'Fallos: 0' "$LOG"; then
+              cat "$LOG"
+              exit 1
+            fi
+          done
+
       - name: Audio assertions (strict shutdown validation)
         id: audio_assertions
         shell: bash
