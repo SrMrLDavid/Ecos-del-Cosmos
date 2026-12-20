@@ -145,7 +145,7 @@ Estas evidencias respaldan una revisión interna de 010A. No son una build Windo
 
 ## 10. Continuación de 010A.6.2 — evidencia y cambios (2026-12-20)
 
-- PR #62 continúa sobre PR #61 y permanece en borrador. No se ha fusionado nada ni se ha alterado \`main\`.
+- PR #62 continúa sobre PR #61 y permanece en borrador. No se ha fusionado nada ni se ha alterado `main`.
 - CI headless #50574412845 (run 258) terminó en éxito con cero fallos, cierre limpio de audio y sin diagnósticos de ObjectDB/RID al finalizar.
 - CI headless #50574788522 (run 259) también terminó en éxito sobre el cambio del criterio de luminancia.
 - La revisión renderizada #50574788578 (run 20) guardó las 13 marcas de la apertura y permitió inspeccionar las marcas 23/26/28 s. Sus objetos son visibles, pero el fondo oscuro y los cuerpos pequeños no alcanzaban el umbral inicial de píxeles brillantes. El registro confirma fase 3 activa, raíz visible y transición apagada; no era un fundido negro.
@@ -158,12 +158,12 @@ Estas evidencias respaldan una revisión interna de 010A. No son una build Windo
 
 ## 11. Estado de la puerta interna tras 010A.6.2 — 2026-12-20
 
-- Revisión de código: \`a59359ddd41358f6d0f68fb40b074c1164ed2f9e\`.
+- Revisión de código: `a59359ddd41358f6d0f68fb40b074c1164ed2f9e`.
 - CI headless #50575463888 / run 265: success, cero fallos, importación limpia y audio con cierre normal.
 - CI renderizada #50575463857 / run 26: success; menú, opciones, protocélula teclado/táctil, pausa, carga/dioramas, 13 marcas de apertura y cuatro momentos de primera división renderizados.
 - Se inspeccionó el artefacto CI #17344812958; es evidencia temporal y no el paquete fuente de entrega.
-- Existe guía de pruebas en \`docs/GUIA_PRUEBA_PO_010A.md\`.
-- Sigue faltando generar, verificar y entregar el ZIP fuente completo con su manifiesto y hash SHA-256. No hay preset de exportación en \`juego/export_presets.cfg\`, por lo que no se afirma que exista una build Windows/Android.
+- Existe guía de pruebas en `docs/GUIA_PRUEBA_PO_010A.md`.
+- Sigue faltando generar, verificar y entregar el ZIP fuente completo con su manifiesto y hash SHA-256. No hay preset de exportación en `juego/export_presets.cfg`, por lo que no se afirma que exista una build Windows/Android.
 - No se han ejecutado pruebas físicas en Windows, el PC con Radeon antigua ni el Moto G54. La escucha de audio real tampoco se ha hecho.
 - La Puerta A no se declara cerrada hasta completar empaquetado, verificación independiente del ZIP, última revisión estática y documentación de los límites. El PO aún no ha probado ni aceptado esta versión.
 - 010B permanece bloqueada hasta la prueba del PO y su aceptación expresa.
@@ -171,11 +171,11 @@ Estas evidencias respaldan una revisión interna de 010A. No son una build Windo
 
 ## 12. Incidencia de archivo de guía en main y restauración del árbol — 2026-12-20
 
-Se registró una incidencia de herramienta: al crear \`docs/GUIA_PRUEBA_PO_010A.md\` se omitió el parámetro de rama y se usó por defecto \`main\`. El commit \`d64ed2888461ca48440a33f68269a34f80a99e9c\` añadió únicamente ese documento.
+Se registró una incidencia de herramienta: al crear `docs/GUIA_PRUEBA_PO_010A.md` se omitió el parámetro de rama y se usó por defecto `main`. El commit `d64ed2888461ca48440a33f68269a34f80a99e9c` añadió únicamente ese documento.
 
 Se corrigió:
 1. Copia íntegra de la guía a la rama #62.
-2. Eliminación del mismo archivo de \`main\` en \`adb730f0e43a707a2f03fbbbdd351fd02f2f6241\`, sin otros archivos afectados.
-3. La rama #62 contiene la guía en el commit \`1f6d0283019991dcda39054a4c5b45d5f246f99a\`, posteriormente corregida en formato Markdown mediante \`8004e68162ce0e9c00e990e04e0afeae646d81ee\`.
+2. Eliminación del mismo archivo de `main` en `adb730f0e43a707a2f03fbbbdd351fd02f2f6241`, sin otros archivos afectados.
+3. La rama #62 contiene la guía en el commit `1f6d0283019991dcda39054a4c5b45d5f246f99a`, posteriormente corregida en formato Markdown mediante `8004e68162ce0e9c00e990e04e0afeae646d81ee`.
 
-El contenido actual de \`main\` vuelve a no incluir la guía; los dos commits de añadir y retirar permanecen en el historial. No se reescribió el historial ni se alteró código del juego en \`main\`. No se ejecutará ninguna otra escritura en \`main\` durante esta entrega.
+El contenido actual de `main` vuelve a no incluir la guía; los dos commits de añadir y retirar permanecen en el historial. No se reescribió el historial ni se alteró código del juego en `main`. No se ejecutará ninguna otra escritura en `main` durante esta entrega.
