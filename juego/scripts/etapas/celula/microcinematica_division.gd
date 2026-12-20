@@ -7,6 +7,8 @@ var gestor: Microcinematica
 var _manejador_atras_anterior := Callable()
 var _aviso_visible_anterior := true
 var _boton_pausa: CanvasItem
+var _boton_pausa_visible_anterior := true
+var _controles_visibles_anteriores: Array[bool] = []
 var _aviso: CanvasItem
 var _controles: Array[CanvasItem] = []
 var _joy: CanvasItem
@@ -61,8 +63,15 @@ func iniciar_primera_division(
 	_boton_pausa = boton_pausa
 	_aviso = aviso
 	_controles = controles
+	_controles_visibles_anteriores.clear()
+	for control in _controles:
+		_controles_visibles_anteriores.append(is_instance_valid(control) and control.visible)
 	_joy = joy
 	_joy_visible_anterior = joy_activo
+	if is_instance_valid(_joy):
+		_joy_visible_anterior = _joy.visible
+	if is_instance_valid(_boton_pausa):
+		_boton_pausa_visible_anterior = _boton_pausa.visible
 	_manejador_atras_anterior = Entrada.al_atras
 
 	if is_instance_valid(_aviso):
@@ -111,12 +120,14 @@ func _al_finalizar(_id: String, _omitida: bool) -> void:
 	_conectada = false
 
 	if is_instance_valid(_boton_pausa):
-		_boton_pausa.visible = true
+		_boton_pausa.visible = _boton_pausa_visible_anterior
 	if is_instance_valid(_aviso):
 		_aviso.visible = _aviso_visible_anterior
-	for control in _controles:
+	for i in range(_controles.size()):
+		var control: CanvasItem = _controles[i]
 		if is_instance_valid(control):
-			control.visible = true
+			control.visible = _controles_visibles_anteriores[i]
+	_controles_visibles_anteriores.clear()
 	if is_instance_valid(_joy):
 		_joy.visible = _joy_visible_anterior
 
