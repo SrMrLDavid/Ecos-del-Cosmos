@@ -43,8 +43,8 @@ Estos conteos describen árboles de Git consultados, no validan el contenido int
 | `docs/ARQUITECTURA.md` | Organización técnica y reglas de separación simulación/vista/datos | Leído; describe reconstrucción EON/ORIGIN de main |
 | `docs/AUDITORIA.md` | Veredictos de sistemas heredados, pruebas y limitaciones conocidas | Leído; fechado 12-dic-2026 |
 | `docs/DISENO_PROTOCELULA.md` | Experiencia, verbos, necesidades, alimentación, locomoción y diseño de etapa | Leído parcialmente |
-| `docs/PROGRESO.md` | Registro de progreso de la reconstrucción EON, incluye Entrada 012 | Leído parcialmente; no confundir con el progreso raíz |
-| `PROGRESO.md` | Registro de la línea ORIGIN más reciente en main | Leído parcialmente; reconciliar contra PR/commits |
+| `docs/PROGRESO.md` | Continuación de la bitácora EON, Entrada 012 (reconstrucción de cimientos) | Leído; completa la secuencia del progreso raíz |
+| `PROGRESO.md` | Bitácora histórica EON, Entradas 001–011 | Leído íntegramente; no es el progreso ORIGIN actual |
 | `docs/PLAN_MAESTRO.md` | Documento histórico/plan previo; comprobar migración de contenido | Identificado; lectura pendiente |
 | `docs/ESTUDIO_REPOSITORIOS.md` | Evaluación de repositorios externos y reutilización | Identificado; lectura pendiente |
 | `docs/INVENTARIO_RECURSOS.md` | Inventario y veredictos de recursos heredados | Identificado; lectura pendiente |
@@ -172,7 +172,7 @@ Trello muestra trabajo y estado; GitHub conserva el contenido y la trazabilidad 
 
 | ID | Hallazgo | Estado | Acción de auditoría |
 |---|---|---|---|
-| C-001 | `PROGRESO.md` raíz y `docs/PROGRESO.md` registran líneas/generaciones distintas | Confirmado | Mantener ambos; definir su alcance y enlaces cruzados |
+| C-001 | `PROGRESO.md` raíz (EON 001–011) y `docs/PROGRESO.md` (EON 012) se habían interpretado erróneamente como dos líneas distintas | Corregido | Mantener ambos como una secuencia histórica EON, con enlace cruzado; ORIGIN se registra en `REGISTRO_DE_VERSIONES.md`, PR y reportes ORIGIN |
 | C-002 | `docs/IDEAS.md` está en rama histórica, no se confirmó en main | Confirmado | Reconciliar ubicación sin perder historial |
 | C-003 | `PLAN_MAESTRO.md` aparece en main y la hoja de ruta/ORIGIN también | Confirmado | Comparar qué contenido fue migrado y qué falta |
 | C-004 | Múltiples PR 010A.x comparten bases y hay ramas alternativas | Confirmado | Construir grafo padre/hijo y matriz de supersesión |
@@ -387,3 +387,74 @@ El endpoint de PR devuelve 62 PR en total: 61 abiertas y una cerrada/fusionada (
 **PR #63:** abierto/en borrador, base `main`, head `docs/documento-colmena-auditoria-20261220`, commit actual `ee18b97594b29e8313e6a7bceeb48e97a7324e9b`. Contiene el Documento Colmena en `docs/COLMENA.md`; solo documentación, sin cambios en código de juego.
 
 El inventario completo de nombres de ramas y metadatos básicos de las 62 PR se ha generado en [docs/auditorias/INVENTARIO_RAMAS_Y_PR_2026-12-20.md](auditorias/INVENTARIO_RAMAS_Y_PR_2026-12-20.md), en esta misma rama de trabajo. Incluye las 97 ramas, familias, PR, base/head, commits, archivos y fecha de actualización. La revisión individual de diffs, comentarios, aprobaciones, CI y artefactos sigue pendiente en AUD-017.
+
+
+### 14.10 Lectura completa de documentos base: veredictos y contradicciones
+
+Se han leído íntegramente en `main` los siguientes documentos y se contrastaron con los PR recientes:
+
+| Documento | SHA consultado | Veredicto documental |
+|---|---|---|
+| `docs/PLAN_MAESTRO.md` | `9fda2fe8717c57c724a351b43129e0bc6881b9e8` | Explícitamente sustituido por HOJA_DE_RUTA y ORIGIN_001; conservar como historia EON/H1–H10, no usar como plan activo |
+| `docs/ESTUDIO_REPOSITORIOS.md` | `e0e59773bedc16f5c7d40342893cfba7b5df5489` | Estudio de 18 repositorios; licencia y Compatibility; el propio documento dice que aún no se copió código de terceros |
+| `docs/INVENTARIO_RECURSOS.md` | `eeb391514d8d55fa0b1774ecefb7539be2ff7155` | Inventario GENESIS/EON; distingue conservar/adaptar/reescribir/archivar; no equivale a integración actual |
+| `docs/CALIDAD_VISUAL_Y_RENDIMIENTO.md` | `0cc1c81a98fc81abc9206f97caec2dbdc5f4ba5c` | Presupuestos explícitamente provisionales; compatibilidad citada desde Godot 4.5 y pendiente de validar en 4.7.2/Moto g54 |
+| `docs/DISENO_CONTINUIDAD_ESCALAS.md` | `36ef3cd77f2d8a2927d75a9d5eea4b5b86a46a20` | Cadena semilla→galaxia fija→sistema→planeta→sitio→hábitat; contradice parcialmente la aclaración posterior del universo canónico de #42 |
+| `docs/DISENO_PROTOCELULA.md` | `7ad9de9d0f606fe0acdcf54488c84fb901e88c55` | Especificación funcional detallada, incluye muchos sistemas aún no implementados; no usarla como prueba de que existen |
+| `docs/AUDITORIA.md` | `9311fa49eb0ee7b5627f7261263a0174ddc18d49` | Auditoría histórica del 12-dic, anterior a la cadena 010A. No es el estado de pruebas más reciente |
+| `docs/ORIGIN_001.md` | `538a848e30617d98c629f307d192ad1240c6ae7b` | Contrato vigente de ORIGIN 001 y sus 13 entradas/criterios; debe contrastarse con los PR de subentregas |
+| `docs/ARQUITECTURA.md` | `b28e99e54c200e423b2a3bf55a73f850b9dde715` | Arquitectura de reconstrucción EON Entrada 012; no confundir con todos los cambios ORIGIN posteriores |
+
+#### Corrección C-001: secuencia EON de progreso
+
+La lectura íntegra de ambos archivos y de `REGISTRO_DE_VERSIONES.md` permite corregir el error inicial:
+- `PROGRESO.md` raíz contiene las Entradas EON 001–011.
+- `docs/PROGRESO.md` continúa con EON Entrada 012 (reconstrucción de cimientos).
+- `REGISTRO_DE_VERSIONES.md` identifica EON 001–012 como generación cerrada y ORIGIN como generación actual.
+Por tanto, no son dos líneas de progreso paralelas ni una prueba de dos ramas de desarrollo. Son partes consecutivas del historial EON. No reescribirlas ni renumerarlas.
+
+#### C-009: continuidad de escalas vs universo canónico compartido
+
+- El diseño de continuidad en main afirma que la galaxia es fija y la semilla de partida genera/selecciona sistemas y planetas.
+- La aclaración del PO registrada en PR #42 dice que existe un único universo compartido con múltiples galaxias, sistemas y planetas estables; cada partida elige una ubicación dentro de ese universo.
+- La interpretación antigua debe actualizarse, pero el PR #42 sigue abierto/en borrador. La decisión del PO es la autoridad; el PR es el vehículo documental pendiente de integración. No alterar main sin autorización.
+- Hay que definir cómo se selecciona un punto de inicio sin regenerar el universo, cómo se mantiene historia geológica/prebiótica fija por planeta y cómo se reserva un planeta virgen para evitar dos orígenes incompatibles.
+
+#### C-010: estado de recursos externos
+
+- `ESTUDIO_REPOSITORIOS.md` usa términos como «base para el planeta con LOD» y «partimos de Hoimar + GODS»; `ARQUITECTURA.md` aclara que en EON 012 solo se adoptó la jerarquía de escalas de GODS como diseño y no se copió código.
+- `INVENTARIO_RECURSOS.md` dice que ningún código de terceros fue copiado.
+- Interpretación segura: esos repositorios son referencias/candidatos; no afirmar que Hoimar/GODS ya están incorporados ni que el código esté aprobado. Antes de cualquier reutilización se exige licencia, revisión de dependencias, portabilidad, coste móvil y atribución.
+
+#### C-011: presupuestos y renderer
+
+- Los límites de 150.000 triángulos visibles en teléfono, 400.000 en PC, draw calls, luces y partículas son objetivos provisionales, no mediciones actuales.
+- La tabla de Compatibility cita documentación Godot 4.5; el proyecto usa Godot 4.7.2. Deben revalidarse funciones, diferencias de versión y GPU objetivo antes de convertirlos en contrato técnico definitivo.
+- El requisito de prueba en Moto g54 sigue vigente; las CI Linux y capturas renderizadas no lo sustituyen.
+
+#### C-012: especificación de protocélula vs estado real
+
+- `DISENO_PROTOCELULA.md` describe energía metabólica, cuatro fuentes/modos de nutrición, cinco mecanismos de locomoción, estreses separados, hijas con comportamiento, herencia, selección, lisis/linaje, cinco hábitats con mecánicas propias y sintonía del Eco.
+- El documento distingue explícitamente lo que existe y lo que falta, pero sus tablas detalladas pueden confundirse con funciones implementadas si se extraen sin contexto.
+- PR #44 añade una auditoría estática más reciente que detecta brechas entre diseño y código (reserva energética, flagelo/cilios, fototrofia real, autonomía/variación de hijas, muerte/linaje y estrés). Mantener ambas fuentes enlazadas: diseño deseado + auditoría del estado observado.
+
+#### C-013: dirección artística y narrativa
+
+- PR #38 contiene `DIRECCION_ARTISTICA_Y_EXPERIENCIA.md`, cuya dirección artesanal/stop-motion está marcada como aprobada por el PO como norte creativo; la implementación y la historia definitiva siguen pendientes.
+- La misma dirección indica que el guion actual y «Escucha» no son canon; presentar varias propuestas narrativas sustancialmente distintas y esperar elección expresa del PO antes de fijar historia/cinemáticas finales.
+- La dirección sonora general está en desarrollo; el criterio negativo del PO contra pitidos/blips genéricos repetitivos sí está aprobado. La calidad auditiva no queda certificada por CI.
+
+#### C-014: plan maestro y ruta vigente
+
+`PLAN_MAESTRO.md` queda como antecedente EON y está rotulado como sustituido. La autoridad de alcance actual está en `ORIGIN_001.md`, `HOJA_DE_RUTA.md` y `REGISTRO_DE_VERSIONES.md`. Si se recupera una idea histórica del plan maestro, se crea una referencia nueva con procedencia; no se reactiva el documento entero.
+
+### 14.11 Nuevas tareas documentales
+
+| ID | Tarea | Estado |
+|---|---|---|
+| AUD-018 | Reconciliar y actualizar el mapa del progreso EON/ORIGIN, sin reescribir el histórico EON | Pendiente |
+| AUD-019 | Actualizar especificación de continuidad para universo canónico compartido y reserva de planetas vírgenes | Pendiente |
+| AUD-020 | Verificar documentación técnica de Compatibility en Godot 4.7.2 y separar presupuestos provisionales de mediciones | Pendiente |
+| AUD-021 | Crear matriz de brechas de la protocélula: diseño esperado vs código/PR/prueba real | Pendiente |
+| AUD-022 | Reconciliar referencias externas y candidatos de integración con licencias/dependencias actuales | Pendiente |
+| AUD-023 | Clasificar la narrativa actual como histórica/provisional y registrar la puerta de aprobación del PO | Pendiente |
