@@ -798,3 +798,15 @@ PR #32 es documental; no implementa código. Las instrucciones históricas de tu
 ### 14.34 Estado verificable de PR #31
 
 El HEAD actual de PR #31 es `568b9a265df0f1b3872f95f217d1db024fa69956`, base `claude/origin001-e007`, abierto/en borrador y mergeable/clean. No tiene check-runs publicados en ese HEAD. Los resultados de pruebas descritos en el comentario de Claude son pruebas headless/manuales reportadas por el autor en PC de software, no CI verificable para ese HEAD. Moto G54 y revisión visual del PO siguen pendientes. Añadido al informe de decisiones PR #32.
+
+
+### 14.35 Reconciliación de especificaciones PR #42–#45
+
+Se creó [RECONCILIACION_PR42_45_2026-12-20.md](auditorias/RECONCILIACION_PR42_45_2026-12-20.md).
+
+- #42 documenta el universo canónico único y compartido, IDs estables, semilla maestra separada de selección de inicio, StartContext, base determinista y estado mutable.
+- #43 establece planeta completamente virgen para un origen nuevo; planeta con biosfera activa o extinta conserva historia. Excepción futura: incorporarse como descendiente real de una criatura amiga. Catástrofes no son limpieza de memoria; LOD/descarga/agregación son sistemas técnicos separados.
+- #44 establece evolución ramificada por variación heredable y éxito reproductivo, etapas de juego distintas de filogenia y un bucle de descubrimiento de 3–5 minutos.
+- #45 cambia solo las etiquetas de dieta para separar ingestión/percepción; no implementa fototrofia. Prueba escrita de cinco casos, no ejecutada; HEAD sin checks.
+
+Los cuatro PR están abiertos/en borrador, no integrados. #42–#44 parten de main; #45 parte de la rama experimental #31. No fusionar automáticamente ni confundir especificación con implementación.
