@@ -23,6 +23,7 @@ var l_cat: Label
 var l_texto: Label
 var barra: ProgressBar
 var l_toca: Label
+var panel_toca: PanelContainer
 var l_pct: Label
 var l_semilla: Label
 var panel_consejo: PanelContainer
@@ -75,14 +76,20 @@ func _crear_ui() -> void:
 	add_child(l_semilla)
 	TemaHud.encajar_siempre(l_semilla, get_viewport(), 12.0)
 
-	l_toca = TemaHud.etiqueta("PULSA O TOCA PARA CONTINUAR", 22, Color(0.95, 0.87, 0.70))
+	l_toca = TemaHud.etiqueta("PULSA O TOCA PARA CONTINUAR", 18, TemaArtesanal.TINTA)
 	l_toca.add_theme_font_override("font", TemaHud.fuente())
 	l_toca.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l_toca.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	l_toca.offset_left = -320; l_toca.offset_right = 320; l_toca.offset_top = -210; l_toca.offset_bottom = -164
-	l_toca.visible = false
-	add_child(l_toca)
-	TemaHud.encajar_siempre(l_toca, get_viewport(), 12.0)
+	l_toca.custom_minimum_size = Vector2(420, 30)
+	l_toca.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel_toca = TemaHud.tarjeta_de_contenido(l_toca, "papel", 10, 0.98)
+	panel_toca.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	panel_toca.offset_left = -290; panel_toca.offset_right = 290
+	panel_toca.offset_top = -214; panel_toca.offset_bottom = -158
+	panel_toca.visible = false
+	panel_toca.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l_toca.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(panel_toca)
+	TemaHud.encajar_siempre(panel_toca, get_viewport(), 12.0)
 
 	var consejo := VBoxContainer.new()
 	consejo.add_theme_constant_override("separation", 5)
@@ -238,9 +245,9 @@ func _process(delta: float) -> void:
 	if real >= 1.0 and t >= minimo and not listo:
 		listo = true; progreso = 1.0; barra.value = 100.0; l_pct.text = "100 %"
 		l_titulo.text = "Listo"
-		if tipo == "partida": l_toca.visible = true
+		if tipo == "partida": panel_toca.visible = true
 		else: _entrar()
-	if listo and l_toca.visible: l_toca.modulate.a = 0.55 + 0.45 * sin(t * 4.0)
+	if listo and panel_toca.visible: panel_toca.modulate.a = 0.82 + 0.18 * sin(t * 4.0)
 	queue_redraw()
 
 func _es_entrada_para_continuar(ev: InputEvent) -> bool:
@@ -262,6 +269,7 @@ func _mostrar_fallo_carga() -> void:
 		return
 	fallo = true
 	listo = true
+	panel_toca.visible = false
 	l_titulo.text = "No se pudo cargar"
 	l_cat.text = "CARGA INTERRUMPIDA"
 	if tipo == "partida":

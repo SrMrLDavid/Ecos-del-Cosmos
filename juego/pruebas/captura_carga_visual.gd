@@ -47,18 +47,19 @@ func _ejecutar() -> void:
 	root.add_child(carga)
 	await create_timer(1.1).timeout
 	var correcto := _guardar("carga_progreso_1280x720.png")
-	var aviso := carga.get("l_toca") as Label
+	var aviso := carga.get("panel_toca") as PanelContainer
+	var texto_aviso := carga.get("l_toca") as Label
 	var tarjeta := carga.get("panel_consejo") as Control
-	if aviso == null or tarjeta == null:
-		push_error("Falta el aviso de continuación o la tarjeta de consejos.")
+	if aviso == null or texto_aviso == null or tarjeta == null:
+		push_error("Falta la etiqueta de continuación o la tarjeta de consejos.")
 		correcto = false
 	else:
-		var color_aviso := aviso.get_theme_color("font_color")
-		if color_aviso.r < 0.80 or color_aviso.g < 0.70 or aviso.offset_bottom >= tarjeta.offset_top:
-			push_error("El aviso de continuación necesita más contraste o espacio frente a la tarjeta.")
+		var superficie_aviso := aviso.get_theme_stylebox("panel") as StyleBoxTexture
+		if superficie_aviso == null or aviso.offset_bottom >= tarjeta.offset_top or aviso.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+			push_error("El aviso necesita superficie propia, espacio y paso de entrada al juego.")
 			correcto = false
 		else:
-			print("AVISO_CARGA_OK contraste y separación confirmados")
+			print("AVISO_CARGA_OK placa de papel, separación y entrada no bloqueada")
 
 	for i in 120:
 		if bool(carga.get("listo")):
