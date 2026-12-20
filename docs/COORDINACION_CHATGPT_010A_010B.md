@@ -231,3 +231,18 @@ No hay merge pendiente autorizado. Todos los PR de la cadena actual siguen como 
 ## Incidencia de documentación en main — 2026-12-20
 
 La creación inicial de `docs/GUIA_PRUEBA_PO_010A.md` omitió el parámetro de rama y GitHub usó `main` por defecto. Se detectó por la ausencia de la guía en el workflow de empaquetado. El archivo se copió a la rama PR #62 y se retiró de `main` en `adb730f0e43a707a2f03fbbbdd351fd02f2f6241`. La eliminación afectó solo ese documento; los commits de añadir/eliminar permanecen en el historial, sin reescritura. El contenido de la guía en PR #62 se corrigió después para eliminar 12 escapes Markdown indebidos en `8004e68162ce0e9c00e990e04e0afeae646d81ee`. El árbol actual de `main` no contiene el documento ni recibió código del juego en esta incidencia.
+
+
+## Replanificación por observaciones del PO — 2026-12-20
+
+Informe detallado: `docs/reportes/2026-12-20_observaciones_PO_evolucion_colision_orbitas_y_planificacion.md`.
+
+El PO confirma que el modo Evolución sigue prácticamente como lo dejó Claude, que las hijas de «Dividir» se mantienen pegadas al jugador sin autonomía/contribución, y que aún no hay editor de criaturas integrado como herramienta jugable. También observa que los impactos de la apertura no muestran la acreción/transformación planetaria y que los planetas del sistema joven no comunican órbitas independientes.
+
+Decisiones:
+- No se inventa una Entrada oficial 010C: 010 = Mundo celular; 011 = Célula y etapa. 010A/010B son subentregas internas.
+- 010A sigue siendo la prioridad y no está aceptada. Su cierre debe incluir corrección y revisión visual del sistema orbital y la transformación por impactos de la cinemática, además de continuidad, identidad sonora, paquete y guía.
+- 010B sigue bloqueada hasta la aceptación explícita de 010A. Su alcance biológico/editor se amplía en criterios verificables: linaje con hijas autónomas y útiles, herencia/variación, consecuencias funcionales de rasgos, editor integrado con previsualización y evolución que conecte genotipo, fenotipo, comportamiento y supervivencia.
+- La simulación planetaria persistente y los contratos de sistema orbital/lore deben quedar documentados antes del relevo a Entrada 011, evitando que Claude tenga que rehacerlos.
+- Claude sigue pausado; no se modifica main ni se fusiona ningún PR.
+- CI #50642955775 (headless), #50642955679 (renderizado) y #50642976664 (paquete fuente) terminaron en success en la rama #62. Esto valida el código/paquete de esa revisión, no resuelve las nuevas observaciones ni sustituye las pruebas del PO.
