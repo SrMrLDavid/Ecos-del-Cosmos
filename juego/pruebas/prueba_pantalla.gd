@@ -12,6 +12,32 @@ func _dentro(c: Control, vista: Vector2) -> bool:
 	var r := c.get_global_rect()
 	return r.position.x >= -0.5 and r.position.y >= -0.5 and r.end.x <= vista.x + 0.5 and r.end.y <= vista.y + 0.5
 
+
+func _liberar_audio_de_prueba() -> void:
+	var nodo = Sonido._nodo
+	if is_instance_valid(nodo):
+		for reproductor in nodo.voces:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		for reproductor in nodo.amb:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		if is_instance_valid(nodo.mus):
+			nodo.mus.stop()
+			nodo.mus.stream = null
+		if nodo.is_inside_tree():
+			nodo.queue_free()
+			await get_tree().process_frame
+			await get_tree().process_frame
+		else:
+			nodo.free()
+	Sonido._nodo = null
+	Sonido._cache_efectos.clear()
+	Sonido._cache_amb.clear()
+	Sonido._ultimo_ms.clear()
+
 func _ready() -> void:
 	var carpeta0 := Partidas.carpeta
 	Partidas.carpeta = TMP; Partidas.preparado = false; Partidas.activa = 1; Partidas.preparar()
@@ -32,6 +58,7 @@ func _ready() -> void:
 	DirAccess.remove_absolute(TMP)
 	TemaHud.dpi_prueba = 0.0; TemaHud.pantalla_prueba = Vector2.ZERO
 	Partidas.carpeta = carpeta0; Partidas.preparado = false
+	await _liberar_audio_de_prueba()
 	print("Fallos: ", fallos)
 	get_tree().quit(1 if fallos > 0 else 0)
 

@@ -24,6 +24,32 @@ func _limpiar() -> void:
 func _vaciar() -> void:
 	for n in 3: Partidas.borrar(n + 1)
 
+
+func _liberar_audio_de_prueba() -> void:
+	var nodo = Sonido._nodo
+	if is_instance_valid(nodo):
+		for reproductor in nodo.voces:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		for reproductor in nodo.amb:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		if is_instance_valid(nodo.mus):
+			nodo.mus.stop()
+			nodo.mus.stream = null
+		if nodo.is_inside_tree():
+			nodo.queue_free()
+			await get_tree().process_frame
+			await get_tree().process_frame
+		else:
+			nodo.free()
+	Sonido._nodo = null
+	Sonido._cache_efectos.clear()
+	Sonido._cache_amb.clear()
+	Sonido._ultimo_ms.clear()
+
 func _ready() -> void:
 	var carpeta0 := Partidas.carpeta
 	_limpiar(); Partidas.carpeta = TMP; Partidas.preparado = false; Partidas.activa = 1; Partidas.preparar()
@@ -31,6 +57,7 @@ func _ready() -> void:
 	_partida_nueva_en()
 	await _menu()
 	await _pausa()
+	await _liberar_audio_de_prueba()
 	Partidas.carpeta = carpeta0; Partidas.preparado = false; _limpiar()
 	print("Fallos: ", fallos)
 	get_tree().quit(1 if fallos > 0 else 0)

@@ -9,6 +9,32 @@ func comprobar(condicion: bool, mensaje: String) -> void:
 	if not condicion:
 		fallos += 1
 
+func _liberar_audio_de_prueba() -> void:
+	var nodo = Sonido._nodo
+	if is_instance_valid(nodo):
+		for reproductor in nodo.voces:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		for reproductor in nodo.amb:
+			if is_instance_valid(reproductor):
+				reproductor.stop()
+				reproductor.stream = null
+		if is_instance_valid(nodo.mus):
+			nodo.mus.stop()
+			nodo.mus.stream = null
+		if nodo.is_inside_tree():
+			nodo.queue_free()
+			await process_frame
+			await process_frame
+		else:
+			nodo.free()
+	Sonido._nodo = null
+	Sonido._cache_efectos.clear()
+	Sonido._cache_amb.clear()
+	Sonido._ultimo_ms.clear()
+
+
 func _initialize() -> void:
 	call_deferred("_ejecutar")
 
@@ -103,4 +129,5 @@ func _ejecutar() -> void:
 	material = null
 	criatura = null
 	await process_frame
+	await _liberar_audio_de_prueba()
 	quit(1 if fallos > 0 else 0)
