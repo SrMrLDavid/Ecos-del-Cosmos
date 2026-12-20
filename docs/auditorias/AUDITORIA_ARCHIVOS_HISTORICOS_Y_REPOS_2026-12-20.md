@@ -92,3 +92,16 @@ Comparación de árboles por ruta y SHA:
 Los diez CSV tienen estas columnas: `ruta, extension, tamano_blob_git_bytes, git_blob_sha, regla_lfs_por_extension`. No incluyen SHA-256 del contenido original. Para LFS, `tamano_blob_git_bytes` y `git_blob_sha` describen el puntero/blob Git, no el recurso binario real. El índice indica que el manifiesto fuente separado de P1/P2 debe preservarse, pero no aparece dentro del árbol de esta rama.
 
 **Conclusión:** el inventario de rutas remotas está completo para el commit consultado; no constituye un manifiesto criptográfico de cada archivo LFS ni prueba la integridad individual de todos los objetos. AUD-032 debe recuperar o reconstruir los manifiestos SHA-256 originales desde los ZIP/entorno del PO si siguen disponibles.
+
+
+## Addendum — rama privada con archivo de audio Spore
+
+Se inspeccionó la rama `carga/referencias-spore-p1-p2` del repositorio privado:
+- Árbol de la carpeta `Spore (Game & Graphics)`: SHA idéntico a main (`eadca021a78940b852ce83cca74d03bcb2a82c76`), 49.994 archivos.
+- Carpeta adicional `Spore Audio`: SHA `50cc00dba111d97ffc0f0badb444edbc00d181ea`, 29.771 archivos y 4 directorios, árbol recursivo no truncado al consultarlo por separado.
+- Extensiones de audio/definición: 20.411 `.snr`, 8.848 `.prop_t`, 289 `.pd`, 79 `.pdr`, 65 `.instrument`, 41 `.sns`, 10 `.eapdpixie`, 8 `.mp3`, 7 `.voice`, 6 `.snd`, 3 `.mrk`, 1 `.wav`, entre otras.
+- Un ejemplo legible `0x061AD433/BARD_afraid_v2.prop.prop_t` contiene una curva `lipSyncAmplitudes` con valores temporales; un ejemplo `.snr` es binario y no se puede leer como texto UTF-8. No se reprodujeron sonidos ni se decodificaron bancos completos.
+
+**Aplicación de estudio:** las definiciones de audio pueden aportar información sobre perfiles, lip-sync, categorías, eventos y vinculación entre metadatos y sonidos. No autorizan a copiar o extraer muestras, voces, música, bancos, archivos SNR ni metadatos protegidos para la build. La rama es un archivo privado de referencia; la identidad sonora final debe ser original, con licencias verificadas y escucha/aprobación del PO.
+
+La auditoría de 29.771 archivos es estructural. No se ha inspeccionado cada audio ni se ha determinado la licencia individual de los recursos.
