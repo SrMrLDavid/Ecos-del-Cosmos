@@ -273,3 +273,38 @@ El árbol declara tamaños agregados de aproximadamente 1,97 GB para `.snr` y 14
 
 ---
 **Nota de trazabilidad:** esta inspección genera propuestas y conocimiento de referencia. No constituye autorización de uso de recursos propietarios ni aprobación de compra/instalación de herramientas, ni da por integradas o probadas las propuestas en el juego.
+
+
+## 11. Auditoría de los sonidos sintéticos actuales del menú de Ecos del Cosmos
+
+**Fecha:** 2026-12-19  
+**Fuente:** `juego/datos/sonidos.json` y `juego/scripts/vista/menu.gd` en la rama `chatgpt/ORIGIN001-010A-artesanal-v2`.  
+**Estado:** audición no realizada; parámetros de receta inspeccionados. Dos efectos retirados temporalmente del menú mientras se diseña una alternativa táctil/original.
+
+### 11.1 Efectos que se encontraron
+
+El menú reproducía `ui_click` al navegar/pulsar controles y conectaba la respuesta al pasar el ratón por encima. Su receta es sintética:
+- onda triangular;
+- frecuencia inicial de 900 Hz que desciende a 640 Hz;
+- duración de 0,1 s;
+- pico de -9 dB, RMS declarado de -31 dB.
+
+Además, cada 14–22 segundos el menú llamaba a `Sonido.efecto("pulso", -9.0)`. Esta receta se compone de tres capas seno alrededor de 196 Hz, con frecuencia final de 180 Hz y retardos de 0,28 y 0,56 s; dura 1,5 s y tiene RMS declarado de -26 dB.
+
+No se afirma que se haya escuchado o analizado psicoacústicamente el audio exportado; esta descripción procede de los parámetros de receta. Los datos sí confirman que el menú tenía dos sonidos tonales sintéticos programados, incluido un evento ambiental periódico aunque el jugador no interactuara.
+
+### 11.2 Cambio temporal aplicado
+
+En la rama de PR #39:
+- se eliminó el disparo automático periódico de `pulso`;
+- `_sonido()` se dejó silencioso temporalmente, de modo que el menú ya no dispara `ui_click` al interactuar;
+- las recetas `pulso` y `ui_click` permanecen intactas en `sonidos.json`, ya que otros sistemas podrían usarlas y todavía deben auditarse;
+- `ambiente_origen.ogg` y la música de menú permanecen sin cambios y no se declaran aprobadas ni rechazadas por esta revisión.
+
+La prueba de menú ahora comprueba que `menu.gd` no vuelva a llamar directamente a `Sonido.efecto("pulso")` ni a `Sonido.efecto("ui_click")`.
+
+### 11.3 Dirección sonora futura
+
+No introducir otro tono sintético como sustituto. Para la interfaz artesanal, investigar sonidos discretos de papel, madera, cartón y contacto físico —con origen y licencia verificados— y evaluar si realmente mejoran la respuesta. El silencio es preferible a un sonido genérico molesto.
+
+Este cambio no significa que el resto de los efectos del juego estén auditados. La revisión debe continuar por categoría: interfaz, biología, locomoción/contacto, herramientas, ambiente, música y cinemáticas.
