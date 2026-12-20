@@ -118,5 +118,16 @@ Solo al terminar y documentar las entregas acordadas:
 - Seguimiento activo: PR #59, rama `chatgpt/ORIGIN001-010A5.2-reconciliada-20261220`, basada en PR #58 SHA `00df0ef2332674870f4cb5ca8d1f10c71aa82e48`.
 - Se trasladan gestor `Microcinematica`, componente `MicrocinematicaDivision`, integración de primera división en `escena_celula.gd`, eventos, pausa, prueba específica y workflow con timeout.
 - Se conserva el traspaso de cámara/semilla de #58; no se reemplaza por la versión anterior de 010A.4.
-- CI histórica #50410166470 no valida esta rama reconciliada; CI propio pendiente.
+- CI propia #50564169349 terminó en success sobre el head de #59. Las pruebas `prueba_cinematica_fases.gd`, `prueba_traspaso_cinematica.gd` y `prueba_microcinematica.gd` reportaron `RESULTADO fallos=0`; la batería funcional/UI también terminó sin aserciones fallidas. El paso de audio informa `Fallos: 0`, pero el proceso termina con código 134; persisten avisos de ObjectDB/RID en pruebas antiguas.
 - No se conectan disparadores ficticios ni se canoniza el guion.
+
+
+## Reconciliación de 010A.6 sobre la cadena #55 → #57 → #58 → #59 — 2026-12-20
+
+- PR #51 queda como implementación histórica sobre PR #50 (base antigua).
+- PR #60 es el seguimiento reconciliado: rama `chatgpt/ORIGIN001-010A6-reconciliada-20261220`, hija de PR #59 con base SHA `d1f0be8e0f97321a07b897759f5f0e99d810d3ec`.
+- Se trasladan el detector global de dispositivo, prompts de menú/pausa/protocélula, stick derecho, filtrado de entradas emuladas, shader de transición de 1/3/4 muestras y curva de cámara gradual.
+- La escena de protocélula mantiene la transferencia de cámara/semilla de #58 y la microcinemática de #59; la tarjeta de ayuda se esconde completa durante la microcinemática.
+- Se incorporan pruebas de detección de entrada (34 aserciones) y transición visual/cinemática. La batería de #60 debe ejecutarse sobre esta base nueva; las CI históricas de #51 no sustituyen la nueva ejecución.
+- Pendiente: CI propia, capturas renderizadas de los flujos integrados, pruebas con mando real, PC Windows, PC antiguo y Moto G54.
+- El sistema de entrada adapta la presentación, no altera la simulación ni reinicia la escena al cambiar de dispositivo.
