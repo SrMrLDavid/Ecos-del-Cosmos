@@ -109,3 +109,10 @@ Los tests headless no sustituyen:
 ## 5. Límites
 
 Esta revisión fue estática. No se ejecutó ningún test, no se abrió el proyecto en Godot y no se inspeccionaron capturas de CI en esta pasada. La presencia de un script de prueba no demuestra que haya pasado en la compilación actual. Los hallazgos deben cruzarse con los PR y los artefactos de CI correspondientes.
+
+
+### Addendum — arnés de captura y escenas de prueba
+
+Se completó la lectura de `juego/pruebas/captura_pausa.gd`, `escenas_captura_pausa.tscn` y `escenas_prueba_pausa.tscn`. Son arneses headless/visuales que instancian `origen.tscn`, esperan tiempos fijos, alternan pausa y guardan capturas en `/tmp/claude-0/`. No representan una ruta de juego ni un test de aceptación por sí mismos. La ruta temporal es específica del entorno CI.
+
+Con esto se completa la lectura estática de los 42 scripts GDScript y 11 escenas TSCN bajo `juego/`; los archivos `.uid` se inventariaron como identificadores de recursos de Godot y no como lógica ejecutable.
