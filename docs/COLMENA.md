@@ -775,3 +775,21 @@ Comparación de ramas del repositorio privado Spore:
 Los CSV remotos incluyen ruta, extensión, tamaño de blob Git, SHA de blob Git y regla LFS; **no contienen SHA-256 del contenido original**. Para objetos LFS, el tamaño/SHA visible del blob Git corresponde al puntero, no al recurso binario. El índice dice que deben preservarse manifiestos fuente P1/P2, pero no están presentes en el árbol estudiado.
 
 El inventario de rutas está completo para el commit consultado; la integridad individual de todos los binarios LFS y el SHA-256 de cada archivo siguen sin verificar. AUD-032 permanece pendiente.
+
+
+### 14.33 Decisiones del PO de 15–17 dic y propuestas PR #32
+
+Se creó [AUDITORIA_DECISIONES_PO_Y_PR32_2026-12-20.md](auditorias/AUDITORIA_DECISIONES_PO_Y_PR32_2026-12-20.md), que reconcilia el registro `DECISIONES_DEL_PO.md`, R0–R6 v2, la revisión del microbio, dirección sonora y dirección artística.
+
+Puntos que deben gobernar las fichas de E010/E011:
+- Protocélula estilizada, sin afirmar cómo fue la primera vida; membrana, intercambio, energía, percepción, crecimiento/división y variación heredable simplificada desde el inicio; órganos/estrategias complejas evolucionan después.
+- Editor de libertad guiada: variación automática, elección orientada por linaje/hábitat, costes/ventajas/desventajas/requisitos; se desbloquea tras primera división exitosa y no obliga a editar cada generación.
+- Individuo muere definitivamente; continuidad con descendiente viable. R0–R6 v2 separa herencia/genoma del recurso de juego, dormancia real de rescate ficticio [F] y extinción de memoria de descubrimientos. Porcentajes, rescate y nuevo linaje en mismo planeta siguen pendientes.
+- Gotas atmosféricas son hábitat raro; distinguir fenómeno físico, hipótesis prebiótica y extrapolación de vida.
+- Percibir luz ≠ obtener energía de luz.
+- Los nueve audios de `Sonidos.zip` no son del PO y están expresamente excluidos de copia, edición, sampling, integración y subida a GitHub.
+- Dirección sonora original y Cosmic Handcrafted Stop-Motion son propuestas en exploración, no identidades finales aprobadas.
+
+PR #31 contiene microbio sensorial experimental abierto/no integrado. Claude reportó paso fijo 1/30 s, detección de frente barrido y pruebas headless en PC software; la corriente local se corrigió en documentación a agitación aleatoria. Moto G54, PC real y legibilidad en movimiento siguen sin validar. La mecanosensibilidad es [R]; la localización de fuente/huida direccional sigue [X].
+
+PR #32 es documental; no implementa código. Las instrucciones históricas de turnos de código se reconcilian con la autorización posterior de 010A, pero esta auditoría no modifica juego.
