@@ -11,6 +11,7 @@ func _initialize() -> void:
 func _ejecutar() -> void:
 	DisplayServer.window_set_size(Vector2i(1280, 720))
 	root.size = Vector2i(1280, 720)
+	await _esperar(8)
 	salida = _ruta_salida()
 	var error_dir := DirAccess.make_dir_recursive_absolute(salida)
 	if error_dir != OK and error_dir != ERR_ALREADY_EXISTS:
@@ -185,6 +186,15 @@ func _guardar(nombre: String) -> void:
 	var imagen := root.get_texture().get_image()
 	if imagen == null or imagen.is_empty() or imagen.get_width() != 1280 or imagen.get_height() != 720:
 		push_error("Captura vacía o de tamaño incorrecto: %s" % nombre)
+		fallos += 1
+		return
+	var puntos_visibles := 0
+	for y in range(20, imagen.get_height(), 48):
+		for x in range(20, imagen.get_width(), 48):
+			if imagen.get_pixel(x, y).get_luminance() > 0.025:
+				puntos_visibles += 1
+	if puntos_visibles < 20:
+		push_error("La captura de microcinemática parece negra: %s." % nombre)
 		fallos += 1
 		return
 	var ruta := salida.path_join(nombre + ".png")
