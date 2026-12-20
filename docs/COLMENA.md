@@ -665,3 +665,16 @@ Hallazgos destacados:
 - La cinemática de inicio conserva frases y una historia fija; PR #38 indica que la narrativa actual no es canon final.
 
 Estas observaciones son estáticas. No se ejecutó Godot ni se reprodujo audio.
+
+
+### 14.24 Nueva idea del PO: I-029 — Ventana viva al universo
+
+Se registró [I-029 — Ventana viva al universo: menú, carga y transiciones a escala procedural](ideas/I-029_VENTANA_VIVA_UNIVERSO_MENU_CARGA.md). La propuesta transforma el menú en una cámara observadora que viaja por escalas cósmicas, estelares, planetarias, ecológicas y microscópicas; descubre fenómenos temporales y escenas tranquilas, luego continúa el viaje o vuelve a alejarse.
+
+La propuesta también explora pantallas de carga con microescenas relacionadas con el destino y deja para una fase posterior el rediseño completo de la cinemática de inicio, que no es canon definitivo.
+
+**Diferenciación:** tomar solo la inspiración general de contemplar un universo vivo; crear lenguaje visual, dirección de cámara, reglas de eventos, secuencias, audio, interfaz y recursos originales. No copiar composición, assets ni identidad de Spore.
+
+**Reglas:** proceduralidad contextual y ponderada, variedad sin repetición evidente, plausibilidad física, equilibrio entre calma y sucesos extraordinarios, LOD/fallback y presupuestos compatibles con PC modesto y Moto g54. Decidir si cada evento es una viñeta decorativa o un acontecimiento persistente del universo; no fingir consecuencias en la partida si es solo ambientación.
+
+**Estado:** idea registrada por solicitud del PO el 20-dic-2026. Pendiente de investigación, prototipo visual y decisión. No implementar aún ni modificar el menú actual.
