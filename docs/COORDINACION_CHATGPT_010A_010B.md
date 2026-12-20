@@ -179,3 +179,25 @@ La revisión confirma:
 La captura se hizo en CI con Xvfb/Mesa llvmpipe a 1280×720. No certifica el PC antiguo, Windows, Moto G54, mando físico, táctil real ni rendimiento en esos equipos. El audio no se ha escuchado ni calibrado en hardware objetivo; la espacialización de balizas sigue siendo aproximada. 010A no está aceptada ni lista todavía para ZIP de entrega al PO.
 
 No se fusionó ninguna PR y no se modificó main. 010B continúa bloqueada hasta que se cumpla el proceso de aceptación del PO.
+
+
+## 10. Verificación de la cadena canónica de integración — 2026-12-20
+
+Se comprobaron los SHA base/head de los PR abiertos. La cadena reconciliada es continua y cada descendiente toma exactamente el head de su predecesor como base:
+
+| Paso | PR | Head que pasa al siguiente |
+|---|---:|---|
+| 010A.1, identidad visual artesanal | #39 | `1bf2c3658a37fbb6848fca16b53ed126a6f3b220` |
+| 010A.2, componentes UI | #46 | `b7025bd722c48f5b4095970aa9867cb012cc24ad` |
+| 010A.3, flujos de menú y partidas reconciliados | #55 | `05a7b42b07890fa140d4203a6725a57b4b854ea3` |
+| 010A.4, láminas/carga reconciliadas | #57 | `481944fa32af56baf3da40f4209aeb3855bb9974` |
+| 010A.5.1, apertura/cámara | #58 | `00df0ef2332674870f4cb5ca8d1f10c71aa82e48` |
+| 010A.5.2, microcinemáticas | #59 | `d255592204708e430434bca5501d98b41eb8f641` |
+| 010A.6, integración global | #60 | `9cbc9f81f67c02c1caa6ddf2e1a56d63705036da` |
+| 010A.6.1, audio reconciliado | #61 | `8ca2dc156bf3a5f067bdb3bc6eaae545adbe68f4` (head actual, documentación añadida tras el head de código validado `8ca05be`) |
+
+Por tanto, **el head vigente de #46 ya estaba basado directamente en el head actual de #39**, y la continuidad se mantiene hasta #61. La iteración visual artesanal más reciente de #39 no necesita copiarse de nuevo ni integrarse por separado en #60/#61.
+
+Las ramas históricas #47/#48, la rama experimental #52, el camino antiguo #49–#51 y el audio original #53/#54 se conservan como historial y antecedentes; no deben confundirse con la cadena canónica reconciliada anterior ni integrarse otra vez sin una auditoría específica.
+
+No hay merge pendiente autorizado. Todos los PR de la cadena actual siguen como borradores abiertos; PR #47 figura históricamente cerrado/merged, y no se intenta revertir ni reescribir ese registro.
