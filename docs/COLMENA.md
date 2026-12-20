@@ -52,6 +52,23 @@ Estos conteos describen árboles de Git consultados, no validan el contenido int
 | `docs/DISENO_CONTINUIDAD_ESCALAS.md` | Continuidad causal y transición de escalas | Leído; contiene hallazgos 3/5 hábitats y atmósfera primordial |
 | `docs/Registro_de_Desarrollo_001.md` | Registro histórico complementario | Leído; histórico, no autoridad ORIGIN actual |
 | `docs/CREDITOS.md`, `docs/ESTILO_Y_PORTABILIDAD.md`, `docs/NECESIDADES_CELULARES.md` | Procedencia, portabilidad y necesidades de diseño | Leídos; créditos incompletos, portabilidad sin benchmark, necesidades metabólicas parcialmente no implementadas |
+| `docs/DISENO_Movimiento_Origen_y_Escala.md`, `docs/DISENO_Origen_Eco.md`, `docs/DISENO_Origen_Vida.md` | Hipótesis de origen, locomoción y narrativa | Leídos; separar hipótesis científicas de ficción y propuesta narrativa |
+
+
+### 3.2 Documentación recuperada en ramas y PR abiertos
+
+| Fuente | Contenido | Autoridad/estado |
+|---|---|---|
+| `docs/IDEAS.md` en `docs/memoria-y-coordinacion` | I-001–I-020 | Histórico recuperado; no está en main |
+| PR #14 | I-001–I-024, trazabilidad y decisiones | Abierto/borrador; no integrado |
+| PR #33 | I-001–I-020 + I-025–I-028, análisis Spore y protocolo clean-room | Abierto/borrador; omite I-021–I-024 por divergencia de base |
+| PR #32 | Decisiones del PO 15–17 dic, R0–R6, E008, microbio, dirección sonora/artística | Abierto/documental; decisiones deben cruzarse con estado actual |
+| PR #38 | Dirección artística, plan 010A/010B, estudios Spore, herramientas, matriz de fuentes | Abierto/borrador; propuestas no integradas |
+| PR #42–#44 | Universo canónico, planetas vírgenes/catástrofes, evolución ramificada | Abiertos/borradores; especificaciones, no implementación |
+| PR #45 | Etiqueta fotorreceptor/fototrofia y prueba escrita | Abierto/borrador; prueba no ejecutada |
+| `docs/RECURSOS_EXTERNOS.md` en `chatgpt/spore-archive-analysis-20261217` | Evaluación de recursos y herramientas | Rama de investigación, no main |
+| `docs/investigacion/*` en PR #38 | Estudios de audio/animación, herramientas, procedencia y reconstrucción original | Muestras y propuestas; no aprobación de recursos |
+| `docs/ideas/I-029_...` y auditorías | Documento Colmena y auditoría actual | Rama PR #63, abierta/en borrador |
 
 ### 3.2 Documentación histórica y ramas
 
