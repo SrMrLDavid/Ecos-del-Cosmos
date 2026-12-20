@@ -1,0 +1,275 @@
+# Estudio de Spore: audio, animación, criaturas, efectos y arquitectura de sistemas
+
+**Proyecto receptor:** Ecos del Cosmos — ORIGIN 001-PROTOTYPE  
+**Fecha de inspección:** 2026-12-19  
+**Estado:** inspección documental y de metadatos completada parcialmente; propuestas para Ecos del Cosmos, aún no aprobadas como integración.  
+**Fuente de referencia:** [ArchivosUtilesDeSporeParaEcosDelCosmos](https://github.com/SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos/tree/carga/referencias-spore-p1-p2), rama `carga/referencias-spore-p1-p2`.  
+**Límite de uso:** repositorio privado de consulta. Los archivos, muestras, sonidos, voces, música, texturas, modelos, animaciones, shaders y código de Spore siguen siendo material propietario; este estudio conserva principios de diseño y metadatos de referencia, no recursos para copiar al juego.
+
+## 1. Resumen ejecutivo
+
+La nueva carga permite estudiar mucho más que ejemplos aislados. La estructura revela sistemas de audio basados en eventos, bibliotecas de variantes, perfiles de vocalización, metadatos para sincronización boca-sonido, capas ambientales, ritmos probabilísticos, animaciones por canales, eventos sincronizados, perfiles de marcha, plantillas de piezas modulares y efectos con niveles de detalle.
+
+La lección más valiosa para Ecos del Cosmos no es reproducir el sonido o la apariencia de Spore, sino adoptar una arquitectura en la que **los sonidos, animaciones y efectos respondan al ser, al material, al movimiento, al contexto y al estado del mundo**.
+
+El PO ha expresado que no quiere una identidad sonora dominada por pitidos electrónicos, blips ni tonos repetitivos reconocibles como efectos genéricos de IA. La dirección propuesta es orgánica, natural, variada, material y contextual. Los efectos electrónicos pueden existir cuando tengan sentido diegético, pero no deben ser el recurso predeterminado.
+
+## 2. Inventario observado
+
+Los inventarios se obtuvieron consultando árboles Git recursivos completos, no solo la vista de contenidos del navegador que puede limitar una carpeta a 1.000 elementos.
+
+### 2.1 Audio
+
+Árbol de `Spore Audio/audio~`: SHA de árbol `2c64476c81e58b1f3ae20fadbaa6cabccaa94054`, respuesta recursiva marcada como no truncada.
+
+| Extensión | Archivos | Tamaño agregado declarado por el árbol |
+|---|---:|---:|
+| `.snr` | 20.411 | 1.974.674.844 bytes |
+| `.sns` | 41 | 141.144.384 bytes |
+| `.prop_t` | 8.572 | 1.264.487 bytes |
+| `.pd` | 289 | 2.504.473 bytes |
+| `.instrument` | 65 | 76.535 bytes |
+| `.pdr` | 79 | 3.262.321 bytes |
+| `.eapdPixie` | 10 | Incluidos en el inventario; no se requiere extraer sus samples |
+| `.voice` | 7 | 2.040 bytes |
+| `.snd` | 6 | 272.430 bytes |
+| `.mrk` | 3 | — |
+| `.log` | 1 | — |
+
+El árbol recursivo de `Spore Audio/audio~` reportó 29.485 archivos. La carpeta `Spore Audio/0x061AD433` tiene 275 archivos `.prop_t` adicionales, y `audio_mouthmap~` contiene una definición `.prop_t`. La carpeta `Spore Audio/extra~` contiene 8 MP3 y 1 WAV.
+
+**Corrección de inventario:** una primera consulta de contenidos mostró únicamente una página limitada de resultados y produjo recuentos parciales. Los números de la tabla anterior proceden del árbol Git completo y reemplazan esos recuentos iniciales.
+
+### 2.2 Gráficos, animación y efectos
+
+Árbol de `Spore (Game & Graphics)`: SHA `eadca021a78940b852ce83cca74d03bcb2a82c76`; 50.562 entradas, respuesta recursiva marcada como no truncada.
+
+| Extensión | Cantidad observada |
+|---|---:|
+| `.prop_t` | 11.989 |
+| `.pfx` | 9.016 |
+| `.png` | 8.851 |
+| `.dds` | 5.130 |
+| `.rw4` | 4.295 |
+| `.gmsh` | 2.422 |
+| `.anim_t` | 2.223 |
+| `.locale` | 1.955 |
+| `.blockdata` | 1.549 |
+| `.smt_t` | 429 |
+| `.spui` | 397 |
+| `.shader` | 230 |
+| `.vertex_fragment` | 171 |
+| `.pixel_fragment` | 153 |
+| `.shader_builder` | 138 |
+| `.cell_t` | 223 |
+| `.structure_t` | 169 |
+| `.gait_t` | 16 |
+| `.world_t` | 13 |
+
+Estos números son un inventario de formatos y no significan que el juego de Ecos del Cosmos necesite importar esas cantidades de recursos.
+
+## 3. Arquitectura sonora: qué podemos aprender
+
+### 3.1 Variantes semánticas y selección sin repetición inmediata
+
+El parche Pure Data `Spore Audio/audio~/0x2862CB68.pd` organiza grupos asociados a estados como astonish, wonder, introspect, interest, fascinate y convince. Cada grupo referencia varias muestras y el parche contiene un selector `rand-norepeat`.
+
+**Principio transferible:** cada evento semántico de Ecos del Cosmos debe disponer de un conjunto pequeño pero expresivo de variaciones. El selector debe evitar repeticiones inmediatas y respetar límites de frecuencia, prioridad y concurrencia.
+
+No debe confundirse variedad con aleatoriedad sin control. Un mismo evento debe conservar identidad, volumen y significado, aunque cambie la toma.
+
+### 3.2 Voces y vocalizaciones ligadas a anatomía y emoción
+
+En `Spore Audio/0x061AD433` hay definiciones de vocalización con estados etiquetados como afraid, angry, gasp, happy, laugh y sad, además de variantes numeradas. Por ejemplo, `BARD_angry_v2.prop.prop_t` contiene una curva `lipSyncAmplitudes`.
+
+La definición `Spore Audio/audio_mouthmap~/base.audioProp.prop_t` relaciona estructuras de boca y grupos anatómicos con códigos de articulación/voz.
+
+**Principio transferible:** las vocalizaciones de una especie en Ecos del Cosmos pueden generarse a partir de un perfil biológico: forma de boca, cavidad resonante, tamaño, medio en el que vive y estado conductual. La sincronización facial debe responder a la envolvente y a segmentos del sonido, no a una animación de boca genérica.
+
+No se propone imitar los sonidos ni las voces de Spore, ni reutilizar sus curvas, bancos o mapas. La implementación deberá ser propia y usar muestras originales o recursos con licencia verificada.
+
+### 3.3 Ambientes por capas, no un único bucle repetido
+
+Los proyectos `.eapdPixie` inspeccionados muestran arreglos con pistas separadas para texturas, coros, drones, sonidos de criaturas, elementos rítmicos y acontecimientos puntuales. Sus definiciones de pistas incluyen rangos de volumen, paneo y demoras.
+
+En `0xCF05BF48.eapdPixie` aparecen composiciones/escenas denominadas, entre otras, Frog World, Calm World, Undiscovered Planet, Occasional Ice y Ripples in Space. Son nombres de metadatos de referencia y no títulos ni recursos para copiar.
+
+**Principio transferible:** cada hábitat o situación puede mezclar capas independientes:
+- base ambiental casi continua, de baja intensidad;
+- fuentes biológicas que aparecen y desaparecen según población, hora y actividad;
+- sonidos físicos localizados, vinculados a viento, agua, hielo, roca, vegetación o maquinaria;
+- elementos musicales discretos, activados por exploración, misterio o narrativa;
+- eventos raros, con enfriamiento para impedir que saturen al jugador.
+
+El silencio también forma parte de la mezcla. No debe haber una capa audible constante en cada zona solo para evitar que el juego quede callado.
+
+### 3.4 Variación rítmica acotada
+
+`SporeExport10_01_07.eapdPixie` contiene patrones rítmicos con probabilidad de disparo, probabilidad de mutación y repetición limitada de compases.
+
+**Principio transferible:** la variación ambiental y musical puede ser semialeatoria, reproducible mediante semilla y limitada por reglas musicales. No se deben sortear notas o eventos de forma independiente sin atender a ritmo, armonía, densidad y contexto.
+
+Para Ecos del Cosmos, la semilla del mundo podría controlar ciertas decisiones reproducibles de ambiente, mientras que un estado de sesión controla microvariaciones temporales. La semilla no debería hacer que cada visita reproduzca exactamente la misma secuencia de sonidos si eso perjudica la naturalidad.
+
+### 3.5 Instrumentos y envolventes
+
+Los archivos `.instrument` contienen tablas de pitch, rangos, identificadores de sample, duración, puntos de loop y parámetros de envolvente (ataque, hold, decaimiento, sustain y release).
+
+**Principio transferible:** una identidad sonora puede construirse con capas y parámetros controlables, no solo cambiando el pitch de un pitido. En Ecos del Cosmos se podría combinar una base grabada o sintetizada original con modulaciones lentas, filtros, resonancia y variaciones tímbricas coherentes con el material.
+
+## 4. Animación, movimiento y comportamiento
+
+### 4.1 Animación con eventos sincronizados
+
+`Spore (Game & Graphics)/animations~/BP1_cycle_walk.animation.anim_t` contiene canales de animación y eventos de pisada. `cell_eat_filter.animation.anim_t` asocia eventos de sonido, contacto y efectos de burbujas/expulsión con momentos de la animación.
+
+**Principio transferible:** un movimiento debe emitir eventos semánticos como contacto, despegue, golpe, mordida, exhalación o salpicadura. Audio, partículas, cámara y respuesta física pueden escuchar el mismo evento. Así se evita que los sonidos se disparen por temporizadores independientes y se desincronicen de la acción.
+
+Para la marcha, los pasos deben depender de contactos reales o fases del ciclo, no de un temporizador global.
+
+### 4.2 Ciclos de reposo con microvida
+
+`cell_idle.animation.anim_t` muestra un ciclo breve con movimiento sutil del cuerpo, canal de respiración y parámetros de parpadeo. También incluye un evento de audio asociado al estado de reposo.
+
+**Principio transferible:** los seres vivos no deben quedar completamente congelados cuando el jugador no los controla. Un reposo discreto puede combinar respiración, cambios de apoyo, mirada, parpadeo y pequeños reajustes. Cada especie puede tener amplitud, frecuencia y partes móviles diferentes.
+
+La microanimación debe ser barata y escalable. Los individuos lejanos pueden simplificarse o actualizarse con menor frecuencia sin cambiar el comportamiento principal.
+
+### 4.3 Marcha adaptada a velocidad y anatomía
+
+`animations~/gait2.gait.gait_t` incluye claves de longitud de paso según velocidad, altura del paso, balanceo, inclinación del pie, fases, curvatura de dedos y puntos de trayectoria/contacto. Hay perfiles separados de marcha y sigilo, así como gait groups.
+
+**Principio transferible:** no conviene utilizar una única animación de caminar para todas las criaturas. Ecos del Cosmos necesita un sistema propio de locomoción con parámetros según anatomía: número de extremidades, longitud, distribución, masa, centro de gravedad, superficie, velocidad y modo de movimiento.
+
+La primera implementación puede ser mucho más pequeña que la de Spore: dos o tres perfiles funcionales, contactos sincronizados y mezcla por velocidad. Después se amplía a criaturas bípedas, cuadrúpedas, múltiples patas, deslizantes, flotantes y acuáticas.
+
+### 4.4 Partes modulares con restricciones explícitas
+
+`CreatureEditorTemplates/CreatureWingTemplate.prop.prop_t` y `LimbRigblockTemplate.prop.prop_t` muestran plantillas que heredan de una plantilla común e indican capacidad, sockets, orientación, ejes de deformación, simetría, pose y restricciones.
+
+**Principio transferible:** las partes de una criatura procedural deben describirse mediante datos: punto de conexión, orientación preferida, rango de escala, deformabilidad, masa aproximada, función y compatibilidad. Esto ayuda a que la generación no coloque órganos o extremidades sin sentido anatómico.
+
+La meta no es replicar el editor de criaturas de Spore, sino construir reglas morfológicas propias basadas en biomecánica, evolución y necesidades del organismo.
+
+## 5. Efectos visuales y niveles de detalle
+
+### 5.1 Efectos compuestos por varias capas
+
+`gameEffects_3~/csa.effdir.unpacked/CR_footfall_creature.pfx` define varias capas de partículas con color, alfa, tamaño, giro, emisión, fuerzas, vida, colisión y materiales. `CRG_waterSpray.pfx` combina partículas para representar una salpicadura.
+
+**Principio transferible:** una pisada puede combinar desplazamiento del cuerpo, polvo/sustrato, sonido de contacto y una breve respuesta del terreno. Una salpicadura puede combinar gotas principales, partículas finas y ondas, cada una con distinta duración y escala.
+
+### 5.2 Calidad según distancia y contexto
+
+El efecto de pisadas define distancias LOD y conjuntos de partículas distintos según el modo (por ejemplo, editor o juego).
+
+**Principio transferible:** diseñar calidad por niveles desde el principio. Ecos del Cosmos tiene como restricción prioritaria funcionar en hardware modesto; los efectos complejos deben simplificarse según distancia, visibilidad, cantidad simultánea y capacidad del dispositivo.
+
+Propuesta inicial:
+- cerca: partículas principales, contacto y detalle;
+- media distancia: menos partículas y menor frecuencia;
+- lejos: solo señal visual mínima o ninguna;
+- dispositivos limitados: menos partículas simultáneas, materiales simples y menos emisores.
+
+El LOD no debe alterar reglas de juego ni eliminar señales necesarias para comprender una acción.
+
+## 6. Interfaz y organización de sistemas
+
+Los inventarios incluyen categorías como `SharedDialogs`, `SporeAppDialogs`, `ColorPicker`, `CreatureEditorTemplates`, `CellEditorTemplates`, `BuildingEditorTemplates`, `Planet_editor_palette~` y numerosos layouts `.spui` con nombres de paletas, bandejas de herramientas, paneles compartidos, vistas de planeta y controles de editor.
+
+**Principio transferible:** separar estructura de contenido. Los menús, fichas, selectores, paneles de información, inventarios, editores y vistas de detalle de Ecos del Cosmos deberían compartir componentes visuales y patrones de interacción, pero aceptar contenido y comportamiento específicos.
+
+Esto encaja con la dirección artesanal ya definida: papel, cartón, madera y materiales biológicos según el objeto, con controles accesibles para teclado, mando y pantalla táctil.
+
+No se inspeccionó el contenido interno de los layouts binarios `.spui` ni el código interno de shaders binarios/no decodificables como texto. El estudio se limita al inventario, nombres y formatos de esos archivos.
+
+## 7. Traducción a propuestas concretas para Ecos del Cosmos
+
+Estas propuestas son ideas de diseño, no decisiones aprobadas por el PO ni integraciones terminadas.
+
+| Prioridad | Propuesta original para Ecos del Cosmos | Prueba futura |
+|---|---|---|
+| Alta | Banco de eventos de audio con variantes, cooldown y selección sin repetición inmediata | Probar una acción con 5–8 sonidos originales/CC0 verificados y escuchar si deja de sentirse repetitiva |
+| Alta | Eventos de animación para contacto, pasos, golpes, mordida, respiración y salpicadura | Probar una criatura y comprobar sincronía entre pose, sonido y partículas |
+| Alta | Mezclador ambiental por capas según bioma, hora, clima, población y proximidad | Comparar dos hábitats con capas y densidades distintas |
+| Alta | Perfiles de reposo y locomoción parametrizados por anatomía | Probar un bípedo y un cuadrúpedo a velocidades lenta, media y rápida |
+| Media | Perfiles de vocalización que relacionen anatomía, emoción y envolvente | Crear vocalizaciones originales para dos morfologías muy diferentes |
+| Media | Componentes de criaturas con sockets, compatibilidad y límites anatómicos | Probar generación de un conjunto de partes y detectar conexiones inválidas |
+| Media | LOD para partículas, sonidos de ambiente y animación lejana | Medir cantidad de emisores y coste en perfiles de calidad |
+| Media | Interfaz reutilizable de tarjetas, paletas, fichas y paneles | Construir un panel de información y una pantalla de inventario con el mismo sistema visual |
+
+### Arquitectura sonora propia sugerida
+
+Una posible organización futura (nombres conceptuales, no rutas aprobadas) sería:
+
+- **Catálogo de eventos:** clave semántica, contexto, prioridad, cooldown, distancia, variantes disponibles.
+- **Perfiles de fuente:** material, especie, anatomía, tamaño, medio, estado emocional y distancia.
+- **Variantes:** muestras originales o con licencia compatible, nivel, pitch permitido, filtros y envolvente.
+- **Ambientes:** capas de bioma, hora, clima y densidad de vida; cada capa con rango de volumen, paneo, demora y condiciones de activación.
+- **Control de mezcla:** límite de voces, prioridad, atenuación por distancia, ducking opcional y silencio contextual.
+- **Reproducibilidad:** semilla para decisiones de composición que deban ser reproducibles; variación de sesión para evitar sensación mecánica.
+- **Accesibilidad:** volumen independiente por grupo, reducción de sonidos intensos y opciones para bajar elementos repetitivos.
+
+No se propone generar audio por ruido aleatorio en cada frame. Los sonidos deben tener intención, temporalidad, variación y relación física con lo que ocurre.
+
+## 8. Procedencia, almacenamiento y límites
+
+### 8.1 Material propietario
+
+Todo el material de Spore permanece en la biblioteca privada. No se copiarán al repositorio público de Ecos del Cosmos ni a un paquete de distribución:
+- archivos `.snr`, `.sns`, `.mp3`, `.wav`, `.snd` y bancos de audio;
+- voces, muestras, instrumentos, presets, música o grabaciones;
+- modelos, texturas, iconos, animaciones, efectos, shaders, fuentes o código.
+
+La documentación pública de Ecos del Cosmos conserva solo observaciones abstractas, nombres de formatos, rutas de referencia y principios técnicos suficientes para reconstruir una solución independiente.
+
+### 8.2 Archivos de procedencia pendiente
+
+`Spore Audio/extra~` contiene cinco MP3 numerados y archivos llamados `Hielo quebrado.mp3`, `Hielo rompiendose.mp3`, `Sonido bajo el Agua.mp3` y `Sonido de Agua bajo Hielo.wav`. No hay evidencia suficiente en los metadatos inspeccionados para asignarles una licencia o confirmar quién los produjo.
+
+**Estado:** procedencia y permiso desconocidos. No usarlos en el juego, repositorios públicos, vídeos promocionales ni ZIP de distribución hasta aclarar su origen y derechos. Tampoco se presume que sean los nueve audios de identidad pendiente mencionados en el registro anterior; esa relación sigue sin verificarse.
+
+### 8.3 Observación de almacenamiento Git/LFS
+
+El `.gitattributes` raíz inspeccionado incluye reglas LFS para paquetes y varios formatos gráficos, pero no enumera explícitamente `.snr`, `.sns`, `.mp3`, `.wav`, `.snd`, `.instrument`, `.voice`, `.pd` o `.pdr`.
+
+El árbol declara tamaños agregados de aproximadamente 1,97 GB para `.snr` y 141 MB para `.sns`. Una lectura de muestra `.snr` devolvió bytes binarios de audio, no un texto de puntero LFS. La API del repositorio, por su parte, informó un tamaño total de 31.049 KB. Esta diferencia entre tamaños declarados y tamaño agregado del repositorio no queda explicada por la inspección actual.
+
+**Estado:** discrepancia de almacenamiento pendiente de aclaración. No se cambia `.gitattributes`, no se convierte nada a LFS y no se reescribe historial. Antes de futuras cargas grandes conviene revisar qué objetos están en Git normal, cuáles en LFS, el estado de los objetos LFS y el tamaño real de descarga/clonado.
+
+### 8.4 Inspección incompleta
+
+- No se reprodujeron ni escucharon los sonidos propietarios.
+- No se decodificaron/reconstruyeron los bancos de muestras.
+- No se inspeccionaron los pixels internos de los archivos de imagen privados.
+- Los formatos binarios o no decodificables como texto (incluidos ciertos `.spui` y `.shader`) no se trataron como si su implementación interna estuviera verificada.
+- Las cantidades del inventario son evidencia de presencia/estructura, no una certificación de calidad, licencia o utilidad de cada recurso.
+
+## 9. Referencias de evidencia dentro del archivo privado
+
+- `Spore Audio/audio~/0x2862CB68.pd` — grupos de variantes de vocalización/estado, selector sin repetición y temporización.
+- `Spore Audio/0x061AD433/BARD_angry_v2.prop.prop_t` — curva de amplitud para sincronización labial.
+- `Spore Audio/audio_mouthmap~/base.audioProp.prop_t` — asignación entre estructuras de boca y perfiles/códigos de voz.
+- `Spore Audio/audio~/0xCF05BF48.eapdPixie` — proyecto de ambiente multipista.
+- `Spore Audio/audio~/SporeExport10_01_07.eapdPixie` — patrones con probabilidades y mutación acotada.
+- `Spore Audio/audio~/MajChoirMm.instrument` y `aah_voice.instrument` — mapas de pitch/envolvente/loop.
+- `Spore (Game & Graphics)/animations~/BP1_cycle_walk.animation.anim_t` — canales y eventos de pisada.
+- `Spore (Game & Graphics)/animations~/cell_idle.animation.anim_t` — microvida de reposo.
+- `Spore (Game & Graphics)/animations~/cell_eat_filter.animation.anim_t` — sincronía entre contacto, sonido y efectos.
+- `Spore (Game & Graphics)/animations~/gait2.gait.gait_t` — parámetros de locomoción por velocidad y contacto.
+- `Spore (Game & Graphics)/CreatureEditorTemplates/CreatureWingTemplate.prop.prop_t` — partes modulares y ejes de deformación.
+- `Spore (Game & Graphics)/CreatureEditorTemplates/LimbRigblockTemplate.prop.prop_t` — sockets, orientación, simetría y restricciones.
+- `Spore (Game & Graphics)/gameEffects_3~/csa.effdir.unpacked/CR_footfall_creature.pfx` — partículas compuestas y LOD por modo/distancia.
+- `Spore (Game & Graphics)/gameEffects_3~/games.effdir.unpacked/CRG_waterSpray.pfx` — partículas de salpicadura por capas.
+
+## 10. Próximos pasos
+
+1. Mantener la biblioteca privada como fuente de consulta y preservar la separación de propiedad.
+2. Completar el estudio de dependencias de 010A y continuar el rediseño visual con pruebas renderizadas, no solo comprobaciones estructurales.
+3. Cuando el flujo de audio de 010A vuelva a tocarse, diseñar una pequeña prueba propia con sonidos autorizados y variantes no repetitivas; no tomar samples de Spore.
+4. Diseñar un prototipo de locomoción con eventos de contacto y un perfil de reposo de bajo coste, sin reescribir el sistema completo de criaturas todavía.
+5. Revisar la discrepancia Git/LFS de la biblioteca privada antes de futuras cargas grandes; no alterar los archivos ya subidos.
+6. Mantener 010B bloqueada hasta completar, empaquetar, probar y recibir aceptación explícita del PO sobre 010A.
+
+---
+**Nota de trazabilidad:** esta inspección genera propuestas y conocimiento de referencia. No constituye autorización de uso de recursos propietarios ni aprobación de compra/instalación de herramientas, ni da por integradas o probadas las propuestas en el juego.
