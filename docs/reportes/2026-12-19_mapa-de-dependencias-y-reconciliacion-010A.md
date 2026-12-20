@@ -96,7 +96,9 @@ Cada paso debe ser reversible y mantener los PR en borrador. Si aparece un confl
 - Commit `99803ed48ad826a1ffa591b5a2aef1a9770e5ffc`: la capa inferior del botón se extiende más allá del rectángulo del botón; la prueba ya verifica el desbordamiento por los bordes derecho e inferior.
 - CI #50557995652: pruebas e importación y captura completadas correctamente; se inspeccionó la captura y se vio la capa inferior.
 - Commit `abba4acf0b4cdcf595120c7aa4e5bc8047d96fab`: panel de Opciones con opacidad completa y prueba específica; CI #50558197582 reportó cero fallos en las dos suites estructurales. Captura generada en esa ejecución.
-- Commit actual auditado al abrir este informe: `6e4ad8a209422c0d176460d30af16c3a8b2ff2d8`, añade comprobaciones de material mate/opaco para la célula decorativa del menú. CI #50558339444 está pendiente al momento de registrar este documento.
+- Commit `6e4ad8a209422c0d176460d30af16c3a8b2ff2d8`: añade comprobaciones de material mate/opaco para la célula decorativa del menú. CI #50558339444 terminó con los dos trabajos en `success`: importación y pruebas estructurales, más captura renderizada.
+- El artefacto #50558339444 fue descargado y las imágenes `menu_1280x720.png` y `opciones_1280x720.png` fueron abiertas. Se confirma capa inferior visible en botones, panel Opciones opaco y material de célula menos cristalino. Pendiente: la criatura sigue teniendo una silueta lisa y el flagelo sale del encuadre superior; también quedan por desarrollar las moléculas flotantes.
+- El informe visual de PR #39 se actualizó en `docs/reportes/2026-12-19_revision-visual-menu-y-profundidad-ui.md`, commit `2e007f23bec337902ba773c2d3997ae92845aeb1`.
 
 Las pruebas en CI usan Godot 4.7.2 y entorno virtual Linux. No equivalen a validación en el PC antiguo del PO ni en el Moto G54.
 
