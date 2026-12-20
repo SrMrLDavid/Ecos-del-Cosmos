@@ -1,0 +1,118 @@
+extends SceneTree
+## Renderiza la apertura real completa para inspeccionar sus fases, cámara y continuidad.
+## Ejecuta con Xvfb + OpenGL Compatibility. Las capturas son artefactos de CI, no recursos del juego.
+
+const TIEMPOS := [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]
+var fallos := 0
+var salida := ""
+
+func _initialize() -> void:
+	call_deferred("_ejecutar")
+
+func _ejecutar() -> void:
+	DisplayServer.window_set_size(Vector2i(1280, 720))
+	root.size = Vector2i(1280, 720)
+	salida = _ruta_salida()
+	var error_dir := DirAccess.make_dir_recursive_absolute(salida)
+	if error_dir != OK and error_dir != ERR_ALREADY_EXISTS:
+		push_error("No se pudo crear la carpeta de revisión: %s" % error_dir)
+		quit(1)
+		return
+	var temporal := "/tmp/claude-0"
+	error_dir = DirAccess.make_dir_recursive_absolute(temporal)
+	if error_dir != OK and error_dir != ERR_ALREADY_EXISTS:
+		push_error("No se pudo preparar la carpeta temporal de capturas: %s" % error_dir)
+		quit(1)
+		return
+
+	var packed := load("res://escenas/inicio.tscn") as PackedScene
+	if packed == null:
+		push_error("No se pudo cargar la escena real de apertura.")
+		quit(1)
+		return
+	var apertura := packed.instantiate()
+	root.add_child(apertura)
+	await process_frame
+
+	# La escena avanza con su propio _process y la semilla/datos reales de Partida.
+	# Llamamos a su capturador interno después del render para conservar las fases reales.
+	var fotogramas := 0
+	while is_instance_valid(apertura) and float(apertura.get("t")) < 39.8 and fotogramas < 12000:
+		await process_frame
+		await RenderingServer.frame_post_draw
+		apertura.call("_capturar")
+		fotogramas += 1
+
+	if is_instance_valid(apertura) and float(apertura.get("t")) < 39.6:
+		push_error("La apertura no alcanzó todas las marcas temporales de captura.")
+		fallos += 1
+
+	var copiados := 0
+	for tiempo in TIEMPOS:
+		var nombre := "cap_%s.png" % str(tiempo).replace(".", "_")
+		var desde := temporal.path_join(nombre)
+		var hacia := salida.path_join("apertura_" + nombre)
+		if not FileAccess.file_exists(desde):
+			push_error("No se generó la captura de apertura %s." % nombre)
+			fallos += 1
+			continue
+		if _copiar(desde, hacia):
+			copiados += 1
+		else:
+			fallos += 1
+
+	if is_instance_valid(apertura):
+		apertura.queue_free()
+		await process_frame
+		await process_frame
+	await _liberar_audio()
+
+	if copiados != TIEMPOS.size():
+		push_error("Capturas de apertura copiadas: %d/%d." % [copiados, TIEMPOS.size()])
+	else:
+		print("APERTURA_VISUAL_OK: %d capturas 1280x720; %d fotogramas renderizados." % [copiados, fotogramas])
+	print("RESULTADO apertura fallos=", fallos)
+	quit(1 if fallos > 0 else 0)
+
+func _ruta_salida() -> String:
+	var raiz := OS.get_environment("GITHUB_WORKSPACE")
+	if raiz.is_empty():
+		raiz = ProjectSettings.globalize_path("res://..")
+	return raiz.path_join("artifacts/visual-review")
+
+func _copiar(desde: String, hacia: String) -> bool:
+	var entrada := FileAccess.open(desde, FileAccess.READ)
+	if entrada == null:
+		push_error("No se pudo abrir la captura temporal: %s" % desde)
+		return false
+	var salida_archivo := FileAccess.open(hacia, FileAccess.WRITE)
+	if salida_archivo == null:
+		entrada.close()
+		push_error("No se pudo escribir la captura de revisión: %s" % hacia)
+		return false
+	salida_archivo.store_buffer(entrada.get_buffer(entrada.get_length()))
+	entrada.close()
+	salida_archivo.close()
+	return true
+
+func _liberar_audio() -> void:
+	Sonido.ambiente("")
+	Sonido.musica("")
+	var nodo = Sonido._nodo
+	if is_instance_valid(nodo):
+		for reproductor in nodo.voces:
+			reproductor.stop()
+			reproductor.stream = null
+		for reproductor in nodo.amb:
+			reproductor.stop()
+			reproductor.stream = null
+		if is_instance_valid(nodo.mus):
+			nodo.mus.stop()
+			nodo.mus.stream = null
+		nodo.queue_free()
+		await process_frame
+		await process_frame
+	Sonido._nodo = null
+	Sonido._cache_efectos.clear()
+	Sonido._cache_amb.clear()
+	Sonido._ultimo_ms.clear()
