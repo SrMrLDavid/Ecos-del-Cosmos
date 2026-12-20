@@ -81,3 +81,14 @@ Antes de implementar, elaborar:
 - decisión explícita del PO.
 
 **No aprobado para implementación todavía.** Es una idea de largo alcance que debe conservarse sin convertirla prematuramente en requisito del menú actual.
+
+
+## Punto de partida real en `main` (revisión estática 20-dic-2026)
+
+- El menú actual no es una galaxia panorámica: es una escena 3D con una célula procedural con flagelo, partículas CPU, moléculas como nodos individuales, destellos, una cámara con pequeño paralaje del ratón y movimiento suave de la célula. No viaja por el universo ni alterna escalas.
+- El menú ya construye sus elementos por etapas y tiene un mecanismo de degradación si una etapa gráfica causó un cierre anterior. Esa arquitectura de creación por fases puede servir como antecedente para un director de escenas, pero el director I-029 sería más rico y con selección contextual.
+- La pantalla de carga ya alterna cuatro láminas procedurales: mascota celular, planeta, galaxia y microorganismos. Cada lámina se dibuja por código, cambia con fundidos y se acompaña de burbujas, progreso de carga, consejos y una pausa mínima de presentación. Esto es un punto de partida útil: la propuesta no necesita sustituirlo todo, sino evolucionar de láminas independientes a microescenas con movimiento y contexto, si el rendimiento lo permite.
+- La cinemática de inicio actual tiene una secuencia fija de unos 40,5 s y cinco transiciones de escala: universo, galaxia, sistema joven, colisión y origen celular. Usa una semilla fija para su universo visual y frases incrustadas en el script. Es una base conceptual de escalas cósmicas, pero el PR #62 revela un error de Godot en el constructor de TorusMesh y una aserción orbital fallida en la revisión de CI. No debe reutilizarse como implementación final sin rediseño y corrección.
+- La cámara del menú y la cinemática son dos sistemas distintos. I-029 propone un director procedural propio que puede reutilizar ideas técnicas generales (cámara, escenas, LOD, fundidos) sin convertir la cinemática actual en una secuencia aleatoria ni copiar la composición de Spore.
+
+**Archivos de referencia:** `juego/scripts/vista/menu.gd`, `carga.gd`, `carga_lamina.gd`, `cinematica_inicio.gd`, `juego/scripts/vista/transicion.gd`. Ver también auditorías estáticas y fallo PR #62.
