@@ -111,3 +111,12 @@ Solo al terminar y documentar las entregas acordadas:
 - Se conserva la pantalla de carga y los dioramas ya validados en PR #57; no se copia la implementación antigua de 010A.4 ni se altera la transición funcional de carga.
 - La apertura es técnica/procedural y en tiempo real. No fija guion, voces, duración definitiva ni canon narrativo; E008 «Escucha» sigue siendo candidata no final.
 - CI propio pendiente sobre la base #57; la validación histórica #50408190761 no se toma como validación del nuevo branch.
+
+
+## Reconciliación de 010A.5.2 sobre 010A.5.1 actualizada — 2026-12-20
+- PR #50 se conserva como registro histórico sobre PR #49.
+- Seguimiento activo: PR #59, rama `chatgpt/ORIGIN001-010A5.2-reconciliada-20261220`, basada en PR #58 SHA `00df0ef2332674870f4cb5ca8d1f10c71aa82e48`.
+- Se trasladan gestor `Microcinematica`, componente `MicrocinematicaDivision`, integración de primera división en `escena_celula.gd`, eventos, pausa, prueba específica y workflow con timeout.
+- Se conserva el traspaso de cámara/semilla de #58; no se reemplaza por la versión anterior de 010A.4.
+- CI histórica #50410166470 no valida esta rama reconciliada; CI propio pendiente.
+- No se conectan disparadores ficticios ni se canoniza el guion.

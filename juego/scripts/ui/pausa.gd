@@ -58,9 +58,7 @@ func _ready() -> void:
 	v.add_child(TemaHud.tarjeta_de_contenido(sonido, "papel", 12, 0.98))
 
 	var bm := TemaHud.boton("Guardar y volver al menú", 20)
-	bm.pressed.connect(func():
-		Ajustes.guardar(); (Partida.guardar_ahora() or Partida.guardar()); get_tree().paused = false
-		Cargador.ir_a("res://escenas/menu.tscn", false))
+	bm.pressed.connect(_guardar_y_volver_menu)
 	v.add_child(bm)
 	var bf := CheckButton.new(); bf.text = "Mostrar rendimiento (FPS y memoria)"; bf.button_pressed = Ajustes.mostrar_fps
 	bf.add_theme_font_size_override("font_size", 18)
@@ -70,6 +68,19 @@ func _ready() -> void:
 	TemaHud.ajustar_toque(self, get_viewport())
 	TemaHud.encajar_siempre(panel, get_viewport())
 	l_fps = TemaHud.etiqueta("", 14, Color(0.7, 1.0, 0.7)); l_fps.position = Vector2(16, 110); l_fps.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(l_fps)
+
+
+func _guardar_y_volver_menu() -> void:
+	Ajustes.guardar()
+	Partida.guardar_ahora() or Partida.guardar()
+	get_tree().paused = false
+
+	# El autoload existe en el juego real; en pruebas SceneTree aisladas puede no estar registrado.
+	var cargador := get_node_or_null("/root/Cargador")
+	if cargador != null and cargador.has_method("ir_a"):
+		cargador.call("ir_a", "res://escenas/menu.tscn", false)
+	else:
+		push_warning("Pausa: no se encontró /root/Cargador para regresar al menú.")
 
 func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:
 	var f := HBoxContainer.new(); f.add_theme_constant_override("separation", 14)
