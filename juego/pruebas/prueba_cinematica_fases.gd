@@ -58,6 +58,8 @@ func _ejecutar() -> void:
 	raices = cinematica.get("raices")
 	comprobar(raices.size() == 2 and raices.has(0) and raices.has(1),
 		"la galaxia se prepara como siguiente fase sin borrar la actual")
+	comprobar(not (raices[1] as Node3D).visible,
+		"la fase futura permanece oculta mientras se prepara la transición")
 	cinematica.call("_liberar_fases_anteriores", 1)
 	raices = cinematica.get("raices")
 	comprobar(raices.size() == 1 and raices.has(1),
