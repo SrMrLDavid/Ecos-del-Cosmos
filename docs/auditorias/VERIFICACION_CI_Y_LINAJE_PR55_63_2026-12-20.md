@@ -1,0 +1,66 @@
+# Verificación de CI y linaje de PR #55–#63 — 20-dic-2026
+
+## 1. Linaje de la cadena ORIGIN 010A
+
+La consulta de GitHub confirma esta secuencia de bases:
+
+`#39 → #46 → #55 → #57 → #58 → #59 → #60 → #61 → #62`.
+
+- #39: base `claude/origin001-e010p-microbio-sensorial`, head `chatgpt/ORIGIN001-010A-artesanal-v2`.
+- #46: base #39, UI artesanal.
+- #55: base #46, reconciliación 010A.3.
+- #56: rama alternativa de 010A.4 basada también en #55; no es la continuación seleccionada.
+- #57: otra rama 010A.4 basada en #55; esta es la que enlaza con #58.
+- #58: base #57, apertura/continuidad.
+- #59: base #58, microcinemática.
+- #60: base #59, integración de entrada multiplataforma.
+- #61: base #60, audio/shutdown y paquete de revisión.
+- #62: base #61, revisión renderizada/cinemática y paquete de aceptación.
+- #63: documentación Colmena, base main, no forma parte de la cadena de código ORIGIN.
+
+Todos los PR consultados siguen abiertos y en borrador al corte; ninguno está fusionado. La cadena es una propuesta de integración escalonada, no un estado aceptado por el PO. #56 debe permanecer como alternativa histórica y no combinarse a ciegas con #57.
+
+## 2. Estado de checks de los HEAD consultados
+
+| PR | HEAD | Checks publicados | Resultado visible |
+|---|---|---:|---|
+| #55 | `05a7b42b07890fa140d4203a6725a57b4b854ea3` | 2 | 2 completados con éxito |
+| #56 | `1978cb5da57779f1396d1565f5672455a37661da` | 1 | éxito |
+| #57 | `481944fa32af56baf3da40f4209aeb3855bb9974` | 0 | sin checks publicados |
+| #58 | `00df0ef2332674870f4cb5ca8d1f10c71aa82e48` | 0 | sin checks publicados |
+| #59 | `d255592204708e430434bca5501d98b41eb8f641` | 1 | éxito |
+| #60 | `9cbc9f81f67c02c1caa6ddf2e1a56d63705036da` | 1 | éxito |
+| #61 | `59a3800b480e20aabc944e340af8fc42be10bf60` | 0 | sin checks publicados |
+| #62 | `3833f25f2619e2467560fdba80bf8ec293d66744` | 1 | **fallo** |
+| #63 | `29792acc18b540b9e2a6517d60f522258f772a8c` | 0 | sin checks publicados |
+
+El estado combinado de commit aparecía como `pending` con 0 status contexts para varios HEAD. Eso no equivale a éxito ni a CI aprobado. La existencia de checks completados se debe reportar por run/check, no inferirla del estado combinado.
+
+## 3. Fallo reproducido en PR #62
+
+Run: [GitHub Actions 50663620548](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50663620548)  
+Job: 156331733427 — `Verify exact revision and package complete Godot source`.  
+Check: completado con conclusión `failure`, 20-dic-2026 18:32:39 UTC.
+
+El job ejecutó `prueba_cinematica_fases.gd` y registró:
+
+- Error de Godot: asignación inválida de la propiedad `radial_segments` en un objeto `TorusMesh`.
+- Archivo/ruta de la traza: `res://scripts/vista/cinematica_inicio.gd:251`, función `_crear_sistema_joven`.
+- La prueba también falla en la aserción de que los cuerpos orbitales de la fase activa siguen registrados.
+- El proceso termina con código 1.
+- Al salir, Godot informa instancias/ObjectDB y RID de renderizado filtrados.
+
+El script del workflow usa `set -euo pipefail` y ejecuta en orden `prueba_cinematica_fases.gd`, `prueba_traspaso_cinematica.gd` y `prueba_microcinematica.gd`. Como el primer test termina con código 1, la ejecución se detiene y no se obtiene evidencia de los dos tests siguientes en este run.
+
+**Veredicto:** el paquete de PR #62 no está validado por ese check. No marcar como aceptado ni listo para integrar. La asignación de `TorusMesh.radial_segments` y el registro de cuerpos orbitales requieren corrección en la rama autorizada y volver a ejecutar el workflow completo. No se ha cambiado el código ni se ha reintentado el run en esta auditoría.
+
+## 4. Límites de la evidencia
+
+- Checks de #55, #56, #59 y #60: se observó una conclusión de éxito de su job headless, no prueba física ni aceptación del PO.
+- #57, #58 y #61: sin check runs publicados en los HEAD consultados; no asumir que no se ejecutó nunca nada en commits anteriores.
+- #62: el check de paquete/revisión consultado falla; no inferir resultado de pruebas que no llegaron a ejecutarse.
+- #63: documentación únicamente; aún sin checks publicados. Mergeable/clean no significa CI ni revisión aprobados.
+
+## 5. Acción pendiente
+
+Actualizar AUD-015 y la coordinación de 010A con el fallo concreto, corregir solo cuando el PO autorice el turno de código, y exigir nueva ejecución de todos los pasos antes de presentar el paquete para aceptación.
