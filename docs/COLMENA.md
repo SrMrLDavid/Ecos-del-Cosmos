@@ -899,3 +899,19 @@ Se creó [MATRIZ_CUMPLIMIENTO_ORIGIN001_MAIN_2026-12-20.md](auditorias/MATRIZ_CU
 Veredicto: main es una base de prototipo útil, pero no cumple aún el contrato completo de ORIGIN 001. Entre las brechas: 3/5 hábitats alcanzables; atmósfera inicial N₂/O₂; falta de energía metabólica; 4 mecanismos de locomoción definidos y solo parte aplicada; 6 partes frente a 10 previstas; hijas no autónomas; lisis reinicia; guardado de una ranura; input no unificado; audio global no contextual por hábitat; cinemática fija no ligada al contexto de partida; sin bot end-to-end ni validación física.
 
 Esta matriz separa contrato, implementación en main, PR no integrados y aceptación. No modifica código ni reabre el turno de desarrollo.
+
+
+### 14.43 Auditoría de la rama docs/memoria-y-coordinacion
+
+Se creó [AUDITORIA_RAMA_MEMORIA_COORDINACION_2026-12-20.md](auditorias/AUDITORIA_RAMA_MEMORIA_COORDINACION_2026-12-20.md), que revisa el paquete histórico A–G: CONTEXTO_MAESTRO, DECISIONES D-01–D-23, TAREAS, COORDINACION, ESTADO, HISTORIA C-01–C-10, GUIA_CHATGPT, diseño I-019, contenido científico CC-01–CC-49, inventario de ZIP antiguos, recursos externos e ideas I-001–I-020.
+
+Puntos de autoridad:
+- D-13/C-04: C.I.S.P.P.H. y GENESIS-E020–E023 se conservan como historia relacionada, no como sistemas del juego.
+- D-15/D-22: nadie escribe en main ni integra sin autorización del PO; ramas/PR se preservan.
+- D-16/C-08: pruebas Moto g54 comunicadas por el PO siguen registradas con evidencia pendiente de archivar/verificar.
+- D-17: herramientas gratuitas/open source; no pagar/instalar/conectar sin autorización.
+- D-23: editor inmersivo I-019 aprobado como concepto; no implementado.
+- TAREAS/ESTADO/COORDINACION están fechados 12-dic y son históricos; Trello fue autorizado posteriormente por el PO como tablero operativo, GitHub sigue siendo fuente de verdad.
+- La división inicial Claude-implementa/ChatGPT-investiga fue modificada por instrucciones posteriores específicas que dieron a ChatGPT el turno de entregas 010A. No es permiso perpetuo fuera de ese alcance.
+- CONTENIDO_CIENTIFICO declara clasificación preliminar sin fuentes primarias consultadas; CC-01–CC-49 no son hechos ya validados.
+- C-10 mantiene pendiente la correspondencia de numeración ZIP 000–022 frente a GENESIS 001–023.
