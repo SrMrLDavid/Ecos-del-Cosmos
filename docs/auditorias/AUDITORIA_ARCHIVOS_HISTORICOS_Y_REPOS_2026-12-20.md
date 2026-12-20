@@ -1,0 +1,71 @@
+# Auditoría de archivos históricos y repositorios relacionados — 20-dic-2026
+
+## 1. Alcance y clasificación
+
+Se inspeccionó el árbol recursivo de los repositorios relacionados y se leyeron muestras concretas de documentación, datos y scripts. Los inventarios de rutas son exhaustivos para las ramas indicadas, pero la lectura semántica de todos los archivos binarios/documentos no está terminada.
+
+| Repositorio / rama | Árbol | Lectura y criterio |
+|---|---:|---|
+| `Ecos-del-Cosmos/main` | 240 archivos / 273 entradas | Base ORIGIN actual; auditorías estáticas por módulos en informes separados |
+| `Ecos-del-Cosmos/eon-respaldo` | 214 archivos / 242 entradas | Snapshot histórica anterior; comparar con main, no asumir que es idéntica |
+| `ArchivosUtilesDeSporeParaEcosDelCosmos/main` | 49.996 archivos / 50.565 entradas | Archivo de recursos de terceros; inventario estructural, no lectura manual completa |
+| `CISPPH/main` | 137 archivos / 155 entradas | Proyecto académico independiente; preservar separación total |
+
+## 2. GENESIS — Entrada 023 archivada
+
+En `archivo/GENESIS/proyecto_entrada_023` hay una snapshot de Godot 4.7 con scripts, escenas, datos y módulos de la generación GENESIS. Su registro describe un prototipo 3D de exploración espacial, planeta/superficie, criaturas, supervivencia, construcción, fabricación, recolección, misiones y audio.
+
+Se inspeccionaron `principal.gd`, `planeta_procedural.gd`, `superficie_planeta.gd`, y módulos `industria`, `recoleccion`, `refugios`, `derrumbes`, `ecos_3d`, `ciclo_supervivencia`, `fantasma_construccion`, `audio_notas`, además de datos JSON de perfiles planetarios, elementos, materiales, vegetación, ecos, tecnología, refugios, recetas y suelos.
+
+### Sistemas históricos que merecen comparación, no incorporación automática
+
+- Ecos 3D con especies, grupos, huevos/cría, domesticación, comunicación por cantos, zonas de Estática y estados por planeta.
+- Ciclo de supervivencia con oxígeno, energía, salud, estrés térmico, refugio y atmósfera del planeta.
+- Recolección procedural con nodos naturales, rebrote y persistencia por planeta.
+- Industria con recetas, investigación, tecnologías y efectos.
+- Refugios de varios niveles, sellado atmosférico y protección térmica.
+- Geología de suelo con cohesión, ángulo de reposo, flujo, soportes, excavación y derrumbes limitados por ciclo.
+- Fantasma de construcción que valida colocación y muestra si la ubicación es posible.
+- Audio procedural por notas/capas, con 22.050 Hz, voces y control de Estática.
+- Cuaderno, misiones y terminal de expediciones, descritos en el árbol de escenas.
+
+**Advertencia:** estos sistemas pertenecen a GENESIS/E023 y sus reglas/datos no son necesariamente compatibles con ORIGIN 001 ni con la etapa celular. Deben convertirse en fichas de función, requisito y pruebas, con decisión del PO y rediseño original. No copiar todo el proyecto archivado ni fusionar módulos directamente.
+
+### Documentación de concepto histórica
+
+El documento `Ecos_del_Cosmos_concepto_completo.txt` (904 líneas) conserva una visión antigua de enorme alcance y describe expresamente una base 2D/top-down pixel art y objetivos de RAM/instalación muy ambiciosos. Esto es histórico, no la autoridad actual: debe leerse junto a decisiones posteriores de 3D continuo, accesibilidad y pruebas de hardware. El registro de desarrollo 11-oct clasifica el prototipo inicial como prueba de concepto y distingue claramente lo implementado de lo no implementado; es útil como modelo de trazabilidad.
+
+## 3. EON — Snapshot de respaldo
+
+La rama `eon-respaldo` tiene 214 archivos, frente a 240 en main. Comparación por ruta y SHA:
+- 11 archivos comunes tienen SHA distinto: `README.md`, `docs/ARQUITECTURA.md`, `docs/PLAN_MAESTRO.md`, `juego/project.godot`, `decorado_micro.gd`, `genoma.gd`, `mundo_micro.gd`, `sim_celula.gd`, `escala.gd`, `pausa.gd`, `menu.gd`.
+- main contiene 74 rutas que no están en la rama EON; incluye documentación ORIGIN, archivos GENESIS y mejoras/catálogos/pruebas posteriores.
+- EON contiene 48 rutas que no están en main, en su mayoría el snapshot GENESIS bajo `archivo/ecos_023` y sus scripts de origen 2D/SDF en rutas históricas.
+
+La rama EON no debe tratarse como una copia exacta del código actual. Es una fotografía de una etapa anterior. Antes de recuperar algo, comparar commits y diffs concretos y establecer qué versión representa el comportamiento deseado.
+
+## 4. Repositorio de referencias Spore
+
+El repositorio privado declara su propósito de archivo e investigación separada. El árbol main consultado contiene 49.996 archivos bajo `Spore (Game & Graphics)`, además de README y configuración Git LFS. Extensiones principales: PROP_T 11.989; PFX 9.016; PNG 8.851; DDS 5.130; RW4 4.295; GMSH 2.422; ANIM_T 2.223; LOCALE 1.955; BLOCKDATA 1.549.
+
+El README de main describe `originales/` como estructura prevista y pide almacenar ZIP con Git LFS, pero el árbol main observado no contiene la carpeta `originales/` ni los ZIP originales. No afirmar que los contenedores P1/P2 estén archivados en main. Los estudios previos están en ramas separadas y analizan muestras por categorías; el inventario de 50k archivos no equivale a inspección funcional de todos ellos.
+
+**Límite legal:** ser privado no concede derechos de redistribución o uso. La biblioteca sirve para análisis técnico/funcional; no copiar modelos, texturas, audio, código ni composiciones protegidas al juego o al repositorio público. Crear recursos originales y registrar licencias.
+
+## 5. C.I.S.P.P.H. — separación obligatoria
+
+El README confirma que C.I.S.P.P.H. es un proyecto académico de control de ingreso/salida de parqueaderos. Su árbol main contiene 137 archivos: 70 bajo docs, 40 simulador, 13 sistema Python, 10 prototipo Arduino, 2 web, y documentación de entrega/diagramas.
+
+Incluye documentos académicos, BPMN/UML/PlantUML, simulador Godot, sistema Python y prototipo Arduino. Nada de su lógica de parqueaderos, narrativa, datos, código ni historia debe incorporarse a Ecos del Cosmos. Las seis piezas bajo `archivo/cispph_referencias` dentro de Ecos son referencias históricas aisladas; mantenerlas en cuarentena documental y nunca tratarlas como módulos del juego.
+
+## 6. Próximas acciones
+
+1. Comparar funcionalmente módulos GENESIS con requisitos ORIGIN y clasificar como recuperable, rediseñar, histórico o descartado.
+2. Auditar en profundidad los 11 archivos divergentes EON/main y reconstruir su linaje.
+3. Continuar los estudios Spore por lotes y completar procedencia/manifiestos sin redistribuir recursos.
+4. Mantener C.I.S.P.P.H. separado; no crear enlaces de dependencia técnica entre proyectos.
+5. No integrar código histórico ni copiar recursos sin una decisión explícita del PO.
+
+## 7. Límite de esta entrega
+
+Este informe no afirma haber leído cada uno de los 49.996 archivos Spore, cada documento binario de C.I.S.P.P.H. ni cada recurso de GENESIS. Separa con precisión el inventario exhaustivo de rutas de la inspección semántica por muestras y deja las tareas de lectura profunda registradas.
