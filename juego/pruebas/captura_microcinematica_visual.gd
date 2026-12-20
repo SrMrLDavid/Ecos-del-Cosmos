@@ -65,19 +65,21 @@ func _ejecutar() -> void:
 		return
 
 	var controls := [subir, bajar, accion, ayuda]
-	var visibilidad_anterior: Array[bool] = []
-	for control in controls:
-		visibilidad_anterior.append(is_instance_valid(control) and control.visible)
-	var pausa_visible_antes := pausa.boton_pausa.visible
 	var camara_original := camara.global_transform
 	var fov_original := camara.fov
 
 	_guardar("micro_00_protocelula_tactil")
 
 	# Preparación determinista equivalente al estado que deja SimCelula.dividir().
-	# El montaje de dos hijas y el gestor invocados son los métodos reales de escena.
+	# En la escena real, _accion() oculta el botón después de dividir con éxito.
 	simulacion.divisiones = 1
 	escena.call("_hijas")
+	if is_instance_valid(accion):
+		accion.visible = false
+	var visibilidad_anterior: Array[bool] = []
+	for control in controls:
+		visibilidad_anterior.append(is_instance_valid(control) and control.visible)
+	var pausa_visible_antes := pausa.boton_pausa.visible
 	var hijas: Array = escena.get("hijas_nodos")
 	if hijas.size() != 2 or not is_instance_valid(hijas[0]) or not is_instance_valid(hijas[1]):
 		push_error("No se pudieron crear las dos células hijas para la revisión.")
