@@ -12,6 +12,10 @@ func _initialize() -> void:
 func _ejecutar() -> void:
 	DisplayServer.window_set_size(Vector2i(1280, 720))
 	root.size = Vector2i(1280, 720)
+	# El arranque normal (aviso.gd) retira el velo opaco del autoload Cargador.
+	# Estas capturas abren la escena directamente, así que reproducen ese mismo estado.
+	if is_instance_valid(Cargador.velo):
+		Cargador.velo.color.a = 0.0
 	for _i in 8:
 		await process_frame
 	await RenderingServer.frame_post_draw
