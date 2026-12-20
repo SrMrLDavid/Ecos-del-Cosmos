@@ -69,3 +69,13 @@ Incluye documentos académicos, BPMN/UML/PlantUML, simulador Godot, sistema Pyth
 ## 7. Límite de esta entrega
 
 Este informe no afirma haber leído cada uno de los 49.996 archivos Spore, cada documento binario de C.I.S.P.P.H. ni cada recurso de GENESIS. Separa con precisión el inventario exhaustivo de rutas de la inspección semántica por muestras y deja las tareas de lectura profunda registradas.
+
+
+## Addendum — material C.I.S.P.P.H. localizado dentro de GENESIS/E023
+
+La revisión de rutas y referencias detectó material del proyecto C.I.S.P.P.H. dentro de la snapshot GENESIS/E023:
+- `scenes/demostraciones/cispph_control_parqueaderos.gd/.tscn` es una demostración explícita de control de parqueaderos.
+- `scenes/misiones/terminal_expediciones.gd` carga `data/misiones/puerta_umbral.json`; el script contiene texto de «PARQUEADERO» y asignación de puestos.
+- La entrega ZIP archivada incluye «Parqueadero Integrado Protocolo Umbral» en el nombre.
+
+**Clasificación:** material histórico relacionado con C.I.S.P.P.H., no sistema de Ecos del Cosmos. Mantenerlo archivado para trazabilidad, etiquetarlo como ajeno al canon/juego y no incorporarlo a arquitectura, narrativa, mecánicas, datos o código de Ecos. No borrar los archivos ni el ZIP durante esta auditoría; cualquier movimiento o segregación física requerirá aprobación del PO y un plan que preserve hashes y enlaces.
