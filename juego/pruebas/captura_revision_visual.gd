@@ -1,5 +1,5 @@
 extends SceneTree
-## Capturas renderizadas para revisión interna. No sustituyen la inspección en los equipos del PO.
+## Capturas renderizadas para revisión interna. No sustituyen las pruebas físicas del PO.
 ## Ejecutar con un display (Xvfb) y renderer gl_compatibility, no con --headless.
 
 var fallos := 0
@@ -23,6 +23,7 @@ func _ejecutar() -> void:
 	root.size = Vector2i(1280, 720)
 	await _esperar(8)
 
+	# Menú y su criatura decorativa: dejar terminar todas las etapas asíncronas del fondo.
 	var escena_menu := load("res://escenas/menu.tscn") as PackedScene
 	if escena_menu == null:
 		push_error("No se pudo cargar menu.tscn")
@@ -30,15 +31,32 @@ func _ejecutar() -> void:
 		return
 	var menu := escena_menu.instantiate()
 	root.add_child(menu)
-	await _esperar(100)
+	await _esperar(220)
+	var criatura_menu: Node3D = menu.get("criatura") as Node3D
+	if not is_instance_valid(criatura_menu):
+		push_error("La criatura decorativa del menú no terminó de aparecer antes de la captura")
+		fallos += 1
+	else:
+		print("MENU_DECORATIVO_OK: criatura presente")
 	_guardar("01-menu-principal")
+
 	menu.call("_ir", "opciones")
 	await _esperar(50)
-	_guardar("02-menu-opciones")
+	_guardar("02-menu-opciones-superior")
+	var panel_opciones: Control = menu.get("panel_opc")
+	var desplazamiento := panel_opciones.find_child("OpcionesDesplazables", true, false) as ScrollContainer
+	if desplazamiento == null:
+		push_error("No se encontró el ScrollContainer de Opciones")
+		fallos += 1
+	else:
+		var barra := desplazamiento.get_v_scroll_bar()
+		desplazamiento.scroll_vertical = int(barra.max_value)
+		await _esperar(30)
+		_guardar("03-menu-opciones-sonido")
 	menu.free()
 	await _esperar(3)
 
-	# Fijar una semilla conocida para que la captura de la protocélula sea reproducible.
+	# Protocélula con semilla reproducible.
 	Partidas.carpeta = "user://captura_revision_visual/"
 	Partidas.preparado = false
 	Partidas.preparar()
@@ -58,12 +76,44 @@ func _ejecutar() -> void:
 	var origen := escena_origen.instantiate()
 	root.add_child(origen)
 	await _esperar(100)
-	_guardar("03-protocelula")
+
+	var aviso := origen.get("l_aviso") as Label
+	if aviso == null:
+		push_error("No se encontró el aviso de la protocélula")
+		fallos += 1
+	else:
+		var rect_aviso := aviso.get_global_rect()
+		if rect_aviso.position.x < 0.0 or rect_aviso.end.x > 1280.0:
+			push_error("El aviso excede el ancho de la vista: %s" % rect_aviso)
+			fallos += 1
+	var subir: CanvasItem = origen.get("b_sube")
+	var bajar: CanvasItem = origen.get("b_baja")
+	if (subir != null and subir.visible) or (bajar != null and bajar.visible):
+		push_error("Las flechas táctiles no deben aparecer en modo teclado/ratón")
+		fallos += 1
+	_guardar("04-protocelula-teclado")
+
+	# Cambio deliberado de dispositivo para comprobar la presentación táctil.
+	var detector := root.get_node_or_null("DetectorEntrada")
+	if is_instance_valid(detector):
+		var toque := InputEventScreenTouch.new()
+		toque.device = 0
+		toque.pressed = true
+		detector.call("registrar_evento", toque)
+		await _esperar(12)
+		if subir == null or bajar == null or not subir.visible or not bajar.visible:
+			push_error("Las flechas táctiles no aparecieron al pasar a modo táctil")
+			fallos += 1
+		_guardar("05-protocelula-tactil")
+	else:
+		push_error("No se encontró DetectorEntrada para la captura táctil")
+		fallos += 1
+
 	var pausa: Pausa = origen.get("pausa") as Pausa
 	if pausa != null:
 		pausa.alternar()
 		await _esperar(8)
-		_guardar("04-pausa")
+		_guardar("06-pausa")
 	else:
 		push_error("La escena no expone el nodo Pausa para la captura")
 		fallos += 1
@@ -71,7 +121,7 @@ func _ejecutar() -> void:
 	origen.free()
 	await _esperar(3)
 	await _liberar_audio()
-	print("CAPTURAS: ", 4 - fallos, " previstas; fallos=", fallos)
+	print("CAPTURAS: 6 previstas; fallos=", fallos)
 	quit(1 if fallos > 0 else 0)
 
 func _esperar(fotogramas: int) -> void:
@@ -114,6 +164,7 @@ func _liberar_audio() -> void:
 		if is_instance_valid(nodo.mus):
 			nodo.mus.stop()
 			nodo.mus.stream = null
+		await create_timer(0.45).timeout
 		if nodo.is_inside_tree():
 			nodo.queue_free()
 			await process_frame

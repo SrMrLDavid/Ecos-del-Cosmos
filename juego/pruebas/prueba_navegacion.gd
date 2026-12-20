@@ -39,6 +39,8 @@ func _liberar_audio_de_prueba() -> void:
 		if is_instance_valid(nodo.mus):
 			nodo.mus.stop()
 			nodo.mus.stream = null
+		# El playback Vorbis puede soltar su secuencia OGG un poco después de stop/stream=null.
+		await get_tree().create_timer(0.45).timeout
 		if nodo.is_inside_tree():
 			nodo.queue_free()
 			await get_tree().process_frame

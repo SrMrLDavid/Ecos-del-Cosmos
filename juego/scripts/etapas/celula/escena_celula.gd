@@ -226,9 +226,14 @@ func _crear_ui() -> void:
 		var l := TemaHud.etiqueta(nombres[k], 13, COL_MOL[k]); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(l)
 		var b := TemaHud.barra(COL_MOL[k], 140, 8, float(SimCelula.NECESARIAS)); c.add_child(b); barras.append(b); l_cargas.append(l)
 	# aviso
-	l_aviso = TemaHud.etiqueta("", 24); l_aviso.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	l_aviso.offset_left = -500; l_aviso.offset_right = 500; l_aviso.offset_top = -200; l_aviso.offset_bottom = -120
-	l_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l_aviso.modulate.a = 0.0; cl.add_child(l_aviso)
+	l_aviso = TemaHud.etiqueta("", 22); l_aviso.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	l_aviso.offset_left = -570; l_aviso.offset_right = 570; l_aviso.offset_top = -214; l_aviso.offset_bottom = -118
+	l_aviso.custom_minimum_size = Vector2(1140, 96)
+	l_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l_aviso.clip_text = true
+	l_aviso.modulate.a = 0.0
+	cl.add_child(l_aviso)
 	# botones de acción y vertical (derecha)
 	b_accion = TemaHud.boton("Dividir", 22, true); b_accion.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	b_accion.offset_left = -176; b_accion.offset_right = -24; b_accion.offset_top = -176; b_accion.offset_bottom = -24; b_accion.visible = false
@@ -253,8 +258,8 @@ func _crear_ui() -> void:
 	tarjeta_ayuda_entrada = TemaHud.tarjeta_de_contenido(ayuda, "papel", 9, 0.88)
 	tarjeta_ayuda_entrada.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	tarjeta_ayuda_entrada.offset_left = 14
-	tarjeta_ayuda_entrada.offset_right = 350
-	tarjeta_ayuda_entrada.offset_top = -98
+	tarjeta_ayuda_entrada.offset_right = 420
+	tarjeta_ayuda_entrada.offset_top = -102
 	tarjeta_ayuda_entrada.offset_bottom = -14
 	tarjeta_ayuda_entrada.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cl.add_child(tarjeta_ayuda_entrada)
@@ -283,6 +288,8 @@ func _crear_audio() -> void:
 
 func _aviso(texto: String, seg: float) -> void:
 	l_aviso.text = texto
+	# Los avisos extensos conservan margen de lectura sin invadir el borde de la vista.
+	l_aviso.add_theme_font_size_override("font_size", 20 if texto.length() > 78 else 22)
 	var tw := create_tween(); l_aviso.modulate.a = 0.0
 	tw.tween_property(l_aviso, "modulate:a", 1.0, 0.6); tw.tween_interval(seg); tw.tween_property(l_aviso, "modulate:a", 0.0, 0.8)
 
@@ -424,7 +431,7 @@ func _actualizar_ayuda_entrada() -> void:
 		return
 	match _modo_entrada_actual():
 		MODO_TACTIL:
-			l_ayuda_entrada.text = "Mover: joystick · Mirar: desliza · Acción: toca «Dividir»"
+			l_ayuda_entrada.text = "Mover: joystick · Altura: ▲/▼ · Mirar: desliza · Acción: Dividir"
 			l_ayuda_entrada.visible = not tactil.activo
 		MODO_MANDO:
 			l_ayuda_entrada.text = "Mover: stick izq. · Mirar: stick der. · Acción: %s · Pausa: %s" % [_etiqueta_entrada("accion"), _etiqueta_entrada("pausa")]
@@ -432,6 +439,11 @@ func _actualizar_ayuda_entrada() -> void:
 		_:
 			l_ayuda_entrada.text = "Mover: WASD · Mirar: ratón · Acción: %s · Pausa: %s" % [_etiqueta_entrada("accion"), _etiqueta_entrada("pausa")]
 			l_ayuda_entrada.visible = true
+	# Las flechas ▲/▼ son controles táctiles, no botones flotantes sobre teclado o mando.
+	if is_instance_valid(b_sube):
+		b_sube.visible = _modo_entrada_actual() == MODO_TACTIL
+	if is_instance_valid(b_baja):
+		b_baja.visible = _modo_entrada_actual() == MODO_TACTIL
 	if is_instance_valid(tarjeta_ayuda_entrada):
 		tarjeta_ayuda_entrada.visible = l_ayuda_entrada.visible
 
