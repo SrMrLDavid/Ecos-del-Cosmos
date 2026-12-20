@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "chatgpt/ORIGIN001-010A6.1-audio-sobre-PR60-corregido-20261220"
+      - "chatgpt/ORIGIN001-010A6.2-revision-visual-cinematica-20261220"
     paths:
       - ".github/workflows/010a-rendered-preview.yml"
       - "juego/**"
@@ -14,9 +15,9 @@ permissions:
 
 jobs:
   rendered-preview:
-    name: Capture menu, options, protocell and pause
+    name: Capture menu, loading, opening, microcinematic and pause
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -45,18 +46,44 @@ jobs:
           set -euo pipefail
           GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
           "$GODOT" --headless --audio-driver Dummy --editor --path juego --import --quit
+          mkdir -p artifacts/visual-review
 
-      - name: Render 1280x720 screenshots with software OpenGL
+      - name: Render menu, options, protocell and pause at 1280x720
         shell: bash
         run: |
           set -euo pipefail
           GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
           xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_revision_visual.gd
 
-      - name: Upload rendered visual review
+      - name: Render loading screen and four procedural dioramas
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          rm -rf juego/capturas
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_carga_visual.gd
+          test -n "$(find juego/capturas -maxdepth 1 -type f -name '*.png' -print -quit)"
+          cp juego/capturas/*.png artifacts/visual-review/
+
+      - name: Render the full real-time opening cinematic
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          mkdir -p /tmp/claude-0
+          timeout 150s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_apertura_visual.gd
+
+      - name: Render first-division microcinematic and restoration
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          timeout 90s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_microcinematica_visual.gd
+
+      - name: Upload complete rendered visual review
         uses: actions/upload-artifact@v4
         with:
-          name: origin001-visual-review-1280x720-${{ github.sha }}
+          name: origin001-visual-review-1280x720-\${{ github.sha }}
           path: artifacts/visual-review/*.png
           if-no-files-found: error
           retention-days: 7
