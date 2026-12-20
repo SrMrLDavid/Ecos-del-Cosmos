@@ -39,6 +39,7 @@ func _ready() -> void:
 	v.add_child(bm)
 	var bf := CheckButton.new(); bf.text = "Mostrar rendimiento (FPS y memoria)"; bf.button_pressed = Ajustes.mostrar_fps
 	bf.add_theme_font_size_override("font_size", 18)
+	TemaHud.aplicar_casilla(bf)
 	bf.toggled.connect(func(on: bool): Ajustes.mostrar_fps = on; Ajustes.guardar()); v.add_child(bf)
 	panel.visible = false; add_child(panel); _refrescar()
 	TemaHud.ajustar_toque(self, get_viewport())
@@ -50,6 +51,7 @@ func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:
 	var l := TemaHud.etiqueta(nombre, 18); l.custom_minimum_size = Vector2(110, 0); f.add_child(l)
 	var s := HSlider.new(); s.min_value = 0.0; s.max_value = 1.0; s.step = 0.05; s.value = valor
 	s.custom_minimum_size = Vector2(400, 30); s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	TemaHud.aplicar_deslizador(s)
 	s.value_changed.connect(cambio); f.add_child(s); return f
 
 func _refrescar() -> void:

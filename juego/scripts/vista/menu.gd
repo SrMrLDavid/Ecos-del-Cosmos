@@ -2,7 +2,7 @@ extends Node3D
 ## Menú principal: escena viva (la célula nada entre partículas y burbujas de luz), logo con brillo,
 ## botones de vidrio con icono, tarjeta de novedades y opciones de calidad y volumen.
 
-const NOVEDADES := "ORIGIN 001 (PROTOTYPE)\\nNueva generación: mundo celular sin paredes, corrientes y escala real, pausa con contador de rendimiento."
+const NOVEDADES := "Cada semilla abre un mundo. Explora sus hábitats y descubre cómo empieza la vida."
 const SOMBRA_LOGO := """
 shader_type canvas_item;
 uniform float alto = 100.0;
@@ -10,9 +10,13 @@ varying vec2 lp;
 void vertex() { lp = VERTEX; }
 void fragment() {
 	float u = clamp(lp.y / alto, 0.0, 1.0);
-	vec3 col = mix(vec3(1.0, 0.97, 0.72), vec3(0.3, 0.95, 0.95), pow(u, 0.9));
-	float s = pow(max(0.0, 1.0 - abs(lp.x * 0.0016 + lp.y * 0.0009 - (fract(TIME * 0.16) * 2.6 - 0.5)) * 9.0), 2.0);
-	COLOR = vec4(col + vec3(s) * 0.55, COLOR.a);
+	vec3 papel = vec3(0.94, 0.82, 0.62);
+	vec3 arcilla = vec3(0.66, 0.31, 0.20);
+	float grano = fract(sin(dot(floor(lp * 0.22), vec2(12.9898, 78.233))) * 43758.5453);
+	float variacion = (grano - 0.5) * 0.035;
+	float relieve = pow(max(0.0, 1.0 - abs(lp.x * 0.0012 + lp.y * 0.0007 - 0.35) * 8.0), 2.0);
+	vec3 tinta = mix(papel, arcilla, pow(u, 0.92)) + vec3(variacion);
+	COLOR = vec4(tinta + vec3(relieve) * 0.07, COLOR.a);
 }
 """
 
@@ -23,12 +27,14 @@ var nieve: CPUParticles3D
 var luces: CPUParticles3D
 var mols: Array = []
 var t := 0.0
+const ESCALA_CRIATURA_MENU := 1.15
+const AJUSTE_VERTICAL_CRIATURA_MENU := -0.35
 var tp_prev := Vector3.ZERO
 var captura := false
 var cap_hecho := {}
 var rng := RandomNumberGenerator.new()
-var prox_eco := 6.0
 var columna: VBoxContainer
+var l_version: Label
 var logo_a: Label
 var logo_b: Label
 var logo_c: Label
@@ -103,8 +109,24 @@ func _et_luz() -> void:
 
 func _et_criatura() -> void:
 	var g := Genoma.inicial(Partida.semilla if Partida.semilla != 0 else 4242)
-	g = Genoma.con_parte(g, "flagelo")      # masa blanda con cola; sin espinas rígidas
-	criatura = Criatura.new(); add_child(criatura); criatura.aplicar(g); criatura.scale = Vector3.ONE * 1.5
+	g = Genoma.con_parte(g, "flagelo", 0.35)      # flagelo corto para que el organismo decorativo se lea completo
+	criatura = Criatura.new()
+	add_child(criatura)
+	criatura.aplicar(g)
+	# El organismo del menú tiene una membrana cálida y mate, como una pieza orgánica modelada a mano.
+	# Este tratamiento solo afecta a la criatura decorativa del menú, no al material global de la biología.
+	criatura.mat_cuerpo.albedo_color = Color(0.72, 0.53, 0.39, 1.0)
+	criatura.mat_cuerpo.roughness = 0.78
+	criatura.mat_cuerpo.metallic_specular = 0.06
+	criatura.mat_cuerpo.rim = 0.12
+	criatura.mat_cuerpo.rim_tint = 0.18
+	criatura.mat_cuerpo.emission = Color(0.08, 0.035, 0.018)
+	criatura.mat_cuerpo.emission_energy_multiplier = 0.03
+	criatura.mat_fino.albedo_color = Color(0.86, 0.67, 0.49, 0.94)
+	criatura.mat_fino.roughness = 0.82
+	criatura.mat_fino.emission = Color(0.12, 0.055, 0.025)
+	criatura.mat_fino.emission_energy_multiplier = 0.03
+	criatura.scale = Vector3.ONE * 1.5
 
 func _et_nieve() -> void:
 	nieve = CPUParticles3D.new(); nieve.amount = int(160 * Ajustes.factor_particulas()); nieve.lifetime = 10.0; nieve.preprocess = 10.0
@@ -125,7 +147,7 @@ func _et_luces() -> void:
 
 func _et_moleculas() -> void:
 	var cm := CapsuleMesh.new(); cm.radius = 0.08; cm.height = 0.32
-	var mat := StandardMaterial3D.new(); mat.albedo_color = Color(1.0, 0.85, 0.3); mat.emission_enabled = true; mat.emission = Color(1.0, 0.8, 0.3); mat.emission_energy_multiplier = 1.2; cm.material = mat
+	var mat := StandardMaterial3D.new(); mat.albedo_color = Color(0.72, 0.54, 0.34); mat.roughness = 0.68; mat.emission_enabled = true; mat.emission = Color(0.30, 0.15, 0.07); mat.emission_energy_multiplier = 0.12; cm.material = mat
 	# Nodos sueltos en vez de MultiMesh: en el modo Compatibility el MultiMesh usa una textura float que algunos móviles no soportan.
 	var n := int(24 * Ajustes.factor_particulas()) + 6
 	for i in n:
@@ -139,7 +161,10 @@ func _process(delta: float) -> void:
 	var dir := Vector3(cos(t * 0.37) * 1.6 * 0.37, cos(t * 0.53) * 0.9 * 0.53, -sin(t * 0.29) * 1.2 * 0.29).normalized()
 	var v_prev := tp_prev
 	if criatura: criatura.avanzar((tp - tp_prev) / maxf(delta, 0.001), delta); tp_prev = tp
-	if criatura: criatura.global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP).scaled(Vector3.ONE * 1.5), tp)
+	if criatura:
+		var posicion_criatura := tp + Vector3(0.0, AJUSTE_VERTICAL_CRIATURA_MENU, 0.0)
+		var orientacion_criatura := Basis.looking_at(dir, Vector3.UP).scaled(Vector3.ONE * ESCALA_CRIATURA_MENU)
+		criatura.global_transform = Transform3D(orientacion_criatura, posicion_criatura)
 	var m := get_viewport().get_mouse_position() / Vector2(get_viewport().get_visible_rect().size) - Vector2(0.5, 0.5)
 	camara.position = Vector3(m.x * 0.8, 0.4 - m.y * 0.5, 7.0 + sin(t * 0.2) * 0.3)
 	camara.look_at(Vector3(0, 0.1, 0) + Vector3(-m.x * 0.3, 0, 0))
@@ -147,31 +172,37 @@ func _process(delta: float) -> void:
 		var d: Dictionary = mols[i]; var c: Vector3 = d["c"]
 		var p := c + Vector3(sin(t * d["v"] + d["f"]) * 0.5, sin(t * d["v"] * 1.3 + d["f"]) * 0.4, 0)
 		(d["n"] as Node3D).transform = Transform3D(Basis.from_euler(Vector3(t * d["v"], d["f"], t * 0.3)), p)
-	logo_b.position.y = 8.0 + sin(t * 1.2) * 3.0; logo_a.position.y = logo_b.position.y
-	logo_d.position.y = 108.0 + sin(t * 1.2) * 3.0; logo_c.position.y = logo_d.position.y
-	prox_eco -= delta
-	if prox_eco <= 0.0: prox_eco = rng.randf_range(14.0, 22.0); Sonido.efecto("pulso", -9.0)
+	logo_b.position.y = 2.0 + sin(t * 1.2) * 2.0; logo_a.position.y = logo_b.position.y
+	logo_d.position.y = 96.0 + sin(t * 1.2) * 2.0; logo_c.position.y = logo_d.position.y
+	# Los sonidos sintéticos de interfaz están desactivados hasta sustituirlos por efectos táctiles propios.
 	if captura: _capturar()
 
 # ------------------------------------------------------------------ interfaz
 func _crear_ui() -> void:
 	var cl := CanvasLayer.new(); add_child(cl)
 	var ancla := Control.new(); ancla.set_anchors_preset(Control.PRESET_FULL_RECT); cl.add_child(ancla)
-	columna = VBoxContainer.new(); columna.position = Vector2(70, 22); columna.custom_minimum_size = Vector2(520, 0); columna.add_theme_constant_override("separation", 10); ancla.add_child(columna)
-	var zona := Control.new(); zona.custom_minimum_size = Vector2(520, 176); columna.add_child(zona)
+	columna = VBoxContainer.new(); columna.position = Vector2(54, 16); columna.custom_minimum_size = Vector2(460, 0); columna.add_theme_constant_override("separation", 7); ancla.add_child(columna)
+	var zona := Control.new(); zona.custom_minimum_size = Vector2(460, 150); columna.add_child(zona)
 	var sh := Shader.new(); sh.code = SOMBRA_LOGO
-	logo_a = _etiqueta_logo("ECOS", 110, true, zona); logo_b = _etiqueta_logo("ECOS", 110, false, zona, sh, 130.0)
-	logo_c = _etiqueta_logo("DEL COSMOS", 46, true, zona); logo_d = _etiqueta_logo("DEL COSMOS", 46, false, zona, sh, 56.0)
-	logo_a.position = Vector2(0, 8); logo_b.position = Vector2(0, 8); logo_c.position = Vector2(8, 108); logo_d.position = Vector2(8, 108)
+	logo_a = _etiqueta_logo("ECOS", 96, true, zona); logo_b = _etiqueta_logo("ECOS", 96, false, zona, sh, 116.0)
+	logo_c = _etiqueta_logo("DEL COSMOS", 40, true, zona); logo_d = _etiqueta_logo("DEL COSMOS", 40, false, zona, sh, 50.0)
+	logo_a.position = Vector2(0, 2); logo_b.position = Vector2(0, 2); logo_c.position = Vector2(7, 96); logo_d.position = Vector2(7, 96)
 	l_aviso_ranuras = TemaHud.etiqueta("", 15, Color(1.0, 0.85, 0.4)); l_aviso_ranuras.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l_aviso_ranuras.custom_minimum_size = Vector2(520, 0); columna.add_child(l_aviso_ranuras)
-	btn_continuar = TemaHud.boton_menu("Continuar", "▶", 400.0, 62.0); btn_continuar.pressed.connect(func(): _sonido(1.0); _continuar()); columna.add_child(btn_continuar)
-	var btn_n := TemaHud.boton_menu("Nueva partida", "✚", 400.0, 62.0); btn_n.pressed.connect(func(): _sonido(1.0); _nueva()); columna.add_child(btn_n)
-	var btn_pa := TemaHud.boton_menu("Partidas", "☰", 400.0, 62.0); btn_pa.pressed.connect(func(): _sonido(1.0); _ir("partidas")); columna.add_child(btn_pa)
-	var btn_l := TemaHud.boton_menu("Laboratorios", "⚗", 400.0, 62.0); btn_l.pressed.connect(func(): _sonido(1.0); _ir("laboratorios")); columna.add_child(btn_l)
-	var btn_o := TemaHud.boton_menu("Opciones", "⚙", 400.0, 62.0); btn_o.pressed.connect(func(): _sonido(1.1); _ir("opciones")); columna.add_child(btn_o)
+	l_aviso_ranuras.custom_minimum_size = Vector2(460, 0); columna.add_child(l_aviso_ranuras)
+	var vista_menu := get_viewport().get_visible_rect().size
+	var ancho_boton := clampf(vista_menu.x * 0.36, 280.0, 380.0)
+	var alto_boton := clampf(vista_menu.y * 0.075, 48.0, 56.0)
+	btn_continuar = TemaHud.boton_menu("Continuar", "▶", ancho_boton, alto_boton); btn_continuar.pressed.connect(func(): _sonido(1.0); _continuar()); columna.add_child(btn_continuar)
+	var btn_n := TemaHud.boton_menu("Nueva partida", "✚", ancho_boton, alto_boton); btn_n.pressed.connect(func(): _sonido(1.0); _nueva()); columna.add_child(btn_n)
+	var btn_pa := TemaHud.boton_menu("Partidas", "☰", ancho_boton, alto_boton); btn_pa.pressed.connect(func(): _sonido(1.0); _ir("partidas")); columna.add_child(btn_pa)
+	# Las herramientas de desarrollo no compiten con las acciones de la partida en una compilación pública.
+	if OS.is_debug_build():
+		var btn_l := TemaHud.boton_menu("Laboratorios", "⚗", ancho_boton, alto_boton)
+		btn_l.pressed.connect(func(): _sonido(1.0); _ir("laboratorios"))
+		columna.add_child(btn_l)
+	var btn_o := TemaHud.boton_menu("Opciones", "⚙", ancho_boton, alto_boton); btn_o.pressed.connect(func(): _sonido(1.1); _ir("opciones")); columna.add_child(btn_o)
 	if not OS.has_feature("mobile"):
-		var btn_s := TemaHud.boton_menu("Salir", "✕", 400.0, 62.0); btn_s.pressed.connect(func(): get_tree().quit()); columna.add_child(btn_s)
+		var btn_s := TemaHud.boton_menu("Salir", "✕", ancho_boton, alto_boton); btn_s.pressed.connect(func(): get_tree().quit()); columna.add_child(btn_s)
 	paneles["principal"] = columna
 	for b in columna.get_children():
 		if b is Button: b.mouse_entered.connect(func(): _sonido(1.7, -14.0))
@@ -183,29 +214,32 @@ func _crear_ui() -> void:
 	tarjeta = TemaHud.panel(0.55); tarjeta.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	tarjeta.offset_left = -380; tarjeta.offset_right = -28; tarjeta.offset_top = -190; tarjeta.offset_bottom = -52; ancla.add_child(tarjeta)
 	var vt := VBoxContainer.new(); tarjeta.add_child(vt)
-	var etiqueta_nuevo := TemaHud.etiqueta("NOVEDADES", 13, Color(1.0, 0.85, 0.4)); etiqueta_nuevo.add_theme_font_override("font", TemaHud.fuente()); vt.add_child(etiqueta_nuevo)
+	var etiqueta_nuevo := TemaHud.etiqueta("UNIVERSO VIVO", 13, TemaHud.ACENTO); etiqueta_nuevo.add_theme_font_override("font", TemaHud.fuente()); vt.add_child(etiqueta_nuevo)
 	var ln := TemaHud.etiqueta(NOVEDADES.replace("\\n", "\n"), 15); ln.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; ln.custom_minimum_size = Vector2(320, 0); vt.add_child(ln)
-	var v := TemaHud.etiqueta("Ecos del Cosmos · " + Version.texto(), 13, TemaHud.TENUE); v.set_anchors_preset(Control.PRESET_BOTTOM_LEFT); v.offset_left = 16; v.offset_top = -34; v.offset_bottom = -8; ancla.add_child(v)
+	l_version = TemaHud.etiqueta("Ecos del Cosmos · " + Version.texto(), 13, TemaHud.TENUE); l_version.set_anchors_preset(Control.PRESET_BOTTOM_LEFT); l_version.offset_left = 16; l_version.offset_top = -28; l_version.offset_bottom = -6; ancla.add_child(l_version)
 	_crear_opciones(ancla); _crear_laboratorios(ancla); _crear_partidas(ancla); _crear_codigo(ancla); _crear_creditos(ancla); _crear_confirmacion(ancla)
 	l_aviso_salida = TemaHud.etiqueta("", 18, Color(1.0, 0.9, 0.5)); l_aviso_salida.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	l_aviso_salida.offset_left = -240; l_aviso_salida.offset_right = 240; l_aviso_salida.offset_top = -90; l_aviso_salida.offset_bottom = -50
 	l_aviso_salida.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l_aviso_salida.visible = false; ancla.add_child(l_aviso_salida)
 	TemaHud.ajustar_toque(ancla, get_viewport())
-	for id in paneles: TemaHud.encajar_siempre(paneles[id], get_viewport(), 12.0, id == "principal")   # nada se sale de la pantalla, sea cual sea
+	for id in paneles:
+		# La columna principal comparte el borde inferior con el pie de versión.
+		var margen_encaje := 32.0 if id == "principal" else 12.0
+		TemaHud.encajar_siempre(paneles[id], get_viewport(), margen_encaje, id == "principal")
 	TemaHud.encajar_siempre(panel_conf, get_viewport())
 	_refrescar_principal()
 
 func _etiqueta_logo(texto: String, tam: int, contorno: bool, padre: Control, sh: Shader = null, alto: float = 100.0) -> Label:
 	var l := Label.new(); l.text = texto; l.add_theme_font_override("font", TemaHud.fuente()); l.add_theme_font_size_override("font_size", tam)
 	if contorno:
-		l.add_theme_color_override("font_color", Color(0.02, 0.22, 0.3)); l.add_theme_color_override("font_outline_color", Color(0.02, 0.22, 0.3)); l.add_theme_constant_override("outline_size", int(tam * 0.2))
+		l.add_theme_color_override("font_color", Color(0.22, 0.12, 0.075)); l.add_theme_color_override("font_outline_color", Color(0.22, 0.12, 0.075)); l.add_theme_constant_override("outline_size", int(tam * 0.16))
 		l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.5)); l.add_theme_constant_override("shadow_offset_y", 6)
 	else:
 		var m := ShaderMaterial.new(); m.shader = sh; m.set_shader_parameter("alto", alto); l.material = m
 	padre.add_child(l); return l
 
 func _crear_opciones(padre: Control) -> void:
-	panel_opc = TemaHud.panel(0.9); panel_opc.set_anchors_preset(Control.PRESET_CENTER)
+	panel_opc = TemaHud.panel(1.0); panel_opc.set_anchors_preset(Control.PRESET_CENTER)
 	TemaHud.centrar(panel_opc, 660); padre.add_child(panel_opc)
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 12); panel_opc.add_child(v)
 	var t1 := TemaHud.etiqueta("Opciones", 30, TemaHud.ACENTO); t1.add_theme_font_override("font", TemaHud.fuente()); v.add_child(t1)
@@ -229,6 +263,7 @@ func _deslizador(nombre: String, valor: float, cambio: Callable) -> Control:
 	var f := HBoxContainer.new(); f.add_theme_constant_override("separation", 14)
 	var l := TemaHud.etiqueta(nombre, 18); l.custom_minimum_size = Vector2(110, 0); f.add_child(l)
 	var s := HSlider.new(); s.min_value = 0.0; s.max_value = 1.0; s.step = 0.05; s.value = valor; s.custom_minimum_size = Vector2(420, 30); s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	TemaHud.aplicar_deslizador(s)
 	s.value_changed.connect(cambio); f.add_child(s); return f
 
 func _refrescar_calidad() -> void:
@@ -270,8 +305,9 @@ func _crear_audio() -> void:
 	Sonido.musica("ambiente_origen")      # no se reinicia si ya sonaba en el aviso o la carga
 
 ## Sonido de interfaz. `tono` cambia la altura (1 = normal); `db` lo baja o sube respecto al valor de la receta.
-func _sonido(tono: float, db: float = 0.0) -> void:
-	Sonido.efecto("ui_click", db, tono)
+func _sonido(_tono: float, _db: float = 0.0) -> void:
+	# Silencio temporal: no reemplazar papel/madera por tonos electrónicos genéricos.
+	pass
 
 # ------------------------------------------------------------------ navegación
 func pantalla_actual() -> String: return nav.actual()
@@ -360,7 +396,9 @@ func _crear_codigo(padre: Control) -> void:
 	var v := _fondo_pantalla("codigo", 860, 470, padre)
 	l_codigo_titulo = TemaHud.etiqueta("", 28, TemaHud.ACENTO); l_codigo_titulo.add_theme_font_override("font", TemaHud.fuente()); v.add_child(l_codigo_titulo)
 	te_codigo = TextEdit.new(); te_codigo.custom_minimum_size = Vector2(800, 170); te_codigo.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	te_codigo.add_theme_font_size_override("font_size", 14); v.add_child(te_codigo)
+	te_codigo.add_theme_font_size_override("font_size", 14)
+	TemaHud.aplicar_campo_texto(te_codigo)
+	v.add_child(te_codigo)
 	l_codigo_msg = _texto(v, "", 16, 800, Color(1.0, 0.85, 0.4))
 	fila_exportar = HBoxContainer.new(); fila_exportar.add_theme_constant_override("separation", 12); v.add_child(fila_exportar)
 	var bco := TemaHud.boton("Copiar al portapapeles", 18); bco.pressed.connect(_copiar_codigo); fila_exportar.add_child(bco)
@@ -379,7 +417,12 @@ func _refrescar_principal() -> void:
 			"copia": avisos.append("La ranura %d se recuperó de su copia de seguridad." % e["ranura"])
 			"danada": avisos.append("La ranura %d está dañada; revísala en Partidas." % e["ranura"])
 			"futura": avisos.append("La ranura %d es de una versión más nueva del juego." % e["ranura"])
-	l_aviso_ranuras.text = "\n".join(avisos); l_aviso_ranuras.visible = not avisos.is_empty()
+	l_aviso_ranuras.text = "\n".join(avisos)
+	l_aviso_ranuras.visible = not avisos.is_empty()
+	# El contenido del aviso y el botón Continuar pueden aparecer después del encaje inicial.
+	# Recalcular ahora evita que la columna invada el pie de versión con partidas recuperadas.
+	if is_instance_valid(columna) and is_inside_tree():
+		TemaHud.encajar(columna, get_viewport(), 32.0, true)
 
 func _msg(texto: String) -> void:
 	l_msg_partidas.text = texto; l_msg_partidas.visible = texto != ""
