@@ -33,7 +33,7 @@ func _ready() -> void:
 	TemaHud.dpi_prueba = 0.0; TemaHud.pantalla_prueba = Vector2.ZERO
 	Partidas.carpeta = carpeta0; Partidas.preparado = false
 	print("Fallos: ", fallos)
-	get_tree().quit()
+	get_tree().quit(1 if fallos > 0 else 0)
 
 func _caso(nombre: String, dpi: float, fisica: Vector2, vista: Vector2) -> void:
 	TemaHud.dpi_prueba = dpi; TemaHud.pantalla_prueba = fisica
