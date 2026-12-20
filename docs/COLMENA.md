@@ -634,3 +634,18 @@ Distribución:
 Extensiones más frecuentes: 72 `.gd`, 51 `.uid`, 23 `.md`, 22 `.png`, 18 `.tscn`, 15 `.json`, 7 `.ogg`, 4 `.zip`, entre otras.
 
 **Alcance:** el inventario de rutas es completo para el árbol `main`; la lectura semántica de los 240 archivos todavía no está terminada. El siguiente bloque debe recorrer scripts, datos, escenas, pruebas, recursos y archivos GENESIS, enlazándolos con entradas/PR y pruebas. No borrar ni modificar archivos durante la clasificación.
+
+
+### 14.22 Primera auditoría estática del núcleo y la etapa celular
+
+Se creó [docs/auditorias/AUDITORIA_ESTATICA_MODULOS_CELULA_2026-12-20.md](auditorias/AUDITORIA_ESTATICA_MODULOS_CELULA_2026-12-20.md), con SHA de cada archivo inspeccionado, arquitectura observada, fortalezas y hallazgos S-001–S-014.
+
+Hallazgos prioritarios:
+- S-001/S-002: selector de inicio limita a galaxia 0, estrellas de cierto rango, planetas rocosos/oceánicos y atmósfera N₂/O₂; no permite elegir los cinco hábitats ni respeta atmósfera primordial.
+- S-003: el código genera el mundo por semilla dentro de galaxia 0; aún no representa el universo canónico compartido descrito por el PO en PR #42.
+- S-004: fase evolutiva de estrellas se sortea independientemente de masa/edad.
+- S-005: `Genoma.dieta()` en main sigue confundiendo fotorrecepción con fototrofia; la corrección #45 no está integrada.
+- S-006–S-010: faltan energía metabólica general, descendencia autónoma/herencia, linaje real, estreses separados y mecánicas propias completas de los cinco hábitats; las partes disponibles tampoco coinciden con todo el diseño.
+- S-011–S-014: las pruebas cubren una base útil, pero no verifican esos sistemas ni sustituyen validación física/auditiva.
+
+Estas son observaciones estáticas sobre `main`, no una prueba nueva ni un diagnóstico de las ramas 010A. Se deben cotejar con PR #55–#62 y con la coordinación vigente antes de planificar cambios.
