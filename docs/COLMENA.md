@@ -751,3 +751,15 @@ I-029 debe diseñarse como director procedural nuevo y desacoplado, no como alea
 Addendum en `AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md`: dentro de la snapshot GENESIS/E023 aparecen una demostración explícita `cispph_control_parqueaderos`, una misión `terminal_expediciones` que carga `puerta_umbral.json` y lógica de asignación de parqueaderos, además de un ZIP archivado con «Parqueadero Integrado Protocolo Umbral» en su nombre.
 
 **Clasificación:** artefactos históricos relacionados con C.I.S.P.P.H., no contenido de Ecos del Cosmos. Conservarlos intactos para trazabilidad, excluirlos del canon y de cualquier integración de código/datos/narrativa. No borrar ni mover archivos hasta aprobación expresa del PO y plan de preservación de hashes.
+
+
+### 14.31 Divergencia confirmada entre los libros de ideas de PR #14 y #33
+
+Se leyeron íntegramente las versiones de `docs/IDEAS.md` en:
+- rama base histórica `docs/memoria-y-coordinacion`: I-001–I-020;
+- HEAD de PR #14 (`chatgpt/005f-procedural-trazabilidad`, base `docs/memoria-y-coordinacion`): I-001–I-024;
+- HEAD de PR #33 (`chatgpt/spore-archive-analysis-20261217`, base `chatgpt/revision-integral-pre-E010v2-20261217`): I-001–I-020 + I-025–I-028, más protocolo de estudio Spore.
+
+**Conflicto documental:** PR #33 no contiene I-021–I-024 porque su rama parte de otra base, no de PR #14. Los dos PR están abiertos/en borrador y no integrados. No se debe reemplazar un libro por el otro ni asumir que la fusión automática conservará todas las ideas.
+
+Reconciliación requerida: crear una edición canónica que conserve I-001–I-028 con sus estados/procedencias y enlaces, añadir I-029 en la misma secuencia, respetar estados (decisión aprobada, propuesta, aplazada, en evaluación, autorizada no ejecutada) y mantener los documentos/PR originales como historial. No marcar todas las ideas como aprobadas ni implementadas.
