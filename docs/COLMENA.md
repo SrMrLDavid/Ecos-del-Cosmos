@@ -924,3 +924,14 @@ Se creó [AUDITORIA_VISUAL_CAPTURAS_HISTORICAS_2026-12-20.md](auditorias/AUDITOR
 Hallazgos: la pantalla de evolución histórica presenta una lista de partes/desbloqueos, no el editor inmersivo aprobado después; la captura de modelado solo compara dos formas, no prueba esculpido libre; las escenas de colisión son imágenes fijas y no demuestran transferencia de masa/reacreción; los hábitats tienen diferenciación visual, pero las capturas no prueban mecánicas distintas; la captura oceánica de laboratorio muestra 2,25 g, fuera del rango del selector inicial en main. Las capturas de tacto son representación visual, no prueba física.
 
 Las imágenes son evidencia histórica, no validación del HEAD actual ni de PC/Moto g54. La revisión renderizada de PR #61/#62 es una puerta distinta.
+
+
+### 14.45 Inventario de los cuatro ZIP GENESIS y verificación CRC
+
+Se inspeccionó el directorio central de los cuatro ZIP archivados:
+- Entrada 009: 51 entradas/47 archivos (17 MD, 9 GD, 5 TSCN, 3 JSON), sin caché .godot.
+- Entrada 010: 143/106 (18 MD, 9 GD, 5 TSCN, 3 JSON) y 56 archivos de caché/editor/shader .godot.
+- Entrada 023 Parqueadero: 55/55 (21 GD, 11 JSON, 9 UID, 7 TSCN); incluye demo C.I.S.P.P.H. y misión Puerta Umbral.
+- Prototipo octubre: 139/104 (6 GD, 3 TSCN) y 83 cachés .godot.
+
+**Verificación:** los 55 archivos del ZIP 023 coinciden en ruta y CRC32 con los 55 archivos extraídos bajo archivo/GENESIS/proyecto_entrada_023/ (55/55). Es copia exacta en rutas y contenido CRC32, no una versión independiente. ZIP 009/010/octubre solo tienen inventario central; no se descomprimieron ni ejecutaron. Conservar todo; no eliminar cachés de los ZIP históricos, pero excluirlas de futuras entregas limpias salvo necesidad.
