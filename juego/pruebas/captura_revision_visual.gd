@@ -67,7 +67,7 @@ func _ejecutar() -> void:
 	else:
 		push_error("La escena no expone el nodo Pausa para la captura")
 		fallos += 1
-	get_tree().paused = false
+	paused = false
 	origen.free()
 	await _esperar(3)
 	await _liberar_audio()
