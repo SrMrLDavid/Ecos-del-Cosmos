@@ -83,7 +83,7 @@ jobs:
       - name: Upload complete rendered visual review
         uses: actions/upload-artifact@v4
         with:
-          name: origin001-visual-review-1280x720-\${{ github.sha }}
+          name: origin001-visual-review-1280x720-${{ github.sha }}
           path: artifacts/visual-review/*.png
           if-no-files-found: error
           retention-days: 7
