@@ -10,7 +10,7 @@ Terminar PRs o tener CI verde no equivale a Puerta B. No se debe iniciar 010B ha
 
 ## 2. Evidencia interna de PR #61
 
-Head consultado en el informe: `8ca05be029abcc0e2c9a221c8e311f17ad1a24e7`.
+Head de código validado: `8ca05be029abcc0e2c9a221c8e311f17ad1a24e7`. HEAD actual de PR #61: `59a3800b480e20aabc944e340af8fc42be10bf60`; está dos commits por delante y el diff confirma que solo añadió documentación, sin cambios de código. No hay check-runs publicados para el HEAD documental actual, pero el código coincide con el HEAD validado.
 
 - CI Godot 4.7.2 #50570018140: éxito global; importación/clases, pruebas de apertura/traspaso/microcinemática, detector de entrada (34 comprobaciones), batería funcional/UI, diagnósticos y audio estricto con 0 fallos y código 0.
 - Revisión renderizada #50570018124: seis capturas 1280×720 (menú, dos vistas de opciones, protocélula teclado, protocélula táctil simulada y pausa).
@@ -41,7 +41,7 @@ Pero el check de paquete de #62 falla en `prueba_cinematica_fases.gd` por asigna
 
 La guía dice expresamente que no se consideran terminados: historia/diálogos/canon de apertura, etapas posteriores, certificación de hardware, audio final ni exportación Windows/Android si no se indica una build exportada y probada.
 
-La guía fue creada accidentalmente en main y luego retirada; el historial conserva ambos commits. El archivo de main no está presente. La copia correcta vive en la rama #62.
+La guía fue creada en main mediante d64ed28 y retirada por adb730f seis minutos después; el historial conserva ambos commits. El archivo de main no está presente. La copia correcta vive en la rama #62.
 
 ## 5. Observaciones del PO sobre contenido 010A
 
@@ -82,3 +82,8 @@ La coordinación más reciente en memoria del proyecto establece que ChatGPT com
 | ZIP fuente + manifiesto final + aceptación PO | No entregado/aceptado |
 
 **Veredicto:** 010A no está aceptada. 010B permanece bloqueada hasta aceptación explícita del PO. El proyecto puede continuar evolucionando en la fase actual una vez que la auditoría y las puertas de revisión estén claras; no se debe confundir el cierre documental con una build aceptada.
+
+
+## 8. Estado de main y protección de rama
+
+El historial registra dos pares de escrituras documentales directas a main: 77345ba/1f4bba7 (informe Claude A añadido y revertido) y d64ed28/adb730f (guía PO añadida y retirada). No hubo cambios de código. La autoría GitHub aparece como la cuenta del PO, pero no determina si la acción fue manual o automatizada. Evaluar branch protection en DEC-002; no cambiar ajustes sin aprobación.
