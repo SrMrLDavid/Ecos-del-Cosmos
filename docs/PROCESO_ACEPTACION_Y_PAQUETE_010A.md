@@ -213,3 +213,12 @@ Archivos:
 Commits: `bcb2a24f06486acbd1dd61024e4fa3ca5609bf52`, `9e34904aedfb361017480d2351163353fed647d8`, `d77d1959f7cb0883a09abcb81181d24bba62db8d`.
 
 Estado: implementación subida a la rama del PR #62; CI headless, revisión renderizada y empaquetado están en curso. No se declara validado hasta que terminen y se inspeccionen sus resultados. Es una ampliación visual acotada del ecosistema, no una etapa nueva ni una afirmación de que la evolución completa esté implementada.
+
+
+## 16. Sistema joven: carriles orbitales independientes — 2026-12-20
+
+Se corrigió la animación del sistema joven en `juego/scripts/vista/cinematica_inicio.gd`. Antes los protoplanetas se colocaban en radios iniciales distintos pero la animación contraía cada radio hasta el 80% durante la fase, haciendo que las órbitas parecieran converger. Ahora cada cuerpo conserva un semieje mayor propio, recibe excentricidad baja e inclinación deterministas por índice, y se anima sobre una órbita elíptica simplificada. Se añadieron carriles orbitales tenues como guía visual. La velocidad angular sigue diferenciada por distancia.
+
+Commit: `42345260260dd47a806ec17600a7c42383b3a4e2`.
+
+Alcance: mejora de legibilidad y coherencia visual de la fase de sistema joven; no constituye todavía una simulación gravitatoria N-cuerpos ni implementa la historia/lore persistente de cada planeta. Pendiente: CI, inspección de capturas y revisión en la cámara de la cinemática, especialmente separación de carriles y legibilidad en Compatibility.
