@@ -158,3 +158,33 @@ Se compararon los 55 archivos del ZIP con los 55 archivos bajo `archivo/GENESIS/
 Los ZIP 009, 010 y octubre se inventariaron por directorio central, pero no tienen una carpeta extraída equivalente en main para comparar contenido. El ZIP 010 y el prototipo de octubre incluyen cachés .godot que no deben formar parte de futuras entregas limpias salvo necesidad explícita; conservarlos en el archivo histórico intactos.
 
 **Límite:** no se descomprimieron ni ejecutaron los ZIP 009/010/octubre. Sus listas de archivos y tamaños son evidencia estructural, no validación de ejecución.
+
+## Addendum — comparación CRC32 de los proyectos ZIP 009/010/octubre con E023
+
+Se compararon los CRC32 del directorio central de cada ZIP contra el contenido de los archivos correspondientes en `archivo/GENESIS/proyecto_entrada_023/`. Esto verifica igualdad exacta de bytes para los archivos de texto/escena consultados, sin extraer los ZIP completos.
+
+| ZIP | Rutas comunes con E023 | Contenido idéntico | Diferencias detectadas |
+|---|---:|---:|---|
+| Entrada 009 | 30 | 26 | `project.godot`, `scenes/panel_planeta.gd`, `scenes/prueba_mineria_3d.gd`, `scenes/principal.gd` |
+| Entrada 010 | 32 | 28 | `project.godot`, `scenes/panel_planeta.gd`, `scenes/prueba_mineria_3d.gd`, `scenes/principal.gd` |
+| Prototipo octubre | 21 | 16 | `project.godot`, `scenes/fondo_espacial.gd`, `scenes/panel_planeta.gd`, `scenes/principal.gd`, `scenes/superficie_planeta.gd` |
+
+Entre Entrada 009 y 010, dos de esos cuatro archivos tienen CRC distinto: `project.godot` y `scenes/prueba_mineria_3d.gd`; `panel_planeta.gd` y `principal.gd` mantienen el mismo CRC entre ambos ZIP. Esto demuestra que la entrega 010 no es una copia binariamente idéntica a 009, aunque comparten gran parte del proyecto.
+
+### Documentos incluidos en los ZIP y que no aparecen como archivos separados en main
+
+Entrada 009 contiene 17 Markdown: `DIRECCION_ARTISTICA_HIBRIDA_Y_REGLAS_MATERIALES.md`, `ARQUITECTURA_CIENCIA_Y_RECURSOS.md`, `PROPUESTA_HISTORIA_Y_CINEMATICA.md`, instrucciones de Entradas 002–007/009 y registros 005–007/009, además de `LEEME_PRIMERO.md`.
+
+Entrada 010 contiene 18 Markdown: conserva los tres documentos anteriores, añade `REFERENCIA_CONSTRUCCION_PROTOTIPO_HTML.md`, instrucciones 002–007/010 y registros 005–007/010, y `LEEME_PRIMERO.md`.
+
+El prototipo temprano de octubre no contiene Markdown en el ZIP. Los documentos de 009/010 son fuentes históricas potencialmente valiosas, pero todavía no se han podido leer por dentro del ZIP ni se ha demostrado que su contenido esté completamente migrado a los documentos actuales. Deben quedar como recuperación documental prioritaria, no como archivos perdidos confirmados.
+
+### Interpretación
+
+- E023 conserva la mayor parte del árbol de escenas y datos de 009/010, pero hay cuatro archivos comunes con contenido diferente; la prueba CRC no permite determinar por sí sola qué cambio funcional hubo.
+- Octubre es más temprano: 5 de 21 archivos comunes difieren de E023, incluyendo fondo espacial, panel de planeta, principal, superficie y configuración.
+- `project.godot` cambia en cada snapshot comparada, por lo que debe revisarse la configuración por versión cuando se recupere cualquiera de estos ZIP.
+- Los archivos `.godot/` de 010/octubre son cachés locales; no tratarlos como código ni como requisitos para reconstrucción.
+- Antes de rescatar, comparar documentación de instrucciones/registros con GENESIS/EON/ORIGIN y registrar qué decisiones siguen vigentes. No copiar proyectos completos ni reemplazar main.
+
+**Límite:** los CRC se calcularon contra el contenido de las entradas ZIP del directorio central y los archivos extraídos correspondientes de E023; no se extrajeron ni ejecutaron los ZIP 009/010/octubre. Las diferencias de contenido están identificadas, pero no caracterizadas línea por línea.
