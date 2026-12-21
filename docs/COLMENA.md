@@ -1265,3 +1265,15 @@ Informe: [AUDITORIA_LINAJE_Y_DELTAS_PR55_60_2026-12-21.md](auditorias/AUDITORIA_
 Se verifica la cadena #55 → #57 → #58 → #59 → #60, y se identifica **#56 como rama alternativa divergente de carga**, no como antecesora de #57. Ambas tocan `carga.gd`/`carga_lamina.gd`, pero no se debe asumir que las mejoras de dioramas de #56 están incorporadas en #57. Se describen los cambios representativos de menú/pausa (#55), dioramas y temporización (#56), captura de carga (#57), preparación/liberación diferida de fases (#58) y microcinemática de primera división (#59).
 
 Queda pendiente comparar #56/#57 por archivo y verificar carga en hardware lento, memoria al cambiar fases y evento real de primera división. Ninguna de estas PR se considera aceptada.
+
+
+
+### 14.73 Reconciliación archivo por archivo PR #56/#57 — pantalla de carga (21-dic-2026)
+
+Informe: [RECONCILIACION_ARCHIVO_POR_ARCHIVO_PR56_PR57_CARGA_2026-12-21.md](auditorias/RECONCILIACION_ARCHIVO_POR_ARCHIVO_PR56_PR57_CARGA_2026-12-21.md).
+
+La comparación de heads confirma que #56 y #57 parten de la misma base 010A.3, pero divergen; #56 no es antecesora de #57. La revisión de `carga.gd`, `carga_lamina.gd` y `prueba_carga_artesanal.gd` confirma que #57 conserva el núcleo funcional de #56 y añade la placa de continuación, su ocultación en errores y comprobación específica. En las texturas de dioramas, #57 elimina repetición y reduce alfas para corregir el mosaico observado en la captura.
+
+#57 incorpora además `captura_carga_visual.gd` y el workflow `010a4-carga.yml`. El informe reconciliado atribuye CI funcional #50562286835 y CI visual #50562286677 a SHA `0cd283b1f856ee5ebe223816311f5aa6732324e6`; el head actual `481944f` está un commit documental por delante y el compare muestra solo cambios en dos documentos, no en código de carga. Las capturas 1280×720 fueron generadas/inspeccionadas según el informe. Persisten limitaciones: Windows/Radeon antiguo, Moto G54, otros tamaños/orientaciones, audio con aborto 134 y aceptación PO.
+
+**Conclusión:** #57 es la rama reconciliada que continúa la cadena #55→#57→#58→#59→#60; #56 queda como alternativa histórica divergente. No se fusiona ni se modifica main. 010A.4 sigue pendiente de validación física y aceptación explícita del PO.
