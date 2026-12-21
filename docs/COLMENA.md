@@ -1043,3 +1043,23 @@ La consulta recursiva de la raíz del repo marca `truncated=true` y expone solo 
 Se añadió §14 (corrigendum) al estudio de Spore en PR #38 porque su subsección 13.1 aún conservaba 8.759 PNG, aunque otras secciones tenían el valor corregido 8.851. El informe de archivos históricos incluye el procedimiento completo y las extensiones del árbol de audio.
 
 Límite preservado: inventario estructural, no escucha ni decodificación de audio; sin licencias individuales verificadas y sin autorización de copiar activos propietarios.
+
+
+### 14.55 Comparación semántica dirigida de código de ZIP 009/010/octubre frente a E023
+
+Informe: [AUDITORIA_COMPARACION_SEMANTICA_ZIP_009_010_OCTUBRE_E023_2026-12-21.md](auditorias/AUDITORIA_COMPARACION_SEMANTICA_ZIP_009_010_OCTUBRE_E023_2026-12-21.md).
+
+Se abrió la tabla central de los ZIP, se verificaron CRC32 de seis archivos dirigidos y se contrastaron sus contenidos extraídos con la snapshot E023:
+- ZIP 009: 51 entradas (47 archivos no-directorio).
+- ZIP 010: 143 entradas (106 archivos no-directorio, 56 en cachés `.godot/`).
+- Prototipo octubre: 139 entradas (104 archivos no-directorio, 83 en cachés `.godot/`).
+- Entre 009 y 010: 45 archivos comunes; 43 idénticos y 2 distintos (`project.godot`, `scenes/prueba_mineria_3d.gd`). 009 conserva dos Markdown propios y 010 añade tres Markdown y dos UID, además de cachés.
+- Entrada 009: excavación persistente, heurística de estabilidad local y soportes visuales sin colisión.
+- Entrada 010: cinco piezas de construcción, reglas locales de apoyo, desmontaje y migración por copia de un guardado 009 a un archivo 010 independiente.
+- E023: evolución posterior del mismo script con refugios, costes, evaluación pura de colocación, vista fantasma, módulos y persistencia extendida.
+- `panel_planeta.gd` y `principal.gd` integran el «Protocolo de Umbral» posteriormente en E023; `fondo_espacial.gd` y `superficie_planeta.gd` seleccionados coinciden exactamente entre 009/010 y E023.
+- Octubre es un prototipo anterior con superficie más sencilla y otra estrategia de fondo.
+
+Se observó además que `project.godot` de ZIP 010 conserva el nombre de presentación «Entrada 009 (experimental)», aunque sus scripts/guardados describen Entrada 010. La snapshot archivada bajo `proyecto_entrada_023` contiene rótulos mixtos (configuración Entrada 022, script de minería rotulado 021); conservarlo como asunto de trazabilidad, no renumerar por inferencia.
+
+**Alcance:** comparación dirigida de seis rutas, no revisión exhaustiva de todos los archivos ni runtime. No se importó, corrigió ni ejecutó código. La tarea AUD-056 permanece abierta para el resto de diffs y archivos históricos.
