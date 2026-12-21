@@ -1231,3 +1231,14 @@ Se leyó el workflow `010a-package-review.yml` completo: valida SHA del binario 
 Se revisaron los arneses de apertura y microcinemática. La captura de primera división prepara manualmente `simulacion.divisiones = 1` y llama `_hijas()`; prueba el integrador visual/UI/cámara con hijas creadas, no el recorrido biológico completo de la acción de dividir. PR #62 añade escala/pigmento individual deterministas a microbios, pero eso es variación fenotípica visual, no selección natural, herencia, adaptación o autonomía.
 
 Persisten el fallo Godot 4.7.2 de `TorusMesh.radial_segments`, las observaciones PO de colisión/acreción y la falta de pruebas físicas/aceptación. PR #62 no se declara aceptada.
+
+
+### 14.70 Revisión ampliada del tema artesanal y menú PR #39 (21-dic-2026)
+
+Informe: [REVISION_AMPLIADA_UI_ARTESANAL_PR39_2026-12-21.md](auditorias/REVISION_AMPLIADA_UI_ARTESANAL_PR39_2026-12-21.md).
+
+La lectura completa de `tema_artesanal.gd` confirma cuatro texturas procedurales RGBA8 de 96×96, deterministas y cacheadas; no se cargan imágenes externas ni se genera textura por frame. `tema_hud.gd` cambia paneles/controles al lenguaje papel/cartón/madera y añade foco y respuesta animada. Se anota una posible incompatibilidad: `TemaHud.estilo()` conserva la firma, pero ignora radio y borde previos; falta barrer todos los call sites.
+
+El menú conserva su escena ambiental 3D y navegación de partidas/opciones, con criatura decorativa mate y logo terracota. No añade I-029, biblioteca persistente, lanzador general de creadores ni ayuda completa. La retirada temporal de sonidos UI sintéticos no equivale a diseño sonoro final.
+
+Las pruebas y workflow verifican estructura y capturas Linux/Xvfb a 1280×720, no hardware objetivo, mando físico, tacto real ni aceptación PO.
