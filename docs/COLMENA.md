@@ -1118,3 +1118,18 @@ La consulta directa del inventario Git confirma 97 ramas y 62 PR:
 Las 8 ramas ChatGPT alternativas deben compararse árbol/commits frente a PR #55–#62 antes de considerarlas redundantes. Los 25 backups se conservan como snapshots; algunos comparten SHA, sin que eso autorice borrar refs. `eon-respaldo` tiene las 59 rutas aparentes que ya fueron identificadas como copias idénticas reubicadas. No se borró ni renombró ninguna rama.
 
 Informe actualizado: [INVENTARIO_RAMAS_Y_PR_2026-12-20.md](auditorias/INVENTARIO_RAMAS_Y_PR_2026-12-20.md), addendum de 21-dic.
+
+
+### 14.60 Procedencia preliminar del libro de ideas I-001–I-029
+
+Informe: [AUDITORIA_PROCEDENCIA_LIBRO_IDEAS_I001_I029_2026-12-21.md](auditorias/AUDITORIA_PROCEDENCIA_LIBRO_IDEAS_I001_I029_2026-12-21.md).
+
+Las fuentes difieren:
+- PR #1 / `docs/memoria-y-coordinacion`: I-001–I-020.
+- PR #14 / `chatgpt/005f-procedural-trazabilidad`: I-001–I-024.
+- PR #33 / `chatgpt/spore-archive-analysis-20261217`: I-001–I-020 + I-025–I-028; no incluye I-021–I-024.
+- PR #63: I-029 (ventana viva al universo/menú/carga).
+
+La cobertura de PR #33 parte de otra base; la ausencia de I-021–I-024 no prueba que fueran retiradas. La coincidencia numérica no demuestra equivalencia semántica ni aprobación PO. I-029 sigue en Bandeja y mantiene abierta la distinción entre evento visual decorativo y evento real persistente.
+
+Regla: no crear un único libro que reemplace las fuentes. Construir primero una matriz de procedencia/redacción/autoría/fecha/relaciones/decisión PO/estado y conservar todas las versiones. AUD-050 continúa abierta: falta comparación de cada ficha y sus variantes.
