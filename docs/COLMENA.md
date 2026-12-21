@@ -1541,3 +1541,15 @@ Rama privada study `c91aa604...`, árbol completo/no truncado. Los 10 CSV contie
 La columna LFS indica regla por extensión, no verificación individual del objeto. 22.820 rutas coinciden con regla; 21.366 blobs Git únicos entre ellas, consistente con los 21.366 objetos LFS reportados en el índice. Un puntero .dds confirma que el Git blob SHA/tamaño no es el SHA-256/tamaño del binario. Los CSV no contienen SHA-256 original, CRC32 ZIP ni procedencia P1/P2 por ruta, y no cubren la carpeta Spore Audio.
 
 **Estado:** manifiestos completos y verificados estructuralmente; validación binaria individual/LFS y procedencia separada P1/P2 siguen pendientes.
+
+
+
+### 14.94 Auditoría de rama Spore Audio — inventario y límites (21-dic-2026)
+
+Informe: [AUDITORIA_RAMA_AUDIO_SPORE_INVENTARIO_Y_LIMITES_2026-12-21.md](auditorias/AUDITORIA_RAMA_AUDIO_SPORE_INVENTARIO_Y_LIMITES_2026-12-21.md).
+
+Rama privada `carga/referencias-spore-p1-p2`, head `37da3548...`. El subárbol `Spore Audio/` tiene 29.771 archivos, 4 directorios, ≈2,06 GiB, 29.063 blobs Git únicos y 708 rutas duplicadas. Predominan 20.411 .snr y 8.848 .prop_t. La carpeta Game & Graphics mantiene exactamente el mismo SHA de árbol que main; la rama añade Audio y Player Creations. El README raíz no documenta esos subárboles.
+
+Los .prop_t contienen curvas de lip-sync, no audio. Los .snr no se decodificaron ni escucharon. No copiar, samplear ni redistribuir sonidos Spore. Los siete OGG propios de Ecos requieren escucha independiente del PO; el inventario Spore no los valida.
+
+**Estado:** inventario estructural confirmado; evaluación auditiva pendiente.
