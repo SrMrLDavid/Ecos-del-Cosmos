@@ -1242,3 +1242,17 @@ La lectura completa de `tema_artesanal.gd` confirma cuatro texturas procedurales
 El menú conserva su escena ambiental 3D y navegación de partidas/opciones, con criatura decorativa mate y logo terracota. No añade I-029, biblioteca persistente, lanzador general de creadores ni ayuda completa. La retirada temporal de sonidos UI sintéticos no equivale a diseño sonoro final.
 
 Las pruebas y workflow verifican estructura y capturas Linux/Xvfb a 1280×720, no hardware objetivo, mando físico, tacto real ni aceptación PO.
+
+
+### 14.71 Reconciliación del linaje real PR #31/#39/#54/#60/#61/#62 (21-dic-2026)
+
+Informe: [RECONCILIACION_LINAJE_PR31_39_54_60_61_62_2026-12-21.md](auditorias/RECONCILIACION_LINAJE_PR31_39_54_60_61_62_2026-12-21.md).
+
+Se verificaron bases y heads exactos:
+- #39 apila sobre #31 (E010p microbio sensorial), no directamente sobre main.
+- #54 es un PR independiente de diagnóstico Claude, basado en el SHA histórico `4374607`; informa a la línea posterior, pero no forma parte de la cadena de bases #60/#61/#62.
+- #60 → #61 → #62 sí es una cadena apilada exacta: #61 usa el head de #60 como base y #62 usa el head de #61.
+- #39/#61/#62 comparten merge-base `13623c4` con main y el compare detecta cuatro commits posteriores en main; no se deben rebasar o fusionar automáticamente.
+- Se corrige una comparación anterior que había usado una rama de audio antigua en vez del head real de PR #61.
+
+La distinción importa para no atribuir a cada PR todo el código heredado de su padre. Todas siguen abiertas/borrador y sin aceptación PO.
