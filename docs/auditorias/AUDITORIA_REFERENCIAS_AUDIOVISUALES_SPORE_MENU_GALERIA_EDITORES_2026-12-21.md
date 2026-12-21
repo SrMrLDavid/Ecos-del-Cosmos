@@ -223,3 +223,15 @@ Estas observaciones confirman que la necesidad del editor no nace del vídeo rec
 - Las capturas de CI son evidencia de una revisión puntual de esas ramas; no son evidencia del aspecto actual de `main`, ni aceptación final.
 
 **Consecuencia de planificación:** separar tres entregas que se estaban mezclando en la conversación: (a) lenguaje visual artesanal de UI, (b) observatorio/menú vivo y navegación contextual, (c) sistemas de biblioteca/creación/editor. Ninguna se debe dar por resuelta porque PR #39 cambie el tema de botones o porque Spore tenga una galería.
+
+
+## 16. Revisión de los otros repositorios conectados y separación de proyectos
+
+La búsqueda de repositorios instalados devolvió tres repositorios del propietario:
+- `SrMrLDavid/Ecos-del-Cosmos` — repositorio principal del videojuego.
+- `SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos` — repositorio privado de material de referencia P1/P2.
+- `SrMrLDavid/CISPPH` — proyecto académico independiente de control de acceso de parqueaderos.
+
+Se leyó el README y se inspeccionó el árbol completo de `CISPPH/main` (155 entradas, no truncado). El repositorio contiene simulador Godot, prototipo Arduino, sistema Python, web y documentación de C.I.S.P.P.H.; no es un repositorio de Ecos del Cosmos. Sus reglas, credenciales de demostración, código de parqueadero y documentación no deben incorporarse al videojuego. Los archivos C.I.S.P.P.H. encontrados dentro de `archivo/GENESIS/proyecto_entrada_023` ya se clasificaron como archivo de ese proyecto y no como módulos de Ecos.
+
+La referencia privada Spore se conserva como repositorio de investigación/archivo, no como fuente para copiar assets o código. El repositorio principal Ecos es el único destino de implementación del juego. Esta separación debe mantenerse en el grafo de fuentes y en Trello.
