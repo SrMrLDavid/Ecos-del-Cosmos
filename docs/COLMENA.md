@@ -1483,3 +1483,15 @@ Base inspeccionada: main SHA `adb730f0e43a707a2f03fbbbdd351fd02f2f6241`. `Partid
 El diccionario de planeta no guarda estado biológico/virginidad/historial de extinción ni reserva de origen. Semillas distintas desplazan la búsqueda, pero no garantizan planetas únicos. `Partida.mundo()` tampoco maneja `{}` si el selector no encuentra candidato. `prueba_universo.gd` comprueba determinismo/valores físicos y un único mundo encontrado; no prueba virginidad, unicidad, reserva, anoxia, los cinco hábitats ni galaxias múltiples.
 
 **Conclusión:** PR #42/#43 son arquitectura/documentación, no implementación. La regla de planeta virgen y universo compartido sigue pendiente en main; el filtro de oxígeno es una brecha científica concreta. Sin cambios de código.
+
+
+
+### 14.89 Auditoría de main: calidad, rendimiento y Compatibility (21-dic-2026)
+
+Informe: [AUDITORIA_MAIN_CALIDAD_RENDIMIENTO_Y_COMPATIBILITY_2026-12-21.md](auditorias/AUDITORIA_MAIN_CALIDAD_RENDIMIENTO_Y_COMPATIBILITY_2026-12-21.md).
+
+Base main SHA `adb730f`. Main solo contiene `Ajustes` como heurística: clasifica por cadenas del adaptador, móvil y núcleos. No mide RAM/VRAM/temperatura/FPS/frametime ni cambia calidad dinámicamente. Las clases `Calidad`, `VigilanteCalidad` y laboratorio de PR #4 no están en main. Compatibility está configurado para escritorio/móvil; la documentación visual aún pide validación Godot 4.7.2/hardware real.
+
+Los presupuestos de FPS/geometría/draw calls/luces/partículas son provisionales y memoria sigue «a medir». No hay benchmark de main; pruebas física/jugable/arquitectura no son pruebas de rendimiento. Main crea buses de audio dinámicamente, mientras la corrección estática de #53/#61 sigue en ramas no fusionadas.
+
+**Estado:** no se ha validado PC Radeon ni Moto G54; objetivo extremo de memoria no está medido. Sin cambios de código.
