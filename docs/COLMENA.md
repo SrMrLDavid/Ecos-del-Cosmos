@@ -1444,3 +1444,6 @@ El ZIP Octubre está archivado con SHA-256. AUD-056 ya comparó 21 rutas comunes
 
 
 **Complemento §14.85:** el proyecto 023 también conserva dos escenas 3D aisladas (Entrada 006 y prueba de minería 3D/010–015/021), pero ninguna es la escena de inicio. `project.godot` sigue abriendo `principal.tscn` 2D. Son pruebas históricas, no evidencia de que el proyecto principal ya fuera 3D.
+
+
+**Aclaración CRC §14.55:** la tabla semántica inicial de seis archivos mostraba 009/010/E023, no Octubre. La matriz complementaria separa las comparaciones: fondo_espacial.gd y superficie_planeta.gd coinciden entre 009/010/E023, pero son dos de las cinco diferencias de Octubre; prueba_mineria_3d.gd no aparece entre las 21 rutas comunes de Octubre. Véase la sección 7 del informe.
