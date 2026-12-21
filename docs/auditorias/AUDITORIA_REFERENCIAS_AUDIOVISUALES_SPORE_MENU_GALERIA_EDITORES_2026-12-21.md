@@ -173,3 +173,31 @@ Hallazgos verificados en código:
 - Mapear en Ecos todos los scripts/escenas de HUD, pausa, editores, catálogo, guardado, opciones y tutoriales.
 - Comparar el editor actual y la decisión PO del 16-dic (variación heredable, selección guiada por linaje/entorno y desbloqueo después de la primera división) antes de diseñar un editor de criatura independiente.
 - Definir si estructuras/vehículos son sistemas creativos futuros, contenido de etapa o ideas no aprobadas; no convertir la referencia de Spore en compromiso de alcance.
+
+
+## 12. Barrido de escenas y scripts principales relacionados con editores/biblioteca/HUD
+
+Se volvió a consultar el árbol completo de `main` (273 entradas, no truncado) y se listaron todas las escenas, scripts y pruebas bajo `juego/`.
+
+- Escenas de juego: `aviso.tscn`, `carga.tscn`, `inicio.tscn`, `juego.tscn`, `menu.tscn`, `origen.tscn`, `planeta_lab.tscn`, `vitrina.tscn`, `vitrina_comer.tscn`.
+- Pruebas: `prueba_arquitectura`, `prueba_celula`, `prueba_criatura`, `prueba_fisica`, `prueba_jugable`, `prueba_pausa`, `prueba_planeta`, `prueba_universo`, además de capturas y vitrinas.
+- `vitrina.tscn` solo instancia `vitrina_criatura.gd`, que muestra dos organismos (genoma base y genoma con todas las partes) desde una cámara fija y guarda capturas. No es un editor interactivo ni una galería persistente.
+- `vitrina_comer.gd` es una demostración automatizada de ingestión y movimiento, no un editor.
+- `Genoma` define rasgos actuales y genera una malla SDF procedural; `con_parte` añade tipos de rasgo al diccionario. En el código leído no se encontró una interfaz de arrastrar/colocar, esculpir, conectar anatómicamente o guardar una creación desde un editor.
+- `Pausa` es una UI reutilizable con reanudar, cambio de calidad, volumen de música/efectos, volver al menú y mostrar FPS/memoria/objetos/draw calls. Es un HUD de pausa, no un panel de opciones completo.
+- `Ajustes` persiste calidad, música, efectos y FPS en JSON; el nivel automático se decide por nombre de adaptador, si es móvil y número de núcleos. La limitación de no usar VRAM/RAM/FPS medidos ya está registrada en AUD-020/AUD-039.
+- El menú principal ofrece Continuar/Nueva partida/Laboratorio de planetas/Opciones/Salir. No presenta galería, creador general ni ayuda en el menú actual.
+- La carga ofrece cuatro láminas, consejos y progreso; no hay aún un director de microescenas 3D contextual.
+- La cinemática inicial es una secuencia fija de 40,5 s y su error CI sigue registrado en BUG-001/PR #62.
+
+**Conclusión acotada:** en el `main` actual no se identificó una escena de editor general de criaturas, una galería persistente de creaciones ni un creador de edificios/vehículos. Se identificaron herramientas de modelado procedural y vitrinas de prueba. Esto no descarta que existan diseños, código en ramas no fusionadas o prototipos históricos; esos orígenes deben buscarse antes de decidir si construir desde cero o rescatar/reconstruir.
+
+## 13. Prioridad sugerida para la siguiente auditoría de juego
+
+1. **Protocélula y genoma:** comparar el sistema actual de rasgos SDF con decisiones PO de herencia/variación, selección y energía; distinguir editor de evolución emergente.
+2. **HUD por etapa:** inventariar `TemaHud`, `Pausa`, escena celular y superficie; comprobar si se puede unificar lenguaje sin forzar el mismo panel en todas las escalas.
+3. **Biblioteca y persistencia:** buscar cualquier serialización, catálogo, guardado de genomas/artefactos, miniaturas e IDs; determinar qué existe realmente.
+4. **Editores de organismo:** revisar ramas/PR no fusionados, prototipos y decisiones D-23/PO; no dar por hecho que se quiere un editor libre tipo Spore. La decisión actual incluye variación heredable y selección guiada por linaje/entorno.
+5. **Creadores de estructuras/vehículos:** primero confirmar alcance de juego y etapas oficiales; las referencias no son una orden de añadir esos sistemas.
+6. **Ayuda/tutoriales:** consejos actuales de carga frente a ayuda contextual, glosario científico y tutorial de controles.
+7. **Menú I-029/PR #39:** separar navegación del universo, identidad artesanal, cámara, lanzador de modos y biblioteca en subsistemas distintos; presentar una propuesta original después de reconciliar decisiones previas.
