@@ -1256,3 +1256,12 @@ Se verificaron bases y heads exactos:
 - Se corrige una comparación anterior que había usado una rama de audio antigua en vez del head real de PR #61.
 
 La distinción importa para no atribuir a cada PR todo el código heredado de su padre. Todas siguen abiertas/borrador y sin aceptación PO.
+
+
+### 14.72 Auditoría de linaje y deltas PR #55–#60 (21-dic-2026)
+
+Informe: [AUDITORIA_LINAJE_Y_DELTAS_PR55_60_2026-12-21.md](auditorias/AUDITORIA_LINAJE_Y_DELTAS_PR55_60_2026-12-21.md).
+
+Se verifica la cadena #55 → #57 → #58 → #59 → #60, y se identifica **#56 como rama alternativa divergente de carga**, no como antecesora de #57. Ambas tocan `carga.gd`/`carga_lamina.gd`, pero no se debe asumir que las mejoras de dioramas de #56 están incorporadas en #57. Se describen los cambios representativos de menú/pausa (#55), dioramas y temporización (#56), captura de carga (#57), preparación/liberación diferida de fases (#58) y microcinemática de primera división (#59).
+
+Queda pendiente comparar #56/#57 por archivo y verificar carga en hardware lento, memoria al cambiar fases y evento real de primera división. Ninguna de estas PR se considera aceptada.
