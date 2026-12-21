@@ -38,15 +38,20 @@ La definición IAU exige que orbiten el Sol, tengan gravedad suficiente para ser
 
 **Matiz:** «planeta enano» no significa simplemente planeta pequeño. La limpieza orbital es criterio dinámico.
 
-### CC-26 — sublunas
-Kollmeier & Raymond (MNRAS 2019) estudiaron estabilidad tidal/dinámica. No se conocen sublunas en el Sistema Solar; el estudio encuentra que solo sublunas pequeñas podrían sobrevivir alrededor de lunas grandes y distantes (p.ej., la Luna, Callisto, Titan/Iapetus bajo ciertos supuestos). La estabilidad depende de mareas, separación, masa, edad y perturbaciones; posibilidad teórica no es detección.
+### CC-26 — lunas
+Las lunas naturales son satélites que orbitan planetas u otros cuerpos; su diversidad orbital, composición y actividad modifica mareas, calentamiento interno, estabilidad axial, iluminación y disponibilidad de nichos. Las lunas son objetos observados [E], pero el efecto sobre habitabilidad no es uniforme: depende de masa, distancia, excentricidad, inclinación, resonancias y propiedades del cuerpo anfitrión.
 
-**Matiz:** mantener [H]/[D], nunca presentarlas como objetos observados. El exomoon candidato Kepler-1625b-I que se discute en el paper no está confirmado como luna ni como anfitrión de una subluna.
+**Matiz:** no afirmar que toda luna provoca mareas habitables ni que todas las pozas de marea requieren una luna grande. La relación mareas–hábitat es causal y depende de parámetros, no una regla universal.
 
-### CC-27–CC-28 — centauros y objetos transneptunianos
-NASA sitúa objetos del cinturón de Kuiper más allá de Neptuno, aproximadamente 30–55 UA en su descripción educativa; centauros son cuerpos en órbitas entre gigantes (típicamente Júpiter–Neptuno), dinámicamente inestables y posiblemente conectados con poblaciones transneptunianas. No mezclar Centauros, Kuiper y Nube de Oort como una misma región.
+### CC-27 — posibles sublunas
+Kollmeier & Raymond (MNRAS 2019) estudiaron estabilidad tidal/dinámica. No se conocen sublunas confirmadas en el Sistema Solar; el estudio encuentra que solo algunas sublunas pequeñas podrían sobrevivir alrededor de lunas grandes y distantes bajo determinados supuestos. La estabilidad depende de mareas, separación, masa, edad y perturbaciones; posibilidad teórica no es detección.
 
-**Matiz:** las definiciones orbitales exactas de Centauros varían entre catálogos; indicar la convención adoptada y la clase dinámica.
+**Matiz:** mantener [H]/[D], nunca presentarlas como objetos observados. El exomoon candidato Kepler-1625b-I discutido en la literatura no está confirmado como luna ni como anfitrión de una subluna.
+
+### CC-28 — centauros y objetos transneptunianos
+NASA sitúa objetos del cinturón de Kuiper más allá de Neptuno; los centauros ocupan órbitas entre los planetas gigantes y tienen inestabilidad dinámica, con encuentros gravitatorios que pueden expulsarlos o enviarlos hacia el sistema solar interior. No mezclar Centauros, Kuiper y Nube de Oort como una misma región.
+
+**Matiz:** la definición orbital exacta de Centauros varía entre catálogos; indicar la convención dinámica usada.
 
 ### CC-29 — polvo cósmico y micrometeoritos
 El polvo interplanetario, interestelar y micrometeoritos es real y participa en química/superficies planetarias. La cantidad que llega a la Tierra depende de si se mide polvo interplanetario, partículas recuperadas, masa ablacionada o flujo atmosférico; evitar un número único sin citar método/intervalo.
@@ -102,3 +107,7 @@ La afirmación «Population III no se ha observado» fue actualizada por §14.97
 - Revisar CC-45–CC-55: biología temprana, fotosíntesis, endosimbiosis y multicelularidad.
 
 **Estado:** revisión dirigida de CC-20–CC-29 y CC-33–CC-35 completada; CC-32 actualizado por §14.97. No valida el documento científico entero.
+
+
+## Nota de corrección editorial (21-dic-2026)
+En una versión anterior de este informe se desplazó una fila: el documento científico original asigna **CC-26 a Lunas**, **CC-27 a Posibles sublunas** y **CC-28 a Centauros/TNO**. La versión actual corrige la numeración y separa la luna natural observada de la subluna hipotética. No cambiar el contenido científico original hasta su revisión documental completa.
