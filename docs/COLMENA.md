@@ -1397,3 +1397,17 @@ PR #23 es visión del PO para autonomía y resonancias, no aprobación de implem
 `docs/TAREAS.md` de #28 está fechado 15-dic y conserva estados obsoletos (T-D5 «sin ejecutar» pese a PR #6; R-01/R-02 como abiertas tras 005B). Tratarlo como snapshot histórico hasta una reconciliación autorizada.
 
 **Estado:** revisión documental añadida; sin ejecución Godot, instalación de herramientas ni cambios de código.
+
+
+
+### 14.83 Reconciliación PR #33–#38 — Spore, E010 v2 y plan 010A/010B (21-dic-2026)
+
+Informe: [RECONCILIACION_PR33_PR38_SPORE_E010V2_Y_PLAN_010A_010B_2026-12-21.md](auditorias/RECONCILIACION_PR33_PR38_SPORE_E010V2_Y_PLAN_010A_010B_2026-12-21.md).
+
+Se reconcilian los conteos P1/P2: 49.994 archivos regulares + 568 directorios = 50.562 entradas ZIP. PR #37 solo sube README y JSON resumen; los CSV de manifiestos se generaron pero siguen sin incorporarse a GitHub, y no hay copia binaria persistente. PR #33 inspeccionó tres scripts y 60 miniaturas como muestra, no cada archivo.
+
+PR #34 aclara que E010 v2 es la corrección acotada del microbio sensorial de #31, no el «Mundo celular» completo; #34 es documentación, #31 contiene el código. Pruebas físicas y aceptación PO siguen pendientes. E008 v3 «punto medio» sigue propuesta; «Escucha.» es la frase expresamente aprobada, no el guion completo.
+
+El plan #38 establece 010A secuencial y bloquea 010B hasta aceptación expresa de 010A. 010A/010B son líneas internas, no equivalencias automáticas E011/E012. La dirección artesanal está aprobada como norte creativo, pero especificación e implementación siguen pendientes; el criterio de evitar pitidos sintéticos repetitivos está aprobado, no la mezcla final. Licencias de cada recurso deben verificarse individualmente.
+
+**Estado:** reconciliación añadida; no se fusionan PR ni se declara aceptación de 010A/010B/E010 v2.
