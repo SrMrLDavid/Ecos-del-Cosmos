@@ -265,3 +265,17 @@ Verificación directa de árboles hijo:
 - La consulta recursiva de la raíz del repositorio sí marca `truncated=true` y mostró solamente 5.946 blobs en el prefijo Spore Audio; ese recuento parcial queda descartado.
 
 La cifra de 29.771 de §14.12/14.37 era correcta; se documenta el método de verificación para evitar futuras confusiones. La investigación es de estructura y metadatos, no de escucha, decodificación, licencia individual ni autorización de copia.
+
+
+## Addendum — comparación semántica dirigida de código de ZIP 009/010/Octubre (21-dic-2026)
+
+Informe específico: [AUDITORIA_COMPARACION_SEMANTICA_ZIP_009_010_OCTUBRE_E023_2026-12-21.md](AUDITORIA_COMPARACION_SEMANTICA_ZIP_009_010_OCTUBRE_E023_2026-12-21.md), enlazado también desde Colmena §14.55.
+
+Se revisaron seis rutas seleccionadas y sus funciones relevantes:
+- `project.godot`, `panel_planeta.gd`, `principal.gd`, `prueba_mineria_3d.gd`, `fondo_espacial.gd`, `superficie_planeta.gd`.
+- En el script de minería, 009 tiene 52 funciones/1.315 líneas; 010, 69/1.730; E023, 97/2.338.
+- 009 incorpora soporte visual/heurística local; 010 añade construcción con cinco piezas y migración por copia de guardado; E023 amplía el sistema con refugios, costes, evaluación de colocación, vista fantasma, módulos y persistencia posterior.
+- El «Protocolo de Umbral» aparece como desarrollo posterior en `panel_planeta.gd`/`principal.gd`; dos de las rutas seleccionadas coinciden exactamente con E023.
+- 010 tiene un nombre de proyecto heredado «Entrada 009 (experimental)»; E023 contiene rótulos internos 021/022 en una carpeta 023. Documentado como problema de metadatos, no como razón para renumerar.
+
+Esto reduce la incertidumbre sobre la evolución de las mecánicas principales, pero no cierra AUD-056: sigue pendiente estudiar las demás rutas divergentes, recursos y escenas, comparar el linaje Git completo y distinguir el código de las cachés del editor. No se ejecutó ni modificó ningún proyecto.
