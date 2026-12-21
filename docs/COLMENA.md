@@ -1649,3 +1649,17 @@ La comparación de M-01–M-04 con `DISENO_PROTOCELULA.md`, `ORIGIN_001.md` y c�
 La matriz de la auditoría separa texto de diseño, implementación, pruebas y decisiones pendientes. `DISENO_PROTOCELULA.md` enumera explícitamente muchos de estos elementos como futuros, pero los criterios de E010/E011 no están satisfechos por main.
 
 **Estado:** auditoría estática M-01–M-04 añadida. No hay cambios de código ni mecánicas aprobadas; se requiere corregir la formulación de diseño antes de implementar.
+
+
+
+### 14.103 Riesgos de prueba destructiva y cierre prematuro de protocélula (21-dic-2026)
+
+Informe: [AUDITORIA_PRUEBA_CELULA_GUARDADOS_Y_CIERRE_PREMATURO_2026-12-21.md](auditorias/AUDITORIA_PRUEBA_CELULA_GUARDADOS_Y_CIERRE_PREMATURO_2026-12-21.md).
+
+Se detectan dos bloqueadores nuevos:
+1. `prueba_celula.gd` guarda datos de prueba en `user://partida.json`, rota el archivo anterior a `.bak` mediante `Partida.guardar()`, y después elimina ambos. No preserva ni restaura los guardados originales y no usa carpeta de pruebas aislada. Ejecutada en el entorno de usuario, puede borrar partida y respaldo.
+2. `SimCelula` acumula pulsos desde el inicio. `dividir()` no reinicia ni separa los pulsos previos, y el siguiente `paso()` completa la fase si el total llega a 3. El cierre en `escena_celula` entonces guarda la etapa sin comprobar linaje vivo, tres adaptaciones/sensor, integridad >60 % ni tres pulsos posteriores a la división.
+
+La suite actual prueba que se llega a `completo`, pero no prueba esta condición de carrera/contrato ni los criterios completos de cierre.
+
+**Estado:** riesgos estáticos confirmados; prueba no ejecutada y guardados intactos. No se cambió código.
