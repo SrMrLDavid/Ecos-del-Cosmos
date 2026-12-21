@@ -1331,3 +1331,17 @@ PR #32 es un paquete documental, no implementación: revisión científica de E0
 Se reitera la secuencia obligatoria del PO: documentación → PO indica a Claude preparar E010 v2 → después de esa entrega el PO declara expresamente el turno de código de ChatGPT. No se modifica `juego/` ni se implementan propuestas en este trabajo documental.
 
 **Estado:** reconciliación añadida; referencias y propuestas no se convierten en dependencias o decisiones automáticamente.
+
+
+
+### 14.78 Reconciliación PR #4/#8/#29/#30 — plataforma, revisión y decisiones (21-dic-2026)
+
+Informe: [RECONCILIACION_PR4_PR8_PR29_PR30_PLATAFORMA_Y_DECISIONES_2026-12-21.md](auditorias/RECONCILIACION_PR4_PR8_PR29_PR30_PLATAFORMA_Y_DECISIONES_2026-12-21.md).
+
+PR #4 aporta entrada unificada, táctil, perfiles de calidad, degradación por FPS y laboratorio de Compatibility. La calidad automática se basa en nombre de adaptador/móvil/núcleos y FPS; no mide RAM/VRAM/temperatura ni garantiza el Moto G54 o el PC Radeon. El laboratorio mide efectos de una escena de referencia, no rendimiento total del juego. Las 64 comprobaciones declaradas son headless y no sustituyen hardware real.
+
+PR #8 contiene la revisión 005A y dos riesgos P1 históricos de persistencia. La prueba/código de #5 contiene contratos que responden a ambos (ranuras futuras/dañadas y migración del legado verificada); no deben seguir listándose como defectos abiertos sin demostrar que persisten en el head actual.
+
+PR #29 declara que su análisis de herencia se basa en historial Git, no diff línea a línea, y que no verificó fuentes ni jugó una sesión nueva. Su conclusión central es que la infraestructura era ORIGIN nueva, pero la experiencia visible/jugable seguía muy próxima a EON. PR #30 registra decisiones del PO del 16-dic y propuestas documentales; #32 las amplía, pero guion, R0–R6, arte y sonido siguen siendo propuestas hasta aprobación.
+
+**Estado:** revisión estática añadida; no equivale a validación física, aceptación científica completa ni autorización de implementación. Sin cambios en main ni código.
