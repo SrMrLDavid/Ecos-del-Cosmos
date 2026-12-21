@@ -1577,3 +1577,15 @@ Informe: [PUNTO_CONTROL_CIENTIFICO_CC04_CC18_ESTRELLAS_Y_MEDIO_COSMICO_2026-12-2
 Revisión dirigida con NASA, CSA, Chandra, National Academies, IAU OAE y Nature. Confirma en lo esencial protoestrellas/discos, enanas marrones (~13–80 MJ como banda convencional), límite Chandrasekhar (~1,4 M☉), púlsares como haces rotatorios, magnetar como estrella de neutrones de campo extremo, red cósmica, ISM/IGM, cuásares/blázares y FRB magnetar en al menos un evento. TŻO sigue hipotético y HV2112 es ambiguo. GRB largos/cortos son tendencias, no regla: existen GRB largos asociados a fusiones y uno corto asociado a colapso estelar.
 
 **Estado:** CC-04–CC-18 revisados de forma dirigida; falta añadir referencias por fila y revisar CC-20–CC-29, CC-32–CC-35 y CC-45–CC-55.
+
+
+
+### 14.97 Actualización científica CC-32 / CC-39–41 — JWST Population III y Bennu (21-dic-2026)
+
+Informe: [ACTUALIZACION_CIENTIFICA_CC32_POPIII_Y_CC39_BENNU_2026-12-21.md](auditorias/ACTUALIZACION_CIENTIFICA_CC32_POPIII_Y_CC39_BENNU_2026-12-21.md).
+
+La fila CC-32 de `CONTENIDO_CIENTIFICO.md` quedó desactualizada: MNRAS (3-dic-2026) y NASA (18-dic-2026) reportan evidencia JWST en Hebe/z≈10,6 (He II, Hγ, sin líneas metálicas) interpretada como la evidencia más sólida hasta ahora de cúmulos con estrellas Population III. La observación es espectroscópica; la atribución Pop III y masas/fracciones estelares son inferencias de modelos, no resolución individual de cada estrella.
+
+CC-39/41 también reciben actualización: muestras de Bennu contienen polifosfatos/trifosfato y enlaces organofosforados; junto con adenina/ribosa previas, completan componentes para formar ATP, pero ATP completo no se detectó. No es evidencia de vida en Bennu.
+
+**Estado:** actualización científica de diciembre de 2026 documentada; integrar en la siguiente versión aprobada del contenido científico, sin cambiar el original ahora.
