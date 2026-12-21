@@ -1677,3 +1677,19 @@ Tres scripts de captura guardan PNG en `/tmp/claude-0/` sin crear directorio ni 
 La matriz distingue suites de simulación, contratos, capturas visuales y benchmarks. Las pruebas existentes no cubren selector anóxico/virginidad, economía energética, herencia/selección, pulsos post-división ni todo el contrato de cierre.
 
 **Estado:** revisión estática de los 11 scripts completada; no se ejecutó la suite. Corregir primero el test destructivo y las rutas de captura.
+
+
+
+### 14.105 Auditoría de arranque, carga, controles y guardado desde pausa en main (21-dic-2026)
+
+Informe: [AUDITORIA_ARRANQUE_CARGA_CONTROLES_Y_GUARDADO_EN_PAUSA_MAIN_2026-12-21.md](auditorias/AUDITORIA_ARRANQUE_CARGA_CONTROLES_Y_GUARDADO_EN_PAUSA_MAIN_2026-12-21.md).
+
+Se trazó la ruta aviso → menú → nueva partida/cinemática → carga → protocélula y la ruta Continuar → carga → protocélula. Hallazgos:
+- La pantalla de carga muestra «No se pudo cargar» pero no ofrece reintentar, volver al menú o salir; `Cargador` tampoco comprueba los errores de cambio de escena y `carga.gd` no valida el PackedScene antes de entrar.
+- **Guardado desde pausa puede ser obsoleto:** la protocélula sincroniza `SimCelula` con `Partida` cada 20 s o al completar etapa; el botón «Guardar y volver al menú» de `Pausa` llama directamente `Partida.guardar()` sin pedir snapshot actual a la escena.
+- Main tiene WASD/flechas, E/Shift, Q/Ctrl y Space; touch con joystick izquierdo, mirada por arrastre derecho y botones verticales; ratón para mirar/zoom. No hay InputMap semántico ni manejo de joypad en main. PR #41 es rama futura no integrada y no prueba mando físico.
+- `TemaHud.boton()` y `boton_menu()` fijan `FOCUS_NONE`; la navegación por foco de teclado/mando queda bloqueada. Aviso y menú tampoco implementan back/Escape; pausa sí controla Escape/back de Android.
+- Sliders de pausa cambian el volumen en vivo, pero «Reanudar» no persiste esos cambios.
+- Las fallas de carga, el guardado desde pausa, navegación por foco, Android back y controles físicos necesitan regresiones específicas en la matriz 010A.
+
+**Estado:** auditoría estática añadida; no se ejecutó Godot ni se probó hardware. Sin cambios de código.
