@@ -83,3 +83,43 @@ Consulta posterior a los commits de reconciliación ZIP 009/010 y actualización
 
 Ese HEAD fue consultado inmediatamente después de los dos commits documentales de esta auditoría. Esta nota y futuras actualizaciones también pueden avanzar el HEAD; para cualquier decisión posterior se debe consultar el PR vivo y sus checks, no copiar una cifra fija de esta tabla. No interpretar `mergeable/clean` como CI aprobado, aceptación del PO o permiso de fusionar.
 
+
+
+## 7. Corte vivo ampliado de PR y checks — 21-dic-2026
+
+Se volvió a consultar GitHub después de las actualizaciones documentales. Los datos siguientes corresponden a los HEAD exactos consultados y no reemplazan la secuencia histórica de la sección 1.
+
+| PR | Head (SHA corto) | Estado | Commits | Archivos | Checks publicados en ese HEAD |
+|---|---|---|---:|---:|---|
+| #31 | `568b9a2` | abierto/borrador | 2 | 12 | 0 |
+| #38 | `9a66e03` | abierto/borrador | 44 | 15 | 0 |
+| #42 | `b2870a4` | abierto/borrador | 1 | 1 | 0 |
+| #43 | `a76b4cd` | abierto/borrador | 4 | 1 | 0 |
+| #44 | `e2e50f4` | abierto/borrador | 1 | 1 | 0 |
+| #45 | `d42322c` | abierto/borrador | 3 | 3 | 0 |
+| #54 | `b566dac` | abierto/borrador | 1 | 4 | 0 |
+| #55 | `05a7b42` | abierto/borrador | 15 | 5 | 2 éxito |
+| #56 | `1978cb5` | abierto/borrador | 40 | 6 | 1 éxito |
+| #57 | `481944f` | abierto/borrador | 10 | 9 | 0 |
+| #58 | `00df0ef` | abierto/borrador | 2 | 7 | 0 |
+| #59 | `d255592` | abierto/borrador | 1 | 10 | 1 éxito |
+| #60 | `9cbc9f8` | abierto/borrador | 3 | 17 | 1 éxito |
+| #61 | `59a3800` | abierto/borrador | 12 | 21 | 0 |
+| #62 | `3833f25` | abierto/borrador | 58 | 14 | 1 fallo |
+| #63 | `46abdfd` | abierto/borrador | 117 | 21 | 0 |
+
+PR #63 consulta completa: 117 commits, 21 archivos cambiados, +4.215/-0, base `main`, rama `docs/documento-colmena-auditoria-20261220`; documental. El HEAD está marcado mergeable por GitHub, pero no hay check-runs publicados. Esto no es aprobación CI, aceptación del PO ni autorización de fusión.
+
+PR #38 tras el corrigendum §14 de su estudio Spore: 44 commits, 15 archivos, +1.962/-1, abierto/borrador, 0 check-runs en el HEAD consultado. No es código integrado.
+
+PR #1 (memoria histórica) sigue abierto/borrador: base `main`, 17 commits, 23 archivos, HEAD `cce7b07e60b0ab397f04d849dda87ff69e55a15a`. PR #5 del repositorio privado Spore sigue abierto/borrador: base `main`, 16 commits, 14 archivos, HEAD `c91aa604ddc97ad4c1378fac1a20650d7c8a7e38`. Ambos son ramas documentales/estudio, no código del juego.
+
+### Interpretación vigente
+
+- Los éxitos de #55, #56, #59 y #60 solo validan el HEAD indicado y el tipo de prueba headless que ejecutaron.
+- #57, #58 y #61 no tienen check-runs publicados en sus HEAD actuales. Para #61 se conserva la evidencia separada de que su código coincide con el HEAD histórico de CI #50570018140; no afirmar que el HEAD documental actual tenga check verde.
+- #62 conserva un check de paquete fallido; la traza de `TorusMesh.radial_segments` y la aserción de cuerpos orbitales siguen bloqueando la aceptación.
+- #31, #38, #42–#45 y #54 no tienen check-runs publicados en los HEAD consultados. Comentarios de autor o pruebas manuales reportadas no sustituyen un resultado verificable del HEAD.
+- Ningún PR consultado aquí está fusionado. Todos siguen en borrador y abiertos.
+
+El estado debe actualizarse consultando el HEAD vivo y sus checks antes de cualquier puerta de aceptación. No usar el número de commits o archivos de una instantánea anterior como dato actual.
