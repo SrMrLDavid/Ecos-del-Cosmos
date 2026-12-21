@@ -188,3 +188,19 @@ El prototipo temprano de octubre no contiene Markdown en el ZIP. Los documentos 
 - Antes de rescatar, comparar documentación de instrucciones/registros con GENESIS/EON/ORIGIN y registrar qué decisiones siguen vigentes. No copiar proyectos completos ni reemplazar main.
 
 **Límite:** los CRC se calcularon contra el contenido de las entradas ZIP del directorio central y los archivos extraídos correspondientes de E023; no se extrajeron ni ejecutaron los ZIP 009/010/octubre. Las diferencias de contenido están identificadas, pero no caracterizadas línea por línea.
+### Matriz preliminar de migración documental 009/010
+
+Los títulos de los Markdown de los ZIP no aparecen como rutas independientes en main (búsqueda de repositorio sin resultados), pero el registro maestro histórico 001–023 incluye apartados de temática equivalente. Evidencia localizada en `archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt`:
+
+| Documento del ZIP | Evidencia en el registro maestro | Estado provisional |
+|---|---|---|
+| `DIRECCION_ARTISTICA_HIBRIDA_Y_REGLAS_MATERIALES.md` | Secciones 15, «Dirección visual propuesta», «Identidad visual» y «ANEXO 05. DIRECCIÓN ARTÍSTICA Y REGLAS DE MATERIALES» (líneas 382–430, 2796–2857) | Probable migración/reformulación parcial; no comprobada párrafo a párrafo |
+| `ARQUITECTURA_CIENCIA_Y_RECURSOS.md` | «Diseño técnico — ciencia, elementos y recursos planetarios» y catálogo de planeta (líneas 2911 en adelante) | Probable migración parcial; documento original no leído |
+| `PROPUESTA_HISTORIA_Y_CINEMATICA.md` | La sección de Entrada 010 cita el archivo fuente `Ecos_del_Cosmos_Propuesta_Historia_Cinematica.md`; luego hay propuesta narrativa y secuencia de control (líneas 2979–3016) | Contenido temático representado; exactitud y versión no verificadas |
+| `REFERENCIA_CONSTRUCCION_PROTOTIPO_HTML.md` (solo ZIP 010) | «Referencia: construcción del prototipo HTML compartido» (líneas 3036–3054) y «Integración gradual del prototipo HTML/JavaScript» (líneas 1029–1032) | Probable migración sustancial de referencia; falta contraste del documento original |
+| `INSTRUCCIONES_ENTRADA_009.md` / `REGISTRO_ENTRADA_009.md` | Sección «ENTRADA 009 — ESTABILIDAD EXPERIMENTAL Y SOPORTES DE MINA» y resultados comunicados por el creador (líneas 606–612, 640–641) | El resultado de pruebas está resumido en el registro; detalles completos de instrucciones no comprobados |
+| `INSTRUCCIONES_ENTRADA_010.md` / `REGISTRO_ENTRADA_010.md` | Sección «ENTRADA 010 — CONSTRUCCIÓN MODULAR 3D» con estado preparado/pendiente de prueba y tareas de validación (líneas 615–624, 643–677) | Alcance/estado representados; contenido íntegro no comprobado |
+
+El registro maestro lista explícitamente los tres documentos de diseño complementarios en su línea 659 y contiene anexos temáticos. Por tanto, no se deben tratar como faltantes confirmados ni reconstruir desde cero. Se deben conservar los ZIP, recuperar el texto en un entorno temporal cuando sea posible y comparar por secciones para clasificar: migrado íntegro, migrado parcialmente, vigente único, obsoleto o en conflicto.
+
+**Límite adicional:** los hallazgos anteriores provienen de títulos, referencias y secciones temáticas del registro maestro. No demuestran identidad literal ni transferencia completa del contenido de los Markdown internos.
