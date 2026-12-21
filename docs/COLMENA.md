@@ -1471,3 +1471,15 @@ La cadena candidata es #55→#57→#58→#59→#60→#61→#62. #59 y #60 tienen
 La captura de microcinemática configura `divisiones=1` y llama `_hijas()` directamente; no demuestra división biológica real, herencia, selección ni autonomía. La matriz enumera 14 puertas de aceptación, incluida revisión física PC/Moto G54, escucha real, ZIP+SHA, guía de prueba y aceptación expresa del PO.
 
 **Estado:** 010A NO está lista para entregar al PO; 010B sigue bloqueada. No generar paquete ni anunciar fin hasta superar la matriz.
+
+
+
+### 14.88 Auditoría de main: selector de mundos, universo compartido y planetas vírgenes (21-dic-2026)
+
+Informe: [AUDITORIA_MAIN_SELECTOR_MUNDOS_UNIVERSO_COMPARTIDO_Y_PLANETAS_VIRGENES_2026-12-21.md](auditorias/AUDITORIA_MAIN_SELECTOR_MUNDOS_UNIVERSO_COMPARTIDO_Y_PLANETAS_VIRGENES_2026-12-21.md).
+
+Base inspeccionada: main SHA `adb730f0e43a707a2f03fbbbdd351fd02f2f6241`. `Partida.mundo()` llama `buscar_mundo_inicial(0, 4000, semilla % 100000)`: siempre galaxia 0, sin ID canónico/reserva global. El filtro exige atmósfera `nitrogeno_oxigeno`, aunque PR #9/#10 establecen que anoxia puede ser referencia prebiótica y no regla universal. El selector solo acepta familias rocoso/oceánico, por lo que océano bajo hielo y gotas atmosféricas no son alcanzables desde nueva partida aunque existan en `entorno_origen()`.
+
+El diccionario de planeta no guarda estado biológico/virginidad/historial de extinción ni reserva de origen. Semillas distintas desplazan la búsqueda, pero no garantizan planetas únicos. `Partida.mundo()` tampoco maneja `{}` si el selector no encuentra candidato. `prueba_universo.gd` comprueba determinismo/valores físicos y un único mundo encontrado; no prueba virginidad, unicidad, reserva, anoxia, los cinco hábitats ni galaxias múltiples.
+
+**Conclusión:** PR #42/#43 son arquitectura/documentación, no implementación. La regla de planeta virgen y universo compartido sigue pendiente en main; el filtro de oxígeno es una brecha científica concreta. Sin cambios de código.
