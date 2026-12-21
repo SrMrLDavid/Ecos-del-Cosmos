@@ -1663,3 +1663,17 @@ Se detectan dos bloqueadores nuevos:
 La suite actual prueba que se llega a `completo`, pero no prueba esta condición de carrera/contrato ni los criterios completos de cierre.
 
 **Estado:** riesgos estáticos confirmados; prueba no ejecutada y guardados intactos. No se cambió código.
+
+
+
+### 14.104 Auditoría de seguridad y portabilidad de los 11 scripts de prueba de main (21-dic-2026)
+
+Informe: [AUDITORIA_SEGURIDAD_Y_PORTABILIDAD_DE_PRUEBAS_MAIN_2026-12-21.md](auditorias/AUDITORIA_SEGURIDAD_Y_PORTABILIDAD_DE_PRUEBAS_MAIN_2026-12-21.md).
+
+Se revisaron los 11 scripts bajo `juego/pruebas/`. Solo `prueba_celula.gd` escribe en los archivos reales `user://partida.json` y `.bak`; los sustituye y después elimina ambos sin aislar ni restaurar. Este riesgo de pérdida de partida quedó ampliado en §14.103. Los otros diez scripts no muestran escritura en el perfil de partidas; `prueba_arquitectura.gd` usa E/S de lectura.
+
+Tres scripts de captura guardan PNG en `/tmp/claude-0/` sin crear directorio ni configurar la ruta: `captura_pausa.gd`, `vitrina_comer.gd`, `vitrina_criatura.gd`. Son rutas dependientes del entorno y no portables a Windows por defecto.
+
+La matriz distingue suites de simulación, contratos, capturas visuales y benchmarks. Las pruebas existentes no cubren selector anóxico/virginidad, economía energética, herencia/selección, pulsos post-división ni todo el contrato de cierre.
+
+**Estado:** revisión estática de los 11 scripts completada; no se ejecutó la suite. Corregir primero el test destructivo y las rutas de captura.
