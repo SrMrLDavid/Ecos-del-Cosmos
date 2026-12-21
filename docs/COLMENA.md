@@ -1175,3 +1175,10 @@ Se integró la lectura del documento de observaciones PO en PR #62: evolución s
 PR #39 es un tema artesanal de UI con CI visual Linux/Xvfb, pero no hace el menú multiescala ni añade biblioteca/creadores. PR #61 aporta detector de entrada/prompts adaptativos y seis capturas CI, pero no valida hardware físico ni aceptación. PR #62 añade arneses de captura y mantiene fallo de TorusMesh/aserción orbital. Los tres siguen abiertos/no integrados; la evidencia CI solo corresponde a SHAs concretos.
 
 Informe actualizado: [AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md](auditorias/AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md), §§14–15.
+
+
+### 14.65 Censo de repositorios conectados y separación C.I.S.P.P.H.
+
+La búsqueda de repositorios instalados devuelve tres: Ecos-del-Cosmos (juego), ArchivosUtilesDeSporeParaEcosDelCosmos (referencias privadas) y CISPPH (proyecto académico independiente). Se leyó README y árbol completo de CISPPH/main (155 entradas, sin truncar): simulador Godot de parqueaderos, Arduino, Python, web y documentación; no es material del juego. Los archivos C.I.S.P.P.H. presentes en archivo/GENESIS/Entrada 023 siguen clasificados como externos al juego. El repositorio Spore es fuente de estudio, no de copia de assets/código. Solo Ecos-del-Cosmos es destino de implementación del videojuego.
+
+Informe: [AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md](auditorias/AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md), §16.
