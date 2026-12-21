@@ -1019,3 +1019,14 @@ Jerarquía de autoridad documentada:
 **Otras reglas preservadas:** D-01–D-08 no tienen aprobación explícita individual demostrada; las pruebas históricas de Moto G54 se mantienen como comunicadas por el PO con evidencia pendiente, sin rebajarlas a «no probadas»; CC-01–CC-49 siguen siendo material de clasificación científica preliminar; C.I.S.P.P.H. permanece separado; C-10 sobre correspondencia 000–022/001–023 sigue pendiente; repositorio/configuración no se cambia sin autorización.
 
 El PR #1, PR #14, PR #33, PR #32 y PR #38 no se sustituyen entre sí. Los libros de ideas todavía requieren reconciliación I-001–I-029. No se ha cerrado AUD-027/028/029/030/050/051; AUD-055 pasa a revisión del PO tras la actualización de su descripción. No se modificó código ni `main`.
+
+
+### 14.53 Inventario vivo de Trello — corte 21-dic-2026
+
+Se leyó la descripción de las 56 tarjetas abiertas y se inspeccionaron las 10 tarjetas archivadas; estas últimas son plantillas genéricas de Trello, no entregas del proyecto. El tablero tiene 66 tarjetas y 8 listas. Distribución viva: Bandeja 1, Por investigar 42, Por decidir 8, En progreso 2, En revisión 3, Planificado 0, Terminado 0, Archivado 10. Las 56 tarjetas abiertas tienen etiquetas.
+
+Cambios en revisión: AUD-058 (reconciliación Markdown ZIP 009/010), AUD-055 (memoria histórica/autoridad PO) y DOC-COLMENA-001 (primera Colmena/PR #63). OPS-001 sigue En progreso y su checklist está en 5/8; permanecen pendientes los metadatos completos de descripciones, enlaces verificables de PR/rama/commit y clasificación de duplicados/históricos sin perder información única.
+
+Las fichas AUD-001, AUD-034 y AUD-056 fueron corregidas para distinguir la extracción documental de Markdown 009/010 —terminada— de la inspección semántica del código histórico, del prototipo de octubre y de la ejecución de los proyectos —pendientes—. No se cerró ninguna tarjeta como terminada por haber creado o actualizado documentación.
+
+La lista de descripciones no sustituye la revisión futura de comentarios o archivos adjuntos que no estén representados en la descripción de tarjeta; el estado de estas fuentes debe verificarse por sus enlaces concretos cuando la tarea lo requiera.
