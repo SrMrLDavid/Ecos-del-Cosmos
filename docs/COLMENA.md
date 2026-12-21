@@ -1207,3 +1207,16 @@ Se inspeccionaron parches representativos y se clasificaron alcance y límites:
 Esta fue una revisión **parcial de diffs seleccionados**, no lectura total de todos los archivos/comentarios, no ejecución runtime y no aceptación del PO. Los cuatro PR permanecen separados y no integrados. El informe se conectó al PR #63 y a DOC-COLMENA-001 en Trello.
 
 **Estado:** evidencia documental añadida; comparación completa de linajes, revisión del resto de archivos, verificación de checks por SHA y pruebas siguen pendientes.
+
+
+### 14.68 Reconciliación de causa raíz del cierre de audio: PR #54 y #61 (21-dic-2026)
+
+Informe: [RECONCILIACION_CAUSA_CIERRE_AUDIO_PR54_PR61_2026-12-21.md](auditorias/RECONCILIACION_CAUSA_CIERRE_AUDIO_PR54_PR61_2026-12-21.md).
+
+La lectura ampliada del informe independiente de PR #54 precisa que el aborto 134 no se debía al audio ni a los buses: el arnés repetía `Sonido.preparar()`; la segunda llamada borraba los identificadores de tareas WorkerThreadPool lanzadas con lambda, dejando tareas en vuelo que ya no podían esperarse al cerrar. El reproductor mínimo sin audio mostró el diferencial lambda no esperada (134) frente a método/método con bind (0); la guarda de idempotencia sola también reportó 0 en 3/3 pruebas temporales. La explicación interna exacta del motor sigue siendo hipótesis.
+
+PR #61 implementa defensa en profundidad: precarga idempotente, métodos estáticos con `bind`, espera/limpieza de tareas y cambios de bus/voz/fundidos adicionales. El reporte de la cadena declara CI Godot 4.7.2 exitosa en SHA `8ca05be029abcc0e2c9a221c8e311f17ad1a24e7`, con test de audio Fallos:0 y código 0. Esta evidencia se atribuye a ese SHA y al reporte; no es ejecución propia ni validación de HEAD actual, Windows, Android o hardware objetivo.
+
+Se distingue la corrección del aborto (idempotencia/vida útil de tareas) de la arquitectura ampliada de buses, que es una decisión técnica separada y no causa necesaria de la corrección. No se acredita calidad sonora final, escucha de OGG ni aceptación PO.
+
+**Estado:** causa raíz documentada y cambio reportado como validado por CI en SHA concreto; aceptación del subsistema y pruebas físicas/auditivas pendientes.
