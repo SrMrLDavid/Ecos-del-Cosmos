@@ -105,7 +105,7 @@ El selector actual de main SHA `adb730f` exige `nitrogeno_oxigeno` para el mundo
 
 - CC-04–CC-18: clasificación de objetos estelares/AGN/GRB/FRB y límites de habitabilidad/riesgo.
 - CC-20–CC-29: radiación, neutrinos, ondas gravitacionales, antimateria, planetas errantes/sublunas/centauros y polvo.
-- CC-32–CC-35: población III, supernovas, discos, agua.
+- CC-33–CC-35: supernovas, discos, agua. CC-32 fue actualizada por evidencia JWST/Hebe en Colmena §14.97.
 - CC-45–CC-55: arqueas/bacterias, estromatolitos, cianobacterias, endosimbiosis, multicelularidad, Ediacara y Cámbrico.
 - Fuentes por fila CC, fecha de revisión, evidencia, incertidumbre y traducción de diseño.
 - Separar ciencia [E], propuesta [P], hipótesis [H], debate [D], inferencia [I], concesión [C] y ficción [F].
