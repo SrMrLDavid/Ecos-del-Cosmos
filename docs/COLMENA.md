@@ -1144,3 +1144,16 @@ Se inspeccionaron los dos vídeos aportados (123,112 s horizontal 2400×1080; 16
 La referencia se traduce a principios de UX, no a copia visual/funcional. Para Ecos debe investigarse una biblioteca persistente de organismos/estructuras/vehículos, creadores diferenciados, ajustes y ayuda integrados y HUD contextual. Se protege el objetivo del PO de experiencia 3D coherente en las etapas, sin asumir el 2.5D celular de Spore. I-029 (observatorio vivo) y PR #39 (identidad artesanal) son líneas que pueden convivir, pero no están aprobadas como un diseño unificado ni para implementación.
 
 Se enlaza la auditoría con AUD-057, REF-001, AUD-014, AUD-020, AUD-025, AUD-028 e I-029. El análisis fue por fotogramas muestreados, no cuadro a cuadro; el repositorio privado tiene 50.581 entradas en la rama de estudio y queda pendiente la inspección funcional por familias UI/editores/opciones/ayuda. No se copiaron ni modificaron recursos protegidos.
+
+
+### 14.62 Contraste de referencias UI con archivo Spore y main actual
+
+Se amplió §14.61 al cruzar los vídeos con el Estudio 002 del repositorio privado y código actual de `main`. El árbol study contiene 50.581 entradas no truncadas: 138 configuraciones AssetBrowser, 36 categorías, 127 items, 11 feed lists, 18 plantillas de editor celular, 39 de criatura, 28 de edificios y 43 de vehículos. Se leyeron muestras de AssetBrowser.locale, GlobalTemplate, AssetBrowserTuning, categorías MyStuff/Library y spg_sporeguide.locale. Estudio 002 previo documenta muestras de iconos, layouts SPUI y mapas de piel; no equivale a decodificar los binarios SPUI.
+
+Contraste main:
+- `menu.gd`: célula 3D viva, niebla/luces/partículas/moléculas, paralaje y opciones limitadas a calidad + música/efectos; botones Continuar/Nueva partida/Laboratorio/Opciones/Salir.
+- `carga.gd`/ `carga_lamina.gd`: cuatro láminas procedurales, consejos y progreso real de carga.
+- `cinematica_inicio.gd`: cinemática 3D fija de 40,5 s y cinco fases; PR #62 mantiene fallo CI.
+No aparece en el script del menú un lanzador general de creadores, galería ni ayuda. Esto es una brecha en el punto de entrada, no prueba de ausencia global en todos los scripts/escenas. Se requiere mapear el resto del árbol.
+
+Informe actualizado: [AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md](auditorias/AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md).
