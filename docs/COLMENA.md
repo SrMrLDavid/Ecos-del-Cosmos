@@ -1507,3 +1507,15 @@ En main SHA `adb730f`, `menu._continuar()` llama `_nueva()` cuando `Partida.carg
 Main usa `partida.json` + `.bak` + `.tmp`, sin checksum, relectura/verificación del temporal, tres ranuras, bloqueo de formato futuro ni importación/exportación. PR #5 aporta esas protecciones en una rama abierta/no fusionada. #5 y #55 son mejoras complementarias: persistencia robusta y comportamiento seguro del menú.
 
 **Estado:** defecto de flujo y limitaciones de guardado confirmados estáticamente en main; sin cambios de código ni partidas.
+
+
+
+### 14.91 Auditoría I-029 — menú como ventana viva al universo (21-dic-2026)
+
+Informe: [AUDITORIA_IDEA_I029_MENU_UNIVERSO_VIVO_Y_ESTADO_MAIN_2026-12-21.md](auditorias/AUDITORIA_IDEA_I029_MENU_UNIVERSO_VIVO_Y_ESTADO_MAIN_2026-12-21.md).
+
+I-029 es una propuesta del PO del 20-dic, no aprobada para implementación. Propone un director de cámara/escenas que viaje por múltiples escalas cósmicas, planetarias y biológicas, con sucesos procedurales, pausas contemplativas y memoria para evitar repetición. Distingue eventos decorativos de cambios persistentes del universo y prohíbe copiar composición/cámara/UI/recursos de Spore.
+
+Main ya tiene un menú 3D con célula decorativa, una carga de cuatro láminas procedurales y una cinemática fija de 40,5 s; ninguno implementa el viaje multiescala. PR #39 aporta lenguaje artesanal, pero su cámara aún no recorre el universo. La cinemática debe rediseñarse por separado; #62 mantiene fallo de TorusMesh/orbita.
+
+**Estado:** idea auditada, pendiente de diseño/prototipo/decisión PO; sin cambios de código.
