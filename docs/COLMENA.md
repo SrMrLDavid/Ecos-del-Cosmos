@@ -1576,7 +1576,7 @@ Informe: [PUNTO_CONTROL_CIENTIFICO_CC04_CC18_ESTRELLAS_Y_MEDIO_COSMICO_2026-12-2
 
 Revisión dirigida con NASA, CSA, Chandra, National Academies, IAU OAE y Nature. Confirma en lo esencial protoestrellas/discos, enanas marrones (~13–80 MJ como banda convencional), límite Chandrasekhar (~1,4 M☉), púlsares como haces rotatorios, magnetar como estrella de neutrones de campo extremo, red cósmica, ISM/IGM, cuásares/blázares y FRB magnetar en al menos un evento. TŻO sigue hipotético y HV2112 es ambiguo. GRB largos/cortos son tendencias, no regla: existen GRB largos asociados a fusiones y uno corto asociado a colapso estelar.
 
-**Estado:** CC-04–CC-18 revisados de forma dirigida; falta añadir referencias por fila y revisar CC-20–CC-29, CC-32–CC-35 y CC-45–CC-55.
+**Estado:** CC-04–CC-18 revisados de forma dirigida; CC-32 actualizado por §14.97. Falta añadir referencias por fila y revisar CC-20–CC-29, CC-33–CC-35 y CC-45–CC-55.
 
 
 
