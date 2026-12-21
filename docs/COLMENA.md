@@ -1345,3 +1345,15 @@ PR #8 contiene la revisión 005A y dos riesgos P1 históricos de persistencia. L
 PR #29 declara que su análisis de herencia se basa en historial Git, no diff línea a línea, y que no verificó fuentes ni jugó una sesión nueva. Su conclusión central es que la infraestructura era ORIGIN nueva, pero la experiencia visible/jugable seguía muy próxima a EON. PR #30 registra decisiones del PO del 16-dic y propuestas documentales; #32 las amplía, pero guion, R0–R6, arte y sonido siguen siendo propuestas hasta aprobación.
 
 **Estado:** revisión estática añadida; no equivale a validación física, aceptación científica completa ni autorización de implementación. Sin cambios en main ni código.
+
+
+
+### 14.79 Revisión PR #3/#7/#16 — núcleo ORIGIN y ciencia (21-dic-2026)
+
+Informe: [REVISION_PR3_PR7_PR16_NUCLEO_Y_CIENCIA_2026-12-21.md](auditorias/REVISION_PR3_PR7_PR16_NUCLEO_Y_CIENCIA_2026-12-21.md).
+
+PR #3 incorpora Eventos, Registro, Escala, Etapas y conexión con Cargador/pausa/menú; las pruebas declaradas son headless y no validan Moto G54, PC real, audio ni cierre con ventana real. Hallazgo de prueba: `prueba_nucleo.gd` modifica temporalmente `user://partida.*` y depende de restaurarlos al final; conviene aislar futuras pruebas en carpeta temporal, como ya hace `prueba_persistencia.gd`.
+
+PR #7 es un informe de revisión R-01/R-02/R-03/R-05; no cambia código y declara que no verifica todas las fuentes. PR #16 valida exclusivamente CC-01–CC-03 de `CONTENIDO_CIENTIFICO.md`, con matices sobre el modelo ΛCDM, materia oscura, lente gravitacional y energía oscura; no valida el resto del documento. Esta pasada registró lo que dicen los informes, sin reabrir fuentes científicas ni reproducir sus consultas.
+
+**Estado:** revisión estática añadida; no es validación física, científica independiente ni aceptación del PO.
