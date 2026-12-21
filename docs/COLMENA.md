@@ -1383,3 +1383,17 @@ Se revisa el contenido: 005B ciencia y nutrición; 005C cinco hábitats; 005D bi
 PR #14 añade I-021–I-024 en `IDEAS.md` como visión futura/directriz, no requisitos implementados. PR #15 amplía el permiso general de modificación con respaldo verificable, pero el comentario del PO aclara que el permiso no activa automáticamente el turno de código. PR #32 fija la secuencia específica vigente: documentación → PO indica a Claude preparar E010 v2 → PO declara expresamente el turno de código de ChatGPT.
 
 **Estado:** reconciliación documental añadida; no modifica PR originales, main ni código y no autoriza implementación.
+
+
+
+### 14.82 Reconciliación PR #21–#28 — ciencia, visión, evolución y herramientas (21-dic-2026)
+
+Informe: [RECONCILIACION_PR21_PR28_CIENCIA_VISION_Y_HERRAMIENTAS_2026-12-21.md](auditorias/RECONCILIACION_PR21_PR28_CIENCIA_VISION_Y_HERRAMIENTAS_2026-12-21.md).
+
+PR #21 detecta el requisito problemático de atmósfera `nitrogeno_oxigeno` en `buscar_mundo_inicial()`; PR #10/#11 desarrollan después criterios científicos/hábitats, pero los documentos no prueban que el código haya sido corregido. Confirmar por SHA y pruebas. PR #22 y #26 contienen versiones solapadas, no idénticas, de R-01; 005B (#10) sintetiza criterios posteriores del PO. No borrar ni fusionar automáticamente los informes.
+
+PR #23 es visión del PO para autonomía y resonancias, no aprobación de implementación. PR #24 propone reproducción/filogenia y debe leerse con decisiones posteriores de muerte/descendencia/editor en #30/#32. PR #25 expresa insatisfacción con el prototipo sin ordenar detener o rehacer E007–E010; #27 es respuesta de Claude, no decisión PO. PR #28 es inventario de herramientas gratuitas con corte 15-dic, no stack aprobado, instalado ni probado.
+
+`docs/TAREAS.md` de #28 está fechado 15-dic y conserva estados obsoletos (T-D5 «sin ejecutar» pese a PR #6; R-01/R-02 como abiertas tras 005B). Tratarlo como snapshot histórico hasta una reconciliación autorizada.
+
+**Estado:** revisión documental añadida; sin ejecución Godot, instalación de herramientas ni cambios de código.
