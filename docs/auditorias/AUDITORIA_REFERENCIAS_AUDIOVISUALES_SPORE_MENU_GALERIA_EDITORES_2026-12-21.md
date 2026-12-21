@@ -201,3 +201,25 @@ Se volvió a consultar el árbol completo de `main` (273 entradas, no truncado) 
 5. **Creadores de estructuras/vehículos:** primero confirmar alcance de juego y etapas oficiales; las referencias no son una orden de añadir esos sistemas.
 6. **Ayuda/tutoriales:** consejos actuales de carga frente a ayuda contextual, glosario científico y tutorial de controles.
 7. **Menú I-029/PR #39:** separar navegación del universo, identidad artesanal, cámara, lanzador de modos y biblioteca en subsistemas distintos; presentar una propuesta original después de reconciliar decisiones previas.
+
+
+## 14. Reconciliación con decisiones y observaciones directas del PO en PR #62
+
+Se leyó íntegramente el documento `docs/reportes/2026-12-20_observaciones_PO_evolucion_colision_orbitas_y_planificacion.md` de la rama PR #62. Contiene observaciones directas del PO que deben prevalecer sobre una lectura superficial de las referencias Spore:
+
+1. **Evolución:** el modo se percibe igual a la versión anterior; falta una identidad de evolución propia y consecuencias visibles.
+2. **División:** aparecen organismos parecidos al jugador agrupados, sin autonomía ni contribución observable. La clase `SimCelula.dividir()` registra dos posiciones hijas, pero no demuestra organismos autónomos con necesidades, percepción, decisiones, acción o contribución al linaje.
+3. **Editor:** el PO declara que todavía no existe un editor de criaturas integrado como experiencia real. Quiere un sistema original, no una copia del editor de Spore ni de Sproyt.
+4. **Colisión/acreción:** la cinemática tiene destello, cambio de luz/color, onda y partículas, pero no representa con claridad fragmentación, transferencia/acreción de material, remodelación de silueta/corteza y enfriamiento.
+5. **Órbitas:** hay radios/ángulos/velocidades iniciales diferentes, pero la animación no comunica carriles orbitales estables y legibles ni identidad/historia persistente por planeta.
+
+Estas observaciones confirman que la necesidad del editor no nace del vídeo recién aportado: ya era una petición explícita del PO. La referencia audiovisual añade información de UX (vista 3D, paleta, previsualización, catálogo) pero no define el editor final. El alcance debe conectarse con la decisión de evolución heredable/selección guiada por linaje y entorno, no con un editor cosmético aislado.
+
+## 15. Estado de PR experimentales relacionados con interfaz y apertura
+
+- **PR #39 (010A.1 visual artesanal):** 12 archivos, 55 commits, abierto/en borrador. Modifica `menu.gd`, `tema_hud.gd`, `tema_artesanal.gd`, pausa, criatura/genoma decorativos y pruebas visuales. Su revisión documenta CI exitosa en Linux/Xvfb a 1280×720, panel opaco, botones con capa inferior, célula mate y corrección de encuadre del flagelo. Persisten límites visuales de la célula y ausencia de pruebas Windows/PC antiguo/Moto G54. Es un tema visual de UI; no implementa la ventana viva multiescala, galería persistente ni lanzador general de creadores. No está integrado.
+- **PR #61 (010A.6.1):** 21 archivos, 12 commits, abierto/en borrador. Añade detector de entrada (teclado/ratón, mando, táctil), prompts adaptativos, ayuda de controles y captura renderizada de menú/opciones/protocélula/pausa. El informe reporta CI completa y seis capturas en un SHA anterior de la cadena, pero no atribuir esa evidencia a un HEAD posterior sin checks. No valida Moto G54, Windows/Radeon objetivo, mando físico, comodidad táctil ni escucha PO. No está integrado.
+- **PR #62 (010A.6.2):** 14 archivos, 58 commits, abierto/en borrador. Añade arneses de captura de apertura/microcinemática y documentación de aceptación; el CI visual tuvo capturas oscuras/rechazadas y la verificación actual registra el fallo Godot 4.7.2 de `TorusMesh.radial_segments` y aserción orbital. El documento PO en la rama registra las cinco observaciones de §14. No está integrado.
+- Las capturas de CI son evidencia de una revisión puntual de esas ramas; no son evidencia del aspecto actual de `main`, ni aceptación final.
+
+**Consecuencia de planificación:** separar tres entregas que se estaban mezclando en la conversación: (a) lenguaje visual artesanal de UI, (b) observatorio/menú vivo y navegación contextual, (c) sistemas de biblioteca/creación/editor. Ninguna se debe dar por resuelta porque PR #39 cambie el tema de botones o porque Spore tenga una galería.
