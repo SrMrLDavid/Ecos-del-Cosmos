@@ -1459,3 +1459,15 @@ PR #46 tiene CI success en su head exacto; #47 está marcado merged hacia una ra
 La cadena vigente que debe evaluarse es #55→#57→#58→#59→#60→#61→#62, con #56 como alternativa divergente y #54 como informe diagnóstico. Los PR #46–#54 son antecedentes útiles, no una secuencia que deba fusionarse entera.
 
 **Estado:** revisión estática añadida; sin cambios de código, sin integración en main ni aceptación global de 010A.
+
+
+
+### 14.87 Matriz de preparación y aceptación de 010A — corte 21-dic-2026
+
+Informe: [MATRIZ_PREPARACION_ACEPTACION_010A_2026-12-21.md](auditorias/MATRIZ_PREPARACION_ACEPTACION_010A_2026-12-21.md).
+
+La cadena candidata es #55→#57→#58→#59→#60→#61→#62. #59 y #60 tienen CI success; #61 tiene CI success en SHA `8ca05be` y el delta hasta su head actual es solo documental. #62 falla en el head exacto: asignación de `TorusMesh.radial_segments` no válida y aserción de cuerpos orbitales que siguen registrados. Por ello detector, batería completa, audio, paquete fuente y subida de hashes quedaron omitidos.
+
+La captura de microcinemática configura `divisiones=1` y llama `_hijas()` directamente; no demuestra división biológica real, herencia, selección ni autonomía. La matriz enumera 14 puertas de aceptación, incluida revisión física PC/Moto G54, escucha real, ZIP+SHA, guía de prueba y aceptación expresa del PO.
+
+**Estado:** 010A NO está lista para entregar al PO; 010B sigue bloqueada. No generar paquete ni anunciar fin hasta superar la matriz.
