@@ -1693,3 +1693,15 @@ Se trazó la ruta aviso → menú → nueva partida/cinemática → carga → pr
 - Las fallas de carga, el guardado desde pausa, navegación por foco, Android back y controles físicos necesitan regresiones específicas en la matriz 010A.
 
 **Estado:** auditoría estática añadida; no se ejecutó Godot ni se probó hardware. Sin cambios de código.
+
+
+
+### 14.106 Auditoría de los 20 consejos de carga — código y ciencia (21-dic-2026)
+
+Informe: [AUDITORIA_CONSEJOS_CARGA_VERACIDAD_Y_IMPLEMENTACION_2026-12-21.md](auditorias/AUDITORIA_CONSEJOS_CARGA_VERACIDAD_Y_IMPLEMENTACION_2026-12-21.md).
+
+Se contrastaron los 20 consejos de `Consejos.LISTA` contra simulador, mundo micro, genoma, criatura, generador y pruebas. Los #1/#2/#4/#5/#11/#12/#14/#17 describen reglas o efectos que sí existen (con simplificaciones explícitas). Los #3/#13 requieren precisión; #6 no garantiza planeta único entre partidas; #7 anuncia hábitats que el selector actual no permite todos; #8 traduce una regla de generación (cualquier luna activa poza de marea) a una afirmación física demasiado general; #10 solo reduce velocidad de nado, no metabolismo; #18 exagera la certeza sobre el lugar de origen; #19/#20 requieren matices sobre condiciones abióticas y autoensamblaje de ciertos ácidos grasos.
+
+Se proponen redacciones corregidas, sin modificar `consejos.gd`. Fuentes: National Academies/NCBI sobre falta de consenso del lugar de origen; NASA/NOAA sobre dependencia de mareas respecto a masa/distancia y geografía; literatura sobre vesículas de ácidos grasos y dependencia del pH/condiciones.
+
+**Estado:** revisión estática de los 20 consejos completada; recomendaciones registradas, no aplicadas. Las etiquetas y textos deben revisarse con el PO antes de cambiar la experiencia.
