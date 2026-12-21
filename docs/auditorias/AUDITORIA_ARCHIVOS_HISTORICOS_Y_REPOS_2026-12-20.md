@@ -251,3 +251,17 @@ La distribución exacta por extensión del subárbol es:
 **Conclusión:** la cifra 29.771 sigue siendo la correcta. El valor parcial de 5.946 procede del árbol raíz truncado y queda expresamente descartado. Para futuros inventarios de subdirectorios voluminosos, consultar el SHA del árbol hijo directamente y registrar `truncated`; no sumar un resultado parcial como si fuese completo.
 
 El resultado es estructural: no se escucharon ni decodificaron los 29.771 recursos, no se determinó la licencia individual y no se autoriza copiarlos al juego.
+
+
+## Addendum adicional — reconciliación con el estudio Spore de PR #38 (21-dic-2026)
+
+Se leyó íntegramente el documento `docs/investigacion/ESTUDIO_SPORE_AUDIO_ANIMACION_Y_SISTEMAS.md` del PR #38 (rama `chatgpt/investigacion-fuentes-aprovechamiento-20261218`). Sus dos inventarios no tienen el mismo alcance: §2.1 cuenta el subdirectorio `audio~` (29.485 archivos) y §13.1 cuenta la carpeta `Spore Audio` completa (29.771 archivos). No se deben intercambiar ni sumar como bibliotecas distintas.
+
+Se detectó que §13.1 conservaba un valor antiguo de **8.759 PNG**, aunque §2.2 y una nota del informe posterior ya habían corregido el inventario a **8.851**. Se añadió §14 (corrigendum) al documento de PR #38, manteniendo el texto histórico y haciendo explícita la corrección.
+
+Verificación directa de árboles hijo:
+- Game & Graphics SHA `eadca021a78940b852ce83cca74d03bcb2a82c76`: 50.562 entradas, 49.994 blobs, `truncated=false`, 8.851 PNG.
+- Spore Audio SHA `50cc00dba111d97ffc0f0badb444edbc00d181ea`: 29.775 entradas, 29.771 blobs y 4 directorios, `truncated=false`.
+- La consulta recursiva de la raíz del repositorio sí marca `truncated=true` y mostró solamente 5.946 blobs en el prefijo Spore Audio; ese recuento parcial queda descartado.
+
+La cifra de 29.771 de §14.12/14.37 era correcta; se documenta el método de verificación para evitar futuras confusiones. La investigación es de estructura y metadatos, no de escucha, decodificación, licencia individual ni autorización de copia.
