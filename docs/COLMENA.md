@@ -955,3 +955,14 @@ Se creó [AUDITORIA_PR54_REVISION_INDEPENDIENTE_Y_AUDIO_2026-12-20.md](auditoria
 - Claude B dejó observaciones visuales históricas: paneles rectangulares, acentos neón, célula demasiado brillante y posible solapamiento del botón Salir. Contrastar con PR #39 y capturas actuales antes de tratarlas como defectos vigentes.
 - El historial de main registra dos pares de commits directos atribuidos a la cuenta del PO: 77345ba/1f4bba7 añadió y revirtió el informe Claude A; d64ed28/adb730f añadió y revirtió la guía de prueba PO (178 líneas), que se conservó en la rama PR #62. Ninguno modificó código y los documentos no permanecen en main. No se puede inferir si fueron manuales o automatizados. Evaluar protección de rama como decisión, no activarla sin autorización.
 - Cierre técnico del arnés de audio ≠ aprobación auditiva/artística ≠ prueba física en PC/Moto g54.
+
+### 14.48 Comparación CRC de ZIP 009/010/octubre con la snapshot E023
+
+El addendum de `AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md` comparó CRC32 de archivos comunes:
+- Entrada 009: 30 rutas comunes; 26 idénticas y 4 distintas frente a E023.
+- Entrada 010: 32 rutas comunes; 28 idénticas y 4 distintas frente a E023.
+- Prototipo octubre: 21 rutas comunes; 16 idénticas y 5 distintas frente a E023.
+
+En 009 y 010 difieren de E023 `project.godot`, `panel_planeta.gd`, `prueba_mineria_3d.gd` y `principal.gd`. Entre 009 y 010 cambian además `project.godot` y `prueba_mineria_3d.gd`; los otros dos mantienen CRC. En octubre difieren `project.godot`, `fondo_espacial.gd`, `panel_planeta.gd`, `principal.gd` y `superficie_planeta.gd`.
+
+Los ZIP 009/010 contienen 17/18 documentos Markdown, respectivamente, con instrucciones y registros de entradas 002–010, además de tres estudios de arte/arquitectura/historia y una referencia a un prototipo HTML. No aparecen como archivos separados en main. No se ha leído el contenido interno ni se ha demostrado migración completa; quedan como fuentes históricas a recuperar y reconciliar, no como documentos perdidos confirmados.
