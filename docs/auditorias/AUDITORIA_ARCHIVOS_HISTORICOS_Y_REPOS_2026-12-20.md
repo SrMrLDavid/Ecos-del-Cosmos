@@ -219,3 +219,35 @@ La comparación de texto con el registro maestro 001–023 permite precisar la m
 Esto resuelve la incertidumbre documental de esta tarea: no se deben duplicar los cuatro anexos ya completos ni reconstruir los otros 16 desde cero. Se conservan sus ZIP como fuentes operativas originales. La comparación CRC de código/proyecto contra E023 sigue siendo independiente; no se han caracterizado línea por línea todos los archivos binarios/diferentes ni se han ejecutado los proyectos en Godot.
 
 El límite antiguo que decía que el contenido Markdown aún no se había leído queda **superado para los ZIP 009/010** por esta extracción y lectura. Sí se mantiene el límite de que no se hizo una extracción completa a disco ni validación runtime de los proyectos, y el prototipo ZIP de octubre sigue sin revisión interna equivalente.
+
+
+## Addendum — verificación directa del subárbol Spore Audio y truncamiento de árbol raíz (21-dic-2026)
+
+Al actualizar el inventario se observó que una consulta recursiva de todo el repositorio `SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos` devolvía `truncated: true`. Ese resultado contenía solo 5.946 blobs bajo la ruta `Spore Audio/` y no podía utilizarse como recuento completo.
+
+Se verificó el árbol específico enlazado por la entrada `Spore Audio` de la rama `carga/referencias-spore-p1-p2`:
+- SHA del subárbol: `50cc00dba111d97ffc0f0badb444edbc00d181ea`.
+- Consulta directa recursiva del subárbol: `truncated: false`.
+- 29.771 blobs y 4 directorios, confirmando el recuento de las secciones 14.12/14.37.
+- Directorios: `0x061AD433`, `audio_mouthmap~`, `audio~`, `extra~`.
+
+La distribución exacta por extensión del subárbol es:
+- 20.411 `.snr`
+- 8.848 `.prop_t`
+- 289 `.pd`
+- 79 `.pdr`
+- 65 `.instrument`
+- 41 `.sns`
+- 10 `.eapdPixie`
+- 8 `.mp3`
+- 7 `.voice`
+- 6 `.snd`
+- 3 `.mrk`
+- 1 `.0x05BAD11C`
+- 1 `.log`
+- 1 `.properties`
+- 1 `.wav`
+
+**Conclusión:** la cifra 29.771 sigue siendo la correcta. El valor parcial de 5.946 procede del árbol raíz truncado y queda expresamente descartado. Para futuros inventarios de subdirectorios voluminosos, consultar el SHA del árbol hijo directamente y registrar `truncated`; no sumar un resultado parcial como si fuese completo.
+
+El resultado es estructural: no se escucharon ni decodificaron los 29.771 recursos, no se determinó la licencia individual y no se autoriza copiarlos al juego.
