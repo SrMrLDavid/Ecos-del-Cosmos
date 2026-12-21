@@ -1553,3 +1553,17 @@ Rama privada `carga/referencias-spore-p1-p2`, head `37da3548...`. El subárbol `
 Los .prop_t contienen curvas de lip-sync, no audio. Los .snr no se decodificaron ni escucharon. No copiar, samplear ni redistribuir sonidos Spore. Los siete OGG propios de Ecos requieren escucha independiente del PO; el inventario Spore no los valida.
 
 **Estado:** inventario estructural confirmado; evaluación auditiva pendiente.
+
+
+
+### 14.95 Punto de control científico dirigido — CC-01–03, CC-19, CC-30–31 y CC-36–48 (21-dic-2026)
+
+Informe: [PUNTO_CONTROL_CIENTIFICO_CC01_CC03_CC19_CC30_CC31_CC36_CC48_2026-12-21.md](auditorias/PUNTO_CONTROL_CIENTIFICO_CC01_CC03_CC19_CC30_CC31_CC36_CC48_2026-12-21.md).
+
+La revisión dirigida con NASA, ESA/Planck, PDG 2025, National Academies, Astrobiology y Nature confirma que las clasificaciones preliminares son prudentes en los temas revisados, pero `CONTENIDO_CIENTIFICO.md` no incluye bibliografía/URLs por fila y PR #16 solo valida CC-01–CC-03. El documento completo no debe presentarse como validado.
+
+Hallazgos clave: Planck 2018 bajo ΛCDM da aproximadamente 4,93% bariones, 26,5% materia oscura fría y 68,5% energía oscura; CMB ≈380.000 años; Theia/gran impacto es modelo favorecido con variantes debatidas; atmósfera Hadeana probablemente anóxica y N₂/CO₂ dominante, con composición variable; Miller-Urey no prueba atmósfera global real; LUCA ≈4,2 Ga es estimación de un estudio, no fecha consensuada; producción local de O₂ puede preceder al GOE de 2,5–2,3 Ga.
+
+La auditoría de main §14.88 confirma que el selector sigue exigiendo N₂/O₂, por lo que hay contradicción directa con la ciencia prebiótica y decisiones PO.
+
+**Estado:** validación dirigida parcial; CC-04–CC-18, CC-20–CC-29, CC-32–CC-35 y CC-45–CC-55 siguen pendientes de fuentes por fila.
