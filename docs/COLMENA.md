@@ -772,7 +772,7 @@ I-029 debe diseñarse como director procedural nuevo y desacoplado, no como alea
 
 Addendum corregido en `AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md`: dentro de GENESIS/E023 solo `scenes/demostraciones/cispph_control_parqueaderos.gd/.tscn` es la demo C.I.S.P.P.H. La misión `terminal_expediciones` y `data/misiones/puerta_umbral.json` son contenido ficticio del videojuego, conectados desde el panel planetario. El registro maestro raíz v1.6 declara que la misión adapta ideas generales de inspección a un hábitat y no sustituye ni copia las reglas académicas.
 
-**Clasificación:** artefactos históricos relacionados con C.I.S.P.P.H., no contenido de Ecos del Cosmos. Conservarlos intactos para trazabilidad, excluirlos del canon y de cualquier integración de código/datos/narrativa. No borrar ni mover archivos hasta aprobación expresa del PO y plan de preservación de hashes.
+**Clasificación corregida:** únicamente `scenes/demostraciones/cispph_control_parqueaderos.gd/.tscn` es una demo C.I.S.P.P.H. aislada. `scenes/misiones/terminal_expediciones.gd` y `data/misiones/puerta_umbral.json` pertenecen a la misión ficticia de Ecos del Cosmos; la asignación U-01…U-06 es una adaptación del juego, no una regla del producto académico. Mantener la demo académica separada; no mezclar requisitos ni código del proyecto C.I.S.P.P.H. con el juego.
 
 
 ### 14.31 Divergencia confirmada entre los libros de ideas de PR #14 y #33
@@ -943,7 +943,7 @@ Se creó [AUDITORIA_GENESIS_E023_MODULOS_Y_DATOS_2026-12-20.md](auditorias/AUDIT
 
 Sistemas históricos identificados: audio por notas/capas, supervivencia del jugador, cuaderno, derrumbes/granularidad, ecos 3D y especies, construcción fantasma, industria/recetas/tecnologías, HUD, recolección (42 nodos/planeta), refugios (4 niveles), nave, planeta procedural y superficie. Son prototipos históricos, no sistemas que deban reactivarse automáticamente. Energía del jugador no equivale a metabolismo celular; catálogo de especies no equivale a evolución autónoma.
 
-Los JSON declaran límites explícitos: 21 elementos (no 118), perfiles planetarios ilustrativos, recetas industriales como abstracciones, suelos relativos y 8 especies de prueba. El archivo Puerta Umbral y el control de parqueaderos son C.I.S.P.P.H. y deben permanecer separados.
+Los JSON declaran límites explícitos: 21 elementos (no 118), perfiles planetarios ilustrativos, recetas industriales como abstracciones, suelos relativos y 8 especies de prueba. `puerta_umbral.json` contiene expedientes ficticios de la misión del videojuego; la demo C.I.S.P.P.H. es otra escena autónoma y debe permanecer separada.
 
 
 ### 14.47 Revisión independiente PR #54 y cierre técnico de audio
