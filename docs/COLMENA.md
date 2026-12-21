@@ -1622,3 +1622,14 @@ Se construyó un índice por fila para las 55 entradas: tema exacto, estado de r
 **CC-50:** añadida nota que reconcilia dos estudios de Nature 2026: ambos sitúan a Asgard como pieza central, pero difieren en peso/orden de otros socios bacterianos.
 
 **Estado:** cobertura organizada para 55 filas; siguen pendientes fuentes especializadas para CC-46/53, subclaims/cifras por fila, corrección del documento original mediante PR aprobada y revisión independiente de M-01–M-04.
+
+
+
+### 14.101 Refuerzo de fuentes para CC-26, CC-51 y CC-53 (21-dic-2026)
+
+Se fortaleció la matriz §14.100:
+- **CC-26 Lunas:** añadidas fuentes NASA sobre mareas y bloqueo por marea; aclarado que la presencia de una luna no implica automáticamente una poza de marea habitable.
+- **CC-51 Multicelularidad:** añadida la revisión Nature de 7-oct-2026 sobre desafíos de las transiciones multicelulares, junto con la referencia de National Academies sobre orígenes múltiples.
+- **CC-53 Especialización celular:** añadidas revisiones especializadas sobre evolución de tipos celulares y diferenciación.
+
+Las fuentes permiten mejorar el anclaje académico, pero no validan automáticamente todas las cifras o mecánicas asociadas. S46 (revisión especializada del GOE) continúa como una de las brechas de fuentes específicas.
