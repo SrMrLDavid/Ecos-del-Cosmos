@@ -1705,3 +1705,17 @@ Se contrastaron los 20 consejos de `Consejos.LISTA` contra simulador, mundo micr
 Se proponen redacciones corregidas, sin modificar `consejos.gd`. Fuentes: National Academies/NCBI sobre falta de consenso del lugar de origen; NASA/NOAA sobre dependencia de mareas respecto a masa/distancia y geografía; literatura sobre vesículas de ácidos grasos y dependencia del pH/condiciones.
 
 **Estado:** revisión estática de los 20 consejos completada; recomendaciones registradas, no aplicadas. Las etiquetas y textos deben revisarse con el PO antes de cambiar la experiencia.
+
+
+
+### 14.107 Auditoría de etapas jugables, prototipos 3D aislados y reanudación (21-dic-2026)
+
+Informe: [AUDITORIA_ETAPAS_JUGABLES_PROTOTIPOS_Y_CONTINUAR_MAIN_2026-12-21.md](auditorias/AUDITORIA_ETAPAS_JUGABLES_PROTOTIPOS_Y_CONTINUAR_MAIN_2026-12-21.md).
+
+`Etapas.LISTA` define seis etapas, pero solo Protocélula tiene estado `jugable` y escena; las otras cinco son planeadas sin escena. La finalización de Protocélula solo permite seguir nadando o volver al menú, no avanzar a Procariota. Esto está alineado con el alcance escrito de ORIGIN 001 (un tramo que cierra con Protocélula), pero debe evitarse prometer las siguientes etapas como contenido actual.
+
+Existe `juego.tscn` + `mundo_jugable.gd`, un prototipo 3D de superficie procedente de Entrada 003 con terreno, gravedad, día/noche, lunas y tres balizas. No figura en `Etapas.LISTA` ni en el flujo del menú; no se debe contar como etapa integrada. El botón «Laboratorio de planetas» abre `planeta_lab.tscn`, un visor/orbitador de planetas, no el mundo de superficie.
+
+Además, `Partida.cargar()` acepta cualquier ID presente en `Etapas.LISTA`, incluso si está planeado, pero `menu._continuar()` carga siempre `origen.tscn` en vez de resolver la escena desde el ID guardado. Hoy solo existe una etapa jugable; cuando haya más, la reanudación debe volverse dinámica y cada etapa implementar snapshot/restore.
+
+**Estado:** clasificación estática añadida; no se ejecutaron escenas ni se integró el prototipo de superficie.
