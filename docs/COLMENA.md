@@ -1357,3 +1357,15 @@ PR #3 incorpora Eventos, Registro, Escala, Etapas y conexión con Cargador/pausa
 PR #7 es un informe de revisión R-01/R-02/R-03/R-05; no cambia código y declara que no verifica todas las fuentes. PR #16 valida exclusivamente CC-01–CC-03 de `CONTENIDO_CIENTIFICO.md`, con matices sobre el modelo ΛCDM, materia oscura, lente gravitacional y energía oscura; no valida el resto del documento. Esta pasada registró lo que dicen los informes, sin reabrir fuentes científicas ni reproducir sus consultas.
 
 **Estado:** revisión estática añadida; no es validación física, científica independiente ni aceptación del PO.
+
+
+
+### 14.80 Auditoría de documentos base PR #1 — frescura y autoridad (21-dic-2026)
+
+Informe: [AUDITORIA_DOCUMENTOS_BASE_PR1_FRESCURA_Y_AUTORIDAD_2026-12-21.md](auditorias/AUDITORIA_DOCUMENTOS_BASE_PR1_FRESCURA_Y_AUTORIDAD_2026-12-21.md).
+
+PR #1 sigue abierto/borrador/no fusionado. `00_INICIO.md` mantiene reglas útiles de veracidad, autoridad y preservación, pero remite a `ESTADO.md`, que está fechado 12-dic-2026 y ya no describe el estado actual de las entradas/PR. Debe leerse como snapshot histórico, no como estado vivo. `HISTORIA.md` también es una reconstrucción inicial hasta 12-dic; `CONTEXTO_MAESTRO.md` conserva los pilares y límites técnicos; `ORIGIN_001.md` es contrato de alcance, no prueba de ejecución.
+
+`GUIA_CHATGPT.md` conserva una frase obsoleta que dice que la escritura de ChatGPT no está validada. PR #6 demuestra escritura documental en una sesión concreta (rama, archivo, PR y comentario Issue), con límite expreso de que no se generaliza a todas las sesiones/planes. PR #32 contiene la secuencia posterior: documentación → PO indica a Claude preparar E010 v2 → PO declara turno de código ChatGPT.
+
+**Conclusión:** preservar documentos originales; resolver discrepancias con autoridad explícita y SHA concreto; usar Colmena/Trello como resumen operativo actual sin sustituir fuentes históricas. Sin cambios en documentos base, main ni código.
