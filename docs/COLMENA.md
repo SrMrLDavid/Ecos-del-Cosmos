@@ -1599,3 +1599,13 @@ Informe: [PUNTO_CONTROL_CIENTIFICO_CC20_CC29_CC33_CC35_2026-12-21.md](auditorias
 Revisión dirigida de rayos cósmicos (partículas cargadas), neutrinos (interacción débil), ondas gravitacionales (no sonido), antimateria/asimetría, planetas errantes, sublunas hipotéticas, Centauros/TNO, polvo/micrometeoritos, nucleosíntesis s/r, discos protoplanetarios y agua terrestre. Matices: no mapear cada GRB por duración, no atribuir todos los elementos pesados a supernovas, no atribuir toda el agua terrestre a una sola fuente, y sublunas no confirmadas. CC-32 ya se actualizó en §14.97.
 
 **Estado:** revisión dirigida completada para estos bloques; falta revisar CC-45–CC-55 y agregar fuentes por fila.
+
+
+
+### 14.99 Punto de control científico CC-45–CC-55 — células complejas y animales (21-dic-2026)
+
+Informe: [PUNTO_CONTROL_CIENTIFICO_CC45_CC55_CELULAS_COMPLEJAS_Y_ANIMALES_2026-12-21.md](auditorias/PUNTO_CONTROL_CIENTIFICO_CC45_CC55_CELULAS_COMPLEJAS_Y_ANIMALES_2026-12-21.md).
+
+Se revisaron arqueas/bacterias, estromatolitos, fotosíntesis oxigénica, GOE, endosimbiosis, huésped eucariota, multicelularidad, coanoflagelados, especialización celular, Ediacara y explosión Cámbrica. Hallazgos: Asgard + alfaproteobacteria es el marco principal para eucariogénesis, pero el orden de eventos y aportes de otros microbios sigue en debate; fotosíntesis oxigénica probablemente antecede al GOE y existen proxies de producción local de O₂ hacia 2,9–2,8 Ga; estromatolitos requieren contexto tafonómico para distinguir biogénico/abiótico; multicelularidad evolucionó múltiples veces; coanoflagelados son parientes unicelulares cercanos, no ancestros directos; raíz animal esporíferas/ctenóforos sigue discutida; Ediacara/Cámbrico no son una escalera instantánea.
+
+**Estado:** revisión temática CC-01–CC-55 realizada. Esto NO equivale a validar todas las filas ni a cerrar la ciencia: faltan fuentes verificables por fila, referencias precisas a ejemplos, consistencia de cifras, bibliografía y aprobación del PO.
