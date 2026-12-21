@@ -26,9 +26,15 @@ Reglas: la simulación (`Sim*`, `Mundo*`) nunca dibuja ni toca nodos; se prueba 
 - **Decorado**: se coloca según la posición macro (chimenea, sedimento, piedras, superficie, gotas, rayos); sus distancias están comprimidas y no a escala.
 - 5 hábitats con perfil propio (fumarola, poza termal, océano bajo hielo, poza de marea, gotas atmosféricas).
 
+## Núcleo: Eventos, Registro, Etapas (ORIGIN001-E003)
+- **`Eventos`** (`nucleo/eventos.gd`): bus de eventos. `suscribir(nombre, Callable)`, `desuscribir`, `emitir(nombre, datos, registrar=true)`. Receptores con **método con nombre** (una lambda no se puede cancelar); un objeto liberado se desuscribe solo; máximo 32 receptores por evento. Eventos existentes: `ETAPA_INICIADA`, `PARTIDA_GUARDADA`, `PARTIDA_CARGADA`, `AJUSTE_CAMBIADO`, `PAUSA_CAMBIADA`, `ESCENA_CAMBIA`. Hoy **solo `Registro` los consume**; los consumidores de juego llegan con las entradas 004 a 011. Los eventos frecuentes se emiten con `registrar=false`.
+- **`Registro`** (`nucleo/registro.gd`): anillo de las últimas 200 acciones, volcado a `user://registro.log` cada ~3 s y en momentos clave (guardar, pausa, cambio de escena, app a segundo plano). Al arrancar, si la sesión anterior no terminó con «cierre limpio», conserva su rastro en `user://registro_anterior.log` y lo anota. `Ajustes.registro(msg)` ahora escribe aquí (el antiguo `registro.txt` ya no se usa). Límite: un cierre brusco puede perder hasta ~3 s de rastro; un cierre del sistema en Android no avisa, así que «sin cierre limpio» no distingue entre fallo, cierre forzado y cierre del sistema.
+- **`Etapas`**: `escena_de(id)` e `inicial()` son la única forma de saber a qué escena ir; ningún script escribe rutas de etapas. `validar()` comprueba la tabla. **`Escala`**: una etapa desconocida deja rastro y usa 1 m/unidad en lugar de cerrar el juego.
+- Consultar el rastro de una sesión: `registro.log` y `registro_anterior.log` en la carpeta de datos del usuario (en Godot: Proyecto → Abrir carpeta de datos de usuario).
+
 ## Convenciones (las hace cumplir `pruebas/prueba_arquitectura.gd`)
 1. **La simulación no dibuja ni lee entrada.** `ciencia/*`, `sim_*.gd`, `mundo_micro`, `genoma`, `escala`, `etapas`, `sdf_malla` y `version` no usan nodos, `Input`, `get_tree()`, `preload` ni archivos.
-2. **Solo `Partida`, `Ajustes` y `Datos` tocan archivos.**
+2. **Solo `Partida`, `Ajustes`, `Datos` y `Registro` tocan archivos.**
 3. **Los números de diseño viven en `juego/datos/*.json`** (hábitats, partes, escalas, locomoción) y se leen con `Datos.catalogo()/obtener()`. No se copian al código. Un id inexistente devuelve `{}` y deja el motivo en `Datos.errores`.
 4. **Cada catálogo tiene esquema** en `Datos.ESQUEMAS`; `Datos.validar_todo()` debe devolver una lista vacía. Un catálogo nuevo se agrega ahí.
 5. `null` en un JSON significa «sin límite físico»; `MundoMicro.perfil()` lo convierte a ±INF.

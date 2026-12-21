@@ -25,7 +25,7 @@ static func nueva() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	semilla = rng.randi_range(1, 2000000000)
-	etapa = "protocelula"; completadas = []; pulsos = 0; mejoras = []; adn = 0; macro = Vector3.ZERO; segundos_jugados = 0.0
+	etapa = Etapas.inicial(); completadas = []; pulsos = 0; mejoras = []; adn = 0; macro = Vector3.ZERO; segundos_jugados = 0.0
 	guardar()
 
 static func a_diccionario() -> Dictionary:
@@ -34,17 +34,24 @@ static func a_diccionario() -> Dictionary:
 
 ## Guarda de forma segura: escribe un archivo temporal, conserva una copia de la partida anterior y luego lo renombra.
 ## Si el teléfono se cierra a mitad de escritura, la partida anterior sigue intacta.
-static func guardar() -> void:
+static func guardar() -> bool:
 	var tmp := "user://partida.tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null: return
+	if f == null:
+		Registro.anotar("error", "guardar: no se pudo crear el archivo temporal"); return false
 	f.store_string(JSON.stringify(a_diccionario())); f.close()
 	var da := DirAccess.open("user://")
-	if da == null: return
+	if da == null:
+		Registro.anotar("error", "guardar: no se pudo abrir user://"); return false
 	if FileAccess.file_exists(RUTA):
 		if FileAccess.file_exists(RUTA_COPIA): da.remove("partida.bak")
 		da.rename("partida.json", "partida.bak")
-	da.rename("partida.tmp", "partida.json")
+	var err := da.rename("partida.tmp", "partida.json")
+	if err != OK:
+		Registro.anotar("error", "guardar: renombrar falló (código %d)" % err); return false
+	Eventos.emitir(Eventos.PARTIDA_GUARDADA, {"etapa": etapa, "pulsos": pulsos})
+	Registro.volcar()
+	return true
 
 ## Convierte datos de cualquier versión anterior al formato actual.
 static func migrar(d: Dictionary) -> Dictionary:
@@ -63,14 +70,18 @@ static func cargar() -> bool:
 		var f := FileAccess.open(ruta, FileAccess.READ)
 		if f == null: continue
 		var d: Variant = JSON.parse_string(f.get_as_text())
-		if typeof(d) != TYPE_DICTIONARY or not d.has("semilla"): continue
+		if typeof(d) != TYPE_DICTIONARY or not d.has("semilla"):
+			Registro.anotar("aviso", "cargar: %s está dañado o incompleto; se prueba la copia" % ruta.get_file()); continue
 		d = migrar(d)
 		semilla = int(d["semilla"]); etapa = str(d.get("etapa", "protocelula")); completadas = d.get("completadas", [])
 		pulsos = int(d.get("pulsos", 0)); mejoras = d.get("mejoras", []); adn = int(d.get("adn", 0))
 		var m: Array = d.get("macro", [0, 0, 0]); macro = Vector3(m[0], m[1], m[2]) if m.size() == 3 else Vector3.ZERO
 		segundos_jugados = float(d.get("segundos", 0.0))
-		if Etapas.indice(etapa) < 0: etapa = "protocelula"
+		if Etapas.indice(etapa) < 0:
+			Registro.anotar("aviso", "cargar: etapa desconocida '%s'; se usa la inicial" % etapa); etapa = Etapas.inicial()
+		Eventos.emitir(Eventos.PARTIDA_CARGADA, {"etapa": etapa, "semilla": semilla, "origen": ruta.get_file()})
 		return true
+	Registro.anotar("aviso", "cargar: no hay partida legible")
 	return false
 
 ## Garantiza una semilla. Argumento `--semilla=N` (solo pruebas/capturas) la fija; si no, usa la guardada o crea una nueva.

@@ -68,6 +68,7 @@ func _ready() -> void:
 	var m := Partida.mundo()
 	planeta = m["planeta"]; entorno = m["entorno"]
 	sim = SimCelula.new(entorno["tipo"], Partida.semilla)
+	Eventos.emitir(Eventos.ETAPA_INICIADA, {"etapa": Partida.etapa, "semilla": Partida.semilla, "entorno": entorno["tipo"]})
 	genoma = Genoma.inicial(Partida.semilla)
 	if Partida.etapa == "protocelula" and not captura:
 		sim.macro = Partida.macro if Partida.macro != Vector3.ZERO else sim.macro; sim.adn = Partida.adn
