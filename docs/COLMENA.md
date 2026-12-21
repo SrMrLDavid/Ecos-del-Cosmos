@@ -1589,3 +1589,13 @@ La fila CC-32 de `CONTENIDO_CIENTIFICO.md` quedó desactualizada: MNRAS (3-dic-2
 CC-39/41 también reciben actualización: muestras de Bennu contienen polifosfatos/trifosfato y enlaces organofosforados; junto con adenina/ribosa previas, completan componentes para formar ATP, pero ATP completo no se detectó. No es evidencia de vida en Bennu.
 
 **Estado:** actualización científica de diciembre de 2026 documentada; integrar en la siguiente versión aprobada del contenido científico, sin cambiar el original ahora.
+
+
+
+### 14.98 Punto de control científico CC-20–CC-29 y CC-33–CC-35 (21-dic-2026)
+
+Informe: [PUNTO_CONTROL_CIENTIFICO_CC20_CC29_CC33_CC35_2026-12-21.md](auditorias/PUNTO_CONTROL_CIENTIFICO_CC20_CC29_CC33_CC35_2026-12-21.md).
+
+Revisión dirigida de rayos cósmicos (partículas cargadas), neutrinos (interacción débil), ondas gravitacionales (no sonido), antimateria/asimetría, planetas errantes, sublunas hipotéticas, Centauros/TNO, polvo/micrometeoritos, nucleosíntesis s/r, discos protoplanetarios y agua terrestre. Matices: no mapear cada GRB por duración, no atribuir todos los elementos pesados a supernovas, no atribuir toda el agua terrestre a una sola fuente, y sublunas no confirmadas. CC-32 ya se actualizó en §14.97.
+
+**Estado:** revisión dirigida completada para estos bloques; falta revisar CC-45–CC-55 y agregar fuentes por fila.
