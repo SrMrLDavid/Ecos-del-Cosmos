@@ -1063,3 +1063,16 @@ Se abrió la tabla central de los ZIP, se verificaron CRC32 de seis archivos dir
 Se observó además que `project.godot` de ZIP 010 conserva el nombre de presentación «Entrada 009 (experimental)», aunque sus scripts/guardados describen Entrada 010. La snapshot archivada bajo `proyecto_entrada_023` contiene rótulos mixtos (configuración Entrada 022, script de minería rotulado 021); conservarlo como asunto de trazabilidad, no renumerar por inferencia.
 
 **Alcance:** comparación dirigida de seis rutas, no revisión exhaustiva de todos los archivos ni runtime. No se importó, corrigió ni ejecutó código. La tarea AUD-056 permanece abierta para el resto de diffs y archivos históricos.
+
+
+### 14.56 Fotografía viva de PR y checks — 21-dic-2026
+
+La consulta de GitHub tras las últimas actualizaciones confirma:
+- PR #63: abierto/borrador, base `main`, rama documental de Colmena, HEAD `46abdfd5d9aeb39d4e6c06a85b387cfe147320ac`, 117 commits, 21 archivos, +4.215/-0, 0 checks.
+- PR #38: abierto/borrador, HEAD `9a66e03064a8b6546e2aa6dfae9e83b67fe4f800`, 44 commits, 15 archivos, 0 checks. Incluye el corrigendum de los inventarios Spore.
+- PR #1: abierto/borrador, 17 commits/23 archivos; fuente histórica de memoria.
+- PR #5 del repositorio Spore: abierto/borrador, 16 commits/14 archivos; investigación documental.
+
+Checks de la cadena 010A: #55 dos éxitos; #56 un éxito; #57 sin checks; #58 sin checks; #59 un éxito; #60 un éxito; #61 sin checks en su HEAD documental actual (el código coincide con el SHA anterior validado por CI); #62 un fallo en el check de paquete. PR #31, #42–#45 y #54 también están sin checks publicados en sus HEAD consultados.
+
+La matriz completa y los SHA están en [VERIFICACION_CI_Y_LINAJE_PR55_63_2026-12-20.md](auditorias/VERIFICACION_CI_Y_LINAJE_PR55_63_2026-12-20.md), §7. Ningún PR de este corte está fusionado. Un HEAD mergeable o checks históricos verdes no equivalen a aceptación del PO.
