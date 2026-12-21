@@ -1093,3 +1093,16 @@ El registro maestro 1.5 (215.345 bytes) está archivado dentro de `proyecto_entr
 Se calcularon hashes SHA-256 independientemente para los ocho elementos listados a continuación en `archivo/GENESIS/SHA256.txt`; los ocho coinciden: Registro de Desarrollo 001, concepto original, concepto consolidado 1.0, registro maestro 1.6 y ZIP de entradas 009, 010, 023 y prototipo de octubre. Los hashes completos aparecen en el informe.
 
 Límite: inventario de todas las rutas documentales, lectura priorizada de fuentes principales, pero no lectura línea por línea de los 45 documentos ni comparación completa de los registros 1.5/1.6. No se borró ni movió ningún documento.
+
+
+### 14.58 Revisión de PR #31 y propuestas #42–#45
+
+Informe: [AUDITORIA_PR31_Y_PROPUESTAS_42_45_2026-12-21.md](auditorias/AUDITORIA_PR31_Y_PROPUESTAS_42_45_2026-12-21.md).
+
+- **#31 microbio sensorial:** implementación acotada, estados DERIVA/SOBRESALTO/ALEJAMIENTO y respuesta a pulsos. Revisión previa de ChatGPT y respuesta de Claude en comentarios. Claude reportó paso fijo, detección por intervalo barrido, corrección de límites y suites headless sin fallos (PC software); también coste de ~8 µs/paso. Sin checks en HEAD y sin prueba de Moto G54, teléfono/visual en movimiento ni aprobación PO. No es reproducción/evolución.
+- **#42 universo canónico compartido:** propuesta documental de IDs estables, semilla/versiones y separación de base canónica/estado mutable; backend, sincronización y escalas pendientes.
+- **#43 planetas vírgenes/catástrofes:** reglas de diseño y LOD, no implementación. No resuelve automáticamente el carácter decorativo/persistente del menú I-029.
+- **#44 evolución ramificada:** diseño de linajes/especies/clados y herencia; no implementa evolución. Relevante a la brecha de las hijas visuales en main.
+- **#45 fotodetección/fototrofia:** corrección semántica de absorción/ingestión/percepción; no implementa metabolismo fototrófico. Sin checks y pendiente importación/pruebas en Godot.
+
+Los cinco PR están abiertos/en borrador, no fusionados. No se modificaron sus ramas ni se añadieron reviews. Propuesta y código integrado deben seguir siendo estados separados.
