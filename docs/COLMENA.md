@@ -1495,3 +1495,15 @@ Base main SHA `adb730f`. Main solo contiene `Ajustes` como heurística: clasific
 Los presupuestos de FPS/geometría/draw calls/luces/partículas son provisionales y memoria sigue «a medir». No hay benchmark de main; pruebas física/jugable/arquitectura no son pruebas de rendimiento. Main crea buses de audio dinámicamente, mientras la corrección estática de #53/#61 sigue en ramas no fusionadas.
 
 **Estado:** no se ha validado PC Radeon ni Moto G54; objetivo extremo de memoria no está medido. Sin cambios de código.
+
+
+
+### 14.90 Auditoría de main: Continuar y persistencia frente a PR #5/#55 (21-dic-2026)
+
+Informe: [AUDITORIA_MAIN_GUARDADO_CONTINUAR_Y_PERSISTENCIA_2026-12-21.md](auditorias/AUDITORIA_MAIN_GUARDADO_CONTINUAR_Y_PERSISTENCIA_2026-12-21.md).
+
+En main SHA `adb730f`, `menu._continuar()` llama `_nueva()` cuando `Partida.cargar()` falla; si quedan archivos, abre un diálogo para reemplazarlos. El fallo de lectura no inicia silenciosamente, pero convierte Continuar en un camino hacia Nueva partida y permite sobrescribir el guardado que se quería recuperar. PR #55 corrige ese fallback, pero sigue sin fusionar.
+
+Main usa `partida.json` + `.bak` + `.tmp`, sin checksum, relectura/verificación del temporal, tres ranuras, bloqueo de formato futuro ni importación/exportación. PR #5 aporta esas protecciones en una rama abierta/no fusionada. #5 y #55 son mejoras complementarias: persistencia robusta y comportamiento seguro del menú.
+
+**Estado:** defecto de flujo y limitaciones de guardado confirmados estáticamente en main; sin cambios de código ni partidas.
