@@ -108,3 +108,68 @@ Estas son necesidades a estudiar y reconciliar con los documentos y el estado re
 - No se copió, extrajo a Ecos ni modificó ningún recurso de Spore. No se alteró el ZIP ni los vídeos.
 
 **Conclusión:** el material amplía la investigación más allá del menú. Revela cuatro grandes experiencias conectadas —navegación del universo, creación, biblioteca y juego/editor— que Ecos puede reinterpretar en un mundo 3D continuo, con HUD adaptativo y herramientas propias. La prioridad ahora es comprobar qué existe ya en Ecos y qué falta, antes de diseñar o implementar equivalentes.
+
+
+## 8. Contraste con el estudio visual previo del repositorio privado (21-dic-2026)
+
+Se comprobó que el repositorio privado ya contiene `estudios/2026-12-18_ESTUDIO_002_muestras_visuales_UI_editor_y_piel.md`. Por tanto, el nuevo vídeo no se estudia aislado: se integra con un análisis anterior de muestras visuales y metadatos.
+
+El Estudio 002 documenta:
+- AssetBrowserGraphics: 530 PNG.
+- editors_creature: 388 PNG.
+- CreaturePartIcons: 229 PNG.
+- global_ui: 348 PNG.
+- layouts_atlas_2: 397 SPUI con nombres de vistas como AssetBrowser, AssetBrowserAssetGrid, AssetBrowserFeedFilter, AssetBrowserFeedList, AssetBrowserSearch, AssetView, AssetViewLarge y SporeGuide.
+- skinPaint_texture: 1.574 DDS; nueve muestras decodificadas de tres piezas con familias diffuse/specBump/tintMask. La interpretación de canales sigue pendiente de shaders/materiales.
+
+El árbol completo de la rama de estudio contiene 50.581 entradas, no truncado. El barrido de rutas revela además 138 AssetBrowserConfig, 36 AssetBrowserFeedCategories, 127 AssetBrowserFeedItems y 11 AssetBrowserFeedLists; 18 plantillas de editor celular, 39 de criaturas, 28 de edificios y 43 de vehículos. Hay 452 archivos de localización coincidentes con búsquedas de AssetBrowser/SporeGuide, incluyendo tablas en-us.
+
+Se leyeron muestras concretas:
+- `AssetBrowser.locale`: ordenación por fecha/título/creador/tipo, búsqueda, etiquetas, vistas de detalle, nombre/autor, anterior/siguiente y colecciones.
+- `GlobalTemplate.prop.prop_t`: define el navegador como multiuso, categorías expandidas, feed por defecto y botones configurables.
+- `AssetBrowserTuning.prop.prop_t`: parámetros de filtros, cuadrícula, desplazamiento, estados seleccionados/deshabilitados y respuesta visual.
+- `MyStuff` y `Library`: categorías separadas de contenido propio y biblioteca general.
+- `spg_sporeguide.locale`: estructura de ayuda/tutorial por encabezados, subtítulos, listas y temas contextuales. No es la ayuda exacta de todas las etapas, pero confirma que existe un sistema de guía textual estructurado.
+
+Esto amplía el hallazgo: la galería no es simplemente una pantalla con miniaturas; se apoya en configuración de feeds, categorías, filtros, ordenación, búsqueda, vistas de detalle y contenido de ayuda. La biblioteca de Ecos debe definirse desde un modelo de datos y flujo de navegación propios.
+
+## 9. Contraste con la implementación actual de Ecos en `main`
+
+Se leyeron directamente los scripts actuales:
+- `juego/scripts/vista/menu.gd`
+- `juego/scripts/vista/carga.gd`
+- `juego/scripts/vista/carga_lamina.gd`
+- `juego/scripts/vista/cinematica_inicio.gd`
+
+Hallazgos verificados en código:
+1. **Menú:** escena raíz 3D con una célula procedural, niebla, luces, CPUParticles3D, moléculas como nodos individuales, paralaje de cámara con ratón y logo animado. La interfaz actual ofrece Continuar (si hay guardado), Nueva partida, Laboratorio de planetas, Opciones y Salir (no móvil). No hay en ese script un lanzador general de creadores, galería/biblioteca ni acceso a ayuda.
+2. **Opciones actuales:** solo calidad Automática/Baja/Media/Alta, etiqueta de adaptador/núcleos, volumen de Música y Efectos y restauración de etapas gráficas omitidas tras cierres. No hay páginas separadas de resolución, texturas, sombras, accesibilidad, controles ni ayuda en este menú.
+3. **Carga:** fondo dibujado por código, 38 burbujas, dos capas alternadas, cuatro láminas (mascota/célula, planeta, galaxia y microbios), consejos rotatorios, progreso real de ResourceLoader, porcentaje y transición de entrada. Las láminas son ilustraciones procedurales, no una escena 3D de viaje.
+4. **Cinemática:** escena Node3D de 40,5 s con fases universo, galaxia, sistema joven, colisión y mundo/origen; tiene guion/frases fijas. El constructor de TorusMesh está relacionado con el fallo CI ya registrado en PR #62; no considerarla aprobada ni final.
+5. **Editor y biblioteca:** estos cuatro scripts no implementan un editor general de organismos/estructuras/vehículos ni una galería persistente. Deben buscarse en el resto del árbol y clasificarse antes de afirmar ausencia global; la auditoría estática anterior identificó 11 escenas y 42 scripts, pero falta cruzar todos los puntos de entrada y recursos con esta nueva matriz de UX.
+
+**Brecha confirmada a nivel del menú:** frente a las experiencias observadas, el menú de `main` es hoy un punto de entrada pequeño y funcional, no todavía un centro de creación/biblioteca/ayuda. Eso no es automáticamente un defecto: puede ser una decisión de alcance del prototipo. Sí es una diferencia que debe quedar explícita para planificar futuras entradas sin añadirlas por copia.
+
+## 10. Matriz de brechas inicial (no aprobada como alcance)
+
+| Experiencia | Referencia observada | Estado comprobado en Ecos | Trabajo de auditoría |
+|---|---|---|---|
+| Menú/observatorio | Escena galáctica seleccionable | Menú 3D de célula con paralaje | Conciliar I-029, PR #39 y menú actual; concepto propio |
+| Lanzador de creadores | Selector contextual radial | No aparece en `menu.gd` | Buscar modos/editores y definir si son globales o por etapa |
+| Biblioteca | Sporepedia multiuso | No aparece en `menu.gd` | Buscar persistencia, inventario, galerías y formatos |
+| Ajustes | Páginas de gráficos/audio/juego/ayuda | Calidad + música + efectos en menú | Contrastar Ajustes globales, controles y opciones en otras escenas |
+| HUD de gameplay | Objetivos, progreso y acciones | HUDs de etapas ya existen; cobertura y coherencia pendientes | Mapear por etapa, cámara 3D y accesibilidad |
+| Editor celular | Vista de organismo + paleta | Hay sistemas celulares en main; editor integral no demostrado por este alcance | Revisar AUD-028, editor/Genoma y datos de rasgos |
+| Editor de criaturas | Construcción anatómica 3D | No demostrado como sistema integral | Buscar escenas/scripts/ramas y decisiones PO |
+| Edificios/vehículos | Creadores separados | No demostrado en el prototipo actual | Determinar si forman parte del alcance del juego y de qué etapa |
+| Ayuda | SporeGuide contextual | Consejos de carga existen; guía completa no demostrada | Inventariar tutoriales, ayuda, glosario y F1 |
+
+**Advertencia de autoridad:** `docs/AUDITORIA.md` en main es un informe histórico del 12-dic, previo a la auditoría estática 20-dic. Sus afirmaciones de pruebas en teléfono no sustituyen la evidencia reciente de pruebas faltantes en PC antiguo/Moto G54 ni la aceptación actual del PO. Mantenerlo como historia, no usarlo como estado actual.
+
+## 11. Próximo lote específico de UI y flujo de creación
+
+- Leer por familias los archivos de configuración y localización de AssetBrowser, opciones, ayuda y creadores; no analizar 50.000 recursos sin prioridad.
+- Identificar layouts SPUI relevantes y qué parte puede inspeccionarse con herramientas disponibles; actualmente los binarios SPUI no se han decodificado por dentro.
+- Mapear en Ecos todos los scripts/escenas de HUD, pausa, editores, catálogo, guardado, opciones y tutoriales.
+- Comparar el editor actual y la decisión PO del 16-dic (variación heredable, selección guiada por linaje/entorno y desbloqueo después de la primera división) antes de diseñar un editor de criatura independiente.
+- Definir si estructuras/vehículos son sistemas creativos futuros, contenido de etapa o ideas no aprobadas; no convertir la referencia de Spore en compromiso de alcance.
