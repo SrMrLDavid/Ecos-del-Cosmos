@@ -66,3 +66,20 @@
 ## 6. Conclusión
 
 La rama docs/memoria-y-coordinacion contiene conocimiento esencial y decisiones del PO que no están en main. Debe conservarse como fuente histórica enlazada por Colmena, no copiarse entera ni sustituirse. Las reglas de no tocar main, preservar archivos, mantener C.I.S.P.P.H. separado, no instalar/pagar herramientas y distinguir evidencia de afirmaciones siguen vigentes. Las referencias a Trello, roles y permisos se actualizan según las instrucciones posteriores del PO y el flujo actual.
+
+
+## 7. Addendum de autoridad y decisiones posteriores — 20/21-dic-2026
+
+La auditoría anterior debe leerse junto con [AUDITORIA_RECONCILIACION_MEMORIA_Y_AUTORIDAD_PO_2026-12-20.md](AUDITORIA_RECONCILIACION_MEMORIA_Y_AUTORIDAD_PO_2026-12-20.md) y Colmena §14.52.
+
+Correcciones de interpretación:
+- La regla inicial Claude-implementa/ChatGPT-investiga fue actualizada por la instrucción PO del 18-dic: ChatGPT asumió exclusivamente las subentregas 010A.1–010A.6 mientras Claude permanece pausado. No es permiso para 010B ni para cambiar áreas fuera del alcance.
+- Trello fue autorizado después del 12-dic como tablero operativo. El antiguo TAREAS.md no es el tablero vivo.
+- El editor sigue siendo concepto aprobado, pero la decisión del 16-dic establece libertad guiada y desbloqueo tras la primera división exitosa; el antiguo disparador de reunir ADN y la renumeración histórica no prevalecen. ORIGIN_001.md vigente conserva la numeración oficial 010–013; ubicación del editor pendiente en AUD-029.
+- CC-01–CC-49 no son conocimiento científico ya validado; el documento original declara clasificación preliminar sin fuentes primarias.
+- D-01–D-08 no tienen aprobación explícita individual demostrada; no elevarlas por inferencia.
+- Las pruebas Moto G54 históricas comunicadas por el PO se conservan como comunicadas con evidencia pendiente; validación de la candidata 010A actual es una puerta aparte.
+- El libro de ideas no es único aún: PR #14 contiene I-001–024; PR #33 contiene I-001–020 + I-025–028; PR #63 contiene I-029. Se requiere reconciliación sin perder procedencia.
+- El PR #1 histórico no se integra ni se borra; su documentación sigue siendo fuente histórica. Ninguna decisión de esta auditoría cambia la configuración o visibilidad del repositorio.
+
+No se modificó la rama histórica, main ni código de juego.
