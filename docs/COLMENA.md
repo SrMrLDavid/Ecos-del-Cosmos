@@ -1369,3 +1369,17 @@ PR #1 sigue abierto/borrador/no fusionado. `00_INICIO.md` mantiene reglas útile
 `GUIA_CHATGPT.md` conserva una frase obsoleta que dice que la escritura de ChatGPT no está validada. PR #6 demuestra escritura documental en una sesión concreta (rama, archivo, PR y comentario Issue), con límite expreso de que no se generaliza a todas las sesiones/planes. PR #32 contiene la secuencia posterior: documentación → PO indica a Claude preparar E010 v2 → PO declara turno de código ChatGPT.
 
 **Conclusión:** preservar documentos originales; resolver discrepancias con autoridad explícita y SHA concreto; usar Colmena/Trello como resumen operativo actual sin sustituir fuentes históricas. Sin cambios en documentos base, main ni código.
+
+
+
+### 14.81 Auditoría del bloque 005A–005F y autorización PR #15 (21-dic-2026)
+
+Informe: [AUDITORIA_BLOQUE_005A_005F_Y_AUTORIZACION_PR15_2026-12-21.md](auditorias/AUDITORIA_BLOQUE_005A_005F_Y_AUTORIZACION_PR15_2026-12-21.md).
+
+Se confirma que 005A–005F son seis entregas documentales del plan #9, no entradas oficiales nuevas ni builds. PR #10–#14 siguen abiertas/en borrador/no fusionadas y comparten la misma base Git `docs/memoria-y-coordinacion` SHA `dcfceab...`; sus dependencias B→C→D→E→F son conceptuales, no una cadena de integración. El plan #9 especifica para 005B un nombre de archivo distinto del que realmente crea #10; queda pendiente reconciliar el enlace/nombre sin renombrar unilateralmente.
+
+Se revisa el contenido: 005B ciencia y nutrición; 005C cinco hábitats; 005D biota/recursos/ecología; 005E arte/UI/animación y preservación del menú 3D existente; 005F semillas jerárquicas, coherencia causal, simulación por niveles y presupuestos de rendimiento provisionales. La memoria del juego queda «por medir»; los límites de triángulos/draw calls/luces/partículas no son benchmarks.
+
+PR #14 añade I-021–I-024 en `IDEAS.md` como visión futura/directriz, no requisitos implementados. PR #15 amplía el permiso general de modificación con respaldo verificable, pero el comentario del PO aclara que el permiso no activa automáticamente el turno de código. PR #32 fija la secuencia específica vigente: documentación → PO indica a Claude preparar E010 v2 → PO declara expresamente el turno de código de ChatGPT.
+
+**Estado:** reconciliación documental añadida; no modifica PR originales, main ni código y no autoriza implementación.
