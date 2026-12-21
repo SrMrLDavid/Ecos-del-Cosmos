@@ -1133,3 +1133,14 @@ Las fuentes difieren:
 La cobertura de PR #33 parte de otra base; la ausencia de I-021–I-024 no prueba que fueran retiradas. La coincidencia numérica no demuestra equivalencia semántica ni aprobación PO. I-029 sigue en Bandeja y mantiene abierta la distinción entre evento visual decorativo y evento real persistente.
 
 Regla: no crear un único libro que reemplace las fuentes. Construir primero una matriz de procedencia/redacción/autoría/fecha/relaciones/decisión PO/estado y conservar todas las versiones. AUD-050 continúa abierta: falta comparación de cada ficha y sus variantes.
+
+
+### 14.61 Auditoría audiovisual de menú, biblioteca, editores y gameplay (21-dic-2026)
+
+Informe: [AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md](auditorias/AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md).
+
+Se inspeccionaron los dos vídeos aportados (123,112 s horizontal 2400×1080; 169,947 s vertical 1080×2400 dentro de ZIP), GIF y dos imágenes. Se observaron: menú galáctico y puntos de navegación; lanzador radial de creadores con contexto; Sporepedia como biblioteca multiclase con categorías/búsqueda/orden/miniaturas; página de ajustes gráficos y categorías; gameplay celular con HUD/objetivos/progreso; editor celular con paleta y vista de organismo. El PO además informa de páginas de audio, controles/juego y ayuda; quedan por verificar visualmente.
+
+La referencia se traduce a principios de UX, no a copia visual/funcional. Para Ecos debe investigarse una biblioteca persistente de organismos/estructuras/vehículos, creadores diferenciados, ajustes y ayuda integrados y HUD contextual. Se protege el objetivo del PO de experiencia 3D coherente en las etapas, sin asumir el 2.5D celular de Spore. I-029 (observatorio vivo) y PR #39 (identidad artesanal) son líneas que pueden convivir, pero no están aprobadas como un diseño unificado ni para implementación.
+
+Se enlaza la auditoría con AUD-057, REF-001, AUD-014, AUD-020, AUD-025, AUD-028 e I-029. El análisis fue por fotogramas muestreados, no cuadro a cuadro; el repositorio privado tiene 50.581 entradas en la rama de estudio y queda pendiente la inspección funcional por familias UI/editores/opciones/ayuda. No se copiaron ni modificaron recursos protegidos.
