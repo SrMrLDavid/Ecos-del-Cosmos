@@ -27,7 +27,7 @@
 | principal.gd | Orquestación de escena/proyecto | No mezclar con principal.gd de main actual; comparar dependencias antes de rescatar |
 | prueba_mineria_3d.gd | Gran prueba integrada de minería/superficie/sistemas (2.338 líneas) | No es prueba automatizada fiable por tamaño; necesita descomposición y revisión por casos |
 | prueba_mundo_3d.gd | Escena de laboratorio para mundo/planetas | Vitrina histórica; no valida estadística ni ciencia exhaustiva |
-| terminal_expediciones.gd | Terminal de expediciones / control de acceso y casos | C.I.S.P.P.H.; no pertenece al juego |
+| terminal_expediciones.gd | Misión de expedición/inspección ficticia conectada al panel planetario | Sistema narrativo del videojuego Ecos del Cosmos; no es el producto académico C.I.S.P.P.H. |
 
 ## 2. Datos JSON
 
@@ -37,7 +37,7 @@
 | catalogo_materiales.json | 17 materiales/minerales/gases | Catálogo jugable, no química completa |
 | ecos.json | 8 especies con forma, tamaño, hábitat, rareza, patrón y efecto | Especies de prueba, datos portables |
 | elementos_base.json | 21 elementos | El propio archivo dice que no contiene los 118 elementos |
-| puerta_umbral.json | 4 reglas y 3 casos simulados | Escenario de control de acceso C.I.S.P.P.H. |
+| puerta_umbral.json | 4 reglas y 3 expedientes ficticios de hábitat | Datos de la misión del videojuego Ecos del Cosmos; no contiene reglas académicas reales de C.I.S.P.P.H. |
 | perfiles_planetarios.json | 5 planetas (Oryos, Iriion, Velos, Zarion, Oryeth), gravedad, gases, recursos, semilla | Valores ilustrativos; humedad/temperatura son parámetros de generación, no mediciones científicas |
 | recetas.json | 9 recetas | Abstracciones de fabricación |
 | refugios.json | 4 niveles | Efectos de juego por equilibrar |
@@ -47,13 +47,17 @@
 
 ## 3. Hallazgo de separación de proyectos
 
-El ZIP Entrada 023 se titula «Parqueadero Integrado Protocolo Umbral». Sus 55 archivos coinciden 55/55 CRC32 con archivo/GENESIS/proyecto_entrada_023/. El contenido incluye:
-- scenes/demostraciones/cispph_control_parqueaderos.gd y .tscn;
-- scenes/misiones/terminal_expediciones.gd;
-- data/misiones/puerta_umbral.json;
-- asignación de parqueaderos y otros prototipos.
+El ZIP Entrada 023 se titula «Parqueadero Integrado Protocolo Umbral». Sus 55 archivos coinciden 55/55 por ruta y CRC32 con `archivo/GENESIS/proyecto_entrada_023/`. La coincidencia confirma el contenido de la carpeta archivada, no que todos los archivos pertenezcan al mismo proyecto funcional.
 
-Estos archivos pertenecen al historial/prototipo C.I.S.P.P.H. y deben permanecer separados de Ecos del Cosmos. Su presencia en el ZIP de Entrada 023 no los convierte en sistemas del videojuego. No trasladar código, misiones ni modelos de control de acceso a Ecos.
+La clasificación correcta dentro del snapshot es:
+- `scenes/demostraciones/cispph_control_parqueaderos.gd` y `.tscn`: demostración explícita C.I.S.P.P.H., aislada y autónoma.
+- `scenes/misiones/terminal_expediciones.gd`: módulo de misión de Ecos del Cosmos, cargado desde `panel_planeta.gd` y coordinado por `principal.gd`.
+- `data/misiones/puerta_umbral.json`: datos ficticios de esa misión del videojuego (expedientes/roles/hábitats), no reglas de negocio del proyecto académico.
+- La asignación temporal U-01…U-06 de la misión es una adaptación ficticia de una mecánica de control de acceso; no es la lógica académica C.I.S.P.P.H. ni una importación de su sistema.
+
+El registro maestro raíz v1.6 afirma que «Protocolo de Umbral» traduce ideas generales de inspección y registro a un contexto espacial y que no sustituye ni afirma satisfacer el proyecto académico ni copia sus reglas de negocio. También mantiene la escena C.I.S.P.P.H. separada en `scenes/demostraciones/`.
+
+**Separación:** C.I.S.P.P.H. permanece como proyecto académico independiente; solo su demo autónoma se conserva dentro del snapshot como escena demostrativa aislada. La misión y sus JSON son contenido del videojuego. No trasladar al videojuego requisitos, modelos, reglas, datos ni código del producto académico. No borrar los archivos ni el ZIP durante esta auditoría; cualquier segregación física requiere aprobación del PO y preservación de hashes/enlaces.
 
 ## 4. Reglas para recuperación futura
 
