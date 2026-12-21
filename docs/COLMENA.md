@@ -1529,3 +1529,15 @@ Informe: [MATRIZ_RECONCILIACION_IDEAS_I001_I029_2026-12-21.md](auditorias/MATRIZ
 No existe un `IDEAS.md` canónico en main. PR #1 tiene I-001–I-020; PR #14 tiene I-001–I-024; PR #33 tiene I-001–I-020 + I-025–I-028 y omite las filas I-021–I-024; I-029 está en documento independiente. La referencia I-023 dentro de I-028 puede dar falso positivo si se cuentan IDs por regex en vez de filas.
 
 La consolidación futura debe preservar todas las filas, procedencia y estado, con I-029 enlazada a su documento. No se modifican las fuentes originales ni se fusionan PR sin aprobación del PO.
+
+
+
+### 14.93 Auditoría de manifiestos P1/P2 y Git LFS (21-dic-2026)
+
+Informe: [AUDITORIA_MANIFIESTOS_P1_P2_Y_LFS_2026-12-21.md](auditorias/AUDITORIA_MANIFIESTOS_P1_P2_Y_LFS_2026-12-21.md).
+
+Rama privada study `c91aa604...`, árbol completo/no truncado. Los 10 CSV contienen 49.994 filas únicas; todas las rutas, Git blob SHA y tamaños coinciden con el árbol GitHub (0 duplicados, 0 ausentes, 0 discrepancias). La rama añade 14 archivos documentales/manifiestos respecto a main y no cambia assets.
+
+La columna LFS indica regla por extensión, no verificación individual del objeto. 22.820 rutas coinciden con regla; 21.366 blobs Git únicos entre ellas, consistente con los 21.366 objetos LFS reportados en el índice. Un puntero .dds confirma que el Git blob SHA/tamaño no es el SHA-256/tamaño del binario. Los CSV no contienen SHA-256 original, CRC32 ZIP ni procedencia P1/P2 por ruta, y no cubren la carpeta Spore Audio.
+
+**Estado:** manifiestos completos y verificados estructuralmente; validación binaria individual/LFS y procedencia separada P1/P2 siguen pendientes.
