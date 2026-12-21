@@ -998,3 +998,24 @@ La fuente cronológica es `archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_
 **Estado de las entradas:** Entrada 009 tiene prueba básica de la heurística de estabilidad y colocación visual de soportes comunicada por el creador; esto no representa validación geotécnica ni estructural. Entrada 010 describe construcción modular con cinco piezas, costes, colisiones y guardado por planeta, pero el registro consultado no contiene una prueba completa del creador. No declararla aceptada.
 
 **Trazabilidad y alcance:** AUD-058 pasa a revisión documental tras adjuntar este informe. La comparación CRC previa de archivos de proyecto frente a E023 (§14.48) permanece separada; esta lectura documental no valida el código ni ejecuta Godot. No se modificaron `main`, código del juego ni ZIP originales, y no se fusionó ningún PR. La §14.50 se conserva como el estado preliminar anterior y queda actualizada por esta sección.
+
+
+### 14.52 Reconciliación de memoria histórica y autoridad de decisiones del PO
+
+Informe ampliado: [AUDITORIA_RECONCILIACION_MEMORIA_Y_AUTORIDAD_PO_2026-12-20.md](auditorias/AUDITORIA_RECONCILIACION_MEMORIA_Y_AUTORIDAD_PO_2026-12-20.md).
+
+La rama `docs/memoria-y-coordinacion` / PR #1 sigue abierta/en borrador, con 17 commits y 23 archivos cambiados. Conserva contexto y decisiones esenciales no integradas; debe preservarse como fuente histórica, no copiarse íntegramente ni sustituirse.
+
+Jerarquía de autoridad documentada:
+- Las decisiones expresas posteriores del PO actualizan registros antiguos sin borrarlos.
+- El PO mantiene la autoridad final sobre visión, alcance, decisiones y aceptación.
+- `ORIGIN_001.md` vigente conserva la numeración oficial (010 Mundo celular, 011 Célula y etapa, 012 Integración, 013 Validación). 010A/010B son subentregas internas, no entradas oficiales.
+- La instrucción del 18-dic registrada en PR #62 asigna a ChatGPT el alcance acotado 010A.1–010A.6 mientras Claude permanece pausado; 010B sigue bloqueada hasta aceptación explícita de 010A.
+- Trello fue autorizado posteriormente como tablero operativo; GitHub conserva las fuentes, ramas y PR.
+- La memoria de 12-dic, incluidas `TAREAS.md`, `ESTADO.md` y parte de `COORDINACION.md`, se trata como snapshot histórica, no estado vivo.
+
+**Editor:** I-019/D-23 conserva el concepto inmersivo aprobado; la decisión PO del 16-dic define libertad guiada, variación heredable y desbloqueo tras primera división. El texto anterior de D-23 que lo abría al reunir ADN y lo asociaba a renumeración histórica ya no constituye contrato vigente. El plan ORIGIN actual sitúa 012 como Integración; AUD-028/AUD-029 permanecen abiertas para el contrato y ubicación oficial. No implementar ni renumerar por inferencia.
+
+**Otras reglas preservadas:** D-01–D-08 no tienen aprobación explícita individual demostrada; las pruebas históricas de Moto G54 se mantienen como comunicadas por el PO con evidencia pendiente, sin rebajarlas a «no probadas»; CC-01–CC-49 siguen siendo material de clasificación científica preliminar; C.I.S.P.P.H. permanece separado; C-10 sobre correspondencia 000–022/001–023 sigue pendiente; repositorio/configuración no se cambia sin autorización.
+
+El PR #1, PR #14, PR #33, PR #32 y PR #38 no se sustituyen entre sí. Los libros de ideas todavía requieren reconciliación I-001–I-029. No se ha cerrado AUD-027/028/029/030/050/051; AUD-055 pasa a revisión del PO tras la actualización de su descripción. No se modificó código ni `main`.
