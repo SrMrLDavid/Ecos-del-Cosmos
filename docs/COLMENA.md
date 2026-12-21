@@ -1447,3 +1447,15 @@ El ZIP Octubre está archivado con SHA-256. AUD-056 ya comparó 21 rutas comunes
 
 
 **Aclaración CRC §14.55:** la tabla semántica inicial de seis archivos mostraba 009/010/E023, no Octubre. La matriz complementaria separa las comparaciones: fondo_espacial.gd y superficie_planeta.gd coinciden entre 009/010/E023, pero son dos de las cinco diferencias de Octubre; prueba_mineria_3d.gd no aparece entre las 21 rutas comunes de Octubre. Véase la sección 7 del informe.
+
+
+
+### 14.86 Reconciliación PR #46–#54 — primera cadena 010A.2–010A.6.1 (21-dic-2026)
+
+Informe: [RECONCILIACION_PR46_PR54_010A_RAMA_ANTERIOR_Y_CI_2026-12-21.md](auditorias/RECONCILIACION_PR46_PR54_010A_RAMA_ANTERIOR_Y_CI_2026-12-21.md).
+
+PR #46 tiene CI success en su head exacto; #47 está marcado merged hacia una rama no-main (no main), con merge commit cuyos padres son #46 head y #47 head; #48 tiene CI success y solo cambios documentales después; #49 se declara histórico y sustituido por #58, sin CI final hallada; #50 tiene CI success en head exacto, pero parte de un punto intermedio de #49; #51 tiene CI success en SHA anterior y solo cambios documentales posteriores; #52 está expresamente supersedido/no integrar por separado; #53 tiene CI success en SHA anterior y solo documentación posterior, pero diverge de #51 final y no es padre de #61; #54 es revisión independiente.
+
+La cadena vigente que debe evaluarse es #55→#57→#58→#59→#60→#61→#62, con #56 como alternativa divergente y #54 como informe diagnóstico. Los PR #46–#54 son antecedentes útiles, no una secuencia que deba fusionarse entera.
+
+**Estado:** revisión estática añadida; sin cambios de código, sin integración en main ni aceptación global de 010A.
