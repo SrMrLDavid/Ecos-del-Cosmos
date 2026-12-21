@@ -1441,3 +1441,6 @@ Hallazgo estático de la misión: UM-02 se documenta como «solo autorizar tras 
 El ZIP Octubre está archivado con SHA-256, pero no existe carpeta extraída en el árbol consultado. Las dos muestras EON (origen 2D y criatura SDF 3D) son muestras concretas, no representación exhaustiva del ZIP.
 
 **Estado:** carpeta 023 revisada estáticamente; ZIP023 no comparado byte a byte y Octubre pendiente de extracción. C.I.S.P.P.H. permanece separado.
+
+
+**Complemento §14.85:** el proyecto 023 también conserva dos escenas 3D aisladas (Entrada 006 y prueba de minería 3D/010–015/021), pero ninguna es la escena de inicio. `project.godot` sigue abriendo `principal.tscn` 2D. Son pruebas históricas, no evidencia de que el proyecto principal ya fuera 3D.
