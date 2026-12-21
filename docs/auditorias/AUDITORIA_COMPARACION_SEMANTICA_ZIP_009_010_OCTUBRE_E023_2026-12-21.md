@@ -147,3 +147,21 @@ La comparación es cronológica: esos sistemas se desarrollaron después. No se 
 - No se modificaron `main`, código actual, ZIP originales ni guardados; no se fusionó PR alguno.
 
 **Conclusión:** la lectura de los archivos seleccionados muestra una continuidad técnica clara desde el prototipo de octubre hacia 009, 010 y la snapshot E023. Entrada 010 añade construcción modular sobre la excavación 009; E023 amplía y modulariza esos sistemas, mientras que la misión planetaria aparece más tarde. La evidencia actual no justifica importar código antiguo al juego ni marcar la auditoría histórica completa.
+
+
+## 7. Aclaración de matriz: Octubre frente a 009/010 y E023
+
+La tabla de seis archivos de §3 muestra la relación ZIP 009/ZIP 010/E023; no debe leerse como si también describiera Octubre. El inventario CRC32 de AUD-056 da esta matriz correcta:
+
+| Ruta | ZIP 009 vs E023 | ZIP 010 vs E023 | Octubre vs E023 |
+|---|---|---|---|
+| `project.godot` | Diferente | Diferente | Diferente |
+| `scenes/panel_planeta.gd` | Diferente | Diferente | Diferente |
+| `scenes/principal.gd` | Diferente | Diferente | Diferente |
+| `scenes/prueba_mineria_3d.gd` | Diferente | Diferente | No aparece entre las 21 rutas comunes del ZIP Octubre |
+| `scenes/fondo_espacial.gd` | Idéntico | Idéntico | Diferente |
+| `scenes/superficie_planeta.gd` | Idéntico | Idéntico | Diferente |
+
+009 y 010 comparten entre sí el mismo CRC para `panel_planeta.gd` y `principal.gd`, aunque ambos difieren de E023. Entre 009 y 010 cambian `project.godot` y `prueba_mineria_3d.gd`. Octubre es un prototipo más temprano y sus cinco divergencias respecto de E023 incluyen `fondo_espacial.gd` y `superficie_planeta.gd`, que sí coinciden entre 009/010/E023.
+
+Esta aclaración resuelve la aparente contradicción de la tabla anterior: las afirmaciones «fondo/superficie idénticos a E023» aplican solo a ZIP 009/010, no al prototipo de Octubre. La comparación sigue siendo por CRC32/rutas; no se ejecutaron proyectos.
