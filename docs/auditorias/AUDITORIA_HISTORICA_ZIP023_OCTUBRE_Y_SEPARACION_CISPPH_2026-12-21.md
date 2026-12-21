@@ -132,3 +132,20 @@ El concepto consolidado `Ecos_del_Cosmos_concepto_completo29.txt` (11-oct, v1.0)
 7. Comparar cualquier reutilización de EON con la dirección vigente 3D del PO, no con el corte 2D del 11-oct.
 
 **Estado:** revisión estática de la carpeta Entrada 023 y documentos relacionados completada; ZIP binario 023 no comparado byte a byte y ZIP Octubre pendiente de extracción. No es validación de ejecución ni aceptación de la misión.
+
+
+## 10. Aclaración adicional: las escenas 3D también son pruebas aisladas
+
+El árbol 023 contiene dos escenas 3D de prueba independientes:
+- `scenes/prueba_mundo_3d.tscn` → `prueba_mundo_3d.gd` (773 líneas), cuyo encabezado la identifica como Entrada 006 y dice explícitamente que es experimental y separada de la partida 2D funcional; el personaje es un marcador temporal, no el diseño definitivo de la célula.
+- `scenes/prueba_mineria_3d.tscn` → `prueba_mineria_3d.gd` (2.338 líneas), cuyo encabezado indica que conserva sistemas de Entradas 010–015/021, pero no reemplaza el terreno continuo de Entrada 006 ni la partida 2D.
+
+Ninguna de estas dos escenas es `run/main_scene`: el proyecto abre `principal.tscn`, una escena espacial 2D con nave, cámara, cinco planetas y panel. Por tanto, el ZIP 023 conserva una partida principal 2D y pruebas 3D separadas. Es una evidencia histórica de experimentación 3D, no prueba de que el juego principal ya hubiera migrado a 3D. La dirección actual del PO de mantener experiencia 3D coherente en todas las etapas es posterior y prevalece sobre ese corte histórico.
+
+## 11. Alcance final del bloque histórico
+
+- Entrada 023: árbol Git revisado estáticamente; no se comparó su ZIP binario con la carpeta extraída.
+- Octubre: ZIP identificado y hash registrado, pero sin extracción disponible en el árbol; revisión interna pendiente.
+- EON: dos muestras concretas 2D/3D inspeccionadas, no todo el archivo histórico.
+- C.I.S.P.P.H.: escena autónoma aislada; no integrada en la escena principal.
+- Pruebas del creador de 023: confirmación general registrada en el maestro raíz v1.6; no se reprodujeron.
