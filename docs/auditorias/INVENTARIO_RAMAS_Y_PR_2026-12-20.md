@@ -760,3 +760,21 @@
 - `docs/auditorias/VERIFICACION_CI_Y_LINAJE_PR55_63_2026-12-20.md`
 - `docs/ideas/I-029_VENTANA_VIVA_UNIVERSO_MENU_CARGA.md`
 
+
+
+## Addendum — censo de ramas y correspondencia con PR (21-dic-2026)
+
+Se consultaron directamente `GET /branches?per_page=100` y el inventario de los PR. Resultado:
+- **97 ramas** en el repositorio.
+- **62 ramas** coinciden exactamente con las ramas `head` de los **62 PR** registrados.
+- **35 ramas** no son head de un PR actual, agrupadas así:
+  - 25 ramas `backup/*` con snapshots previas a cambios/entregas;
+  - 8 ramas `chatgpt/*` de trabajo alternativo sin PR propio (microcinemáticas 010A5.2, integración/refinamiento 010A6 y dos alternativas 010A6.1/audio, además del rebuild artístico);
+  - 1 rama `eon-respaldo`;
+  - `main`.
+
+No se identificó en este corte una rama head de PR sin coincidencia en el inventario de 97 ramas. No se borró, movió, renombró ni fusionó ninguna de las 35 ramas. Algunas ramas backup comparten SHA exactamente (por ejemplo, múltiples snapshots previas al 15-dic convergen a `cce7b07...`; otras parejas comparten los SHA de 010A.6.1). Esto es un indicio de snapshots repetidos, pero no autoriza a eliminar las refs.
+
+El censo es estructural. Todavía falta inspeccionar el diff/árbol de cada rama alternativa sin PR y demostrar si tiene contenido único frente al PR correspondiente. En particular, las 8 ramas `chatgpt/*` deben compararse con las PR #55–#62 antes de concluir que son redundantes. `eon-respaldo` ya está clasificada a nivel de inventario: sus 59 rutas que parecían exclusivas son copias reubicadas e idénticas, no código de juego perdido.
+
+**Regla:** no limpiar refs por nombre o por SHA compartido hasta comparar árbol, commits y relaciones con PR. La política del PO exige preservar respaldos y revisar antes de borrar.
