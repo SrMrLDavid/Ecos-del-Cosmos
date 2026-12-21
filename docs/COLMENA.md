@@ -1157,3 +1157,12 @@ Contraste main:
 No aparece en el script del menú un lanzador general de creadores, galería ni ayuda. Esto es una brecha en el punto de entrada, no prueba de ausencia global en todos los scripts/escenas. Se requiere mapear el resto del árbol.
 
 Informe actualizado: [AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md](auditorias/AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md).
+
+
+### 14.63 Barrido de escenas y scripts de editor/HUD/biblioteca en main
+
+El árbol main se volvió a inspeccionar (273 entradas, sin truncar). Las nueve escenas de juego incluyen `vitrina.tscn` y `vitrina_comer.tscn`; ambas son vitrinas automatizadas de prueba, no editores ni galerías persistentes. `Genoma` crea mallas SDF y añade rasgos por código, pero no se identificó una interfaz interactiva de edición anatómica/colocación/guardado. `Pausa` ofrece reanudar, calidad, volumen, volver al menú y telemetría; `Ajustes` persiste calidad/música/efectos/FPS. El menú actual no muestra biblioteca, lanzador general de creadores ni ayuda. No se identificó en main editor de edificios/vehículos.
+
+Esta es una conclusión del árbol main y de los archivos examinados; no descarta código de ramas no fusionadas o prototipos históricos. Antes de crear equivalentes hay que rastrear esos orígenes y las decisiones del PO.
+
+Informe: [AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md](auditorias/AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md), §§12–13.
