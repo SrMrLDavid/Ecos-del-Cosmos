@@ -976,3 +976,25 @@ Esto cierra el inventario técnico del audio, no la aprobación auditiva, mezcla
 El registro maestro 001–023 (archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt) contiene apartados temáticos equivalentes a varios Markdown que permanecen dentro de ZIP 009/010: dirección artística/reglas de materiales, arquitectura/ciencia/recursos, propuesta historia/cinemática y referencia al prototipo HTML. También recoge el resultado/estado de Entradas 009 y 010. Esto indica probable migración o resumen parcial, no ausencia confirmada.
 
 El informe `AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md` incluye tabla de trazabilidad y líneas del registro maestro que sustentan cada relación. Sigue pendiente contrastar el contenido íntegro de los documentos originales desde los ZIP; no reconstruirlos desde cero ni declararlos idénticos.
+
+
+### 14.51 Reconciliación completa de los Markdown internos de ZIP GENESIS 009/010
+
+**Actualización posterior a §14.50:** se recuperaron y leyeron los Markdown de ambos ZIP directamente desde GitHub, con extracción en memoria y comprobación de tamaño/CRC32 de cada entrada. Los ZIP originales no se modificaron.
+
+Informe detallado: [AUDITORIA_RECONCILIACION_MARKDOWN_ZIP_009_010_2026-12-20.md](auditorias/AUDITORIA_RECONCILIACION_MARKDOWN_ZIP_009_010_2026-12-20.md).
+
+Resultados:
+- ZIP 009: 51 entradas, 17 Markdown.
+- ZIP 010: 143 entradas, 18 Markdown.
+- 15 Markdown compartidos tienen contenido idéntico; no son versiones divergentes.
+- ZIP 009 conserva 2 Markdown exclusivos: `REGISTRO_ENTRADA_009.md` e `INSTRUCCIONES_ENTRADA_009.md`.
+- ZIP 010 conserva 3 exclusivos: `INSTRUCCIONES_ENTRADA_010.md`, `REGISTRO_ENTRADA_010.md` y `docs/REFERENCIA_CONSTRUCCION_PROTOTIPO_HTML.md`.
+- Cuatro textos se conservan íntegramente en los anexos del registro maestro 001–023: dirección artística/reglas de materiales, arquitectura científica/recursos, propuesta narrativa/cinemática y referencia de construcción HTML.
+- Los otros 16 son documentos operativos/históricos: sus temas y resultados están representados en la cronología del maestro, especialmente §§20–23, pero no se migraron íntegramente sus guías, controles y procedimientos. Se clasifican como **resumen parcial / fuente operativa histórica conservada en ZIP**, no como pérdida confirmada ni como migración completa.
+
+La fuente cronológica es `archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt`, versión 1.6. Se mantiene el maestro como guía cronológica y los ZIP como fuentes primarias para las instrucciones originales.
+
+**Estado de las entradas:** Entrada 009 tiene prueba básica de la heurística de estabilidad y colocación visual de soportes comunicada por el creador; esto no representa validación geotécnica ni estructural. Entrada 010 describe construcción modular con cinco piezas, costes, colisiones y guardado por planeta, pero el registro consultado no contiene una prueba completa del creador. No declararla aceptada.
+
+**Trazabilidad y alcance:** AUD-058 pasa a revisión documental tras adjuntar este informe. La comparación CRC previa de archivos de proyecto frente a E023 (§14.48) permanece separada; esta lectura documental no valida el código ni ejecuta Godot. No se modificaron `main`, código del juego ni ZIP originales, y no se fusionó ningún PR. La §14.50 se conserva como el estado preliminar anterior y queda actualizada por esta sección.
