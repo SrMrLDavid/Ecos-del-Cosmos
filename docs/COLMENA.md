@@ -1633,3 +1633,19 @@ Se fortaleció la matriz §14.100:
 - **CC-53 Especialización celular:** añadidas revisiones especializadas sobre evolución de tipos celulares y diferenciación.
 
 Las fuentes permiten mejorar el anclaje académico, pero no validan automáticamente todas las cifras o mecánicas asociadas. S46 (revisión especializada del GOE) continúa como una de las brechas de fuentes específicas.
+
+
+
+### 14.102 Auditoría M-01–M-04 — mecánicas biológicas frente a ciencia y main (21-dic-2026)
+
+Informe: [AUDITORIA_M01_M04_MECANICAS_BIOLOGICAS_Y_CONTINUIDAD_MAIN_2026-12-21.md](auditorias/AUDITORIA_M01_M04_MECANICAS_BIOLOGICAS_Y_CONTINUIDAD_MAIN_2026-12-21.md).
+
+La comparación de M-01–M-04 con `DISENO_PROTOCELULA.md`, `ORIGIN_001.md` y código main SHA `adb730f` detecta:
+- **M-01:** no existe variable de energía ni rutas metabólicas; luz solo se usa como peligro/UV y la recolección suma recursos+ADN. `Genoma.dieta()` sigue etiquetando el fotorreceptor como mixotrofia aunque no convierte luz en energía. Además, quimiolitotrofia, fototrofia y respiración deben ser ejes metabólicos distintos, no tres escalones lineales.
+- **M-02:** no hay simbiontes, transferencia genética ni organelos; la repetibilidad de la asimilación debe mantenerse como concesión [C] o decidirse como sistema diferente de simbiosis.
+- **M-03:** deriva/cilios/flagelo tienen abstracciones de empuje, pero no biomecánica ni costes de energía; seudópodos y pili no existen. Colonias no son un tipo de locomoción.
+- **M-04:** ADN es moneda, las partes se compran manualmente; las hijas son clones visuales sin autonomía, variación heredable, selección ni continuidad de linaje. El bucle actual no es evolución darwiniana.
+
+La matriz de la auditoría separa texto de diseño, implementación, pruebas y decisiones pendientes. `DISENO_PROTOCELULA.md` enumera explícitamente muchos de estos elementos como futuros, pero los criterios de E010/E011 no están satisfechos por main.
+
+**Estado:** auditoría estática M-01–M-04 añadida. No hay cambios de código ni mecánicas aprobadas; se requiere corregir la formulación de diseño antes de implementar.
