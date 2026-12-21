@@ -1519,3 +1519,13 @@ I-029 es una propuesta del PO del 20-dic, no aprobada para implementación. Prop
 Main ya tiene un menú 3D con célula decorativa, una carga de cuatro láminas procedurales y una cinemática fija de 40,5 s; ninguno implementa el viaje multiescala. PR #39 aporta lenguaje artesanal, pero su cámara aún no recorre el universo. La cinemática debe rediseñarse por separado; #62 mantiene fallo de TorusMesh/orbita.
 
 **Estado:** idea auditada, pendiente de diseño/prototipo/decisión PO; sin cambios de código.
+
+
+
+### 14.92 Matriz de reconciliación de ideas I-001–I-029 (21-dic-2026)
+
+Informe: [MATRIZ_RECONCILIACION_IDEAS_I001_I029_2026-12-21.md](auditorias/MATRIZ_RECONCILIACION_IDEAS_I001_I029_2026-12-21.md).
+
+No existe un `IDEAS.md` canónico en main. PR #1 tiene I-001–I-020; PR #14 tiene I-001–I-024; PR #33 tiene I-001–I-020 + I-025–I-028 y omite las filas I-021–I-024; I-029 está en documento independiente. La referencia I-023 dentro de I-028 puede dar falso positivo si se cuentan IDs por regex en vez de filas.
+
+La consolidación futura debe preservar todas las filas, procedencia y estado, con I-029 enlazada a su documento. No se modifican las fuentes originales ni se fusionan PR sin aprobación del PO.
