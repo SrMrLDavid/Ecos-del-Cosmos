@@ -67,3 +67,19 @@ El script del workflow usa `set -euo pipefail` y ejecuta en orden `prueba_cinema
 ## 5. Acción pendiente
 
 Actualizar AUD-015 y la coordinación de 010A con el fallo concreto, corregir solo cuando el PO autorice el turno de código, y exigir nueva ejecución de todos los pasos antes de presentar el paquete para aceptación.
+
+
+
+## 6. Refresco del estado vivo de PR #63 — 20/21-dic-2026
+
+La fila de PR #63 en la sección 2 conserva el corte anterior (**HEAD `535de8d3df5a257b81f00f5294a2c05a75c14e9e`, 91 commits y 18 archivos**). Ese valor ya no representa el HEAD consultado después de las nuevas entregas documentales y debe leerse como fotografía histórica, no como estado vivo.
+
+Consulta posterior a los commits de reconciliación ZIP 009/010 y actualización de Colmena:
+- PR: abierto, en borrador, base `main`, rama `docs/documento-colmena-auditoria-20261220`.
+- HEAD consultado en ese corte: `92b53f997c28de2ccb5da5769c4fe4be3766502d`.
+- 104 commits y 19 archivos modificados.
+- Check-runs del HEAD consultado: 0; no hay CI publicado para ese HEAD.
+- El PR sigue siendo documental; no forma parte de la cadena de código ORIGIN 010A.
+
+Ese HEAD fue consultado inmediatamente después de los dos commits documentales de esta auditoría. Esta nota y futuras actualizaciones también pueden avanzar el HEAD; para cualquier decisión posterior se debe consultar el PR vivo y sus checks, no copiar una cifra fija de esta tabla. No interpretar `mergeable/clean` como CI aprobado, aceptación del PO o permiso de fusionar.
+
