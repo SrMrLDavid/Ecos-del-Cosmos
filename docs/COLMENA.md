@@ -1277,3 +1277,17 @@ La comparación de heads confirma que #56 y #57 parten de la misma base 010A.3, 
 #57 incorpora además `captura_carga_visual.gd` y el workflow `010a4-carga.yml`. El informe reconciliado atribuye CI funcional #50562286835 y CI visual #50562286677 a SHA `0cd283b1f856ee5ebe223816311f5aa6732324e6`; el head actual `481944f` está un commit documental por delante y el compare muestra solo cambios en dos documentos, no en código de carga. Las capturas 1280×720 fueron generadas/inspeccionadas según el informe. Persisten limitaciones: Windows/Radeon antiguo, Moto G54, otros tamaños/orientaciones, audio con aborto 134 y aceptación PO.
 
 **Conclusión:** #57 es la rama reconciliada que continúa la cadena #55→#57→#58→#59→#60; #56 queda como alternativa histórica divergente. No se fusiona ni se modifica main. 010A.4 sigue pendiente de validación física y aceptación explícita del PO.
+
+
+
+### 14.74 Revisión histórica PR #20 (audio) y PR #31 (microbios sensoriales) — 21-dic-2026
+
+Informe: [REVISION_PR20_AUDIO_Y_PR31_MICROBIOS_2026-12-21.md](auditorias/REVISION_PR20_AUDIO_Y_PR31_MICROBIOS_2026-12-21.md).
+
+Se confirma que #31 apila directamente sobre el head de #20. #20 sigue abierto/borrador y sus pruebas Dummy validan propiedades numéricas de la síntesis, buses y reproducción, pero el propio catálogo, prueba y descripción indican que nadie había escuchado los resultados; el audio no está aprobado por oído. La herramienta `exportar_audio.gd` permite producir WAV para esa escucha, pero no demuestra que se haya realizado.
+
+#31 fue autorizado por el PO como ampliación pequeña y acotada. El comentario de revisión identificó seis asuntos; la respuesta de Claude registra su corrección y el head contiene paso fijo, detección por intervalo barrido, tratamiento periódico, eliminación del parámetro sin uso y MultiMesh visual. La prueba incluye contratos de determinismo, delta grande, límites y coste. Sin embargo, no se recuperaron runs de GitHub Actions para el head #31; las pruebas descritas proceden del reporte de Claude en PC sin pantalla/software, y no sustituyen Moto G54, PC real ni aceptación visual.
+
+Se mantiene separada la estabilidad técnica del ciclo de vida de audio (diagnóstico PR #54 y defensa #61, §14.68) de la calidad/identidad auditiva final, que requiere escucha del PO. Ambas PR permanecen abiertas/borrador/no fusionadas.
+
+**Estado:** revisión estática documental añadida; audio y microbios no se declaran aceptados. No se modifica main ni se fusiona ningún PR.
