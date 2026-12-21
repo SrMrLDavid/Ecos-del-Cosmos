@@ -96,3 +96,16 @@ La diversificación cámbrica es un intervalo prolongado de expansión de divers
 - No se ha validado la totalidad de la literatura ni la exactitud de cada cifra secundaria del documento original.
 
 **Estado:** CC-45–CC-55 revisados de forma dirigida; queda completada la pasada temática CC-01–CC-55, pero el documento científico aún necesita bibliografía fila por fila, reconciliación de citas y aprobación del PO antes de considerarse cerrado.
+
+
+## Nota de reconciliación entre estudios de eucariogénesis (21-dic-2026)
+
+No existe una única interpretación cerrada de cómo se construyó la célula eucariota ancestral. Dos estudios recientes de Nature comparten el papel crucial de un linaje Asgard y del ancestro mitocondrial alfaproteobacteriano, pero atribuyen pesos distintos a otros socios:
+- Tobiasson et al. (14-ene-2026) infieren una contribución dominante de Asgard a la mayoría de los sistemas funcionales eucariotas conservados, con la contribución alfaproteobacteriana concentrada principalmente en transformación energética y biogénesis de centros Fe–S, además de adquisiciones bacterianas esporádicas.
+- Bernabeu et al. (10-jun-2026) infieren múltiples oleadas de transferencia horizontal desde diferentes donantes bacterianos, incluidas Planctomycetota y Myxococcota, posiblemente algunas anteriores a la endosimbiosis mitocondrial. Los autores advierten que sus datos no determinan necesariamente si todos esos contactos fueron endosimbióticos, ectosimbióticos, parasitarios u otras interacciones.
+
+**Lectura prudente para CC-50:** conservar «huésped relacionado con Asgard + mitocondria de origen alfaproteobacteriano» como marco ampliamente respaldado, pero no imponer una secuencia binaria única. La adquisición gradual de genes y las interacciones con otros microorganismos son escenarios compatibles y activamente estudiados. Estos estudios son inferencias filogenómicas, no observaciones directas del evento de eucariogénesis.
+
+Fuentes:
+- Tobiasson et al. 2026: https://www.nature.com/articles/s41586-025-09960-6
+- Bernabeu et al. 2026: https://www.nature.com/articles/s41586-026-10639-9
