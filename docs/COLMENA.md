@@ -1411,3 +1411,17 @@ PR #34 aclara que E010 v2 es la corrección acotada del microbio sensorial de #3
 El plan #38 establece 010A secuencial y bloquea 010B hasta aceptación expresa de 010A. 010A/010B son líneas internas, no equivalencias automáticas E011/E012. La dirección artesanal está aprobada como norte creativo, pero especificación e implementación siguen pendientes; el criterio de evitar pitidos sintéticos repetitivos está aprobado, no la mezcla final. Licencias de cada recurso deben verificarse individualmente.
 
 **Estado:** reconciliación añadida; no se fusionan PR ni se declara aceptación de 010A/010B/E010 v2.
+
+
+
+### 14.84 Reconciliación PR #40–#45 — narrativa, universo compartido y evolución (21-dic-2026)
+
+Informe: [RECONCILIACION_PR40_PR45_NARRATIVA_UNIVERSO_Y_EVOLUCION_2026-12-21.md](auditorias/RECONCILIACION_PR40_PR45_NARRATIVA_UNIVERSO_Y_EVOLUCION_2026-12-21.md).
+
+PR #40 registra dirección PO de apertura Big Bang→mundo→protocélula→control directo, pero guion/storyboard v0.1 no son canon ni guion aprobado. PR #41 añade detector de entrada y stick derecho en una rama aislada; la prueba está escrita, pero no ejecutada y no hay run de Actions para el SHA exacto. Tutoriales y microcinemáticas son solo especificación.
+
+PR #42 confirma un universo canónico compartido con múltiples galaxias/objetos estables; la semilla de partida selecciona el lugar de inicio, no genera otro universo. Esto amplía la descripción anterior de 005F (galaxia fija). PR #43 requiere planeta globalmente virgen para nuevo origen independiente; un sitio vacío no basta si el planeta tiene vida en otra región, y la extinción no borra la historia. La excepción futura es incorporarse como descendiente de un amigo. PR #44 especifica evolución ramificada no humanoide, pero no implementa ni aprueba todas sus mecánicas.
+
+PR #45 corrige etiquetas de fotodetección/fototrofia y añade prueba, pero no se ejecutó Godot ni hay run de Actions para su SHA exacto; la fototrofia metabólica no se implementa.
+
+**Estado:** revisión estática añadida; no se integran ramas ni se declara probado el selector de origen, modo online, evolución ramificada o corrección de dieta.
