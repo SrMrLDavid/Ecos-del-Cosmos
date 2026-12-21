@@ -971,3 +971,8 @@ Los ZIP 009/010 contienen 17/18 documentos Markdown, respectivamente, con instru
 Se añadió A-008 a `AUDITORIA_ESTATICA_PLANETA_UI_AUDIO_2026-12-20.md`: los 7 OGG son Vorbis a 32 kHz; cinco mono, dos estéreo; duran entre 0,22 y 40 s. El encoder reportado es Lavf60.16.100/Lavc60.31.102 libvorbis. Los comentarios no indican autor, título, fuente o fecha. Los `.import` marcan loop=false; `menu.gd` activa loop por código para ambiente_origen, y usa burbuja/pulso con volúmenes configurados. No se ha escuchado ningún archivo.
 
 Esto cierra el inventario técnico del audio, no la aprobación auditiva, mezcla, clipping, espacialización ni procedencia/licencia. Hace falta escucha del PO y decisión de conservar/rehacer/reemplazar.
+### 14.50 Cruce preliminar de documentos ZIP 009/010 con el registro maestro
+
+El registro maestro 001–023 (archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt) contiene apartados temáticos equivalentes a varios Markdown que permanecen dentro de ZIP 009/010: dirección artística/reglas de materiales, arquitectura/ciencia/recursos, propuesta historia/cinemática y referencia al prototipo HTML. También recoge el resultado/estado de Entradas 009 y 010. Esto indica probable migración o resumen parcial, no ausencia confirmada.
+
+El informe `AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md` incluye tabla de trazabilidad y líneas del registro maestro que sustentan cada relación. Sigue pendiente contrastar el contenido íntegro de los documentos originales desde los ZIP; no reconstruirlos desde cero ni declararlos idénticos.
