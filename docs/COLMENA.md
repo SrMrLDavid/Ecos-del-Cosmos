@@ -770,7 +770,7 @@ I-029 debe diseñarse como director procedural nuevo y desacoplado, no como alea
 
 ### 14.30 Material C.I.S.P.P.H. detectado dentro de GENESIS/E023
 
-Addendum en `AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md`: dentro de la snapshot GENESIS/E023 aparecen una demostración explícita `cispph_control_parqueaderos`, una misión `terminal_expediciones` que carga `puerta_umbral.json` y lógica de asignación de parqueaderos, además de un ZIP archivado con «Parqueadero Integrado Protocolo Umbral» en su nombre.
+Addendum corregido en `AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md`: dentro de GENESIS/E023 solo `scenes/demostraciones/cispph_control_parqueaderos.gd/.tscn` es la demo C.I.S.P.P.H. La misión `terminal_expediciones` y `data/misiones/puerta_umbral.json` son contenido ficticio del videojuego, conectados desde el panel planetario. El registro maestro raíz v1.6 declara que la misión adapta ideas generales de inspección a un hábitat y no sustituye ni copia las reglas académicas.
 
 **Clasificación:** artefactos históricos relacionados con C.I.S.P.P.H., no contenido de Ecos del Cosmos. Conservarlos intactos para trazabilidad, excluirlos del canon y de cualquier integración de código/datos/narrativa. No borrar ni mover archivos hasta aprobación expresa del PO y plan de preservación de hashes.
 
@@ -1432,15 +1432,15 @@ PR #45 corrige etiquetas de fotodetección/fototrofia y añade prueba, pero no s
 
 Informe: [AUDITORIA_HISTORICA_ZIP023_OCTUBRE_Y_SEPARACION_CISPPH_2026-12-21.md](auditorias/AUDITORIA_HISTORICA_ZIP023_OCTUBRE_Y_SEPARACION_CISPPH_2026-12-21.md).
 
-Se inspeccionó el árbol `proyecto_entrada_023` disponible en GitHub (61 entradas), no el ZIP binario byte por byte. La escena principal contiene nave, cámara, cinco planetas y panel; la misión Protocolo de Umbral es módulo de juego separado. La escena C.I.S.P.P.H. es autónoma, no está instanciada en `principal.tscn` ni conectada al flujo de la misión; es una demo en memoria, sin base de datos/persistencia, y no sustituye el proyecto académico.
+Se inspeccionó el árbol `proyecto_entrada_023` disponible en GitHub (61 entradas). AUD-056 ya había verificado 55/55 rutas y CRC32 del ZIP 023 frente a esa carpeta. La escena principal contiene nave, cámara, cinco planetas y panel; la misión Protocolo de Umbral es módulo de juego separado. La escena C.I.S.P.P.H. es autónoma, no está instanciada en `principal.tscn` ni conectada al flujo de la misión; es una demo en memoria, sin base de datos/persistencia, y no sustituye el proyecto académico.
 
 Discrepancia: el ZIP/carpeta se identifican como Entrada 023, pero `project.godot` todavía nombra Entrada 022. El registro maestro embebido es v1.5/snapshot anterior; el registro raíz es v1.6 posterior y recoge la confirmación general del creador («funciona bien»), sin captura ni resultados por caso. Se recomienda tratar el registro raíz v1.6 como referencia histórica más reciente.
 
 Hallazgo estático de la misión: UM-02 se documenta como «solo autorizar tras las dos comprobaciones», pero `registrar_decision()` reserva puesto antes de calcular si la decisión es correcta; una autorización prematura puede reservar un puesto y luego contarse como incorrecta. El puesto asignado también aparece en bitácora de sesión, pero no en el objeto de decisión que se guarda en el JSON. Requiere aclaración/prueba futura; no se modificó código.
 
-El ZIP Octubre está archivado con SHA-256, pero no existe carpeta extraída en el árbol consultado. Las dos muestras EON (origen 2D y criatura SDF 3D) son muestras concretas, no representación exhaustiva del ZIP.
+El ZIP Octubre está archivado con SHA-256. AUD-056 ya comparó 21 rutas comunes con E023 (16 CRC32 idénticas y 5 distintas) y el informe semántico revisó una muestra dirigida; falta la revisión semántica de todas las divergencias. Las dos muestras EON (origen 2D y criatura SDF 3D) son muestras concretas, no representación exhaustiva del ZIP.
 
-**Estado:** carpeta 023 revisada estáticamente; ZIP023 no comparado byte a byte y Octubre pendiente de extracción. C.I.S.P.P.H. permanece separado.
+**Estado:** carpeta 023 revisada estáticamente y ZIP023 con CRC32 55/55 verificado; Octubre con comparación CRC parcial y revisión semántica dirigida, con divergencias pendientes. C.I.S.P.P.H. permanece separado; la misión de hábitat es contenido del juego.
 
 
 **Complemento §14.85:** el proyecto 023 también conserva dos escenas 3D aisladas (Entrada 006 y prueba de minería 3D/010–015/021), pero ninguna es la escena de inicio. `project.godot` sigue abriendo `principal.tscn` 2D. Son pruebas históricas, no evidencia de que el proyecto principal ya fuera 3D.
