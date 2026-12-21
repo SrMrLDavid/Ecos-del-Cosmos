@@ -1425,3 +1425,19 @@ PR #42 confirma un universo canónico compartido con múltiples galaxias/objetos
 PR #45 corrige etiquetas de fotodetección/fototrofia y añade prueba, pero no se ejecutó Godot ni hay run de Actions para su SHA exacto; la fototrofia metabólica no se implementa.
 
 **Estado:** revisión estática añadida; no se integran ramas ni se declara probado el selector de origen, modo online, evolución ramificada o corrección de dieta.
+
+
+
+### 14.85 Auditoría histórica ZIP Entrada 023 / Octubre y separación C.I.S.P.P.H. (21-dic-2026)
+
+Informe: [AUDITORIA_HISTORICA_ZIP023_OCTUBRE_Y_SEPARACION_CISPPH_2026-12-21.md](auditorias/AUDITORIA_HISTORICA_ZIP023_OCTUBRE_Y_SEPARACION_CISPPH_2026-12-21.md).
+
+Se inspeccionó el árbol `proyecto_entrada_023` disponible en GitHub (61 entradas), no el ZIP binario byte por byte. La escena principal contiene nave, cámara, cinco planetas y panel; la misión Protocolo de Umbral es módulo de juego separado. La escena C.I.S.P.P.H. es autónoma, no está instanciada en `principal.tscn` ni conectada al flujo de la misión; es una demo en memoria, sin base de datos/persistencia, y no sustituye el proyecto académico.
+
+Discrepancia: el ZIP/carpeta se identifican como Entrada 023, pero `project.godot` todavía nombra Entrada 022. El registro maestro embebido es v1.5/snapshot anterior; el registro raíz es v1.6 posterior y recoge la confirmación general del creador («funciona bien»), sin captura ni resultados por caso. Se recomienda tratar el registro raíz v1.6 como referencia histórica más reciente.
+
+Hallazgo estático de la misión: UM-02 se documenta como «solo autorizar tras las dos comprobaciones», pero `registrar_decision()` reserva puesto antes de calcular si la decisión es correcta; una autorización prematura puede reservar un puesto y luego contarse como incorrecta. El puesto asignado también aparece en bitácora de sesión, pero no en el objeto de decisión que se guarda en el JSON. Requiere aclaración/prueba futura; no se modificó código.
+
+El ZIP Octubre está archivado con SHA-256, pero no existe carpeta extraída en el árbol consultado. Las dos muestras EON (origen 2D y criatura SDF 3D) son muestras concretas, no representación exhaustiva del ZIP.
+
+**Estado:** carpeta 023 revisada estáticamente; ZIP023 no comparado byte a byte y Octubre pendiente de extracción. C.I.S.P.P.H. permanece separado.
