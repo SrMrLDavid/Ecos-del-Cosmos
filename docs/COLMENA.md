@@ -1305,3 +1305,15 @@ Hallazgo de seguridad de guardado: el head histórico de #18 iniciaba una partid
 Las pruebas descritas por Claude fueron headless/software y no validan teléfono real, botón atrás Android, portapapeles, tacto, mando, importación entre dispositivos, muescas ni HUD/laboratorios. PR #18 y #19 siguen abiertos/borrador/no fusionados; no hay aceptación PO registrada.
 
 **Estado:** revisión estática añadida; conservar las mejoras con límites y correcciones posteriores. Sin cambios en main ni en código del juego.
+
+
+
+### 14.76 Auditoría histórica PR #5 — persistencia y guardados (21-dic-2026)
+
+Informe: [AUDITORIA_PR5_PERSISTENCIA_Y_GUARDADOS_2026-12-21.md](auditorias/AUDITORIA_PR5_PERSISTENCIA_Y_GUARDADOS_2026-12-21.md).
+
+PR #5 (E005) sigue abierto/borrador/no fusionado y es base directa de #18; la cadena continúa #18→#19→#20→#31. La inspección de `Partida`/`Partidas` confirma tres ranuras, principal/`.bak`/`.tmp`, escritura temporal verificada, SHA-256 para corrupción accidental, conservación de archivos dañados/futuros, migración del legado solo después de verificar la copia, bloqueo de formatos futuros y exportación/importación ECOS1 con límites.
+
+La prueba temporal cubre truncado, corrupción, copias, migración, Base64, límites de tamaño, versiones futuras y guardado de estado vivo. La descripción declara 52 comprobaciones de persistencia en PC headless; no se probaron cortes reales, almacenamiento Android ni Moto G54. Se enlaza el hallazgo histórico de #18 (Continuar iniciaba nueva partida ante error de carga) con la corrección posterior #55: no restaurar ese fallback.
+
+**Estado:** revisión estática añadida; conservar el núcleo de persistencia con pruebas físicas pendientes. Sin cambios en main ni en código.
