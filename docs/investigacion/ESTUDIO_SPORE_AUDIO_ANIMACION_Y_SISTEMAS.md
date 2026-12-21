@@ -396,3 +396,48 @@ El inventario de Game & Graphics muestra familias separadas de animaciones, efec
 - Carga/cinemática: tratar progreso, composición visual y eventos de transición como sistemas distintos pero coordinados.
 
 No se copiaron texturas, modelos, shaders, iconos, layouts, scripts ni datos propietarios. Los nombres de archivo se conservan únicamente como referencias privadas de auditoría.
+
+
+## 14. Corrigendum de inventario: árboles completos y valores consistentes (21-dic-2026)
+
+Se volvió a consultar la rama privada `carga/referencias-spore-p1-p2` del repositorio de referencias y se detectó que el árbol recursivo desde la raíz devuelve `truncated: true`. Ese listado raíz no es evidencia completa para contar las rutas profundas: solo mostraba 5.946 blobs de audio en el prefijo `Spore Audio/`.
+
+Para evitar truncamiento se consultaron directamente los dos árboles hijo por su SHA:
+
+### 14.1 Game & Graphics
+
+- SHA: `eadca021a78940b852ce83cca74d03bcb2a82c76`
+- Respuesta recursiva: `truncated: false`
+- 50.562 entradas, 49.994 blobs.
+- PNG exactos: **8.851**. El valor **8.759** de la subsección 13.1 es un recuento anterior y queda sustituido por 8.851.
+
+### 14.2 Spore Audio
+
+- SHA: `50cc00dba111d97ffc0f0badb444edbc00d181ea`
+- Respuesta recursiva: `truncated: false`
+- 29.775 entradas, 29.771 blobs y cuatro directorios: `0x061AD433`, `audio_mouthmap~`, `audio~`, `extra~`.
+
+Distribución exacta por extensión del árbol completo:
+- 20.411 `.snr`
+- 8.848 `.prop_t`
+- 289 `.pd`
+- 79 `.pdr`
+- 65 `.instrument`
+- 41 `.sns`
+- 10 `.eapdPixie`
+- 8 `.mp3`
+- 7 `.voice`
+- 6 `.snd`
+- 3 `.mrk`
+- 1 `.0x05BAD11C`
+- 1 `.log`
+- 1 `.properties`
+- 1 `.wav`
+
+La subsección 2.1 sigue describiendo el subárbol `audio~` (29.485 recursos), no toda la carpeta `Spore Audio`. Al sumar las demás rutas hermanas y la configuración raíz se llega a los 29.771 blobs del árbol completo. Esos recuentos no deben sumarse entre sí como bibliotecas separadas.
+
+### 14.3 Alcance de la verificación
+
+Este corrigendum verifica rutas, tipos y metadatos declarados por los dos árboles Git hijo completos. No escucha ni decodifica los 29.771 recursos, no certifica sus licencias individuales, no descarga los bancos ni los integra en Ecos del Cosmos. El límite de propiedad y uso de las secciones 8 y 13 se mantiene.
+
+**Regla para futuras consultas:** registrar el campo `truncated` de cada respuesta; para subdirectorios voluminosos, consultar el SHA del árbol hijo directamente. Un resultado recursivo raíz truncado no puede usarse para afirmar el total de una carpeta.
