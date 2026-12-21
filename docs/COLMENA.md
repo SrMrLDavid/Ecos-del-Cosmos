@@ -1596,7 +1596,7 @@ CC-39/41 también reciben actualización: muestras de Bennu contienen polifosfat
 
 Informe: [PUNTO_CONTROL_CIENTIFICO_CC20_CC29_CC33_CC35_2026-12-21.md](auditorias/PUNTO_CONTROL_CIENTIFICO_CC20_CC29_CC33_CC35_2026-12-21.md).
 
-Revisión dirigida de rayos cósmicos (partículas cargadas), neutrinos (interacción débil), ondas gravitacionales (no sonido), antimateria/asimetría, planetas errantes, sublunas hipotéticas, Centauros/TNO, polvo/micrometeoritos, nucleosíntesis s/r, discos protoplanetarios y agua terrestre. Matices: no mapear cada GRB por duración, no atribuir todos los elementos pesados a supernovas, no atribuir toda el agua terrestre a una sola fuente, y sublunas no confirmadas. CC-32 ya se actualizó en §14.97.
+Revisión dirigida de rayos cósmicos (partículas cargadas), neutrinos (interacción débil), ondas gravitacionales (no sonido), antimateria/asimetría, planetas errantes, lunas, sublunas hipotéticas, Centauros/TNO, polvo/micrometeoritos, nucleosíntesis s/r, discos protoplanetarios y agua terrestre. Matices: no mapear cada GRB por duración, no atribuir todos los elementos pesados a supernovas, no atribuir toda el agua terrestre a una sola fuente, y sublunas no confirmadas. CC-32 ya se actualizó en §14.97.
 
 **Estado:** revisión dirigida completada para estos bloques; falta revisar CC-45–CC-55 y agregar fuentes por fila.
 
@@ -1609,3 +1609,16 @@ Informe: [PUNTO_CONTROL_CIENTIFICO_CC45_CC55_CELULAS_COMPLEJAS_Y_ANIMALES_2026-1
 Se revisaron arqueas/bacterias, estromatolitos, fotosíntesis oxigénica, GOE, endosimbiosis, huésped eucariota, multicelularidad, coanoflagelados, especialización celular, Ediacara y explosión Cámbrica. Hallazgos: Asgard + alfaproteobacteria es el marco principal para eucariogénesis, pero el orden de eventos y aportes de otros microbios sigue en debate; fotosíntesis oxigénica probablemente antecede al GOE y existen proxies de producción local de O₂ hacia 2,9–2,8 Ga; estromatolitos requieren contexto tafonómico para distinguir biogénico/abiótico; multicelularidad evolucionó múltiples veces; coanoflagelados son parientes unicelulares cercanos, no ancestros directos; raíz animal esporíferas/ctenóforos sigue discutida; Ediacara/Cámbrico no son una escalera instantánea.
 
 **Estado:** revisión temática CC-01–CC-55 realizada. Esto NO equivale a validar todas las filas ni a cerrar la ciencia: faltan fuentes verificables por fila, referencias precisas a ejemplos, consistencia de cifras, bibliografía y aprobación del PO.
+
+
+
+### 14.100 Matriz de trazabilidad científica CC-01–CC-55 (21-dic-2026)
+
+Informe: [MATRIZ_TRAZABILIDAD_CIENTIFICA_CC01_CC55_2026-12-21.md](auditorias/MATRIZ_TRAZABILIDAD_CIENTIFICA_CC01_CC55_2026-12-21.md).
+
+Se construyó un índice por fila para las 55 entradas: tema exacto, estado de revisión (R1/R2/R3/P), informe previo, fuentes ancla y pendiente de precisión. Incluye bibliografía por clave S01–S55 y lista de correcciones que deben conservarse. La matriz distingue revisión dirigida de validación científica completa.
+
+**Errata corregida:** CC-26 es Lunas; CC-27 posibles sublunas; CC-28 Centauros/TNO. La versión previa de §14.98 había desplazado esta numeración; se corrigió el informe base y el resumen de Colmena.
+**CC-50:** añadida nota que reconcilia dos estudios de Nature 2026: ambos sitúan a Asgard como pieza central, pero difieren en peso/orden de otros socios bacterianos.
+
+**Estado:** cobertura organizada para 55 filas; siguen pendientes fuentes especializadas para CC-46/53, subclaims/cifras por fila, corrección del documento original mediante PR aprobada y revisión independiente de M-01–M-04.
