@@ -328,3 +328,13 @@ Distribución exacta de los 119 archivos bajo `juego/`: 42 GDScript, 11 TSCN, 4 
 En `docs/` se revisaron los 19 Markdown mediante lectura de documentos clave y contraste de estructura/secciones de los demás. El documento `Ecos_del_Cosmos_concepto_completo.txt` (683 líneas, 108.699 caracteres) se revisó por índice, secciones y búsquedas temáticas; no se leyó linealmente línea por línea. Las 22 capturas PNG se inspeccionaron visualmente; ver AUDITORIA_VISUAL_CAPTURAS_HISTORICAS_2026-12-20.md. Son evidencia histórica, no validación de la build actual. Los 4 ZIP bajo `archivo/` y los binarios históricos no se han extraído ni validado byte a byte en esta auditoría.
 
 La auditoría semántica de `archivo/` sigue parcial; ver `AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md`. Este addendum actualiza el alcance: los scripts, escenas y datos activos de main sí han sido leídos, pero los recursos binarios y el archivo histórico no se consideran totalmente auditados.
+
+## Addendum — alcance actualizado de ZIP históricos (21-dic-2026)
+
+El addendum previo indicaba que los cuatro ZIP históricos no se habían extraído. Debe leerse como descripción del estado anterior a la revisión documental posterior. Desde entonces se recuperaron y leyeron, en memoria y sin modificar los originales, los Markdown internos de:
+- `archivo/GENESIS/entregas/Ecos_del_Cosmos_Entrada_009_Estabilidad_Soportes.zip` (17 Markdown).
+- `archivo/GENESIS/entregas/Ecos_del_Cosmos_Entrada_010.zip` (18 Markdown).
+
+Los 35 Markdown extraídos pasaron comprobaciones de tamaño/CRC32. Quince fuentes son compartidas e idénticas; cuatro textos están conservados íntegramente como anexos en el registro maestro 001–023, y los otros 16 son documentos operativos/históricos resumidos parcialmente en ese registro. Ver [AUDITORIA_RECONCILIACION_MARKDOWN_ZIP_009_010_2026-12-20.md](AUDITORIA_RECONCILIACION_MARKDOWN_ZIP_009_010_2026-12-20.md).
+
+**No equivale a extraer y validar íntegramente todos los ZIP:** no se ejecutó el proyecto 009/010, no se hizo una revisión semántica completa de todos sus archivos de código ni se extrajo el prototipo de octubre. Los cuatro contenedores siguen preservados sin cambios. El ZIP 023 continúa verificado como copia de sus 55 archivos archivados por CRC32.
