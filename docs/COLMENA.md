@@ -1182,3 +1182,28 @@ Informe actualizado: [AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDI
 La búsqueda de repositorios instalados devuelve tres: Ecos-del-Cosmos (juego), ArchivosUtilesDeSporeParaEcosDelCosmos (referencias privadas) y CISPPH (proyecto académico independiente). Se leyó README y árbol completo de CISPPH/main (155 entradas, sin truncar): simulador Godot de parqueaderos, Arduino, Python, web y documentación; no es material del juego. Los archivos C.I.S.P.P.H. presentes en archivo/GENESIS/Entrada 023 siguen clasificados como externos al juego. El repositorio Spore es fuente de estudio, no de copia de assets/código. Solo Ecos-del-Cosmos es destino de implementación del videojuego.
 
 Informe: [AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md](auditorias/AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md), §16.
+
+
+### 14.66 Estado de conexión de la Colmena y condiciones de cierre (21-dic-2026)
+
+Informe de control: [ESTADO_CONEXION_COLMENA_Y_PLAN_CIERRE_2026-12-21.md](auditorias/ESTADO_CONEXION_COLMENA_Y_PLAN_CIERRE_2026-12-21.md).
+
+Se formaliza el veredicto: la Colmena es un índice central parcial, **no una memoria integral ya cerrada**. Se especifica qué está conectado (gobernanza, procedencia histórica, inventarios, código y decisiones PO) y qué falta por bloque A-001–A-009: inventario y reconciliación semántica, diffs/linaje de PR, rastreo de código histórico y prototipos, estudio de recursos Spore, reconciliación de Trello, mapas editables y validación física/auditiva.
+
+Se añade un protocolo obligatorio de trazabilidad para toda idea/investigación/decisión: ID, procedencia, fecha/SHA, autoridad, estado, relaciones, evidencia/límites, próximo paso, criterio de cierre y enlaces inversos a Colmena/Trello. El informe conserva expresamente que no se modificó main ni código y que no se fusionó PR #63.
+
+**Estado:** Colmena 1.0 NO COMPLETA. No autoriza reanudar cambios del juego.
+
+### 14.67 Revisión estática de diffs seleccionados PR #39/#54/#61/#62 (21-dic-2026)
+
+Informe: [AUDITORIA_DIFFS_PR39_54_61_62_2026-12-21.md](auditorias/AUDITORIA_DIFFS_PR39_54_61_62_2026-12-21.md).
+
+Se inspeccionaron parches representativos y se clasificaron alcance y límites:
+- #39: tema artesanal y ajustes de menú/HUD, más corrección semántica de fotorreceptor; no equivale a observatorio, biblioteca ni editores.
+- #54: diagnóstico reproducible de tareas WorkerThreadPool; no es por sí mismo corrección final.
+- #61: cambios de buses/ciclo de vida de sonido y entrada; no acredita biblioteca sonora final, aceptación auditiva ni pruebas físicas.
+- #62: ocultación de fases, carriles orbitales y fondo procedural; mantiene el problema reportado de `TorusMesh.radial_segments` en Godot 4.7.2, y sus pruebas estructurales no demuestran órbitas persistentes ni acreción física legible.
+
+Esta fue una revisión **parcial de diffs seleccionados**, no lectura total de todos los archivos/comentarios, no ejecución runtime y no aceptación del PO. Los cuatro PR permanecen separados y no integrados. El informe se conectó al PR #63 y a DOC-COLMENA-001 en Trello.
+
+**Estado:** evidencia documental añadida; comparación completa de linajes, revisión del resto de archivos, verificación de checks por SHA y pruebas siguen pendientes.
