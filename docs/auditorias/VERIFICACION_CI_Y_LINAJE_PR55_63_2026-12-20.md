@@ -123,3 +123,15 @@ PR #1 (memoria histórica) sigue abierto/borrador: base `main`, 17 commits, 23 a
 - Ningún PR consultado aquí está fusionado. Todos siguen en borrador y abiertos.
 
 El estado debe actualizarse consultando el HEAD vivo y sus checks antes de cualquier puerta de aceptación. No usar el número de commits o archivos de una instantánea anterior como dato actual.
+
+
+## 8. Refresco posterior del HEAD documental #63 — 21-dic-2026
+
+Después de ampliar la auditoría de PR #31 y #42–#45, inventario documental main y censo de ramas, se volvió a consultar PR #63:
+- HEAD actual consultado: `7b0f4bf6cccace4e54c6bc5daec69bb1eab973e1`.
+- Estado: abierto/en borrador, base `main`, rama `docs/documento-colmena-auditoria-20261220`.
+- 123 commits, 23 archivos modificados, +4.557/-0.
+- 0 check-runs publicados en ese HEAD.
+- GitHub indica mergeable; no equivale a CI aprobado ni aceptación del PO.
+
+El corte de §7 (HEAD `46abdfd`) queda como fotografía anterior. No interpretar sus 117 commits/21 archivos como estado vivo. La nueva revisión incluye §14.58 y §14.59 de la Colmena, los informes PR31/42–45 y el inventario de 45 fuentes textuales + hashes GENESIS.
