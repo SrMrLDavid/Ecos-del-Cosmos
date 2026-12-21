@@ -204,3 +204,18 @@ Los títulos de los Markdown de los ZIP no aparecen como rutas independientes en
 El registro maestro lista explícitamente los tres documentos de diseño complementarios en su línea 659 y contiene anexos temáticos. Por tanto, no se deben tratar como faltantes confirmados ni reconstruir desde cero. Se deben conservar los ZIP, recuperar el texto en un entorno temporal cuando sea posible y comparar por secciones para clasificar: migrado íntegro, migrado parcialmente, vigente único, obsoleto o en conflicto.
 
 **Límite adicional:** los hallazgos anteriores provienen de títulos, referencias y secciones temáticas del registro maestro. No demuestran identidad literal ni transferencia completa del contenido de los Markdown internos.
+
+## Addendum posterior — lectura real de los Markdown internos de ZIP 009/010 (20–21-dic-2026)
+
+La matriz preliminar anterior queda actualizada por la auditoría detallada [AUDITORIA_RECONCILIACION_MARKDOWN_ZIP_009_010_2026-12-20.md](AUDITORIA_RECONCILIACION_MARKDOWN_ZIP_009_010_2026-12-20.md).
+
+Se recuperaron los dos ZIP mediante lectura base64 de los blobs de GitHub y se extrajeron en memoria los Markdown; no se escribieron archivos extraídos ni se alteraron los ZIP originales. Los 17 Markdown del ZIP 009 y los 18 del ZIP 010 pasaron verificaciones de tamaño y CRC32. Quince documentos compartidos tienen contenido idéntico; los exclusivos son dos de Entrada 009 y tres de Entrada 010.
+
+La comparación de texto con el registro maestro 001–023 permite precisar la matriz:
+- **Conservación íntegra en anexos:** cuatro documentos (dirección artística/reglas de materiales, arquitectura científica/recursos, propuesta narrativa/cinemática y referencia de construcción HTML).
+- **Resumen parcial / fuente operativa dentro del ZIP:** los otros 16 documentos. El registro maestro refleja el alcance y resultados de las entradas, pero no copia íntegramente las guías de controles, instrucciones paso a paso y procedimientos de prueba.
+- **Conflicto entre paquetes:** no se encontró divergencia en los 15 Markdown comunes, pues son idénticos.
+
+Esto resuelve la incertidumbre documental de esta tarea: no se deben duplicar los cuatro anexos ya completos ni reconstruir los otros 16 desde cero. Se conservan sus ZIP como fuentes operativas originales. La comparación CRC de código/proyecto contra E023 sigue siendo independiente; no se han caracterizado línea por línea todos los archivos binarios/diferentes ni se han ejecutado los proyectos en Godot.
+
+El límite antiguo que decía que el contenido Markdown aún no se había leído queda **superado para los ZIP 009/010** por esta extracción y lectura. Sí se mantiene el límite de que no se hizo una extracción completa a disco ni validación runtime de los proyectos, y el prototipo ZIP de octubre sigue sin revisión interna equivalente.
