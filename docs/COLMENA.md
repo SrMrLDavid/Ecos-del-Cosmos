@@ -966,3 +966,8 @@ El addendum de `AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md` comparó CR
 En 009 y 010 difieren de E023 `project.godot`, `panel_planeta.gd`, `prueba_mineria_3d.gd` y `principal.gd`. Entre 009 y 010 cambian además `project.godot` y `prueba_mineria_3d.gd`; los otros dos mantienen CRC. En octubre difieren `project.godot`, `fondo_espacial.gd`, `panel_planeta.gd`, `principal.gd` y `superficie_planeta.gd`.
 
 Los ZIP 009/010 contienen 17/18 documentos Markdown, respectivamente, con instrucciones y registros de entradas 002–010, además de tres estudios de arte/arquitectura/historia y una referencia a un prototipo HTML. No aparecen como archivos separados en main. No se ha leído el contenido interno ni se ha demostrado migración completa; quedan como fuentes históricas a recuperar y reconciliar, no como documentos perdidos confirmados.
+### 14.49 Metadatos técnicos de los 7 OGG activos
+
+Se añadió A-008 a `AUDITORIA_ESTATICA_PLANETA_UI_AUDIO_2026-12-20.md`: los 7 OGG son Vorbis a 32 kHz; cinco mono, dos estéreo; duran entre 0,22 y 40 s. El encoder reportado es Lavf60.16.100/Lavc60.31.102 libvorbis. Los comentarios no indican autor, título, fuente o fecha. Los `.import` marcan loop=false; `menu.gd` activa loop por código para ambiente_origen, y usa burbuja/pulso con volúmenes configurados. No se ha escuchado ningún archivo.
+
+Esto cierra el inventario técnico del audio, no la aprobación auditiva, mezcla, clipping, espacialización ni procedencia/licencia. Hace falta escucha del PO y decisión de conservar/rehacer/reemplazar.
