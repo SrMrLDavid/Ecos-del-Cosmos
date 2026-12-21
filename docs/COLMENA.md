@@ -1030,3 +1030,16 @@ Cambios en revisión: AUD-058 (reconciliación Markdown ZIP 009/010), AUD-055 (m
 Las fichas AUD-001, AUD-034 y AUD-056 fueron corregidas para distinguir la extracción documental de Markdown 009/010 —terminada— de la inspección semántica del código histórico, del prototipo de octubre y de la ejecución de los proyectos —pendientes—. No se cerró ninguna tarjeta como terminada por haber creado o actualizado documentación.
 
 La lista de descripciones no sustituye la revisión futura de comentarios o archivos adjuntos que no estén representados en la descripción de tarjeta; el estado de estas fuentes debe verificarse por sus enlaces concretos cuando la tarea lo requiera.
+
+
+### 14.54 Verificación directa de los árboles privados de Spore y límite de truncamiento
+
+La rama `carga/referencias-spore-p1-p2` se reexaminó mediante sus dos árboles hijo:
+- `Game & Graphics`, SHA `eadca021a78940b852ce83cca74d03bcb2a82c76`: respuesta completa (`truncated=false`), 50.562 entradas, 49.994 archivos y **8.851 PNG**.
+- `Spore Audio`, SHA `50cc00dba111d97ffc0f0badb444edbc00d181ea`: respuesta completa (`truncated=false`), 29.775 entradas, 29.771 archivos y cuatro directorios.
+
+La consulta recursiva de la raíz del repo marca `truncated=true` y expone solo 5.946 rutas bajo `Spore Audio/`; ese resultado parcial queda descartado para recuentos de la carpeta. No contradice la cifra 29.771, que ya figuraba en §§14.12/14.37.
+
+Se añadió §14 (corrigendum) al estudio de Spore en PR #38 porque su subsección 13.1 aún conservaba 8.759 PNG, aunque otras secciones tenían el valor corregido 8.851. El informe de archivos históricos incluye el procedimiento completo y las extensiones del árbol de audio.
+
+Límite preservado: inventario estructural, no escucha ni decodificación de audio; sin licencias individuales verificadas y sin autorización de copiar activos propietarios.
