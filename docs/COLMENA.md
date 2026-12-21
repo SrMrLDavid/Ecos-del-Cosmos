@@ -768,7 +768,7 @@ Se amplió el documento I-029 con evidencia del menú, carga y cinemática actua
 I-029 debe diseñarse como director procedural nuevo y desacoplado, no como aleatorizador de la cinemática existente. Puede reutilizar técnicas generales de cámara, transiciones y LOD, pero necesita composición, ritmo, eventos y recursos propios.
 
 
-### 14.30 Material C.I.S.P.P.H. detectado dentro de GENESIS/E023
+### 14.30 Material C.I.S.P.P.H. y misión de juego diferenciados dentro de GENESIS/E023
 
 Addendum corregido en `AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md`: dentro de GENESIS/E023 solo `scenes/demostraciones/cispph_control_parqueaderos.gd/.tscn` es la demo C.I.S.P.P.H. La misión `terminal_expediciones` y `data/misiones/puerta_umbral.json` son contenido ficticio del videojuego, conectados desde el panel planetario. El registro maestro raíz v1.6 declara que la misión adapta ideas generales de inspección a un hábitat y no sustituye ni copia las reglas académicas.
 
@@ -1179,7 +1179,7 @@ Informe actualizado: [AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDI
 
 ### 14.65 Censo de repositorios conectados y separación C.I.S.P.P.H.
 
-La búsqueda de repositorios instalados devuelve tres: Ecos-del-Cosmos (juego), ArchivosUtilesDeSporeParaEcosDelCosmos (referencias privadas) y CISPPH (proyecto académico independiente). Se leyó README y árbol completo de CISPPH/main (155 entradas, sin truncar): simulador Godot de parqueaderos, Arduino, Python, web y documentación; no es material del juego. Los archivos C.I.S.P.P.H. presentes en archivo/GENESIS/Entrada 023 siguen clasificados como externos al juego. El repositorio Spore es fuente de estudio, no de copia de assets/código. Solo Ecos-del-Cosmos es destino de implementación del videojuego.
+La búsqueda de repositorios instalados devuelve tres: Ecos-del-Cosmos (juego), ArchivosUtilesDeSporeParaEcosDelCosmos (referencias privadas) y CISPPH (proyecto académico independiente). Se leyó README y árbol completo de CISPPH/main (155 entradas, sin truncar): simulador Godot de parqueaderos, Arduino, Python, web y documentación; no es material del juego. La demo `cispph_control_parqueaderos.gd/.tscn` presente en archivo/GENESIS/Entrada 023 sigue clasificada como C.I.S.P.P.H. externa al juego; la misión `terminal_expediciones` y sus datos ficticios pertenecen a Ecos del Cosmos, como se corrige en §14.85. El repositorio Spore es fuente de estudio, no de copia de assets/código. Solo Ecos-del-Cosmos es destino de implementación del videojuego.
 
 Informe: [AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md](auditorias/AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md), §16.
 
