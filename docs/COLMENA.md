@@ -1166,3 +1166,12 @@ El árbol main se volvió a inspeccionar (273 entradas, sin truncar). Las nueve 
 Esta es una conclusión del árbol main y de los archivos examinados; no descarta código de ramas no fusionadas o prototipos históricos. Antes de crear equivalentes hay que rastrear esos orígenes y las decisiones del PO.
 
 Informe: [AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md](auditorias/AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md), §§12–13.
+
+
+### 14.64 Observaciones PO de evolución/editor/colisión y PR de UI
+
+Se integró la lectura del documento de observaciones PO en PR #62: evolución sin identidad suficiente; división sin autonomía/contribución de hijas; ausencia de editor de criatura integrado; impacto sin acreción/remodelación geológica visible; órbitas que no comunican carriles estables e historia propia. El editor ya era una necesidad explícita del PO antes del vídeo; la referencia nueva aporta principios de UX, no alcance cerrado.
+
+PR #39 es un tema artesanal de UI con CI visual Linux/Xvfb, pero no hace el menú multiescala ni añade biblioteca/creadores. PR #61 aporta detector de entrada/prompts adaptativos y seis capturas CI, pero no valida hardware físico ni aceptación. PR #62 añade arneses de captura y mantiene fallo de TorusMesh/aserción orbital. Los tres siguen abiertos/no integrados; la evidencia CI solo corresponde a SHAs concretos.
+
+Informe actualizado: [AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md](auditorias/AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md), §§14–15.
