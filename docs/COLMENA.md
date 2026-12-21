@@ -1220,3 +1220,14 @@ PR #61 implementa defensa en profundidad: precarga idempotente, métodos estáti
 Se distingue la corrección del aborto (idempotencia/vida útil de tareas) de la arquitectura ampliada de buses, que es una decisión técnica separada y no causa necesaria de la corrección. No se acredita calidad sonora final, escucha de OGG ni aceptación PO.
 
 **Estado:** causa raíz documentada y cambio reportado como validado por CI en SHA concreto; aceptación del subsistema y pruebas físicas/auditivas pendientes.
+
+
+### 14.69 Revisión ampliada del workflow, capturas y microbios de PR #62 (21-dic-2026)
+
+Informe: [REVISION_AMPLIADA_PAQUETE_Y_CAPTURAS_PR62_2026-12-21.md](auditorias/REVISION_AMPLIADA_PAQUETE_Y_CAPTURAS_PR62_2026-12-21.md).
+
+Se leyó el workflow `010a-package-review.yml` completo: valida SHA del binario Godot 4.7.2, importación, pruebas funcionales/UI, cierre de recursos, salida estricta de audio (incluido cualquier código distinto de cero) y empaquetado fuente con manifiesto/hash. Esto verifica el diseño del control, no que el HEAD actual haya pasado.
+
+Se revisaron los arneses de apertura y microcinemática. La captura de primera división prepara manualmente `simulacion.divisiones = 1` y llama `_hijas()`; prueba el integrador visual/UI/cámara con hijas creadas, no el recorrido biológico completo de la acción de dividir. PR #62 añade escala/pigmento individual deterministas a microbios, pero eso es variación fenotípica visual, no selección natural, herencia, adaptación o autonomía.
+
+Persisten el fallo Godot 4.7.2 de `TorusMesh.radial_segments`, las observaciones PO de colisión/acreción y la falta de pruebas físicas/aceptación. PR #62 no se declara aceptada.
