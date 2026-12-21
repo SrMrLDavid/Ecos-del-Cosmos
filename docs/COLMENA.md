@@ -1076,3 +1076,20 @@ La consulta de GitHub tras las últimas actualizaciones confirma:
 Checks de la cadena 010A: #55 dos éxitos; #56 un éxito; #57 sin checks; #58 sin checks; #59 un éxito; #60 un éxito; #61 sin checks en su HEAD documental actual (el código coincide con el SHA anterior validado por CI); #62 un fallo en el check de paquete. PR #31, #42–#45 y #54 también están sin checks publicados en sus HEAD consultados.
 
 La matriz completa y los SHA están en [VERIFICACION_CI_Y_LINAJE_PR55_63_2026-12-20.md](auditorias/VERIFICACION_CI_Y_LINAJE_PR55_63_2026-12-20.md), §7. Ningún PR de este corte está fusionado. Un HEAD mergeable o checks históricos verdes no equivalen a aceptación del PO.
+
+
+### 14.57 Inventario documental de main, relaciones de versiones y hashes GENESIS
+
+Informe detallado: [AUDITORIA_INVENTARIO_DOCUMENTAL_MAIN_Y_SHA256_2026-12-21.md](auditorias/AUDITORIA_INVENTARIO_DOCUMENTAL_MAIN_Y_SHA256_2026-12-21.md).
+
+El árbol main (240 blobs) está completo; 45 rutas son Markdown/TXT/CSV/JSON. Se detectaron dos pares de archivos idénticos por SHA de blob Git:
+- `archivo/GENESIS/documentos/Ecos_del_Cosmos_Registro_de_Desarrollo_001.md` = `docs/Registro_de_Desarrollo_001.md`.
+- `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt` = `docs/Ecos_del_Cosmos_concepto_completo.txt`.
+
+Se distinguen del concepto temprano `Ecos_del_Cosmos_concepto_completo.txt`, que es otra etapa y no una copia exacta.
+
+El registro maestro 1.5 (215.345 bytes) está archivado dentro de `proyecto_entrada_023`, conserva la bitácora hasta Entrada 016 y funciona como testimonio del corte de esa snapshot. El registro maestro 1.6 (405.687 bytes) declara conservarlo como base y ampliar la consolidación posterior a Entrada 023; son versiones sucesivas, no duplicados a fusionar.
+
+Se calcularon hashes SHA-256 independientemente para los ocho elementos listados a continuación en `archivo/GENESIS/SHA256.txt`; los ocho coinciden: Registro de Desarrollo 001, concepto original, concepto consolidado 1.0, registro maestro 1.6 y ZIP de entradas 009, 010, 023 y prototipo de octubre. Los hashes completos aparecen en el informe.
+
+Límite: inventario de todas las rutas documentales, lectura priorizada de fuentes principales, pero no lectura línea por línea de los 45 documentos ni comparación completa de los registros 1.5/1.6. No se borró ni movió ningún documento.
