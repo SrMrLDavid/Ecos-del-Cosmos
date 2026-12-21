@@ -1106,3 +1106,15 @@ Informe: [AUDITORIA_PR31_Y_PROPUESTAS_42_45_2026-12-21.md](auditorias/AUDITORIA_
 - **#45 fotodetección/fototrofia:** corrección semántica de absorción/ingestión/percepción; no implementa metabolismo fototrófico. Sin checks y pendiente importación/pruebas en Godot.
 
 Los cinco PR están abiertos/en borrador, no fusionados. No se modificaron sus ramas ni se añadieron reviews. Propuesta y código integrado deben seguir siendo estados separados.
+
+
+### 14.59 Censo completo de ramas frente a PR
+
+La consulta directa del inventario Git confirma 97 ramas y 62 PR:
+- 62 ramas son exactamente las cabezas `head` de los 62 PR.
+- 35 refs no tienen PR propio: 25 `backup/*`, 8 alternativas `chatgpt/*`, `eon-respaldo` y `main`.
+- Ningún PR del corte quedó sin una rama head coincidente.
+
+Las 8 ramas ChatGPT alternativas deben compararse árbol/commits frente a PR #55–#62 antes de considerarlas redundantes. Los 25 backups se conservan como snapshots; algunos comparten SHA, sin que eso autorice borrar refs. `eon-respaldo` tiene las 59 rutas aparentes que ya fueron identificadas como copias idénticas reubicadas. No se borró ni renombró ninguna rama.
+
+Informe actualizado: [INVENTARIO_RAMAS_Y_PR_2026-12-20.md](auditorias/INVENTARIO_RAMAS_Y_PR_2026-12-20.md), addendum de 21-dic.
