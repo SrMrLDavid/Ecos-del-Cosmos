@@ -1317,3 +1317,17 @@ PR #5 (E005) sigue abierto/borrador/no fusionado y es base directa de #18; la ca
 La prueba temporal cubre truncado, corrupción, copias, migración, Base64, límites de tamaño, versiones futuras y guardado de estado vivo. La descripción declara 52 comprobaciones de persistencia en PC headless; no se probaron cortes reales, almacenamiento Android ni Moto G54. Se enlaza el hallazgo histórico de #18 (Continuar iniciaba nueva partida ante error de carga) con la corrección posterior #55: no restaurar ese fallback.
 
 **Estado:** revisión estática añadida; conservar el núcleo de persistencia con pruebas físicas pendientes. Sin cambios en main ni en código.
+
+
+
+### 14.77 Reconciliación documental PR #17/#32 — referencias, decisiones y propuestas (21-dic-2026)
+
+Informe: [RECONCILIACION_DOCUMENTAL_PR17_PR32_2026-12-21.md](auditorias/RECONCILIACION_DOCUMENTAL_PR17_PR32_2026-12-21.md).
+
+PR #17 queda clasificada como investigación inicial de 25 referencias externas: no clonó ni ejecutó proyectos, no probó Godot/Compatibility/Android y no autoriza importar dependencias o assets. Se conservan los riesgos de licencias (GPL, sin licencia confirmada, discrepancia TerraForge) y la regla de no reutilizar recursos extraídos de Spore/Dark Injection.
+
+PR #32 es un paquete documental, no implementación: revisión científica de E010p/protocélula/hábitats/herencia; propuesta R0–R6 v2; guion E008 v2; dirección sonora original; dirección artística Cosmic Handcrafted Stop-Motion. Las propuestas siguen pendientes de aprobación del PO. Se extraen por separado las decisiones explícitas del PO (protocélula estilizada, editor guiado por linaje, reglas de muerte pendientes en detalles, gotas raras, nutrición y distinción percepción/fototrofia, licencias, linaje).
+
+Se reitera la secuencia obligatoria del PO: documentación → PO indica a Claude preparar E010 v2 → después de esa entrega el PO declara expresamente el turno de código de ChatGPT. No se modifica `juego/` ni se implementan propuestas en este trabajo documental.
+
+**Estado:** reconciliación añadida; referencias y propuestas no se convierten en dependencias o decisiones automáticamente.
