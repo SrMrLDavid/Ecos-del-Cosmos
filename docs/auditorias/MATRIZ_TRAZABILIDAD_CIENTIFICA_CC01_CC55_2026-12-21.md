@@ -43,7 +43,7 @@
 | CC-23 | Antimateria | R1/R2 | §14.98 | S21 | Canales de aniquilación variados; asimetría cosmológica sin resolver |
 | CC-24 | Planetas errantes | R1/R2 | §14.98 | S22 | Formación/expulsión y abundancia aún tienen incertidumbre |
 | CC-25 | Planetas enanos | R1 | §14.98 | S23 | Definición IAU aplica formalmente al Sistema Solar |
-| CC-26 | Lunas | R1 | Matriz presente; fila original | S24 | Efectos mareales/habitabilidad dependen de parámetros; no toda luna genera pozas |
+| CC-26 | Lunas | R1 | Matriz presente; fila original | S24 | Las mareas dependen de masa, distancia, océano y geometría; no toda luna produce pozas adecuadas |
 | CC-27 | Posibles sublunas | R2 | §14.98 corregido | S25 | No hay detección confirmada; estabilidad solo en ciertos regímenes |
 | CC-28 | Centauros y objetos transneptunianos | R1 | §14.98 corregido | S26 | Distinguir población dinámica Centauro, Kuiper y Nube de Oort |
 | CC-29 | Polvo cósmico y micrometeoritos | R1/R2 | §14.98 | S27 | El flujo depende de tamaño/método; entrega prebiótica no prueba origen |
@@ -68,9 +68,9 @@
 | CC-48 | Gran Oxidación | R1/R2 | §14.99 | S46 | No es primera producción de O₂; acumulación global posterior |
 | CC-49 | Endosimbiosis mitocondrial y plastidial | R1 | §14.99 | S47 | Diferenciar primaria/secundaria y pérdida/derivación de mitocondrias |
 | CC-50 | Origen del huésped y orden de eventos | R2 | §14.99 + nota añadida | S48, S49 | Estudios 2026 difieren en contribuciones de socios bacterianos |
-| CC-51 | Colonias y multicelularidad | R1/R2 | §14.99 | S50 | Múltiples orígenes; «colonia» y «organismo integrado» no son sinónimos |
+| CC-51 | Colonias y multicelularidad | R1/R2 | §14.99 | S50, S56 | Múltiples orígenes independientes; desafíos de transición y estabilidad; «colonia» ≠ organismo integrado |
 | CC-52 | Coanoflagelados | R1/R2 | §14.99 | S51, S52 | Parientes vivos, no ancestros directos; raíz animal aún discutida |
-| CC-53 | Especialización celular | R1/P | §14.99 | S50, S53 | Diferenciación, tejidos y órganos no son equivalentes |
+| CC-53 | Especialización celular | R1/P | §14.99 | S53 | Diferenciación como transición evolutiva; mecanismos y tipos celulares aún necesitan adaptación al diseño |
 | CC-54 | Fauna de Ediacara | R1/R2 | §14.99 | S54 | Afinidades y preservación de cuerpos blandos requieren contexto |
 | CC-55 | Explosión Cámbrica | R1/R2 | §14.99 | S55 | Diversificación prolongada y multicausal, no evento instantáneo |
 
@@ -103,7 +103,7 @@ Las claves Sxx se utilizan en la tabla anterior para no repetir URLs extensas. S
 - **S21 — Antimateria:** CERN, *Antimatter*. https://home.cern/science/physics/antimatter/
 - **S22 — Planetas errantes:** NASA, trabajos y material de microlente para planetas libres. https://www.nasa.gov/technology/goddard-tech/ai-lensing-planets-masses/
 - **S23 — Planetas enanos:** IAU Resolution B5 (2006). https://www.iau.org/static/resolutions/Resolution_GA26-5-6.pdf
-- **S24 — Lunas:** NASA Solar System Exploration, fichas de satélites y mareas; escoger ejemplos concretos según la mecánica. https://science.nasa.gov/solar-system/moons/
+- **S24 — Lunas:** NASA, *Tides* y *Tidal Locking*. Las mareas dependen de geometría y rotación; no implican por sí mismas habitabilidad. https://science.nasa.gov/moon/tides/ ; https://science.nasa.gov/moon/tidal-locking/
 - **S25 — Sublunas:** Kollmeier & Raymond, *Can moons have moons?*, MNRAS Letters 2019. https://doi.org/10.1093/mnrasl/sly219
 - **S26 — Centauros/TNO:** NASA, *Kuiper Belt: Facts*. https://science.nasa.gov/solar-system/kuiper-belt/facts/
 - **S27 — Micrometeoritos:** *Micrometeorite collections: a review and their current status* (2024). https://pmc.ncbi.nlm.nih.gov/articles/PMC11225958/
@@ -129,10 +129,11 @@ Las claves Sxx se utilizan en la tabla anterior para no repetir URLs extensas. S
 - **S47 — Endosimbiosis:** *The emerging view on the origin and early evolution of eukaryotic cells*, Nature 2024. https://www.nature.com/articles/s41586-024-07677-6
 - **S48 — Eucariogénesis Asgard:** Tobiasson et al. 2026. https://www.nature.com/articles/s41586-025-09960-6
 - **S49 — Otros socios bacterianos:** Bernabeu et al. 2026. https://www.nature.com/articles/s41586-026-10639-9
-- **S50 — Multicelularidad:** National Academies/NCBI, *Early Microbial Life: Our Past, Present, and Future*. https://www.ncbi.nlm.nih.gov/books/NBK621464/
+- **S50 — Multicelularidad, orígenes múltiples:** National Academies/NCBI, *Early Microbial Life: Our Past, Present, and Future*. https://www.ncbi.nlm.nih.gov/books/NBK621464/
+- **S56 — Transición multicelular (revisión 2026):** Bozdag et al., *Overcoming key challenges in the evolutionary transition to multicellularity*, Nature, 7-oct-2026. https://www.nature.com/articles/s41586-026-11038-w
 - **S51 — Coanoflagelados/raíz animal:** Nature 2023, análisis de sintenia y Ctenophora-sister. https://www.nature.com/articles/s41586-023-05936-6
 - **S52 — Debate raíz animal 2026:** Nature News Feature, 27-ene-2026. https://www.nature.com/articles/d41586-026-00238-z
-- **S53 — Diferenciación celular:** completar fuente especializada sobre mecanismos de desarrollo/diferenciación antes de convertir esta fila en mecánica detallada.
+- **S53 — Diferenciación celular:** *Evolution of Cellular Differentiation: From Hypotheses to Models*, Trends in Ecology & Evolution (2021); y *The origin and evolution of cell types*, Nature Reviews Genetics (2017). https://doi.org/10.1016/j.tree.2020.07.013 ; https://www.nature.com/articles/nrg.2016.127
 - **S54 — Ediacara:** Annual Review, biota y ecosistemas; Cambridge Paleobiology 2025, transición Ediacárico/Cámbrico. https://www.annualreviews.org/content/journals/10.1146/annurev.earth.33.092203.122519 ; https://doi.org/10.1017/pab.2024.21
 - **S55 — Explosión Cámbrica:** revisión PalZ, *Current understanding on the Cambrian Explosion*. https://link.springer.com/article/10.1007/s12542-021-00568-5
 
@@ -151,7 +152,7 @@ Las claves Sxx se utilizan en la tabla anterior para no repetir URLs extensas. S
 - Recuperar y comprobar la fuente exacta que sustenta cada cifra, ejemplo, rango temporal y afirmación secundaria dentro de cada fila.
 - Añadir una cita primaria o revisión especializada por fila (algunas filas comparten ancla general, pero necesitan fuente más específica).
 - Corregir, tras aceptación del PO, las referencias en `CONTENIDO_CIENTIFICO.md`; mantener su versión original en el historial.
-- Terminar S46 (GOE con revisión especializada) y S53 (diferenciación/especialización celular con fuente especializada).
+- Terminar S46 (GOE con revisión especializada). S53 ya tiene revisión especializada identificada, pero falta vincularla a ejemplos concretos de desarrollo y diferenciación que el juego quiera representar.
 - Revisar la precisión de las filas CC-11/14, CC-17, CC-24, CC-29, CC-33, CC-35 y CC-54 con datasets/casos concretos.
 - Mantener separadas «evidencia observacional», «inferencia/modelo», «hipótesis científica» y «concesión de juego» en cada oración, no solo al nivel de la fila.
 - Evaluar M-01–M-04 y las propuestas de juego por separado; una base científica válida no implica que la mecánica sea adecuada ni aprobada.
