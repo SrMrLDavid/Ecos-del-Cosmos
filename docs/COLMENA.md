@@ -1291,3 +1291,17 @@ Se confirma que #31 apila directamente sobre el head de #20. #20 sigue abierto/b
 Se mantiene separada la estabilidad técnica del ciclo de vida de audio (diagnóstico PR #54 y defensa #61, §14.68) de la calidad/identidad auditiva final, que requiere escucha del PO. Ambas PR permanecen abiertas/borrador/no fusionadas.
 
 **Estado:** revisión estática documental añadida; audio y microbios no se declaran aceptados. No se modifica main ni se fusiona ningún PR.
+
+
+
+### 14.75 Auditoría histórica PR #18/#19 — navegación y adaptación a pantalla (21-dic-2026)
+
+Informe: [AUDITORIA_PR18_PR19_NAVEGACION_ADAPTACION_2026-12-21.md](auditorias/AUDITORIA_PR18_PR19_NAVEGACION_ADAPTACION_2026-12-21.md).
+
+Se confirma el linaje #18→#19→#20→#31: #19 parte exactamente del head de #18; #20 parte del head de #19; #31 parte del head de #20. #18 aporta pila de navegación, menú/selector de ranuras, confirmaciones, importación/exportación ECOS1, entrada atrás unificada y persistencia segura de tres ranuras. #19 añade cálculo de tamaño táctil y escala/reencaje de paneles, con pruebas en cinco vistas simuladas.
+
+Hallazgo de seguridad de guardado: el head histórico de #18 iniciaba una partida nueva si `Partida.cargar()` fallaba al pulsar Continuar. La línea reconciliada posterior #55 cambió ese fallback para no convertir un error de lectura en una nueva partida/reemplazo. No se debe restaurar el comportamiento antiguo.
+
+Las pruebas descritas por Claude fueron headless/software y no validan teléfono real, botón atrás Android, portapapeles, tacto, mando, importación entre dispositivos, muescas ni HUD/laboratorios. PR #18 y #19 siguen abiertos/borrador/no fusionados; no hay aceptación PO registrada.
+
+**Estado:** revisión estática añadida; conservar las mejoras con límites y correcciones posteriores. Sin cambios en main ni en código del juego.
