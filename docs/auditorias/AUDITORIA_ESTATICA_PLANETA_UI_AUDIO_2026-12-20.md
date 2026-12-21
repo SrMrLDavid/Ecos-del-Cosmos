@@ -149,3 +149,23 @@ La lectura completa de `juego/scripts/vista/menu.gd` en main confirma:
 - `ambiente_origen.ogg` se reproduce en bucle como cama musical/ambiental.
 
 La rama PR #39 (`chatgpt/ORIGIN001-010A-artesanal-v2`) desactiva temporalmente `_sonido()` y retira el pulso periódico, pero sigue abierta/no integrada. Por tanto, main mantiene esos sonidos. El cambio de PR #39 es una mitigación experimental coherente con la preferencia del PO, no una solución final aprobada. No se escuchó el audio ni se juzgó su calidad subjetiva.
+
+### A-008 — Metadatos técnicos verificables de los 7 OGG activos
+
+Se inspeccionaron las cabeceras Ogg/Vorbis, páginas/granule final, comentarios de Vorbis, tamaños/SHAs Git y archivos `.import`. No se escucharon los archivos.
+
+| Archivo | Bytes | Codec | Canales | Frecuencia | Duración | Bitrate nominal |
+|---|---:|---|---:|---:|---:|---:|
+| `ambiente_origen.ogg` | 161.136 | Vorbis | 1 (mono) | 32 kHz | 24,00 s | 72 kb/s |
+| `baliza_eco.ogg` | 23.557 | Vorbis | 1 (mono) | 32 kHz | 4,00 s | 72 kb/s |
+| `burbuja.ogg` | 4.327 | Vorbis | 1 (mono) | 32 kHz | 0,22 s | 72 kb/s |
+| `eco_recogido.ogg` | 29.200 | Vorbis | 1 (mono) | 32 kHz | 4,50 s | 72 kb/s |
+| `pulso_eco.ogg` | 25.686 | Vorbis | 1 (mono) | 32 kHz | 4,00 s | 72 kb/s |
+| `sting_salto.ogg` | 38.622 | Vorbis | 2 (estéreo) | 32 kHz | 5,00 s | 112 kb/s |
+| `tema_cinematica.ogg` | 390.370 | Vorbis | 2 (estéreo) | 32 kHz | 40,00 s | 112 kb/s |
+
+Los siete contenedores declaran el mismo proveedor/encoder Vorbis: `Lavf60.16.100` / `Lavc60.31.102 libvorbis`. No hay campos de comentario que indiquen título, autor, fuente o fecha de creación. Los siete `.import` declaran `loop=false`, `bpm=0`, `beat_count=0`; el menú activa `a.loop = true` por código solamente para `ambiente_origen.ogg`.
+
+El código de `menu.gd` confirma el uso de `ambiente_origen.ogg` en bus Musica a -9 dB, `burbuja.ogg` en Efectos a -10 dB y `pulso_eco.ogg` en Efectos a -16 dB. `pulso_eco` se activa automáticamente cada 14–22 segundos. Estos valores son evidencia de configuración, no evaluación de mezcla o percepción.
+
+**Conclusión limitada:** formato, frecuencia, canales, duración y encoder ya están registrados. Sigue pendiente la escucha del PO, revisión de clipping/mezcla/espacialización, procedencia/licencia de cada archivo y decisión de conservar, rehacer o reemplazar. No inferir la calidad artística a partir de los metadatos.
