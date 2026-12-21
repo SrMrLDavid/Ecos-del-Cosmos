@@ -95,14 +95,15 @@ Incluye documentos académicos, BPMN/UML/PlantUML, simulador Godot, sistema Pyth
 Este informe no afirma haber leído cada uno de los 49.996 archivos Spore, cada documento binario de C.I.S.P.P.H. ni cada recurso de GENESIS. Separa con precisión el inventario exhaustivo de rutas de la inspección semántica por muestras y deja las tareas de lectura profunda registradas.
 
 
-## Addendum — material C.I.S.P.P.H. localizado dentro de GENESIS/E023
+## Addendum — separación correcta de C.I.S.P.P.H. y la misión de juego dentro de GENESIS/E023
 
-La revisión de rutas y referencias detectó material del proyecto C.I.S.P.P.H. dentro de la snapshot GENESIS/E023:
-- `scenes/demostraciones/cispph_control_parqueaderos.gd/.tscn` es una demostración explícita de control de parqueaderos.
-- `scenes/misiones/terminal_expediciones.gd` carga `data/misiones/puerta_umbral.json`; el script contiene texto de «PARQUEADERO» y asignación de puestos.
-- La entrega ZIP archivada incluye «Parqueadero Integrado Protocolo Umbral» en el nombre.
+La snapshot GENESIS/E023 contiene dos elementos relacionados temáticamente con control de acceso, pero de distinta pertenencia:
+- `scenes/demostraciones/cispph_control_parqueaderos.gd/.tscn`: demostración autónoma C.I.S.P.P.H., explícitamente identificada como demo académica aislada.
+- `scenes/misiones/terminal_expediciones.gd` y `data/misiones/puerta_umbral.json`: misión ficticia de Ecos del Cosmos, conectada desde el panel planetario y coordinada por la escena principal. Los expedientes usan personajes, hábitats y reglas ficticias; no implementan el producto académico.
 
-**Clasificación:** material histórico relacionado con C.I.S.P.P.H., no sistema de Ecos del Cosmos. Mantenerlo archivado para trazabilidad, etiquetarlo como ajeno al canon/juego y no incorporarlo a arquitectura, narrativa, mecánicas, datos o código de Ecos. No borrar los archivos ni el ZIP durante esta auditoría; cualquier movimiento o segregación física requerirá aprobación del PO y un plan que preserve hashes y enlaces.
+El registro maestro raíz v1.6 aclara que «Expedición: Protocolo de Umbral» es una traducción ficticia de ideas generales de inspección/registro al contexto espacial, no sustituye C.I.S.P.P.H. ni copia sus reglas de negocio. La escena demo permanece separada en `scenes/demostraciones/`.
+
+**Clasificación corregida:** solo la escena demo y su script son C.I.S.P.P.H.; la misión y sus datos pertenecen al videojuego. No trasladar requisitos, modelos ni reglas académicas a Ecos. Mantener la demo aislada; no borrar archivos ni ZIP durante la auditoría.
 
 
 ## Addendum — comparación de main y rama de estudio del repositorio Spore
@@ -151,7 +152,7 @@ Se parseó el directorio central ZIP de los cuatro archivos sin extraer ni modif
 | Entrada 023 Parqueadero Integrado Protocolo Umbral | 196.664 | 55 | 55 | 21 GD, 11 JSON, 9 UID, 7 TSCN; incluye demo C.I.S.P.P.H. y misión Puerta Umbral |
 | Prototipo temprano octubre | 704.281 | 139 | 104 | 6 GD, 3 TSCN, 83 archivos de caché/editor/shader .godot |
 
-### Verificación byte a byte del ZIP Entrada 023
+### Verificación CRC32 del ZIP Entrada 023
 
 Se compararon los 55 archivos del ZIP con los 55 archivos bajo `archivo/GENESIS/proyecto_entrada_023/` mediante CRC32 de contenido. **55/55 CRC coinciden**, y las rutas son idénticas tras quitar el prefijo `ecos-del-cosmos/`. Por tanto, el ZIP 023 es una copia exacta del árbol extraído en cuanto a rutas y contenido CRC32; no es una versión adicional independiente. Esta verificación no sustituye SHA-256, pero sí detecta diferencias accidentales de contenido con alta confianza.
 
