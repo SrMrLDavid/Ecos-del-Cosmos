@@ -1567,3 +1567,13 @@ Hallazgos clave: Planck 2018 bajo ΛCDM da aproximadamente 4,93% bariones, 26,5%
 La auditoría de main §14.88 confirma que el selector sigue exigiendo N₂/O₂, por lo que hay contradicción directa con la ciencia prebiótica y decisiones PO.
 
 **Estado:** validación dirigida parcial; CC-04–CC-18, CC-20–CC-29, CC-32–CC-35 y CC-45–CC-55 siguen pendientes de fuentes por fila.
+
+
+
+### 14.96 Punto de control científico CC-04–CC-18 — estrellas y medio cósmico (21-dic-2026)
+
+Informe: [PUNTO_CONTROL_CIENTIFICO_CC04_CC18_ESTRELLAS_Y_MEDIO_COSMICO_2026-12-21.md](auditorias/PUNTO_CONTROL_CIENTIFICO_CC04_CC18_ESTRELLAS_Y_MEDIO_COSMICO_2026-12-21.md).
+
+Revisión dirigida con NASA, CSA, Chandra, National Academies, IAU OAE y Nature. Confirma en lo esencial protoestrellas/discos, enanas marrones (~13–80 MJ como banda convencional), límite Chandrasekhar (~1,4 M☉), púlsares como haces rotatorios, magnetar como estrella de neutrones de campo extremo, red cósmica, ISM/IGM, cuásares/blázares y FRB magnetar en al menos un evento. TŻO sigue hipotético y HV2112 es ambiguo. GRB largos/cortos son tendencias, no regla: existen GRB largos asociados a fusiones y uno corto asociado a colapso estelar.
+
+**Estado:** CC-04–CC-18 revisados de forma dirigida; falta añadir referencias por fila y revisar CC-20–CC-29, CC-32–CC-35 y CC-45–CC-55.
