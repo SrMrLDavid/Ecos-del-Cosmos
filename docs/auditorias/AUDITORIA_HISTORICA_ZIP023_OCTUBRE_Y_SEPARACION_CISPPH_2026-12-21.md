@@ -2,7 +2,7 @@
 
 **Fecha:** 2026-12-21  
 **Alcance:** inventario Git de entregas 009/010/023/Octubre, árbol extraído `proyecto_entrada_023`, registro maestro raíz y copia embebida, fragmentos EON, y separación de la demostración C.I.S.P.P.H.  
-**Método:** inspección estática de GitHub (árboles, archivos, escenas, scripts y registros). Los ZIP binarios no se descomprimieron en esta pasada; no se ejecutó Godot.
+**Método:** inspección estática de GitHub (árboles, archivos, escenas, scripts y registros), contrastada con los resultados previos de CRC32 en AUD-056. No se ejecutó Godot.
 
 ## 1. Archivos de entrega y huellas registradas
 
@@ -18,9 +18,11 @@
 - 023: `bf44b11aaf5234e65f1aeae24a5e7a780779cf298ee1ef40f39da3e6919da6e0`.
 - Octubre: `3f24b880d05547bc17b7530736350348dbe49c4904ee239e161f03bbe0676837`.
 
-Los hashes permiten identificar los archivos archivados, pero no demuestran por sí solos que se hayan ejecutado o que el contenido sea idéntico a una carpeta extraída.
+Los hashes identifican los archivos archivados. AUD-056 además comparó el ZIP 023 contra la carpeta extraída y obtuvo coincidencia de rutas y CRC32 en 55/55 archivos; no se afirma que se haya hecho una comparación criptográfica byte a byte mediante SHA-256.
 
 ## 2. Entrada 023: proyecto disponible y discrepancia de identidad
+
+**Verificación previa de integridad:** AUD-056 registra 55/55 rutas y CRC32 coincidentes entre el ZIP 023 y `archivo/GENESIS/proyecto_entrada_023/`. La carpeta es una representación extraída coincidente según CRC32; esta revisión amplía la clasificación semántica de sus archivos.
 
 En `archivo/GENESIS/proyecto_entrada_023/` hay un árbol Git de 61 entradas (archivos y directorios), con proyecto Godot y escenas/scripts/datos suficientes para inspección estática.
 
@@ -63,7 +65,7 @@ El script declara:
 
 El registro maestro raíz explica que C.I.S.P.P.H. es un proyecto académico independiente sobre control de ingreso/salida de vehículos en parqueaderos de propiedad horizontal. La escena del juego no sustituye el producto académico, sus requisitos, modelos, documentación ni aceptación docente.
 
-**Separación correcta:** conservar la demo como escena aislada de referencia/ayuda visual si el PO así lo desea; no mezclar sus requisitos académicos con la simulación ficticia de la misión ni con los sistemas biológicos/cósmicos del juego. La misión Protocolo de Umbral pertenece al videojuego; la demo C.I.S.P.P.H. es un prototipo académico aislado.
+**Separación correcta:** conservar la demo como escena aislada de referencia/ayuda visual si el PO así lo desea; no mezclar sus requisitos académicos con la simulación ficticia de la misión ni con los sistemas biológicos/cósmicos del juego. La misión Protocolo de Umbral y sus datos ficticios pertenecen al videojuego; solo la demo autónoma C.I.S.P.P.H. es un prototipo académico aislado.
 
 ## 4. Hallazgo de coherencia funcional en la asignación de puestos de la misión
 
@@ -94,7 +96,7 @@ No confundir:
 
 ## 6. Prototipo temprano de Octubre y muestras EON
 
-El ZIP `Ecos_prototipo_temprano_octubre.zip` está archivado y tiene SHA-256 en `SHA256.txt`, pero en el árbol de GitHub consultado no existe una carpeta extraída que permita inspeccionar su contenido completo. Por eso no se declara revisado internamente en esta pasada.
+El ZIP `Ecos_prototipo_temprano_octubre.zip` está archivado y tiene SHA-256 en `SHA256.txt`. AUD-056 ya comparó su directorio central con la snapshot E023: 21 rutas comunes, 16 CRC32 idénticos y 5 distintos (`project.godot`, `fondo_espacial.gd`, `panel_planeta.gd`, `principal.gd`, `superficie_planeta.gd`). El informe de comparación semántica revisó seis rutas dirigidas de los tres ZIP, no todas las diferencias de Octubre. No existe una carpeta extraída completa del prototipo Octubre en el árbol consultado; por eso queda pendiente la revisión semántica exhaustiva de sus archivos divergentes.
 
 El repositorio sí conserva dos muestras EON separadas:
 - `archivo/EON/entrada_004_origen_2d/origen_vida.gd` y `sim_origen.gd`: prototipo 2D de origen de vida con vesícula, recolección de lípidos/aminoácidos/nucleótidos, división y pulsos del Eco.
@@ -114,8 +116,8 @@ El concepto consolidado `Ecos_del_Cosmos_concepto_completo29.txt` (11-oct, v1.0)
 
 ## 8. Límites de esta auditoría
 
-- Se inspeccionó el árbol extraído `proyecto_entrada_023` disponible en GitHub, no se descomprimió el ZIP binario para comparar byte por byte sus contenidos.
-- El ZIP de Octubre no se descomprimió ni se comparó internamente en esta pasada.
+- El ZIP 023 ya tiene verificación previa de rutas y CRC32 55/55 frente a la carpeta extraída; no se realizó una segunda comparación SHA-256 por archivo.
+- El ZIP Octubre tiene comparación de directorio central/CRC32 contra E023 (21 rutas comunes, 16 idénticas, 5 distintas) y revisión semántica dirigida limitada; no existe una extracción completa disponible para revisar todos sus archivos divergentes.
 - No se ejecutó Godot 4.7.2 ni se repitieron las pruebas del creador.
 - La confirmación de «funciona bien» de Entrada 023 es la declaración general registrada por el PO; no se inventan resultados por caso.
 - La discrepancia UM-02 es inspección estática y requiere validación/decisión.
@@ -131,7 +133,7 @@ El concepto consolidado `Ecos_del_Cosmos_concepto_completo29.txt` (11-oct, v1.0)
 6. No declarar el ZIP de Octubre auditado hasta disponer de extracción/manifiesto verificable; usar las dos muestras EON solo como referencias de esos componentes concretos.
 7. Comparar cualquier reutilización de EON con la dirección vigente 3D del PO, no con el corte 2D del 11-oct.
 
-**Estado:** revisión estática de la carpeta Entrada 023 y documentos relacionados completada; ZIP binario 023 no comparado byte a byte y ZIP Octubre pendiente de extracción. No es validación de ejecución ni aceptación de la misión.
+**Estado:** carpeta Entrada 023 y correspondencia ZIP 023 (55/55 CRC32) revisadas estáticamente; clasificación C.I.S.P.P.H./misión corregida; ZIP Octubre tiene comparación CRC parcial y revisión semántica dirigida, pero falta inspeccionar todas sus divergencias. No es validación de ejecución ni aceptación de la misión.
 
 
 ## 10. Aclaración adicional: las escenas 3D también son pruebas aisladas
