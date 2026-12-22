@@ -71,3 +71,7 @@ El registro 11-oct describe un prototipo temprano de exploración espacial y dec
 ## 5. Límites
 
 Se leyeron los documentos indicados; no se realizó una revisión de cada cita científica enlazada ni de cada licencia externa en esta pasada. No se modificó ningún archivo de main ni el código.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.27. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
