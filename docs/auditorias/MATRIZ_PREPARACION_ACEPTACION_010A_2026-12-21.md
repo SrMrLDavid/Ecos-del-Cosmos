@@ -98,3 +98,7 @@ La escala/pigmento deterministas por individuo son variación visual, no selecci
 **Regla para esta auditoría:** no anunciar «terminé» ni pedir que el usuario vuelva a Godot hasta que la matriz de puertas esté satisfecha. Cuando sí lo esté, entregar el ZIP y la guía en el mismo aviso; la prueba del PO sigue siendo posterior.
 
 **Estado al 21-dic-2026:** 010A sigue en trabajo. El bloqueador #62 impide siquiera preparar el paquete. 010B permanece bloqueada.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.87. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
