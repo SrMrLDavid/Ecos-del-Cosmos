@@ -67,3 +67,7 @@ El head de la rama #57 en el compare es `481944fa32af56baf3da40f4209aeb3855bb997
 5. No fusionar PR ni modificar `main`; 010A.4 sigue pendiente de aceptación explícita del PO.
 
 **Estado:** comparación estática #56/#57 completada para los archivos de carga, pruebas, arnés, workflow e informe principal. No equivale a aceptación funcional/visual en hardware físico.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.73. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
