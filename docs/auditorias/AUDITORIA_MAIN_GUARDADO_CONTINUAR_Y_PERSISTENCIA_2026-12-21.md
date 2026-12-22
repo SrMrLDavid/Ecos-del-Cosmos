@@ -70,3 +70,7 @@ Ambas mejoras deben conservarse; integrar solo una no resuelve el riesgo complet
 7. No declarar robustez por una prueba headless de carpeta temporal solamente.
 
 **Estado:** riesgo de main confirmado estáticamente; PR #5 y #55 contienen mejoras, pero no están integradas. No se tocaron guardados ni código.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.90. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
