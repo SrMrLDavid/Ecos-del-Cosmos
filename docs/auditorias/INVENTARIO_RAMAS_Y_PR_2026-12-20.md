@@ -741,9 +741,9 @@
 
 ### PR #63 — corte actualizado 22-dic-2026
 
-Estado: abierta/en borrador, base `main`, solo documentación. En este corte el PR contiene 70 archivos modificados; no incluye rutas fuera de `docs/`. El HEAD, número de commits y checks son metadatos vivos y deben consultarse en GitHub. No hay check-runs publicados en el HEAD consultado.
+Estado: abierta/en borrador, base `main`, solo documentación. En este corte el PR contiene 71 archivos modificados; no incluye rutas fuera de `docs/`. El HEAD, número de commits y checks son metadatos vivos y deben consultarse en GitHub. No hay check-runs publicados en el HEAD consultado.
 
-**Archivos modificados (70):**
+**Archivos modificados (71):**
 - `docs/COLMENA.md`
 - `docs/auditorias/ACTUALIZACION_CIENTIFICA_CC32_POPIII_Y_CC39_BENNU_2026-12-21.md`
 - `docs/auditorias/AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md`
@@ -783,6 +783,7 @@ Estado: abierta/en borrador, base `main`, solo documentación. En este corte el 
 - `docs/auditorias/AUDITORIA_RECONCILIACION_MEMORIA_Y_AUTORIDAD_PO_2026-12-20.md`
 - `docs/auditorias/AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md`
 - `docs/auditorias/AUDITORIA_REFRESCO_COLMENA_Y_RECONCILIACION_FUENTES_2026-12-22.md`
+- `docs/auditorias/AUDITORIA_REPOSITORIO_SPORE_PR5_ESTUDIOS_Y_LFS_2026-12-22.md`
 - `docs/auditorias/AUDITORIA_SEGURIDAD_Y_PORTABILIDAD_DE_PRUEBAS_MAIN_2026-12-21.md`
 - `docs/auditorias/AUDITORIA_VISUAL_CAPTURAS_HISTORICAS_2026-12-20.md`
 - `docs/auditorias/ESTADO_CONEXION_COLMENA_Y_PLAN_CIERRE_2026-12-21.md`
