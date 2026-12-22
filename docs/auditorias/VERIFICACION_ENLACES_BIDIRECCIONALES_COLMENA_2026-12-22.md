@@ -1,0 +1,45 @@
+# Verificación de enlaces bidireccionales de la Colmena — 22-dic-2026
+
+**Proyecto:** Ecos del Cosmos  
+**Rama:** `docs/documento-colmena-auditoria-20261220`  
+**PR:** [#63](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/63)  
+**Documento central:** `docs/COLMENA.md`  
+**Método:** lectura de la Colmena y del árbol de auditorías; inspección individual de cada informe para verificar el enlace de retorno; comparación de enlaces Markdown locales con los árboles disponibles. No se modificó main ni código del juego.
+
+## 1. Resultado
+
+Se verificaron 66 informes de auditoría existentes al inicio de este barrido:
+- **66/66** aparecen enlazados directamente desde `docs/COLMENA.md` mediante ruta relativa `auditorias/nombre.md`.
+- **66/66** contienen un enlace de retorno exacto `[Documento Colmena](../COLMENA.md)`.
+- La comprobación de Colmena encontró 74 enlaces Markdown locales y **0 destinos locales ausentes** en los árboles docs/main, docs/auditorias y docs/ideas consultados.
+- Los 13 documentos exclusivos de la rama histórica PR #1 tienen enlaces directos desde la sección de fuentes recuperadas.
+- PR #14 tiene enlaces directos a su propuesta 005F y bitácora; PR #33 tiene enlaces directos a DECISIONES_DEL_PO.md y a sus directorios de propuestas e informes.
+
+Se crea este informe como el informe 67; también contiene su enlace de retorno a Colmena. La sección §14.110 del documento central enlaza a este informe.
+
+## 2. Qué prueba esta verificación
+
+- Existe navegación bidireccional estática entre el índice central y los informes de auditoría.
+- Los 66 informes previos no dependen únicamente de que un lector conozca su nombre o ruta.
+- Los documentos históricos clave de PR #1, #14 y #33 ya tienen una ruta de acceso explícita desde la Colmena.
+
+## 3. Qué NO prueba
+
+- No prueba que cada enlace externo de GitHub siga disponible, que sus permisos no cambien ni que una URL externa conserve el mismo contenido.
+- No valida todos los anclajes internos de Markdown ni que el lector llegue al párrafo exacto.
+- No demuestra que el contenido de los informes sea correcto, completo o aprobado por el PO.
+- No demuestra que todos los archivos históricos, adjuntos, ZIP, binarios o comentarios estén indexados.
+- No sustituye la reconciliación semántica de fuentes, ideas, decisiones, PR y Trello.
+
+## 4. Mantenimiento
+
+Cada nuevo informe debe:
+1. enlazarse desde una sección identificable de Colmena;
+2. incluir enlace de retorno relativo a `../COLMENA.md`;
+3. registrar ID/tarea/PR/commit cuando corresponda;
+4. indicar evidencia, límites y estado;
+5. comprobarse con un barrido de enlaces tras cualquier renombrado o movimiento.
+
+No renombrar ni mover informes existentes sin actualizar ambos sentidos del enlace.
+
+**Estado al 22-dic-2026:** verificación bidireccional estática completada para los 66 informes existentes y los enlaces históricos descritos. El índice documental sigue abierto: enlaces correctos no equivalen a auditoría semántica terminada ni a Colmena 1.0 aceptada.
