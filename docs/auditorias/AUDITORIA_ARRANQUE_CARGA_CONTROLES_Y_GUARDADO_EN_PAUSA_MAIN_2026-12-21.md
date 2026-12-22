@@ -133,3 +133,7 @@ Los sliders de música/efectos del menú de pausa actualizan los valores en memo
 - No modificar scripts, escenas ni proyecto durante la auditoría. Cualquier corrección debe quedar en rama separada con respaldo SHA, test de regresión no destructivo y aceptación del PO.
 
 **Estado:** auditoría estática del recorrido de arranque, carga, controles y guardado desde pausa completada para main SHA indicado. No se ejecutó Godot ni se probaron teclado/mando/touch físicos.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.105. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
