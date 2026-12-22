@@ -20,7 +20,7 @@ La fotosíntesis oxigénica utiliza agua como donador de electrones y libera O�
 **Matiz:** no fechar automáticamente el origen de la fotosíntesis oxigénica en 2,4 Ga ni igualarlo al GOE. La fotosíntesis anoxigénica es distinta y no libera oxígeno.
 
 ## CC-48 — Gran Evento de Oxidación (GOE)
-El GOE es el aumento importante y persistente de oxígeno atmosférico alrededor de 2,5–2,3 Ga. No representa la primera molécula de O₂ producida: pudo haber «oasis» locales y sumideros geoquímicos que consumían el oxígeno antes de su acumulación atmosférica. Su inicio y magnitud dependen de producción biológica, enterramiento de carbono, disponibilidad de nutrientes y sumideros reductores; la causalidad detallada sigue investigándose.
+El GOE es una transición del sistema océano-atmósfera asociada con la acumulación persistente de oxígeno atmosférico alrededor de 2,45 Ga. Crockford et al. (2026) resumen estimaciones del inicio de la primera subida atmosférica aproximadamente entre 2.501 y 2.426 Ma, pero la datación, trayectoria, magnitud y final del evento siguen debatidos. No representa la primera molécula de O₂ producida: pudieron existir episodios de oxigenación localizada y sumideros geoquímicos que consumían el oxígeno antes de su acumulación atmosférica global. Su evolución depende de producción biológica, enterramiento de carbono, disponibilidad de nutrientes y sumideros reductores; los proxies pueden reflejar condiciones locales o ventanas temporales limitadas.
 
 **Matiz:** oxígeno puede ser tóxico para organismos anaerobios y a la vez permitir respiración aerobia de alto rendimiento y nuevas rutas metabólicas. No hacer que el GOE convierta instantáneamente todo el planeta en un mundo moderno oxigenado.
 
@@ -87,6 +87,12 @@ La diversificación cámbrica es un intervalo prolongado de expansión de divers
 11. Cambridge Paleobiology (2025), *From organisms to biodiversity: the ecology of the Ediacaran/Cambrian transition*: https://doi.org/10.1017/pab.2024.21
 12. PalZ review, *Current understanding on the Cambrian Explosion: questions and answers*: https://link.springer.com/article/10.1007/s12542-021-00568-5
 13. Nature Ecology & Evolution (2024), LUCA and early Earth system: https://www.nature.com/articles/s41559-024-02461-1
+
+
+
+## Actualización de la fuente S46 para CC-48 (22-dic-2026)
+
+Se incorpora la revisión abierta de Crockford et al. (2026), *Revisiting the greatness of Earth’s great oxidation*, *Communications Earth & Environment* 7, 348, publicada el 17-abr-2026, DOI https://doi.org/10.1038/s43247-026-03518-8. La revisión confirma que el evento se asocia a acumulación atmosférica de O₂ alrededor de 2,45 Ga, mientras que las estimaciones del inicio se sitúan aproximadamente entre 2.501 y 2.426 Ma y los niveles reconstruidos varían por órdenes de magnitud. No existe un final único acordado. Ver el informe de síntesis [ACTUALIZACION_S46_GRAN_EVENTO_OXIDACION_2026-12-22.md](ACTUALIZACION_S46_GRAN_EVENTO_OXIDACION_2026-12-22.md) y la matriz §14.116. **S46 corresponde a CC-48, no a CC-46** (estromatolitos/S44).
 
 ## 4. Pendientes y límites
 
