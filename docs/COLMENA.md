@@ -538,7 +538,7 @@ Enlaces:
 
 ### 14.13 C.I.S.P.P.H.: límite de auditoría
 
-El repositorio [C.I.S.P.P.H.](https://github.com/SrMrLDavid/CISPPH) se mantiene como proyecto académico independiente. Sus [README](https://github.com/SrMrLDavid/CISPPH/blob/main/README.md) e [índice documental](https://github.com/SrMrLDavid/CISPPH/blob/main/docs/README.md) describen el simulador Godot, prototipo Arduino, sistema Python, web y documentos APA 7. El árbol principal consultado contiene 137 archivos y 18 carpetas (155 entradas). En esta auditoría solo se clasifica como repositorio separado y se verifica su estructura general; no se realiza una revisión funcional detallada de sus sistemas porque no pertenecen al videojuego.
+El repositorio [C.I.S.P.P.H.](https://github.com/SrMrLDavid/CISPPH) se mantiene como proyecto académico independiente. La instrucción vigente del PO también establece que GENESIS E020–E023 deben conservarse como material histórico relacionado con C.I.S.P.P.H., no como código activo de Ecos; ver §14.114. Los informes históricos de Entrada 023 describen una misión ficticia de Ecos junto a una demo C.I.S.P.P.H. separada, por lo que la clasificación por archivo queda registrada como discrepancia y no autoriza rescatar ni integrar esos módulos. Sus [README](https://github.com/SrMrLDavid/CISPPH/blob/main/README.md) e [índice documental](https://github.com/SrMrLDavid/CISPPH/blob/main/docs/README.md) describen el simulador Godot, prototipo Arduino, sistema Python, web y documentos APA 7. El árbol principal consultado contiene 137 archivos y 18 carpetas (155 entradas). En esta auditoría solo se clasifica como repositorio separado y se verifica su estructura general; no se realiza una revisión funcional detallada de sus sistemas porque no pertenecen al videojuego.
 
 El archivo de Ecos conserva un subdirectorio [archivo/cispph_referencias](https://github.com/SrMrLDavid/Ecos-del-Cosmos/tree/main/archivo/cispph_referencias) con seis scripts GDScript de referencia; [archivo/README.md](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/main/archivo/README.md) declara explícitamente que ese material universitario se mantiene aparte de Ecos. No tratarlo como código activo ni integrarlo. No trasladar historias, scripts de parqueaderos, UML, requisitos o documentación de C.I.S.P.P.H. al videojuego.
 
@@ -1829,3 +1829,13 @@ La rama head de PR #33 acumula archivos heredados de la cadena #29 → #30 → #
 **DECISIONES_DEL_PO.md:** PR #30 head conserva SHA blob `e4cc3b5...` (15–16 dic); PR #32 lo actualiza a `df068e0...` con la sección 17-dic; PR #33 hereda exactamente ese SHA y no lo modifica. La restricción de turno de código del 17-dic queda superada por la instrucción posterior del PO del 18-dic, que pausó a Claude y asignó a ChatGPT 010A.1–010A.6, dejando 010B condicionado a la aceptación de 010A (ver §14.15). La nota del 17-dic se conserva como historial, no como autoridad aislada actual.
 
 **Regla:** distinguir árbol acumulado, base de PR y diff exclusivo. No atribuir a una PR los documentos heredados de su base, no confundir propuesta con decisión aprobada y no fusionar ninguna PR sin autorización del PO.
+
+### 14.114 Alcance GENESIS E020–E023 y separación C.I.S.P.P.H. según instrucción vigente del PO (22-dic-2026)
+
+Informe: [AUDITORIA_ALCANCE_GENESIS_E020_E023_Y_SEPARACION_CISPPH_2026-12-22.md](auditorias/AUDITORIA_ALCANCE_GENESIS_E020_E023_Y_SEPARACION_CISPPH_2026-12-22.md).
+
+La instrucción vigente del PO es conservar GENESIS E020–E023 como material histórico relacionado con C.I.S.P.P.H., no como código activo del videojuego. Los documentos archivados de Entrada 023 (registro maestro v1.6 y auditorías estáticas) describen la misión «Expedición: Protocolo de Umbral» como ficción de Ecos y una demo C.I.S.P.P.H. autónoma separada. Se conserva esa discrepancia de alcance: el límite actual de desarrollo del PO prevalece para la reutilización, de modo que ningún código de E020–E023 se rescata ni integra en ORIGIN/main.
+
+La demo `cispph_control_parqueaderos.gd/.tscn` permanece material académico aislado. La misión `terminal_expediciones.gd` y `puerta_umbral.json` permanecen dentro del snapshot histórico; cualquier idea que se desee recuperar debe reespecificarse desde cero y aprobarse. No mover ni borrar archivos, ZIP, registros ni hashes. La clasificación individual queda pendiente de confirmación del PO.
+
+**Estado:** E020–E023 quedan fuera del código activo de Ecos; C.I.S.P.P.H. sigue siendo un proyecto independiente. La historia se conserva íntegra y no se mezclan requisitos ni código académico con ORIGIN.
