@@ -116,3 +116,7 @@ El prototipo no tiene todavía estado autónomo de hijas ni registro de linaje, 
 | Lisis no continúa por descendencia | Sistema de linaje pendiente | M-04 / PR #30/#32 |
 
 **Estado:** dos riesgos concretos añadidos a la auditoría. Inspección estática; no se ejecutaron pruebas ni se manipularon guardados. Ningún cambio de código.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.103. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
