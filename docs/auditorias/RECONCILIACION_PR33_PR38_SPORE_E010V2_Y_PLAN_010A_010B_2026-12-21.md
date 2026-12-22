@@ -117,3 +117,7 @@ La matriz #38 diferencia licencia del repositorio de licencias de assets, modelo
 9. Mantener licencias y procedencia por recurso, sin suponer que MIT/CC0 de un repositorio cubre todos sus contenidos.
 
 **Estado:** revisión documental #33–#38 completada en el alcance descrito. No se modificaron ramas originales, no se extrajeron assets protegidos, no se ejecutó Godot y no se declara aceptada 010A/010B/E010 v2.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.83. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
