@@ -1803,3 +1803,15 @@ La privacidad del repositorio Spore no concede derechos de reutilización. Mante
 **Conexión documental:** este informe es el número 68; enlaza de vuelta a Colmena. Tras incorporarlo, los 68 informes de auditoría aparecen enlazados desde Colmena y cada uno contiene su enlace de retorno. El chequeo local actualizado se registra en el barrido de enlaces §14.110 y en el inventario vivo de la rama.
 
 **Estado:** fronteras y rutas de referencia documentadas; revisión funcional completa de Spore y C.I.S.P.P.H. fuera de alcance. No se modificó ninguno de esos repositorios ni main.
+
+### 14.112 Repositorio privado Spore: PR #5, estudios 001–002 y manifiestos P1/P2 (22-dic-2026)
+
+Informe: [AUDITORIA_REPOSITORIO_SPORE_PR5_ESTUDIOS_Y_LFS_2026-12-22.md](auditorias/AUDITORIA_REPOSITORIO_SPORE_PR5_ESTUDIOS_Y_LFS_2026-12-22.md).
+
+El repositorio privado tiene seis ramas y cinco PR. PR #1/#2/#3/#4 están cerradas y fusionadas; PR #4 incorporó 49.994 archivos extraídos a main. PR #5 sigue abierta/en borrador, base main, rama `study/01-inventario-y-analisis-inicial`, 16 commits y 14 archivos (+50.390/-0), sin comentarios/reviews publicados al corte.
+
+PR #5 conserva `INDICE_MAESTRO.md`, dos estudios (animación/locomoción/partes/editor/VFX/UI y muestras visuales UI/editor/piel), README de manifiestos y diez CSV de inventario remoto. El índice registra P1/P2: 50.562 entradas ZIP, 49.994 archivos regulares, 1.837.181.758 bytes descomprimidos; 21.366 objetos LFS reportados transferidos, con validación aleatoria de 10.000 por GitHub, no verificación individual completa.
+
+La rama de estudio no está integrada. Los estudios son muestras, no lectura de los 49.994 recursos ni prueba de rendimiento. Los CSV reflejan blobs Git/punteros LFS, no necesariamente hashes/tamaños del binario original. La estructura descrita como prevista en README no debe confundirse con carpetas existentes: main contiene `.gitattributes`, `README.md` y `Spore (Game & Graphics)/`; PR #5 añade estudios/manifiestos en su rama. La rama `carga/referencias-spore-p1-p2` contiene Spore Audio y no debe confundirse con main.
+
+**Estado:** PR #5 conectada como fuente de estudio pendiente; no fusionar sin revisión/aprobación del PO. No copiar ni redistribuir activos o código expresivo de Spore.
