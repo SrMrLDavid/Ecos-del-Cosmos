@@ -64,6 +64,11 @@ Estos conteos describen árboles de Git consultados, no validan el contenido int
 | PR #1 / `docs/memoria-y-coordinacion` — fuentes documentales complementarias | `CONTENIDO_CIENTIFICO.md`, `CONTEXTO_MAESTRO.md`, `COORDINACION.md`, `DECISIONES.md`, `DISENO_EDITOR_CRIATURA.md`, `ESTADO.md`, `HISTORIA.md`, `00_INICIO.md`, `GUIA_CHATGPT.md`, `INVENTARIO_ARCHIVOS_ANTIGUOS.md`, `RECURSOS_EXTERNOS.md`, `TAREAS.md` (además de archivos comunes con main) | Fuentes históricas/decisionales no integradas; consultar auditoría §14.108 y conservar su procedencia |
 | PR #14 / `chatgpt/005f-procedural-trazabilidad` | `docs/propuestas/005F-sistema-procedural-y-presupuesto-de-rendimiento.md` y `docs/reportes/2026-12-14_bitacora-trazabilidad-investigacion-005A-005F.md` | Propuesta e informe históricos; no sustituyen decisiones posteriores |
 | PR #33 / `chatgpt/spore-archive-analysis-20261217` | `docs/DECISIONES_DEL_PO.md`, 9 archivos `docs/propuestas/` y 4 `docs/reportes/` | Fuente de decisiones 15–17 dic y propuestas/informes; distinguir aprobación de propuesta pendiente |
+
+**Navegación directa a fuentes históricas fuera de main:**
+- PR #1 — [00_INICIO](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/00_INICIO.md), [CONTENIDO_CIENTIFICO](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/CONTENIDO_CIENTIFICO.md), [CONTEXTO_MAESTRO](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/CONTEXTO_MAESTRO.md), [COORDINACION](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/COORDINACION.md), [DECISIONES](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/DECISIONES.md), [DISENO_EDITOR_CRIATURA](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/DISENO_EDITOR_CRIATURA.md), [ESTADO](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/ESTADO.md), [GUIA_CHATGPT](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/GUIA_CHATGPT.md), [HISTORIA](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/HISTORIA.md), [IDEAS](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/IDEAS.md), [INVENTARIO_ARCHIVOS_ANTIGUOS](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/INVENTARIO_ARCHIVOS_ANTIGUOS.md), [RECURSOS_EXTERNOS](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/RECURSOS_EXTERNOS.md), [TAREAS](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/docs/memoria-y-coordinacion/docs/TAREAS.md).
+- PR #14 — [propuesta 005F](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/chatgpt/005f-procedural-trazabilidad/docs/propuestas/005F-sistema-procedural-y-presupuesto-de-rendimiento.md), [bitácora 005A–005F](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/chatgpt/005f-procedural-trazabilidad/docs/reportes/2026-12-14_bitacora-trazabilidad-investigacion-005A-005F.md).
+- PR #33 — [DECISIONES_DEL_PO](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/chatgpt/spore-archive-analysis-20261217/docs/DECISIONES_DEL_PO.md), [propuestas](https://github.com/SrMrLDavid/Ecos-del-Cosmos/tree/chatgpt/spore-archive-analysis-20261217/docs/propuestas), [informes](https://github.com/SrMrLDavid/Ecos-del-Cosmos/tree/chatgpt/spore-archive-analysis-20261217/docs/reportes).
 | PR #14 | I-001–I-024, trazabilidad y decisiones | Abierto/borrador; no integrado |
 | PR #33 | I-001–I-020 + I-025–I-028, análisis Spore y protocolo clean-room | Abierto/borrador; omite I-021–I-024 por divergencia de base |
 | PR #32 | Decisiones del PO 15–17 dic, R0–R6, E008, microbio, dirección sonora/artística | Abierto/documental; decisiones deben cruzarse con estado actual |
@@ -141,12 +146,12 @@ La matriz completa de PR debe registrar para cada uno: número, título, estado,
 
 ## 7. Ideas con IDs persistentes
 
-`docs/IDEAS.md` existe en `docs/memoria-y-coordinacion`, no en main; se leyó íntegramente la versión I-001–I-020.
-- I-001–I-020: catálogo histórico de ideas; I-019 es el editor anatómico libre aprobado como concepto por el PO, no implementado. No reducirlo a una lista de mejoras comprables.
+`docs/IDEAS.md` existe en `docs/memoria-y-coordinacion`, no en main. La comparación exacta de filas I-001–I-020 y la cobertura I-021–I-029 se documenta en §14.109.
+- I-001–I-020: filas idénticas entre PR #1, #14 y #33. I-010 conserva una frase histórica desactualizada: PR #6 demostró escritura documental controlada en una sesión; no valida escritura de código ni permisos generales. I-019 es un concepto aprobado por D-23, refinado el 16-dic como libertad guiada por historia/herencia; no está implementado ni tiene contrato final de interacción.
 - PR #14 añade I-021–I-024 (catástrofes multiescala, fenómenos cosmológicos, civilizaciones no humanoides, trazabilidad).
 - PR #33 añade I-025–I-028 (editor por rasgos/conectores, apéndices por curvas, recetas originales de efectos, catálogo visual), pero su copia de `IDEAS.md` omite I-021–I-024 porque parte de otra base.
 - I-029 — Ventana viva al universo — está registrada en `docs/ideas/I-029_VENTANA_VIVA_UNIVERSO_MENU_CARGA.md` en la rama de Colmena.
-- PR #14 y #33 siguen abiertos/no integrados; reconciliar I-001–I-029 en un libro canónico sin borrar procedencia ni convertir propuestas en decisiones.
+- PR #14 y #33 siguen abiertos/no integrados. Crear, si el PO lo autoriza, un índice derivado de I-001–I-029 con variantes, procedencia, estado y enlaces; no sustituir ni aplanar las fuentes originales ni convertir propuestas en decisiones.
 
 ## 8. Referencias Spore: protocolo de aprovechamiento original
 
@@ -1749,3 +1754,17 @@ Se refrescó el estado vivo de repositorios, PR y Trello. PR #63 sigue abierta/e
 **010A:** PR #62 permanece abierta/en borrador en SHA `3833f25f2619e2467560fdba80bf8ec293d66744`, con check de paquete fallido por `TorusMesh.radial_segments` y aserción orbital. El paquete exitoso citado en el cuerpo de #62 pertenece a SHA anterior `b42f17f...`, 13 commits antes del HEAD actual; no valida el HEAD actual. 010A no está aceptada y 010B continúa bloqueada.
 
 **Estado:** refresco y reconciliación parcial completados; Colmena 1.0 NO COMPLETA. No se modificó main ni código del juego; no se fusionó ni cerró PR.
+
+### 14.109 Comparación exacta de ideas I-001–I-029 y cruce con decisiones (22-dic-2026)
+
+Informe: [AUDITORIA_COMPARACION_LINEA_POR_LINEA_IDEAS_I001_I029_2026-12-22.md](auditorias/AUDITORIA_COMPARACION_LINEA_POR_LINEA_IDEAS_I001_I029_2026-12-22.md).
+
+La comparación de filas Markdown confirma que I-001–I-020 son idénticas, carácter por carácter, en PR #1, #14 y #33. Las diferencias de cobertura son: I-021–I-024 solo en PR #14; I-025–I-028 solo en PR #33; I-029 en una ficha independiente de PR #63. La ausencia de I-021–I-024 en PR #33 no implica retirada: esa rama parte de una base distinta.
+
+**Correcciones de vigencia y autoridad:**
+- I-010 y D-20 conservan el estado histórico «escritura de ChatGPT no validada/pendiente». PR #6 demuestra escritura documental controlada en una sesión concreta; no demuestra escritura de código ni permisos generales. No reescribir los originales: añadir evidencia posterior.
+- I-019/D-23: el PO aprobó el concepto y la opción A el 13-dic. La decisión del 16-dic refina el editor como libertad guiada por historia/herencia, con variaciones automáticas, selección orientada por el jugador y desbloqueo tras la primera división. Concepto aprobado no significa implementación ni contrato de interacción cerrado.
+- D-01–D-08 siguen con aprobación explícita individual pendiente de comprobar según DECISIONES.md; D-09/D-10 y decisiones posteriores tienen procedencia expresa del PO. D-19 es la asignación inicial del 13-dic y no prevalece por sí sola sobre instrucciones posteriores.
+- I-021–I-024 son direcciones/visión/directriz del PO con sus estados declarados; I-025–I-028 son propuestas derivadas del estudio clean-room, no decisiones aprobadas; I-029 sigue pendiente de diseño/implementación.
+
+**Estado:** comparación exacta de las filas y cobertura completada; AUD-050 continúa abierta para reconciliación semántica, relaciones, decisiones, dependencias y un posible índice derivado. No se modificaron las fuentes originales, PR históricas ni main.
