@@ -129,3 +129,7 @@ Se añade una prueba con cinco combinaciones de boca/fotorreceptor. El informe d
 8. Confirmar la convención de versionado de #40 antes de usarla como norma oficial.
 
 **Estado:** reconciliación estática de PR #40–#45 completada en el alcance descrito. No es prueba de runtime, validación online, aceptación de guion ni autorización para integrar.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.84. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
