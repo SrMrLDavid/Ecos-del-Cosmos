@@ -60,3 +60,13 @@ Tras enlazar los 20 documentos de main y los dos archivos raíz, el documento ce
 ## Addendum — backlinks de los 20 documentos principales (22-dic-2026)
 
 Se incorporó un enlace de retorno a `docs/COLMENA.md` en los 20 documentos que estaban en `main/docs`, incluido `Ecos_del_Cosmos_concepto_completo.txt`. Esto completa la navegación bidireccional en el árbol de la rama de PR #63: Colmena enlaza hacia cada documento y cada documento enlaza de vuelta. Ninguno de estos cambios se aplicó a `main`; permanecen en revisión dentro de la PR y requieren aprobación del PO. README.md y PROGRESO.md de la raíz conservan solo el enlace desde Colmena.
+
+## Addendum — verificación final de 72 informes y rutas locales (22-dic-2026)
+
+Tras incorporar el informe de auditoría de ramas alternativas, el árbol de la rama contiene **72 informes** bajo `docs/auditorias/`. Se comprobó individualmente que **72/72** tienen el retorno exacto `[Documento Colmena](../COLMENA.md)`; los 72 nombres aparecen enlazados desde Colmena y no hay rutas de informe inexistentes ni informes sin enlazar.
+
+Se revisaron otra vez los **20/20 documentos** existentes en `main/docs`: todos conservan el backlink a Colmena en la rama de PR #63. También se conservan los enlaces desde Colmena a `README.md` y `PROGRESO.md` de la raíz.
+
+El chequeo de Colmena excluyendo fragmentos de código y ejemplos literales encontró **102 apariciones de enlaces Markdown locales**, que resuelven a **95 destinos locales únicos**, con **cero destinos ausentes** en el árbol de la rama. Se encontraron tres destinos repetidos intencionalmente en más de una sección, no enlaces rotos.
+
+**Límites:** esta prueba verifica rutas estáticas, no la disponibilidad de URLs externas, los anclajes internos, la exactitud semántica ni la validación del contenido. La rama continúa en PR #63 abierta/en borrador; `main` no se modificó.
