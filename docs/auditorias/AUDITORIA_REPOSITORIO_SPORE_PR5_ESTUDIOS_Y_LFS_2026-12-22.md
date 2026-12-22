@@ -106,3 +106,8 @@ Comparación GitHub del árbol actual de cada rama contra main:
 - `study/01-inventario-y-analisis-inicial`: 16 commits adelante, cero detrás, 14 archivos exclusivos; corresponde a PR #5 abierta/en borrador.
 
 El resultado refuerza que PR #4 integró Game & Graphics, pero no demuestra que Spore Audio se haya integrado. No eliminar ramas de setup/carga por nombre, por estar detrás o por compartir SHA; preservar hasta completar la reconciliación de historia, árbol y LFS.
+
+
+## 8. Contenido adicional de la rama carga
+
+El árbol raíz de `carga/referencias-spore-p1-p2` contiene cinco entradas: `.gitattributes`, `Player Creations/`, `README.md`, `Spore (Game & Graphics)/` y `Spore Audio/`. La carpeta `Player Creations/` muestra solo `config.properties` en su nivel inmediato; no inferir que incluya creaciones de jugadores inspeccionadas. `Spore Audio/` muestra cinco subdirectorios en el nivel raíz (`0x061AD433`, `audio_mouthmap~`, `audio~`, `config.properties`, `extra~`). El inventario previo registra 29.771 archivos de audio, pero esta revisión no descargó ni inspeccionó individualmente esos recursos.
