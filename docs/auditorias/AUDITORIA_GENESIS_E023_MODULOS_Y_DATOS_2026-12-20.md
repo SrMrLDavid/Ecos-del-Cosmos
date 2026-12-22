@@ -77,3 +77,8 @@ La revisión cubre la estructura de los 21 scripts y los 11 JSON del snapshot En
 ---
 
 **Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.46. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
+
+
+## Addendum de autoridad del PO — 22-dic-2026
+
+La instrucción vigente del PO establece que GENESIS E020–E023 se conservan como material histórico relacionado con C.I.S.P.P.H. y no como código activo de Ecos del Cosmos. La clasificación anterior de la misión «Expedición: Protocolo de Umbral» como ficción de Ecos y de la demo como C.I.S.P.P.H. se conserva como interpretación del registro maestro v1.6 y del snapshot histórico, pero no autoriza reutilizar ni integrar ninguno de esos módulos en ORIGIN. La demo C.I.S.P.P.H. permanece aislada; cualquier idea narrativa que se quiera rescatar debe reespecificarse desde cero y aprobarse. Ver [AUDITORIA_ALCANCE_GENESIS_E020_E023_Y_SEPARACION_CISPPH_2026-12-22.md](AUDITORIA_ALCANCE_GENESIS_E020_E023_Y_SEPARACION_CISPPH_2026-12-22.md) y Colmena §14.114.
