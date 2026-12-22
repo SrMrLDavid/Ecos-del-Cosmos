@@ -778,3 +778,7 @@ No se identificó en este corte una rama head de PR sin coincidencia en el inven
 El censo es estructural. Todavía falta inspeccionar el diff/árbol de cada rama alternativa sin PR y demostrar si tiene contenido único frente al PR correspondiente. En particular, las 8 ramas `chatgpt/*` deben compararse con las PR #55–#62 antes de concluir que son redundantes. `eon-respaldo` ya está clasificada a nivel de inventario: sus 59 rutas que parecían exclusivas son copias reubicadas e idénticas, no código de juego perdido.
 
 **Regla:** no limpiar refs por nombre o por SHA compartido hasta comparar árbol, commits y relaciones con PR. La política del PO exige preservar respaldos y revisar antes de borrar.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.9, 14.19, 14.59. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
