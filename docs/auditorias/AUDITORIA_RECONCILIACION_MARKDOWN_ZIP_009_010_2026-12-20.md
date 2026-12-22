@@ -160,3 +160,7 @@ No se realizaron cambios en `main`, código de juego, ZIP originales ni guardado
 ---
 
 **Conclusión:** los ZIP 009/010 conservan documentación operativa útil y trazabilidad histórica. Cuatro de sus documentos están conservados íntegramente en el registro maestro; los demás están reflejados de forma parcial en la cronología, pero siguen siendo fuentes primarias necesarias para sus procedimientos y pruebas. No hay evidencia de pérdida total de estos documentos ni razón para duplicarlos indiscriminadamente.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.51. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
