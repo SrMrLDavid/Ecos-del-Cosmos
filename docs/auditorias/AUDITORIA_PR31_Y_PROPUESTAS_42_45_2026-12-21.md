@@ -168,3 +168,7 @@ El PR añade una prueba de genoma/dieta, pero no hay checks publicados en el HEA
 | #45 | importar en Godot, ejecutar prueba y suite, revisar UI y separar fotodetección/fototrofia/pigmentación UV | no validado |
 
 No se modificaron los PR, no se añadieron comentarios ni reviews, no se fusionó ni cerró nada. La revisión fue de lectura y documentación solamente.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.58. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
