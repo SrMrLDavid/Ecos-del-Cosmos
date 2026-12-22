@@ -168,3 +168,7 @@ Estos hallazgos son auditorías estáticas, no correcciones aplicadas. No ejecut
 8. Coordinar validación física/auditiva y resolver los bloqueadores de 010A en la rama autorizada.
 
 **Estado al 22-dic-2026:** auditoría de refresco realizada y discrepancias identificadas; Colmena 1.0 NO COMPLETA. Este informe no autoriza cambios en `main`, integración de PR, implementación de código ni inicio de 010B. Las modificaciones documentales posteriores se limitan a la rama PR #63.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.108. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
