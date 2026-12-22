@@ -80,3 +80,7 @@ Los demás consejos (#1, #2, #4, #5, #11, #12, #14, #17) pueden conservarse si s
 7. Añadir pruebas de contrato que comparen consejos con catálogo/acciones y no solo capturen la pantalla de carga.
 
 **Estado:** 20 consejos revisados estáticamente. Hay cuatro afirmaciones que necesitan corrección prioritaria (#6, #7, #8, #10), varias que requieren matiz científico (#3, #13, #18–20) y otras que solo son ciertas como reglas simplificadas del prototipo. No se modificó `consejos.gd`.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.106. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
