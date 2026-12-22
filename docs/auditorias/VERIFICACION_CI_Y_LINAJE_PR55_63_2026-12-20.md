@@ -135,3 +135,7 @@ Después de ampliar la auditoría de PR #31 y #42–#45, inventario documental m
 - GitHub indica mergeable; no equivale a CI aprobado ni aceptación del PO.
 
 El corte de §7 (HEAD `46abdfd`) queda como fotografía anterior. No interpretar sus 117 commits/21 archivos como estado vivo. La nueva revisión incluye §14.58 y §14.59 de la Colmena, los informes PR31/42–45 y el inventario de 45 fuentes textuales + hashes GENESIS.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.28, 14.56, 14.108. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
