@@ -109,3 +109,7 @@ No existe una única interpretación cerrada de cómo se construyó la célula e
 Fuentes:
 - Tobiasson et al. 2026: https://www.nature.com/articles/s41586-025-09960-6
 - Bernabeu et al. 2026: https://www.nature.com/articles/s41586-026-10639-9
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.99. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
