@@ -138,3 +138,7 @@ La instrucción posterior del PO del 17-dic, registrada en PR #32, concreta el o
 7. No implementar las propuestas 005B–005F antes de que se cumpla la secuencia del PO de PR #32.
 
 **Estado:** auditoría documental del bloque 005A–005F y reconciliación de autorización #15 completadas en el alcance indicado. No es aceptación PO, validación científica independiente, prueba Godot ni autorización de implementación.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.81. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
