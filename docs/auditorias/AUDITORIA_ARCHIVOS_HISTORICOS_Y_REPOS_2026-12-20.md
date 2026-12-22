@@ -280,3 +280,7 @@ Se revisaron seis rutas seleccionadas y sus funciones relevantes:
 - 010 tiene un nombre de proyecto heredado «Entrada 009 (experimental)»; E023 contiene rótulos internos 021/022 en una carpeta 023. Documentado como problema de metadatos, no como razón para renumerar.
 
 Esto reduce la incertidumbre sobre la evolución de las mecánicas principales, pero no cierra AUD-056: sigue pendiente estudiar las demás rutas divergentes, recursos y escenas, comparar el linaje Git completo y distinguir el código de las cachés del editor. No se ejecutó ni modificó ningún proyecto.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.26, 14.30, 14.48, 14.50. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
