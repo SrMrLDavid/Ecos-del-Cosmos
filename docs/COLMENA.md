@@ -1,7 +1,7 @@
 # Documento Colmena — Ecos del Cosmos
 
 > **Estado:** versión inicial de coordinación y auditoría; no es todavía un inventario exhaustivo ni una declaración de que todo el contenido esté validado.
-> **Fecha de corte:** 2026-12-20.
+> **Fecha de corte:** 2026-12-22.
 > **Propósito:** ser la semilla/centro de navegación de la enredadera documental del proyecto. Conecta documentos especializados, código, versiones, decisiones, investigaciones, ramas, PR, pruebas y tareas; no duplica sus contenidos.
 
 ## 1. Principio de organización
@@ -1847,3 +1847,21 @@ La demo `cispph_control_parqueaderos.gd/.tscn` permanece material académico ais
 **Conexión documental:** este informe es el número 71; enlaza de vuelta a Colmena. Los 71 informes del corte quedan enlazados en ambos sentidos.
 
 **Estado:** E020–E023 quedan fuera del código activo de Ecos; C.I.S.P.P.H. sigue siendo un proyecto independiente. La historia se conserva íntegra y no se mezclan requisitos ni código académico con ORIGIN.
+### 14.115 Auditoría de ramas alternativas, respaldos y corrección del inventario PR #63 (22-dic-2026)
+
+Informe: [AUDITORIA_RAMAS_ALTERNATIVAS_Y_RESPALDOS_2026-12-22.md](auditorias/AUDITORIA_RAMAS_ALTERNATIVAS_Y_RESPALDOS_2026-12-22.md).
+
+El censo vivo confirma 97 ramas y 62 PR: las 62 ramas head coinciden con PR; las 35 refs restantes son 25 respaldos, ocho alternativas ChatGPT, `eon-respaldo` y `main`. Las 25 refs de respaldo se agrupan en 16 commits distintos. Los 16 heads de respaldo comparados con `main` son divergentes y contienen entre 8 y 168 commits propios; se preservan, sin limpieza automática.
+
+Se completó la comparación pendiente de las ocho ramas ChatGPT sin PR propia frente a las líneas ORIGIN 001 correspondientes (#46, #51, #53, #59, #60 y #61):
+- Las tres ramas 010A.5.2 comparten gran parte del árbol, pero mantienen blobs distintos en scripts, informes, pruebas y workflow; entre la primera y la variante final aparece el informe 010A.5.1, y entre final y v2 cambia el script `cinematica_inicio.gd`.
+- `010A6-integracion-final` conserva seis commits propios frente a #51 y cambios de controles, menú y detector de entrada; no equivale al head reconciliado #60.
+- `010A6-refinamiento-transiciones` apunta al mismo SHA que la base de #53 y dos respaldos; es un alias de ese punto histórico.
+- `010A6.1-audio-reconciliada` es ancestro de #61 sin commits exclusivos; `audio-sobre-PR60` conserva una línea divergente con un commit propio.
+- `010AB-rebuild-art-direction` añade un único informe documental, sin código exclusivo.
+
+**Corrección de inventario:** el corte anterior de PR #63 listaba 73 archivos y estaba desactualizado tras añadir enlaces de retorno a 20 documentos de `docs/`. El head consultado tenía 93 archivos antes de este informe: 21 documentos bajo `docs/` raíz (COLMENA y 20 documentos existentes), 71 informes y la ficha I-029. Todos estaban bajo `docs/`; cero archivos fuera; 10.747 adiciones y cero eliminaciones. La rama estaba 345 commits por delante y cero por detrás de `main`; no había checks, reviews ni hilos inline publicados. Tras incorporar este informe, el total sube a 72 informes y 94 archivos; consultar los metadatos vivos de PR para el conteo exacto de adiciones.
+
+Se revisaron también los tres repositorios instalados: el repositorio privado Spore mantiene su subárbol de audio fuera de `main` (29.771 archivos verificados en el árbol aislado); C.I.S.P.P.H. permanece como repositorio académico independiente con una sola rama y sin PR; Ecos conserva sus límites de generación y alcance. No se copiaron assets, no se modificaron repositorios de referencia ni código del juego.
+
+**Estado:** el pendiente estructural de las ocho ramas alternativas y la actualización del inventario quedan atendidos a nivel de refs, commits y árboles. Esto no significa que todas las variantes estén validadas funcionalmente ni aprueba integración; siguen pendientes revisión semántica, ejecución de pruebas y aceptación del PO.
