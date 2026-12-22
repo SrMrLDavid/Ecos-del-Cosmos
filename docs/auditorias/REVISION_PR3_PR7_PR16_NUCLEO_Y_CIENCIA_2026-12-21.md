@@ -66,3 +66,7 @@ Se leyó el informe y el alcance de los cambios, pero no se reabrieron las fuent
 5. Revisar la seguridad de los tests que tocan `user://partida.*`; preferir carpetas temporales aisladas.
 
 **Estado:** revisión estática completada en el alcance descrito. No es validación científica independiente, ejecución Godot ni aceptación PO.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.79. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
