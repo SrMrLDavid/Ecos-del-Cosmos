@@ -1814,4 +1814,6 @@ PR #5 conserva `INDICE_MAESTRO.md`, dos estudios (animación/locomoción/partes/
 
 La rama de estudio no está integrada. Los estudios son muestras, no lectura de los 49.994 recursos ni prueba de rendimiento. Los CSV reflejan blobs Git/punteros LFS, no necesariamente hashes/tamaños del binario original. La estructura descrita como prevista en README no debe confundirse con carpetas existentes: main contiene `.gitattributes`, `README.md` y `Spore (Game & Graphics)/`; PR #5 añade estudios/manifiestos en su rama. La rama `carga/referencias-spore-p1-p2` contiene Spore Audio y no debe confundirse con main.
 
+**Conexión documental:** este informe es el número 69. Tras incorporarlo, los 69 informes de auditoría están enlazados directamente desde Colmena y contienen enlace de retorno. §14.111 registra el corte previo de 68 informes.
+
 **Estado:** PR #5 conectada como fuente de estudio pendiente; no fusionar sin revisión/aprobación del PO. No copiar ni redistribuir activos o código expresivo de Spore.
