@@ -55,3 +55,7 @@ No se modificó código de juego en esos cuatro commits y ninguno de los dos doc
 ## 5. Estado
 
 El fallo de inicialización/cierre de audio identificado por Claude A está corregido en la línea de código PR #61 y su CI histórica pasó. El audio no está aprobado artísticamente. Los hallazgos visuales requieren comparación con capturas actuales. La protección de main es una decisión pendiente del PO.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.47. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
