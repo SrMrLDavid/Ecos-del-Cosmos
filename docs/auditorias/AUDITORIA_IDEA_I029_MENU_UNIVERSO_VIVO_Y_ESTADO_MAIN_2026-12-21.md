@@ -73,3 +73,7 @@ La combinación potencial es:
 I-029 ya expresa la dirección creativa que busca el PO: un universo vivo y multiescala, más dinámico que un menú de galaxia, pero sin copiar Spore. El menú 3D de célula y las cuatro láminas de carga son bases parciales; no son la implementación de I-029. La cinemática fija tampoco es el director procedural propuesto.
 
 **Estado:** propuesta conservada y auditada; pendiente de investigación, diseño, prototipo y decisión del PO. No modificar código.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.91. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
