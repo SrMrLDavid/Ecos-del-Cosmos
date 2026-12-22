@@ -95,3 +95,7 @@ El guion v1 y las propuestas de muerte/linaje y microbio/hija son documentos par
 5. No integrar en main sin aprobación del PO.
 
 **Estado:** revisión estática de PR #4/#8/#29/#30 completada en el alcance descrito. PR siguen abiertos/borrador/no fusionados. No es validación física, científica completa ni aceptación del PO.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.78. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
