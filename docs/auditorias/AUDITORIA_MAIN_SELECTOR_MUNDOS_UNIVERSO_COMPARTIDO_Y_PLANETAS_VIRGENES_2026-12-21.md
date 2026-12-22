@@ -119,3 +119,7 @@ Estas PR son documentos de autoridad/diseño; main sigue siendo la evidencia del
 10. Añadir pruebas de concurrencia/reserva, persistencia, repetición de semillas, colisiones de IDs, extinción y cobertura de hábitats antes de declarar la arquitectura lista.
 
 **Estado:** brechas de main confirmadas estáticamente en el SHA indicado. No se modificó código ni se implementó la arquitectura.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.88. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
