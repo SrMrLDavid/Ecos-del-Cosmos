@@ -40,3 +40,7 @@ Consulta directa de GitHub:
 - [PR #62](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/62)
 
 **Veredicto:** linaje de estos seis PR verificado por metadatos y compare de refs. No se alteró ninguna rama ni se integró nada.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.71. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
