@@ -75,3 +75,7 @@ La actividad actual está alineada con esa secuencia: trabajo documental en rama
 - No tratar la finalización de Colmena como permiso para comenzar código; respetar la secuencia PR #32.
 
 **Estado:** auditoría de frescura/autoridad completada en el alcance descrito. Los documentos originales permanecen intactos.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.80. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
