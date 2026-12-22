@@ -64,3 +64,7 @@ Relacionar con:
 - `docs/COLMENA.md` §14.68 y el informe general de diffs #39/#54/#61/#62.
 
 No se modificó código, `main`, configuración del proyecto ni ninguna rama de implementación. No se fusionó ningún PR.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.68. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
