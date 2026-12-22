@@ -63,3 +63,7 @@ La descripción documenta el defecto observado por el PO en teléfono: botones t
 5. La cadena #18→#19→#20→#31 debe entenderse como código apilado. Los PR siguen abiertos/borrador y no se integran automáticamente.
 
 **Estado:** revisión estática de #18/#19 completada en el alcance descrito. Sin ejecución propia, prueba física ni aceptación PO.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.75. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
