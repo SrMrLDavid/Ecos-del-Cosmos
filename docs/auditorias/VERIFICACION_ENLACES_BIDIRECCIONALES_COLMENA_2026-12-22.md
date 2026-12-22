@@ -47,7 +47,7 @@ No renombrar ni mover informes existentes sin actualizar ambos sentidos del enla
 
 ## Addendum — navegación de los documentos principales de main (22-dic-2026)
 
-La tabla §3.1 de Colmena se actualizó con enlaces directos a los 20/20 archivos de `main/docs`, además de los enlaces al README raíz y al PROGRESO raíz. Estos documentos no se modificaron en main, por lo que el enlace es actualmente de Colmena hacia el documento; el backlink desde esos 20 documentos queda pendiente de una actualización documental aprobada en la rama/PR.
+La tabla §3.1 de Colmena se actualizó con enlaces directos a los 20/20 archivos de `main/docs`, además de los enlaces al README raíz y al PROGRESO raíz. Los 20 documentos de main tienen ahora un backlink a Colmena en la rama PR #63; main permanece intacta hasta que el PO revise y apruebe la PR. README raíz y PROGRESO raíz siguen con navegación de Colmena hacia ellos, sin backlink.
 
 La verificación de los 71 informes de auditoría se mantiene: todos enlazan a Colmena y todos están enlazados desde ella. La comprobación estática de rutas locales debe excluir ejemplos de enlaces relativos escritos dentro de bloques de código; no se debe contar un ejemplo como destino roto.
 
