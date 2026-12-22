@@ -87,3 +87,7 @@ La coordinación más reciente en memoria del proyecto establece que ChatGPT com
 ## 8. Estado de main y protección de rama
 
 El historial registra dos pares de escrituras documentales directas a main: 77345ba/1f4bba7 (informe Claude A añadido y revertido) y d64ed28/adb730f (guía PO añadida y retirada). No hubo cambios de código. La autoría GitHub aparece como la cuenta del PO, pero no determina si la acción fue manual o automatizada. Evaluar branch protection en DEC-002; no cambiar ajustes sin aprobación.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.36. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
