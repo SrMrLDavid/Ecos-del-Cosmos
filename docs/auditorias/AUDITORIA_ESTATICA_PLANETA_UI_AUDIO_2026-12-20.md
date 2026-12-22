@@ -169,3 +169,7 @@ Los siete contenedores declaran el mismo proveedor/encoder Vorbis: `Lavf60.16.10
 El código de `menu.gd` confirma el uso de `ambiente_origen.ogg` en bus Musica a -9 dB, `burbuja.ogg` en Efectos a -10 dB y `pulso_eco.ogg` en Efectos a -16 dB. `pulso_eco` se activa automáticamente cada 14–22 segundos. Estos valores son evidencia de configuración, no evaluación de mezcla o percepción.
 
 **Conclusión limitada:** formato, frecuencia, canales, duración y encoder ya están registrados. Sigue pendiente la escucha del PO, revisión de clipping/mezcla/espacialización, procedencia/licencia de cada archivo y decisión de conservar, rehacer o reemplazar. No inferir la calidad artística a partir de los metadatos.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.23, 14.49. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
