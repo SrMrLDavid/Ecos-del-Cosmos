@@ -84,3 +84,7 @@ Los hallazgos estáticos de main son coherentes con las especificaciones:
 8. No fusionar PR #42–#45 automáticamente ni mezclar sus ramas.
 
 **Límite:** revisión documental/estática. No se ejecutaron las pruebas de #45, no se validó el online, no se modificó main y no se aprobó integración.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.35. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
