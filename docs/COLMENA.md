@@ -1759,7 +1759,7 @@ Se refrescó el estado vivo de repositorios, PR y Trello. PR #63 sigue abierta/e
 
 ### 14.109 Comparación exacta de ideas I-001–I-029 y cruce con decisiones (22-dic-2026)
 
-**Corte documental actual:** Colmena 1.771 líneas, 182.851 caracteres, 109 subsecciones (14.1–14.109); 66 informes bajo `docs/auditorias/`. PR #63: HEAD `c9c10add73ac589c646e468d619c2bc503f37f3b`, 239 commits, 68 archivos (+9.844/-0), abierta/en borrador, sin check-runs publicados.
+**Corte documental:** este apartado completa la secuencia hasta 14.109; el directorio contiene 66 informes. Los metadatos vivos de PR #63 (HEAD, commits, archivos y checks) deben consultarse directamente en GitHub y no congelarse en este índice.
 
 Informe: [AUDITORIA_COMPARACION_LINEA_POR_LINEA_IDEAS_I001_I029_2026-12-22.md](auditorias/AUDITORIA_COMPARACION_LINEA_POR_LINEA_IDEAS_I001_I029_2026-12-22.md).
 
