@@ -57,3 +57,7 @@ La distinción 010A/010B es interna al plan de trabajo, no renumeración de entr
 Esta matriz no significa que el prototipo no tenga valor: confirma que existe una base procedural, UI, simulación celular, generadores y pruebas útiles. Sirve para no confundir «existe un script», «hay una prueba», «la rama pasa CI» y «la entrada está aceptada».
 
 La próxima fase de auditoría debe cruzar cada requisito con el PR/commit que lo intenta satisfacer, su CI, artefactos y prueba física. No iniciar cambios de código durante esta auditoría; al terminar, entregar al PO una lista priorizada y la puerta exacta desde la que retomar Godot.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.42. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
