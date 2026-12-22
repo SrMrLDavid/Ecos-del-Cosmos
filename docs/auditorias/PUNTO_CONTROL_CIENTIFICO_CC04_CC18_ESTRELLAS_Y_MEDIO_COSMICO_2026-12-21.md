@@ -113,3 +113,7 @@ FRB son pulsos de radio de milisegundos, muchos extragalácticos, cuyo origen ge
 - Revisar CC-45–CC-55 (arqueas, estromatolitos, fotosíntesis, endosimbiosis, multicelularidad, Ediacara y Cámbrico).
 
 **Estado:** revisión dirigida CC-04–CC-18 completada; no se valida el documento entero ni se cambia su contenido original.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.96. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
