@@ -113,3 +113,7 @@ La aspiración del PO de que el juego final tenga continuidad 3D en todas sus et
 6. Mantener el Laboratorio etiquetado como visor y evitar que una captura del planeta se presente como gameplay en superficie.
 
 **Estado:** inventario y clasificación de etapas/prototipos completados estáticamente en main. No se ejecutaron escenas ni se integró la Entrada 003 de superficie.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.107. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
