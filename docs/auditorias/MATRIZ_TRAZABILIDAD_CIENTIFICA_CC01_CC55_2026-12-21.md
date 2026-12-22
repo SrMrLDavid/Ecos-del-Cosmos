@@ -65,7 +65,7 @@
 | CC-45 | Arqueas y bacterias | R1 | §14.99 | S43 | Dos dominios distintos; «procariota» no es un clado único |
 | CC-46 | Estromatolitos | R2 | §14.99 | S44 | Algunas estructuras arcaicas debatidas; contexto geológico esencial |
 | CC-47 | Cianobacterias y fotosíntesis oxigénica | R1/R2 | §14.99 | S45 | Proxies de O₂ anteriores al GOE; separar evidencia geoquímica de identificación taxonómica |
-| CC-48 | Gran Oxidación | R1/R2 | §14.99 | S46 | No es primera producción de O₂; acumulación global posterior |
+| CC-48 | Gran Oxidación | R1/R2 | §14.99/§14.116 | S46 | Inicio aproximado 2,50–2,43 Ga; O₂ atmosférico ~2,45 Ga; trayectoria, magnitud y final no fijados; no fue la primera producción de O₂ |
 | CC-49 | Endosimbiosis mitocondrial y plastidial | R1 | §14.99 | S47 | Diferenciar primaria/secundaria y pérdida/derivación de mitocondrias |
 | CC-50 | Origen del huésped y orden de eventos | R2 | §14.99 + nota añadida | S48, S49 | Estudios 2026 difieren en contribuciones de socios bacterianos |
 | CC-51 | Colonias y multicelularidad | R1/R2 | §14.99 | S50, S56 | Múltiples orígenes independientes; desafíos de transición y estabilidad; «colonia» ≠ organismo integrado |
@@ -125,7 +125,7 @@ Las claves Sxx se utilizan en la tabla anterior para no repetir URLs extensas. S
 - **S43 — Arqueas/eucariogénesis:** Nature 2026, contribución Asgard. https://www.nature.com/articles/s41586-025-09960-6
 - **S44 — Estromatolitos:** ASM 2026, revisión de fósiles microbianos; Nature 2016, estructuras de 3,7 Ga; NASA NTRS, debate sobre Strelley Pool. https://asm.org/articles/2026/january/how-microbial-fossils-illuminate-life-s-origins ; https://www.nature.com/articles/nature19355 ; https://ntrs.nasa.gov/citations/20030111245
 - **S45 — Fotosíntesis oxigénica:** Patry et al. 2025, La-Ce geochronology; y fósiles de tilacoides. https://www.nature.com/articles/s41586-025-09009-8 ; https://www.nature.com/articles/s41586-023-06896-7
-- **S46 — GOE:** usar revisión geoquímica del Great Oxidation Event y mantener intervalos aproximados; la fuente S45 documenta O₂ localizado antes del GOE.
+- **S46 — GOE:** Crockford et al. 2026, *Revisiting the greatness of Earth’s great oxidation*, *Communications Earth & Environment* 7, 348. https://doi.org/10.1038/s43247-026-03518-8. Revisión abierta publicada 17-abr-2026; ver resumen y límites en §14.116. Complementan: Ostrander et al. 2021, *Earth’s First Redox Revolution*, https://doi.org/10.1146/annurev-earth-072020-055249; Fakhraee & Planavsky 2024, https://doi.org/10.1038/s41467-024-51042-0.
 - **S47 — Endosimbiosis:** *The emerging view on the origin and early evolution of eukaryotic cells*, Nature 2024. https://www.nature.com/articles/s41586-024-07677-6
 - **S48 — Eucariogénesis Asgard:** Tobiasson et al. 2026. https://www.nature.com/articles/s41586-025-09960-6
 - **S49 — Otros socios bacterianos:** Bernabeu et al. 2026. https://www.nature.com/articles/s41586-026-10639-9
@@ -152,7 +152,7 @@ Las claves Sxx se utilizan en la tabla anterior para no repetir URLs extensas. S
 - Recuperar y comprobar la fuente exacta que sustenta cada cifra, ejemplo, rango temporal y afirmación secundaria dentro de cada fila.
 - Añadir una cita primaria o revisión especializada por fila (algunas filas comparten ancla general, pero necesitan fuente más específica).
 - Corregir, tras aceptación del PO, las referencias en `CONTENIDO_CIENTIFICO.md`; mantener su versión original en el historial.
-- Terminar S46 (GOE con revisión especializada). S53 ya tiene revisión especializada identificada, pero falta vincularla a ejemplos concretos de desarrollo y diferenciación que el juego quiera representar.
+- S46 ya cuenta con revisión especializada y referencia verificadas en §14.116; falta revisar fila por fila las afirmaciones numéricas, proxies y ejemplos locales/globales antes de cerrar CC-48. S53 ya tiene revisión especializada identificada, pero falta vincularla a ejemplos concretos de desarrollo y diferenciación que el juego quiera representar.
 - Revisar la precisión de las filas CC-11/14, CC-17, CC-24, CC-29, CC-33, CC-35 y CC-54 con datasets/casos concretos.
 - Mantener separadas «evidencia observacional», «inferencia/modelo», «hipótesis científica» y «concesión de juego» en cada oración, no solo al nivel de la fila.
 - Evaluar M-01–M-04 y las propuestas de juego por separado; una base científica válida no implica que la mecánica sea adecuada ni aprobada.
@@ -162,3 +162,8 @@ Las claves Sxx se utilizan en la tabla anterior para no repetir URLs extensas. S
 ---
 
 **Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.100. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
+
+
+## Addendum — actualización S46/CC-48 (22-dic-2026)
+
+S46 deja de estar pendiente de una referencia especializada: se incorpora Crockford et al. (2026), revisión abierta en *Communications Earth & Environment* 7, 348, DOI 10.1038/s43247-026-03518-8. La actualización está desarrollada en [ACTUALIZACION_S46_GRAN_EVENTO_OXIDACION_2026-12-22.md](ACTUALIZACION_S46_GRAN_EVENTO_OXIDACION_2026-12-22.md) y conectada en Colmena §14.116. Corrección de identificación: **S46 corresponde a CC-48 (GOE), no a CC-46**; CC-46 se mantiene como estromatolitos/S44 y CC-47 como fotosíntesis oxigénica/S45. La fuente nueva no cierra las incertidumbres de magnitud, trayectoria, proxies ni final del GOE.
