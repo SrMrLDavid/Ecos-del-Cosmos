@@ -89,3 +89,7 @@ El laboratorio y vigilante incluidos en PR #4 son herramientas de una rama no fu
 - Mantener la calidad baja como una composición deliberada, no simplemente eliminar contenido esencial.
 
 **Estado:** brechas confirmadas estáticamente en main SHA `adb730f`; no es benchmark ni validación física.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.89. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
