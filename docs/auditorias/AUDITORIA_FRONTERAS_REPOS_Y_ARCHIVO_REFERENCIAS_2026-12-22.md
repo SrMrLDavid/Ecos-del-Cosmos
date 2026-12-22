@@ -14,7 +14,7 @@ El README de `archivo/README.md` establece que lo anterior a ORIGIN se conserva 
 - `archivo/EON/`: piezas descartadas de la segunda generación; el código completo de EON se mantiene en la rama `eon-respaldo` (commit citado en README: `5f9839d`).
 - `archivo/cispph_referencias/`: material del proyecto universitario, separado de Ecos.
 
-La carpeta `archivo/cispph_referencias/` contiene siete scripts GDScript: `ajustes.gd`, `audio_sim.gd`, `filtro_vhs.gd`, `monitor_camaras.gd`, `persona3d.gd`, `vehiculo3d.gd` y un séptimo archivo de referencia enumerado en el árbol. Su ubicación y README los clasifican como material de C.I.S.P.P.H.; no deben tratarse como código activo de Ecos ni integrarse por conveniencia.
+La carpeta `archivo/cispph_referencias/` contiene seis scripts GDScript: `ajustes.gd`, `audio_sim.gd`, `filtro_vhs.gd`, `monitor_camaras.gd`, `persona3d.gd` y `vehiculo3d.gd`. Su ubicación y README los clasifican como material de C.I.S.P.P.H.; no deben tratarse como código activo de Ecos ni integrarse por conveniencia.
 
 ### 1.2 Biblioteca privada de Spore
 
