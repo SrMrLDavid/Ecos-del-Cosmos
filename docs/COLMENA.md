@@ -1734,6 +1734,8 @@ Además, `Partida.cargar()` acepta cualquier ID presente en `Etapas.LISTA`, incl
 
 ### 14.108 Refresco de Colmena, fuentes documentales ausentes de main y discrepancias de vigencia (22-dic-2026)
 
+> **Vigencia:** corte inicial del refresco, antes de la comparación línea por línea §14.109. Sus cifras de PR #63 (235 commits/66 archivos/HEAD `b75f56f...`) y 64 informes describen el momento de esa revisión; el corte más reciente está en §14.109 y el estado vivo de GitHub.
+
 Informe: [AUDITORIA_REFRESCO_COLMENA_Y_RECONCILIACION_FUENTES_2026-12-22.md](auditorias/AUDITORIA_REFRESCO_COLMENA_Y_RECONCILIACION_FUENTES_2026-12-22.md).
 
 Se refrescó el estado vivo de repositorios, PR y Trello. PR #63 sigue abierta/en borrador, base `main`, HEAD `b75f56f3f6b9882c200459adf3df8f6335dff6f6`, 235 commits, 66 archivos (+9.526/-0) y 0 check-runs publicados. La Colmena tiene 1.722 líneas, 172.827 caracteres, 14 secciones principales y 107 subsecciones; el árbol de PR incluye 64 informes, la Colmena y la ficha I-029. El censo general permanece en 97 ramas y 62 PR.
@@ -1756,6 +1758,8 @@ Se refrescó el estado vivo de repositorios, PR y Trello. PR #63 sigue abierta/e
 **Estado:** refresco y reconciliación parcial completados; Colmena 1.0 NO COMPLETA. No se modificó main ni código del juego; no se fusionó ni cerró PR.
 
 ### 14.109 Comparación exacta de ideas I-001–I-029 y cruce con decisiones (22-dic-2026)
+
+**Corte documental actual:** Colmena 1.771 líneas, 182.851 caracteres, 109 subsecciones (14.1–14.109); 66 informes bajo `docs/auditorias/`. PR #63: HEAD `c9c10add73ac589c646e468d619c2bc503f37f3b`, 239 commits, 68 archivos (+9.844/-0), abierta/en borrador, sin check-runs publicados.
 
 Informe: [AUDITORIA_COMPARACION_LINEA_POR_LINEA_IDEAS_I001_I029_2026-12-22.md](auditorias/AUDITORIA_COMPARACION_LINEA_POR_LINEA_IDEAS_I001_I029_2026-12-22.md).
 
