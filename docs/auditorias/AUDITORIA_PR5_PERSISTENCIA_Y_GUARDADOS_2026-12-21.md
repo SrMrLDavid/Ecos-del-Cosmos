@@ -62,3 +62,7 @@ La descripción del PR declara 52 comprobaciones de persistencia y otras suites 
 5. PR #5 sigue abierto/borrador/no fusionado; no hay aceptación final ni validación física.
 
 **Estado:** revisión estática completada para los componentes y pruebas indicados; no es validación física ni aceptación del PO.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.76. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
