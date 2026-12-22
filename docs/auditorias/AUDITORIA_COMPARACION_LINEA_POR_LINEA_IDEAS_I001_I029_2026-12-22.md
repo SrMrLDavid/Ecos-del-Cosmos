@@ -97,3 +97,7 @@ Los documentos se conservan en sus ramas originales. El mapa central debe enlaza
 6. No crear `IDEAS.md` canónico que reemplace las fuentes; si el PO lo desea, construir un índice derivado con enlaces, variantes y procedencia.
 
 **Estado al 22-dic-2026:** comparación exacta de filas completada para I-001–I-020 y cobertura I-021–I-029 reconstruida. La reconciliación semántica/decisional de todas las fichas y sus dependencias continúa abierta en AUD-050. No se modificaron las fuentes originales ni main.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.109. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
