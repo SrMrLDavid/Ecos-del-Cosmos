@@ -88,3 +88,13 @@ Totales del árbol acumulado de PR #33: **9 propuestas, 4 informes y DECISIONES_
 ---
 
 **Índice central:** [Documento Colmena](../COLMENA.md) — referencia §14.113. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene el linaje de aportaciones.
+
+
+## 6. Versión exacta de DECISIONES_DEL_PO.md y vigencia del turno de código
+
+Se comparó el archivo en las tres ramas relevantes:
+- PR #30 head `claude/e008-evaluacion-y-guion-v1`: SHA blob `e4cc3b5f4b6564049e128179044cb96e39ff3b96`, 30 líneas; contiene decisiones 15–16 dic.
+- PR #32 head `chatgpt/revision-integral-pre-E010v2-20261217`: SHA blob `df068e0294ca92faaa8c84afa8b4ba9b07eb2fd5`, 45 líneas; añade sección 17-dic y sus instrucciones.
+- PR #33 head `chatgpt/spore-archive-analysis-20261217`: conserva el mismo SHA `df068e0294ca92faaa8c84afa8b4ba9b07eb2fd5`; no modifica DECISIONES_DEL_PO.md.
+
+La instrucción 17-dic de no modificar código hasta un turno expreso debe leerse con la instrucción posterior del PO del 18-dic, que pausó a Claude y asignó a ChatGPT las entregas 010A.1–010A.6, con 010B solo tras aceptación de 010A. La decisión del 17-dic es un registro histórico, no la autoridad aislada para el turno actual. Esta actualización documental no ejecuta código ni reabre el turno de implementación.
