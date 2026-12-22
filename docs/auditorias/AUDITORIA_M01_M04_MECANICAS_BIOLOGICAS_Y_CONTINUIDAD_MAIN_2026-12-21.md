@@ -166,3 +166,7 @@ Además, la actual división en dos nodos no da una base de datos de linajes que
 6. Mantener `CONTENIDO_CIENTIFICO.md`, `DISENO_PROTOCELULA.md` y `ORIGIN_001.md` como fuentes separadas; cualquier corrección de autoridad o aceptación se hará en PR, no silenciosamente.
 
 **Estado:** M-01–M-04 auditadas contra el diseño y `main`; se identifican brechas concretas entre texto y código. No se modifica código ni se aprueba mecánica alguna.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.102. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
