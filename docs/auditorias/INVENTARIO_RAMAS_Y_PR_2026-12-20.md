@@ -741,83 +741,18 @@
 
 ### PR #63 — corte actualizado 22-dic-2026
 
-Estado: abierta/en borrador, base `main`, solo documentación. En este corte el PR contiene 73 archivos modificados; no incluye rutas fuera de `docs/`. El HEAD, número de commits y checks son metadatos vivos y deben consultarse en GitHub. No hay check-runs publicados en el HEAD consultado.
+Estado: abierta/en borrador, base `main`, head `docs/documento-colmena-auditoria-20261220`. El corte vivo consultado antes de incorporar el informe de ramas alternas tenía **93 archivos modificados**; todos están bajo `docs/`. No hay cambios de código, escenas, datos ni recursos.
 
-**Archivos modificados (73):**
-- `docs/COLMENA.md`
-- `docs/auditorias/ACTUALIZACION_CIENTIFICA_CC32_POPIII_Y_CC39_BENNU_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_ALCANCE_GENESIS_E020_E023_Y_SEPARACION_CISPPH_2026-12-22.md`
-- `docs/auditorias/AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md`
-- `docs/auditorias/AUDITORIA_ARRANQUE_CARGA_CONTROLES_Y_GUARDADO_EN_PAUSA_MAIN_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_BLOQUE_005A_005F_Y_AUTORIZACION_PR15_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_COMPARACION_LINEA_POR_LINEA_IDEAS_I001_I029_2026-12-22.md`
-- `docs/auditorias/AUDITORIA_COMPARACION_SEMANTICA_ZIP_009_010_OCTUBRE_E023_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_CONSEJOS_CARGA_VERACIDAD_Y_IMPLEMENTACION_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_DECISIONES_PO_Y_PR32_2026-12-20.md`
-- `docs/auditorias/AUDITORIA_DIFFS_PR39_54_61_62_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_DISENO_CIENCIA_PORTABILIDAD_2026-12-20.md`
-- `docs/auditorias/AUDITORIA_DOCUMENTOS_BASE_PR1_FRESCURA_Y_AUTORIDAD_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_ESTATICA_ESCENAS_SISTEMAS_PRUEBAS_2026-12-20.md`
-- `docs/auditorias/AUDITORIA_ESTATICA_MODULOS_CELULA_2026-12-20.md`
-- `docs/auditorias/AUDITORIA_ESTATICA_PLANETA_UI_AUDIO_2026-12-20.md`
-- `docs/auditorias/AUDITORIA_ETAPAS_JUGABLES_PROTOTIPOS_Y_CONTINUAR_MAIN_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_FRONTERAS_REPOS_Y_ARCHIVO_REFERENCIAS_2026-12-22.md`
-- `docs/auditorias/AUDITORIA_GENESIS_E023_MODULOS_Y_DATOS_2026-12-20.md`
-- `docs/auditorias/AUDITORIA_HISTORICA_ZIP023_OCTUBRE_Y_SEPARACION_CISPPH_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_IDEA_I029_MENU_UNIVERSO_VIVO_Y_ESTADO_MAIN_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_INVENTARIO_DOCUMENTAL_MAIN_Y_SHA256_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_LINAJE_DOCUMENTAL_PR29_PR30_PR32_PR33_2026-12-22.md`
-- `docs/auditorias/AUDITORIA_LINAJE_Y_DELTAS_PR55_60_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_M01_M04_MECANICAS_BIOLOGICAS_Y_CONTINUIDAD_MAIN_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_MAIN_CALIDAD_RENDIMIENTO_Y_COMPATIBILITY_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_MAIN_GUARDADO_CONTINUAR_Y_PERSISTENCIA_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_MAIN_SELECTOR_MUNDOS_UNIVERSO_COMPARTIDO_Y_PLANETAS_VIRGENES_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_MANIFIESTOS_P1_P2_Y_LFS_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_PR18_PR19_NAVEGACION_ADAPTACION_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_PR31_Y_PROPUESTAS_42_45_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_PR54_REVISION_INDEPENDIENTE_Y_AUDIO_2026-12-20.md`
-- `docs/auditorias/AUDITORIA_PR5_PERSISTENCIA_Y_GUARDADOS_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_PROCEDENCIA_LIBRO_IDEAS_I001_I029_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_PRUEBA_CELULA_GUARDADOS_Y_CIERRE_PREMATURO_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_RAMA_AUDIO_SPORE_INVENTARIO_Y_LIMITES_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_RAMA_MEMORIA_COORDINACION_2026-12-20.md`
-- `docs/auditorias/AUDITORIA_RECONCILIACION_MARKDOWN_ZIP_009_010_2026-12-20.md`
-- `docs/auditorias/AUDITORIA_RECONCILIACION_MEMORIA_Y_AUTORIDAD_PO_2026-12-20.md`
-- `docs/auditorias/AUDITORIA_REFERENCIAS_AUDIOVISUALES_SPORE_MENU_GALERIA_EDITORES_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_REFRESCO_COLMENA_Y_RECONCILIACION_FUENTES_2026-12-22.md`
-- `docs/auditorias/AUDITORIA_REPOSITORIO_SPORE_PR5_ESTUDIOS_Y_LFS_2026-12-22.md`
-- `docs/auditorias/AUDITORIA_SEGURIDAD_Y_PORTABILIDAD_DE_PRUEBAS_MAIN_2026-12-21.md`
-- `docs/auditorias/AUDITORIA_VISUAL_CAPTURAS_HISTORICAS_2026-12-20.md`
-- `docs/auditorias/ESTADO_CONEXION_COLMENA_Y_PLAN_CIERRE_2026-12-21.md`
-- `docs/auditorias/ESTADO_PUERTA_ACEPTACION_010A_2026-12-20.md`
-- `docs/auditorias/INVENTARIO_ARCHIVOS_MAIN_2026-12-20.md`
-- `docs/auditorias/INVENTARIO_RAMAS_Y_PR_2026-12-20.md`
-- `docs/auditorias/MATRIZ_CUMPLIMIENTO_ORIGIN001_MAIN_2026-12-20.md`
-- `docs/auditorias/MATRIZ_PREPARACION_ACEPTACION_010A_2026-12-21.md`
-- `docs/auditorias/MATRIZ_RECONCILIACION_IDEAS_I001_I029_2026-12-21.md`
-- `docs/auditorias/MATRIZ_TRAZABILIDAD_CIENTIFICA_CC01_CC55_2026-12-21.md`
-- `docs/auditorias/PUNTO_CONTROL_CIENTIFICO_CC01_CC03_CC19_CC30_CC31_CC36_CC48_2026-12-21.md`
-- `docs/auditorias/PUNTO_CONTROL_CIENTIFICO_CC04_CC18_ESTRELLAS_Y_MEDIO_COSMICO_2026-12-21.md`
-- `docs/auditorias/PUNTO_CONTROL_CIENTIFICO_CC20_CC29_CC33_CC35_2026-12-21.md`
-- `docs/auditorias/PUNTO_CONTROL_CIENTIFICO_CC45_CC55_CELULAS_COMPLEJAS_Y_ANIMALES_2026-12-21.md`
-- `docs/auditorias/RECONCILIACION_ARCHIVO_POR_ARCHIVO_PR56_PR57_CARGA_2026-12-21.md`
-- `docs/auditorias/RECONCILIACION_CAUSA_CIERRE_AUDIO_PR54_PR61_2026-12-21.md`
-- `docs/auditorias/RECONCILIACION_DOCUMENTAL_PR17_PR32_2026-12-21.md`
-- `docs/auditorias/RECONCILIACION_LINAJE_PR31_39_54_60_61_62_2026-12-21.md`
-- `docs/auditorias/RECONCILIACION_PR21_PR28_CIENCIA_VISION_Y_HERRAMIENTAS_2026-12-21.md`
-- `docs/auditorias/RECONCILIACION_PR33_PR38_SPORE_E010V2_Y_PLAN_010A_010B_2026-12-21.md`
-- `docs/auditorias/RECONCILIACION_PR40_PR45_NARRATIVA_UNIVERSO_Y_EVOLUCION_2026-12-21.md`
-- `docs/auditorias/RECONCILIACION_PR42_45_2026-12-20.md`
-- `docs/auditorias/RECONCILIACION_PR46_PR54_010A_RAMA_ANTERIOR_Y_CI_2026-12-21.md`
-- `docs/auditorias/RECONCILIACION_PR4_PR8_PR29_PR30_PLATAFORMA_Y_DECISIONES_2026-12-21.md`
-- `docs/auditorias/REVISION_AMPLIADA_PAQUETE_Y_CAPTURAS_PR62_2026-12-21.md`
-- `docs/auditorias/REVISION_AMPLIADA_UI_ARTESANAL_PR39_2026-12-21.md`
-- `docs/auditorias/REVISION_PR20_AUDIO_Y_PR31_MICROBIOS_2026-12-21.md`
-- `docs/auditorias/REVISION_PR3_PR7_PR16_NUCLEO_Y_CIENCIA_2026-12-21.md`
-- `docs/auditorias/VERIFICACION_CI_Y_LINAJE_PR55_63_2026-12-20.md`
-- `docs/auditorias/VERIFICACION_ENLACES_BIDIRECCIONALES_COLMENA_2026-12-22.md`
-- `docs/ideas/I-029_VENTANA_VIVA_UNIVERSO_MENU_CARGA.md`
+Desglose de las 93 rutas:
+- 21 documentos bajo `docs/` raíz, contando `docs/COLMENA.md` y 20 documentos existentes que recibieron backlink.
+- 71 informes bajo `docs/auditorias/`.
+- 1 ficha bajo `docs/ideas/` (I-029).
 
+El head consultado fue `7c18d0ee7c15c7a2468a6187d509291ad782a5cd`; `main` fue `adb730f0e43a707a2f03fbbbdd351fd02f2f6241`. La comparación registra **345 commits por delante y cero por detrás**. Es una cifra de historial, no de archivos del diff. El diff vivo registraba 10.747 adiciones y cero eliminaciones. El combined status no devolvió checks y las listas de reviews/hilos inline estaban vacías.
+
+El informe [AUDITORIA_RAMAS_ALTERNATIVAS_Y_RESPALDOS_2026-12-22.md](AUDITORIA_RAMAS_ALTERNATIVAS_Y_RESPALDOS_2026-12-22.md) completa la comparación pendiente de las ocho ramas ChatGPT sin PR propia y clasifica las 25 refs de respaldo. Tras agregar ese informe, los totales esperados pasan a 72 informes y 94 archivos; confirmar las adiciones y el head con los metadatos vivos de GitHub.
+
+**Límite:** la PR sigue siendo borrador y requiere revisión del PO. No se integra ni se fusiona como parte de esta auditoría.
 
 ## Addendum — censo de ramas y correspondencia con PR (21-dic-2026)
 
@@ -832,7 +767,7 @@ Se consultaron directamente `GET /branches?per_page=100` y el inventario de los 
 
 No se identificó en este corte una rama head de PR sin coincidencia en el inventario de 97 ramas. No se borró, movió, renombró ni fusionó ninguna de las 35 ramas. Algunas ramas backup comparten SHA exactamente (por ejemplo, múltiples snapshots previas al 15-dic convergen a `cce7b07...`; otras parejas comparten los SHA de 010A.6.1). Esto es un indicio de snapshots repetidos, pero no autoriza a eliminar las refs.
 
-El censo es estructural. Todavía falta inspeccionar el diff/árbol de cada rama alternativa sin PR y demostrar si tiene contenido único frente al PR correspondiente. En particular, las 8 ramas `chatgpt/*` deben compararse con las PR #55–#62 antes de concluir que son redundantes. `eon-respaldo` ya está clasificada a nivel de inventario: sus 59 rutas que parecían exclusivas son copias reubicadas e idénticas, no código de juego perdido.
+El censo inicial era estructural. La comparación posterior de las ocho ramas `chatgpt/*` sin PR propia quedó documentada en [AUDITORIA_RAMAS_ALTERNATIVAS_Y_RESPALDOS_2026-12-22.md](AUDITORIA_RAMAS_ALTERNATIVAS_Y_RESPALDOS_2026-12-22.md): tres variantes de microcinemáticas son cercanas pero no idénticas; una integración alternativa conserva cambios de controles/entrada; una rama de refinamiento comparte SHA exacto con la base de #53; una línea de audio es ancestro sin commits exclusivos y otra es divergente; la reconstrucción artística aporta un informe. Las 25 refs backup se agrupan en 16 commits head distintos y se compararon contra `main`. No se borró ninguna referencia. `eon-respaldo` ya está clasificada a nivel de inventario: sus 59 rutas que parecían exclusivas son copias reubicadas e idénticas, no código de juego perdido.
 
 **Regla:** no limpiar refs por nombre o por SHA compartido hasta comparar árbol, commits y relaciones con PR. La política del PO exige preservar respaldos y revisar antes de borrar.
 
