@@ -151,3 +151,7 @@ Ninguna de estas dos escenas es `run/main_scene`: el proyecto abre `principal.ts
 - EON: dos muestras concretas 2D/3D inspeccionadas, no todo el archivo histórico.
 - C.I.S.P.P.H.: escena autónoma aislada; no integrada en la escena principal.
 - Pruebas del creador de 023: confirmación general registrada en el maestro raíz v1.6; no se reprodujeron.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.85. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
