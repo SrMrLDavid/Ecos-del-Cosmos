@@ -338,3 +338,7 @@ El addendum previo indicaba que los cuatro ZIP históricos no se habían extraí
 Los 35 Markdown extraídos pasaron comprobaciones de tamaño/CRC32. Quince fuentes son compartidas e idénticas; cuatro textos están conservados íntegramente como anexos en el registro maestro 001–023, y los otros 16 son documentos operativos/históricos resumidos parcialmente en ese registro. Ver [AUDITORIA_RECONCILIACION_MARKDOWN_ZIP_009_010_2026-12-20.md](AUDITORIA_RECONCILIACION_MARKDOWN_ZIP_009_010_2026-12-20.md).
 
 **No equivale a extraer y validar íntegramente todos los ZIP:** no se ejecutó el proyecto 009/010, no se hizo una revisión semántica completa de todos sus archivos de código ni se extrajo el prototipo de octubre. Los cuatro contenedores siguen preservados sin cambios. El ZIP 023 continúa verificado como copia de sus 55 archivos archivados por CRC32.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.21. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
