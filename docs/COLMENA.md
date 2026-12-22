@@ -1772,3 +1772,14 @@ La comparación de filas Markdown confirma que I-001–I-020 son idénticas, car
 - I-021–I-024 son direcciones/visión/directriz del PO con sus estados declarados; I-025–I-028 son propuestas derivadas del estudio clean-room, no decisiones aprobadas; I-029 sigue pendiente de diseño/implementación.
 
 **Estado:** comparación exacta de las filas y cobertura completada; AUD-050 continúa abierta para reconciliación semántica, relaciones, decisiones, dependencias y un posible índice derivado. No se modificaron las fuentes originales, PR históricas ni main.
+
+
+### 14.110 Verificación de enlaces bidireccionales entre Colmena e informes (22-dic-2026)
+
+Informe: [VERIFICACION_ENLACES_BIDIRECCIONALES_COLMENA_2026-12-22.md](auditorias/VERIFICACION_ENLACES_BIDIRECCIONALES_COLMENA_2026-12-22.md).
+
+Se comprobó que los 66 informes de auditoría existentes antes de este barrido aparecen enlazados directamente desde Colmena y contienen el enlace de retorno exacto `[Documento Colmena](../COLMENA.md)`. El presente informe es el número 67 y también incorpora el retorno. El mapa central contiene enlaces directos a los documentos históricos recuperados de PR #1, #14 y #33. La comprobación de destinos locales encontró 74 enlaces Markdown y cero rutas locales ausentes.
+
+**Límites:** la verificación es estática; no certifica disponibilidad de URLs externas, anclajes, exactitud semántica, aprobación del PO ni cobertura de adjuntos/ZIP/binarios. Un enlace válido no equivale a contenido validado.
+
+**Estado:** conexión bidireccional de los 67 informes completada. La auditoría semántica integral y el cierre Colmena 1.0 siguen pendientes.
