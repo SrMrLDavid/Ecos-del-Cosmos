@@ -55,3 +55,7 @@ Conectar con:
 - Tarjetas de aceptación 010A, cinemática, microbios y evolución.
 
 No se modificó código, ramas de implementación ni `main`; no se fusionó PR.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.69. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
