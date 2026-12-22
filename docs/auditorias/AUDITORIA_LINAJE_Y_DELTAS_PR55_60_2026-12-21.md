@@ -74,3 +74,7 @@ Relacionar con:
 - AUD-001, AUD-020, AUD-025, AUD-055, AUD-057 y tarjetas de carga/apertura/aceptación.
 
 No se modificaron ramas de implementación, `main` ni código del juego. No se fusionó ninguna PR.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.72. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
