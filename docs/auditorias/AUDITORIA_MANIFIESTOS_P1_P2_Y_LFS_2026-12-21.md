@@ -95,3 +95,7 @@ El índice maestro también conserva los conteos de origen P1/P2: P1 15.413 arch
 4. no mover los CSV al repositorio público del juego ni publicar recursos Spore.
 
 **Estado:** inventario remoto 49.994 rutas validado contra Git tree; integridad individual de todos los binarios LFS no validada.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.93. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
