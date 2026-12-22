@@ -70,3 +70,12 @@ Se revisaron otra vez los **20/20 documentos** existentes en `main/docs`: todos 
 El chequeo de Colmena excluyendo fragmentos de código y ejemplos literales encontró **102 apariciones de enlaces Markdown locales**, que resuelven a **95 destinos locales únicos**, con **cero destinos ausentes** en el árbol de la rama. Se encontraron tres destinos repetidos intencionalmente en más de una sección, no enlaces rotos.
 
 **Límites:** esta prueba verifica rutas estáticas, no la disponibilidad de URLs externas, los anclajes internos, la exactitud semántica ni la validación del contenido. La rama continúa en PR #63 abierta/en borrador; `main` no se modificó.
+## Addendum final — 73 informes y matriz científica enlazada (22-dic-2026)
+
+Después de agregar el informe S46/CC-48, el árbol contiene **73 informes** de auditoría. El chequeo final confirma **73/73** nombres enlazados desde Colmena y **73/73** con enlace de retorno exacto a `../COLMENA.md`. Los 20/20 documentos existentes de `main/docs` conservan su backlink en la rama de PR #63.
+
+Colmena §14.116 enlaza el informe S46; la matriz y el informe temático CC-45–CC-55 también fueron actualizados y conservan sus enlaces de retorno. La matriz contiene CC-01–CC-55 una vez cada una, y sus 56 claves de fuente S01–S56 están definidas y utilizadas; no hay filas CC ausentes ni claves de fuente huérfanas.
+
+El control final de Colmena, excluyendo ejemplos literales de Markdown dentro de código, encontró **103 apariciones de enlaces locales**, **96 destinos únicos** y **cero destinos ausentes** en el árbol consultado.
+
+**Límite:** los destinos existentes y los enlaces de retorno no demuestran exactitud científica, disponibilidad de fuentes externas ni aceptación del PO.
