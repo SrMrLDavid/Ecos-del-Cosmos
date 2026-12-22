@@ -83,3 +83,7 @@ Correcciones de interpretación:
 - El PR #1 histórico no se integra ni se borra; su documentación sigue siendo fuente histórica. Ninguna decisión de esta auditoría cambia la configuración o visibilidad del repositorio.
 
 No se modificó la rama histórica, main ni código de juego.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.43. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
