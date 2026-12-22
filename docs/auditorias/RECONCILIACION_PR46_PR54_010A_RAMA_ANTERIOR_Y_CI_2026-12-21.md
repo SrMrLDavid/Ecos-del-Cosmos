@@ -112,3 +112,7 @@ CI [#50480866412](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/504
 6. No iniciar 010B ni declarar 010A aceptada sin ZIP de SHA exacto, guía de pruebas y aceptación explícita del PO según `PROCESO_ACEPTACION_Y_PAQUETE_010A.md`.
 
 **Estado:** reconciliación estática de PR #46–#54 completada. No se modifica código, no se fusiona nada y no se declara aceptada 010A.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.86. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
