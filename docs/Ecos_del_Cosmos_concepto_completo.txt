@@ -682,3 +682,7 @@ Estado al cerrar: la base 2D sigue siendo el proyecto principal funcional; las e
 Fin del documento maestro consolidado. Añadir cada nueva sesión como una nueva sección cronológica fechada, sin borrar las entradas anteriores. Cambiar el estado de funciones solo cuando haya evidencia de una prueba real.
 
 Índice central (Documento Colmena): COLMENA.md — mapa de autoridad, estado, versiones y relaciones documentales.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.
