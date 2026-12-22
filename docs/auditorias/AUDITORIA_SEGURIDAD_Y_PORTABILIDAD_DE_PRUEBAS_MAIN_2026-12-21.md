@@ -74,3 +74,7 @@ La lectura de los scripts muestra qué sí prueban y qué no:
 6. Documentar para cada ejecución: SHA, versión Godot, plataforma, renderer, comando, salida, pruebas omitidas, logs y ubicación de artefactos.
 
 **Estado:** revisión estática de los 11 scripts de pruebas de main completada. Un test puede borrar partidas reales; tres scripts de captura dependen de una ruta Linux fija. Ninguna suite se ejecutó durante esta auditoría.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.104. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
