@@ -94,3 +94,15 @@ La rama `carga/referencias-spore-p1-p2` contiene además el árbol Spore Audio; 
 ---
 
 **Índice central:** [Documento Colmena](../COLMENA.md) — referencia §14.112. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene el análisis del repositorio privado de referencias.
+
+
+## 7. Comparación de las seis ramas contra main
+
+Comparación GitHub del árbol actual de cada rama contra main:
+- `Spore-(Game-&-Graphics)`: detrás de main por cinco commits; cero commits exclusivos y cero archivos reportados en la comparación. Es una referencia histórica sin contenido único visible en el diff; no borrar automáticamente.
+- `setup/git-lfs-extraidos-p1-p2`: detrás de main por tres commits; cero archivos exclusivos en la comparación.
+- `setup/git-lfs-referencias-spore`: divergida (un commit adelante y cinco detrás), con cero archivos reportados en el diff. La diferencia parece de historia/merge, no de contenido de archivos en el resultado comparado; conservar hasta reconciliar commits.
+- `carga/referencias-spore-p1-p2`: divergida (un commit adelante y uno detrás). La comparación API devuelve 300 archivos, límite de resultados de comparación; no usar ese número como total real. La rama contiene el subárbol Spore Audio (29.771 archivos según inventario previo), que no aparece en main. No declarar audio integrado en main.
+- `study/01-inventario-y-analisis-inicial`: 16 commits adelante, cero detrás, 14 archivos exclusivos; corresponde a PR #5 abierta/en borrador.
+
+El resultado refuerza que PR #4 integró Game & Graphics, pero no demuestra que Spore Audio se haya integrado. No eliminar ramas de setup/carga por nombre, por estar detrás o por compartir SHA; preservar hasta completar la reconciliación de historia, árbol y LFS.
