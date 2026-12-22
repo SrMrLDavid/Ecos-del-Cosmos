@@ -741,11 +741,12 @@
 
 ### PR #63 — corte actualizado 22-dic-2026
 
-Estado: abierta/en borrador, base `main`, solo documentación. En este corte el PR contiene 71 archivos modificados; no incluye rutas fuera de `docs/`. El HEAD, número de commits y checks son metadatos vivos y deben consultarse en GitHub. No hay check-runs publicados en el HEAD consultado.
+Estado: abierta/en borrador, base `main`, solo documentación. En este corte el PR contiene 73 archivos modificados; no incluye rutas fuera de `docs/`. El HEAD, número de commits y checks son metadatos vivos y deben consultarse en GitHub. No hay check-runs publicados en el HEAD consultado.
 
-**Archivos modificados (71):**
+**Archivos modificados (73):**
 - `docs/COLMENA.md`
 - `docs/auditorias/ACTUALIZACION_CIENTIFICA_CC32_POPIII_Y_CC39_BENNU_2026-12-21.md`
+- `docs/auditorias/AUDITORIA_ALCANCE_GENESIS_E020_E023_Y_SEPARACION_CISPPH_2026-12-22.md`
 - `docs/auditorias/AUDITORIA_ARCHIVOS_HISTORICOS_Y_REPOS_2026-12-20.md`
 - `docs/auditorias/AUDITORIA_ARRANQUE_CARGA_CONTROLES_Y_GUARDADO_EN_PAUSA_MAIN_2026-12-21.md`
 - `docs/auditorias/AUDITORIA_BLOQUE_005A_005F_Y_AUTORIZACION_PR15_2026-12-21.md`
@@ -765,6 +766,7 @@ Estado: abierta/en borrador, base `main`, solo documentación. En este corte el 
 - `docs/auditorias/AUDITORIA_HISTORICA_ZIP023_OCTUBRE_Y_SEPARACION_CISPPH_2026-12-21.md`
 - `docs/auditorias/AUDITORIA_IDEA_I029_MENU_UNIVERSO_VIVO_Y_ESTADO_MAIN_2026-12-21.md`
 - `docs/auditorias/AUDITORIA_INVENTARIO_DOCUMENTAL_MAIN_Y_SHA256_2026-12-21.md`
+- `docs/auditorias/AUDITORIA_LINAJE_DOCUMENTAL_PR29_PR30_PR32_PR33_2026-12-22.md`
 - `docs/auditorias/AUDITORIA_LINAJE_Y_DELTAS_PR55_60_2026-12-21.md`
 - `docs/auditorias/AUDITORIA_M01_M04_MECANICAS_BIOLOGICAS_Y_CONTINUIDAD_MAIN_2026-12-21.md`
 - `docs/auditorias/AUDITORIA_MAIN_CALIDAD_RENDIMIENTO_Y_COMPATIBILITY_2026-12-21.md`
