@@ -50,3 +50,8 @@ No renombrar ni mover informes existentes sin actualizar ambos sentidos del enla
 La tabla §3.1 de Colmena se actualizó con enlaces directos a los 20/20 archivos de `main/docs`, además de los enlaces al README raíz y al PROGRESO raíz. Estos documentos no se modificaron en main, por lo que el enlace es actualmente de Colmena hacia el documento; el backlink desde esos 20 documentos queda pendiente de una actualización documental aprobada en la rama/PR.
 
 La verificación de los 71 informes de auditoría se mantiene: todos enlazan a Colmena y todos están enlazados desde ella. La comprobación estática de rutas locales debe excluir ejemplos de enlaces relativos escritos dentro de bloques de código; no se debe contar un ejemplo como destino roto.
+
+
+## Addendum — verificación local actualizada (22-dic-2026)
+
+Tras enlazar los 20 documentos de main y los dos archivos raíz, el documento central contiene 101 enlaces Markdown locales. Los dos destinos fuera de docs (`../README.md` y `../PROGRESO.md`) fueron comprobados directamente en main y existen. Al resolverlos junto con los árboles docs/main, docs/auditorias y docs/ideas, no quedan destinos locales ausentes. Los 71 informes mantienen enlaces de ida y vuelta. Los 20 documentos de main tienen enlace desde Colmena, pero no se modificaron para añadirles backlink; esa parte sigue pendiente de aprobación.
