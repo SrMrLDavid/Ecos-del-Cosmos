@@ -1800,4 +1800,6 @@ Se contrastaron los árboles raíz y README de los tres repositorios:
 
 La privacidad del repositorio Spore no concede derechos de reutilización. Mantener los originales intactos y diseñar implementaciones propias. La auditoría de 50.565 entradas Spore sigue siendo estructural/muestral, no inspección funcional individual de todos los binarios.
 
+**Conexión documental:** este informe es el número 68; enlaza de vuelta a Colmena. Tras incorporarlo, los 68 informes de auditoría aparecen enlazados desde Colmena y cada uno contiene su enlace de retorno. El chequeo local actualizado se registra en el barrido de enlaces §14.110 y en el inventario vivo de la rama.
+
 **Estado:** fronteras y rutas de referencia documentadas; revisión funcional completa de Spore y C.I.S.P.P.H. fuera de alcance. No se modificó ninguno de esos repositorios ni main.
