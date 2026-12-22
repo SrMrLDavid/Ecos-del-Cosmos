@@ -1826,4 +1826,6 @@ Informe: [AUDITORIA_LINAJE_DOCUMENTAL_PR29_PR30_PR32_PR33_2026-12-22.md](auditor
 
 La rama head de PR #33 acumula archivos heredados de la cadena #29 → #30 → #32 → #33. El árbol final tiene nueve propuestas, cuatro informes y DECISIONES_DEL_PO.md; no todos esos archivos fueron creados por PR #33. Diff exclusivo: #29 añade un informe; #30 añade DECISIONES_DEL_PO, tres propuestas y un informe; #32 actualiza DECISIONES_DEL_PO y añade cuatro propuestas y un informe; #33 añade dos propuestas, un informe y modifica COORDINACION/IDEAS/RECURSOS_EXTERNOS/TAREAS. PR #14 también hereda el árbol de PR #1 y su diff exclusivo son tres archivos.
 
+**DECISIONES_DEL_PO.md:** PR #30 head conserva SHA blob `e4cc3b5...` (15–16 dic); PR #32 lo actualiza a `df068e0...` con la sección 17-dic; PR #33 hereda exactamente ese SHA y no lo modifica. La restricción de turno de código del 17-dic queda superada por la instrucción posterior del PO del 18-dic, que pausó a Claude y asignó a ChatGPT 010A.1–010A.6, dejando 010B condicionado a la aceptación de 010A (ver §14.15). La nota del 17-dic se conserva como historial, no como autoridad aislada actual.
+
 **Regla:** distinguir árbol acumulado, base de PR y diff exclusivo. No atribuir a una PR los documentos heredados de su base, no confundir propuesta con decisión aprobada y no fusionar ninguna PR sin autorización del PO.
