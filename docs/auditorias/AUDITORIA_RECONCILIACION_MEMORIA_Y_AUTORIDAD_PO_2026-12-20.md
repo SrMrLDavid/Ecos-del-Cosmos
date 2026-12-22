@@ -141,3 +141,7 @@ El tablero completo mantiene 56 tarjetas abiertas y 10 archivadas; ocho listas c
 - No se modificó `main`, código, configuración de repositorio ni ramas históricas; no se fusionó ni cerró ningún PR.
 
 **Conclusión:** PR #1 debe conservarse como memoria histórica y fuente de procedencia. Las instrucciones posteriores del PO corrigen el reparto de trabajo, el uso de Trello y los detalles del editor, mientras que el plan ORIGIN oficial mantiene su numeración. Las decisiones aprobadas, propuestas, sistemas implementados y pruebas reales siguen siendo estados distintos.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.52. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
