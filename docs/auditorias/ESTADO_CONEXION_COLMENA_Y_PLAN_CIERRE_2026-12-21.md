@@ -104,3 +104,7 @@ Solo se podrá decir que la semilla documental está conectada y lista para reto
 - el PO pueda abrir la Colmena y llegar desde ella a la fuente concreta sin depender de la memoria del asistente.
 
 **Estado al 21-dic-2026: NO COMPLETO.** Esta actualización mejora la trazabilidad y deja el trabajo pendiente explícito; no certifica el cierre de A-001–A-009 ni autoriza volver a modificar el juego.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.66. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
