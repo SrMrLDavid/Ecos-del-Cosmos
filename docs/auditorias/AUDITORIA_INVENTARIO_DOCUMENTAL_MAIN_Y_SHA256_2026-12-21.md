@@ -87,3 +87,7 @@ Los archivos comprimidos 009 y 010 tienen además sus Markdown internos verifica
 - No se modificó `main`, ni los documentos originales, ni los ZIP; no se borró ni movió ninguna ruta.
 
 **Conclusión:** el registro 1.6 es el sucesor ampliado del 1.5; dos pares de archivos son copias exactas por SHA Git; las ocho fuentes seleccionadas pasan SHA-256 frente al manifiesto. El inventario evita duplicar o borrar la historia y deja explícito qué lectura documental se completó y cuál sigue pendiente.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.57. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
