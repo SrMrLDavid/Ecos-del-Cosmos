@@ -85,3 +85,7 @@ Los siete OGG de Ecos del Cosmos requieren escucha independiente del PO. La audi
 6. Escuchar y aprobar los OGG propios de Ecos en un flujo aparte; no usar audio Spore como sustituto ni como sample.
 
 **Estado:** recuento y estructura de Spore Audio confirmados; análisis auditivo y de reproducción no realizado. Ningún recurso fue copiado ni modificado.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.94. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
