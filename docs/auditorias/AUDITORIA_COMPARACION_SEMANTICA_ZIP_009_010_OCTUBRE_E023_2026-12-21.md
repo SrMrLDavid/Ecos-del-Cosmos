@@ -165,3 +165,7 @@ La tabla de seis archivos de §3 muestra la relación ZIP 009/ZIP 010/E023; no d
 009 y 010 comparten entre sí el mismo CRC para `panel_planeta.gd` y `principal.gd`, aunque ambos difieren de E023. Entre 009 y 010 cambian `project.godot` y `prueba_mineria_3d.gd`. Octubre es un prototipo más temprano y sus cinco divergencias respecto de E023 incluyen `fondo_espacial.gd` y `superficie_planeta.gd`, que sí coinciden entre 009/010/E023.
 
 Esta aclaración resuelve la aparente contradicción de la tabla anterior: las afirmaciones «fondo/superficie idénticos a E023» aplican solo a ZIP 009/010, no al prototipo de Octubre. La comparación sigue siendo por CRC32/rutas; no se ejecutaron proyectos.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.55. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
