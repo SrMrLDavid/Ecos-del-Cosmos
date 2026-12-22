@@ -158,3 +158,7 @@ Las claves Sxx se utilizan en la tabla anterior para no repetir URLs extensas. S
 - Evaluar M-01–M-04 y las propuestas de juego por separado; una base científica válida no implica que la mecánica sea adecuada ni aprobada.
 
 **Estado:** matriz de cobertura de 55 filas creada. La primera pasada temática CC-01–CC-55 existe, pero la trazabilidad fila-por-fila todavía no está completamente cerrada. No se modifica `CONTENIDO_CIENTIFICO.md` ni se declara aprobado el contenido.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.100. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
