@@ -58,3 +58,7 @@ Esto refuerza la plausibilidad de que ingredientes para química prebiótica se 
 - Mantener los resultados como evidencia científica y no como prueba de vida extraterrestre.
 
 **Estado:** actualización científica verificada en fuentes publicadas hasta 21-dic-2026; pendiente integrar en el documento científico mediante PR aprobado.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.97. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
