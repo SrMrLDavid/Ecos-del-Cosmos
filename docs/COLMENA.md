@@ -61,6 +61,9 @@ Estos conteos describen árboles de Git consultados, no validan el contenido int
 | Fuente | Contenido | Autoridad/estado |
 |---|---|---|
 | `docs/IDEAS.md` en `docs/memoria-y-coordinacion` | I-001–I-020 | Histórico recuperado; no está en main |
+| PR #1 / `docs/memoria-y-coordinacion` — fuentes documentales complementarias | `CONTENIDO_CIENTIFICO.md`, `CONTEXTO_MAESTRO.md`, `COORDINACION.md`, `DECISIONES.md`, `DISENO_EDITOR_CRIATURA.md`, `ESTADO.md`, `HISTORIA.md`, `00_INICIO.md`, `GUIA_CHATGPT.md`, `INVENTARIO_ARCHIVOS_ANTIGUOS.md`, `RECURSOS_EXTERNOS.md`, `TAREAS.md` (además de archivos comunes con main) | Fuentes históricas/decisionales no integradas; consultar auditoría §14.108 y conservar su procedencia |
+| PR #14 / `chatgpt/005f-procedural-trazabilidad` | `docs/propuestas/005F-sistema-procedural-y-presupuesto-de-rendimiento.md` y `docs/reportes/2026-12-14_bitacora-trazabilidad-investigacion-005A-005F.md` | Propuesta e informe históricos; no sustituyen decisiones posteriores |
+| PR #33 / `chatgpt/spore-archive-analysis-20261217` | `docs/DECISIONES_DEL_PO.md`, 9 archivos `docs/propuestas/` y 4 `docs/reportes/` | Fuente de decisiones 15–17 dic y propuestas/informes; distinguir aprobación de propuesta pendiente |
 | PR #14 | I-001–I-024, trazabilidad y decisiones | Abierto/borrador; no integrado |
 | PR #33 | I-001–I-020 + I-025–I-028, análisis Spore y protocolo clean-room | Abierto/borrador; omite I-021–I-024 por divergencia de base |
 | PR #32 | Decisiones del PO 15–17 dic, R0–R6, E008, microbio, dirección sonora/artística | Abierto/documental; decisiones deben cruzarse con estado actual |
@@ -186,7 +189,7 @@ Cada tarjeta debe contener:
 
 Trello muestra trabajo y estado; GitHub conserva el contenido y la trazabilidad completa. Mover a **Terminado** solo cuando se cumplan los criterios y pruebas y exista la aprobación requerida. No usar etiquetas genéricas de plantilla como única fuente de estado.
 
-**Estado al 20-dic-2026:** tablero con 8 listas de flujo y 51 tarjetas abiertas: Bandeja 1; Por investigar 40; Por decidir 7; En progreso 2; En revisión 1; Planificado 0; Terminado 0; Archivado 0. Las 51 tarjetas abiertas tienen al menos una etiqueta por tipo. La tarea OPS-001 sigue en progreso; falta completar prioridad/dependencias/fuentes en varias descripciones y revisar duplicados/históricos. No archivar ni borrar tarjetas durante la auditoría.
+**Fotografía histórica al 20-dic-2026:** 51 tarjetas abiertas: Bandeja 1; Por investigar 40; Por decidir 7; En progreso 2; En revisión 1; Planificado 0; Terminado 0; Archivado 0. Este corte quedó supersedido por la consulta viva §14.53 (21-dic) y el refresco §14.108: 66 tarjetas totales, 56 activas y 10 archivadas. OPS-001 sigue en progreso; no archivar ni borrar tarjetas durante la auditoría.
 
 ## 10. Registro de contradicciones y riesgos detectados
 
@@ -205,7 +208,7 @@ Trello muestra trabajo y estado; GitHub conserva el contenido y la trazabilidad 
 
 1. **A-001 — Inventario de documentos:** leer íntegramente los documentos clave de main y las ramas históricas relevantes; registrar SHA, fecha, autoridad y relaciones.
 2. **A-002 — Reconciliación documental:** comparar `PLAN_MAESTRO`, `HOJA_DE_RUTA`, `ORIGIN_001`, ambos progresos, ideas y decisiones.
-3. **A-003 — Grafo de PR:** revisar los 61 PR y las 96 ramas; detectar cadenas, experimentos, respaldos, duplicados y material recuperable.
+3. **A-003 — Grafo de PR:** inventario estructural de 62 PR y 97 ramas; revisar semánticamente cadenas, experimentos, respaldos, duplicados y material recuperable. El censo no equivale a revisar cada diff, comentario, review, CI y artefacto.
 4. **A-004 — Código y datos:** inventariar árbol `juego/`, módulos, escenas, catálogos, pruebas y recursos; enlazar sistemas a documentos y entradas.
 5. **A-005 — Spore P1/P2:** estudiar por categorías y lotes; revisar los estudios ya existentes y ampliar cobertura sin extraer ni distribuir assets protegidos.
 6. **A-006 — Trello:** sustituir tarjetas de plantilla por tareas reales trazables; añadir dependencias, etiquetas y enlaces; conservar ejemplos históricos en Archivado.
@@ -564,7 +567,7 @@ La memoria histórica contiene dos formulaciones que deben reconciliarse sin per
 - D-23 menciona una renumeración antigua de Entrada 012→013 y 013→014.
 - `ORIGIN_001.md` actual en main enumera Entrada 011 como Célula y etapa, 012 como Integración y pruebas, y 013 como Validación y cierre.
 - `PLAN_010A_010B.md` y `COORDINACION_CHATGPT_010A_010B.md` aclaran que 010A/010B son subentregas internas y no renumeran entradas oficiales.
-- **Regla provisional vigente:** respetar el registro ORIGIN_001 de main y no asignar el editor a un número nuevo hasta reconciliar la decisión D-23, la especificación de diseño y el contrato vigente de ORIGIN. No inferir que D-23 autoriza renumerar el plan actual.
+- **Corrección de autoridad:** D-23 sí registra una decisión explícita del PO del 13-dic: concepto del editor y opción A aprobados, con Entrada 012 Editor y renumeración de Integración/Validación a 013/014. La rama `docs/memoria-y-coordinacion` refleja 14 entradas; `main` conserva 13 y no sincronizó ese cambio. La decisión del PO del 16-dic refina el editor como libertad guiada por historia/herencia. Por tanto, el conflicto no es una decisión conceptual sin resolver, sino una divergencia documental entre la fuente de decisión/PR histórica y main. Conservar ambas versiones y no fusionar PR #1 ni modificar main sin autorización expresa.
 
 #### C-017: grado de aprobación de decisiones técnicas antiguas
 
@@ -1067,6 +1070,8 @@ Se observó además que `project.godot` de ZIP 010 conserva el nombre de present
 
 ### 14.56 Fotografía viva de PR y checks — 21-dic-2026
 
+> **Vigencia:** fotografía histórica. Los datos de PR #63 (117 commits/21 archivos/HEAD `46abdfd...`) quedaron supersedidos por el corte actualizado de §14.108: 235 commits/66 archivos/HEAD `b75f56f...`.
+
 La consulta de GitHub tras las últimas actualizaciones confirma:
 - PR #63: abierto/borrador, base `main`, rama documental de Colmena, HEAD `46abdfd5d9aeb39d4e6c06a85b387cfe147320ac`, 117 commits, 21 archivos, +4.215/-0, 0 checks.
 - PR #38: abierto/borrador, HEAD `9a66e03064a8b6546e2aa6dfae9e83b67fe4f800`, 44 commits, 15 archivos, 0 checks. Incluye el corrigendum de los inventarios Spore.
@@ -1566,7 +1571,7 @@ Hallazgos clave: Planck 2018 bajo ΛCDM da aproximadamente 4,93% bariones, 26,5%
 
 La auditoría de main §14.88 confirma que el selector sigue exigiendo N₂/O₂, por lo que hay contradicción directa con la ciencia prebiótica y decisiones PO.
 
-**Estado:** validación dirigida parcial; CC-04–CC-18, CC-20–CC-29, CC-32–CC-35 y CC-45–CC-55 siguen pendientes de fuentes por fila.
+**Estado al crear este punto de control:** validación dirigida parcial. Actualizaciones posteriores: §§14.96–14.101 documentan los bloques temáticos restantes y la matriz CC-01–CC-55. No equivale a validación científica final; siguen pendientes fuentes/cifras por subclaim, S46 (GOE), precisión por fila y aprobación del PO.
 
 
 
@@ -1576,7 +1581,7 @@ Informe: [PUNTO_CONTROL_CIENTIFICO_CC04_CC18_ESTRELLAS_Y_MEDIO_COSMICO_2026-12-2
 
 Revisión dirigida con NASA, CSA, Chandra, National Academies, IAU OAE y Nature. Confirma en lo esencial protoestrellas/discos, enanas marrones (~13–80 MJ como banda convencional), límite Chandrasekhar (~1,4 M☉), púlsares como haces rotatorios, magnetar como estrella de neutrones de campo extremo, red cósmica, ISM/IGM, cuásares/blázares y FRB magnetar en al menos un evento. TŻO sigue hipotético y HV2112 es ambiguo. GRB largos/cortos son tendencias, no regla: existen GRB largos asociados a fusiones y uno corto asociado a colapso estelar.
 
-**Estado:** CC-04–CC-18 revisados de forma dirigida; CC-32 actualizado por §14.97. Falta añadir referencias por fila y revisar CC-20–CC-29, CC-33–CC-35 y CC-45–CC-55.
+**Estado al crear este punto de control:** CC-04–CC-18 revisados de forma dirigida. Los bloques CC-20–CC-29 y CC-33–CC-35 se documentan después en §14.98; CC-45–CC-55 en §14.99; la matriz global en §14.100 y sus refuerzos en §14.101. Persisten límites de fuentes/cifras por fila y aprobación del PO.
 
 
 
@@ -1598,7 +1603,7 @@ Informe: [PUNTO_CONTROL_CIENTIFICO_CC20_CC29_CC33_CC35_2026-12-21.md](auditorias
 
 Revisión dirigida de rayos cósmicos (partículas cargadas), neutrinos (interacción débil), ondas gravitacionales (no sonido), antimateria/asimetría, planetas errantes, lunas, sublunas hipotéticas, Centauros/TNO, polvo/micrometeoritos, nucleosíntesis s/r, discos protoplanetarios y agua terrestre. Matices: no mapear cada GRB por duración, no atribuir todos los elementos pesados a supernovas, no atribuir toda el agua terrestre a una sola fuente, y sublunas no confirmadas. CC-32 ya se actualizó en §14.97.
 
-**Estado:** revisión dirigida completada para estos bloques; falta revisar CC-45–CC-55 y agregar fuentes por fila.
+**Estado al crear este punto de control:** revisión dirigida completada para estos bloques. CC-45–CC-55 se revisa posteriormente en §14.99 y se organiza en §14.100. Persisten límites de fuentes especializadas y validación final por fila.
 
 
 
@@ -1719,3 +1724,28 @@ Existe `juego.tscn` + `mundo_jugable.gd`, un prototipo 3D de superficie proceden
 Además, `Partida.cargar()` acepta cualquier ID presente en `Etapas.LISTA`, incluso si está planeado, pero `menu._continuar()` carga siempre `origen.tscn` en vez de resolver la escena desde el ID guardado. Hoy solo existe una etapa jugable; cuando haya más, la reanudación debe volverse dinámica y cada etapa implementar snapshot/restore.
 
 **Estado:** clasificación estática añadida; no se ejecutaron escenas ni se integró el prototipo de superficie.
+
+
+
+### 14.108 Refresco de Colmena, fuentes documentales ausentes de main y discrepancias de vigencia (22-dic-2026)
+
+Informe: [AUDITORIA_REFRESCO_COLMENA_Y_RECONCILIACION_FUENTES_2026-12-22.md](auditorias/AUDITORIA_REFRESCO_COLMENA_Y_RECONCILIACION_FUENTES_2026-12-22.md).
+
+Se refrescó el estado vivo de repositorios, PR y Trello. PR #63 sigue abierta/en borrador, base `main`, HEAD `b75f56f3f6b9882c200459adf3df8f6335dff6f6`, 235 commits, 66 archivos (+9.526/-0) y 0 check-runs publicados. La Colmena tiene 1.722 líneas, 172.827 caracteres, 14 secciones principales y 107 subsecciones; el árbol de PR incluye 64 informes, la Colmena y la ficha I-029. El censo general permanece en 97 ramas y 62 PR.
+
+**Correcciones de vigencia:**
+- §9 y el párrafo de Trello con 51 tarjetas son un corte histórico; §14.53/este informe reflejan 66 tarjetas (56 activas, 10 archivadas).
+- §11 queda actualizado a 62 PR/97 ramas; AUD-017 sigue abierta para revisión semántica.
+- §14.56 es una fotografía anterior de PR #63 (117 commits/21 archivos); este corte la supersede.
+- La descripción de PR #63 debe incluir I-029 y evitar afirmar que el PR contiene un libro canónico que sustituye las fuentes.
+- Los estados al final de §§14.95/14.96/14.98 se etiquetan como fotografías históricas; §§14.96–14.101 contienen la cobertura posterior CC-01–CC-55 y sus límites.
+
+**Fuentes documentales que faltan del árbol main:** se compararon los árboles docs de main, PR #1, #14 y #33. PR #1 conserva 13 archivos documentales no presentes en main, incluidos `CONTENIDO_CIENTIFICO.md`, `CONTEXTO_MAESTRO.md`, `DECISIONES.md`, `DISENO_EDITOR_CRIATURA.md`, `IDEAS.md`, `HISTORIA.md`, `COORDINACION.md`, `TAREAS.md`, `RECURSOS_EXTERNOS.md`, `ESTADO.md`, `GUIA_CHATGPT.md`, `00_INICIO.md` e `INVENTARIO_ARCHIVOS_ANTIGUOS.md`. PR #14 añade una propuesta 005F y su bitácora; PR #33 conserva `DECISIONES_DEL_PO.md`, nueve propuestas y cuatro informes. Se conectan como fuentes históricas/decisionales, sin copiar automáticamente a main ni elevar propuestas a aprobación.
+
+**Discrepancia ORIGIN 001:** main enumera 13 entradas; PR #1 y su rama heredada por PR #33 documentan 14, con Editor de criatura en Entrada 012 e Integración/Validación en 013/014. D-23 registra aprobación del PO de la opción A el 13-dic; la decisión del 16-dic refina el editor como libertad guiada por historia y herencia. El desfase es documental y debe resolverse mediante actualización autorizada, no ignorando la decisión PO ni fusionando la PR histórica por inferencia.
+
+**Trello:** AUD-001 y DOC-COLMENA-001 aún describen cortes anteriores (§§14.80/14.87); OPS-001 conserva checklist 5/8. La sincronización Trello↔GitHub sigue pendiente; no se modificaron tarjetas.
+
+**010A:** PR #62 permanece abierta/en borrador en SHA `3833f25f2619e2467560fdba80bf8ec293d66744`, con check de paquete fallido por `TorusMesh.radial_segments` y aserción orbital. El paquete exitoso citado en el cuerpo de #62 pertenece a SHA anterior `b42f17f...`, 13 commits antes del HEAD actual; no valida el HEAD actual. 010A no está aceptada y 010B continúa bloqueada.
+
+**Estado:** refresco y reconciliación parcial completados; Colmena 1.0 NO COMPLETA. No se modificó main ni código del juego; no se fusionó ni cerró PR.
