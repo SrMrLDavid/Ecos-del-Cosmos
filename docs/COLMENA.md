@@ -538,7 +538,11 @@ Enlaces:
 
 ### 14.13 C.I.S.P.P.H.: límite de auditoría
 
-El repositorio `CISPPH` se mantiene como proyecto independiente. El árbol principal consultado contiene 137 archivos y 18 carpetas (155 entradas). En esta auditoría solo se clasifica como repositorio separado y se verifica su estructura general; no se realiza una revisión funcional detallada de sus sistemas porque no pertenecen al videojuego. No trasladar sus historias, scripts de parqueaderos, UML, requisitos o documentación al repositorio Ecos del Cosmos. Si se necesita estudiar una técnica metodológica, citarla como referencia externa y documentar una propuesta nueva, sin mezclar proyectos.
+El repositorio [C.I.S.P.P.H.](https://github.com/SrMrLDavid/CISPPH) se mantiene como proyecto académico independiente. Sus [README](https://github.com/SrMrLDavid/CISPPH/blob/main/README.md) e [índice documental](https://github.com/SrMrLDavid/CISPPH/blob/main/docs/README.md) describen el simulador Godot, prototipo Arduino, sistema Python, web y documentos APA 7. El árbol principal consultado contiene 137 archivos y 18 carpetas (155 entradas). En esta auditoría solo se clasifica como repositorio separado y se verifica su estructura general; no se realiza una revisión funcional detallada de sus sistemas porque no pertenecen al videojuego.
+
+El archivo de Ecos conserva un subdirectorio [archivo/cispph_referencias](https://github.com/SrMrLDavid/Ecos-del-Cosmos/tree/main/archivo/cispph_referencias) con seis scripts GDScript de referencia; [archivo/README.md](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/main/archivo/README.md) declara explícitamente que ese material universitario se mantiene aparte de Ecos. No tratarlo como código activo ni integrarlo. No trasladar historias, scripts de parqueaderos, UML, requisitos o documentación de C.I.S.P.P.H. al videojuego.
+
+La biblioteca privada [ArchivosUtilesDeSporeParaEcosDelCosmos](https://github.com/SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos) se mantiene separada. Su [README de procedencia, estructura prevista, Git LFS y límites de derechos](https://github.com/SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos/blob/main/README.md) declara que privacidad no equivale a licencia y que las soluciones para Ecos deben reconstruirse independientemente. Ver §14.111 para el contraste entre estructura prevista y árbol real.
 
 ### 14.14 Nuevas tareas derivadas de la biblioteca de audio
 
@@ -1783,3 +1787,17 @@ Se comprobó que los 66 informes de auditoría existentes antes de este barrido 
 **Límites:** la verificación es estática; no certifica disponibilidad de URLs externas, anclajes, exactitud semántica, aprobación del PO ni cobertura de adjuntos/ZIP/binarios. Un enlace válido no equivale a contenido validado.
 
 **Estado:** conexión bidireccional de los 67 informes completada. La auditoría semántica integral y el cierre Colmena 1.0 siguen pendientes.
+
+
+### 14.111 Auditoría de fronteras entre repositorios y archivos de referencia (22-dic-2026)
+
+Informe: [AUDITORIA_FRONTERAS_REPOS_Y_ARCHIVO_REFERENCIAS_2026-12-22.md](auditorias/AUDITORIA_FRONTERAS_REPOS_Y_ARCHIVO_REFERENCIAS_2026-12-22.md).
+
+Se contrastaron los árboles raíz y README de los tres repositorios:
+- Ecos del Cosmos conserva GENESIS, EON y un directorio explícito de referencias C.I.S.P.P.H. en archivo; el README de archivo separa esos materiales.
+- La biblioteca privada Spore declara carpetas previstas para originales, manifiestos, estudios, reconstrucciones independientes y docs; el árbol raíz real consultado muestra solo .gitattributes, README.md y Spore (Game & Graphics)/. No asumir que las carpetas previstas existen ni que los ZIP originales están almacenados.
+- C.I.S.P.P.H. se identifica como proyecto académico independiente con simulador Godot, prototipo Arduino, sistema Python, web y documentación APA 7. No trasladar sus requisitos, código ni documentos al juego.
+
+La privacidad del repositorio Spore no concede derechos de reutilización. Mantener los originales intactos y diseñar implementaciones propias. La auditoría de 50.565 entradas Spore sigue siendo estructural/muestral, no inspección funcional individual de todos los binarios.
+
+**Estado:** fronteras y rutas de referencia documentadas; revisión funcional completa de Spore y C.I.S.P.P.H. fuera de alcance. No se modificó ninguno de esos repositorios ni main.
