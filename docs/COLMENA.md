@@ -36,24 +36,24 @@ Estos conteos describen árboles de Git consultados, no validan el contenido int
 
 | Documento | Función / autoridad | Estado de lectura |
 |---|---|---|
-| `README.md` | Entrada pública al repositorio | Leído; revisar coherencia con decisiones posteriores |
-| `docs/ORIGIN_001.md` | Contrato y alcance de ORIGIN 001 PROTOTYPE; define objetivo, entradas y criterios de cierre | Leído; autoridad para alcance de la versión |
-| `docs/HOJA_DE_RUTA.md` | Mapa de versiones ORIGIN 001+ y etapas posteriores | Leído; plan de alto nivel |
-| `docs/REGISTRO_DE_VERSIONES.md` | Semántica de generación, versión, entrada, build y criterios de fase | Leído; autoridad para nomenclatura y cierre |
-| `docs/ARQUITECTURA.md` | Organización técnica y reglas de separación simulación/vista/datos | Leído; describe reconstrucción EON/ORIGIN de main |
-| `docs/AUDITORIA.md` | Veredictos de sistemas heredados, pruebas y limitaciones conocidas | Leído; fechado 12-dic-2026 |
-| `docs/DISENO_PROTOCELULA.md` | Experiencia, verbos, necesidades, alimentación, locomoción y diseño de etapa | Leído; requisitos contrastados con main |
-| `docs/PROGRESO.md` | Continuación de la bitácora EON, Entrada 012 (reconstrucción de cimientos) | Leído; completa la secuencia del progreso raíz |
-| `PROGRESO.md` | Bitácora histórica EON, Entradas 001–011 | Leído íntegramente; no es el progreso ORIGIN actual |
-| `docs/PLAN_MAESTRO.md` | Documento histórico/plan previo; comprobar migración de contenido | Leído; rotulado como sustituido por HOJA_DE_RUTA y ORIGIN_001 |
-| `docs/ESTUDIO_REPOSITORIOS.md` | Evaluación de repositorios externos y reutilización | Leído; estudio histórico de 18 repositorios, licencias a revalidar |
-| `docs/INVENTARIO_RECURSOS.md` | Inventario y veredictos de recursos heredados | Leído; inventario histórico, contrastado con árbol y auditorías |
-| `docs/CALIDAD_VISUAL_Y_RENDIMIENTO.md` | Criterios visuales, presupuestos y degradación | Leído; presupuestos provisionales, no benchmark físico |
-| `docs/DISENO_CONTINUIDAD_ESCALAS.md` | Continuidad causal y transición de escalas | Leído; contiene hallazgos 3/5 hábitats y atmósfera primordial |
-| `docs/Registro_de_Desarrollo_001.md` | Registro histórico complementario | Leído; histórico, no autoridad ORIGIN actual |
-| `docs/CREDITOS.md`, `docs/ESTILO_Y_PORTABILIDAD.md`, `docs/NECESIDADES_CELULARES.md` | Procedencia, portabilidad y necesidades de diseño | Leídos; créditos incompletos, portabilidad sin benchmark, necesidades metabólicas parcialmente no implementadas |
-| `docs/DISENO_Movimiento_Origen_y_Escala.md`, `docs/DISENO_Origen_Eco.md`, `docs/DISENO_Origen_Vida.md` | Hipótesis de origen, locomoción y narrativa | Leídos; separar hipótesis científicas de ficción y propuesta narrativa |
-| `docs/Ecos_del_Cosmos_concepto_completo.txt` | Registro histórico consolidado de visión, sistemas, prototipos, Entradas 001–010 y principios | Leído por secciones/índice y contrastado; 683 líneas, aspiraciones y prototipos históricos, no autoridad ORIGIN actual |
+| [README.md](../README.md) | Entrada pública al repositorio | Leído; revisar coherencia con decisiones posteriores |
+| [docs/ORIGIN_001.md](ORIGIN_001.md) | Contrato y alcance de ORIGIN 001 PROTOTYPE; define objetivo, entradas y criterios de cierre | Leído; autoridad para alcance de la versión |
+| [docs/HOJA_DE_RUTA.md](HOJA_DE_RUTA.md) | Mapa de versiones ORIGIN 001+ y etapas posteriores | Leído; plan de alto nivel |
+| [docs/REGISTRO_DE_VERSIONES.md](REGISTRO_DE_VERSIONES.md) | Semántica de generación, versión, entrada, build y criterios de fase | Leído; autoridad para nomenclatura y cierre |
+| [docs/ARQUITECTURA.md](ARQUITECTURA.md) | Organización técnica y reglas de separación simulación/vista/datos | Leído; describe reconstrucción EON/ORIGIN de main |
+| [docs/AUDITORIA.md](AUDITORIA.md) | Veredictos de sistemas heredados, pruebas y limitaciones conocidas | Leído; fechado 12-dic-2026 |
+| [docs/DISENO_PROTOCELULA.md](DISENO_PROTOCELULA.md) | Experiencia, verbos, necesidades, alimentación, locomoción y diseño de etapa | Leído; requisitos contrastados con main |
+| [docs/PROGRESO.md](PROGRESO.md) | Continuación de la bitácora EON, Entrada 012 (reconstrucción de cimientos) | Leído; completa la secuencia del progreso raíz |
+| [PROGRESO.md](../PROGRESO.md) | Bitácora histórica EON, Entradas 001–011 | Leído íntegramente; no es el progreso ORIGIN actual |
+| [docs/PLAN_MAESTRO.md](PLAN_MAESTRO.md) | Documento histórico/plan previo; comprobar migración de contenido | Leído; rotulado como sustituido por HOJA_DE_RUTA y ORIGIN_001 |
+| [docs/ESTUDIO_REPOSITORIOS.md](ESTUDIO_REPOSITORIOS.md) | Evaluación de repositorios externos y reutilización | Leído; estudio histórico de 18 repositorios, licencias a revalidar |
+| [docs/INVENTARIO_RECURSOS.md](INVENTARIO_RECURSOS.md) | Inventario y veredictos de recursos heredados | Leído; inventario histórico, contrastado con árbol y auditorías |
+| [docs/CALIDAD_VISUAL_Y_RENDIMIENTO.md](CALIDAD_VISUAL_Y_RENDIMIENTO.md) | Criterios visuales, presupuestos y degradación | Leído; presupuestos provisionales, no benchmark físico |
+| [docs/DISENO_CONTINUIDAD_ESCALAS.md](DISENO_CONTINUIDAD_ESCALAS.md) | Continuidad causal y transición de escalas | Leído; contiene hallazgos 3/5 hábitats y atmósfera primordial |
+| [docs/Registro_de_Desarrollo_001.md](Registro_de_Desarrollo_001.md) | Registro histórico complementario | Leído; histórico, no autoridad ORIGIN actual |
+| [docs/CREDITOS.md](CREDITOS.md), [docs/ESTILO_Y_PORTABILIDAD.md](ESTILO_Y_PORTABILIDAD.md), [docs/NECESIDADES_CELULARES.md](NECESIDADES_CELULARES.md) | Procedencia, portabilidad y necesidades de diseño | Leídos; créditos incompletos, portabilidad sin benchmark, necesidades metabólicas parcialmente no implementadas |
+| [docs/DISENO_Movimiento_Origen_y_Escala.md](DISENO_Movimiento_Origen_y_Escala.md), [docs/DISENO_Origen_Eco.md](DISENO_Origen_Eco.md), [docs/DISENO_Origen_Vida.md](DISENO_Origen_Vida.md) | Hipótesis de origen, locomoción y narrativa | Leídos; separar hipótesis científicas de ficción y propuesta narrativa |
+| [docs/Ecos_del_Cosmos_concepto_completo.txt](Ecos_del_Cosmos_concepto_completo.txt) | Registro histórico consolidado de visión, sistemas, prototipos, Entradas 001–010 y principios | Leído por secciones/índice y contrastado; 683 líneas, aspiraciones y prototipos históricos, no autoridad ORIGIN actual |
 
 
 ### 3.2 Documentación recuperada en ramas y PR abiertos
