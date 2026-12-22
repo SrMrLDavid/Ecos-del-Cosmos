@@ -116,3 +116,7 @@ Esta revisión fue estática. No se ejecutó ningún test, no se abrió el proye
 Se completó la lectura de `juego/pruebas/captura_pausa.gd`, `escenas_captura_pausa.tscn` y `escenas_prueba_pausa.tscn`. Son arneses headless/visuales que instancian `origen.tscn`, esperan tiempos fijos, alternan pausa y guardan capturas en `/tmp/claude-0/`. No representan una ruta de juego ni un test de aceptación por sí mismos. La ruta temporal es específica del entorno CI.
 
 Con esto se completa la lectura estática de los 42 scripts GDScript y 11 escenas TSCN bajo `juego/`; los archivos `.uid` se inventariaron como identificadores de recursos de Godot y no como lógica ejecutable.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.25. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
