@@ -111,3 +111,7 @@ El selector actual de main SHA `adb730f` exige `nitrogeno_oxigeno` para el mundo
 - Separar ciencia [E], propuesta [P], hipótesis [H], debate [D], inferencia [I], concesión [C] y ficción [F].
 
 **Estado:** punto de control dirigido completado; no valida los 55 claims ni reemplaza R-08/R-14. No se modificó el documento científico original ni el código.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.95. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
