@@ -1788,6 +1788,8 @@ Se comprobó que los 66 informes de auditoría existentes antes de este barrido 
 
 **Estado:** conexión bidireccional de los 67 informes completada. La auditoría semántica integral y el cierre Colmena 1.0 siguen pendientes.
 
+**Addendum 22-dic:** la tabla §3.1 ahora enlaza directamente los 20/20 documentos de `main/docs`, además de README.md y PROGRESO.md raíz. Esos documentos de main todavía no tienen backlink a Colmena; no se modificaron y esa conexión inversa queda pendiente de aprobación documental.
+
 
 ### 14.111 Auditoría de fronteras entre repositorios y archivos de referencia (22-dic-2026)
 
