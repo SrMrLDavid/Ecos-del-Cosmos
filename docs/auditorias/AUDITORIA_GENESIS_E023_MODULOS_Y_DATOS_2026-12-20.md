@@ -73,3 +73,7 @@ El registro maestro raíz v1.6 afirma que «Protocolo de Umbral» traduce ideas 
 ## 5. Estado
 
 La revisión cubre la estructura de los 21 scripts y los 11 JSON del snapshot Entrada 023. No es una revisión línea por línea de cada función ni una ejecución. Los otros ZIP (009, 010 y octubre) solo se inventariaron por su directorio central. El archivo GENESIS queda parcialmente auditado; no se borra ni se modifica.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.46. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
