@@ -116,3 +116,7 @@ Por tanto, `TAREAS.md` es un snapshot histórico útil para reconstruir priorida
 7. Reconciliar `TAREAS.md` solo en una tarea documental explícita, conservando su snapshot histórico.
 
 **Estado:** revisión documental #21–#28 completada en el alcance descrito. No se verificó nuevamente bibliografía, no se ejecutó Godot, no se instalaron herramientas y no se implementó ninguna propuesta.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.82. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
