@@ -43,3 +43,10 @@ Cada nuevo informe debe:
 No renombrar ni mover informes existentes sin actualizar ambos sentidos del enlace.
 
 **Estado al 22-dic-2026:** verificación bidireccional estática completada para los 66 informes existentes y los enlaces históricos descritos. El índice documental sigue abierto: enlaces correctos no equivalen a auditoría semántica terminada ni a Colmena 1.0 aceptada.
+
+
+## Addendum — navegación de los documentos principales de main (22-dic-2026)
+
+La tabla §3.1 de Colmena se actualizó con enlaces directos a los 20/20 archivos de `main/docs`, además de los enlaces al README raíz y al PROGRESO raíz. Estos documentos no se modificaron en main, por lo que el enlace es actualmente de Colmena hacia el documento; el backlink desde esos 20 documentos queda pendiente de una actualización documental aprobada en la rama/PR.
+
+La verificación de los 71 informes de auditoría se mantiene: todos enlazan a Colmena y todos están enlazados desde ella. La comprobación estática de rutas locales debe excluir ejemplos de enlaces relativos escritos dentro de bloques de código; no se debe contar un ejemplo como destino roto.
