@@ -111,3 +111,7 @@ La afirmación «Population III no se ha observado» fue actualizada por §14.97
 
 ## Nota de corrección editorial (21-dic-2026)
 En una versión anterior de este informe se desplazó una fila: el documento científico original asigna **CC-26 a Lunas**, **CC-27 a Posibles sublunas** y **CC-28 a Centauros/TNO**. La versión actual corrige la numeración y separa la luna natural observada de la subluna hipotética. No cambiar el contenido científico original hasta su revisión documental completa.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.98. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
