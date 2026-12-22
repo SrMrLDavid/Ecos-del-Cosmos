@@ -60,3 +60,7 @@ Estas conexiones son referencias de frontera, no invitaciones a fusionar reposit
 - No se modificaron los tres repositorios, sus ramas, archivos ni configuraciones.
 
 **Estado al 22-dic-2026:** fronteras de repositorios verificadas a nivel de árbol raíz/README y rutas críticas. La inspección profunda por familias Spore y la reconciliación histórica de archivos concretos siguen abiertas.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia §14.111 y §14.13. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene el análisis de fronteras y procedencia.
