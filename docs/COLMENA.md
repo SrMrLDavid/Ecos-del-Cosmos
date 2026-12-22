@@ -1865,3 +1865,14 @@ Se completó la comparación pendiente de las ocho ramas ChatGPT sin PR propia f
 Se revisaron también los tres repositorios instalados: el repositorio privado Spore mantiene su subárbol de audio fuera de `main` (29.771 archivos verificados en el árbol aislado); C.I.S.P.P.H. permanece como repositorio académico independiente con una sola rama y sin PR; Ecos conserva sus límites de generación y alcance. No se copiaron assets, no se modificaron repositorios de referencia ni código del juego.
 
 **Estado:** el pendiente estructural de las ocho ramas alternativas y la actualización del inventario quedan atendidos a nivel de refs, commits y árboles. Esto no significa que todas las variantes estén validadas funcionalmente ni aprueba integración; siguen pendientes revisión semántica, ejecución de pruebas y aceptación del PO.
+### 14.116 Actualización de fuente S46 para el Gran Evento de Oxidación (CC-48) (22-dic-2026)
+
+Informe principal: [ACTUALIZACION_S46_GRAN_EVENTO_OXIDACION_2026-12-22.md](auditorias/ACTUALIZACION_S46_GRAN_EVENTO_OXIDACION_2026-12-22.md).
+
+Se recuperó una revisión abierta y reciente: Crockford et al. (2026), *Revisiting the greatness of Earth’s great oxidation*, *Communications Earth & Environment* 7, 348, publicada el 17-abr-2026, DOI 10.1038/s43247-026-03518-8. El artículo resume un inicio de la primera subida atmosférica de O₂ estimado aproximadamente entre 2.501 y 2.426 Ma, con acumulación de oxígeno libre alrededor de 2,45 Ga; la magnitud, trayectoria y final del GOE siguen sin consenso y los registros locales no deben extrapolarse automáticamente a toda la atmósfera.
+
+Se corrigió la asignación de la matriz: **S46 corresponde a CC-48 (GOE), no a CC-46**. CC-46 es estromatolitos/S44; CC-47 es fotosíntesis oxigénica/S45. Se actualizaron la matriz `MATRIZ_TRAZABILIDAD_CIENTIFICA_CC01_CC55_2026-12-21.md` y el informe temático CC-45–CC-55 para que reflejen la cronología y los límites de la revisión de 2026.
+
+Fuentes complementarias: Ostrander et al. (2021), *Earth’s First Redox Revolution*, DOI 10.1146/annurev-earth-072020-055249; Fakhraee & Planavsky (2024), modelo dinámico de oxigenación, DOI 10.1038/s41467-024-51042-0.
+
+**Estado:** S46 deja de estar pendiente de una cita especializada. La verificación de cifras/proxies concretos fila por fila, la revisión bibliográfica completa de CC-01–CC-55 y la aprobación del PO siguen pendientes. No se modifica `CONTENIDO_CIENTIFICO.md`, `main` ni el código del juego.
