@@ -79,3 +79,12 @@ Colmena §14.116 enlaza el informe S46; la matriz y el informe temático CC-45�
 El control final de Colmena, excluyendo ejemplos literales de Markdown dentro de código, encontró **103 apariciones de enlaces locales**, **96 destinos únicos** y **cero destinos ausentes** en el árbol consultado.
 
 **Límite:** los destinos existentes y los enlaces de retorno no demuestran exactitud científica, disponibilidad de fuentes externas ni aceptación del PO.
+## Corte actualizado tras la auditoría de PR #63/Trello (22-dic-2026)
+
+El nuevo informe [AUDITORIA_COMENTARIOS_PR63_Y_SINCRONIZACION_TRELLO_2026-12-22.md](AUDITORIA_COMENTARIOS_PR63_Y_SINCRONIZACION_TRELLO_2026-12-22.md) eleva el inventario a **74 informes**. La verificación viva del árbol confirma **74/74** nombres enlazados desde Colmena y **74/74** con backlink exacto `../COLMENA.md`. Los 20/20 documentos principales bajo `main/docs` conservan backlink en la rama de PR #63.
+
+Colmena §14.117 enlaza el informe y la matriz de navegación. El análisis de enlaces locales, excluyendo ejemplos literales de código, se actualiza a **104 apariciones**, **97 destinos locales únicos** y **cero destinos ausentes**.
+
+Metadatos vivos de PR #63 después de esta incorporación: abierta/en borrador, 96 archivos cambiados, 11.016 adiciones, cero eliminaciones; todos los archivos están en `docs/`. La rama está 356 commits por delante y cero por detrás de `main`; esta cifra describe historial, no archivos modificados.
+
+**Límite:** los enlaces estáticos no validan disponibilidad externa, anclajes, exactitud de los contenidos, pruebas de runtime ni aceptación del PO.
