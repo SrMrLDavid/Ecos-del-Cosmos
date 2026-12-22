@@ -90,3 +90,7 @@ Hasta esa declaración, ChatGPT no modifica código ni recursos del juego. Termi
 5. Respetar la secuencia de E010 v2 y el turno explícito de código de ChatGPT.
 
 **Estado:** reconciliación documental de #17/#32 completada en el alcance descrito. Propuestas y dependencias siguen pendientes de aprobación; no hay implementación autorizada por este informe.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.77. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
