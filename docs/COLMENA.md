@@ -1876,3 +1876,14 @@ Se corrigió la asignación de la matriz: **S46 corresponde a CC-48 (GOE), no a 
 Fuentes complementarias: Ostrander et al. (2021), *Earth’s First Redox Revolution*, DOI 10.1146/annurev-earth-072020-055249; Fakhraee & Planavsky (2024), modelo dinámico de oxigenación, DOI 10.1038/s41467-024-51042-0.
 
 **Estado:** S46 deja de estar pendiente de una cita especializada. La verificación de cifras/proxies concretos fila por fila, la revisión bibliográfica completa de CC-01–CC-55 y la aprobación del PO siguen pendientes. No se modifica `CONTENIDO_CIENTIFICO.md`, `main` ni el código del juego.
+### 14.117 Auditoría de comentarios de PR #63 y sincronización de Trello (22-dic-2026)
+
+Informe: [AUDITORIA_COMENTARIOS_PR63_Y_SINCRONIZACION_TRELLO_2026-12-22.md](auditorias/AUDITORIA_COMENTARIOS_PR63_Y_SINCRONIZACION_TRELLO_2026-12-22.md).
+
+Se revisaron los 43 comentarios generales de PR #63: 43/43 del propietario, rango 21-dic-2026 05:15:43–16:56:31 UTC; seis URLs `github.com`; doce SHA completos, los doce válidos. No se encontraron imágenes ni adjuntos multimedia dentro de comentarios; cero reviews y cero hilos inline. El estado combinado del head consultado no devolvió check-runs.
+
+El tablero Trello «Ecos del Cosmos» tiene 66 tarjetas: 56 abiertas, 10 archivadas, ninguna completada; listas: Bandeja 1, Por investigar 42, Por decidir 8, En progreso 2, En revisión 3 y Archivado 10. Se consultaron adjuntos en 66/66 tarjetas: cero adjuntos de Trello en las 66. Los documentos se referencian en descripciones y enlaces.
+
+Se creó un registro de sincronización para corregir datos antiguos en AUD-001, AUD-002, AUD-017, AUD-030 y DOC-COLMENA-001, preservando los bloques históricos. Ninguna tarjeta fue cerrada, completada, movida ni archivada.
+
+**Límites:** esto no equivale a revisar semánticamente los comentarios/reviews/artefactos de las 62 PR ni los adjuntos de todos los repositorios/ZIP históricos. El resto de la sincronización completa del tablero continúa abierta; A-006 no está cerrada. PR #63 sigue abierta/en borrador; no se modifica `main` ni código.
