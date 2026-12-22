@@ -172,3 +172,14 @@ Estos hallazgos son auditorías estáticas, no correcciones aplicadas. No ejecut
 ---
 
 **Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.108. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
+
+
+## 10. Erratum de procedencia PR #29–#33 (22-dic-2026)
+
+La frase anterior «PR #33 conserva DECISIONES_DEL_PO.md, nueve propuestas y cuatro informes» describía el árbol acumulado de la rama head de PR #33, no el diff exclusivo de esa PR. La cadena correcta es PR #29 → #30 → #32 → #33:
+- #29 añade un informe de auditoría de herencia EON.
+- #30 añade DECISIONES_DEL_PO.md, tres propuestas y un informe.
+- #32 actualiza DECISIONES_DEL_PO.md y añade cuatro propuestas y un informe.
+- #33 añade dos propuestas, un informe y modifica COORDINACION.md, IDEAS.md, RECURSOS_EXTERNOS.md y TAREAS.md.
+
+El árbol de la rama de PR #33 acumula nueve propuestas y cuatro informes, pero el diff exclusivo de #33 son siete archivos. PR #32 cambia ocho archivos; PR #30 cambia siete; PR #29 cambia dos. Del mismo modo, PR #14 tiene un árbol que hereda PR #1, pero su diff exclusivo son tres archivos (IDEAS.md, propuesta 005F y bitácora). Consultar [AUDITORIA_LINAJE_DOCUMENTAL_PR29_PR30_PR32_PR33_2026-12-22.md](AUDITORIA_LINAJE_DOCUMENTAL_PR29_PR30_PR32_PR33_2026-12-22.md) para el inventario exacto. No atribuir a PR #33 archivos que hereda de su base.
