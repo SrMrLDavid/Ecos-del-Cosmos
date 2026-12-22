@@ -38,3 +38,7 @@ Esta auditoría no completa todavía la comparación de contenido de I-001–I-0
 - distinguir ideas decididas por el PO de propuestas del asistente o recomendaciones técnicas.
 
 No se modificaron las fuentes originales, ninguna rama histórica ni `main`. No se cambió el estado de I-029 ni se autorizó implementación.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.60. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
