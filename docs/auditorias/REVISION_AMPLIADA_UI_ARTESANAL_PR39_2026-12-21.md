@@ -46,3 +46,7 @@ Se leyeron `prueba_menu_1280.gd`, `prueba_tema_artesanal.gd` y `010a1-menu.yml`:
 ## 5. Veredicto
 
 PR #39 ofrece una dirección material coherente y ligera para UI, con generación procedural pequeña y pruebas estructurales. Es una capa de identidad visual, no un sistema completo de menú/navegación ni aceptación multiplataforma. Mantenerla abierta hasta revisión PO y pruebas necesarias. No se modificó código ni `main`.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.70. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
