@@ -165,3 +165,7 @@ Las pruebas principales son scripts headless y capturas virtuales. No se encontr
 ## 6. Estado
 
 Este informe es una auditoría estática inicial de los módulos enumerados. No afirma que Godot haya sido ejecutado en esta sesión ni que las conclusiones se hayan reproducido con una compilación. Las observaciones deben cotejarse con las ramas activas 010A/010B y con futuras decisiones del PO.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.22. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
