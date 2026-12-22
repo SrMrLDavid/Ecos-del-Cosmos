@@ -55,3 +55,8 @@ La verificación de los 71 informes de auditoría se mantiene: todos enlazan a C
 ## Addendum — verificación local actualizada (22-dic-2026)
 
 Tras enlazar los 20 documentos de main y los dos archivos raíz, el documento central contiene 101 enlaces Markdown locales. Los dos destinos fuera de docs (`../README.md` y `../PROGRESO.md`) fueron comprobados directamente en main y existen. Al resolverlos junto con los árboles docs/main, docs/auditorias y docs/ideas, no quedan destinos locales ausentes. Los 71 informes mantienen enlaces de ida y vuelta. Los 20 documentos de main tienen enlace desde Colmena, pero no se modificaron para añadirles backlink; esa parte sigue pendiente de aprobación.
+
+
+## Addendum — backlinks de los 20 documentos principales (22-dic-2026)
+
+Se incorporó un enlace de retorno a `docs/COLMENA.md` en los 20 documentos que estaban en `main/docs`, incluido `Ecos_del_Cosmos_concepto_completo.txt`. Esto completa la navegación bidireccional en el árbol de la rama de PR #63: Colmena enlaza hacia cada documento y cada documento enlaza de vuelta. Ninguno de estos cambios se aplicó a `main`; permanecen en revisión dentro de la PR y requieren aprobación del PO. README.md y PROGRESO.md de la raíz conservan solo el enlace desde Colmena.
