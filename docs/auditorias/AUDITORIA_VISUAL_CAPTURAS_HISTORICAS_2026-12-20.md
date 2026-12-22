@@ -63,3 +63,7 @@
 5. I-029 propone una composición futura diferente: un director de cámara multiescala con eventos temporales y microescenas, no una copia de una captura histórica ni de Spore.
 
 **Estado:** 22/22 capturas inspeccionadas visualmente. La validación visual de la build actual y de PR #62 es una tarea separada.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.44. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
