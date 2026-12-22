@@ -14,3 +14,7 @@ Auditoría completa (docs/AUDITORIA.md) y nueva arquitectura (docs/ARQUITECTURA.
 - Pruebas: `prueba_celula` (antes prueba_origen) con escalas, periodicidad, corrientes, guardado y migración; todas las suites en 0 fallos.
 - Verificado solo en escritorio con renderizador por software. **No probado en el Moto g54.**
 - Repos: en esta entrada solo se adoptó la jerarquía de escalas de GODS como diseño. No se copió código de ningún repositorio todavía.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

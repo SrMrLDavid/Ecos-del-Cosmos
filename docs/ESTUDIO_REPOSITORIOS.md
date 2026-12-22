@@ -27,3 +27,7 @@ Restricción clave: tu celular usa Godot Android con el renderizador **Compatibi
 2. Evolución y rivales: **Genesis** + árboles de comportamiento propios (inspirados en LifeSim, sin copiar código).
 3. Terreno editable (voxel): **después**, cuando exista una prueba de que un módulo nativo funciona en tu móvil.
 4. Cada pieza que tomemos se anota en `docs/CREDITOS.md` con su licencia.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

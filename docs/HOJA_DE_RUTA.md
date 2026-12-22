@@ -30,3 +30,7 @@ Recorrido del juego: **origen del universo → galaxias → sistemas → planeta
 | Historia y mundo vivo | El Eco resuelto, cinemáticas finales, música profesional | 006 |
 
 Cada versión nueva conserva el núcleo de ORIGIN 001 (escala, etapas, datos, guardado, audio, cámara de escala, calidad). Lo que se añade son sistemas de juego y contenido, no cimientos.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

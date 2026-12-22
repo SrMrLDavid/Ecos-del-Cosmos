@@ -16,3 +16,7 @@
 **Modelado de la criatura.** El cuerpo se genera por código con un campo de distancia (SDF) y "surface nets": un cuerpo elipsoidal al que se le unen partes de forma suave (flagelo, cilios, espinas, fotorreceptor, mecanorreceptor). Cada parte nueva crece en 4 pasos. La membrana es translúcida con brillo en el borde y el flagelo ondula en el shader. Cada partida tiene una célula de tono y proporciones distintas.
 
 **Evolución (primeras partes).** Se paga con ADN (cada molécula recogida da 1). Flagelo: +35 % de velocidad. Cilios: giro más ágil. Espinas: -30 % de daño. Fotorreceptor: -45 % de daño por luz ultravioleta. Mecanorreceptor: detecta el pulso desde más lejos y muestra una brújula hacia su origen.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

@@ -112,3 +112,7 @@ Estos son pasos sugeridos; no significan que esas funciones ya estén programada
 Durante esta etapa se pasó de una escena espacial con nave, cámara y planetas procedurales a un flujo básico de interacción. Se corrigió la detección del panel por su nombre real y se ajustó la interfaz para centrarla. Después se conectó el botón de exploración con una superficie procedural sencilla, movimiento lateral y una salida que permite regresar al espacio. El desarrollador confirmó que la entrada, el movimiento y el regreso funcionan.
 
 **Resultado:** existe una primera célula funcional de *Ecos del Cosmos*. Es pequeña, incompleta y experimental, pero puede ejecutarse y permite recorrer un bucle de juego verificable. Ese es el punto de partida de las siguientes entradas.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

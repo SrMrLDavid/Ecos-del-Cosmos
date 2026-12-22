@@ -127,3 +127,7 @@ Energía y sus fuentes; estreses separados y su mecánica por hábitat; ciclos (
 | Protocélulas que crecen, se dividen y sufren variación y selección antes de tener ADN complejo | Modelo de laboratorio y teórico, no observado en la naturaleza |
 | El Eco y sus pulsos | Ficción del juego |
 Cuando el juego simplifica o adapta (compresión del mapa, velocidades, costes de energía), la concesión queda declarada en `Escala` y en esta documentación.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

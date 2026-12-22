@@ -49,3 +49,7 @@ Nunca se recorta de forma automática: la silueta, la luz principal, la niebla p
 
 ## 7. Puerta de calidad por entrada
 Cada entrada con dibujo nuevo entrega: captura antes y después en PC, medición (FPS, llamadas de dibujo, memoria) y, en su compilación interna, prueba en el Moto g54. Sin eso no se cierra.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

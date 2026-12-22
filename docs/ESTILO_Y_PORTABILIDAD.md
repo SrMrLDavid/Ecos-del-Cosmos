@@ -13,3 +13,7 @@
 - Un solo código no corre en Godot, Unity y Unreal a la vez. Plan: núcleo de lógica independiente del motor + capa de presentación por motor.
 - Roblox sería un port aparte en Luau, replicando la lógica con vectores de prueba compartidos.
 - Publicarlo tú mismo da presencia oficial, pero no impide que lo copien.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

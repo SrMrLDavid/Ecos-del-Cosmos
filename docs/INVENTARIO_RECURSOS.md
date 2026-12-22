@@ -41,3 +41,7 @@ Ninguno copiado todavía. Se integrarán en ORIGIN 002 (planeta/LOD/galaxia) tra
 ## Lo que no he podido verificar
 - No existe en mis archivos nada de GENESIS posterior a la Entrada 023.
 - Las afirmaciones "funcionaba en GENESIS" vienen del registro y de tu registro de consola de la Entrada 015; yo no he ejecutado ese proyecto aquí.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.
