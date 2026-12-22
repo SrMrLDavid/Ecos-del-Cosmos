@@ -235,3 +235,7 @@ La búsqueda de repositorios instalados devolvió tres repositorios del propieta
 Se leyó el README y se inspeccionó el árbol completo de `CISPPH/main` (155 entradas, no truncado). El repositorio contiene simulador Godot, prototipo Arduino, sistema Python, web y documentación de C.I.S.P.P.H.; no es un repositorio de Ecos del Cosmos. Sus reglas, credenciales de demostración, código de parqueadero y documentación no deben incorporarse al videojuego. Los archivos C.I.S.P.P.H. encontrados dentro de `archivo/GENESIS/proyecto_entrada_023` ya se clasificaron como archivo de ese proyecto y no como módulos de Ecos.
 
 La referencia privada Spore se conserva como repositorio de investigación/archivo, no como fuente para copiar assets o código. El repositorio principal Ecos es el único destino de implementación del juego. Esta separación debe mantenerse en el grafo de fuentes y en Trello.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.61, 14.62, 14.63, 14.64, 14.65. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
