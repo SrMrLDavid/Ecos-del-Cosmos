@@ -111,3 +111,7 @@ El coste indicado (~8–10 µs por paso) es medición de la máquina de pruebas 
 6. No modificar `main`, no fusionar PR y no inferir aceptación de las pruebas reportadas.
 
 **Estado:** revisión estática de PR #20 y #31 completada en el alcance descrito. No es aceptación del audio ni de la etapa celular.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.74. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
