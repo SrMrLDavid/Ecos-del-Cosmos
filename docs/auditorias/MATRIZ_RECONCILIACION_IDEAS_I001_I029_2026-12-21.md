@@ -79,3 +79,7 @@ Preparar, con aprobación del PO, una versión nueva de `docs/IDEAS.md` que:
 Hasta entonces, conservar PR #1/#14/#33 y el documento I-029 como fuentes históricas distintas. No fusionar PR ni reemplazar un archivo por otro sin autorización del PO.
 
 **Estado:** discrepancia de cobertura I-001–I-029 confirmada; consolidación propuesta, no ejecutada.
+
+---
+
+**Índice central:** [Documento Colmena](../COLMENA.md) — referencia 14.92. La Colmena conserva el mapa de autoridad, estado y relaciones; este informe mantiene su contenido especializado.
