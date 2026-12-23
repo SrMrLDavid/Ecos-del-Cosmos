@@ -100,3 +100,15 @@ Se repitió la verificación contra el árbol de la rama después de incorporar 
 El árbol consultado contiene 352 entradas, 317 archivos y no está truncado. `docs/COLMENA.md` tiene 1.904 líneas y 205.107 caracteres, y contiene §14.118.
 
 **Límite:** la verificación cubre la presencia de rutas locales y backlinks; no demuestra exactitud semántica, disponibilidad de URLs externas, funcionamiento de anclajes, calidad de contenido ni aceptación del PO. Los metadatos del PR (archivos/adiciones/commits) son dinámicos y deben consultarse en GitHub.
+## Addendum — grafo ampliado de fuentes históricas y autoridad (23-dic-2026)
+
+Después de §§14.119–14.121 se repitió la validación del árbol completo y las rutas locales:
+- Árbol Git: **355 entradas**, **320 archivos**, `truncated=false`.
+- Informes bajo `docs/auditorias/`: **78**; la Colmena enlaza **78/78** nombres, sin referencias a informes inexistentes.
+- Los tres informes incorporados después del corte anterior (`RECONCILIACION_AUTORIDAD_ORIGIN...`, `ANCLAJE_HISTORICO_ENTRADA_021...` e `INVENTARIO_VARIANTES_DOCUMENTOS...`) tienen backlink `[Documento Colmena](../COLMENA.md)`.
+- Los **20/20** documentos principales de `main/docs` conservan su backlink a Colmena en la rama PR #63.
+- Se verificó que existen las ocho rutas de fuentes archivadas enlazadas desde §14.121: `archivo/README.md`, `archivo/GENESIS/SHA256.txt`, maestro 1.5, maestro 1.6, las dos variantes del concepto, el registro GENESIS y su duplicado de consulta en `docs/`.
+- La Colmena tiene **116** apariciones de enlaces Markdown locales, **108** destinos únicos y **cero destinos ausentes**.
+- `docs/COLMENA.md`: **1.949 líneas**, **211.721 caracteres**, hasta §14.121.
+
+**Límite:** el árbol y las rutas demuestran existencia y navegación interna, no validación de contenido, ejecución histórica, integridad binaria de ZIP ni autorización de reutilización. Los hashes Git blob y los SHA256 del manifiesto son sistemas distintos.
