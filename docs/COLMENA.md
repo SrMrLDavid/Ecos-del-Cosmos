@@ -1963,3 +1963,12 @@ Informe: [AUDITORIA_COMPATIBILITY_GODOT_45_VS_47_Y_VERSION_OBJETIVO_2026-12-23.m
 `CALIDAD_VISUAL_Y_RENDIMIENTO.md` citaba documentación Godot 4.5 y marcaba SSAO como no disponible en Compatibility. La tabla oficial de Godot 4.7 sí marca SSAO como soportado; la clasificación documental está obsoleta. El resto de capacidades comparadas (SSR, SDFGI, niebla volumétrica, DOF, subsurface, decals, FXAA/TAA, compute shaders y proyectores) coincide en lo esencial.
 
 Godot 4.8 se publicó como estable el 10-dic-2026; el archivo oficial mantiene Godot 4.7.2 stable (18-ago-2026). El proyecto sigue fijado en 4.7.2: la auditoría no cambia versión ni código. SSAO debe corregirse como característica disponible en el renderer, pero su coste/calidad en la Radeon HD 4300/4500 y Moto G54 no está medido.
+### 14.124 Revalidación final del grafo de enlaces y backlinks a los documentos principales (23-dic-2026)
+
+Informe actualizado: [VERIFICACION_ENLACES_BIDIRECCIONALES_COLMENA_2026-12-22.md](auditorias/VERIFICACION_ENLACES_BIDIRECCIONALES_COLMENA_2026-12-22.md).
+
+Se revalidó el árbol de PR #63 tras §§14.122–14.123. El árbol contiene 357 entradas/322 archivos y no está truncado. La Colmena enlaza **80/80 informes**; los 80 informes devuelven al índice; no hay enlaces fantasma ni informes huérfanos. Los enlaces locales de Colmena son **118 apariciones, 110 destinos únicos, cero destinos ausentes**.
+
+Los **20/20 documentos principales bajo `main/docs`** contienen el backlink en la rama propuesta `docs/documento-colmena-auditoria-20261220`. En `main` se verificó **0/20** backlinks: esos cambios siguen siendo parte de PR #63, no están integrados ni aprobados. Los ocho enlaces del archivo GENESIS añadidos en §14.121 existen en las rutas exactas. `docs/COLMENA.md` tiene 1.965 líneas y 214.249 caracteres a este corte.
+
+**Interpretación:** el grafo está completo en la rama documental propuesta, no en `main`. La verificación estática de rutas no sustituye lectura semántica, validación de fuentes externas, pruebas de runtime ni aceptación del PO.
