@@ -1947,3 +1947,12 @@ Se confirma una identidad que podía confundirse: `docs/Ecos_del_Cosmos_concepto
 - [Concepto histórico, variante con sufijo 29](../archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt)
 - [Registro de Desarrollo 001 archivado](../archivo/GENESIS/documentos/Ecos_del_Cosmos_Registro_de_Desarrollo_001.md)
 - [Copia de consulta del registro en docs](Registro_de_Desarrollo_001.md)
+### 14.122 Mapa de trazabilidad entre documentos de diseño, requisitos ORIGIN 001 y evidencia (23-dic-2026)
+
+Informe: [MAPA_TRAZABILIDAD_DOCUMENTOS_DISENO_REQUISITOS_ORIGIN001_2026-12-23.md](auditorias/MAPA_TRAZABILIDAD_DOCUMENTOS_DISENO_REQUISITOS_ORIGIN001_2026-12-23.md).
+
+El mapa relaciona 16 documentos de diseño/plan/arquitectura/inventario con las entradas ORIGIN, requisitos, evidencia en `main` y auditorías de brechas. Entre los vínculos centrales: `DISENO_PROTOCELULA` + `NECESIDADES_CELULARES` → datos 002 y sistemas 010/011; `DISENO_CONTINUIDAD_ESCALAS` → cinemática/selector 008–010; `CALIDAD_VISUAL_Y_RENDIMIENTO` → puerta de plataforma 004 y calidad de cada entrada; recursos/repositorios/créditos → autorización, licencia y prueba antes de reutilizar.
+
+Se destacan cuatro límites de autoridad: los rótulos «Entrada 004/007» de documentos antiguos no identifican por sí solos una generación; la lista gráfica de Compatibility en `CALIDAD_VISUAL_Y_RENDIMIENTO.md` se basa en documentación Godot 4.5 y declara pendiente su validación en 4.7.2/teléfono; `ESTILO_Y_PORTABILIDAD.md` mantiene una formulación visual anterior mientras la dirección artesanal de diciembre sigue siendo propuesta; e inventarios de recursos/repositorios no autorizan por sí mismos copiar archivos ni afirman que los sistemas estén implementados.
+
+El grafo no sustituye las fuentes y no convierte requisitos de diseño en funciones completadas. La implementación, las pruebas por SHA, la validación física y la aceptación del PO permanecen como estados separados.
