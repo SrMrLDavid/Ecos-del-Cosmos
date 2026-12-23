@@ -112,3 +112,17 @@ Después de §§14.119–14.121 se repitió la validación del árbol completo y
 - `docs/COLMENA.md`: **1.949 líneas**, **211.721 caracteres**, hasta §14.121.
 
 **Límite:** el árbol y las rutas demuestran existencia y navegación interna, no validación de contenido, ejecución histórica, integridad binaria de ZIP ni autorización de reutilización. Los hashes Git blob y los SHA256 del manifiesto son sistemas distintos.
+## Addendum final — revalidación tras §§14.122–14.123 (23-dic-2026)
+
+Se repitió la revisión contra el HEAD documental `c8703c91328dd497a38455a2eced450d3c545ffd` después de incorporar el mapa de trazabilidad de diseño y la auditoría de Compatibility:
+
+- Árbol del head: **357 entradas**, **322 archivos**, `truncated=false`.
+- `docs/auditorias/`: **80 informes**; Colmena enlaza **80/80**, sin informes huérfanos ni enlaces fantasma.
+- Los **80/80 informes** contienen `[Documento Colmena](../COLMENA.md)`; se verificaron individualmente en ocho lotes de diez.
+- Los **20/20 documentos históricos de `main/docs`** contienen el backlink en la **rama `docs/documento-colmena-auditoria-20261220`**; se verificaron individualmente en dos lotes de diez.
+- En `main` permanecen **0/20 backlinks** en esos mismos documentos. No se han modificado los archivos de `main`; los 20 backlinks son parte de PR #63 y solo se integrarán si el PO aprueba la PR.
+- Los enlaces locales de Colmena: **118 apariciones**, **110 destinos únicos**, **cero destinos ausentes**.
+- Los ocho enlaces del archivo GENESIS añadidos en §14.121 existen en las rutas exactas.
+- `docs/COLMENA.md`: **1.965 líneas**, **214.249 caracteres**, hasta §14.123.
+
+**Interpretación:** la navegación bidireccional está completa dentro del árbol propuesto de PR #63; todavía no está aplicada a `main`. Ningún cambio de `main` se ha realizado ni aprobado.
