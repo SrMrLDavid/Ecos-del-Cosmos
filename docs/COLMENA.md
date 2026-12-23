@@ -1882,7 +1882,7 @@ Informe: [AUDITORIA_COMENTARIOS_PR63_Y_SINCRONIZACION_TRELLO_2026-12-22.md](audi
 
 Se revisaron los 43 comentarios generales de PR #63: 43/43 del propietario, rango 21-dic-2026 05:15:43–16:56:31 UTC; seis URLs `github.com`; doce SHA completos, los doce válidos. No se encontraron imágenes ni adjuntos multimedia dentro de comentarios; cero reviews y cero hilos inline. El estado combinado del head consultado no devolvió check-runs.
 
-El tablero Trello «Ecos del Cosmos» tiene 66 tarjetas: 56 abiertas, 10 archivadas, ninguna completada; listas: Bandeja 1, Por investigar 42, Por decidir 8, En progreso 2, En revisión 3 y Archivado 10. Se consultaron adjuntos en 66/66 tarjetas: cero adjuntos de Trello en las 66. Los documentos se referencian en descripciones y enlaces.
+El tablero Trello «Ecos del Cosmos» tiene 66 tarjetas: 56 abiertas, 10 archivadas, ninguna completada; listas: Bandeja 1, Por investigar 42, Por decidir 8, En progreso 2, En revisión 3 y Archivado 10. Se consultaron adjuntos en 66/66 tarjetas: cero adjuntos de Trello. El historial de actividad global contiene dos comentarios, ambos en DOC-COLMENA-001; las otras 65 tarjetas no tienen comentarios. Los documentos se referencian en descripciones y enlaces.
 
 Se creó un registro de sincronización para corregir datos antiguos en ocho tarjetas: AUD-001, AUD-002, AUD-017, AUD-030, AUD-049, AUD-050, AUD-056 y DOC-COLMENA-001, preservando los bloques históricos y sus estados. Ninguna tarjeta fue cerrada, completada, movida ni archivada.
 
