@@ -47,7 +47,10 @@ El listado `all` devolvió **66 tarjetas** en seis listas:
 | AUD-002 — Reconstruir grafo de 97 ramas y 62 PR | No recogía las ocho ramas alternativas sin PR ni el resultado de la comparación de respaldos | Añadir informe de ramas alternativas, censo 97/62, 25 backups/16 SHA únicos y aclarar límites semánticos |
 | AUD-017 — Completar matriz de PR y ramas | Su último corte era anterior a la comparación de ocho alternativas y a la revisión del hilo de PR #63 | Añadir cobertura estructural y referencias a los nuevos informes, manteniendo pendiente la revisión semántica de las 62 PR |
 | AUD-030 — Validar contenido científico CC-01 en adelante | Mantenía «S46 GOE sigue pendiente» | Corregir a S46 recuperada para CC-48, con proxies/cifras/afirmaciones por fila aún pendientes |
-| DOC-COLMENA-001 — Revisar primera versión de Colmena | El último bloque tenía cifras anteriores a la última edición del informe de verificación | Añadir corte actualizado de PR #63; conservar En revisión y no marcar completada |
+| AUD-049 — Aislar referencias C.I.S.P.P.H. | El estado histórico no reflejaba el corte actual de Colmena/PR #63 | Añadir corrección global de métricas sin alterar la separación C.I.S.P.P.H./Ecos |
+| AUD-050 — Reconciliar el libro de ideas I-001–I-029 | El último corte conservaba cifras antiguas de informes y Colmena | Añadir corrección global, preservando procedencia y variantes |
+| AUD-056 — Reconciliar ZIP GENESIS 009/010/octubre | El último corte conservaba cifras antiguas de Colmena/PR | Añadir corrección global sin cambiar la clasificación histórica GENESIS/EON |
+| DOC-COLMENA-001 — Revisar primera versión de Colmena | El último bloque tenía cifras anteriores a la última edición del informe de verificación | Añadir corte actualizado de PR #63 y 74 informes; conservar En revisión y no marcar completada |
 
 Las tarjetas se mantienen en sus listas actuales. No se cerró ninguna, no se marcaron como completadas ni se borraron notas históricas.
 
@@ -71,3 +74,7 @@ Las tarjetas se mantienen en sus listas actuales. No se cerró ninguna, no se ma
 
 ---
 **Índice central:** [Documento Colmena](../COLMENA.md), §14.117.
+
+### Addendum — ampliación de reconciliación de tarjetas (23-dic-2026)
+
+Se amplió la sincronización de estado a **ocho tarjetas**: AUD-001, AUD-002, AUD-017, AUD-030, AUD-049, AUD-050, AUD-056 y DOC-COLMENA-001. Las tarjetas mantienen sus listas y estados; ninguna fue completada, archivada, cerrada ni movida. Las cifras históricas anteriores permanecen en las descripciones como historial, pero un bloque de corte global las identifica expresamente como supersedidas.
