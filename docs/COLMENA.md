@@ -1884,6 +1884,6 @@ Se revisaron los 43 comentarios generales de PR #63: 43/43 del propietario, rang
 
 El tablero Trello «Ecos del Cosmos» tiene 66 tarjetas: 56 abiertas, 10 archivadas, ninguna completada; listas: Bandeja 1, Por investigar 42, Por decidir 8, En progreso 2, En revisión 3 y Archivado 10. Se consultaron adjuntos en 66/66 tarjetas: cero adjuntos de Trello en las 66. Los documentos se referencian en descripciones y enlaces.
 
-Se creó un registro de sincronización para corregir datos antiguos en AUD-001, AUD-002, AUD-017, AUD-030 y DOC-COLMENA-001, preservando los bloques históricos. Ninguna tarjeta fue cerrada, completada, movida ni archivada.
+Se creó un registro de sincronización para corregir datos antiguos en ocho tarjetas: AUD-001, AUD-002, AUD-017, AUD-030, AUD-049, AUD-050, AUD-056 y DOC-COLMENA-001, preservando los bloques históricos y sus estados. Ninguna tarjeta fue cerrada, completada, movida ni archivada.
 
 **Límites:** esto no equivale a revisar semánticamente los comentarios/reviews/artefactos de las 62 PR ni los adjuntos de todos los repositorios/ZIP históricos. El resto de la sincronización completa del tablero continúa abierta; A-006 no está cerrada. PR #63 sigue abierta/en borrador; no se modifica `main` ni código.
