@@ -1956,3 +1956,10 @@ El mapa relaciona 16 documentos de diseño/plan/arquitectura/inventario con las 
 Se destacan cuatro límites de autoridad: los rótulos «Entrada 004/007» de documentos antiguos no identifican por sí solos una generación; la lista gráfica de Compatibility en `CALIDAD_VISUAL_Y_RENDIMIENTO.md` se basa en documentación Godot 4.5 y declara pendiente su validación en 4.7.2/teléfono; `ESTILO_Y_PORTABILIDAD.md` mantiene una formulación visual anterior mientras la dirección artesanal de diciembre sigue siendo propuesta; e inventarios de recursos/repositorios no autorizan por sí mismos copiar archivos ni afirman que los sistemas estén implementados.
 
 El grafo no sustituye las fuentes y no convierte requisitos de diseño en funciones completadas. La implementación, las pruebas por SHA, la validación física y la aceptación del PO permanecen como estados separados.
+### 14.123 Auditoría de Compatibility en Godot 4.7 frente a la tabla antigua 4.5 (23-dic-2026)
+
+Informe: [AUDITORIA_COMPATIBILITY_GODOT_45_VS_47_Y_VERSION_OBJETIVO_2026-12-23.md](auditorias/AUDITORIA_COMPATIBILITY_GODOT_45_VS_47_Y_VERSION_OBJETIVO_2026-12-23.md).
+
+`CALIDAD_VISUAL_Y_RENDIMIENTO.md` citaba documentación Godot 4.5 y marcaba SSAO como no disponible en Compatibility. La tabla oficial de Godot 4.7 sí marca SSAO como soportado; la clasificación documental está obsoleta. El resto de capacidades comparadas (SSR, SDFGI, niebla volumétrica, DOF, subsurface, decals, FXAA/TAA, compute shaders y proyectores) coincide en lo esencial.
+
+Godot 4.8 se publicó como estable el 10-dic-2026; el archivo oficial mantiene Godot 4.7.2 stable (18-ago-2026). El proyecto sigue fijado en 4.7.2: la auditoría no cambia versión ni código. SSAO debe corregirse como característica disponible en el renderer, pero su coste/calidad en la Radeon HD 4300/4500 y Moto G54 no está medido.
