@@ -88,3 +88,15 @@ Colmena §14.117 enlaza el informe y la matriz de navegación. El análisis de e
 Los metadatos de PR #63 y la distancia de la rama respecto de `main` son valores vivos que cambian con cada commit documental. Para evitar que este informe de navegación se convierta en una fuente de cifras obsoletas, consúltese la PR #63 y su comparación con `main` en el momento de la revisión. La verificación de rutas y la cantidad de informes indicadas arriba corresponden al árbol de este corte.
 
 **Límite:** los enlaces estáticos no validan disponibilidad externa, anclajes, exactitud de los contenidos, pruebas de runtime ni aceptación del PO.
+## Corte final de navegación tras §14.118 — 23-dic-2026
+
+Se repitió la verificación contra el árbol de la rama después de incorporar el informe global de comentarios/reviews/check-runs:
+- **75 informes** en `docs/auditorias/`.
+- **75/75** nombres de informes enlazados desde Colmena y **75/75** con backlink exacto `[Documento Colmena](../COLMENA.md)`.
+- **20/20** documentos históricos bajo `main/docs` con backlink a Colmena en la rama de PR #63. No se han cambiado esos documentos en `main`.
+- **105** apariciones de enlaces Markdown locales en Colmena, **98 destinos únicos** y **cero destinos locales ausentes** en el árbol consultado.
+- Cero enlaces de informes que apunten a un archivo inexistente y cero informes sin enlazar.
+
+El árbol consultado contiene 352 entradas, 317 archivos y no está truncado. `docs/COLMENA.md` tiene 1.904 líneas y 204.987 caracteres, y contiene §14.118.
+
+**Límite:** la verificación cubre la presencia de rutas locales y backlinks; no demuestra exactitud semántica, disponibilidad de URLs externas, funcionamiento de anclajes, calidad de contenido ni aceptación del PO. Los metadatos del PR (archivos/adiciones/commits) son dinámicos y deben consultarse en GitHub.
