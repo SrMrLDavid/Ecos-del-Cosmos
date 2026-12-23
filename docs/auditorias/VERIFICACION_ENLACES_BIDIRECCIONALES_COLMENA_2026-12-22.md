@@ -85,6 +85,6 @@ El nuevo informe [AUDITORIA_COMENTARIOS_PR63_Y_SINCRONIZACION_TRELLO_2026-12-22.
 
 Colmena §14.117 enlaza el informe y la matriz de navegación. El análisis de enlaces locales, excluyendo ejemplos literales de código, se actualiza a **104 apariciones**, **97 destinos locales únicos** y **cero destinos ausentes**.
 
-Metadatos vivos de PR #63 después de esta incorporación: abierta/en borrador, 96 archivos cambiados, 11.016 adiciones, cero eliminaciones; todos los archivos están en `docs/`. La rama está 356 commits por delante y cero por detrás de `main`; esta cifra describe historial, no archivos modificados.
+Los metadatos de PR #63 y la distancia de la rama respecto de `main` son valores vivos que cambian con cada commit documental. Para evitar que este informe de navegación se convierta en una fuente de cifras obsoletas, consúltese la PR #63 y su comparación con `main` en el momento de la revisión. La verificación de rutas y la cantidad de informes indicadas arriba corresponden al árbol de este corte.
 
 **Límite:** los enlaces estáticos no validan disponibilidad externa, anclajes, exactitud de los contenidos, pruebas de runtime ni aceptación del PO.
