@@ -78,3 +78,11 @@ Las tarjetas se mantienen en sus listas actuales. No se cerró ninguna, no se ma
 ### Addendum — ampliación de reconciliación de tarjetas (23-dic-2026)
 
 Se amplió la sincronización de estado a **ocho tarjetas**: AUD-001, AUD-002, AUD-017, AUD-030, AUD-049, AUD-050, AUD-056 y DOC-COLMENA-001. Las tarjetas mantienen sus listas y estados; ninguna fue completada, archivada, cerrada ni movida. Las cifras históricas anteriores permanecen en las descripciones como historial, pero un bloque de corte global las identifica expresamente como supersedidas.
+
+## Addendum — verificación de comentarios de Trello por actividad global (23-dic-2026)
+
+Para resolver una discrepancia entre el resumen de tarjetas y la lista de comentarios, se consultó el historial de actividad del tablero con los tipos `COMMENT` y `COMMENT_FROM_COPIED_CARD`, paginando la consulta completa. El resultado contiene **exactamente dos acciones de comentario**, ambas en `DOC-COLMENA-001`, fechadas el 21-dic-2026 a las 05:16:34Z y 05:20:19Z. Son los dos comentarios que devuelve la lectura completa de esa tarjeta. No hay acciones de comentario registradas en las otras 65 tarjetas. La consulta indicó `hasMore=false`.
+
+Corrección de alcance: no es correcto decir «cero comentarios en todas las tarjetas». El resultado correcto es **2 comentarios en 1 tarjeta; 65 tarjetas sin comentarios**. Los dos comentarios de DOC-COLMENA-001 registran enlaces a auditorías de PR #63, una reconciliación #54/#61 y límites de CI/audio; no son aprobación ni aceptación del PO.
+
+Se mantienen los otros resultados: **66/66 tarjetas sin adjuntos de Trello**, 66 tarjetas totales, 56 abiertas, 10 archivadas y ninguna completada. La lista de actividad no produjo más eventos de comentario.
