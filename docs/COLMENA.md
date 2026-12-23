@@ -1914,6 +1914,17 @@ También se vuelve a confirmar C-05: `README.md` de `main` aún dice que el jueg
 
 Las bitácoras `PROGRESO.md` raíz (EON 001–011) y `docs/PROGRESO.md` (EON 012) forman una sola secuencia histórica EON; no son el progreso vivo de ORIGIN. `ESTADO.md`, `TAREAS.md` e `HISTORIA.md` de la rama histórica son snapshots de diciembre y no deben tratarse como estado actual sin contraste.
 
-El seguimiento posterior del PO menciona Entrada 021; en los registros versionados consultados no se localizó aún su fuente primaria, generación, versión, SHA ni criterio de cierre. Se mantiene como referencia comunicada pendiente de anclaje, sin atribuirla a ORIGIN 001 ni renumerar sus entradas.
+Al preparar este informe no se había localizado la fuente primaria de la referencia a Entrada 021 comunicada posteriormente por el PO. La búsqueda ampliada encontró una **GENESIS Entrada 021 histórica** en el maestro consolidado 1.6 (14-oct-2026), descrita como extracción del subsistema HUD. Ese hallazgo no demuestra que sea la misma Entrada 021 del seguimiento posterior ni la convierte en una entrada ORIGIN. La distinción se desarrolla en §14.120.
 
 **Estado:** la divergencia 13/14 y la contradicción README/visión quedan reconciliadas como hallazgos con autoridad y procedencia identificadas; siguen pendientes la decisión del PO sobre sincronización a la fuente activa, la localización versionada de Entrada 021 y la actualización derivada de snapshots históricos. No se sobrescriben fuentes.
+### 14.120 Anclaje histórico de Entrada 021 GENESIS y distinción frente a ORIGIN (23-dic-2026)
+
+Informe: [ANCLAJE_HISTORICO_ENTRADA_021_GENESIS_Y_DISTINCION_ORIGIN_2026-12-23.md](auditorias/ANCLAJE_HISTORICO_ENTRADA_021_GENESIS_Y_DISTINCION_ORIGIN_2026-12-23.md).
+
+Se localizó la fuente primaria histórica: `archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt`, SHA `2e1795b8e31ede11f1a984f4ac99f7fe4ea4bc2b`, versión consolidada 1.6, corte 14-oct-2026 después de Entrada 023. El índice y el cuerpo identifican GENESIS Entrada 021 como «primera extracción del subsistema HUD» desde Entrada 020, con `interfaz_hud.gd`, wrappers de compatibilidad y pruebas solicitadas. Entrada 022 es una misión opcional; Entrada 023 recupera la asignación de parqueadero.
+
+El maestro indica que Entrada 021 estaba preparada y revisada estáticamente; la confirmación posterior del creador se conserva como comunicación general, no como prueba física detallada ni validación auditiva. El documento de octubre distingue además la misión ficticia de la escena demo independiente C.I.S.P.P.H.
+
+**Distinción obligatoria:** la GENESIS Entrada 021 histórica está anclada; el número 021 que el PO comunica en seguimiento posterior puede pertenecer a otra secuencia y no se ha demostrado que sea el mismo identificador. No sumarlo a ORIGIN 001 ni usarlo para renumerar sus entradas. En tablas futuras se debe mostrar la generación junto al número.
+
+Las versiones 1.5 y 1.6 del maestro se conservan como fuentes separadas; `SHA256.txt` lista los artefactos. No se sobrescriben respaldos ni se modifica código.
