@@ -11,21 +11,21 @@ En `main` hay varias fuentes históricas que comparten nombres o contenido conce
 
 - El registro maestro GENESIS 1.6 se ubica en `archivo/GENESIS/documentos/` y consolida el corte posterior a Entrada 023 (14-oct-2026). Es la fuente histórica localizada para GENESIS Entrada 021 (extracción HUD), Entrada 022 (expedición) y Entrada 023 (asignación de puestos).
 - El registro maestro 1.5 se conserva dentro de `archivo/GENESIS/proyecto_entrada_023/` como copia de proyecto/estado anterior. No debe sustituirse por 1.6 ni borrarse.
-- El archivo `docs/Ecos_del_Cosmos_concepto_completo.txt` tiene el mismo Git blob SHA que `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt`, no que `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt`.
-- `docs/Registro_de_Desarrollo_001.md` es un duplicado exacto de `archivo/GENESIS/documentos/Ecos_del_Cosmos_Registro_de_Desarrollo_001.md` (mismo Git blob SHA).
-- `archivo/GENESIS/SHA256.txt` conserva un manifiesto de cuatro documentos y cuatro ZIP históricos; el manifiesto no sustituye el registro de qué versión representa cada archivo.
+- El archivo [`docs/Ecos_del_Cosmos_concepto_completo.txt`](../Ecos_del_Cosmos_concepto_completo.txt) tiene el mismo Git blob SHA que [`archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt`](../../archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt), no que [`archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt`](../../archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt).
+- [`docs/Registro_de_Desarrollo_001.md`](../Registro_de_Desarrollo_001.md) es un duplicado exacto de [`archivo/GENESIS/documentos/Ecos_del_Cosmos_Registro_de_Desarrollo_001.md`](../../archivo/GENESIS/documentos/Ecos_del_Cosmos_Registro_de_Desarrollo_001.md) (mismo Git blob SHA).
+- [`archivo/GENESIS/SHA256.txt`](../../archivo/GENESIS/SHA256.txt) conserva un manifiesto de cuatro documentos y cuatro ZIP históricos; el manifiesto no sustituye el registro de qué versión representa cada archivo.
 
 ## 2. Inventario documental por identidad
 
 | Fuente | SHA blob de Git | Extensión / corte | Interpretación |
 |---|---|---|---|
-| `archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt` | `2e1795b8e31ede11f1a984f4ac99f7fe4ea4bc2b` | Maestro consolidado v1.6; 3.795 líneas; 14-oct-2026; posterior a Entrada 023 | Registro histórico consolidado más reciente localizado para GENESIS 001–023. Incluye el corte de Entrada 021/022/023 y aclara que notas antiguas «hasta 021/022» son marcas de cortes anteriores. |
-| `archivo/GENESIS/proyecto_entrada_023/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_14-10-2026.txt` | `0b041e7c3ce530cf7156156fdc7be328afeeb320` | Maestro v1.5; 1.545 líneas; 14-oct-2026 | Copia anterior que termina en el registro consolidado de Entrada 023; conservar como snapshot de comparación. |
-| `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt` | `f84617a4e58154bfdf438ff85c0447de5409400d` | Concepto anterior; 904 líneas | Archivo conceptual de GENESIS con el mismo nombre base, pero no idéntico al que aparece bajo `docs/`. |
-| `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt` | `47b011a1125433421a1c202402821e50bcff4705` | Concepto consolidado; 683 líneas; encabezado interno «Versión consolidada: 1.0» | Es la copia exacta de `docs/Ecos_del_Cosmos_concepto_completo.txt`. El sufijo `29` forma parte del nombre histórico; el propio contenido se identifica como versión 1.0. |
-| `docs/Ecos_del_Cosmos_concepto_completo.txt` | `47b011a1125433421a1c202402821e50bcff4705` | Copia de 683 líneas | Duplicado exacto de `concepto_completo29.txt`, no de `concepto_completo.txt` (sin sufijo). No renombrar por inferencia. |
-| `archivo/GENESIS/documentos/Ecos_del_Cosmos_Registro_de_Desarrollo_001.md` | `f07e2a3f13d4679d77b7cf81065535a8acc592e6` | Registro de desarrollo; 115 líneas; 11-oct-2026 | Duplicado exacto de `docs/Registro_de_Desarrollo_001.md`. |
-| `docs/Registro_de_Desarrollo_001.md` | `f07e2a3f13d4679d77b7cf81065535a8acc592e6` | Copia de 115 líneas | El mismo documento de registro archivado; mantener el vínculo a GENESIS y no tratarlo como progreso ORIGIN vivo. |
+| [`archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt`](../../archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt) | `2e1795b8e31ede11f1a984f4ac99f7fe4ea4bc2b` | Maestro consolidado v1.6; 3.795 líneas; 14-oct-2026; posterior a Entrada 023 | Registro histórico consolidado más reciente localizado para GENESIS 001–023. Incluye el corte de Entrada 021/022/023 y aclara que notas antiguas «hasta 021/022» son marcas de cortes anteriores. |
+| [`archivo/GENESIS/proyecto_entrada_023/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_14-10-2026.txt`](../../archivo/GENESIS/proyecto_entrada_023/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_14-10-2026.txt) | `0b041e7c3ce530cf7156156fdc7be328afeeb320` | Maestro v1.5; 1.545 líneas; 14-oct-2026 | Copia anterior que termina en el registro consolidado de Entrada 023; conservar como snapshot de comparación. |
+| [`archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt`](../../archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt) | `f84617a4e58154bfdf438ff85c0447de5409400d` | Concepto anterior; 904 líneas | Archivo conceptual de GENESIS con el mismo nombre base, pero no idéntico al que aparece bajo `docs/`. |
+| [`archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt`](../../archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt) | `47b011a1125433421a1c202402821e50bcff4705` | Concepto consolidado; 683 líneas; encabezado interno «Versión consolidada: 1.0» | Es la copia exacta de [`docs/Ecos_del_Cosmos_concepto_completo.txt`](../Ecos_del_Cosmos_concepto_completo.txt). El sufijo `29` forma parte del nombre histórico; el propio contenido se identifica como versión 1.0. |
+| [`docs/Ecos_del_Cosmos_concepto_completo.txt`](../Ecos_del_Cosmos_concepto_completo.txt) | `47b011a1125433421a1c202402821e50bcff4705` | Copia de 683 líneas | Duplicado exacto de `concepto_completo29.txt`, no de `concepto_completo.txt` (sin sufijo). No renombrar por inferencia. |
+| [`archivo/GENESIS/documentos/Ecos_del_Cosmos_Registro_de_Desarrollo_001.md`](../../archivo/GENESIS/documentos/Ecos_del_Cosmos_Registro_de_Desarrollo_001.md) | `f07e2a3f13d4679d77b7cf81065535a8acc592e6` | Registro de desarrollo; 115 líneas; 11-oct-2026 | Duplicado exacto de [`docs/Registro_de_Desarrollo_001.md`](../Registro_de_Desarrollo_001.md). |
+| [`docs/Registro_de_Desarrollo_001.md`](../Registro_de_Desarrollo_001.md) | `f07e2a3f13d4679d77b7cf81065535a8acc592e6` | Copia de 115 líneas | El mismo documento de registro archivado; mantener el vínculo a GENESIS y no tratarlo como progreso ORIGIN vivo. |
 
 El número de líneas y los nombres de versión se usan para distinguir función y corte, no como prueba de exactitud de cada afirmación histórica.
 
@@ -33,9 +33,9 @@ El número de líneas y los nombres de versión se usan para distinguir función
 
 El principal riesgo de lectura está en el par de archivos con nombres casi iguales:
 
-1. `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt` tiene Git blob `f84617a…` y 904 líneas.
-2. `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt` tiene Git blob `47b011a…`, 683 líneas y encabezado de versión consolidada 1.0 con corte del 11-oct-2026.
-3. `docs/Ecos_del_Cosmos_concepto_completo.txt` tiene también Git blob `47b011a…`, por lo que es copia exacta del segundo archivo y no del primero.
+1. [`archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt`](../../archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt) tiene Git blob `f84617a…` y 904 líneas.
+2. [`archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt`](../../archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt) tiene Git blob `47b011a…`, 683 líneas y encabezado de versión consolidada 1.0 con corte del 11-oct-2026.
+3. [`docs/Ecos_del_Cosmos_concepto_completo.txt`](../Ecos_del_Cosmos_concepto_completo.txt) tiene también Git blob `47b011a…`, por lo que es copia exacta del segundo archivo y no del primero.
 
 El hecho de que ambos documentos contengan la visión del juego no autoriza a fusionarlos. La diferencia de extensión/contenido debe mantenerse como variantes históricas con procedencia.
 
@@ -53,7 +53,7 @@ Ver también [ANCLAJE_HISTORICO_ENTRADA_021_GENESIS_Y_DISTINCION_ORIGIN_2026-12-
 
 ## 5. Manifiesto SHA256 de GENESIS
 
-`archivo/GENESIS/SHA256.txt` (Git blob `2896bfbad9da3c06ef6821de8ee3763735ecbd44`, nueve líneas) lista ocho artefactos:
+[`archivo/GENESIS/SHA256.txt`](../../archivo/GENESIS/SHA256.txt) (Git blob `2896bfbad9da3c06ef6821de8ee3763735ecbd44`, nueve líneas) lista ocho artefactos:
 
 - Cuatro documentos: `Ecos_del_Cosmos_Registro_de_Desarrollo_001.md`, `Ecos_del_Cosmos_concepto_completo.txt`, `Ecos_del_Cosmos_concepto_completo29.txt` y el registro maestro `...Actualizado_14-10-2026.txt`.
 - Cuatro ZIP: Entradas 009, 010, 023 y el prototipo temprano de octubre.
@@ -62,7 +62,7 @@ El manifiesto proporciona los hashes de integridad del contenido archivado. No d
 
 ## 6. Relación con el archivo general y C.I.S.P.P.H.
 
-`archivo/README.md` (SHA `2167a731a65ece9d004b2b41d6f3a13d08a15ebd`) declara que:
+[`archivo/README.md`](../../archivo/README.md) (SHA `2167a731a65ece9d004b2b41d6f3a13d08a15ebd`) declara que:
 - `GENESIS/` conserva la primera generación y remite a `SHA256.txt` para los ZIP/documentos.
 - `EON/` conserva piezas descartadas; el código completo EON está en la rama congelada `eon-respaldo` (commit de cierre documentado como `5f9839d`).
 - `cispph_referencias/` es material del proyecto universitario separado.
