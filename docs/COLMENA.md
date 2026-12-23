@@ -1937,3 +1937,13 @@ Se compararon los registros maestros 1.5 y 1.6, las dos variantes del documento 
 Se confirma una identidad que podía confundirse: `docs/Ecos_del_Cosmos_concepto_completo.txt` (SHA `47b011a1…`) es copia exacta de `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt`, y **no** del archivo de igual basename `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt` (SHA `f84617a4…`). El archivo con sufijo `29` lleva encabezado interno de versión consolidada 1.0; el sufijo no se interpreta como versión 29. `docs/Registro_de_Desarrollo_001.md` y su copia bajo GENESIS también comparten SHA blob `f07e2a3f…`.
 
 `archivo/GENESIS/SHA256.txt` lista cuatro documentos y cuatro ZIP históricos. Sus hashes SHA-256 son distintos del Git blob SHA; el manifiesto sirve para integridad de los artefactos archivados y no como prueba funcional. No se sobrescriben ni eliminan variantes.
+
+**Acceso directo a las fuentes archivadas:**
+- [Archivo de generaciones](../archivo/README.md)
+- [Manifiesto SHA256 de GENESIS](../archivo/GENESIS/SHA256.txt)
+- [Registro maestro GENESIS 1.6, posterior a Entrada 023](../archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt)
+- [Registro maestro GENESIS 1.5, copia de proyecto Entrada 023](../archivo/GENESIS/proyecto_entrada_023/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_14-10-2026.txt)
+- [Concepto histórico, variante sin sufijo 29](../archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt)
+- [Concepto histórico, variante con sufijo 29](../archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt)
+- [Registro de Desarrollo 001 archivado](../archivo/GENESIS/documentos/Ecos_del_Cosmos_Registro_de_Desarrollo_001.md)
+- [Copia de consulta del registro en docs](Registro_de_Desarrollo_001.md)
