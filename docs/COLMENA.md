@@ -1902,3 +1902,18 @@ El artefacto visual de #39 (`menu-visual-1280x720`, ID 17338871195) contiene `me
 #62 conserva un fallo de Actions en SHA `3833f25f…`: `TorusMesh.radial_segments` inválido en `cinematica_inicio.gd:251` y fallo de registro de cuerpos orbitales. El workflow omite pruebas posteriores y no genera paquete ni artefactos. Esta evidencia bloquea la puerta de aceptación 010A; 010B permanece bloqueada.
 
 **Límites:** la auditoría cubre comentarios generales, listas de reviews/hilos inline, check-runs asociados a los SHA heads y el artefacto visual identificado. No equivale a una revisión semántica profunda de los 62 diffs, no convierte pruebas headless en validación física y no reemplaza la aceptación del PO. No se modifica `main`, código ni recursos.
+### 14.119 Reconciliación de autoridad ORIGIN, numeración de entradas y fuentes históricas (23-dic-2026)
+
+Informe: [RECONCILIACION_AUTORIDAD_ORIGIN_ENTRADAS_DOCUMENTOS_MAIN_PR1_PR33_2026-12-23.md](auditorias/RECONCILIACION_AUTORIDAD_ORIGIN_ENTRADAS_DOCUMENTOS_MAIN_PR1_PR33_2026-12-23.md).
+
+Se contrastaron los documentos de autoridad de `main` con la rama histórica `docs/memoria-y-coordinacion`, PR #14 y el árbol acumulado de PR #33. Se confirma que `ORIGIN_001.md` y `REGISTRO_DE_VERSIONES.md` de `main` conservan 13 entradas (012 integración, 013 validación), mientras que la rama histórica registra 14 tras la aprobación PO D-23 del 13-dic: 012 editor, 013 integración, 014 validación. D-23 es una decisión explícita y no debe reducirse a una propuesta; sin embargo, PR #1 sigue abierta/en borrador y no está integrada. No se toca `main` ni se fusionan PR por inferencia.
+
+El comentario del PO de 16-dic refina el editor como libertad guiada por variación heredable y linaje, desbloqueado tras la primera división exitosa. Concepto aprobado no equivale a implementación o contrato técnico cerrado.
+
+También se vuelve a confirmar C-05: `README.md` de `main` aún dice que el juego combina 2D/2.5D/3D, mientras que `CONTEXTO_MAESTRO.md` histórico y `HOJA_DE_RUTA.md` describen un solo juego en 3D real. `HISTORIA.md` registró la necesidad de actualizar README, pero el texto actual no refleja esa nota; queda pendiente de sincronización autorizada.
+
+Las bitácoras `PROGRESO.md` raíz (EON 001–011) y `docs/PROGRESO.md` (EON 012) forman una sola secuencia histórica EON; no son el progreso vivo de ORIGIN. `ESTADO.md`, `TAREAS.md` e `HISTORIA.md` de la rama histórica son snapshots de diciembre y no deben tratarse como estado actual sin contraste.
+
+El seguimiento posterior del PO menciona Entrada 021; en los registros versionados consultados no se localizó aún su fuente primaria, generación, versión, SHA ni criterio de cierre. Se mantiene como referencia comunicada pendiente de anclaje, sin atribuirla a ORIGIN 001 ni renumerar sus entradas.
+
+**Estado:** la divergencia 13/14 y la contradicción README/visión quedan reconciliadas como hallazgos con autoridad y procedencia identificadas; siguen pendientes la decisión del PO sobre sincronización a la fuente activa, la localización versionada de Entrada 021 y la actualización derivada de snapshots históricos. No se sobrescriben fuentes.
