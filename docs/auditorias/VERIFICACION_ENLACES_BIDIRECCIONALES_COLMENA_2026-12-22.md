@@ -126,3 +126,10 @@ Se repitió la revisión contra el HEAD documental `c8703c91328dd497a38455a2eced
 - `docs/COLMENA.md`: **1.965 líneas**, **214.249 caracteres**, hasta §14.123.
 
 **Interpretación:** la navegación bidireccional está completa dentro del árbol propuesto de PR #63; todavía no está aplicada a `main`. Ningún cambio de `main` se ha realizado ni aprobado.
+## Corte sincronizado posterior a §14.124 — 23-dic-2026
+
+Después de añadir §14.124 y su explicación de autoridad de backlinks, GitHub devuelve el siguiente corte vivo de PR #63: **102 archivos modificados**, **11.725 adiciones**, **0 eliminaciones**; 102/102 bajo `docs/`; **382 commits ahead / 0 behind** de `main`. La rama continúa abierta/en borrador y no fusionada.
+
+`docs/COLMENA.md` quedó en **1.974 líneas**, **215.503 caracteres**, hasta §14.124. El árbol no cambió en archivos/entradas tras el metadato de PR: 357 entradas, 322 blobs, sin truncamiento, 80 informes. Enlaces locales: **118 apariciones, 110 destinos únicos, cero ausentes**.
+
+Este párrafo supersede las cifras de PR de los cortes inmediatamente anteriores; los informes anteriores conservan su función histórica. No hubo cambios en `main`, código, escenas, datos o recursos.
