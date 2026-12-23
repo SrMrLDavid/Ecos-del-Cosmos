@@ -1928,3 +1928,12 @@ El maestro indica que Entrada 021 estaba preparada y revisada estáticamente; la
 **Distinción obligatoria:** la GENESIS Entrada 021 histórica está anclada; el número 021 que el PO comunica en seguimiento posterior puede pertenecer a otra secuencia y no se ha demostrado que sea el mismo identificador. No sumarlo a ORIGIN 001 ni usarlo para renumerar sus entradas. En tablas futuras se debe mostrar la generación junto al número.
 
 Las versiones 1.5 y 1.6 del maestro se conservan como fuentes separadas; `SHA256.txt` lista los artefactos. No se sobrescriben respaldos ni se modifica código.
+### 14.121 Variantes de documentos maestros GENESIS, copias exactas y manifiesto SHA256 (23-dic-2026)
+
+Informe: [INVENTARIO_VARIANTES_DOCUMENTOS_MAESTROS_GENESIS_HASHES_Y_COPIAS_2026-12-23.md](auditorias/INVENTARIO_VARIANTES_DOCUMENTOS_MAESTROS_GENESIS_HASHES_Y_COPIAS_2026-12-23.md).
+
+Se compararon los registros maestros 1.5 y 1.6, las dos variantes del documento conceptual, el registro de desarrollo duplicado y `archivo/GENESIS/SHA256.txt`. El maestro 1.6 (SHA `2e1795b8…`) es el corte posterior a Entrada 023; la copia 1.5 (SHA `0b041e7c…`) se conserva como snapshot anterior. El v1.6 contiene la secuencia GENESIS 021 (extracción HUD), 022 (expedición) y 023 (asignación de puesto).
+
+Se confirma una identidad que podía confundirse: `docs/Ecos_del_Cosmos_concepto_completo.txt` (SHA `47b011a1…`) es copia exacta de `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt`, y **no** del archivo de igual basename `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt` (SHA `f84617a4…`). El archivo con sufijo `29` lleva encabezado interno de versión consolidada 1.0; el sufijo no se interpreta como versión 29. `docs/Registro_de_Desarrollo_001.md` y su copia bajo GENESIS también comparten SHA blob `f07e2a3f…`.
+
+`archivo/GENESIS/SHA256.txt` lista cuatro documentos y cuatro ZIP históricos. Sus hashes SHA-256 son distintos del Git blob SHA; el manifiesto sirve para integridad de los artefactos archivados y no como prueba funcional. No se sobrescriben ni eliminan variantes.
