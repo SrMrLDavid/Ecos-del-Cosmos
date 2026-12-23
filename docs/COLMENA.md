@@ -1,7 +1,7 @@
 # Documento Colmena — Ecos del Cosmos
 
 > **Estado:** versión inicial de coordinación y auditoría; no es todavía un inventario exhaustivo ni una declaración de que todo el contenido esté validado.
-> **Fecha de corte:** 2026-12-22.
+> **Fecha de corte:** 2026-12-23.
 > **Propósito:** ser la semilla/centro de navegación de la enredadera documental del proyecto. Conecta documentos especializados, código, versiones, decisiones, investigaciones, ramas, PR, pruebas y tareas; no duplica sus contenidos.
 
 ## 1. Principio de organización
@@ -1887,3 +1887,18 @@ El tablero Trello «Ecos del Cosmos» tiene 66 tarjetas: 56 abiertas, 10 archiva
 Se creó un registro de sincronización para corregir datos antiguos en ocho tarjetas: AUD-001, AUD-002, AUD-017, AUD-030, AUD-049, AUD-050, AUD-056 y DOC-COLMENA-001, preservando los bloques históricos y sus estados. Ninguna tarjeta fue cerrada, completada, movida ni archivada.
 
 **Límites:** esto no equivale a revisar semánticamente los comentarios/reviews/artefactos de las 62 PR ni los adjuntos de todos los repositorios/ZIP históricos. El resto de la sincronización completa del tablero continúa abierta; A-006 no está cerrada. PR #63 sigue abierta/en borrador; no se modifica `main` ni código.
+### 14.118 Auditoría global de comentarios, revisiones, CI y artefactos de PR #1–#63 (23-dic-2026)
+
+Informe: [AUDITORIA_GLOBAL_COMENTARIOS_REVIEWS_CHECKRUNS_PR1_63_2026-12-23.md](auditorias/AUDITORIA_GLOBAL_COMENTARIOS_REVIEWS_CHECKRUNS_PR1_63_2026-12-23.md).
+
+Se revisaron las 62 PR existentes (#1 y #3–#63). Hay 61 abiertas y una cerrada/fusionada (#47), que fue fusionada a una rama de trabajo y no a `main`. Las listas específicas devuelven **0 reviews formales y 0 hilos inline** en 62/62 PR.
+
+El hilo general contiene **48 comentarios** en cinco PR: #9 (1), #15 (1), #25 (1), #31 (2) y #63 (43). Todos figuran publicados por `SrMrLDavid`. Se conserva especialmente la regla del PO en #15: una autorización general de escritura no activa la implementación de ChatGPT; hace falta el aviso explícito «ya es tu turno». #9 registra decisiones científicas R-01/R-02; #31 conserva la revisión ChatGPT y la respuesta/correcciones reportadas por Claude, con validación física/visual aún pendiente.
+
+El barrido de check-runs sobre los 62 SHA heads encontró **14 check-runs en nueve PR**: 11 éxito, 2 cancelados y 1 fallo. Los heads con ejecución son #39, #46, #47, #50, #55, #56, #59, #60 y #62. Las otras 53 PR no tienen check-runs publicados en el head consultado. #61 no tiene check-run en su head actual; sí hay dos éxitos sobre el SHA de código anterior `8ca05be…`, y la comparación demuestra que los commits hasta `59a3800…` modificaron únicamente documentación.
+
+El artefacto visual de #39 (`menu-visual-1280x720`, ID 17338871195) contiene `menu_1280x720.png` y `opciones_1280x720.png`; ambas son capturas estáticas. La pantalla de opciones identifica `llvmpipe`, renderizado por software. Esto no prueba rendimiento en Radeon/Moto G54, navegación, audio ni aceptación física.
+
+#62 conserva un fallo de Actions en SHA `3833f25f…`: `TorusMesh.radial_segments` inválido en `cinematica_inicio.gd:251` y fallo de registro de cuerpos orbitales. El workflow omite pruebas posteriores y no genera paquete ni artefactos. Esta evidencia bloquea la puerta de aceptación 010A; 010B permanece bloqueada.
+
+**Límites:** la auditoría cubre comentarios generales, listas de reviews/hilos inline, check-runs asociados a los SHA heads y el artefacto visual identificado. No equivale a una revisión semántica profunda de los 62 diffs, no convierte pruebas headless en validación física y no reemplaza la aceptación del PO. No se modifica `main`, código ni recursos.
