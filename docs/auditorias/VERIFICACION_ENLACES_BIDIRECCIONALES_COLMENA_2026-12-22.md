@@ -97,6 +97,6 @@ Se repitió la verificación contra el árbol de la rama después de incorporar 
 - **105** apariciones de enlaces Markdown locales en Colmena, **98 destinos únicos** y **cero destinos locales ausentes** en el árbol consultado.
 - Cero enlaces de informes que apunten a un archivo inexistente y cero informes sin enlazar.
 
-El árbol consultado contiene 352 entradas, 317 archivos y no está truncado. `docs/COLMENA.md` tiene 1.904 líneas y 204.987 caracteres, y contiene §14.118.
+El árbol consultado contiene 352 entradas, 317 archivos y no está truncado. `docs/COLMENA.md` tiene 1.904 líneas y 205.107 caracteres, y contiene §14.118.
 
 **Límite:** la verificación cubre la presencia de rutas locales y backlinks; no demuestra exactitud semántica, disponibilidad de URLs externas, funcionamiento de anclajes, calidad de contenido ni aceptación del PO. Los metadatos del PR (archivos/adiciones/commits) son dinámicos y deben consultarse en GitHub.
