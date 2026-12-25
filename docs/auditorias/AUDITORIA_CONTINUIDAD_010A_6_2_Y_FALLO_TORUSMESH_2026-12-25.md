@@ -44,7 +44,7 @@ En la consulta posterior del 25-dic-2026:
 - El workflow de paquete run 51800065830 había completado importación, pruebas dirigidas, detección, batería funcional/UI y diagnósticos estrictos; quedaba ejecutar audio estricto y generar/subir el ZIP.
 - El workflow visual run 51800065793 había completado importación, menú/opciones/protocélula/pausa y carga/dioramas; seguía renderizando la apertura y después debía renderizar la microcinemática y subir las capturas.
 
-**El headless está verde, pero la CI de paquete y la revisión visual todavía no están completas.** No se presenta aún el ZIP al PO; deben verificarse SHA, artefacto, hash y capturas.
+**El headless y el empaquetado están verdes.** Paquete: `Ecos-del-Cosmos-ORIGIN001-010A-1026faf5b7d5.zip`; SHA-256 `0052ec18bcdaafebd1d10aa8c731449a45f6119c579637b222557ba185b7d670`. Artefacto GitHub Actions: [17853657770](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/51800065830/artifacts/17853657770), expira 24-ene-2027. Falta terminar la revisión renderizada e inspeccionar las imágenes antes de entregar el paquete al PO.
 
 ## 5. Revisión de límites y riesgos
 
