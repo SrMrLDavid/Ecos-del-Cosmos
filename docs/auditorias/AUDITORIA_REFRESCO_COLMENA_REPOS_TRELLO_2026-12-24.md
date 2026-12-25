@@ -24,7 +24,7 @@ Los conteos son estructurales. No significan que todos los archivos hayan sido a
 - `Ecos-del-Cosmos` conserva 97 ramas visibles en el censo consultado.
 - Hay 62 PR: 61 abiertas y una cerrada/fusionada (#47); #47 fue fusionada a una rama de trabajo, no a `main`.
 - PR #63 sigue abierta y en borrador, con base `main` y head `docs/documento-colmena-auditoria-20261220`.
-- En el refresco previo a esta actualización, PR #63 tenía 103 archivos modificados, 11.859 adiciones y cero eliminaciones; los 103 archivos estaban bajo `docs/`. El cambio de este informe añade un archivo documental más; la actualización de Colmena modifica un archivo ya incluido.
+- Antes de añadir este informe, PR #63 tenía 103 archivos modificados, 11.859 adiciones y cero eliminaciones; todos estaban bajo `docs/`. Tras esta actualización, PR #63 tiene 104 archivos modificados, 11.971 adiciones y cero eliminaciones; todos siguen bajo `docs/`.
 - `main` permanece intacta. No se fusionó PR alguna, no se cerraron ramas y no se modificó código, escena, dato ni recurso del juego.
 
 ## 3. Hallazgo de integridad del grafo
