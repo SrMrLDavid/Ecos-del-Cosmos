@@ -104,12 +104,12 @@ func _ejecutar() -> void:
 
 	cinematica.set("choques_hechos", 1)
 	cinematica.call("_crear_acrecion", {"fin": Vector3(1.4, 0.2, 0.8)})
-	var fragmentos_iniciales := 0
+	var fragmentos: Array = cinematica.get("fragmentos_acrecion")
+	var fragmentos_iniciales := fragmentos.size()
 	var marcas_iniciales := 0
 	for hijo in colision.get_children():
-		if hijo.name == "FragmentoAcrecion": fragmentos_iniciales += 1
 		if hijo.name == "MarcaAcrecion": marcas_iniciales += 1
-	comprobar(fragmentos_iniciales == 8, "cada impacto crea ocho fragmentos para eyección y reacreción")
+	comprobar(fragmentos_iniciales == 8, "cada impacto registra ocho fragmentos para eyección y reacreción")
 	comprobar(marcas_iniciales == 1, "cada impacto deja una marca superficial de remodelación")
 	var fragmentos: Array = cinematica.get("fragmentos_acrecion")
 	var posicion_inicial: Vector3 = fragmentos[0]["nodo"].position
