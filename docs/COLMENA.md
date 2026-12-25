@@ -2044,3 +2044,16 @@ Se registra el concepto provisional de **eje morfogenético**: una estructura ab
 Se añaden como referencias externas los repositorios daniellochner/creature, Dev-Sona/Creature-Creator, Revolutionary-Games/Thrive, idlerunner00/procedural-pixel-creatures y BaconEggsRL/procedural-animation. Se corrige la atribución de licencias: daniellochner/creature muestra GPL-3.0, mientras el fork Dev-Sona muestra MIT; Thrive contiene licencias por componentes y no debe tratarse como una única licencia universal. Ningún código o activo externo queda autorizado para incorporación automática. Revisar licencia por archivo, dependencias, plataforma y coste antes de reutilizar.
 
 Dirección de diseño: modo evolución/juego, modo editor/evolución, laboratorio de pruebas y modo linaje; cada rasgo debe tener capacidad, coste y contrapartida, y la anatomía debe alterar comportamiento real. Priorizar GDScript, Godot 4.7.2 y soluciones ligeras; C#/.NET o GDExtension solo tras justificar compatibilidad y rendimiento. Esta investigación es insumo futuro de 010B, no implementación actual ni canon cerrado.
+
+
+## 14.131 — Replanteamiento de la cinemática de origen, acreción e impactos (25-dic-2026)
+
+- Informe: [REPLANTEAMIENTO_CINEMATICA_ORIGEN_UNIVERSO_ACRECION_IMPACTOS_Y_HABITABILIDAD_2026-12-25.md](auditorias/REPLANTEAMIENTO_CINEMATICA_ORIGEN_UNIVERSO_ACRECION_IMPACTOS_Y_HABITABILIDAD_2026-12-25.md).
+- El PO señala que la cinemática actual no deja distinguir qué cuerpos chocan, si hay destrucción real, cómo se transfiere la masa ni cómo el planeta final recupera su forma y adquiere condiciones ambientales.
+- Diagnóstico del código: cuerpos ocultados al impacto, onda/partículas, escala del cuerpo central y capa fundida que se desvanece; la primera acreción de ocho fragmentos es solo una representación artística simplificada, no simulación planetaria.
+- Ciencia: acreción de polvo/guijarros → planetesimales → embriones; los impactos pueden fusionar, erosionar, ser rasantes, formar discos de escombros o producir disrupción y reacreción. No todos los choques destruyen cuerpos; el impacto gigante es la hipótesis principal del origen de la Luna, con detalles aún investigados.
+- Propuesta: separar modelo determinista de evento, presentación visual, contabilidad de masa simplificada y gravedad radial/orbital de escombros. Hacer legible el objetivo, impactor, contacto, deformación, destino de masa, reacreción, diferenciación y enfriamiento.
+- Habitabilidad es potencial condicionado por masa, gravedad, composición, órbita, energía recibida, atmósfera, volátiles/agua, geología y evolución; no se determina por el color de superficie.
+- Auditoría preliminar de Jummit Destruction Plugin, Terabase Voxel Destruction, ZachAR3 Destructibles-CSharp y Venorrak Gravity Fields. No se integra ningún addon todavía; preferencia por prototipo GDScript ligero y pruebas aisladas.
+- La nueva apertura podrá mostrar universo/semilla distintos y sembrar pistas del misterio de la manzana encerrada sin canonizar su explicación.
+- Estado: propuesta no canónica; PR #62 y 010A siguen en trabajo/validación; 010B permanece bloqueada hasta aceptación explícita del PO.
