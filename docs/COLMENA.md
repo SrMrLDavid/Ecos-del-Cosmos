@@ -2087,3 +2087,13 @@ Plan propuesto: laboratorio aislado de ondas; membrana reactiva; sistema de señ
 - Paquete fuente: artefacto [17866624985](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/51835775807/artifacts/17866624985). ZIP interior `Ecos-del-Cosmos-ORIGIN001-010A-03db0cab30cd.zip`, 274 archivos fuente declarados, SHA-256 `fcf802f78221d05af621d5eb8696cc591fb8ae2634d7a56d5efdd8265cf1e5aa`; `unzip -t` correcto y sin directorios de caché/Git/capturas temporales. Solo fuente, sin ejecutable Windows ni APK.
 - El workflow headless incluye importación, pruebas de apertura/traspaso/microcinemática, entrada/dispositivo, funcional/UI, diagnósticos de recursos y aserciones estrictas de cierre de audio. No sustituye escucha real ni medición en hardware del PO.
 - Estado: **candidato para prueba del PO; CI verde y ZIP verificado; deuda visual menor pendiente; pruebas físicas y aceptación explícita pendientes**. PR #62 sigue abierta/en borrador; `main` intacta; no fusionar ni iniciar 010B antes de aceptación.
+
+
+## 14.134 — Iteración visual 010A.6.2: ondas y brumas (25-dic-2026)
+
+- Informe: [ITERACION_VISUAL_010A6_2_ONDAS_Y_BRUMAS_2026-12-25.md](auditorias/ITERACION_VISUAL_010A6_2_ONDAS_Y_BRUMAS_2026-12-25.md).
+- A partir de la revisión visual anterior, se reducen los frentes del sistema joven de tres a dos, su velocidad de 26 a 10 unidades/s y su amplitud visual. La intención es que la onda llegue a la región central del sistema sin dominar el encuadre.
+- Las brumas de la toma de impacto/mundo reducen tamaño e intensidad para evitar que una forma luminosa periférica compita con el planeta o quede recortada de forma distractora.
+- Se amplían las pruebas de `prueba_cinematica_fases.gd` para comprobar cantidad, radio y amplitud de las ondas, además del tamaño de las brumas.
+- Commits de desarrollo en PR #62: `6d1f911526ae240be82978673419e8bb6e4dcaf9` (código) y `2151bb82f05a61c736ae29088eda2907c5ae4ec5` (pruebas).
+- **Pendiente:** CI posterior y revisión manual del nuevo artefacto, especialmente 16–19 s y 31.5 s. No se declara resuelto el recorte hasta ver la captura. No cambia el alcance de 010A ni autoriza iniciar 010B; `main` sigue intacta y la aceptación física del PO continúa pendiente.
