@@ -2007,3 +2007,14 @@ Sobre ese head se iniciaron tres workflows: headless run 51800065764, render run
 
 Límites: CI virtual no certifica Windows/Radeon antigua/Moto G54, tacto físico ni calidad auditiva. 010A sigue sin aceptación; 010B bloqueada.
 
+
+
+### 14.128 Observación del PO sobre linaje microbiano y propuesta narrativa del recipiente (25-dic-2026)
+
+Informe: [PROPUESTA_MISTERIO_ORIGEN_RECIPIENTE_Y_OBSERVACION_MICROORGANISMOS_2026-12-25.md](auditorias/PROPUESTA_MISTERIO_ORIGEN_RECIPIENTE_Y_OBSERVACION_MICROORGANISMOS_2026-12-25.md).
+
+Tras probar la candidata 010A en Godot 4.7.2, el PO informa que la apertura y el recorrido general coinciden con lo esperado. Señala que los microorganismos/células que aparecen tras la división parecen permanecer pegados al organismo controlado y que su propósito no resulta claro. La inspección de `microbios.gd` aclara que la población ambiental implementada (3–8 individuos) solo deriva y reacciona a los pulsos; no come, no se reproduce ni actúa como descendencia o aliada. La observación sobre las hijas de la división debe rastrearse por separado en el sistema de división. Se proponen criterios de autonomía, linaje, herencia y conducta ecológica para diseño posterior, sin modificar la candidata 010A.
+
+Se registra también la idea del PO de una manzana encerrada en un recipiente: tras una descomposición de duración inconcebible, al abrirlo aparece algo que parece una manzana completa. Se desarrolla como misterio del origen —ciclo, memoria de patrones o percepción incompleta— y se distingue expresamente de una afirmación científica literal. La propuesta queda **no canónica** hasta estudiar la historia antigua que el PO buscará y recibir su aprobación.
+
+La prueba física general de 010A se considera reportada como satisfactoria, pero no equivale a aceptación formal. No se inicia 010B. La auditoría global de archivos, ramas, PR y referencias de los repositorios sigue abierta; esta conexión no se presenta como cierre de Colmena 1.0.
