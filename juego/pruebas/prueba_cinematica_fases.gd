@@ -102,6 +102,25 @@ func _ejecutar() -> void:
 		and colision.get_node_or_null("NebulosaLejanaCobre") != null,
 		"el fondo incorpora dos brumas de color discretas")
 
+	cinematica.set("choques_hechos", 1)
+	cinematica.call("_crear_acrecion", {"fin": Vector3(1.4, 0.2, 0.8)})
+	var fragmentos_iniciales := 0
+	var marcas_iniciales := 0
+	for hijo in colision.get_children():
+		if hijo.name == "FragmentoAcrecion": fragmentos_iniciales += 1
+		if hijo.name == "MarcaAcrecion": marcas_iniciales += 1
+	comprobar(fragmentos_iniciales == 8, "cada impacto crea ocho fragmentos para eyección y reacreción")
+	comprobar(marcas_iniciales == 1, "cada impacto deja una marca superficial de remodelación")
+	var fragmentos: Array = cinematica.get("fragmentos_acrecion")
+	var posicion_inicial: Vector3 = fragmentos[0]["nodo"].position
+	cinematica.call("_animar_acrecion", 0.25)
+	fragmentos = cinematica.get("fragmentos_acrecion")
+	comprobar(not fragmentos.is_empty() and not (fragmentos[0]["nodo"].position as Vector3).is_equal_approx(posicion_inicial),
+		"los fragmentos se desplazan durante la eyección")
+	cinematica.call("_animar_acrecion", 1.25)
+	comprobar((cinematica.get("fragmentos_acrecion") as Array).is_empty(),
+		"los fragmentos se liberan tras reincorporarse a la corteza")
+
 	cinematica.call("_preparar_fase", 4)
 	cinematica.call("_liberar_fases_anteriores", 4)
 	raices = cinematica.get("raices")
