@@ -2095,5 +2095,5 @@ Plan propuesto: laboratorio aislado de ondas; membrana reactiva; sistema de señ
 - A partir de la revisión visual anterior, se reducen los frentes del sistema joven de tres a dos, su velocidad de 26 a 10 unidades/s y su amplitud visual. La intención es que la onda llegue a la región central del sistema sin dominar el encuadre.
 - Las brumas de la toma de impacto/mundo reducen tamaño e intensidad para evitar que una forma luminosa periférica compita con el planeta o quede recortada de forma distractora.
 - Se amplían las pruebas de `prueba_cinematica_fases.gd` para comprobar cantidad, radio y amplitud de las ondas, además del tamaño de las brumas.
-- Commits de desarrollo en PR #62: `6d1f911526ae240be82978673419e8bb6e4dcaf9` (código) y `2151bb82f05a61c736ae29088eda2907c5ae4ec5` (pruebas).
+- Commits de desarrollo en PR #62: `6d1f911526ae240be82978673419e8bb6e4dcaf9` (código), `2151bb82f05a61c736ae29088eda2907c5ae4ec5` (pruebas iniciales) y `7c98c0b86c35f5d66febcd42f1dfabbcc60157ef` (ajuste del rango geométrico de prueba).
 - **Pendiente:** CI posterior y revisión manual del nuevo artefacto, especialmente 16–19 s y 31.5 s. No se declara resuelto el recorte hasta ver la captura. No cambia el alcance de 010A ni autoriza iniciar 010B; `main` sigue intacta y la aceptación física del PO continúa pendiente.
