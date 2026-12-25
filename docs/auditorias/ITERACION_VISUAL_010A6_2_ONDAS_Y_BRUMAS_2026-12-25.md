@@ -30,6 +30,7 @@ En `juego/pruebas/prueba_cinematica_fases.gd`:
 
 - Commit de implementación: `6d1f911526ae240be82978673419e8bb6e4dcaf9`.
 - Commit de pruebas: `2151bb82f05a61c736ae29088eda2907c5ae4ec5`.
+- Ajuste de umbral de la aserción geométrica (radio esperado a 16 s): `7c98c0b86c35f5d66febcd42f1dfabbcc60157ef`.
 - Ambos commits están en la rama de la PR #62; no se modificó `main`, no se fusionó ninguna PR.
 
 ## Validación pendiente y límites
