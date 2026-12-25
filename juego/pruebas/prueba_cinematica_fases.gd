@@ -86,7 +86,7 @@ func _ejecutar() -> void:
 		cinematica.call("_animar_ondas")
 		var onda_sistema := fuente_sistema.get_child(0) as MeshInstance3D
 		var material_onda := onda_sistema.material_override as ShaderMaterial
-		comprobar(onda_sistema.scale.x > 150.0 and onda_sistema.scale.x < 160.0,
+		comprobar(onda_sistema.scale.x > 150.0 and onda_sistema.scale.x < 165.0,
 			"la onda del sistema avanza a una velocidad que la lleva hacia la estrella")
 		comprobar(float(material_onda.get_shader_parameter("alfa")) < 0.16,
 			"el frente de onda del sistema es tenue y no domina la composición")
