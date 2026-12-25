@@ -2057,3 +2057,21 @@ Dirección de diseño: modo evolución/juego, modo editor/evolución, laboratori
 - Auditoría preliminar de Jummit Destruction Plugin, Terabase Voxel Destruction, ZachAR3 Destructibles-CSharp y Venorrak Gravity Fields. No se integra ningún addon todavía; preferencia por prototipo GDScript ligero y pruebas aisladas.
 - La nueva apertura podrá mostrar universo/semilla distintos y sembrar pistas del misterio de la manzana encerrada sin canonizar su explicación.
 - Estado: propuesta no canónica; PR #62 y 010A siguen en trabajo/validación; 010B permanece bloqueada hasta aceptación explícita del PO.
+
+
+
+### 14.132 Ecos físicos, animación procedural e IK sensible al entorno (25-dic-2026)
+
+Informe: [PROPUESTA_ECOS_FISICOS_ANIMACION_PROCEDURAL_IK_2026-12-25.md](auditorias/PROPUESTA_ECOS_FISICOS_ANIMACION_PROCEDURAL_IK_2026-12-25.md).
+
+El PO informa que las ondas/sonidos actuales de los ecos resultan molestos en las pruebas: no basta con destellos y tonos estridentes/repetitivos. Solicita que el eco sea un fenómeno del mundo que interactúe con su medio y receptores. En aire, la onda de presión puede ser casi invisible y percibirse por polvo, partículas, vegetación, telas o membranas que reaccionan; en agua puede mostrarse mediante refracción, gradientes, partículas, reflexión y dispersión. Una distorsión transparente y tenue se reserva para eventos donde aporte legibilidad, no como aro brillante permanente.
+
+En organismos, la perturbación debe propagarse por la membrana, deformarla localmente y recuperar su forma con amortiguación. La respuesta depende de elasticidad, tamaño, orientación, estado y sensibilidad; no debe ser un destello aislado ni desplazar al organismo sin justificación energética. La capa de simulación (fuente, propagación, medio, receptores e interacción) debe ser independiente de la presentación visual/sonora.
+
+Se propone una arquitectura ligera y determinista para Godot 4.7.2 Compatibility: fuentes parametrizadas, frentes de onda de bajo coste, atenuación/reflexión simplificadas, consultas espaciales, respuestas locales, pooling, LOD y límite de eventos activos. La mezcla sonora debe evitar tonos puros repetidos, limitar concurrencia, variar de forma controlada y ofrecer reducción/atenuación accesible sin ocultar información jugable.
+
+Se registra además la intención de desarrollar animación procedural sensible al entorno e IK según la anatomía: deformación de membrana/cilios/pseudópodos para microorganismos; cadenas flexibles para cuerpos blandos; IK de apoyos y contacto para organismos articulados; grafos para formas ramificadas/coloniales; movimiento de flotación para organismos acuáticos. Motion Matching se considera una técnica opcional futura, no punto de partida ni requisito universal.
+
+Plan propuesto: laboratorio aislado de ondas; membrana reactiva; sistema de señales/mezcla; animación celular; IK en criatura articulada; integración por familias anatómicas. Cada etapa requiere criterios de legibilidad, pruebas con/sin audio, benchmark en Compatibility y validación en Radeon HD 4300/4500 y Moto G54 cuando sea posible. No se ha integrado addon ni código nuevo por esta propuesta.
+
+**Estado:** propuesta de diseño e investigación no canónica; decisiones abiertas al PO. Se relaciona con §14.130 (eje morfogenético), §14.131 (impactos/acreción) y la futura 010B. No cambia el alcance de 010A ni autoriza iniciar 010B. El PO solicita que toda idea, decisión, implementación, error y prueba se registre en GitHub, se conecte con Colmena y se refleje operativamente en Trello. Este principio refuerza la trazabilidad de §1 y §14.129; Trello es índice de tareas, GitHub conserva fuentes y evidencia.
