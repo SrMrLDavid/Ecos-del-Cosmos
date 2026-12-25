@@ -76,6 +76,21 @@ func _ejecutar() -> void:
 	comprobar((cinematica.get("planetas_sistema") as Array).size() > 0,
 		"los cuerpos orbitales de la fase activa siguen registrados")
 
+	# En el sistema joven, el frente de onda debe llegar al sistema sin llenar el encuadre.
+	cinematica.set("fase", 2)
+	cinematica.set("t", 16.0)
+	var fuente_sistema := raices[2].get_node_or_null("Fuente") as Node3D
+	comprobar(is_instance_valid(fuente_sistema) and fuente_sistema.get_child_count() == 2,
+		"el sistema joven usa dos frentes de onda, no tres anillos superpuestos")
+	if is_instance_valid(fuente_sistema) and fuente_sistema.get_child_count() > 0:
+		cinematica.call("_animar_ondas")
+		var onda_sistema := fuente_sistema.get_child(0) as MeshInstance3D
+		var material_onda := onda_sistema.material_override as ShaderMaterial
+		comprobar(onda_sistema.scale.x > 150.0 and onda_sistema.scale.x < 160.0,
+			"la onda del sistema avanza a una velocidad que la lleva hacia la estrella")
+		comprobar(float(material_onda.get_shader_parameter("alfa")) < 0.16,
+			"el frente de onda del sistema es tenue y no domina la composición")
+
 	# La fase de impacto comparte un fondo estelar procedural de un solo draw call.
 	cinematica.call("_preparar_fase", 3)
 	raices = cinematica.get("raices")
@@ -101,6 +116,11 @@ func _ejecutar() -> void:
 	comprobar(colision.get_node_or_null("NebulosaLejanaAzul") != null
 		and colision.get_node_or_null("NebulosaLejanaCobre") != null,
 		"el fondo incorpora dos brumas de color discretas")
+	var bruma_azul := colision.get_node("NebulosaLejanaAzul") as MeshInstance3D
+	var bruma_cobre := colision.get_node("NebulosaLejanaCobre") as MeshInstance3D
+	comprobar((bruma_azul.mesh as QuadMesh).size.x <= 64.0
+		and (bruma_cobre.mesh as QuadMesh).size.x <= 58.0,
+		"las brumas del mundo mantienen un tamaño contenido para no recortar el encuadre")
 
 	cinematica.set("choques_hechos", 1)
 	cinematica.call("_crear_acrecion", {"fin": Vector3(1.4, 0.2, 0.8)})
