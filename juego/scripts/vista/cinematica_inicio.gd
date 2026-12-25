@@ -560,7 +560,7 @@ func _crear_acrecion(impacto: Dictionary) -> void:
 	var marca := MeshInstance3D.new()
 	marca.name = "MarcaAcrecion"
 	var malla_marca := SphereMesh.new()
-	malla_marca.radius = 0.13
+	malla_marca.radius = 0.18
 	malla_marca.height = 0.12
 	malla_marca.radial_segments = 8
 	malla_marca.rings = 4
@@ -569,7 +569,7 @@ func _crear_acrecion(impacto: Dictionary) -> void:
 	material_marca.albedo_color = Color(0.16, 0.075, 0.045)
 	material_marca.roughness = 1.0
 	material_marca.emission_enabled = true
-	material_marca.emission = Color(0.55, 0.16, 0.035) * 0.22
+	material_marca.emission = Color(0.8, 0.22, 0.045) * 0.35
 	marca.material_override = material_marca
 	marca.position = direccion * superficie
 	marca.scale = Vector3.ONE
@@ -577,12 +577,12 @@ func _crear_acrecion(impacto: Dictionary) -> void:
 	for i in 8:
 		var tangente := Vector3(-direccion.z, rng.randf_range(-0.35, 0.35), direccion.x).normalized()
 		var inicio := direccion * superficie
-		var salida := inicio + direccion * rng.randf_range(1.1, 2.0) + tangente * rng.randf_range(0.35, 1.0)
+		var salida := inicio + direccion * rng.randf_range(1.8, 2.8) + tangente * rng.randf_range(0.6, 1.4)
 		var destino := direccion.rotated(tangente, rng.randf_range(-0.08, 0.08)).normalized() * superficie
 		var fragmento := MeshInstance3D.new()
 		fragmento.name = "FragmentoAcrecion"
 		var roca := SphereMesh.new()
-		roca.radius = rng.randf_range(0.045, 0.095)
+		roca.radius = rng.randf_range(0.085, 0.15)
 		roca.height = roca.radius * 1.7
 		roca.radial_segments = 6
 		roca.rings = 3
@@ -592,6 +592,7 @@ func _crear_acrecion(impacto: Dictionary) -> void:
 		material_roca.roughness = 1.0
 		material_roca.emission_enabled = true
 		material_roca.emission = Color(0.8, 0.22, 0.06) * 0.18
+		material_roca.emission = Color(1.0, 0.28, 0.055) * 0.32
 		fragmento.material_override = material_roca
 		fragmento.position = inicio
 		raiz.add_child(fragmento)
@@ -640,7 +641,7 @@ func _mover_camara() -> void:
 			camara.look_at(Vector3.ZERO)
 		3:
 			u = _suavizar_toma((t - 20.5) / 9.5)
-			camara.position = Vector3(0, 9, 30).lerp(Vector3(-3, 5, 15), u)
+			camara.position = Vector3(0, 9, 30).lerp(Vector3(-3, 4.5, 13.5), u)
 			camara.look_at(Vector3.ZERO)
 		5:
 			u = _suavizar_toma((t - 34.2) / 6.0)
