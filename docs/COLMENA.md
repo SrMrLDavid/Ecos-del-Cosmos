@@ -1996,3 +1996,14 @@ El tablero conserva 66 tarjetas (56 abiertas, 10 archivadas); ninguna abierta ap
 
 **Límites y bloqueos:** la auditoría semántica completa de 62 diffs/97 ramas, estudio profundo de formatos Spore, validación científica fila por fila, pruebas físicas/auditivas y aceptación del PO siguen pendientes. 010A no está aceptada; 010B permanece bloqueada. No declarar Colmena 1.0 completa ni reanudar implementación por inferencia.
 
+
+### 14.127 Auditoría de continuidad 010A.6.2 y corrección de TorusMesh (25-dic-2026)
+
+Informe: [AUDITORIA_CONTINUIDAD_010A_6_2_Y_FALLO_TORUSMESH_2026-12-25.md](auditorias/AUDITORIA_CONTINUIDAD_010A_6_2_Y_FALLO_TORUSMESH_2026-12-25.md).
+
+Se reanudó la revisión de PR #62, hija de #61. El empaquetado anterior (run 50663620548) falló en la prueba de fases por asignar `radial_segments` a `TorusMesh`; la documentación oficial enumera `ring_segments` como propiedad válida. Se corrigió la asignación en `cinematica_inicio.gd` dentro de la rama de PR #62 (commit `1026faf5b7d56404571c13288be01ac642357c8f`), sin tocar `main`.
+
+Sobre ese head se iniciaron tres workflows: headless run 51800065764, render run 51800065793 y paquete fuente run 51800065830. En la última consulta, importación y pruebas dirigidas pasaron; la batería completa, capturas, diagnósticos, audio estricto y empaquetado seguían pendientes. No se declara CI completa ni ZIP aceptable hasta inspeccionar sus resultados y artefactos.
+
+Límites: CI virtual no certifica Windows/Radeon antigua/Moto G54, tacto físico ni calidad auditiva. 010A sigue sin aceptación; 010B bloqueada.
+
