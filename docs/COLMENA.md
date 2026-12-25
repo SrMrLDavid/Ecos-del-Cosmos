@@ -2003,7 +2003,7 @@ Informe: [AUDITORIA_CONTINUIDAD_010A_6_2_Y_FALLO_TORUSMESH_2026-12-25.md](audito
 
 Se reanudó la revisión de PR #62, hija de #61. El empaquetado anterior (run 50663620548) falló en la prueba de fases por asignar `radial_segments` a `TorusMesh`; la documentación oficial enumera `ring_segments` como propiedad válida. Se corrigió la asignación en `cinematica_inicio.gd` dentro de la rama de PR #62 (commit `1026faf5b7d56404571c13288be01ac642357c8f`), sin tocar `main`.
 
-Sobre ese head se iniciaron tres workflows: headless run 51800065764, render run 51800065793 y paquete fuente run 51800065830. En la última consulta, importación y pruebas dirigidas pasaron; la batería completa, capturas, diagnósticos, audio estricto y empaquetado seguían pendientes. No se declara CI completa ni ZIP aceptable hasta inspeccionar sus resultados y artefactos.
+Sobre ese head se iniciaron tres workflows: headless run 51800065764, render run 51800065793 y paquete fuente run 51800065830. Actualización: el workflow headless run 51800065764 terminó en success: importación, pruebas dirigidas, 34 comprobaciones de entrada, batería funcional/UI, diagnósticos estrictos y audio estricto pasaron; audio con Fallos: 0 y cierre normal. El workflow de paquete run 51800065830 había completado batería y diagnósticos, pendiente de audio/ZIP; el render run 51800065793 había completado las capturas de menú/carga y seguía con apertura/microcinemática. No se declara CI completa ni ZIP aceptable hasta terminar e inspeccionar ambos.
 
 Límites: CI virtual no certifica Windows/Radeon antigua/Moto G54, tacto físico ni calidad auditiva. 010A sigue sin aceptación; 010B bloqueada.
 
