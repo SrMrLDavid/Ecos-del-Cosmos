@@ -2031,3 +2031,16 @@ Se recupera el plan original: 010A.1 identidad visual; 010A.2 componentes UI; 01
 La matriz de aceptación se amplía para incluir navegación y persistencia completa, carga/transiciones, apertura omitible, legibilidad orbital, impacto con transformación/acreción visible, protocélula, audio escuchado en hardware, compatibilidad/rendimiento físico y paquete reproducible. La CI verde y la revisión Linux/Xvfb no certifican Windows en Radeon antigua ni Moto G54. El PO ha abierto y recorrido el ZIP 010A y reporta funcionamiento general esperado, pero todavía no ha probado todos los bloques de la guía ni ha dado aceptación formal. La observación de descendientes sin autonomía se documenta como limitación biológica actual y requisito de 010B, sin iniciar esa entrega.
 
 El plan anterior contemplaba un relevo, ahora ampliado con inventario de APIs/escenas/datos, contratos de guardado y compatibilidad, matriz de propiedad, sistemas terminados/parciales, pruebas por SHA, riesgos y tareas iniciales para Claude. Claude sigue pausado; 010B no comienza hasta la aceptación expresa de 010A y el relevo a Entrada 011 requiere autorización del PO. No se fusiona ni modifica main.
+
+
+### 14.130 Investigación del editor de organismos y eje morfogenético (25-dic-2026)
+
+Informe: [INVESTIGACION_EDITOR_ORGANISMOS_EJE_MORFOGENETICO_Y_LOCOMOCION_2026-12-25.md](auditorias/INVESTIGACION_EDITOR_ORGANISMOS_EJE_MORFOGENETICO_Y_LOCOMOCION_2026-12-25.md).
+
+Se recupera la decisión previa I-019: editor inmersivo para esculpir cuerpo, colocar partes, usar ADN/presupuesto como restricción, probar capacidades físicas y observar generaciones, linaje y mutaciones ambientales. Se confirma que anatomía, genoma, locomoción, animación procedural, herencia y editor ya estaban previstos para 010B; la nueva propuesta no crea una fase oficial ni altera la puerta de aceptación de 010A.
+
+Se registra el concepto provisional de **eje morfogenético**: una estructura abstracta para organizar forma, simetría, módulos, inserciones y movimiento, sin imponer columna vertebral a todos los seres. En microorganismos puede ser centro celular/polos/simetría; en organismos blandos una cadena flexible; en organismos rígidos ejes y articulaciones; en formas ramificadas o coloniales un grafo anatómico.
+
+Se añaden como referencias externas los repositorios daniellochner/creature, Dev-Sona/Creature-Creator, Revolutionary-Games/Thrive, idlerunner00/procedural-pixel-creatures y BaconEggsRL/procedural-animation. Se corrige la atribución de licencias: daniellochner/creature muestra GPL-3.0, mientras el fork Dev-Sona muestra MIT; Thrive contiene licencias por componentes y no debe tratarse como una única licencia universal. Ningún código o activo externo queda autorizado para incorporación automática. Revisar licencia por archivo, dependencias, plataforma y coste antes de reutilizar.
+
+Dirección de diseño: modo evolución/juego, modo editor/evolución, laboratorio de pruebas y modo linaje; cada rasgo debe tener capacidad, coste y contrapartida, y la anatomía debe alterar comportamiento real. Priorizar GDScript, Godot 4.7.2 y soluciones ligeras; C#/.NET o GDExtension solo tras justificar compatibilidad y rendimiento. Esta investigación es insumo futuro de 010B, no implementación actual ni canon cerrado.
