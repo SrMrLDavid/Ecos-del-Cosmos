@@ -32,6 +32,7 @@ var musica: AudioStreamPlayer
 var cuerpo_central: Node3D
 var capa_fundida: MeshInstance3D
 var luz_choque: OmniLight3D
+var luz_relleno_mundo: OmniLight3D
 var proyectiles: Array = []
 var choques_hechos := 0
 var lunas_nodos: Array = []
@@ -312,6 +313,15 @@ func _crear_colision() -> void:
 	var mf := StandardMaterial3D.new(); mf.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mf.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mf.albedo_color = Color(1.0, 0.45, 0.12, 0.0)
 	capa_fundida.material_override = mf; capa_fundida.scale = Vector3.ONE * 2.6 * 1.02; r.add_child(capa_fundida)
 	luz_choque = OmniLight3D.new(); luz_choque.light_color = Color(1.0, 0.6, 0.3); luz_choque.omni_range = 60.0; luz_choque.light_energy = 0.0; r.add_child(luz_choque)
+	# Luz de relleno desde el lado de cámara: evita que el mundo enfriado quede como una silueta negra.
+	luz_relleno_mundo = OmniLight3D.new()
+	luz_relleno_mundo.name = "LuzRellenoMundo"
+	luz_relleno_mundo.light_color = Color(0.58, 0.72, 0.9)
+	luz_relleno_mundo.light_energy = 2.8
+	luz_relleno_mundo.omni_range = 28.0
+	luz_relleno_mundo.omni_attenuation = 1.0
+	luz_relleno_mundo.position = Vector3(-4.0, 5.0, 8.0)
+	r.add_child(luz_relleno_mundo)
 	# Impactores: llegan con trayectorias desiguales, no todos de frente.
 	var rng := RandomNumberGenerator.new(); rng.seed = Partida.semilla + 11
 	for i in range(1, formacion["cuerpos"]):
@@ -393,6 +403,8 @@ func _mostrar_fase(i: int) -> void:
 		raices[k].visible = (k == i or (i == 4 and k == 3))
 	get_node("LuzEstrella").visible = (i == 2)
 	get_node("LuzSol").visible = (i == 3 or i == 4)
+	if is_instance_valid(luz_relleno_mundo):
+		luz_relleno_mundo.visible = (i == 3 or i == 4)
 	env.background_color = FONDO_ORIGEN[entorno["tipo"]] if i == 5 else Color(0.008, 0.01, 0.02)
 	if i == 4:
 		_enfriar_mundo()
