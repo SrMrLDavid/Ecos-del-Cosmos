@@ -1972,3 +1972,27 @@ Se revalidó el árbol de PR #63 tras §§14.122–14.123. El árbol contiene 35
 Los **20/20 documentos principales bajo `main/docs`** contienen el backlink en la rama propuesta `docs/documento-colmena-auditoria-20261220`. En `main` se verificó **0/20** backlinks: esos cambios siguen siendo parte de PR #63, no están integrados ni aprobados. Los ocho enlaces del archivo GENESIS añadidos en §14.121 existen en las rutas exactas. `docs/COLMENA.md` tiene 1.965 líneas y 214.249 caracteres a este corte.
 
 **Interpretación:** el grafo está completo en la rama documental propuesta, no en `main`. La verificación estática de rutas no sustituye lectura semántica, validación de fuentes externas, pruebas de runtime ni aceptación del PO.
+### 14.125 Auditoría del tablero Trello: metadatos, estados y conexiones documentales (23-dic-2026)
+
+Informe: [AUDITORIA_TABLERO_TRELLO_METADATOS_RELACIONES_2026-12-23.md](auditorias/AUDITORIA_TABLERO_TRELLO_METADATOS_RELACIONES_2026-12-23.md).
+
+El tablero «Ecos del Cosmos» contiene 66 tarjetas: 56 abiertas y 10 archivadas, distribuidas en seis listas (Bandeja 1, Por investigar 42, Por decidir 8, En progreso 2, En revisión 3 y Archivado 10). Ninguna aparece completada. Las 56 tarjetas abiertas tienen etiqueta, pero ninguna tiene miembro asignado ni fecha límite; el tablero no define campos personalizados.
+
+OPS-001 conserva una checklist con 5/8 criterios completos y 3/8 pendientes: completar prioridad/dependencias/aceptación, enlazar PR/rama/commit/archivo cuando exista y revisar duplicados/históricos sin borrar información única. Hay una checklist en OPS-001, cero adjuntos en 66/66 tarjetas y dos comentarios, ambos en DOC-COLMENA-001. Durante la revisión se añadieron enlaces fuente directos a 40 tarjetas.
+
+**Estado:** inventario y conexiones documentales registrados; sincronización operativa de Trello incompleta. No se inventan responsables ni fechas y no se marcan tarjetas como terminadas por inferencia.
+
+### 14.126 Refresco de Colmena, repositorios y tablero — 24-dic-2026
+
+Informe: [AUDITORIA_REFRESCO_COLMENA_REPOS_TRELLO_2026-12-24.md](auditorias/AUDITORIA_REFRESCO_COLMENA_REPOS_TRELLO_2026-12-24.md).
+
+Se reconsultaron los tres repositorios relacionados y sus árboles: Ecos-del-Cosmos/main (273 entradas; 240 archivos/33 carpetas), biblioteca Spore/main (50.565; 49.996/569), rama Spore study (50.581; 50.010/571) y CISPPH/main (155; 137/18). El árbol de `carga/referencias-spore-p1-p2` devolvió respuesta truncada (56.517 entradas visibles); no se certifica su total. Los conteos son estructurales, no lectura ni validación de todos los archivos.
+
+Se confirmó el censo de 97 ramas y 62 PR del repositorio principal (61 abiertas y una cerrada/fusionada a una rama de trabajo, no a main). PR #63 sigue abierta/en borrador, base main. En el corte consultado tenía 103 archivos modificados, 11.859 adiciones y cero eliminaciones; todos bajo `docs/`. Esta actualización añade el informe actual y actualiza el documento Colmena dentro de la misma rama documental. No se modifica main ni código.
+
+**Hallazgo corregido:** el árbol de la rama documental contenía 81 informes bajo `docs/auditorias/`, pero la Colmena enlazaba 80. Faltaba el índice hacia `AUDITORIA_TABLERO_TRELLO_METADATOS_RELACIONES_2026-12-23.md`, que ya tenía backlink y declaraba §14.125. Se incorpora §14.125 para ese informe y §14.126 para esta auditoría. La verificación final debe certificar 82/82 informes enlazados y con retorno, rutas locales completas y backlinks de los 20 documentos principales.
+
+El tablero conserva 66 tarjetas (56 abiertas, 10 archivadas); ninguna abierta aparece completada. El informe §14.125 detalla etiquetas, responsables, fechas, checklist OPS-001 y conexiones. La sincronización operativa continúa incompleta.
+
+**Límites y bloqueos:** la auditoría semántica completa de 62 diffs/97 ramas, estudio profundo de formatos Spore, validación científica fila por fila, pruebas físicas/auditivas y aceptación del PO siguen pendientes. 010A no está aceptada; 010B permanece bloqueada. No declarar Colmena 1.0 completa ni reanudar implementación por inferencia.
+
