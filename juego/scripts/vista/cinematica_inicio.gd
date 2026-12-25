@@ -263,7 +263,7 @@ func _crear_sistema_joven() -> void:
 		planetas_sistema.append(nodo)
 	# Una onda entra al sistema desde fuera.
 	var c := Node3D.new(); c.name = "Fuente"; c.position = Vector3(-130, 10, -70); r.add_child(c)
-	for i in 3:
+	for i in 2:
 		var s2 := _concha_onda(Color(0.6, 0.85, 1.0)); s2.name = "Onda%d" % i; c.add_child(s2)
 
 func _crear_colision() -> void:
@@ -295,13 +295,13 @@ func _crear_colision() -> void:
 	fondo_estelar.name = "FondoEstelar"
 	r.add_child(fondo_estelar)
 
-	var bruma_azul := _luz_suave(Color(0.18, 0.32, 0.58), 118.0, 0.16)
+	var bruma_azul := _luz_suave(Color(0.18, 0.32, 0.58), 64.0, 0.09)
 	bruma_azul.name = "NebulosaLejanaAzul"
-	bruma_azul.position = Vector3(-38.0, 16.0, -100.0)
+	bruma_azul.position = Vector3(-30.0, 12.0, -105.0)
 	r.add_child(bruma_azul)
-	var bruma_cobre := _luz_suave(Color(0.52, 0.24, 0.14), 94.0, 0.11)
+	var bruma_cobre := _luz_suave(Color(0.52, 0.24, 0.14), 58.0, 0.07)
 	bruma_cobre.name = "NebulosaLejanaCobre"
-	bruma_cobre.position = Vector3(48.0, -22.0, -120.0)
+	bruma_cobre.position = Vector3(40.0, -18.0, -115.0)
 	r.add_child(bruma_cobre)
 
 	var p: Dictionary = mundo["datos_sistema"]["planetas"][mundo["planeta"]]
@@ -474,13 +474,17 @@ func _animar_ondas() -> void:
 	for k in raices:
 		var fuente: Node = raices[k].get_node_or_null("Fuente")
 		if fuente == null or not raices[k].visible: continue
-		var vel: float = [28.0, 40.0, 26.0, 24.0][mini(k, 3)]
-		var sep: float = [34.0, 30.0, 26.0, 22.0][mini(k, 3)]
+		var vel: float = [28.0, 24.0, 10.0, 18.0][mini(k, 3)]
+		var sep: float = [34.0, 24.0, 18.0, 18.0][mini(k, 3)]
 		for ch in fuente.get_children():
 			var i: int = int(str(ch.name).trim_prefix("Onda"))
 			var radio: float = fmod(maxf(t - 0.4 * float(i), 0.0) * vel + float(i) * sep, 360.0)
 			ch.scale = Vector3.ONE * maxf(radio, 0.1)
-			var a: float = clampf(14.0 / (radio * 0.18 + 6.0), 0.0, 0.7)
+			var a: float
+			if k == 2:
+				a = clampf(5.5 / (radio * 0.18 + 10.0), 0.0, 0.24)
+			else:
+				a = clampf(14.0 / (radio * 0.18 + 6.0), 0.0, 0.7)
 			a *= clampf((360.0 - radio) / 80.0, 0.0, 1.0)
 			(ch.material_override as ShaderMaterial).set_shader_parameter("alfa", a)
 
