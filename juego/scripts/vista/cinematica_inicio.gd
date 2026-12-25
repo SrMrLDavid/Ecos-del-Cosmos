@@ -248,7 +248,7 @@ func _crear_sistema_joven() -> void:
 		anillo.inner_radius = dist - 0.035
 		anillo.outer_radius = dist + 0.035
 		anillo.rings = 4
-		anillo.radial_segments = 96
+		anillo.ring_segments = 96
 		orbita.mesh = anillo
 		orbita.rotation.x = PI * 0.5 + inclinacion
 		var mo := StandardMaterial3D.new()
