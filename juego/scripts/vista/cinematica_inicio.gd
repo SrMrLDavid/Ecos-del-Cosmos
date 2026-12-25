@@ -572,10 +572,8 @@ func _crear_acrecion(impacto: Dictionary) -> void:
 	material_marca.emission = Color(0.55, 0.16, 0.035) * 0.22
 	marca.material_override = material_marca
 	marca.position = direccion * superficie
-	marca.scale = Vector3.ONE * 0.2
+	marca.scale = Vector3.ONE
 	raiz.add_child(marca)
-	var marca_tween := create_tween()
-	marca_tween.tween_property(marca, "scale", Vector3.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	for i in 8:
 		var tangente := Vector3(-direccion.z, rng.randf_range(-0.35, 0.35), direccion.x).normalized()
 		var inicio := direccion * superficie
@@ -597,7 +595,7 @@ func _crear_acrecion(impacto: Dictionary) -> void:
 		fragmento.material_override = material_roca
 		fragmento.position = inicio
 		raiz.add_child(fragmento)
-		fragmentos_acrecion.append({"nodo": fragmento, "salida": salida, "destino": destino, "progreso": 0.0})
+		fragmentos_acrecion.append({"nodo": fragmento, "inicio": inicio, "salida": salida, "destino": destino, "progreso": 0.0})
 
 func _animar_acrecion(delta: float) -> void:
 	for i in range(fragmentos_acrecion.size() - 1, -1, -1):
@@ -611,7 +609,7 @@ func _animar_acrecion(delta: float) -> void:
 		if u < 0.42:
 			var salida_u := u / 0.42
 			var suave_salida := salida_u * salida_u * (3.0 - 2.0 * salida_u)
-			nodo.position = (dato["nodo"].position as Vector3).lerp(dato["salida"], suave_salida)
+			nodo.position = (dato["inicio"] as Vector3).lerp(dato["salida"], suave_salida)
 		else:
 			var regreso := (u - 0.42) / 0.58
 			var suave_regreso := regreso * regreso * (3.0 - 2.0 * regreso)
