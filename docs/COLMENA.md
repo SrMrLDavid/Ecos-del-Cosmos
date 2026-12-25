@@ -2018,3 +2018,16 @@ Tras probar la candidata 010A en Godot 4.7.2, el PO informa que la apertura y el
 Se registra también la idea del PO de una manzana encerrada en un recipiente: tras una descomposición de duración inconcebible, al abrirlo aparece algo que parece una manzana completa. Se desarrolla como misterio del origen —ciclo, memoria de patrones o percepción incompleta— y se distingue expresamente de una afirmación científica literal. La propuesta queda **no canónica** hasta estudiar la historia antigua que el PO buscará y recibir su aprobación.
 
 La prueba física general de 010A se considera reportada como satisfactoria, pero no equivale a aceptación formal. No se inicia 010B. La auditoría global de archivos, ramas, PR y referencias de los repositorios sigue abierta; esta conexión no se presenta como cierre de Colmena 1.0.
+
+
+### 14.129 Reordenación de prioridades y matriz de aceptación 010A → 010B → Entrada 011 (25-dic-2026)
+
+Informe: [2026-12-25_replanificacion_entrega_010A_010B_y_relevo_011.md](reportes/2026-12-25_replanificacion_entrega_010A_010B_y_relevo_011.md).
+
+El PO propone priorizar el desarrollo del juego y mantener GitHub, Colmena y Trello como soporte continuo de segundo plano. Se adopta el principio: implementar/probar/corregir en primer plano; registrar cambios, decisiones, evidencias y tareas por hitos sin abandonar trazabilidad, backups ni aprobación del PO.
+
+Se recupera el plan original: 010A.1 identidad visual; 010A.2 componentes UI; 010A.3 menú/opciones/pausa/partidas; 010A.4 fondos/carga/transiciones; 010A.5 cámara/cinemática; 010A.6 integración/pruebas/entrega. 010A.6.1 y 010A.6.2 son subdivisiones de integración. No existía una secuencia oficial 010C–010X; no se inventa. Entrada oficial 010 sigue siendo Mundo celular y 011 Célula y etapa; 010A/010B son subentregas internas.
+
+La matriz de aceptación se amplía para incluir navegación y persistencia completa, carga/transiciones, apertura omitible, legibilidad orbital, impacto con transformación/acreción visible, protocélula, audio escuchado en hardware, compatibilidad/rendimiento físico y paquete reproducible. La CI verde y la revisión Linux/Xvfb no certifican Windows en Radeon antigua ni Moto G54. El PO ha abierto y recorrido el ZIP 010A y reporta funcionamiento general esperado, pero todavía no ha probado todos los bloques de la guía ni ha dado aceptación formal. La observación de descendientes sin autonomía se documenta como limitación biológica actual y requisito de 010B, sin iniciar esa entrega.
+
+El plan anterior contemplaba un relevo, ahora ampliado con inventario de APIs/escenas/datos, contratos de guardado y compatibilidad, matriz de propiedad, sistemas terminados/parciales, pruebas por SHA, riesgos y tareas iniciales para Claude. Claude sigue pausado; 010B no comienza hasta la aceptación expresa de 010A y el relevo a Entrada 011 requiere autorización del PO. No se fusiona ni modifica main.
