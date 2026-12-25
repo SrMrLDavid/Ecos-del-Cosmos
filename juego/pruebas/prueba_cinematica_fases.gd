@@ -111,7 +111,7 @@ func _ejecutar() -> void:
 		if hijo.name == "MarcaAcrecion": marcas_iniciales += 1
 	comprobar(fragmentos_iniciales == 8, "cada impacto registra ocho fragmentos para eyección y reacreción")
 	comprobar(marcas_iniciales == 1, "cada impacto deja una marca superficial de remodelación")
-	var fragmentos: Array = cinematica.get("fragmentos_acrecion")
+	fragmentos = cinematica.get("fragmentos_acrecion")
 	var posicion_inicial: Vector3 = fragmentos[0]["nodo"].position
 	cinematica.call("_animar_acrecion", 0.25)
 	fragmentos = cinematica.get("fragmentos_acrecion")
