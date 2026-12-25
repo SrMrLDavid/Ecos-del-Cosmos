@@ -36,6 +36,7 @@ var proyectiles: Array = []
 var choques_hechos := 0
 var lunas_nodos: Array = []
 var particulas: Array = []
+var fragmentos_acrecion: Array[Dictionary] = []
 # ondas
 var conchas: Array = []
 var planetas_sistema: Array = []
@@ -427,6 +428,7 @@ func _process(delta: float) -> void:
 	_animar_ondas()
 	_animar_sistema(delta)
 	_animar_colision(delta)
+	_animar_acrecion(delta)
 	_animar_origen()
 	_mover_camara()
 	for n in lunas_nodos:
@@ -544,6 +546,80 @@ func _impacto(p: Dictionary) -> void:
 	var mat := StandardMaterial3D.new(); mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mat.albedo_color = Color(1.0, 0.7, 0.35)
 	pm.material = mat; pa.mesh = pm; pa.position = p["fin"]
 	r.add_child(pa); pa.emitting = true; particulas.append(pa)
+
+	_crear_acrecion(p)
+
+## Material expulsado que vuelve a incorporarse a la corteza.
+func _crear_acrecion(impacto: Dictionary) -> void:
+	var direccion: Vector3 = (impacto["fin"] as Vector3).normalized()
+	if direccion.length_squared() < 0.001: direccion = Vector3.UP
+	var rng := RandomNumberGenerator.new()
+	rng.seed = Partida.semilla + choques_hechos * 97 + 13
+	var superficie := cuerpo_central.scale.x * 1.04
+	var raiz: Node3D = raices[3]
+	var marca := MeshInstance3D.new()
+	marca.name = "MarcaAcrecion"
+	var malla_marca := SphereMesh.new()
+	malla_marca.radius = 0.13
+	malla_marca.height = 0.12
+	malla_marca.radial_segments = 8
+	malla_marca.rings = 4
+	marca.mesh = malla_marca
+	var material_marca := StandardMaterial3D.new()
+	material_marca.albedo_color = Color(0.16, 0.075, 0.045)
+	material_marca.roughness = 1.0
+	material_marca.emission_enabled = true
+	material_marca.emission = Color(0.55, 0.16, 0.035) * 0.22
+	marca.material_override = material_marca
+	marca.position = direccion * superficie
+	marca.scale = Vector3.ONE * 0.2
+	raiz.add_child(marca)
+	var marca_tween := create_tween()
+	marca_tween.tween_property(marca, "scale", Vector3.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for i in 8:
+		var tangente := Vector3(-direccion.z, rng.randf_range(-0.35, 0.35), direccion.x).normalized()
+		var inicio := direccion * superficie
+		var salida := inicio + direccion * rng.randf_range(1.1, 2.0) + tangente * rng.randf_range(0.35, 1.0)
+		var destino := direccion.rotated(tangente, rng.randf_range(-0.08, 0.08)).normalized() * superficie
+		var fragmento := MeshInstance3D.new()
+		fragmento.name = "FragmentoAcrecion"
+		var roca := SphereMesh.new()
+		roca.radius = rng.randf_range(0.045, 0.095)
+		roca.height = roca.radius * 1.7
+		roca.radial_segments = 6
+		roca.rings = 3
+		fragmento.mesh = roca
+		var material_roca := StandardMaterial3D.new()
+		material_roca.albedo_color = Color(0.42, 0.22, 0.12).lerp(Color(0.9, 0.43, 0.16), rng.randf())
+		material_roca.roughness = 1.0
+		material_roca.emission_enabled = true
+		material_roca.emission = Color(0.8, 0.22, 0.06) * 0.18
+		fragmento.material_override = material_roca
+		fragmento.position = inicio
+		raiz.add_child(fragmento)
+		fragmentos_acrecion.append({"nodo": fragmento, "salida": salida, "destino": destino, "progreso": 0.0})
+
+func _animar_acrecion(delta: float) -> void:
+	for i in range(fragmentos_acrecion.size() - 1, -1, -1):
+		var dato: Dictionary = fragmentos_acrecion[i]
+		var nodo: MeshInstance3D = dato["nodo"]
+		if not is_instance_valid(nodo):
+			fragmentos_acrecion.remove_at(i)
+			continue
+		dato["progreso"] = minf(float(dato["progreso"]) + delta / 1.25, 1.0)
+		var u: float = float(dato["progreso"])
+		if u < 0.42:
+			var salida_u := u / 0.42
+			var suave_salida := salida_u * salida_u * (3.0 - 2.0 * salida_u)
+			nodo.position = (dato["nodo"].position as Vector3).lerp(dato["salida"], suave_salida)
+		else:
+			var regreso := (u - 0.42) / 0.58
+			var suave_regreso := regreso * regreso * (3.0 - 2.0 * regreso)
+			nodo.position = (dato["salida"] as Vector3).lerp(dato["destino"], suave_regreso)
+		if u > 0.82: nodo.scale = Vector3.ONE * (1.0 - (u - 0.82) / 0.18)
+		if u >= 1.0:
+			nodo.queue_free()
+			fragmentos_acrecion.remove_at(i)
 
 func _suavizar_toma(progreso: float) -> float:
 	var u := clampf(progreso, 0.0, 1.0)
