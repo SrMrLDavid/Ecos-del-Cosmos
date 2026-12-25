@@ -39,14 +39,12 @@ Tras el commit se iniciaron tres workflows sobre el mismo SHA:
 - [ORIGIN 001 rendered visual review — run 51800065793](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/51800065793).
 - [ORIGIN 001 010A source review package — run 51800065830](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/51800065830).
 
-En la última consulta de este informe:
-- El import de Godot 4.7.2 concluyó con éxito en los tres workflows.
-- Las pruebas dirigidas de apertura/microcinemática y detección de entrada concluyeron con éxito en el workflow headless y en el workflow de paquete.
-- La batería funcional/UI del workflow headless y del paquete seguía ejecutándose.
-- La revisión renderizada había terminado la importación y estaba pendiente de las capturas.
-- Diagnósticos estrictos, audio estricto, empaquetado y subida del artefacto aún no habían concluido.
+En la consulta posterior del 25-dic-2026:
+- El workflow headless [run 51800065764](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/51800065764) terminó en **success** sobre el SHA corregido. Importación, pruebas dirigidas, detección de entrada, batería funcional/UI, diagnósticos estrictos y audio estricto pasaron. Las pruebas dirigidas registraron `RESULTADO fallos=0`; detección de entrada, 34 comprobaciones y cero fallos; el audio registró `Fallos: 0` y cierre normal. El paso de captura de backtrace quedó omitido porque no hubo aborto.
+- El workflow de paquete run 51800065830 había completado importación, pruebas dirigidas, detección, batería funcional/UI y diagnósticos estrictos; quedaba ejecutar audio estricto y generar/subir el ZIP.
+- El workflow visual run 51800065793 había completado importación, menú/opciones/protocélula/pausa y carga/dioramas; seguía renderizando la apertura y después debía renderizar la microcinemática y subir las capturas.
 
-**No se declara verde la CI completa ni se presenta todavía un ZIP para el PO.** Deben actualizarse este informe y la Colmena con los resultados finales, incluyendo SHA, artefacto, hash y limitaciones.
+**El headless está verde, pero la CI de paquete y la revisión visual todavía no están completas.** No se presenta aún el ZIP al PO; deben verificarse SHA, artefacto, hash y capturas.
 
 ## 5. Revisión de límites y riesgos
 
