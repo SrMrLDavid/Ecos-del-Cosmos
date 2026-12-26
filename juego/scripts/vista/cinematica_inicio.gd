@@ -30,7 +30,6 @@ var musica: AudioStreamPlayer
 
 # colisión
 var cuerpo_central: Node3D
-var cuerpo_central: Node3D
 var cuerpo_objetivo_sistema: Node3D
 var cuerpo_impactador_sistema: Node3D
 var indice_impactador_principal := -1
