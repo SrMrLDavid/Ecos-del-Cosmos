@@ -72,6 +72,7 @@ Pruebas adicionales, solo si tienes una copia de seguridad:
 2. La apertura comienza automáticamente. Comprueba que la secuencia cambia de escala y de escenario, que los botones siguen accesibles y que no aparecen pantallas negras prolongadas.
 3. Pulsa **Omitir** o **Espacio**. Debe entrar a la escena jugable sin pedir confirmaciones adicionales.
 4. Repite el inicio una segunda vez y deja correr la apertura completa. Comprueba el cierre y la entrada a la protocélula.
+5. Durante la apertura, observa las fases del sistema joven y del impacto. En la fase orbital, las pistas deben ser trayectorias elípticas tenues y distinguibles. En la fase de impactos, identifica el mundo objetivo y el protoplaneta que se aproxima; observa contacto, deformación, eyección, fragmentos que regresan, restos que permanecen en órbita y material que escapa. En el mundo enfriado, comprueba que el remanente y los restos ligados no se atraviesan.
 
 La secuencia actual es una presentación procedural provisional. No evalúes como canon definitivo el relato, los diálogos, la duración final o la música: esos aspectos siguen pendientes de decisión del PO.
 
@@ -176,3 +177,56 @@ No tienes que depurar ni modificar scripts: basta con reproducir el problema y d
 - Exportación ejecutable Windows/Android, mientras el paquete no indique expresamente una build exportada y probada.
 
 La aceptación de 010A solo se registra cuando el PO confirma que la revisión exacta del manifiesto cumple tras completar sus pruebas.
+
+
+## 11. Herramientas de administrador y pruebas locales
+
+La candidata incluye una **Consola Admin** para diagnóstico local. Es una herramienta de desarrollo, no una función normal del juego ni un editor de criaturas.
+
+### Acceso
+1. Durante la apertura o la etapa celular, pulsa **F10** o usa el botón **Admin** del HUD.
+2. Introduce la clave de pruebas configurada para esta compilación. No se publica la clave en esta guía ni debe compartirse en capturas públicas.
+3. Al desbloquear, la consola activa `Partida.modo_pruebas`. El guardado normal y el autoguardado quedan bloqueados durante el resto de esa ejecución, incluso si después cierras el panel o bloqueas la consola.
+4. Para volver al modo normal, cierra el juego completamente y vuelve a abrirlo. Los cambios de prueba que no se guardaron se perderán.
+
+**Precaución:** utiliza una ranura de pruebas y conserva una copia/exportación de cualquier partida que te importe. El bloqueo se implementa en el cliente y protege contra escrituras accidentales; no es un sistema de seguridad y no debe exponerse como función en una compilación pública.
+
+### Comandos generales
+- `ayuda`: muestra comandos disponibles y límites.
+- `estado`: muestra el estado de la escena activa, si está soportado.
+- `etapas`: lista las etapas y su estado actual. No desbloquea contenido que todavía no es jugable.
+- `omitir_cinematica`: salta la apertura y solicita entrar a la protocélula.
+
+### Comandos de cinemática
+- `fase 0`: expansión.
+- `fase 1`: galaxia.
+- `fase 2`: sistema joven y órbitas.
+- `fase 3`: aproximación e impactos.
+- `fase 4`: mundo enfriado.
+- `fase 5`: origen celular.
+
+Para revisar la colisión, usa `fase 2` y después `fase 3`; deja correr la secuencia unos segundos. Para inspeccionar el resultado final usa `fase 4`. Si vuelves a la fase 3 después de haberla completado, el evento debe reiniciarse sin duplicar los restos anteriores.
+
+### Comandos de protocélula
+- `llenar_quimica`: completa los requisitos químicos.
+- `adn [cantidad]`: establece la reserva de ADN (por defecto 500).
+- `membrana [0-100]`: establece el porcentaje de membrana.
+- `dividir`: envía la orden de división si la célula está lista.
+- `desbloquear_evolucion`: prepara la finalización de la protocélula en memoria para pruebas.
+- `evolucionar [parte]`: aplica una parte del catálogo actual; `evolucionar` sin argumento lista opciones.
+- `pulsos`: completa los pulsos de la etapa celular en memoria.
+
+Los comandos dependen de la escena activa. Los comandos celulares no son un editor anatómico completo ni implementan las etapas futuras, organismos autónomos o linajes. La consola no puede abrir Procariota, Eucariota, Colonia, Animal o Criatura como etapas jugables si todavía no están implementadas.
+
+### Comprobación manual de la consola
+- [ ] F10 y el botón Admin abren/cerran el panel.
+- [ ] Una clave incorrecta no desbloquea los comandos.
+- [ ] La clave correcta activa el modo de pruebas y muestra la consola.
+- [ ] `ayuda`, `estado` y `etapas` responden sin errores.
+- [ ] `fase 2`, `fase 3` y `fase 4` permiten inspeccionar las tomas indicadas.
+- [ ] `omitir_cinematica` entra en la etapa inicial.
+- [ ] Los comandos celulares muestran el resultado "en memoria" y no escriben en las ranuras.
+- [ ] Cerrar el panel no reactiva el guardado.
+- [ ] Cerrar y volver a abrir el juego restaura el modo normal de guardado.
+- [ ] La interfaz se puede abrir y utilizar con controles táctiles en el Moto G54 y no tapa acciones esenciales.
+

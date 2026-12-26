@@ -1,4 +1,5 @@
 name: ORIGIN 001 010A source review package
+# 010A.5: package the same exact revision used by headless/visual validation after merging PR #65.
 # Consola Admin: la rama de herramientas comparte revisión de regresión y paquete fuente con ORIGIN 001.
 
 on:
@@ -67,14 +68,14 @@ jobs:
           "$GODOT" --version
           "$GODOT" --headless --audio-driver Dummy --editor --path juego --import --quit
 
-      - name: Run opening and microcinematic contract tests
+      - name: Run orbit, impact, opening and microcinematic contract tests after fade callback fix
         shell: bash
         run: |
           set -euo pipefail
           GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
           for SCRIPT in prueba_cinematica_fases.gd prueba_traspaso_cinematica.gd prueba_microcinematica.gd; do
             echo "::group::$SCRIPT"
-            timeout 120s "$GODOT" --headless --audio-driver Dummy --path juego --script "res://pruebas/$SCRIPT"
+            timeout -k 10s 120s "$GODOT" --headless --audio-driver Dummy --path juego --script "res://pruebas/$SCRIPT"
             echo "::endgroup::"
           done
 
@@ -149,6 +150,36 @@ jobs:
             exit 1
           fi
           echo "Aserciones de audio completadas y proceso cerrado normalmente."
+
+      - name: Install Xvfb and software rendering support
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+
+      - name: Capture menu, loading, opening, microcinematic and pause
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          mkdir -p artifacts/visual-review
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_revision_visual.gd
+          rm -rf juego/capturas
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_carga_visual.gd
+          test -n "$(find juego/capturas -maxdepth 1 -type f -name '*.png' -print -quit)"
+          cp juego/capturas/*.png artifacts/visual-review/
+          timeout 150s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_apertura_visual.gd
+          timeout 90s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_microcinematica_visual.gd
+
+      - name: Upload visual review artifact
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: origin001-visual-review-1280x720-${{ github.event.pull_request.head.sha || github.sha }}
+          path: artifacts/visual-review/*.png
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Assemble source-only package and manifest
         shell: bash
