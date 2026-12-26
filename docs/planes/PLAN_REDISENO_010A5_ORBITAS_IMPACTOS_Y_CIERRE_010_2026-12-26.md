@@ -311,3 +311,13 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - Se retiraron las aserciones directas sobre la clase/recurso TorusMesh para mantener el contrato de prueba centrado en el comportamiento visible; se conserva la aserción de zoom FOV y contacto. La transparencia y el fade se verifican en captura.
 - El workflow aplica timeout con terminación forzada tras el margen de gracia para que un test bloqueado no consuma indefinidamente el runner.
 - HEAD actual `fbe0f7ed7a898de4e786f64c3db621589d6ff4ed`; paquete unificado run `51902877444` pendiente.
+
+
+## Continuidad — revisión del 26-dic-2026, corte 07:37 (Bogotá)
+
+- Se revisó el trabajo interrumpido. El HEAD que falló fue `f4a373e...`: el test descubrió un error de sintaxis en la llamada de ocultación del disco temporal (`fade_disco`). Se corrigió el callback usando `Callable(disco_escombros, "hide")`.
+- Antes de esa corrección se eliminó una aserción que asumía que el nodo opcional `DiscoEscombros` siempre existía en una fase en la que todavía no se había creado; esa prueba era inválida por orden de preparación, no evidencia de un fallo de la cinemática.
+- HEAD `fbe0f7ed7a898de4e786f64c3db621589d6ff4ed` superó importación, pruebas dirigidas de cinemática/traspaso/microcinemática, entrada, colección funcional/UI, diagnósticos, audio estricto, capturas 1280×720 y empaquetado (runs PR `51902883322` y `51902883337`). Se inspeccionó el conjunto de capturas: órbitas diferenciadas y aproximación/contacto visibles; la eyección se percibe, pero el cascarón de choque sigue siendo un recurso visual circular bastante notorio en 24.5–28 s. La banda/disco posterior queda más discreta.
+- El callback se corrigió después en HEAD `50ded94179a45464b901f728d12a0cafaa52d941`; el paquete push run `51948872535` está en curso. No se debe atribuir a este HEAD el éxito de los runs de `fbe0f7e...` hasta que finalice la nueva ejecución.
+- Estado de revisión: la continuidad orbital, el contacto y la dispersión se entienden mejor que en la versión anterior; todavía se debe evaluar si reducir aún más el cascarón circular mejoraría la lectura sin perder claridad del impacto. No añadir más cambios visuales hasta inspeccionar el artefacto de `50ded94...` salvo que la nueva captura revele una regresión.
+- No se ha hecho prueba en el equipo físico del PO. El ZIP de CI es fuente Godot, no ejecutable instalable. 010A no está aceptada; 010B/Entrada 011 siguen bloqueadas.
