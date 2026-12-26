@@ -464,6 +464,12 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 	var raiz: Node3D = raices.get(3)
 	if not is_instance_valid(raiz):
 		return
+	var capturar_posicion_orbital := false
+	var posicion_orbital_relativa := Vector3.ZERO
+	if is_instance_valid(cuerpo_objetivo_sistema) and is_instance_valid(cuerpo_impactador_sistema):
+		if cuerpo_objetivo_sistema.get_parent() != raiz and cuerpo_impactador_sistema.get_parent() != raiz:
+			capturar_posicion_orbital = true
+			posicion_orbital_relativa = cuerpo_impactador_sistema.position - cuerpo_objetivo_sistema.position
 	if is_instance_valid(cuerpo_central):
 		if cuerpo_central.get_parent() != raiz:
 			var padre_objetivo := cuerpo_central.get_parent()
@@ -502,7 +508,7 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 		if not p.has("inicio_base"):
 			# En el primer traslado se conserva la posición orbital real del impactor
 			# respecto al objetivo; no aparece teletransportado en el plano cercano.
-			var inicio_orbital := cuerpo_impactador_sistema.position - cuerpo_objetivo_sistema.position
+			var inicio_orbital := posicion_orbital_relativa if capturar_posicion_orbital else Vector3.ZERO
 			var normal_orbital := inicio_orbital.normalized()
 			if normal_orbital.length_squared() < 0.01: normal_orbital = Vector3(0.62, 0.24, 0.74).normalized()
 			var distancia_contacto := radio_objetivo + radio_impactador * 0.72
