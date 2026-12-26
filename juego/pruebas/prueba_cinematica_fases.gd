@@ -24,6 +24,24 @@ func _ejecutar() -> void:
 	var formacion := {"cuerpos": 3, "masas": [1.0, 1.4, 2.0]}
 	var entorno := {"tipo": "poza_termal"}
 
+	# Contrato del catálogo: reproducibilidad, elegibilidad y variedad entre semillas.
+	var evento_semilla_a: Dictionary = CatalogoEventosCosmicos.seleccionar(formacion, 731205)
+	var evento_semilla_b: Dictionary = CatalogoEventosCosmicos.seleccionar(formacion, 731205)
+	comprobar(evento_semilla_a == evento_semilla_b,
+		"la misma semilla produce el mismo suceso y parámetros")
+	var eventos_vistos: Dictionary = {}
+	for semilla_catalogo in range(200):
+		var evento_muestra: Dictionary = CatalogoEventosCosmicos.seleccionar(formacion, semilla_catalogo)
+		eventos_vistos[str(evento_muestra.get("id", ""))] = true
+	comprobar(eventos_vistos.size() == 3,
+		"un conjunto de semillas produce impacto, encuentro cercano y ausencia de gran colisión")
+	var evento_sin_companero: Dictionary = CatalogoEventosCosmicos.seleccionar(
+		{"cuerpos": 1, "masas": [1.0]}, 77)
+	comprobar(str(evento_sin_companero.get("id", "")) == CatalogoEventosCosmicos.SIN_GRAN_COLISION,
+		"sin cuerpos secundarios no se inventa un impacto de protoplanetas")
+	comprobar(str(evento_semilla_a.get("metodo_pesos", "")) == "prototipo_no_calibrado",
+		"los pesos iniciales se identifican como parámetros de diseño, no como frecuencias científicas")
+
 	var script_cinematica: Script = load("res://scripts/vista/cinematica_inicio.gd")
 	var cinematica := Node3D.new()
 	cinematica.set_script(script_cinematica)
