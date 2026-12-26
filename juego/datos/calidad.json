@@ -1,0 +1,12 @@
+{
+  "perfiles": {
+    "baja":  {"nombre": "Baja",  "nivel": 0, "particulas": 0.35, "paso_modelado": 0.22, "paso_modelado_int": 0.28, "hz_animacion": 30, "msaa": 0, "escala_3d_min": 0.6,  "glow": false},
+    "media": {"nombre": "Media", "nivel": 1, "particulas": 0.7,  "paso_modelado": 0.17, "paso_modelado_int": 0.22, "hz_animacion": 60, "msaa": 0, "escala_3d_min": 0.7,  "glow": true},
+    "alta":  {"nombre": "Alta",  "nivel": 2, "particulas": 1.0,  "paso_modelado": 0.14, "paso_modelado_int": 0.2,  "hz_animacion": 60, "msaa": 2, "escala_3d_min": 0.75, "glow": true}
+  },
+  "vigilante": {
+    "fps_objetivo": 30, "ventana_s": 3.0, "ventanas_para_bajar": 2, "ventanas_para_subir": 7,
+    "margen_subir": 1.35, "paso_escala": 0.1
+  },
+  "toque": {"dp_minimo": 48, "dpi_base": 160}
+}

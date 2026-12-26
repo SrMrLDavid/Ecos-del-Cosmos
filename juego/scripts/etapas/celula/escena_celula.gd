@@ -19,10 +19,25 @@ var yaw := 0.0
 var pitch := -0.25
 var dist_cam := 7.0
 var captura := false
+var entrada_cinematica_activa := false
+var tiempo_entrada_cinematica := 0.0
+var distancia_camara_entrada := 7.0
+var fov_entrada := 70.0
+var escala_celula_entrada := 1.0
+var escala_celula_actual := 1.0
+const DURACION_TRASPASO_CINEMATICA := 2.4
+var pausa: Pausa
+var microcinematica: Microcinematica
+var integracion_microcinematica: MicrocinematicaDivision
+var detector_entrada: Node
+const MODO_TECLADO_RATON := 0
+const MODO_MANDO := 1
+const MODO_TACTIL := 2
 var l_dieta: Label
 var hecho_cap := {}
 var t := 0.0
 var direccion_nado := Vector3(0, 0, -1)
+var micro_mm: MultiMeshInstance3D   # microbios sensoriales (1 llamada de dibujo)
 var multi: Array = []         # MultiMeshInstance3D por tipo de molécula
 var onda: MeshInstance3D
 var decorado: DecoradoMicro
@@ -31,10 +46,7 @@ var t_guardado := 0.0
 var genoma: Dictionary
 var guardado_fin := false
 # entrada
-var id_joy := -1
-var origen_joy := Vector2.ZERO
-var mov_tactil := Vector2.ZERO
-var id_mirar := -1
+var tactil := EntradaTactil.new(0.42)
 var sube := false
 var baja := false
 # interfaz
@@ -55,34 +67,82 @@ var panel_evo: PanelContainer
 var botones_evo := {}
 var panel_fin: PanelContainer
 var circulo_joy: Panel
-var snd_amb: AudioStreamPlayer
-var snd_pulso: AudioStreamPlayer
-var snd_burb: AudioStreamPlayer
-var snd_evo: AudioStreamPlayer
+var l_ayuda_entrada: Label
+var tarjeta_ayuda_entrada: PanelContainer
 var temblor := 0.0
 
 func _ready() -> void:
+	add_to_group("admin_objetivo")
 	captura = "--captura" in OS.get_cmdline_user_args()
 	if captura: Cargador.fundir_a(0.0, 0.01)
 	Partida.asegurar()
 	var m := Partida.mundo()
 	planeta = m["planeta"]; entorno = m["entorno"]
 	sim = SimCelula.new(entorno["tipo"], Partida.semilla)
+	if not captura: Partida.recolector = _recoger
+	Eventos.emitir(Eventos.ETAPA_INICIADA, {"etapa": Partida.etapa, "semilla": Partida.semilla, "entorno": entorno["tipo"]})
 	genoma = Genoma.inicial(Partida.semilla)
 	if Partida.etapa == "protocelula" and not captura:
 		sim.macro = Partida.macro if Partida.macro != Vector3.ZERO else sim.macro; sim.adn = Partida.adn
 		for pn in Partida.mejoras:
 			if Genoma.PARTES.has(pn): sim.mejoras.append(pn); genoma = Genoma.con_parte(genoma, pn)
 		if "protocelula" in Partida.completadas: sim.fase = "completo"; guardado_fin = true; sim.pulsos_sentidos = SimCelula.PULSOS_META
-	if Ajustes.nivel() >= 2: get_viewport().msaa_3d = Viewport.MSAA_2X
+	if int(Calidad.perfil_actual().get("msaa", 0)) >= 2: get_viewport().msaa_3d = Viewport.MSAA_2X
 	_crear_mundo()
 	_crear_moleculas()
+	_crear_microbios()
 	criatura = Criatura.new(); add_child(criatura); criatura.aplicar(genoma)
 	camara = Camera3D.new(); camara.far = 1200.0; camara.fov = 70.0; camara.near = 0.05; add_child(camara)
+	_aplicar_traspaso_cinematica()
 	_crear_ui()
-	add_child(Pausa.new())
+	pausa = Pausa.new()
+	add_child(pausa)
+	microcinematica = Microcinematica.new()
+	add_child(microcinematica)
+	integracion_microcinematica = MicrocinematicaDivision.new(microcinematica)
+	detector_entrada = get_node_or_null("/root/DetectorEntrada")
+	if is_instance_valid(detector_entrada) and not detector_entrada.is_connected("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada")):
+		detector_entrada.connect("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada"))
+	_actualizar_ayuda_entrada()
 	_crear_audio()
 	_aviso("%s.\nReúne lípidos, aminoácidos y nucleótidos. Evita el peligro. A lo lejos, algo late." % entorno["titulo"], 7.0)
+
+
+## Consume el encuadre final de la cinemática sin guardar ese estado en la partida.
+func _aplicar_traspaso_cinematica() -> void:
+	var datos := Partida.consumir_traspaso_inicio()
+	if datos.is_empty():
+		return
+	var base: Basis = datos.get("camara_base", Basis.IDENTITY)
+	var rotacion := base.get_euler()
+	yaw = rotacion.y
+	pitch = clampf(rotacion.x, -1.3, 1.3)
+	distancia_camara_entrada = clampf(float(datos.get("camara_distancia", 7.0)), 1.2, 16.0)
+	dist_cam = distancia_camara_entrada
+	fov_entrada = clampf(float(datos.get("camara_fov", 70.0)), 45.0, 85.0)
+	camara.fov = fov_entrada
+	escala_celula_entrada = clampf(float(datos.get("escala_celula", 1.5)) / 1.5, 0.12, 1.0)
+	escala_celula_actual = escala_celula_entrada
+	var objetivo := sim.pos + Vector3(0.0, 0.45, 0.0)
+	camara.global_transform = Transform3D(base, objetivo + base.z * dist_cam)
+	tiempo_entrada_cinematica = 0.0
+	entrada_cinematica_activa = true
+
+## La cámara y la célula crecen desde el mismo encuadre hasta sus valores normales de juego.
+func _actualizar_entrada_cinematica(delta: float) -> void:
+	if not entrada_cinematica_activa:
+		return
+	tiempo_entrada_cinematica += delta
+	var u := clampf(tiempo_entrada_cinematica / DURACION_TRASPASO_CINEMATICA, 0.0, 1.0)
+	var suave := u * u * (3.0 - 2.0 * u)
+	dist_cam = lerpf(distancia_camara_entrada, 7.0, suave)
+	escala_celula_actual = lerpf(escala_celula_entrada, 1.0, suave)
+	camara.fov = lerpf(fov_entrada, 70.0, suave)
+	if u >= 1.0:
+		entrada_cinematica_activa = false
+		escala_celula_actual = 1.0
+		dist_cam = 7.0
+		camara.fov = 70.0
 
 # ------------------------------------------------------------------ mundo
 func _crear_mundo() -> void:
@@ -120,6 +180,25 @@ func _crear_moleculas() -> void:
 		(mallas[k] as Mesh).material = mat
 		var mi := MultiMeshInstance3D.new(); mi.multimesh = mm; add_child(mi); multi.append(mi)
 
+func _crear_microbios() -> void:
+	var sm := SphereMesh.new(); var r := float(sim.microbios.p["radio_visual"]); sm.radius = r; sm.height = r * 2.0; sm.radial_segments = 10; sm.rings = 5
+	var mat := StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true; mat.emission_enabled = true; mat.emission = Color(0.3, 0.85, 0.6); mat.emission_energy_multiplier = 0.7; mat.albedo_color = Color(0.35, 0.8, 0.6)
+	sm.material = mat
+	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = sm; mm.instance_count = sim.microbios.cantidad()
+	micro_mm = MultiMeshInstance3D.new(); micro_mm.multimesh = mm; add_child(micro_mm)
+
+func _actualizar_microbios() -> void:
+	var mm := micro_mm.multimesh
+	for i in sim.microbios.cantidad():
+		var e := sim.microbios.excitacion(i)
+		var contraccion := 1.0 - 0.35 * e
+		var escala: Vector3 = sim.microbios.escala_visual(i)
+		# Cada individuo conserva su morfología y pigmento, incluso al reaccionar al pulso.
+		var forma := Vector3(escala.x, escala.y, escala.z) * contraccion
+		mm.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(forma), sim.microbios.posicion_visual(i, sim.pos)))
+		var pigmento: Color = sim.microbios.pigmento_visual(i)
+		mm.set_instance_color(i, pigmento.lerp(Color(1.0, 0.98, 0.72), e * 0.72))
+
 # ------------------------------------------------------------------ interfaz
 func _crear_ui() -> void:
 	var cl := CanvasLayer.new(); add_child(cl)
@@ -152,9 +231,14 @@ func _crear_ui() -> void:
 		var l := TemaHud.etiqueta(nombres[k], 13, COL_MOL[k]); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(l)
 		var b := TemaHud.barra(COL_MOL[k], 140, 8, float(SimCelula.NECESARIAS)); c.add_child(b); barras.append(b); l_cargas.append(l)
 	# aviso
-	l_aviso = TemaHud.etiqueta("", 24); l_aviso.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	l_aviso.offset_left = -500; l_aviso.offset_right = 500; l_aviso.offset_top = -200; l_aviso.offset_bottom = -120
-	l_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l_aviso.modulate.a = 0.0; cl.add_child(l_aviso)
+	l_aviso = TemaHud.etiqueta("", 22); l_aviso.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	l_aviso.offset_left = -570; l_aviso.offset_right = 570; l_aviso.offset_top = -214; l_aviso.offset_bottom = -118
+	l_aviso.custom_minimum_size = Vector2(1140, 96)
+	l_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l_aviso.clip_text = true
+	l_aviso.modulate.a = 0.0
+	cl.add_child(l_aviso)
 	# botones de acción y vertical (derecha)
 	b_accion = TemaHud.boton("Dividir", 22, true); b_accion.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	b_accion.offset_left = -176; b_accion.offset_right = -24; b_accion.offset_top = -176; b_accion.offset_bottom = -24; b_accion.visible = false
@@ -168,8 +252,24 @@ func _crear_ui() -> void:
 	circulo_joy = Panel.new(); circulo_joy.size = Vector2(150, 150); circulo_joy.visible = false; circulo_joy.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sb := StyleBoxFlat.new(); sb.bg_color = Color(1, 1, 1, 0.08); sb.set_corner_radius_all(75); sb.set_border_width_all(2); sb.border_color = Color(1, 1, 1, 0.35)
 	circulo_joy.add_theme_stylebox_override("panel", sb); cl.add_child(circulo_joy)
+	# Ayuda compacta y dinámica: cambia con el último dispositivo usado.
+	var ayuda := VBoxContainer.new()
+	ayuda.add_theme_constant_override("separation", 2)
+	l_ayuda_entrada = TemaHud.etiqueta("", 12, TemaArtesanal.TINTA)
+	l_ayuda_entrada.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l_ayuda_entrada.custom_minimum_size = Vector2(340, 0)
+	l_ayuda_entrada.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ayuda.add_child(l_ayuda_entrada)
+	tarjeta_ayuda_entrada = TemaHud.tarjeta_de_contenido(ayuda, "papel", 9, 0.88)
+	tarjeta_ayuda_entrada.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	tarjeta_ayuda_entrada.offset_left = 14
+	tarjeta_ayuda_entrada.offset_right = 380
+	tarjeta_ayuda_entrada.offset_top = -102
+	tarjeta_ayuda_entrada.offset_bottom = -14
+	tarjeta_ayuda_entrada.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cl.add_child(tarjeta_ayuda_entrada)
 	# panel de evolución
-	panel_evo = TemaHud.panel(0.88); panel_evo.set_anchors_preset(Control.PRESET_CENTER); panel_evo.offset_left = -330; panel_evo.offset_right = 330; panel_evo.offset_top = -230; panel_evo.offset_bottom = 230
+	panel_evo = TemaHud.panel(0.88); TemaHud.centrar(panel_evo, 660)
 	var ve := VBoxContainer.new(); ve.add_theme_constant_override("separation", 10); panel_evo.add_child(ve)
 	ve.add_child(TemaHud.etiqueta("Evolución", 28, TemaHud.ACENTO))
 	ve.add_child(TemaHud.etiqueta("Gasta ADN para que tu cuerpo cambie. Cada parte nace y crece poco a poco.", 15, TemaHud.TENUE))
@@ -177,44 +277,86 @@ func _crear_ui() -> void:
 		var b := TemaHud.boton("", 18); b.alignment = HORIZONTAL_ALIGNMENT_LEFT; b.custom_minimum_size = Vector2(0, 54)
 		b.pressed.connect(func(): _evolucionar(pn)); ve.add_child(b); botones_evo[pn] = b
 	var bc := TemaHud.boton("Cerrar", 18); bc.pressed.connect(func(): panel_evo.visible = false); ve.add_child(bc)
-	panel_evo.visible = false; cl.add_child(panel_evo)
+	panel_evo.visible = false; cl.add_child(panel_evo); TemaHud.encajar_siempre(panel_evo, get_viewport())
 	# panel final
-	panel_fin = TemaHud.panel(0.9); panel_fin.set_anchors_preset(Control.PRESET_CENTER); panel_fin.offset_left = -400; panel_fin.offset_right = 400; panel_fin.offset_top = -170; panel_fin.offset_bottom = 170
+	panel_fin = TemaHud.panel(0.9); TemaHud.centrar(panel_fin, 800)
 	var vf := VBoxContainer.new(); vf.add_theme_constant_override("separation", 14); panel_fin.add_child(vf)
 	var lf := TemaHud.etiqueta("Hay vida.\nDos células donde antes no había ninguna, y algo que vibra a lo lejos y que aún no entienden.\n\nTu linaje seguirá evolucionando, paso a paso: de célula primitiva a bacteria, de bacteria a célula compleja… Esas etapas se construyen en las próximas entradas. Por ahora puedes seguir nadando.", 20)
 	lf.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; lf.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; lf.custom_minimum_size = Vector2(740, 0); vf.add_child(lf)
 	var b1 := TemaHud.boton("Seguir nadando", 20); b1.pressed.connect(func(): panel_fin.visible = false); vf.add_child(b1)
 	var b3 := TemaHud.boton("Volver al menú", 20); b3.pressed.connect(func(): Cargador.ir_a("res://escenas/menu.tscn", false)); vf.add_child(b3)
-	panel_fin.visible = false; cl.add_child(panel_fin)
+	panel_fin.visible = false; cl.add_child(panel_fin); TemaHud.encajar_siempre(panel_fin, get_viewport())
 
 func _crear_audio() -> void:
-	snd_amb = AudioStreamPlayer.new(); var a = load("res://audio/ambiente_origen.ogg"); if a: a.loop = true; snd_amb.stream = a
-	snd_amb.volume_db = -8.0; snd_amb.bus = &"Musica"; add_child(snd_amb); snd_amb.play()
-	snd_pulso = AudioStreamPlayer.new(); snd_pulso.stream = load("res://audio/pulso_eco.ogg"); snd_pulso.bus = &"Efectos"; snd_pulso.volume_db = -10.0; add_child(snd_pulso)
-	snd_burb = AudioStreamPlayer.new(); snd_burb.stream = load("res://audio/burbuja.ogg"); snd_burb.bus = &"Efectos"; snd_burb.volume_db = -14.0; add_child(snd_burb)
-	snd_evo = AudioStreamPlayer.new(); snd_evo.stream = load("res://audio/eco_recogido.ogg"); snd_evo.bus = &"Efectos"; snd_evo.volume_db = -8.0; add_child(snd_evo)
+	Sonido.ambiente(str(entorno["tipo"]))     # paisaje sonoro del hábitat (se genera en segundo plano y entra en fundido)
+	Sonido.musica("ambiente_origen", -16.0)   # la música de fondo queda baja; el ambiente del hábitat es la capa principal
 
 func _aviso(texto: String, seg: float) -> void:
 	l_aviso.text = texto
+	# Los avisos extensos conservan margen de lectura sin invadir el borde de la vista.
+	l_aviso.add_theme_font_size_override("font_size", 20 if texto.length() > 78 else 22)
 	var tw := create_tween(); l_aviso.modulate.a = 0.0
 	tw.tween_property(l_aviso, "modulate:a", 1.0, 0.6); tw.tween_interval(seg); tw.tween_property(l_aviso, "modulate:a", 0.0, 0.8)
 
 # ------------------------------------------------------------------ acciones
 func _accion() -> void:
+	if microcinematica != null and microcinematica.activa:
+		return
 	if sim.fase == "lista":
 		if sim.dividir():
 			b_accion.visible = false
 			_aviso("La membrana se estrecha… y se parte en dos. Ahora hay dos.", 4.0)
 			_hijas()
+			_iniciar_microcinematica_primera_division()
 	elif sim.fase in ["dividida", "completo"]:
 		panel_evo.visible = not panel_evo.visible
 		_refrescar_evo()
 
+## Solo el primer evento de división genera una microcinemática; nunca cada recurso o acción repetida.
+func _iniciar_microcinematica_primera_division() -> void:
+	if integracion_microcinematica == null or pausa == null:
+		return
+	var controles: Array[CanvasItem] = [b_sube, b_baja, b_accion, tarjeta_ayuda_entrada]
+	integracion_microcinematica.iniciar_primera_division(
+		sim,
+		captura,
+		hijas_nodos,
+		camara,
+		_actualizar_visual_hijas,
+		pausa.boton_pausa,
+		l_aviso,
+		controles,
+		circulo_joy,
+		tactil.activo
+	)
+
 func _hijas() -> void:
-	for h in hijas_nodos: h.queue_free()
+	for h in hijas_nodos:
+		h.queue_free()
 	hijas_nodos.clear()
 	for i in 2:
-		var h := Criatura.new(); add_child(h); h.aplicar(genoma); h.scale = Vector3.ONE * 0.85; hijas_nodos.append(h)
+		var h := Criatura.new()
+		add_child(h)
+		h.aplicar(genoma)
+		h.scale = Vector3.ONE * 0.85
+		hijas_nodos.append(h)
+	_actualizar_visual_hijas()
+
+## Actualiza la posición inicial de las dos hijas en el mismo instante en que nacen.
+## También se usa antes de una microcinemática, porque durante ella la simulación no avanza.
+func _actualizar_visual_hijas() -> void:
+	for i in hijas_nodos.size():
+		var h: Node3D = hijas_nodos[i]
+		var off := Vector3(
+			sin(t * 0.8 + i * 3.0) * 2.2 + (3.0 if i == 0 else -3.0),
+			cos(t * 0.6 + i) * 0.9,
+			sin(t * 0.5 + i) * 2.0
+		)
+		h.global_position = sim.pos + off
+		h.global_transform.basis = Basis.looking_at(
+			direccion_nado.rotated(Vector3.UP, 0.4 if i == 0 else -0.4),
+			Vector3.UP
+		).scaled(Vector3.ONE * 0.85)
 
 func _refrescar_evo() -> void:
 	for pn in botones_evo:
@@ -228,56 +370,113 @@ func _evolucionar(pn: String) -> void:
 	genoma = Genoma.con_parte(genoma, pn)
 	criatura.aplicar(genoma, true, 4)
 	for h in hijas_nodos: h.aplicar(genoma)
-	snd_evo.play(); _refrescar_evo()
+	Sonido.efecto("evolucion"); _refrescar_evo()
 	_aviso("Algo nuevo crece en tu cuerpo: %s." % Genoma.PARTES[pn]["nombre"], 3.5)
 
 # ------------------------------------------------------------------ entrada
+func _input(ev: InputEvent) -> void:
+	# El componente intercepta antes de que el panel de pausa capture Escape.
+	if integracion_microcinematica != null and integracion_microcinematica.procesar_entrada(ev):
+		get_viewport().set_input_as_handled()
+
 func _unhandled_input(ev: InputEvent) -> void:
+	if microcinematica != null and microcinematica.activa:
+		get_viewport().set_input_as_handled()
+		return
 	var vs := get_viewport().get_visible_rect().size
-	if ev is InputEventScreenTouch:
-		if ev.pressed:
-			if ev.position.x < vs.x * 0.42 and id_joy == -1:
-				id_joy = ev.index; origen_joy = ev.position; circulo_joy.visible = true; circulo_joy.position = ev.position - Vector2(75, 75)
-			elif ev.position.x >= vs.x * 0.42 and id_mirar == -1:
-				id_mirar = ev.index
-		else:
-			if ev.index == id_joy: id_joy = -1; mov_tactil = Vector2.ZERO; circulo_joy.visible = false
-			if ev.index == id_mirar: id_mirar = -1
-	elif ev is InputEventScreenDrag:
-		if ev.index == id_joy:
-			var d: Vector2 = (ev.position - origen_joy) / 70.0
-			mov_tactil = Vector2(d.x, -d.y).limit_length(1.0)
-		elif ev.index == id_mirar:
-			_mirar(ev.relative * 0.006)
-	elif ev is InputEventMouseMotion:
+	var g := Vector2.ZERO
+	if _usa_entrada_tactil():
+		g = tactil.procesar(ev, vs)
+	else:
+		tactil.reiniciar()
+	Entrada.tactil_mover = tactil.mov
+	circulo_joy.visible = _usa_entrada_tactil() and tactil.activo
+	if tactil.activo: circulo_joy.position = tactil.origen - Vector2(75, 75)
+	_actualizar_ayuda_entrada()
+	if g != Vector2.ZERO: _mirar(g * 0.006)
+	if ev is InputEventMouseMotion:
 		if ev.device != -1 and (ev.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0: _mirar(ev.relative * 0.004)
-	elif ev is InputEventKey and ev.pressed and ev.keycode == KEY_SPACE:
+	elif Entrada.es(ev, "accion"):
 		_accion()
 	elif ev is InputEventMouseButton and ev.pressed and ev.device != -1:
 		if ev.button_index == MOUSE_BUTTON_WHEEL_UP: dist_cam = maxf(4.5, dist_cam - 0.7)
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN: dist_cam = minf(16.0, dist_cam + 0.7)
 
+func _exit_tree() -> void:
+	if is_instance_valid(detector_entrada) and detector_entrada.is_connected("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada")):
+		detector_entrada.disconnect("modo_cambiado", Callable(self, "_al_cambiar_modo_entrada"))
+	if integracion_microcinematica != null:
+		integracion_microcinematica.liberar()
+	tactil.reiniciar()
+	Entrada.tactil_mover = Vector2.ZERO
+	Partida.recolector = Callable()
+
+func _usa_entrada_tactil() -> bool:
+	return is_instance_valid(detector_entrada) and bool(detector_entrada.call("usa_controles_tactiles"))
+
+func _modo_entrada_actual() -> int:
+	return int(detector_entrada.get("modo_actual")) if is_instance_valid(detector_entrada) else MODO_TECLADO_RATON
+
+func _etiqueta_entrada(accion: String) -> String:
+	return str(detector_entrada.call("etiqueta_accion", accion)) if is_instance_valid(detector_entrada) else accion
+
+func _al_cambiar_modo_entrada(_modo: int, _dispositivo_id: int, _nombre: String) -> void:
+	if not _usa_entrada_tactil():
+		tactil.reiniciar()
+		Entrada.tactil_mover = Vector2.ZERO
+	_actualizar_ayuda_entrada()
+
+func _actualizar_ayuda_entrada() -> void:
+	if not is_instance_valid(l_ayuda_entrada):
+		return
+	if microcinematica != null and microcinematica.activa:
+		l_ayuda_entrada.visible = false
+		if is_instance_valid(tarjeta_ayuda_entrada):
+			tarjeta_ayuda_entrada.visible = false
+		return
+	match _modo_entrada_actual():
+		MODO_TACTIL:
+			l_ayuda_entrada.text = "Mover: joystick · Altura: ▲/▼ · Mirar: desliza · Acción: Dividir"
+			l_ayuda_entrada.visible = not tactil.activo
+		MODO_MANDO:
+			l_ayuda_entrada.text = "Stick izq. mover · Der. mirar · %s acción · %s pausa" % [_etiqueta_entrada("accion"), _etiqueta_entrada("pausa")]
+			l_ayuda_entrada.visible = true
+		_:
+			l_ayuda_entrada.text = "WASD mover · Ratón mirar · %s acción · %s pausa" % [_etiqueta_entrada("accion"), _etiqueta_entrada("pausa")]
+			l_ayuda_entrada.visible = true
+	# Las flechas ▲/▼ son controles táctiles, no botones flotantes sobre teclado o mando.
+	if is_instance_valid(b_sube):
+		b_sube.visible = _modo_entrada_actual() == MODO_TACTIL
+	if is_instance_valid(b_baja):
+		b_baja.visible = _modo_entrada_actual() == MODO_TACTIL
+	if is_instance_valid(tarjeta_ayuda_entrada):
+		tarjeta_ayuda_entrada.visible = l_ayuda_entrada.visible
+
 func _mirar(rel: Vector2) -> void:
 	yaw -= rel.x
 	pitch = clampf(pitch - rel.y, -1.3, 1.3)
 
-func _teclas() -> Vector2:
-	var v := Vector2.ZERO
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP): v.y += 1
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN): v.y -= 1
-	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): v.x += 1
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): v.x -= 1
-	return v
-
 # ------------------------------------------------------------------ bucle
 func _process(delta: float) -> void:
+	# La escena se queda inmóvil mientras la cámara del microevento se anima en su propio CanvasLayer.
+	if microcinematica != null and microcinematica.activa:
+		return
 	t += delta
+	_actualizar_entrada_cinematica(delta)
 	var base := Basis.from_euler(Vector3(pitch, yaw, 0.0))
+	# El stick derecho controla la mirada sin interferir con ratón ni gestos táctiles.
+	var mirada_mando := Entrada.mirar()
+	if mirada_mando.length_squared() > 0.0001:
+		_mirar(mirada_mando * delta * 2.4)
+		base = Basis.from_euler(Vector3(pitch, yaw, 0.0))
+	circulo_joy.visible = _usa_entrada_tactil() and tactil.activo
+	_actualizar_ayuda_entrada()
 	var mov := Vector3.ZERO
-	var m2 := mov_tactil + _teclas()
+	var m2 := Entrada.mover()
 	mov = (-base.z * m2.y + base.x * m2.x)
-	if sube or Input.is_key_pressed(KEY_E) or Input.is_key_pressed(KEY_SHIFT): mov += Vector3.UP
-	if baja or Input.is_key_pressed(KEY_Q) or Input.is_key_pressed(KEY_CTRL): mov += Vector3.DOWN
+	if sube: mov += Vector3.UP
+	if baja: mov += Vector3.DOWN
+	mov += Vector3.UP * Entrada.vertical()
 	if captura: mov = _auto()
 	var fase_antes := sim.fase
 	sim.paso(delta, mov)
@@ -288,19 +487,90 @@ func _process(delta: float) -> void:
 	if t_guardado > 20.0 and not captura: t_guardado = 0.0; _guardar()
 	if captura: _capturar()
 
-func _guardar() -> void:
+## Interfaz controlada por ConsolaAdmin. Solo existe para acelerar pruebas locales.
+func admin_estado() -> Dictionary:
+	return {"escena": "protocelula", "fase": sim.fase, "membrana": sim.membrana, "quimica": sim.carga.duplicate(), "adn": sim.adn, "pulsos": sim.pulsos_sentidos, "divisiones": sim.divisiones, "mejoras": sim.mejoras.duplicate()}
+
+func admin_ejecutar(comando: String, args: Array) -> String:
+	match comando:
+		"llenar_quimica":
+			for k in 3: sim.carga[k] = SimCelula.NECESARIAS
+			if sim.fase == "quimica": sim.fase = "lista"
+			b_accion.visible = sim.fase == "lista"
+			_actualizar_ui()
+			return "Química completada. La célula ya puede dividirse."
+		"adn":
+			var cantidad := clampi(int(args[0]) if args.size() > 0 else 500, 0, 1000000)
+			sim.adn = cantidad
+			_actualizar_ui()
+			return "ADN establecido en %d." % sim.adn
+		"membrana":
+			sim.membrana = clampf(float(args[0]) if args.size() > 0 else 100.0, 0.0, 100.0)
+			_actualizar_ui()
+			return "Membrana: %.1f%%." % sim.membrana
+		"dividir":
+			if sim.fase == "quimica":
+				for k in 3: sim.carga[k] = SimCelula.NECESARIAS
+				sim.fase = "lista"
+			if sim.fase != "lista": return "La división requiere fase lista; usa desbloquear_evolucion para preparar una prueba completa."
+			_accion()
+			return "Orden de división enviada; se conserva la microcinemática de división."
+		"desbloquear_evolucion":
+			if sim.fase == "quimica" or sim.fase == "lista":
+				if sim.fase == "quimica":
+					for k in 3: sim.carga[k] = SimCelula.NECESARIAS
+					sim.fase = "lista"
+				if sim.dividir(): _hijas()
+			if hijas_nodos.is_empty(): _hijas()
+			sim.divisiones = maxi(sim.divisiones, 1)
+			sim.pulsos_sentidos = SimCelula.PULSOS_META
+			sim.fase = "completo"
+			sim.adn = maxi(sim.adn, 10000)
+			if not "protocelula" in Partida.completadas: Partida.completadas.append("protocelula")
+			panel_fin.visible = true
+			_actualizar_ui()
+			return "Protocélula completada en memoria para pruebas: descendientes creados y 10000 ADN mínimo. El guardado normal está bloqueado."
+		"pulsos":
+			if sim.fase not in ["dividida", "completo"]: return "Primero debes dividirte."
+			if hijas_nodos.is_empty(): _hijas()
+			sim.divisiones = maxi(sim.divisiones, 1)
+			sim.pulsos_sentidos = SimCelula.PULSOS_META
+			sim.fase = "completo"
+			if not "protocelula" in Partida.completadas: Partida.completadas.append("protocelula")
+			panel_fin.visible = true
+			_actualizar_ui()
+			return "Pulsos completados en memoria. La etapa celular queda marcada como terminada; el guardado normal está bloqueado."
+		"evolucionar":
+			if args.is_empty(): return "Partes disponibles: " + str(Genoma.PARTES.keys())
+			var parte := str(args[0])
+			if not Genoma.PARTES.has(parte): return "Parte desconocida. Usa evolucionar sin argumentos para listar opciones."
+			if sim.fase not in ["dividida", "completo"]:
+				sim.fase = "completo"; sim.pulsos_sentidos = SimCelula.PULSOS_META
+			if hijas_nodos.is_empty(): _hijas()
+			sim.divisiones = maxi(sim.divisiones, 1)
+			sim.adn = maxi(sim.adn, int(Genoma.PARTES[parte]["coste"]))
+			_evolucionar(parte)
+			_actualizar_ui()
+			return "Evolución aplicada: %s." % parte if sim.tiene(parte) else "No se pudo aplicar esa evolución."
+		_ :
+			return "Comando no disponible en la etapa celular: %s." % comando
+
+func _recoger() -> void:
 	Partida.pulsos = sim.pulsos_sentidos; Partida.mejoras = sim.mejoras.duplicate(); Partida.adn = sim.adn; Partida.macro = sim.macro
+
+func _guardar() -> void:
+	_recoger()
 	Partida.guardar()
 
 func _eventos(fase_antes: String) -> void:
 	for c in sim.comidas: criatura.ingerir(c["pos"], COL_MOL[int(c["tipo"])])
 	sim.comidas.clear()
 	if sim.evento_recoger:
-		sim.evento_recoger = false; snd_burb.pitch_scale = randf_range(0.9, 1.25); snd_burb.play()
+		sim.evento_recoger = false; Sonido.efecto("comer", 0.0, randf_range(0.9, 1.25))
 	if sim.pulso_emitido:
-		sim.pulso_emitido = false; snd_pulso.volume_db = -14.0; snd_pulso.play(); onda.visible = true
+		sim.pulso_emitido = false; Sonido.efecto("pulso", -6.0); onda.visible = true
 	if sim.estremecimiento > 0.98:
-		snd_pulso.volume_db = -3.0; snd_pulso.play(); _aviso("Algo vibra…", 2.5)
+		Sonido.efecto("membrana"); Sonido.efecto("eco", 0.0); _aviso("Algo vibra…", 2.5)
 		destello.color.a = 0.25; create_tween().tween_property(destello, "color:a", 0.0, 0.7)
 	if sim.fase == "lista" and fase_antes != "lista":
 		b_accion.text = "Dividir"; b_accion.visible = true
@@ -315,15 +585,11 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 	if sim.vel.length() > 0.8:
 		direccion_nado = direccion_nado.slerp(sim.vel.normalized(), clampf(delta * 5.0, 0.0, 1.0)).normalized()
 	var arriba := Vector3.UP if absf(direccion_nado.dot(Vector3.UP)) < 0.97 else Vector3.RIGHT
-	criatura.global_transform = Transform3D(Basis.looking_at(direccion_nado, arriba).scaled(Vector3.ONE * 1.5), sim.pos)
+	criatura.global_transform = Transform3D(Basis.looking_at(direccion_nado, arriba).scaled(Vector3.ONE * 1.5 * escala_celula_actual), sim.pos)
 	criatura.estrem = sim.estremecimiento
 	l_dieta.text = Genoma.dieta(genoma)
 	criatura.avanzar(sim.vel, delta)
-	for i in hijas_nodos.size():
-		var h: Node3D = hijas_nodos[i]
-		var off := Vector3(sin(t * 0.8 + i * 3.0) * 2.2 + (3.0 if i == 0 else -3.0), cos(t * 0.6 + i) * 0.9, sin(t * 0.5 + i) * 2.0)
-		h.global_position = (sim.hijas[i] as Vector3) if false else sim.pos + off + Vector3(0, 0, 0)
-		h.global_transform.basis = Basis.looking_at(direccion_nado.rotated(Vector3.UP, 0.4 * (1 if i == 0 else -1)), Vector3.UP).scaled(Vector3.ONE * 0.85)
+	_actualizar_visual_hijas()
 	var cuenta := [0, 0, 0]
 	for i in sim.moleculas.size():
 		var k: int = sim.moleculas[i]["tipo"]; var mm: MultiMesh = (multi[k] as MultiMeshInstance3D).multimesh
@@ -332,6 +598,7 @@ func _actualizar_visual(delta: float, base: Basis) -> void:
 		var b := Basis.from_euler(Vector3(t * 0.7 + j, t * 0.5 + j * 2.0, 0.0))
 		if not sim.activa(i): b = b.scaled(Vector3.ZERO)
 		mm.set_instance_transform(j, Transform3D(b, sim.molecula_visual(i)))
+	_actualizar_microbios()
 	# cámara en tercera persona con suavizado
 	var objetivo := sim.pos + base.z * dist_cam + Vector3(0, 0.45, 0)
 	camara.global_position = camara.global_position.lerp(objetivo, clampf(delta * 6.0, 0.0, 1.0))
@@ -357,7 +624,7 @@ func _actualizar_ui() -> void:
 	l_escala.text = sim.texto_escala() + (" · calor %d%%" % int(sim.mundo.calor(sim.macro) * 100.0) if sim.mundo.tiene_fuente() else "")
 	for k in 3: (barras[k] as ProgressBar).value = sim.carga[k]
 	l_adn.text = "ADN %d" % sim.adn
-	l_ecos.text = "Pulsos %d/%d" % [sim.pulsos_sentidos, SimCelula.PULSOS_META]
+	l_ecos.text = "Pulsos %d/%d" % [mini(sim.pulsos_sentidos, SimCelula.PULSOS_META), SimCelula.PULSOS_META]
 	if sim.fase in ["dividida", "completo"]:
 		b_accion.text = "Evolucionar"; b_accion.visible = true
 	flecha.visible = sim.tiene("mecanorreceptor") and sim.radio_pulso >= 0.0

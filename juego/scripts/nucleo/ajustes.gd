@@ -5,7 +5,9 @@ extends RefCounted
 
 const RUTA := "user://ajustes.json"
 static var calidad := "auto"       # auto | baja | media | alta
+static var maestro := 1.0
 static var musica := 0.8
+static var ambiente := 0.8
 static var efectos := 0.9
 static var mostrar_fps := false
 static var cargado := false
@@ -18,14 +20,19 @@ static func cargar() -> void:
 	var d: Variant = JSON.parse_string(f.get_as_text())
 	if typeof(d) != TYPE_DICTIONARY: return
 	if str(d.get("calidad", "auto")) in ["auto", "baja", "media", "alta"]: calidad = str(d["calidad"])
+	maestro = clampf(float(d.get("maestro", 1.0)), 0.0, 1.0)
 	musica = clampf(float(d.get("musica", 0.8)), 0.0, 1.0)
+	ambiente = clampf(float(d.get("ambiente", 0.8)), 0.0, 1.0)
 	efectos = clampf(float(d.get("efectos", 0.9)), 0.0, 1.0)
 	mostrar_fps = bool(d.get("mostrar_fps", false))
 
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
-	if f == null: return
-	f.store_string(JSON.stringify({"calidad": calidad, "musica": musica, "efectos": efectos, "mostrar_fps": mostrar_fps}))
+	if f == null:
+		Registro.anotar("error", "ajustes: no se pudo guardar"); return
+	f.store_string(JSON.stringify({"calidad": calidad, "maestro": maestro, "musica": musica, "ambiente": ambiente, "efectos": efectos, "mostrar_fps": mostrar_fps}))
+	Calidad.reiniciar()
+	Eventos.emitir(Eventos.AJUSTE_CAMBIADO, {"calidad": calidad, "musica": musica, "efectos": efectos})
 
 ## Nivel efectivo: 0 baja, 1 media, 2 alta.
 static func nivel() -> int:
@@ -43,23 +50,16 @@ static func nivel_auto(adaptador: String, movil: bool, nucleos: int) -> int:
 	if movil: return 0 if nucleos <= 4 else 1
 	return 1 if nucleos <= 4 else 2
 
-static func preparar_buses() -> void:
-	if not cargado: cargar()
-	for nombre in ["Musica", "Efectos"]:
-		if AudioServer.get_bus_index(nombre) == -1:
-			AudioServer.add_bus(); AudioServer.set_bus_name(AudioServer.bus_count - 1, nombre)
-	aplicar_volumen()
+## Los buses y volúmenes los gestiona `Sonido`; estas dos quedan como puerta de compatibilidad.
+static func preparar_buses() -> void: Sonido.preparar_buses()
 
-static func aplicar_volumen() -> void:
-	var im := AudioServer.get_bus_index("Musica"); var ie := AudioServer.get_bus_index("Efectos")
-	if im >= 0: AudioServer.set_bus_volume_db(im, linear_to_db(maxf(musica, 0.0001)))
-	if ie >= 0: AudioServer.set_bus_volume_db(ie, linear_to_db(maxf(efectos, 0.0001)))
+static func aplicar_volumen() -> void: Sonido.aplicar_volumen()
 
 ## Multiplicador de cantidad de partículas según el nivel.
-static func factor_particulas() -> float: return [0.35, 0.7, 1.0][nivel()]
+static func factor_particulas() -> float: return float(Calidad.perfil_actual().get("particulas", 1.0))
 static func paso_modelado(intermedio: bool) -> float:
-	var n := nivel()
-	return [0.28, 0.22, 0.2][n] if intermedio else [0.22, 0.17, 0.14][n]
+	var p := Calidad.perfil_actual()
+	return float(p.get("paso_modelado_int" if intermedio else "paso_modelado", 0.2))
 
 # ---- Etapas protegidas: si el juego se cierra a mitad de una etapa gráfica, la próxima vez esa etapa se omite sola.
 const RUTA_ETAPAS := "user://etapas.json"
@@ -97,7 +97,6 @@ static func etapa_fin(n: String) -> void:
 static func reiniciar_etapas() -> void:
 	etapas_off = []; etapa_pendiente = ""; _guardar_etapas()
 
+## Se conserva por compatibilidad: ahora escribe en Registro (anillo en memoria + registro.log), no en registro.txt.
 static func registro(msg: String) -> void:
-	var f := FileAccess.open("user://registro.txt", FileAccess.READ_WRITE if FileAccess.file_exists("user://registro.txt") else FileAccess.WRITE)
-	if f == null: return
-	f.seek_end(); f.store_line("%s  %s" % [Time.get_time_string_from_system(), msg]); f.flush()
+	Registro.anotar("juego", msg)

@@ -14,7 +14,35 @@ func _ready() -> void:
 	capa = CanvasLayer.new(); capa.layer = 100; add_child(capa)
 	velo = ColorRect.new(); velo.color = Color(0.01, 0.02, 0.04, 1.0); velo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	velo.set_anchors_preset(Control.PRESET_FULL_RECT); capa.add_child(velo)
-	Ajustes.preparar_buses()
+	Sonido.preparar()
+	Registro.iniciar_sesion()
+	Partidas.preparar()
+	Entrada.preparar()
+	Calidad.aplicar(get_viewport())
+	get_tree().root.go_back_requested.connect(_al_atras_sistema)
+
+var _t_volcado := 0.0
+
+## Botón «atrás» del sistema (Android). Lo atiende la escena activa vía Entrada.al_atras; durante un cambio de escena se ignora.
+func _al_atras_sistema() -> void:
+	if cambiando: return
+	Entrada.atras()
+
+## El rastro se vuelca cada pocos segundos; en pausa y al cerrar, de inmediato.
+func _process(d: float) -> void:
+	Calidad.paso(d, get_viewport())
+	_t_volcado += d
+	if _t_volcado >= 3.0:
+		_t_volcado = 0.0; Registro.volcar()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		Partida.guardar_ahora()
+		Registro.cerrar_limpio()
+	elif what == NOTIFICATION_APPLICATION_PAUSED:
+		Registro.anotar("sesion", "aplicación en segundo plano"); Partida.guardar_ahora(); Registro.volcar(); Sonido.segundo_plano(true)
+	elif what == NOTIFICATION_APPLICATION_RESUMED:
+		Registro.anotar("sesion", "aplicación en primer plano"); Sonido.segundo_plano(false)
 
 func fundir_a(alfa: float, seg: float) -> void:
 	var tw := create_tween(); tw.tween_property(velo, "color:a", alfa, seg).set_trans(Tween.TRANS_SINE)
@@ -24,6 +52,8 @@ func fundir_a(alfa: float, seg: float) -> void:
 func ir_a(ruta: String, con_carga: bool = true, tipo: String = "partida") -> void:
 	if cambiando: return
 	cambiando = true
+	Eventos.emitir(Eventos.ESCENA_CAMBIA, {"a": ruta, "con_carga": con_carga})
+	Registro.volcar()
 	await fundir_a(1.0, 0.35)
 	if con_carga:
 		destino = ruta; tipo_carga = tipo

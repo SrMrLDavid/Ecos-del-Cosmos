@@ -1,0 +1,7 @@
+	bodies	disable_if_dynamic_enabled	omni_attenuation	omni_range	light_energy	shadow_enabled
+Type	ARRAY[STRING_NAME]	BOOL	FLOAT	FLOAT	FLOAT	BOOL
+Unit				au	m^0.4	
+Default		TRUE				FALSE
+Prefix/OMNI_LIGHT_						
+SUN	STAR_SUN		0.4	120	5e4	
+# See dynamic_lights.tsv. You probably want that!						

@@ -1,0 +1,648 @@
+# Third-Party Copyright and License Information
+
+This document provides copyright and license information for third-party software and files used in "I, Voyager" software distributed from https://www.ivoyager.dev and https://github.com/ivoyager.
+
+The master version of this file is maintained [here](https://github.com/ivoyager/asset_downloads/blob/master/3RD_PARTY.md).
+
+**Contact:** Charlie Whitfield (mail@ivoyager.dev)
+
+---
+
+## Software
+
+### Godot Engine
+
+I, Voyager software distributions run on the [Godot Engine](https://godotengine.org/) and were developed using the Godot Engine editor. Licensing information for files used in Godot Engine can be found [here](https://github.com/godotengine/godot/blob/master/COPYRIGHT.txt).
+
+- **Copyright:** 2014-present, Godot Engine [contributors](https://github.com/godotengine/godot/blob/master/AUTHORS.md); 2007-2014, Juan Linietsky, Ariel Manzur  
+- **License:** [MIT](#mit)
+
+
+## Files
+
+These files are located in subdirectories of `/addons/ivoyager_assets/` in project development builds and distributed from [this repository](https://github.com/ivoyager/asset_downloads), except where noted otherwise.
+
+A file is listed here when its **content** came from somewhere other than I, Voyager, whatever processing we then applied to it. **Public Domain is a license, not the absence of one** — an unmodified public-domain image is not ours to claim, and one we reworked substantially stays here as well.
+
+Each file carries a short note saying **which part of it is third-party**. Where that note says the color, the level or a reconstruction is ours, the detail is in [IVOYAGER_ASSETS.md](IVOYAGER_ASSETS.md), which documents every distributed asset individually — third-party and I, Voyager alike — with its own copyright and license. General acknowledgments are in [CREDITS.md](CREDITS.md).
+
+Two processing steps are common to nearly every map here and are not repeated below: each downloaded equirectangular image is reprojected into a six-face cube-face strip and resampled to the stored face size, and each map is then scaled in linear light so that its sphere-averaged reflectance equals the body's V-band geometric albedo (Earth alone is exempt from that scaling; its exposure is anchored to its cloudless continents instead). Both are mechanical and neither alters the copyright or license of the underlying image.
+
+
+### Jupiter map by Björn Jónsson (from Planetary Society)
+
+Downloaded from https://www.planetary.org/space-images/merged-cassini-and-juno.
+
+- **Files:**
+  - `/cubemaps/Jupiter.albedo.2048.png` — his color and his detail as downloaded; level and map projection adjusted.
+- **Copyright:** Björn Jónsson
+- **License:** [CC-BY-3.0](#cc-by-30), which requires attribution. Please credit **NASA/JPL-Caltech/SSI/SwRI/MSSS/ASI/INAF/JIRAM/Björn Jónsson**.
+
+
+### World maps and data by Björn Jónsson (from bjj.mmedia.is)
+
+Global maps of Callisto, Ganymede, Io, Neptune and Saturn downloaded from https://bjj.mmedia.is/data/planetary_maps.html; his [Io DEM](https://bjj.mmedia.is/data/io/io_dem.html) and his [Saturn ring light-scattering data](https://bjj.mmedia.is/data/s_rings/index.html) from the same site. Each map is an equirectangular image he assembled and color-corrected from spacecraft frames.
+
+- **Files:**
+  - `/cubemaps/Callisto.albedo.512.png` — as downloaded; projection only.
+  - `/cubemaps/Ganymede.albedo.512.png` — his color as downloaded; luminance compressed to reach the body's physical level.
+  - `/cubemaps/Io.albedo.1024.lr00679.lg00562.h13169.hg10775.hb10724.png` — his color as downloaded; luminance compressed to reach the body's physical level, and the part that then exceeds 100% reflectance in red stored above white by the range tag rather than desaturated to fit.
+  - `/cubemaps/Io.normal.512.png` — his Io DEM, scaled as he recommends and converted to surface normals. The conversion is mechanical; the map is his.
+  - `/cubemaps/Neptune.clouds.albedo.512.l03864.lr02738.h09663.hg11302.hb09756.png` — **his light clouds and dark spots only**, cut into a translucent overlay; the banding pattern beneath it is generated in shader code.
+  - `/cubemaps/Saturn.albedo.1024.l03864.lg03094.lb01682.h08149.hb05395.png` — his color and his detail as downloaded; level and map projection adjusted.
+  - `/rings/saturn.rings.13177.exr` — **his ring light-scattering data**: his three radial
+    brightness profiles and his transparency profile, wholly, converted to one shader-sampler
+    texture. Format only. The colour is I, Voyager's, derived from Cassini VIMS spectra (credit
+    NASA/JPL-Caltech/University of Arizona; please cite Hedman et al. 2013) and from published
+    photometry. See [IVOYAGER_ASSETS.md](IVOYAGER_ASSETS.md).
+- **Copyright:** Björn Jónsson
+- **License:** From "Use of the planetary maps" on his [acknowledgements page](https://bjj.mmedia.is/acknow.html):
+```
+The planetary maps on these pages are publicly available. You do not
+need a special permission to use them but if you do then please mention
+their origin in your work, e.g. "created by Björn Jónsson" or something
+equivalent. Also I would like to see renderings/animations created using
+them if possible, I'm interested in space art.
+```
+
+
+### Uranian satellite mosaics by Paul Schenk (LPI)
+
+Controlled Voyager 2 global mosaics of Miranda, Ariel and Titania, and Miranda's digital elevation model, downloaded from the Lunar and Planetary Institute at https://repository.hou.usra.edu/handle/20.500.11753/1687. They are NASA-funded science, published alongside Schenk, P. and Moore, J. (2020), "Topography and geology of Uranian mid-sized icy satellites in comparison with Saturnian and Plutonian satellites", *Philosophical Transactions of the Royal Society A* 378, 20200102, with no license asserted; the accompanying readme asks that users contact the author for guidance on appropriate use of the data.
+
+- **Files:**
+  - `/cubemaps/Ariel.albedo.512.png` — **monochrome detail and luminance only.** The color, the flat average-color fill over the hemisphere Voyager never imaged, and the level are I, Voyager's; see [IVOYAGER_ASSETS.md](IVOYAGER_ASSETS.md).
+  - `/cubemaps/Miranda.albedo.512.png` — as Ariel above.
+  - `/cubemaps/Titania.albedo.512.png` — as Ariel above.
+  - `/meshes/Miranda.obj` and `/cubemaps/Miranda.normal.512.png` — **elevation data only.** The mesh and the surface-normal map derived from it are I, Voyager works.
+- **Copyright:** Paul Schenk, Lunar and Planetary Institute; underlying imagery NASA/JPL
+- **License:** None asserted. Please cite Schenk & Moore (2020).
+
+
+### Color maps of Saturn's icy moons by Paul Schenk (Cassini ISS)
+
+The first global color mosaics of Dione, Enceladus, Iapetus, Mimas, Rhea and Tethys, assembled from Cassini's first ten years at Saturn and released as PIA18434, PIA18435, PIA18436, PIA18437, PIA18438 and PIA18439. NASA's captions record that "image selection, radiometric calibration, geographic registration and photometric correction, as well as mosaic selection and assembly were performed by Paul Schenk at the Lunar and Planetary Institute."
+
+- **Files:**
+  - `/cubemaps/Dione.albedo.1024.l01489.lg01953.lb00596.h19227.hg17805.hb15788.png` — imagery only; the released mosaic's enhanced color was undone and the level reset. See [IVOYAGER_ASSETS.md](IVOYAGER_ASSETS.md).
+  - `/cubemaps/Enceladus.albedo.1024.h26435.png` — imagery unchanged; level only.
+  - `/cubemaps/Iapetus.albedo.512.png` — imagery unchanged; level only.
+  - `/cubemaps/Mimas.albedo.1024.lr00591.lg00784.h17892.hg17089.hb16328.png` — imagery with the camera's réseau marks interpolated away and the data gaps trimmed; enhanced color undone and level reset.
+  - `/cubemaps/Rhea.albedo.1024.l01454.lg01458.lb00825.h17769.hg16166.hb13469.png` — imagery with the camera's réseau marks interpolated away and the data gaps trimmed; enhanced color undone and level reset.
+  - `/cubemaps/Tethys.albedo.1024.h24013.hg21812.hb19627.png` — imagery only; enhanced color undone and level reset.
+- **Copyright:** Public Domain
+- **License:** Public Domain. Please credit NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute.
+
+
+### USGS Astrogeology mosaics
+
+Downloaded from the USGS Astrogeology Science Center: the Viking Colorized Global Mosaic 232m (MDIM 2.1; originator NASA Ames), the Voyager 2 Global Color Mosaic 600m of Triton (originators NASA, JPL and Dr. Paul Schenk; released as PIA18668), the MESSENGER MDIS low-incidence global monochrome basemap of Mercury (MESSENGER Team, ASU, Johns Hopkins APL, Carnegie Institution of Washington), and the controlled Galileo/Voyager mosaics of Europa.
+
+- **Files:**
+  - `/cubemaps/Mars.albedo.2048.png` — **luminance only.** The chromaticity is independently derived from published photometry; see [IVOYAGER_ASSETS.md](IVOYAGER_ASSETS.md).
+  - `/cubemaps/Triton.albedo.1024.l03094.lg03005.lb02462.hg09216.hb08880.png` — **the orange band's luminance only.** True color is rebuilt from Voyager's own filter photometry, and the region Voyager never imaged is filled with a flat average color.
+  - `/cubemaps/Mercury.albedo.1024.png` — **monochrome detail and luminance only.** The color is I, Voyager's, as is the polar reconstruction — the permanently shadowed craters and the small never-imaged polar gaps are inpainted from the surrounding sunlit terrain.
+  - `/cubemaps/Europa.albedo.2048.png` — **monochrome detail and luminance only.** The color is I, Voyager's, and the unimaged south-polar region is left a flat average color.
+  - `/cubemaps/Mercury.normal.512.png` and `/cubemaps/Mars.normal.2048.png` — **elevation data only** (MESSENGER global topography; MGS MOLA global topography). The surface-normal maps derived from them are I, Voyager works.
+- **Copyright:** Public Domain
+- **License:** Public Domain. Please cite the USGS Astrogeology Science Center. Europa's photogrammetrically controlled Galileo mosaics are released CC0 — Bland, M. T., Weller, L. A., Archinal, B. A., Smith, E., Wheeler, B. H. (2021), *Photogrammetrically Controlled Galileo Image Mosaics of Europa*, U.S. Geological Survey data release, doi:10.5066/P9VKKK7C.
+
+
+### NASA images and models
+
+Most NASA images and models are in the public domain. Use is governed by [NASA Images and Media Usage Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). 3D models were downloaded from https://science.nasa.gov/3d-resources/; model subdirectories each contain the downloaded file (usually `.glb` extension) and the files Godot's importer extracts from it.
+
+- **Files:**
+  - `/cubemaps/Ceres.albedo.512.png` — imagery only, recombined into true color from the Dawn Framing Camera's own clear and color filters, with the never-imaged south pole filled with a flat average color.
+  - `/cubemaps/Vesta.albedo.512.png` — as Ceres above, with the mosaic's residual southern-summer illumination divided out and the unimaged north polar cap filled with a flat average color.
+  - `/cubemaps/Charon.albedo.512.png` — imagery only, with one unimaged pocket and the grid lines drawn across it covered by the flat neutral fill the map already carries over its unimaged hemisphere.
+  - `/cubemaps/Deimos.albedo.512.png` — **monochrome detail and luminance only** (Stooke controlled mosaic; residual illumination divided out against the Ernst et al. 2023 albedo). The color is I, Voyager's.
+  - `/cubemaps/Phobos.albedo.512.png` — as Deimos above.
+  - `/cubemaps/Moon.albedo.1024.png` — imagery only (CGI Moon Kit LROC WAC color; LROC WAC Hapke-normalized bands; LROC WAC polar mosaics; LOLA topography), toned toward true color from its own bands and with the poles rebuilt.
+  - `/cubemaps/Oberon.albedo.512.png` — **monochrome imagery only.** The color, the flat average-color fill over the hemisphere Voyager never imaged, and the level are I, Voyager's.
+  - `/cubemaps/Umbriel.albedo.512.png` — as Oberon above.
+  - `/cubemaps/Phoebe.albedo.512.png` — imagery only, with the unimaged regions filled with the flat average grey of the imaged surface.
+  - `/cubemaps/Pluto.albedo.1024.l00323.lg00174.lb00052.h17335.hg16561.hb16557.png` — **brightness structure and detail only.** The color is rebuilt against NASA's own natural-color view of Pluto (credit NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker); the region New Horizons never imaged is filled with a flat average color.
+  - `/cubemaps/Earth.albedo.2048.png` — land, ice and shallow-water imagery (Blue Marble Next Generation, July 2004; imagery by Reto Stöckli). The ocean level is I, Voyager's: the source's painted near-black placeholder is raised to a single derived color, carrying the source's own water imagery through unchanged; see IVOYAGER_ASSETS.md.
+  - `/cubemaps/Earth.clouds.albedo.2048.png` — **cloud retrievals and imagery only** (MODIS cloud fraction, Terra and Aqua; cloud optical thickness from MODIS on Terra and Aqua and VIIRS on Suomi NPP and NOAA-20; MODIS corrected-reflectance true colour and band 31 brightness temperature, Terra and Aqua; all for 2019-09-23 and 2019-09-24, via NASA EOSDIS Global Imagery Browse Services). Recombined by us into the cloud fraction and cloud albedo a translucent deck needs, with the thickness carried at the scale the retrievals support; see IVOYAGER_ASSETS.md.
+  - `/cubemaps/Earth.emission.1024.png` — imagery only (Black Marble 2016 grayscale, lights-only), warm-tinted, and with the product's tile-corner marks cleared where nothing else is lit near them.
+  - `/cubemaps/Enceladus.normal.512.png`, `/cubemaps/Moon.normal.1024.png` — **elevation data only** (Cassini Global DEM 200m, Schenk & McKinnon 2024; LRO LOLA via the CGI Moon Kit). The surface-normal maps derived from them are I, Voyager works.
+  - `/meshes/Ceres.obj` + `/cubemaps/Ceres.normal.512.png`, and `/meshes/Vesta.obj` + `/cubemaps/Vesta.normal.512.png` — **elevation data only** (Dawn Framing Camera HAMO Digital Terrain Models, Preusker et al. 2016). The meshes and surface-normal maps are I, Voyager works.
+  - `/meshes/Charon.obj` + `/cubemaps/Charon.normal.512.png` — **elevation data only** (New Horizons LORRI/MVIC global DEM, Schenk et al. 2018).
+  - `/meshes/Mimas.obj` + `/cubemaps/Mimas.normal.512.png` — **shape data only** (Gaskell stereophotoclinometry shape model, PDS Small Bodies Node, CO-SA-ISSNA-5-MIMASSHAPE-V2.0).
+  - `/meshes/Phoebe.obj` + `/cubemaps/Phoebe.normal.512.png` — **shape data only** (Gaskell stereophotoclinometry shape model, PDS Small Bodies Node, CO-SA-ISSNA-5-PHOEBESHAPE-V2.0).
+  - `/meshes/Pan.obj`, `/meshes/Daphnis.obj`, `/meshes/Atlas.obj`, `/meshes/Prometheus.obj`, `/meshes/Pandora.obj`, `/meshes/Epimetheus.obj`, `/meshes/Janus.obj`, `/meshes/Telesto.obj`, `/meshes/Calypso.obj`, `/meshes/Helene.obj` — **shape data only** (P. Thomas, J. Joseph and T. Ansty, *Saturn Small Moon Shape Models V1.0*, NASA PDS, 2018, doi:10.26033/ewy3-jy61).
+  - `/meshes/Amalthea.obj`, `/meshes/Thebe.obj`, `/meshes/Larissa.obj`, `/meshes/Proteus.obj` — **shape data only** (P. Stooke, *Stooke Small Bodies Shape Models V1.0*, NASA PDS, 2025, doi:10.26033/yt84-5y91).
+  - `/starmaps/milkyway_background.4096.png` — imagery only (Deep Star Maps 2020, NASA Scientific Visualization Studio), rescaled to linear radiance and smoothed against its own shot noise.
+  - `pale_blue_dot.png` is distributed in the [Project Template repository](https://github.com/ivoyager/project_template).
+  - `pale_blue_dot_453x614.jpg` is distributed in web-based deployments of the [Planetarium app](https://www.ivoyager.dev/planetarium/).
+- **Model subdirectories** — as downloaded, except that the five body models' embedded base-color textures were rescaled in linear light to the bodies' published albedos:
+  - `/models/arrokoth/*`
+  - `/models/bennu/*`
+  - `/models/eros/*`
+  - `/models/hubble/*`
+  - `/models/hyperion/*`
+  - `/models/iss/*`
+  - `/models/itokawa/*`
+  - `/models/juno/*`
+  - `/models/jwst/*`
+  - `/models/new_horizons/*`
+  - `/models/pioneer_10/*`
+  - `/models/voyager/*`
+- **Copyright:** Public Domain
+- **License:** Public Domain; see [NASA Images and Media Usage Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).
+
+
+### Phobos and Deimos shape models by Ernst et al. (JHU/APL)
+
+The stereophotoclinometry shape models of Phobos (36 m ground sample distance) and Deimos (20 m), distributed through the Small Body Mapping Tool at Johns Hopkins University Applied Physics Laboratory and published with C. M. Ernst, R. W. Gaskell et al., *High-resolution shape models of Phobos and Deimos from stereophotoclinometry*, Earth, Planets and Space 75:103, doi:10.1186/s40623-023-01814-7. They are NASA-funded products published alongside an open-access paper with no license asserted. The relative albedo solved with each shape carries no illumination and was used as the photometric reference for our Phobos and Deimos albedo maps, but no part of it is in the distributed files.
+
+- **Files:**
+  - `/meshes/Phobos.obj` + `/cubemaps/Phobos.normal.512.png` — **shape data only**; the mesh and the surface-normal map derived from it are I, Voyager works.
+  - `/meshes/Deimos.obj` + `/cubemaps/Deimos.normal.512.png` — as Phobos above.
+- **Copyright:** C. M. Ernst, R. W. Gaskell et al.; Johns Hopkins University Applied Physics Laboratory. Underlying imagery NASA/JPL, ESA and DLR.
+- **License:** None asserted. Please cite Ernst et al. (2023) and acknowledge the Small Body Mapping Tool.
+
+
+### NOAA ETOPO 2022 global relief model
+
+Downloaded from the NOAA National Centers for Environmental Information (60 arc-second ice surface).
+
+- **Files:**
+  - `/cubemaps/Earth.normal.1024.png` — **elevation data only**; the surface-normal map derived from it is an I, Voyager work.
+- **Copyright:** Public Domain
+- **License:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Please credit NOAA National Centers for Environmental Information.
+
+
+### Natural Earth 1:10m ocean and lake polygons
+
+Downloaded from [Natural Earth](https://www.naturalearthdata.com) (1:10m physical vectors: ocean v5.1.1, lakes and reservoirs v5.0.0).
+
+- **Files:**
+  - `/cubemaps/Earth.roughness.1024.png` — **water-mask geometry only**, deciding which surface gets the specular Sun-glint; the roughness map is an I, Voyager work.
+- **Copyright:** Public Domain (Natural Earth's dedication: free for use in any type of project without permission).
+- **License:** [Public domain](https://www.naturalearthdata.com/about/terms-of-use/). Made with Natural Earth.
+
+
+### Roboto / Noto Sans Symbols fonts
+
+The font file used is a merge of Roboto and Noto Sans Symbols, both [Google Fonts](https://fonts.google.com/).
+
+- **File:** `/fonts/Roboto-NotoSansSymbols-merged.ttf`
+- **Copyright:** Google LLC
+- **License:** [SIL OPEN FONT LICENSE Version 1.1](#sil-open-font-license-version-11)
+
+---
+
+## Licenses in Detail
+
+### MIT
+
+```
+ Permission is hereby granted, free of charge, to any person obtaining
+ a copy of this software and associated documentation files (the
+ "Software"), to deal in the Software without restriction, including
+ without limitation the rights to use, copy, modify, merge, publish,
+ distribute, sublicense, and/or sell copies of the Software, and to
+ permit persons to whom the Software is furnished to do so, subject to
+ the following conditions:
+ 
+ The above copyright notice and this permission notice shall be
+ included in all copies or substantial portions of the Software.
+ 
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+### CC-BY-3.0
+
+[Creative Commons Attribution 3.0 Unported](http://creativecommons.org/licenses/by/3.0/)
+
+```
+ Creative Commons Attribution 3.0 Unported
+ 
+ CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
+ LEGAL SERVICES. DISTRIBUTION OF THIS LICENSE DOES NOT CREATE AN
+ ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS INFORMATION
+ ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES REGARDING THE
+ INFORMATION PROVIDED, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
+ ITS USE.
+ 
+ License
+ 
+ THE WORK (AS DEFINED BELOW) IS PROVIDED UNDER THE TERMS OF THIS CREATIVE
+ COMMONS PUBLIC LICENSE ("CCPL" OR "LICENSE"). THE WORK IS PROTECTED BY
+ COPYRIGHT AND/OR OTHER APPLICABLE LAW. ANY USE OF THE WORK OTHER THAN AS
+ AUTHORIZED UNDER THIS LICENSE OR COPYRIGHT LAW IS PROHIBITED.
+ 
+ BY EXERCISING ANY RIGHTS TO THE WORK PROVIDED HERE, YOU ACCEPT AND AGREE
+ TO BE BOUND BY THE TERMS OF THIS LICENSE. TO THE EXTENT THIS LICENSE MAY
+ BE CONSIDERED TO BE A CONTRACT, THE LICENSOR GRANTS YOU THE RIGHTS
+ CONTAINED HERE IN CONSIDERATION OF YOUR ACCEPTANCE OF SUCH TERMS AND
+ CONDITIONS.
+ 
+ 1. Definitions
+ 
+ a. "Adaptation" means a work based upon the Work, or upon the Work and
+ other pre-existing works, such as a translation, adaptation, derivative
+ work, arrangement of music or other alterations of a literary or
+ artistic work, or phonogram or performance and includes cinematographic
+ adaptations or any other form in which the Work may be recast,
+ transformed, or adapted including in any form recognizably derived from
+ the original, except that a work that constitutes a Collection will not
+ be considered an Adaptation for the purpose of this License. For the
+ avoidance of doubt, where the Work is a musical work, performance or
+ phonogram, the synchronization of the Work in timed-relation with a
+ moving image ("synching") will be considered an Adaptation for the
+ purpose of this License.
+ 
+ b. "Collection" means a collection of literary or artistic works, such
+ as encyclopedias and anthologies, or performances, phonograms or
+ broadcasts, or other works or subject matter other than works listed in
+ Section 1(f) below, which, by reason of the selection and arrangement of
+ their contents, constitute intellectual creations, in which the Work is
+ included in its entirety in unmodified form along with one or more other
+ contributions, each constituting separate and independent works in
+ themselves, which together are assembled into a collective whole. A work
+ that constitutes a Collection will not be considered an Adaptation (as
+ defined above) for the purposes of this License.
+ 
+ c.  "Distribute" means to make available to the public the original and
+ copies of the Work or Adaptation, as appropriate, through sale or other
+ transfer of ownership.
+ 
+ d. "Licensor" means the individual, individuals, entity or entities that
+ offer(s) the Work under the terms of this License.
+ 
+ e. "Original Author" means, in the case of a literary or artistic work,
+ the individual, individuals, entity or entities who created the Work or
+ if no individual or entity can be identified, the publisher; and in
+ addition (i) in the case of a performance the actors, singers,
+ musicians, dancers, and other persons who act, sing, deliver, declaim,
+ play in, interpret or otherwise perform literary or artistic works or
+ expressions of folklore; (ii) in the case of a phonogram the producer
+ being the person or legal entity who first fixes the sounds of a
+ performance or other sounds; and, (iii) in the case of broadcasts, the
+ organization that transmits the broadcast.
+ 
+ f. "Work" means the literary and/or artistic work offered under the
+ terms of this License including without limitation any production in the
+ literary, scientific and artistic domain, whatever may be the mode or
+ form of its expression including digital form, such as a book, pamphlet
+ and other writing; a lecture, address, sermon or other work of the same
+ nature; a dramatic or dramatico-musical work; a choreographic work or
+ entertainment in dumb show; a musical composition with or without words;
+ a cinematographic work to which are assimilated works expressed by a
+ process analogous to cinematography; a work of drawing, painting,
+ architecture, sculpture, engraving or lithography; a photographic work
+ to which are assimilated works expressed by a process analogous to
+ photography; a work of applied art; an illustration, map, plan, sketch
+ or three-dimensional work relative to geography, topography,
+ architecture or science; a performance; a broadcast; a phonogram; a
+ compilation of data to the extent it is protected as a copyrightable
+ work; or a work performed by a variety or circus performer to the extent
+ it is not otherwise considered a literary or artistic work.
+ 
+ g. "You" means an individual or entity exercising rights under this
+ License who has not previously violated the terms of this License with
+ respect to the Work, or who has received express permission from the
+ Licensor to exercise rights under this License despite a previous
+ violation.
+ 
+ h. "Publicly Perform" means to perform public recitations of the Work
+ and to communicate to the public those public recitations, by any means
+ or process, including by wire or wireless means or public digital
+ performances; to make available to the public Works in such a way that
+ members of the public may access these Works from a place and at a place
+ individually chosen by them; to perform the Work to the public by any
+ means or process and the communication to the public of the performances
+ of the Work, including by public digital performance; to broadcast and
+ rebroadcast the Work by any means including signs, sounds or images.
+ 
+ i. "Reproduce" means to make copies of the Work by any means including
+ without limitation by sound or visual recordings and the right of
+ fixation and reproducing fixations of the Work, including storage of a
+ protected performance or phonogram in digital form or other electronic
+ medium.
+ 
+ 2. Fair Dealing Rights. Nothing in this License is intended to reduce,
+ limit, or restrict any uses free from copyright or rights arising from
+ limitations or exceptions that are provided for in connection with the
+ copyright protection under copyright law or other applicable laws.
+ 
+ 3. License Grant. Subject to the terms and conditions of this License,
+ Licensor hereby grants You a worldwide, royalty-free, non-exclusive,
+ perpetual (for the duration of the applicable copyright) license to
+ exercise the rights in the Work as stated below:
+ 
+ a. to Reproduce the Work, to incorporate the Work into one or more
+ Collections, and to Reproduce the Work as incorporated in the
+ Collections;
+ 
+ b. to create and Reproduce Adaptations provided that any such
+ Adaptation, including any translation in any medium, takes reasonable
+ steps to clearly label, demarcate or otherwise identify that changes
+ were made to the original Work. For example, a translation could be
+ marked "The original work was translated from English to Spanish," or a
+ modification could indicate "The original work has been modified.";
+ 
+ c. to Distribute and Publicly Perform the Work including as incorporated
+ in Collections; and,
+ 
+ d. to Distribute and Publicly Perform Adaptations.
+ 
+ e. For the avoidance of doubt:
+ 
+ i. Non-waivable Compulsory License Schemes. In those jurisdictions in
+ which the right to collect royalties through any statutory or compulsory
+ licensing scheme cannot be waived, the Licensor reserves the exclusive
+ right to collect such royalties for any exercise by You of the rights
+ granted under this License;
+ 
+ ii. Waivable Compulsory License Schemes. In those jurisdictions in which
+ the right to collect royalties through any statutory or compulsory
+ licensing scheme can be waived, the Licensor waives the exclusive right
+ to collect such royalties for any exercise by You of the rights granted
+ under this License; and,
+ 
+ iii. Voluntary License Schemes. The Licensor waives the right to collect
+ royalties, whether individually or, in the event that the Licensor is a
+ member of a collecting society that administers voluntary licensing
+ schemes, via that society, from any exercise by You of the rights
+ granted under this License.
+ 
+ The above rights may be exercised in all media and formats whether now
+ known or hereafter devised. The above rights include the right to make
+ such modifications as are technically necessary to exercise the rights
+ in other media and formats. Subject to Section 8(f), all rights not
+ expressly granted by Licensor are hereby reserved.
+ 
+ 4. Restrictions. The license granted in Section 3 above is expressly
+ made subject to and limited by the following restrictions:
+ 
+ a. You may Distribute or Publicly Perform the Work only under the terms
+ of this License. You must include a copy of, or the Uniform Resource
+ Identifier (URI) for, this License with every copy of the Work You
+ Distribute or Publicly Perform. You may not offer or impose any terms on
+ the Work that restrict the terms of this License or the ability of the
+ recipient of the Work to exercise the rights granted to that recipient
+ under the terms of the License. You may not sublicense the Work. You
+ must keep intact all notices that refer to this License and to the
+ disclaimer of warranties with every copy of the Work You Distribute or
+ Publicly Perform. When You Distribute or Publicly Perform the Work, You
+ may not impose any effective technological measures on the Work that
+ restrict the ability of a recipient of the Work from You to exercise the
+ rights granted to that recipient under the terms of the License. This
+ Section 4(a) applies to the Work as incorporated in a Collection, but
+ this does not require the Collection apart from the Work itself to be
+ made subject to the terms of this License. If You create a Collection,
+ upon notice from any Licensor You must, to the extent practicable,
+ remove from the Collection any credit as required by Section 4(b), as
+ requested. If You create an Adaptation, upon notice from any Licensor
+ You must, to the extent practicable, remove from the Adaptation any
+ credit as required by Section 4(b), as requested.
+ 
+ b. If You Distribute, or Publicly Perform the Work or any Adaptations or
+ Collections, You must, unless a request has been made pursuant to
+ Section 4(a), keep intact all copyright notices for the Work and
+ provide, reasonable to the medium or means You are utilizing: (i) the
+ name of the Original Author (or pseudonym, if applicable) if supplied,
+ and/or if the Original Author and/or Licensor designate another party or
+ parties (e.g., a sponsor institute, publishing entity, journal) for
+ attribution ("Attribution Parties") in Licensor's copyright notice,
+ terms of service or by other reasonable means, the name of such party or
+ parties; (ii) the title of the Work if supplied; (iii) to the extent
+ reasonably practicable, the URI, if any, that Licensor specifies to be
+ associated with the Work, unless such URI does not refer to the
+ copyright notice or licensing information for the Work; and (iv) ,
+ consistent with Section 3(b), in the case of an Adaptation, a credit
+ identifying the use of the Work in the Adaptation (e.g., "French
+ translation of the Work by Original Author," or "Screenplay based on
+ original Work by Original Author"). The credit required by this Section
+ 4 (b) may be implemented in any reasonable manner; provided, however,
+ that in the case of a Adaptation or Collection, at a minimum such credit
+ will appear, if a credit for all contributing authors of the Adaptation
+ or Collection appears, then as part of these credits and in a manner at
+ least as prominent as the credits for the other contributing authors.
+ For the avoidance of doubt, You may only use the credit required by this
+ Section for the purpose of attribution in the manner set out above and,
+ by exercising Your rights under this License, You may not implicitly or
+ explicitly assert or imply any connection with, sponsorship or
+ endorsement by the Original Author, Licensor and/or Attribution Parties,
+ as appropriate, of You or Your use of the Work, without the separate,
+ express prior written permission of the Original Author, Licensor and/or
+ Attribution Parties.
+ 
+ c. Except as otherwise agreed in writing by the Licensor or as may be
+ otherwise permitted by applicable law, if You Reproduce, Distribute or
+ Publicly Perform the Work either by itself or as part of any Adaptations
+ or Collections, You must not distort, mutilate, modify or take other
+ derogatory action in relation to the Work which would be prejudicial to
+ the Original Author's honor or reputation. Licensor agrees that in those
+ jurisdictions (e.g. Japan), in which any exercise of the right granted
+ in Section 3(b) of this License (the right to make Adaptations) would be
+ deemed to be a distortion, mutilation, modification or other derogatory
+ action prejudicial to the Original Author's honor and reputation, the
+ Licensor will waive or not assert, as appropriate, this Section, to the
+ fullest extent permitted by the applicable national law, to enable You
+ to reasonably exercise Your right under Section 3(b) of this License
+ (right to make Adaptations) but not otherwise.
+ 
+ 5. Representations, Warranties and Disclaimer
+ 
+ UNLESS OTHERWISE MUTUALLY AGREED TO BY THE PARTIES IN WRITING, LICENSOR
+ OFFERS THE WORK AS-IS AND MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY
+ KIND CONCERNING THE WORK, EXPRESS, IMPLIED, STATUTORY OR OTHERWISE,
+ INCLUDING, WITHOUT LIMITATION, WARRANTIES OF TITLE, MERCHANTIBILITY,
+ FITNESS FOR A PARTICULAR PURPOSE, NONINFRINGEMENT, OR THE ABSENCE OF
+ LATENT OR OTHER DEFECTS, ACCURACY, OR THE PRESENCE OF ABSENCE OF ERRORS,
+ WHETHER OR NOT DISCOVERABLE. SOME JURISDICTIONS DO NOT ALLOW THE
+ EXCLUSION OF IMPLIED WARRANTIES, SO SUCH EXCLUSION MAY NOT APPLY TO YOU.
+ 
+ 6. Limitation on Liability. EXCEPT TO THE EXTENT REQUIRED BY APPLICABLE
+ LAW, IN NO EVENT WILL LICENSOR BE LIABLE TO YOU ON ANY LEGAL THEORY FOR
+ ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL, PUNITIVE OR EXEMPLARY DAMAGES
+ ARISING OUT OF THIS LICENSE OR THE USE OF THE WORK, EVEN IF LICENSOR HAS
+ BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+ 
+ 7. Termination
+ 
+ a. This License and the rights granted hereunder will terminate
+ automatically upon any breach by You of the terms of this License.
+ Individuals or entities who have received Adaptations or Collections
+ from You under this License, however, will not have their licenses
+ terminated provided such individuals or entities remain in full
+ compliance with those licenses. Sections 1, 2, 5, 6, 7, and 8 will
+ survive any termination of this License.
+ 
+ b. Subject to the above terms and conditions, the license granted here
+ is perpetual (for the duration of the applicable copyright in the Work).
+ Notwithstanding the above, Licensor reserves the right to release the
+ Work under different license terms or to stop distributing the Work at
+ any time; provided, however that any such election will not serve to
+ withdraw this License (or any other license that has been, or is
+ required to be, granted under the terms of this License), and this
+ License will continue in full force and effect unless terminated as
+ stated above.
+ 
+ 8. Miscellaneous
+ 
+ a. Each time You Distribute or Publicly Perform the Work or a
+ Collection, the Licensor offers to the recipient a license to the Work
+ on the same terms and conditions as the license granted to You under
+ this License.
+ 
+ b. Each time You Distribute or Publicly Perform an Adaptation, Licensor
+ offers to the recipient a license to the original Work on the same terms
+ and conditions as the license granted to You under this License.
+ 
+ c. If any provision of this License is invalid or unenforceable under
+ applicable law, it shall not affect the validity or enforceability of
+ the remainder of the terms of this License, and without further action
+ by the parties to this agreement, such provision shall be reformed to
+ the minimum extent necessary to make such provision valid and
+ enforceable.
+ 
+ d. No term or provision of this License shall be deemed waived and no
+ breach consented to unless such waiver or consent shall be in writing
+ and signed by the party to be charged with such waiver or consent. This
+ License constitutes the entire agreement between the parties with
+ respect to the Work licensed here. There are no understandings,
+ agreements or representations with respect to the Work not specified
+ here. Licensor shall not be bound by any additional provisions that may
+ appear in any communication from You.
+ 
+ e. This License may not be modified without the mutual written agreement
+ of the Licensor and You.
+ 
+ f. The rights granted under, and the subject matter referenced, in this
+ License were drafted utilizing the terminology of the Berne Convention
+ for the Protection of Literary and Artistic Works (as amended on
+ September 28, 1979), the Rome Convention of 1961, the WIPO Copyright
+ Treaty of 1996, the WIPO Performances and Phonograms Treaty of 1996 and
+ the Universal Copyright Convention (as revised on July 24, 1971). These
+ rights and subject matter take effect in the relevant jurisdiction in
+ which the License terms are sought to be enforced according to the
+ corresponding provisions of the implementation of those treaty
+ provisions in the applicable national law. If the standard suite of
+ rights granted under applicable copyright law includes additional rights
+ not granted under this License, such additional rights are deemed to be
+ included in the License; this License is not intended to restrict the
+ license of any rights under applicable law.
+ 
+ Creative Commons Notice
+ 
+ Creative Commons is not a party to this License, and makes no warranty
+ whatsoever in connection with the Work. Creative Commons will not be
+ liable to You or any party on any legal theory for any damages
+ whatsoever, including without limitation any general, special,
+ incidental or consequential damages arising in connection to this
+ license. Notwithstanding the foregoing two (2) sentences, if Creative
+ Commons has expressly identified itself as the Licensor hereunder, it
+ shall have all rights and obligations of Licensor.
+ .
+ Except for the limited purpose of indicating to the public that the Work
+ is licensed under the CCPL, Creative Commons does not authorize the use
+ by either party of the trademark "Creative Commons" or any related
+ trademark or logo of Creative Commons without the prior written consent
+ of Creative Commons. Any permitted use will be in compliance with
+ Creative Commons' then-current trademark usage guidelines, as may be
+ published on its website or otherwise made available upon request from
+ time to time. For the avoidance of doubt, this trademark restriction
+ does not form part of this License.
+ 
+ Creative Commons may be contacted at http://creativecommons.org/.
+```
+
+### SIL OPEN FONT LICENSE Version 1.1
+
+[SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007](https://openfontlicense.org/open-font-license-official-text/)
+```
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+```

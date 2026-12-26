@@ -15,7 +15,16 @@ const UA := 1.495978707e11     # unidad astronómica en m
 static func niveles() -> Dictionary: return Datos.catalogo("escalas")
 static func locomocion() -> Dictionary: return Datos.catalogo("locomocion")
 
-static func u_m(etapa: String) -> float: return float(niveles()[etapa]["u_m"])
+static func existe_nivel(etapa: String) -> bool: return niveles().has(etapa)
+
+## Metros reales por unidad de juego. Una etapa desconocida deja rastro en Registro y usa 1 m (valor de emergencia
+## para no dividir por cero ni cerrar el juego); las pruebas fallan si eso ocurre con una etapa real.
+static func u_m(etapa: String) -> float:
+	if not existe_nivel(etapa):
+		Registro.anotar("aviso", "Escala: etapa desconocida '%s'; se usa 1 m/unidad" % etapa)
+		return 1.0
+	var v := float(niveles()[etapa]["u_m"])
+	return v if v > 0.0 else 1.0
 
 static func a_metros(unidades: float, etapa: String) -> float: return unidades * u_m(etapa)
 
@@ -27,6 +36,8 @@ static func segundos_de_viaje(distancia_m: float, vel_m_s: float) -> float:
 
 ## Texto legible de una longitud ("2 µm", "3,5 mm", "1,2 UA", "4,2 años luz").
 static func texto_longitud(m: float) -> String:
+	if is_nan(m): return "—"
+	if is_inf(m): return "infinito"
 	var a := absf(m)
 	var s: String
 	if a >= AL * 0.1: s = "%.1f años luz" % (m / AL)
@@ -40,7 +51,9 @@ static func texto_longitud(m: float) -> String:
 	return s.replace(".", ",")
 
 static func texto_duracion(seg: float) -> String:
-	if seg == INF: return "nunca"
+	if is_nan(seg): return "—"
+	if is_inf(seg): return "nunca"
+	seg = maxf(seg, 0.0)
 	if seg < 90.0: return "%.0f s" % seg
 	if seg < 5400.0: return "%.0f min" % (seg / 60.0)
 	if seg < 172800.0: return "%.1f h" % (seg / 3600.0)

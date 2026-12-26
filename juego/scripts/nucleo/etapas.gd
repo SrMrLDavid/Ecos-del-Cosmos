@@ -34,3 +34,29 @@ static func siguiente(id: String) -> String:
 
 static func jugable(id: String) -> bool:
 	return datos(id).get("estado", "") == "jugable"
+
+## Escena de una etapa jugable ("" si no existe o aún no es jugable). Todo cambio de etapa pasa por aquí.
+static func escena_de(id: String) -> String:
+	var d := datos(id)
+	return str(d.get("escena", "")) if d.get("estado", "") == "jugable" else ""
+
+## Primera etapa jugable: donde empieza una partida nueva.
+static func inicial() -> String:
+	for e in LISTA:
+		if e["estado"] == "jugable": return e["id"]
+	return ""
+
+## Problemas de coherencia de la tabla (vacía = todo bien). Pura: no mira el disco.
+static func validar() -> Array:
+	var errores: Array = []
+	var vistos: Array = []
+	for e in LISTA:
+		var id := str(e.get("id", ""))
+		if id == "": errores.append("etapa sin id")
+		elif id in vistos: errores.append("id repetido: " + id)
+		vistos.append(id)
+		var jug: bool = e.get("estado", "") == "jugable"
+		if jug and str(e.get("escena", "")) == "": errores.append("%s es jugable pero no tiene escena" % id)
+		if not jug and str(e.get("escena", "")) != "": errores.append("%s no es jugable pero tiene escena" % id)
+		if not Escala.existe_nivel(id): errores.append("%s no tiene nivel en escalas.json" % id)
+	return errores

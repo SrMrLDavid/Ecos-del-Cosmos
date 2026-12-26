@@ -129,8 +129,10 @@ func _crear_partes(animar: bool) -> void:
 	var lista: Array = genoma.get("partes", [])
 	for i in lista.size():
 		var tipo: String = lista[i]["tipo"]
-		_crec_obj[tipo] = 1.0
-		if not _crec.has(tipo): _crec[tipo] = 0.0 if (animar and i == lista.size() - 1) else 1.0
+		var crecimiento_inicial := clampf(float(lista[i].get("crec", 1.0)), 0.0, 1.0)
+		_crec_obj[tipo] = crecimiento_inicial
+		if not _crec.has(tipo):
+			_crec[tipo] = 0.0 if (animar and i == lista.size() - 1) else crecimiento_inicial
 		match tipo:
 			"espinas":
 				for k in 10:
@@ -192,7 +194,7 @@ func _process(d: float) -> void:
 		Ajustes.etapa_fin("blando"); probado = true
 	if estatico: return
 	_acum += d
-	var intervalo := 1.0 / (30.0 if Ajustes.nivel() == 0 else 60.0)
+	var intervalo := 1.0 / float(Calidad.perfil_actual().get("hz_animacion", 60))
 	if _acum >= intervalo:
 		_acum = 0.0
 		_deformar()

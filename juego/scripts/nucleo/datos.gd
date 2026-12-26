@@ -15,6 +15,9 @@ const ESQUEMAS := {
 	"partes": {"raiz": "partes", "campos": {"nombre": "str", "coste": "num", "texto": "str"}},
 	"escalas": {"raiz": "niveles", "campos": {"nombre": "str", "tam_m": "num", "u_m": "num"}},
 	"locomocion": {"raiz": "locomocion", "campos": {"real_um_s": "num", "juego": "num"}},
+	"controles": {"raiz": "acciones", "campos": {"teclas": "list"}},
+	"calidad": {"raiz": "perfiles", "campos": {"nombre": "str", "nivel": "num", "particulas": "num", "paso_modelado": "num",
+		"paso_modelado_int": "num", "hz_animacion": "num", "msaa": "num", "escala_3d_min": "num", "glow": "bool"}},
 }
 
 static var _cache: Dictionary = {}
@@ -38,6 +41,15 @@ static func catalogo(nombre: String) -> Dictionary:
 			else: _error("El catálogo %s no tiene la clave '%s'" % [ruta, raiz])
 	_cache[nombre] = res
 	return res
+
+## Otra sección del mismo archivo (p. ej. "vigilante" en calidad.json); {} si falta.
+static func seccion(nombre: String, clave: String) -> Dictionary:
+	var ruta := CARPETA + nombre + ".json"
+	if not FileAccess.file_exists(ruta): _error("Falta el catálogo %s" % ruta); return {}
+	var f := FileAccess.open(ruta, FileAccess.READ)
+	var d: Variant = JSON.parse_string(f.get_as_text()) if f else null
+	if typeof(d) == TYPE_DICTIONARY and d.has(clave) and typeof(d[clave]) == TYPE_DICTIONARY: return d[clave]
+	_error("%s no tiene la sección '%s'" % [ruta, clave]); return {}
 
 static func existe(nombre: String, id: String) -> bool: return catalogo(nombre).has(id)
 
@@ -77,4 +89,6 @@ static func _tipo_ok(v: Variant, tipo: String) -> bool:
 		"num?": return v == null or typeof(v) == TYPE_FLOAT or typeof(v) == TYPE_INT
 		"str": return typeof(v) == TYPE_STRING
 		"v3": return typeof(v) == TYPE_ARRAY and v.size() == 3
+		"list": return typeof(v) == TYPE_ARRAY
+		"bool": return typeof(v) == TYPE_BOOL
 	return false

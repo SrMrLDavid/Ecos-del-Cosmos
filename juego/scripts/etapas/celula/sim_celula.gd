@@ -41,6 +41,8 @@ var prox_rayo := 4.0
 var evento_recoger := false
 var comidas: Array = []       # {pos (relativa), tipo}: lo tragado en este paso (para la animación)
 var flujo_actual := Vector3.ZERO
+var pulsos_emitidos_total := 0   # identifica cada pulso (los microbios reaccionan una vez por pulso)
+var microbios: Microbios
 
 func _init(tipo_entorno: String, semilla: int) -> void:
 	tipo = tipo_entorno
@@ -49,6 +51,7 @@ func _init(tipo_entorno: String, semilla: int) -> void:
 	macro = mundo.inicio()
 	pos = Vector3.ONE * MundoMicro.PARCHE * 0.5
 	for i in N_MOLECULAS: moleculas.append(_nueva_molecula(i % 3))
+	microbios = Microbios.new(Datos.catalogo("microbios"), semilla)
 
 func _nueva_molecula(k: int) -> Dictionary:
 	var P := MundoMicro.PARCHE
@@ -92,6 +95,7 @@ func paso(dt: float, mov: Vector3) -> void:
 	else: membrana = minf(100.0, membrana + 6.0 * dt)
 	if membrana <= 0.0: _romper()
 	_pulso(dt)
+	microbios.paso(dt, pos, origen_pulso, radio_pulso, pulsos_emitidos_total)
 	if fase == "quimica" and completa(): fase = "lista"
 	if fase == "dividida" and pulsos_sentidos >= PULSOS_META: fase = "completo"
 
@@ -129,7 +133,7 @@ func _romper() -> void:
 func _pulso(dt: float) -> void:
 	tiempo_pulso -= dt
 	if tiempo_pulso <= 0.0 and radio_pulso < 0.0:
-		radio_pulso = 0.0; pulso_ya_sentido = false; pulso_emitido = true; tiempo_pulso = PERIODO_PULSO
+		radio_pulso = 0.0; pulso_ya_sentido = false; pulso_emitido = true; tiempo_pulso = PERIODO_PULSO; pulsos_emitidos_total += 1
 		origen_pulso = pos + Vector3(rng.randfn(), rng.randfn() * 0.5, rng.randfn()).normalized() * rng.randf_range(140.0, 220.0)
 	if radio_pulso >= 0.0:
 		radio_pulso += VEL_PULSO * dt

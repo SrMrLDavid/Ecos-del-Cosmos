@@ -24,7 +24,7 @@ func _init() -> void:
 	var puros: Array = []
 	for f in todos:
 		var n: String = f.get_file()
-		if f.contains("/ciencia/") or n.begins_with("sim_") or n.begins_with("mundo_micro") or n in ["escala.gd", "etapas.gd", "genoma.gd", "sdf_malla.gd", "version.gd"]:
+		if f.contains("/ciencia/") or n.begins_with("sim_") or n.begins_with("mundo_micro") or n in ["escala.gd", "etapas.gd", "genoma.gd", "sdf_malla.gd", "version.gd", "eventos.gd", "vigilante_calidad.gd", "entrada_tactil.gd", "pantallas.gd", "sintesis.gd", "microbios.gd"]:
 			puros.append(f)
 	var prohibido := ["Node3D", "MeshInstance3D", "Control", "add_child(", "get_tree(", "Input.", "FileAccess", "DirAccess", "preload(", "AudioStream", "Camera3D", "queue_free("]
 	var infracciones: Array = []
@@ -38,13 +38,20 @@ func _init() -> void:
 				if sin_com.contains(t): infracciones.append("%s usa '%s'" % [f.get_file(), t])
 	ok(infracciones.is_empty(), "la simulación y la ciencia no tocan nodos, entrada ni archivos (%d archivos revisados)%s" % [puros.size(), "" if infracciones.is_empty() else ": " + str(infracciones.slice(0, 5))])
 	# 2. acceso a archivos
-	var permitidos := ["partida.gd", "ajustes.gd", "datos.gd", "registro.gd"]
+	var permitidos := ["partida.gd", "ajustes.gd", "datos.gd", "registro.gd", "partidas.gd"]
 	var io: Array = []
 	for f in todos:
 		if f.get_file() in permitidos: continue
 		var txt := FileAccess.get_file_as_string(f)
 		if txt.contains("FileAccess.") or txt.contains("DirAccess."): io.append(f.get_file())
 	ok(io.is_empty(), "solo Partida, Ajustes y Datos acceden a archivos%s" % ("" if io.is_empty() else ": " + str(io)))
+	# 2b. una sola capa de entrada: ninguna escena lee teclas directamente
+	var teclas: Array = []
+	for f in todos:
+		if f.get_file() == "entrada.gd": continue
+		var txt2 := FileAccess.get_file_as_string(f)
+		if txt2.contains("is_key_pressed") or txt2.contains(".keycode ==") or txt2.contains("is_physical_key_pressed"): teclas.append(f.get_file())
+	ok(teclas.is_empty(), "ninguna escena lee teclas directamente: todo pasa por Entrada%s" % ("" if teclas.is_empty() else ": " + str(teclas)))
 	# 3. esquemas
 	var prob := Datos.validar_todo()
 	ok(prob.is_empty(), "los catálogos JSON cumplen su esquema%s" % ("" if prob.is_empty() else ": " + str(prob.slice(0, 5))))
