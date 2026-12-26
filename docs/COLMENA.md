@@ -2139,9 +2139,11 @@ Plan propuesto: laboratorio aislado de ondas; membrana reactiva; sistema de señ
 ## 14.138 — Modo administrador y consola de pruebas (26-dic-2026)
 
 - Informe: [PROPUESTA_E_IMPLEMENTACION_CONSOLA_ADMIN_PRUEBAS_2026-12-26.md](auditorias/PROPUESTA_E_IMPLEMENTACION_CONSOLA_ADMIN_PRUEBAS_2026-12-26.md).
-- Primera integración en rama separada `feature/consola-admin-pruebas-20261226`, basada en el HEAD de PR #62; no se mezcla con la revisión visual 010A.6.2.
+- Primera integración en rama separada `chatgpt/ORIGIN001-admin-consola-pruebas-20261226`, basada en el HEAD de PR #62; no se mezcla con la revisión visual 010A.6.2.
 - Autoload `ConsolaAdmin`, botón solo en escenas compatibles, atajo F10 vía catálogo de controles, clave de sesión y comandos por interfaz de escena.
 - Protocélula: completar química, ADN, membrana, división, pulsos, desbloqueo de evolución y aplicación de partes. Cinemática: saltar a las fases 0–5 y omitirla.
 - La clave `10127921` se compara mediante SHA-256; es solo una barrera local de comodidad, no seguridad anti-trampas. No usar para cuentas, multijugador ni economía.
 - Las etapas futuras aparecen como planeadas y no se pueden abrir hasta tener escenas jugables.
 - Prueba nueva: `juego/pruebas/prueba_consola_admin.gd`. Pendiente CI/importación y prueba real de interfaz/comandos. No cambia numeración ORIGIN, no inicia 010B y no toca `main`.
+
+- PR de implementación: [#65](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/65), borrador apilado sobre #62. PR #64 cerrada sin fusionar por convención de ramas/CI. Se incorporó la rama a los workflows visual y de paquete y la prueba de consola al workflow headless; validar SHA final.
