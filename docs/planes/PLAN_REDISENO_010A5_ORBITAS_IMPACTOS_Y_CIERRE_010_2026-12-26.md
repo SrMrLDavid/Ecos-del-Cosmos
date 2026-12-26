@@ -175,10 +175,10 @@ Se localizó una PR abierta/en borrador:
 
 ## 11. Bitácora de implementación inicial (26-dic-2026)
 
-**PR de implementación:** [#66 — continuidad de protoplanetas e impacto con reacreción parcial](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/66), borrador, apilada sobre PR #65.
-**Rama:** `chatgpt/ORIGIN001-010A5-impactos-reacrecion-20261226`.
-**Base:** `feature/consola-admin-pruebas-20261226` (PR #65), que a su vez depende de PR #62.
-**Último SHA al corte:** `daea635a9a41e642f91929b90864ac8e13305383`.
+**PR de implementación vigente:** [#67 — órbitas elípticas, continuidad de cuerpos y reacreción](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/67), borrador, apilada directamente sobre el HEAD correcto de PR #65. **PR #66** queda sustituida y marcada NO FUSIONAR.
+**Rama vigente:** `chatgpt/ORIGIN001-010A5-impactos-reacrecion-20261226-v2`.
+**Base vigente:** `chatgpt/ORIGIN001-admin-consola-pruebas-20261226` (HEAD `9f500c91...`, PR #65), que depende de PR #62. La rama `feature/consola-admin-pruebas-20261226` estaba atrasada y no incluía la protección `Partida.modo_pruebas`.
+**Último SHA vigente al corte:** `57e48a8fab17c4dd888c28d08654c7505e5802db`.
 
 ### Cambios iniciales en rama
 - Se añadió reutilización de los nodos del mundo objetivo y del impactor vistos en el sistema joven, trasladándolos a la toma de colisión; el objetivo mantiene la geometría del mundo seleccionado.
@@ -195,8 +195,10 @@ Se localizó una PR abierta/en borrador:
 - La primera ejecución de headless sobre `32f80835...` falló en la prueba de fases: el arnés de test no construye el ambiente completo, por lo que las búsquedas directas de luces no encontraban nodos; además se intentó preservar transformación global al reparentar nodos fuera del árbol. La aserción de los frentes de onda también se ejecutó antes de añadir la fuente correspondiente a la escena de impacto.
 - Se corrigió el traslado de cuerpos con `remove_child/add_child` y se añadieron los dos frentes de onda a la fase de impacto.
 - Se descubrió que la escena real crea `LuzEstrella` y `LuzSol` en `_crear_ambiente()`; se eliminaron luces duplicadas y se hicieron seguras las búsquedas opcionales en `_mostrar_fase()`.
-- Últimos commits de código/test/CI: `daee826d...`, `b387a7b1...`, `32f80835...`, `f71d4d88...`, `ffcc09c1...`, `f67e6008...`, `daea635a...`.
-- La ejecución fallida anterior no se declara superada. Nueva validación solicitada sobre SHA `daea635a...`: headless run `51897936274` (queued al corte) y paquete run `51897936265` (pending al corte). No hay resultado verde todavía.
+- Commits iniciales en la rama sustituida: `daee826d...`, `b387a7b1...`, `32f80835...`, `f71d4d88...`, `ffcc09c1...`, `f67e6008...`, `daea635a...`.
+- Traslado y adaptación a la base correcta PR #65 en la rama vigente: `7fe50fae...`, `cd126edb...`, `7404cecc...`, `8149d3df...`, `086c7607...`, `8bb7d1f3...`, `57e48a8f...`.
+- En la rama sustituida, sobre SHA `daea635a...`, headless run `51897936274` y paquete run `51897936265` terminaron **success** (todas las suites y empaquetado fuente). Son evidencia preliminar del cambio cinematográfico, pero no validan la base correcta de Consola Admin.
+- La rama vigente PR #67 termina en SHA `57e48a8f...`. Al corte no aparece una ejecución nueva de CI para esa rama; se amplió `.github/workflows/godot-headless.yml` para incluir capturas renderizadas, pero no se debe declarar el workflow ejecutado ni verde hasta obtener un run y revisar su artefacto.
 
 ### Referencia visual del PO
 Se buscó el vídeo de referencia mencionado en conversaciones anteriores en la Biblioteca/archivos disponibles, pero no apareció un vídeo coincidente. Por tanto, no se afirma haberlo inspeccionado. El diseño actual se basa en la descripción del PO y la auditoría de código. Si se requiere una comparación fiel con el vídeo, será necesario volver a adjuntarlo.
@@ -208,5 +210,18 @@ Se buscó el vídeo de referencia mencionado en conversaciones anteriores en la 
 - **Revisión visual de la nueva colisión:** pendiente de artefacto renderizado actualizado.
 - **Prueba manual/física/auditiva:** pendiente.
 - **Aceptación del PO:** pendiente.
-- **Integración:** no fusionado; PR #62, #63, #65 y #66 siguen abiertas.
+- **Integración:** no fusionado; PR #62, #63, #65 y #67 siguen abiertas; PR #66 queda abierta solo como historial sustituido y no debe fusionarse.
 - **010B/Entrada 011:** bloqueadas hasta que 010A cumpla sus puertas y el PO la acepte.
+
+
+## 12. Corrección de la base de trabajo y evidencia visual histórica (26-dic-2026)
+
+La revisión de referencias confirmó que la rama `feature/consola-admin-pruebas-20261226` no era el HEAD de PR #65. Su archivo `juego/scripts/nucleo/partida.gd` no incluía `modo_pruebas`, mientras que la rama real `chatgpt/ORIGIN001-admin-consola-pruebas-20261226` sí incluía el bloqueo de guardado y la versión corregida de comandos en memoria. Se creó PR #66 sobre la rama antigua por error; no se fusiona ni se borra. El trabajo se trasladó y adaptó a PR #67, basada directamente en el HEAD real de PR #65. La guía de prueba también se amplió con el uso de la consola Admin y su bloqueo de guardado por sesión.
+
+### Artefacto visual anterior
+Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-1280x720.zip` de la revisión anterior. Las capturas 23–31.5 s confirman el problema original: no se identifica con claridad el contacto entre objetivo e impactor, la eyección no se lee como transferencia de material y el planeta parece aparecer aislado tras el encuentro. Este artefacto es anterior a PR #67 y solo sirve como evidencia del defecto; no valida la nueva implementación.
+
+### CI de la rama vigente
+- PR #66 (base obsoleta), SHA `daea635a...`: headless `51897936274` y paquete `51897936265` terminaron success.
+- PR #67, base correcta PR #65, HEAD `57e48a8f...`: todavía no hay run confirmado al corte.
+- El workflow headless de PR #67 se amplió para producir capturas renderizadas 1280×720 (menú, carga, apertura y microcinemática) además de las suites headless. La ejecución y revisión del artefacto siguen pendientes.
