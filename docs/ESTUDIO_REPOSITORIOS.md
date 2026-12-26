@@ -31,3 +31,18 @@ Restricción clave: tu celular usa Godot Android con el renderizador **Compatibi
 ---
 
 **Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.
+
+
+## Actualización 26-dic-2026 — biblioteca Spore y requisito multiplataforma
+
+La revisión del archivo privado confirma que no es solo una colección de imágenes: sus árboles incluyen plantillas de editor celular/criatura, rigblocks, metadatos de capacidades y conectores, animaciones por canales/eventos, perfiles gait, VFX/LOD, layouts, miniaturas, mapas de piel y audio. Se inspeccionaron directamente muestras de `CellEditorTemplates/CellMovementFlagellaTemplate.prop.prop_t`, `CreatureEditorTemplates/CreatureFootTemplate.prop.prop_t` y `CreatureEditorTemplates/LimbAssemblyTemplate.prop.prop_t`.
+
+- Rama `main`: 49.994 archivos gráficos bajo `Spore (Game & Graphics)/`.
+- Rama `study/01-inventario-y-analisis-inicial`: índice maestro, dos estudios y 11 manifiestos/README.
+- Rama `carga/referencias-spore-p1-p2`: 56.517 entradas en el árbol consultado, incluyendo `Spore Audio` (5.946 entradas observadas).
+
+La oportunidad principal es extraer patrones de arquitectura (definición → plantilla/conectores → geometría/rig → capacidades → animación/gait → eventos audio/VFX → miniatura/UI) y reconstruirlos con código/arte propios. No se importan assets propietarios ni se asume que la privacidad equivale a licencia.
+
+La plataforma objetivo se amplía explícitamente a PC, móviles, consolas y otros dispositivos compatibles. Cada sistema nuevo debe diseñarse con entrada abstracta (ratón/teclado, mando y táctil), UI adaptable/safe areas, perfiles de calidad y memoria, y dependencias que puedan exportarse a cada plataforma. No se promete compatibilidad universal sin builds y pruebas por plataforma.
+
+Informe de integración y límites: [Auditoría de editor, órbitas, cataclismos, linajes y referencias Spore](auditorias/AUDITORIA_INTEGRACION_EDITOR_ORBITAS_CATACLISMOS_LINAJES_Y_REFERENCIAS_SPORE_2026-12-26.md). Ver Colmena §14.139.
