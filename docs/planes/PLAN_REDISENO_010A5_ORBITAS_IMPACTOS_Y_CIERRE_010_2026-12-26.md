@@ -333,3 +333,11 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - Se añadieron aserciones que impiden reintroducir halo fundido mayor que 1.2 radios, alpha superior a 0.15 o luz con rango mayor a 24.
 - HEAD actual `9229b95930c626102b015cf9634cec00fe56e333`; validación exacta pendiente: PR headless+visual `51949320503`, PR paquete `51949320584`, push headless+visual `51949316586`, push paquete `51949316592`.
 - El PO aún debe realizar prueba física/auditiva en Windows/Radeon y Moto G54 y aceptar 010A expresamente. No iniciar 010B/011.
+
+
+### Revisión del halo de choque y segunda reducción (26-dic-2026, 07:46 Bogotá)
+- La captura `apertura_cap_24_5.png` del HEAD `9229b959...` confirmó que, aunque el cuerpo impactor y el contacto eran más claros, el anillo/halo naranja aún dominaba la escena. Por tanto, el criterio visual anterior no se consideró satisfecho.
+- Se identificó la contribución de tres elementos: capa fundida sobredimensionada, luz de choque de alcance amplio y cascarón local de onda.
+- Segunda reducción: capa fundida a 0.92× radio del objetivo, alpha máximo 0.10; onda local a escala 0.92, alpha 0.09 y 0.5 s; luz local se mantiene con rango 24 y energía 4.5.
+- Las aserciones de regresión se endurecieron: capa fundida ≤0.95× radio, alpha ≤0.11 y luz ≤24.
+- HEAD actual `7a497d802ac2ae9d1e783f818919b6f5e7ba0f7d`; validación push `51949853566` (paquete) y `51949853640` (headless+visual) pendiente. Revisar las nuevas capturas antes de más cambios.
