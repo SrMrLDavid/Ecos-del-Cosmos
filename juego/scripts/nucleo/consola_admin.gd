@@ -117,11 +117,16 @@ func _crear_interfaz() -> void:
 	fila.add_child(bloquear)
 	_anotar("Consola preparada. No se ejecutan trucos automáticamente.")
 
+func _process(_delta: float) -> void:
+	boton.visible = not get_tree().get_nodes_in_group("admin_objetivo").is_empty()
+	if not boton.visible and panel.visible:
+		panel.visible = false
+
 func _unhandled_input(ev: InputEvent) -> void:
-	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_F10:
+	if Entrada.es(ev, "admin_consola"):
 		_alternar_panel()
 		get_viewport().set_input_as_handled()
-	elif ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_ESCAPE and panel.visible:
+	elif panel.visible and Entrada.es(ev, "atras"):
 		panel.visible = false
 		get_viewport().set_input_as_handled()
 
