@@ -304,12 +304,16 @@ func _crear_sistema_joven() -> void:
 		# Pista orbital tenue con orientación propia.
 		var mo := StandardMaterial3D.new()
 		mo.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		var color_pista := Color(0.28, 0.78, 0.94, 0.48) if i == 0 else Color(0.96, 0.56, 0.24, 0.68) if i == indice_impactador_principal else Color(0.5, 0.68, 0.82, 0.34)
+		var color_pista := Color(0.5, 0.68, 0.82, 0.34)
+		if i == 0:
+			color_pista = Color(0.28, 0.78, 0.94, 0.48)
+		elif i == indice_impactador_principal:
+			color_pista = Color(0.96, 0.56, 0.24, 0.68)
 		mo.albedo_color = color_pista
 		mo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		mo.cull_mode = BaseMaterial3D.CULL_DISABLED
 		mo.emission_enabled = true
-		mo.emission = color_pista.rgb * 0.55
+		mo.emission = color_pista * 0.55
 		mo.emission_energy_multiplier = 0.7
 		mo.render_priority = 1
 		var malla_orbita := ImmediateMesh.new()
