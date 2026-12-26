@@ -140,11 +140,21 @@ static func construir(planeta: Dictionary, semilla: int) -> Node3D:
 		raiz.add_child(mi)
 	# Atmósfera separada: añade limbo/bruma, nunca determina la forma del cuerpo.
 	var datos_atmosfera: Variant = planeta.get("atmosfera", null)
-	if datos_atmosfera != null and datos_atmosfera != false:
+	var tiene_atmosfera := false
+	if datos_atmosfera is Dictionary:
+		tiene_atmosfera = true
+	elif datos_atmosfera is Color:
+		tiene_atmosfera = true
+	elif datos_atmosfera is bool:
+		tiene_atmosfera = datos_atmosfera
+	elif datos_atmosfera is String:
+		tiene_atmosfera = not datos_atmosfera.is_empty() and datos_atmosfera.to_lower() not in ["ninguna", "sin_atmosfera", "vacío", "vacio"]
+	if tiene_atmosfera:
 		var color_atmosfera := Color(0.42, 0.68, 0.9)
 		if datos_atmosfera is Dictionary:
 			var color_dato: Variant = datos_atmosfera.get("color", color_atmosfera)
-			if color_dato is Color: color_atmosfera = color_dato
+			if color_dato is Color:
+				color_atmosfera = color_dato
 		elif datos_atmosfera is Color:
 			color_atmosfera = datos_atmosfera
 		_agregar_capa_atmosferica(raiz, color_atmosfera)
