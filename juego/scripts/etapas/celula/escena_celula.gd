@@ -527,8 +527,7 @@ func admin_ejecutar(comando: String, args: Array) -> String:
 			if not "protocelula" in Partida.completadas: Partida.completadas.append("protocelula")
 			panel_fin.visible = true
 			_actualizar_ui()
-			_guardar()
-			return "Protocélula completada para pruebas: descendientes creados, evolución desbloqueada y 10000 ADN mínimo. Se guardó la partida."
+			return "Protocélula completada en memoria para pruebas: descendientes creados y 10000 ADN mínimo. El guardado normal está bloqueado."
 		"pulsos":
 			if sim.fase not in ["dividida", "completo"]: return "Primero debes dividirte."
 			sim.pulsos_sentidos = SimCelula.PULSOS_META
@@ -536,8 +535,7 @@ func admin_ejecutar(comando: String, args: Array) -> String:
 			if not "protocelula" in Partida.completadas: Partida.completadas.append("protocelula")
 			panel_fin.visible = true
 			_actualizar_ui()
-			_guardar()
-			return "Pulsos completados. La etapa celular queda marcada como terminada."
+			return "Pulsos completados en memoria. La etapa celular queda marcada como terminada; el guardado normal está bloqueado."
 		"evolucionar":
 			if args.is_empty(): return "Partes disponibles: " + str(Genoma.PARTES.keys())
 			var parte := str(args[0])
