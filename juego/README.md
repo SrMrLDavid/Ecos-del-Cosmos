@@ -1,14 +1,27 @@
-# godot-destructible-terrain
-Destructible terrain for the Godot engine.
+# Ecos del Cosmos — Proyecto Godot
 
-This implementation allows precise destruction, at the possible expense of computational cost.
-If you want something less precise but more lightweight, look around for marching squares implementations.
+Esta carpeta contiene el proyecto activo del videojuego **Ecos del Cosmos**.
 
-## How to use
-- Left click to destroy the terrain
-- Enter to add (many) RigidBodies at mouse position
+## Abrirlo
+1. Descarga la carpeta `juego/` desde la rama `main`.
+2. Abre Godot **4.7.2 estable**.
+3. Importa `project.godot` desde esta carpeta.
+4. Ejecuta el proyecto. La escena inicial es `res://escenas/aviso.tscn`.
 
-## Tips
-- If you have performance issues, try dividing up the terrain in smaller Quadrants.
+## Configuración
+- Motor: Godot 4.7.2.
+- Renderizador: Compatibility.
+- Resolución de diseño: 1280×720, con adaptación de interfaz.
+- Lenguaje principal: GDScript.
+- Localización inicial: español, inglés y chino simplificado.
 
-<img src="https://github.com/matterda/godot-destructible-terrain/blob/main/demo.gif" height="300" />
+## Carpetas
+- `scripts/`: lógica.
+- `escenas/`: escenas Godot.
+- `datos/`: datos y catálogos.
+- `pruebas/`: pruebas automatizadas.
+- `audio/`: música y sonidos.
+- `localizacion/`: traducciones propias.
+- `referencias_externas/`: copias e inventario de documentación/proyectos externos; no forman parte del runtime.
+
+Antes de cambiar código, lee las reglas de la raíz del repo y el Protocolo operativo.

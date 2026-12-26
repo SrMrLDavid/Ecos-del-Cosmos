@@ -1,0 +1,23 @@
+# Inventario de componentes externos y experimentales dentro de juego/
+
+**Corte:** 26-dic-2026. Este inventario separa el runtime de Ecos del Cosmos de carpetas externas y experimentos. No implica borrado ni rechazo; cada componente requiere revisión de licencia, API y utilidad.
+
+| Ruta o grupo | Identidad observada | Estado frente al juego | Tratamiento |
+|---|---|---|---|
+| `juego/project.godot` | Antes decía Destructible terrain y ejecutaba `Main.tscn` | Restaurado al proyecto Ecos del Cosmos, Godot 4.7.2 Compatibility | Configuración activa |
+| `juego/README.md` | README de `godot-destructible-terrain` | No describía Ecos | Original conservado en `referencias_externas/destructible-terrain/`; README activo reemplazado |
+| `juego/Main.tscn`, `Main.gd`, demos/terreno | Ejemplo de terreno destructible | No forma parte del arranque de Ecos | Conservar como referencia; evaluar mecánica solo con licencia/benchmark |
+| `juego/Cargo.toml` raíz | Crate OpenSpore/Bevy 0.20, paquete `openspore` 0.75.0, GPL-3.0-or-later; descripción dice que requiere assets originales de Spore | No es un módulo de Godot ni parte del runtime Ecos | Aislar. No copiar assets de Spore ni integrar Bevy como motor |
+| `juego/Rust/voxel_native/` | Rust + godot-rust 0.5.4; API 4.7; utilidades de voxel/AABB y grupos | Demo de extensión de voxels, no conectada al proyecto principal | Conservar; no activar sin necesidad medida, fallback y builds |
+| `juego/Rust/voxel_native.txt` | GDExtension con rutas bajo `addons/VoxelDestruction/Rust/...` | Rutas no coinciden con la ubicación actual del crate | No cargar desde el juego principal |
+| `juego/.gitmodules` y `godot-cpp` | Submódulo godot-cpp rama 4.3 | No corresponde a la configuración principal 4.7.2 | Conservar separado hasta revisar actualización/licencia |
+| `juego/EquipoSinNombre/` | Bibliotecas C# añadidas en el commit N1: ScriptsBase, SharedBase, DevCenterCommunication, FeedParser y tests. LICENSE MIT, copyright Revolutionary Games Studio | No demostrada su conexión con la escena principal. Requiere .NET editor y dependencias | Conservar y auditar antes de referenciar |
+| `juego/AGENTS.md` original | Instrucciones de Thrive: ECS, C#, C++ nativo, reglas de master y rutas de doc Thrive | No era normativa de Ecos del Cosmos | Original conservado en `referencias_externas/thrive/AGENTS_THRIVE_ORIGINAL.md`; sustituido por reglas Ecos |
+| `juego/src`, `juego/engine`, `juego/lib` | Código y extensión con nombres/rutas de Thrive | No conectados al proyecto principal | Conservar sin cargarlos |
+| `juego/locale/*.po` | 53 archivos PO externos | No son las traducciones originales de Ecos | No reutilizar. Traducciones propias en `juego/localizacion/` |
+| `juego/init/language_manager.gd` | Script de manager de idiomas de otro proyecto con cabecera Apache 2.0/I, Voyager | No forma parte de Ecos | No integrar; usar `Localizacion` propia |
+| `juego/project/project.godot` | Proyecto anidado Voxel Extension Project, Godot 4.4 Forward Plus | Proyecto separado | No confundir con el project.godot activo |
+| `juego/ProjectSettings/` | Ajustes Unity, producto Ten-temp | Proyecto separado | Conservar hasta decidir limpieza |
+
+## Política de integración
+La presencia en el repo no demuestra pertenencia al runtime. Antes de integrar un módulo hay que establecer autoría, licencia, mantenimiento, dependencias, tamaño, compatibilidad Godot 4.7.2, Windows/Android, pruebas y mejora real. No borrar, reescribir ni activar dependencias importadas sin autorización y verificación.

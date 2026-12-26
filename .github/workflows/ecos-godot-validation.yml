@@ -1,0 +1,86 @@
+name: Ecos del Cosmos — Godot 4.7.2 validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "juego/**"
+      - ".github/workflows/ecos-godot-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "juego/**"
+      - ".github/workflows/ecos-godot-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ecos-godot-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@v4
+
+      - name: Download Godot 4.7.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="Godot_v4.7.2-stable_linux.x86_64.zip"
+          URL="https://github.com/godotengine/godot/releases/download/4.7.2-stable/$ARCHIVE"
+          curl --fail --location --retry 3 --retry-delay 2 "$URL" --output "$ARCHIVE"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $ARCHIVE" | sha256sum --check
+          unzip -q "$ARCHIVE" -d .godot-ci
+          chmod +x ".godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          echo "GODOT=$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Import game resources and translation table
+        run: |
+          set -euo pipefail
+          "$GODOT" --version
+          "$GODOT" --headless --audio-driver Dummy --editor --path juego --import --quit
+          test -f juego/project.godot
+          test -f juego/localizacion/ecos_del_cosmos.csv
+
+      - name: Cinematic, language and input tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          for SCRIPT in             prueba_cinematica_fases.gd             prueba_traspaso_cinematica.gd             prueba_microcinematica.gd             prueba_detector_entrada.gd             prueba_consola_admin.gd             prueba_localizacion.gd             prueba_menu_1280.gd             prueba_plataforma.gd
+          do
+            echo "::group::$SCRIPT"
+            timeout 150s "$GODOT" --headless --audio-driver Dummy --path juego --script "res://pruebas/$SCRIPT"
+            echo "::endgroup::"
+          done
+
+      - name: Startup smoke test
+        run: |
+          set -euo pipefail
+          timeout 30s "$GODOT" --headless --audio-driver Dummy --path juego --quit-after 6
+
+      - name: Install software renderer for visual review
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+
+      - name: Capture real opening on Compatibility
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/visual-review
+          timeout 180s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_apertura_visual.gd
+          test "$(find artifacts/visual-review -maxdepth 1 -type f -name 'apertura_*.png' | wc -l)" -eq 16
+
+      - name: Upload rendered evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecos-del-cosmos-main-visual-${{ github.sha }}
+          path: artifacts/visual-review/*.png
+          if-no-files-found: error
+          retention-days: 14

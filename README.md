@@ -1,22 +1,13 @@
 # Ecos del Cosmos
 
-Juego de supervivencia, evolución, exploración espacial y ecología sonora hecho en Godot 4.7.2 (renderizador Compatibility), pensado para equipos muy modestos. Un único juego que combina 2D, 2.5D y 3D, y que empieza con un universo procedural.
+Videojuego de evolución y origen de la vida, desarrollado con Godot 4.7.2.
 
-Este repositorio es independiente del proyecto universitario CISPPH.
+El proyecto activo está en `juego/`. Consulta [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) y la [Colmena](docs/COLMENA.md) antes de trabajar en el repositorio.
 
-## Estado
+## Abrir el juego
+1. Descarga/actualiza el repositorio desde la rama `main`.
+2. Abre Godot 4.7.2 estable.
+3. Importa `juego/project.godot`.
+4. Ejecuta el proyecto. La escena de entrada es `juego/escenas/aviso.tscn`.
 
-**ORIGIN 001 · PROTOTYPE** (tercera generación; GENESIS → EON → ORIGIN). Ver `docs/REGISTRO_DE_VERSIONES.md` y `docs/ORIGIN_001.md`.
-
-## Carpetas
-
-| Carpeta | Qué tiene |
-|---|---|
-| `juego/` | Proyecto nuevo de Godot. Se abre desde `juego/project.godot`. |
-| `docs/` | Concepto completo, diseño del origen (el Eco) y capturas. |
-| `archivo/` | Respaldos de GENESIS y EON (ver `archivo/README.md`). |
-
-## Cómo probar
-
-1. Abre `juego/project.godot` con Godot 4.7.2 y ejecuta. La cinemática empieza sola; Espacio la salta.
-2. Pruebas del generador: `godot --headless --path juego --script res://pruebas/prueba_universo.gd`.
+El renderizador activo es Compatibility para mantener compatibilidad con equipos de gama baja y móviles.
