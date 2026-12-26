@@ -477,6 +477,10 @@ func _animar_ondas() -> void:
 		var vel: float = [28.0, 24.0, 10.0, 18.0][mini(k, 3)]
 		var sep: float = [34.0, 24.0, 18.0, 18.0][mini(k, 3)]
 		for ch in fuente.get_children():
+			# En la fase de impactos el frente esférico a escala planetaria tapa el encuadre
+			# en Compatibility; el choque se comunica con fragmentos, polvo y reacreción.
+			# La propagación lógica se conserva, pero no se dibuja una concha gigante.
+			ch.visible = (k != 3)
 			var i: int = int(str(ch.name).trim_prefix("Onda"))
 			var radio: float = fmod(maxf(t - 0.4 * float(i), 0.0) * vel + float(i) * sep, 360.0)
 			ch.scale = Vector3.ONE * maxf(radio, 0.1)
