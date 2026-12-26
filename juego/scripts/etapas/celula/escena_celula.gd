@@ -521,6 +521,8 @@ func admin_ejecutar(comando: String, args: Array) -> String:
 					for k in 3: sim.carga[k] = SimCelula.NECESARIAS
 					sim.fase = "lista"
 				if sim.dividir(): _hijas()
+			if hijas_nodos.is_empty(): _hijas()
+			sim.divisiones = maxi(sim.divisiones, 1)
 			sim.pulsos_sentidos = SimCelula.PULSOS_META
 			sim.fase = "completo"
 			sim.adn = maxi(sim.adn, 10000)
@@ -530,6 +532,8 @@ func admin_ejecutar(comando: String, args: Array) -> String:
 			return "Protocélula completada en memoria para pruebas: descendientes creados y 10000 ADN mínimo. El guardado normal está bloqueado."
 		"pulsos":
 			if sim.fase not in ["dividida", "completo"]: return "Primero debes dividirte."
+			if hijas_nodos.is_empty(): _hijas()
+			sim.divisiones = maxi(sim.divisiones, 1)
 			sim.pulsos_sentidos = SimCelula.PULSOS_META
 			sim.fase = "completo"
 			if not "protocelula" in Partida.completadas: Partida.completadas.append("protocelula")
@@ -542,6 +546,8 @@ func admin_ejecutar(comando: String, args: Array) -> String:
 			if not Genoma.PARTES.has(parte): return "Parte desconocida. Usa evolucionar sin argumentos para listar opciones."
 			if sim.fase not in ["dividida", "completo"]:
 				sim.fase = "completo"; sim.pulsos_sentidos = SimCelula.PULSOS_META
+			if hijas_nodos.is_empty(): _hijas()
+			sim.divisiones = maxi(sim.divisiones, 1)
 			sim.adn = maxi(sim.adn, int(Genoma.PARTES[parte]["coste"]))
 			_evolucionar(parte)
 			_actualizar_ui()
