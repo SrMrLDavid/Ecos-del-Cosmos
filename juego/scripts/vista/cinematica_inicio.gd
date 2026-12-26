@@ -946,12 +946,15 @@ func _crear_rotura_visual(impacto: Dictionary, escala_final: Vector3) -> void:
 	var cierre := create_tween()
 	cierre.tween_interval(1.25)
 	cierre.tween_callback(func():
-		if is_instance_valid(cuerpo_central):
-			cuerpo_central.visible = true
-			cuerpo_central.scale = escala_final * Vector3(0.84, 0.66, 0.84)
-			var recuperar := create_tween()
-			recuperar.tween_property(cuerpo_central, "scale", escala_final, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		_limpiar_rotura_visual())
+		# Si el jugador salta a la fase de mundo, el cierre pendiente no debe
+		# sobrescribir la escala ampliada ni resucitar fragmentos ya limpiados.
+		if fase == 3 and not fragmentos_rotura.is_empty():
+			if is_instance_valid(cuerpo_central):
+				cuerpo_central.visible = true
+				cuerpo_central.scale = escala_final * Vector3(0.84, 0.66, 0.84)
+				var recuperar := create_tween()
+				recuperar.tween_property(cuerpo_central, "scale", escala_final, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			_limpiar_rotura_visual())
 
 func _limpiar_rotura_visual() -> void:
 	for fragmento in fragmentos_rotura:
