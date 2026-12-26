@@ -225,3 +225,12 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - PR #66 (base obsoleta), SHA `daea635a...`: headless `51897936274` y paquete `51897936265` terminaron success.
 - PR #67, base correcta PR #65, HEAD `57e48a8f...`: todavía no hay run confirmado al corte.
 - El workflow headless de PR #67 se amplió para producir capturas renderizadas 1280×720 (menú, carga, apertura y microcinemática) además de las suites headless. La ejecución y revisión del artefacto siguen pendientes.
+
+
+### Continuidad orbital refinada (rama vigente PR #67, 26-dic-2026)
+- El impactor principal tiene una órbita excéntrica y un periastro planificado cerca de la órbita del mundo objetivo al final de la fase de sistema joven.
+- Al pasar a la toma de colisión, el sistema captura la posición relativa real entre impactor y objetivo **antes** de mover los nodos de su raíz orbital a la raíz de colisión. Esto evita teletransportar el impactor a una posición arbitraria.
+- La aproximación utiliza una curva de Bézier cuadrática con aceleración visual progresiva hasta el punto de contacto.
+- Las trayectorias orbitales se dibujan como cintas triangulares finas y translúcidas (ancho acotado), calculadas con los mismos parámetros de excentricidad, inclinación y nodo ascendente que gobiernan el movimiento.
+- La prueba ahora avanza 7.5 s de órbita, comprueba que el inicio de la aproximación está a una distancia coherente del contacto y valida continuidad de identidad y reparto de masa.
+- HEAD actualizado de PR #67 al corte: `71f8993ba977391f222e378a8d08c81f6c858fea`. CI de esta rama sigue sin run confirmado; no declarar validación superada.
