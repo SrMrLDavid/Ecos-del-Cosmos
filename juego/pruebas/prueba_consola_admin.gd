@@ -21,5 +21,9 @@ func _init() -> void:
 		"la consola conserva la ruta de la etapa celular jugable")
 	comprobar(Etapas.escena_de("criatura") == "",
 		"la consola no puede prometer acceso a una etapa futura sin escena jugable")
+	var modo_anterior := Partida.modo_pruebas
+	Partida.modo_pruebas = true
+	comprobar(not Partida.guardar(), "el modo de pruebas bloquea la escritura de ranuras normales")
+	Partida.modo_pruebas = modo_anterior
 	print("Fallos: ", fallos)
 	quit(1 if fallos > 0 else 0)
