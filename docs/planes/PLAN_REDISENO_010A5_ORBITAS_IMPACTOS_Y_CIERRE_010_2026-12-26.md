@@ -171,3 +171,42 @@ Se localizó una PR abierta/en borrador:
 - La secuencia es determinista por semilla y no excede límites de rendimiento definidos.
 - CI, capturas, paquete y manifiesto corresponden al mismo SHA.
 - El PO prueba el paquete exacto y acepta expresamente antes de 010B/011.
+
+
+## 11. Bitácora de implementación inicial (26-dic-2026)
+
+**PR de implementación:** [#66 — continuidad de protoplanetas e impacto con reacreción parcial](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/66), borrador, apilada sobre PR #65.
+**Rama:** `chatgpt/ORIGIN001-010A5-impactos-reacrecion-20261226`.
+**Base:** `feature/consola-admin-pruebas-20261226` (PR #65), que a su vez depende de PR #62.
+**Último SHA al corte:** `daea635a9a41e642f91929b90864ac8e13305383`.
+
+### Cambios iniciales en rama
+- Se añadió reutilización de los nodos del mundo objetivo y del impactor vistos en el sistema joven, trasladándolos a la toma de colisión; el objetivo mantiene la geometría del mundo seleccionado.
+- Se añadieron metadatos por cuerpo: ID, masa, radio visual, semieje, excentricidad, inclinación, nodo ascendente, fase y velocidad.
+- Se añadieron planos orbitales distintos y posición orbital con rotación de nodo e inclinación.
+- Se selecciona el impactor principal por masa.
+- Se añadió un modelo determinista y explícito de reparto visual de masa entre reacreción, material ligado y material que escapa; las fracciones suman 1.
+- Se cambió la trayectoria para alcanzar la superficie del objetivo.
+- Se añadió deformación temporal del remanente, fragmentos de eyección acotados, fragmentos que regresan, restos ligados que permanecen en órbita y restos que escapan, además de un disco tenue de escombros.
+- Se amplió `prueba_cinematica_fases.gd` para comprobar continuidad de identidades, planos orbitales, balance de fracciones y persistencia de restos ligados.
+- Se actualizó `.github/workflows/010a-package-review.yml` para incluir la rama de PR #66 y describir la cadena de dependencias.
+
+### Incidencia de CI y correcciones
+- La primera ejecución de headless sobre `32f80835...` falló en la prueba de fases: el arnés de test no construye el ambiente completo, por lo que las búsquedas directas de luces no encontraban nodos; además se intentó preservar transformación global al reparentar nodos fuera del árbol. La aserción de los frentes de onda también se ejecutó antes de añadir la fuente correspondiente a la escena de impacto.
+- Se corrigió el traslado de cuerpos con `remove_child/add_child` y se añadieron los dos frentes de onda a la fase de impacto.
+- Se descubrió que la escena real crea `LuzEstrella` y `LuzSol` en `_crear_ambiente()`; se eliminaron luces duplicadas y se hicieron seguras las búsquedas opcionales en `_mostrar_fase()`.
+- Últimos commits de código/test/CI: `daee826d...`, `b387a7b1...`, `32f80835...`, `f71d4d88...`, `ffcc09c1...`, `f67e6008...`, `daea635a...`.
+- La ejecución fallida anterior no se declara superada. Nueva validación solicitada sobre SHA `daea635a...`: headless run `51897936274` (queued al corte) y paquete run `51897936265` (pending al corte). No hay resultado verde todavía.
+
+### Referencia visual del PO
+Se buscó el vídeo de referencia mencionado en conversaciones anteriores en la Biblioteca/archivos disponibles, pero no apareció un vídeo coincidente. Por tanto, no se afirma haberlo inspeccionado. El diseño actual se basa en la descripción del PO y la auditoría de código. Si se requiere una comparación fiel con el vídeo, será necesario volver a adjuntarlo.
+
+### Estado exacto
+- **Idea y plan:** documentados.
+- **Código:** implementación inicial en PR #66, aún en validación.
+- **CI:** una ejecución preliminar falló; corrección aplicada; nueva ejecución pendiente.
+- **Revisión visual de la nueva colisión:** pendiente de artefacto renderizado actualizado.
+- **Prueba manual/física/auditiva:** pendiente.
+- **Aceptación del PO:** pendiente.
+- **Integración:** no fusionado; PR #62, #63, #65 y #66 siguen abiertas.
+- **010B/Entrada 011:** bloqueadas hasta que 010A cumpla sus puertas y el PO la acepte.
