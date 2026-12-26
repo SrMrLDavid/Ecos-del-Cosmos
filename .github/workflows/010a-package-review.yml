@@ -68,7 +68,7 @@ jobs:
           "$GODOT" --version
           "$GODOT" --headless --audio-driver Dummy --editor --path juego --import --quit
 
-      - name: Run orbit, impact, opening and microcinematic contract tests with bounded timeout
+      - name: Run orbit, impact, opening and microcinematic contract tests after fade callback fix
         shell: bash
         run: |
           set -euo pipefail
