@@ -539,7 +539,7 @@ func admin_ejecutar(comando: String, args: Array) -> String:
 			_guardar()
 			return "Pulsos completados. La etapa celular queda marcada como terminada."
 		"evolucionar":
-			if args.is_empty(): return "Partes disponibles: " + ", ".join(Genoma.PARTES.keys())
+			if args.is_empty(): return "Partes disponibles: " + str(Genoma.PARTES.keys())
 			var parte := str(args[0])
 			if not Genoma.PARTES.has(parte): return "Parte desconocida. Usa evolucionar sin argumentos para listar opciones."
 			if sim.fase not in ["dividida", "completo"]:
