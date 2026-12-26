@@ -255,7 +255,7 @@ func _ejecutar() -> void:
 	var radio_objetivo_test: float = float(cinematica.get("radio_objetivo"))
 	var radio_impactor_test: float = float(cinematica.get("radio_impactador"))
 	var distancia_contacto: float = radio_objetivo_test + radio_impactor_test
-	var margen_solapamiento_test: float = radio_impactor_test * 0.55
+	var margen_solapamiento_test: float = radio_impactor_test * 0.85
 	comprobar(distancia_inicio > distancia_contacto + 0.8 and distancia_inicio < distancia_contacto + 3.0,
 		"el impactor inicia el acercamiento desde su posición orbital relativa, sin teletransportarse")
 	cinematica.set("t", 24.45)

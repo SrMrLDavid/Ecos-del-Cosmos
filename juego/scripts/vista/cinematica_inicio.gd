@@ -8,7 +8,7 @@ const T_FASES := [0.0, 7.0, 13.0, 20.5, 30.0, 34.2]
 const T_PRIMER_CHOQUE := 24.5   # debe coincidir con tools/componer_tema.py
 const T_ENTRE_CHOQUES := 1.1
 # Umbral visual para diferenciar una colisión real de una tangencia.
-const FRACCION_SOLAPAMIENTO_IMPACTOR := 0.55
+const FRACCION_SOLAPAMIENTO_IMPACTOR := 0.85
 const DURACION := 40.5
 
 var universo: Universo
@@ -672,7 +672,7 @@ func _crear_ui() -> void:
 	etiqueta_evento = Label.new()
 	etiqueta_evento.set_anchors_preset(Control.PRESET_CENTER)
 	etiqueta_evento.offset_left = -520.0; etiqueta_evento.offset_right = 520.0
-	etiqueta_evento.offset_top = -310.0; etiqueta_evento.offset_bottom = -270.0
+	etiqueta_evento.offset_top = -260.0; etiqueta_evento.offset_bottom = -220.0
 	etiqueta_evento.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	etiqueta_evento.add_theme_font_size_override("font_size", 20)
 	etiqueta_evento.add_theme_color_override("font_color", Color(0.88, 0.82, 0.70))
