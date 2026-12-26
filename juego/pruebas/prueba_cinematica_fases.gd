@@ -136,10 +136,10 @@ func _ejecutar() -> void:
 	var luz_choque_prueba := cinematica.get("luz_choque") as OmniLight3D
 	var material_fundido_prueba := capa_fundida_prueba.material_override as StandardMaterial3D if is_instance_valid(capa_fundida_prueba) else null
 	comprobar(is_instance_valid(capa_fundida_prueba)
-		and capa_fundida_prueba.scale.x <= float(cinematica.get("radio_objetivo")) * 1.2,
+		and capa_fundida_prueba.scale.x <= float(cinematica.get("radio_objetivo")) * 0.95,
 		"la capa fundida se mantiene pegada al planeta y no crea un halo gigante")
 	comprobar(is_instance_valid(material_fundido_prueba)
-		and material_fundido_prueba.albedo_color.a <= 0.15,
+		and material_fundido_prueba.albedo_color.a <= 0.11,
 		"el resplandor fundido mantiene opacidad moderada")
 	comprobar(is_instance_valid(luz_choque_prueba)
 		and luz_choque_prueba.omni_range <= 24.0,
