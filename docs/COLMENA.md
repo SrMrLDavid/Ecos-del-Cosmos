@@ -2097,3 +2097,12 @@ Plan propuesto: laboratorio aislado de ondas; membrana reactiva; sistema de señ
 - Se amplían las pruebas de `prueba_cinematica_fases.gd` para comprobar cantidad, radio y amplitud de las ondas, además del tamaño de las brumas.
 - Commits de desarrollo en PR #62: `6d1f911526ae240be82978673419e8bb6e4dcaf9` (código), `2151bb82f05a61c736ae29088eda2907c5ae4ec5` (pruebas iniciales) y `7c98c0b86c35f5d66febcd42f1dfabbcc60157ef` (ajuste del rango geométrico de prueba).
 - **Pendiente:** CI posterior y revisión manual del nuevo artefacto, especialmente 16–19 s y 31.5 s. No se declara resuelto el recorte hasta ver la captura. No cambia el alcance de 010A ni autoriza iniciar 010B; `main` sigue intacta y la aceptación física del PO continúa pendiente.
+
+
+## 14.135 — Diagnóstico y corrección de la prueba de ondas 010A.6.2 (25-dic-2026)
+
+- Informe: [DIAGNOSTICO_Y_CORRECCION_PRUEBA_ONDAS_010A6_2_2026-12-25.md](auditorias/DIAGNOSTICO_Y_CORRECCION_PRUEBA_ONDAS_010A6_2_2026-12-25.md).
+- Las ejecuciones #51845665592 y #51845665601 revelaron dos defectos del test: se asignaba `fase=2` sin activar la visibilidad real con `_mostrar_fase(2)`, y se usaba `float(...)` como constructor inválido en GDScript 4.7.2.
+- Corrección de prueba aplicada en PR #62: `2e1452610c4fb9f992305a2787b83a00a27a2bc8`. Se activa la fase mediante el flujo real y se lee el parámetro del shader con variable tipada; no se relajan los umbrales.
+- Nuevas ejecuciones para el SHA corregido: headless #51873729513, revisión visual #51873729472 y paquete #51873729471. Estado pendiente al registrar.
+- No aceptar 010A ni iniciar 010B hasta tener CI verde, artefacto visual inspeccionado y prueba física/aceptación del PO.
