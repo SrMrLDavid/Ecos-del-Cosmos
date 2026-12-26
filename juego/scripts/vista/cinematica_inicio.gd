@@ -229,7 +229,7 @@ func _crear_sistema_joven() -> void:
 	est.material_override = me; r.add_child(est)
 	var luz_estelar := _luz_suave(e["color"], rad * 9.0, 0.9)
 	luz_estelar.name = "LuzEstrella"
-	r.add_child(luz_estelar)
+	add_child(luz_estelar)
 	# Disco de polvo y gas del que nacen los mundos.
 	var rng := RandomNumberGenerator.new(); rng.seed = Partida.semilla + 5
 	var pos := PackedVector3Array(); var col := PackedColorArray()
@@ -368,6 +368,13 @@ func _crear_colision() -> void:
 	luz_choque.omni_range = 60.0
 	luz_choque.light_energy = 0.0
 	r.add_child(luz_choque)
+	var luz_sol := OmniLight3D.new()
+	luz_sol.name = "LuzSol"
+	luz_sol.light_color = Color(1.0, 0.62, 0.38)
+	luz_sol.light_energy = 1.7
+	luz_sol.omni_range = 34.0
+	luz_sol.position = Vector3(-5.0, 6.0, 9.0)
+	add_child(luz_sol)
 	luz_relleno_mundo = OmniLight3D.new()
 	luz_relleno_mundo.name = "LuzRellenoMundo"
 	luz_relleno_mundo.light_color = Color(0.58, 0.72, 0.9)
