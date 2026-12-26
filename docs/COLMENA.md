@@ -2153,3 +2153,36 @@ Plan propuesto: laboratorio aislado de ondas; membrana reactiva; sistema de señ
 - Refinamientos: `fase [0-5]` reconstruye fases ya liberadas para volver a inspeccionarlas; la captura visual incorpora acceso y consola desbloqueada; el botón Admin se reubicó para evitar solaparse con HUD/controles; el historial usa contador explícito; comandos de progreso garantizan descendientes visuales incluso en partidas cargadas como completas.
 
 - Validación automatizada completada sobre SHA `9f500c91cf36c93c352b859305ca0ab439d06894`: headless #51886818413, visual #51886818434 y package #51886818411, todos success. Artefacto visual #17887134252 inspeccionado: acceso y consola desbloqueada visibles; botón ya no solapa HUD. Paquete #17887633445 íntegro, 278 archivos fuente, SHA interno `d9dd28b4e81dc69b98ba9cf959e809c2720ce10888064f9e047c395ac8e97411` coincidente con manifiesto. Falta ejecutar manualmente todos los comandos y probar en PC/Moto G54; PR #65 sigue borrador.
+
+
+## 14.139 — Auditoría de integración: editor, órbitas, cataclismos, linajes y referencias Spore (26-dic-2026)
+
+Informe: [AUDITORIA_INTEGRACION_EDITOR_ORBITAS_CATACLISMOS_LINAJES_Y_REFERENCIAS_SPORE_2026-12-26.md](auditorias/AUDITORIA_INTEGRACION_EDITOR_ORBITAS_CATACLISMOS_LINAJES_Y_REFERENCIAS_SPORE_2026-12-26.md).
+
+El PO informa que continúa probando desde PC y teléfono, y que no ve integrados el editor de criaturas, la autonomía de descendientes, las órbitas claramente diferenciadas, la destrucción/reconstrucción planetaria ni los ecos físicos/ambientales. Se incorpora expresamente PC, móvil, consolas y otros dispositivos compatibles como requisito de arquitectura y aceptación, no como adaptación opcional posterior.
+
+**Hallazgos de código en HEAD `9f500c91cf36c93c352b859305ca0ab439d06894` de PR #65 (rama apilada sobre #62, no main):**
+- No existe editor anatómico integrado. `escena_celula.gd` contiene botones de mejoras que aplican partes automáticamente; no permite esculpir cuerpo, colocar/rotar/ajustar partes, simetría, conectores, previsualización y pruebas físicas.
+- `_hijas()` crea dos objetos `Criatura` con el mismo genoma; `_actualizar_visual_hijas()` los desplaza con funciones sinusoidales alrededor del jugador. `sim_celula.gd` registra posiciones, no agentes independientes con metabolismo, objetivos, IA, reproducción ni linaje funcional. Son duplicados visuales, no población autónoma.
+- `cinematica_inicio.gd` sí asigna a cada protoplaneta distancia, fase, velocidad, excentricidad e inclinación; el defecto percibido se explica por planos casi coplanares e inclinaciones muy pequeñas. Hay que hacer más legibles los planos y trayectorias sin simular N-body completo en móviles.
+- El impacto actual crea primero el planeta final; los impactores se ocultan al contacto, hay destello/onda/partículas, el planeta aumenta de escala y se añaden marcas y fragmentos pequeños. No se fractura el cuerpo central ni se reconstruye a partir de restos; no hay contabilidad de masa. Por tanto, no es aún destrucción planetaria ni reacreción real.
+- El sistema de ondas requiere una revisión funcional del medio, receptores y deformación de membranas; la presencia de una concha shader no equivale a ecos físicos integrados.
+
+**Referencia visual del PO:** vídeo adjunto de 67,4 s. Se registra como guía de lectura para ruptura extensa, fragmentación, restos distribuidos y transición a un mundo reconstruido. No se copiará el estilo voxel ni recursos del vídeo.
+
+**Catástrofes y origen de partidas:** se propone un catálogo ponderado por semilla y contexto que incluya eventos planetarios, estelares/sistema, galácticos, biológicos, anómalos y eventos de inteligencia/ciencia ficción (p. ej. flota desconocida). Diferenciar extinción parcial, colapso ecológico, esterilización, destrucción de planeta y pérdida de sistema. La materia de un planeta no forma por sí sola una galaxia. La limpieza de bots por rendimiento/LOD nunca debe presentarse como extinción real. Se identifica conflicto semántico pendiente con PR #43: el PO había fijado inicio en planeta sin vida previa; debe decidirse si un mundo sin vida actual puede haber albergado una biosfera remota ya destruida. Se proponen origen primario y renacimiento tras catástrofe como variantes, sin cambiar el canon aún.
+
+**Recurrencia de Poincaré y recipiente:** se corrige la versión viral. El teorema requiere espacio de estados de medida finita y dinámica que preserve la medida; garantiza retorno arbitrariamente cercano para casi todos los estados bajo sus hipótesis, no reconstrucción exacta de una manzana ni un Big Bang dentro de una caja. Los cerebros de Boltzmann son discusiones especulativas de ciertos modelos cosmológicos. El misterio se conserva como ficción/anomalía no canónica hasta aprobación del PO.
+
+**Extracción de referencias Spore:** se consultó el índice maestro, dos estudios y manifiesto de la rama privada `study/01-inventario-y-analisis-inicial`, además de rutas y archivos `.prop_t` concretos. La rama `main` contiene 49.994 archivos gráficos bajo `Spore (Game & Graphics)/`; la rama `carga/referencias-spore-p1-p2` contiene 56.517 entradas en el árbol consultado e incluye `Spore Audio` (5.946 entradas observadas). Se identifican plantillas de editor celular/criatura, rigblocks, conectores, capacidades, gait, animaciones por canales/eventos, VFX/LOD, miniaturas, layouts, mapas de piel y UI. El patrón funcional extraído es: definición de rasgo → plantilla/conectores → geometría/rig → capacidades → animación/gait → audio/VFX → miniatura/UI. No se copian ni importan activos o código propietarios; se reconstruyen sistemas originales y se verifica licencia por recurso.
+
+**Orden y dependencias:** rediseñar primero cinemática/orbitas/impactos y ecos en el alcance 010A no aceptado; preparar especificación de editor y agentes autónomos para 010B sin iniciar esa implementación antes de aceptación formal de 010A; investigar catástrofes y memoria de biosferas como reglas de universo pendientes de decisión. La investigación Spore continúa por lotes, conectando hallazgos con los sistemas propios.
+
+- PR #62: desarrollo 010A.6.2, revisión visual/cinemática, abierta en borrador.
+- PR #65: consola Admin, abierta en borrador y apilada sobre #62; no implica editor ni autonomía.
+- PR #63: rama documental actual; este §14.139 y el informe quedan conectados aquí.
+- PR #38: conserva el estudio inicial de Spore y la matriz de fuentes, pero es documental y no representa integración de recursos.
+- PR #43: catástrofes/planetas vírgenes; revisar con la nueva distinción de origen primario/renacimiento.
+- PR #44 y §14.130: evolución ramificada, anatomía y editor; especificaciones, no implementación actual.
+
+**Estado:** diagnóstico confirmado y propuesta documentada. No se ha modificado `main`, no se ha fusionado ninguna PR, no se han copiado activos Spore y 010B no se ha iniciado.
