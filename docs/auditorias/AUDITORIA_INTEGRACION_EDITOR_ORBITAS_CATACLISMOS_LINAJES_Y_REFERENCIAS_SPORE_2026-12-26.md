@@ -216,7 +216,7 @@ El hecho de que el PO pruebe tanto en PC como en teléfono debe quedar en la mat
 - Gabriel & Cambioni (2023), *The Role of Giant Impacts in Planet Formation*, Annual Review of Earth and Planetary Sciences: https://www.annualreviews.org/content/journals/10.1146/annurev-earth-031621-055545
 - USGS, síntesis de resultados de impactos gigantes: https://www.usgs.gov/publications/role-giant-impacts-planet-formation
 - National Academies, acreción de planetesimales y embriones: https://www.nationalacademies.org/read/26522/chapter/8
-- National Academies, consecuencias geológicas/geofísicas/gequímicas de colisiones: https://www.nationalacademies.org/read/26522/chapter/9
+- National Academies, consecuencias geológicas/geofísicas/geoquímicas de colisiones: https://www.nationalacademies.org/read/26522/chapter/9
 - Asphaug, Agnor & Williams (2006), *Hit-and-run planetary collisions*, Nature: https://www.nature.com/articles/nature04311
 - Cambridge, *Foundations of Statistical Mechanics*, sección 2.4 Poincaré Recurrence: https://www.cambridge.org/core/elements/foundations-of-statistical-mechanics/6413B95F18EFDD5259DDAEB90E388031
 - Stanford Encyclopedia of Philosophy, *Philosophy of Statistical Mechanics*: https://plato.stanford.edu/entries/statphys-statmech/
