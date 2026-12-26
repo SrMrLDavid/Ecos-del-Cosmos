@@ -1,5 +1,6 @@
 extends SceneTree
 ## Verifica que las herramientas de pruebas estén registradas y no dependan de una escena concreta.
+## La clave solo abre la interfaz en esta sesión; no se almacena en los datos de partida.
 
 var fallos := 0
 
