@@ -409,13 +409,13 @@ func _crear_colision() -> void:
 	disco_escombros = MeshInstance3D.new()
 	disco_escombros.name = "DiscoEscombros"
 	var malla_disco := TorusMesh.new()
-	malla_disco.inner_radius = 2.5
-	malla_disco.outer_radius = 2.75
+	malla_disco.inner_radius = 2.55
+	malla_disco.outer_radius = 2.7
 	malla_disco.rings = 28
 	malla_disco.ring_segments = 16
 	disco_escombros.mesh = malla_disco
 	disco_escombros.rotation.x = PI * 0.5
-	disco_escombros.scale = Vector3(1.0, 0.035, 1.0)
+	disco_escombros.scale = Vector3(1.0, 0.025, 1.0)
 	var material_disco := StandardMaterial3D.new()
 	material_disco.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material_disco.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -857,9 +857,10 @@ func _impacto(p: Dictionary) -> void:
 	tw.chain().tween_callback(sh.queue_free)
 	if is_instance_valid(disco_escombros):
 		disco_escombros.visible = true
-		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.22
+		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.18
 		var fade_disco := create_tween()
-		fade_disco.tween_property(disco_escombros.material_override, "albedo_color:a", 0.08, 4.5)
+		fade_disco.tween_property(disco_escombros.material_override, "albedo_color:a", 0.0, 3.5)
+	fade_disco.tween_callback(func(): disco_escombros.visible = false)
 	# Escombros finitos y acotados para Compatibility/móvil.
 	var pa := CPUParticles3D.new(); pa.one_shot = true; pa.amount = 64; pa.lifetime = 4.0; pa.explosiveness = 1.0
 	pa.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE; pa.emission_sphere_radius = 0.45
