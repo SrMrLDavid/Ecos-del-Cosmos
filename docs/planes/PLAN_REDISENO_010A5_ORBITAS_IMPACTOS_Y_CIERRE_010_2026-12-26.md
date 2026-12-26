@@ -269,3 +269,13 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - ZIP interior `Ecos-del-Cosmos-ORIGIN001-010A-5f7b43103405.zip`, 278 archivos fuente; SHA-256 `031edae65eaac8d5983f580429a73ac26e9f29056090a621bb5eceac3a9256c1`.
 - Integridad ZIP exterior/interior: OK; no contiene `.git`, `.godot`, `.import`, temporales ni cachés.
 - Headless+visual run `51900290609` sobre el mismo SHA: todas las suites headless y audio estricto pasaron; capturas renderizadas siguen en curso.
+
+
+### Plano de impacto más cercano y validación unificada (26-dic-2026)
+- La revisión visual del artefacto anterior mostró las órbitas diferenciadas y el sistema joven legible, pero el plano de impacto seguía demasiado lejos y el contacto dejaba un pequeño hueco visual.
+- Se acercó la cámara durante fase 3, se ajustó el punto de contacto a `radio_objetivo + 0.95 × radio_impactor`, se añadió captura exacta en 24.5 s y pruebas para geometría/material orbital, cámara cercana y llegada al radio de contacto.
+- La prueba documenta que el factor 0.95 calibra la diferencia entre radio nominal y silueta renderizada.
+- PR #67 se actualizó con la base vigente de PR #65 mediante merge commit; comparación actual: ahead 33 / behind 0, PR mergeable/clean. No se fusionó ninguna PR.
+- Se consolidó la validación final en `.github/workflows/010a-package-review.yml`, que ahora ejecuta todas las suites, audio, capturas renderizadas y empaquetado en un mismo run/SHA.
+- HEAD vigente: `0e6f7bfdd20b0b544f6ec02805d2a8e85f81ee95`.
+- Run unificado: `51901269163` (pendiente). Debe terminar success y el artefacto visual debe inspeccionarse antes de declarar 010A.5 validada.
