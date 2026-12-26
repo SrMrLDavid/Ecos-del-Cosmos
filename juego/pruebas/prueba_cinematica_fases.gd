@@ -141,8 +141,8 @@ func _ejecutar() -> void:
 		cinematica.call("_animar_ondas")
 		var onda_impacto := fuente_impacto.get_child(0) as MeshInstance3D
 		var alfa_impacto: float = (onda_impacto.material_override as ShaderMaterial).get_shader_parameter("alfa")
-		comprobar(alfa_impacto < 0.05,
-			"las ondas de impacto acompañan sin cubrir la escena")
+		comprobar(alfa_impacto < 0.05 and not onda_impacto.visible,
+			"el impacto se comunica con fragmentos y reacreción, sin conchas gigantes")
 
 	cinematica.set("choques_hechos", 1)
 	cinematica.call("_crear_acrecion", {"fin": Vector3(1.4, 0.2, 0.8)})
