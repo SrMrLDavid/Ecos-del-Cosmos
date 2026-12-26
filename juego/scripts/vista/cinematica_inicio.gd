@@ -860,7 +860,9 @@ func _impacto(p: Dictionary) -> void:
 		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.18
 		var fade_disco := create_tween()
 		fade_disco.tween_property(disco_escombros.material_override, "albedo_color:a", 0.0, 3.5)
-	fade_disco.tween_callback(func(): disco_escombros.visible = false)
+		fade_disco.tween_callback(func():
+			if is_instance_valid(disco_escombros):
+				disco_escombros.visible = false)
 	# Escombros finitos y acotados para Compatibility/móvil.
 	var pa := CPUParticles3D.new(); pa.one_shot = true; pa.amount = 64; pa.lifetime = 4.0; pa.explosiveness = 1.0
 	pa.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE; pa.emission_sphere_radius = 0.45
