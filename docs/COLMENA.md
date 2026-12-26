@@ -2124,3 +2124,13 @@ Plan propuesto: laboratorio aislado de ondas; membrana reactiva; sistema de señ
 - Se aplica atenuación común más estricta a galaxia e impactos (máximo 0.06), se conserva máximo 0.045 para sistema joven y se reducen los frentes de impactos de tres a dos.
 - Pruebas ampliadas a las tres fases: commits `bc37f69c448ee60feb891912837aa451a6d0ca9d` (atenuación y pruebas) y `bb4576c1f858346188454950e1ad47ac3cc042aa` (dos frentes en impactos).
 - HEAD actual de PR #62: `bb4576c1f858346188454950e1ad47ac3cc042aa`; validar solo los workflows y artefactos de este SHA antes de dar por resuelto el encuadre.
+
+
+## 14.137 — Revisión visual y entrega de 010A.6.2 (26-dic-2026)
+
+- Informe: [REVISION_VISUAL_010A6_2_WAVES_IMPACTS_AND_PACKAGE_2026-12-26.md](auditorias/REVISION_VISUAL_010A6_2_WAVES_IMPACTS_AND_PACKAGE_2026-12-26.md).
+- Sobre HEAD `bb4576c1f858346188454950e1ad47ac3cc042aa` pasaron headless #51876080589, visual #51876080604 y package #51876080609.
+- Artefacto visual #17884245403 íntegro. Paquete fuente #17883763142 íntegro; ZIP interno incluye 294 entradas, manifiesto 274 archivos fuente y SHA-256 interno coincidente con `SHA256SUM.txt`. Es fuente Godot, no ejecutable/APK.
+- La inspección de las capturas 23 y 25 s detectó cascarones oscuros gigantes durante impactos pese a CI verde. Se corrigió después de esa inspección: las conchas esféricas de la fase de impactos no se dibujan; se mantiene propagación lógica y el evento se expresa mediante fragmentos, polvo y reacreción. Código `28ef9c5902d7f62964ba0f2cdf516301d1f9740d`; test/HEAD `fb8315626f5396ea8c324c5870e4b14f566e598f`.
+- La corrección posterior requiere nueva CI y nuevas capturas sobre el SHA exacto; no atribuirle el éxito de workflows anteriores.
+- Pruebas físicas de hardware, audio y rendimiento aún pendientes. 010A no aceptada; 010B bloqueada.
