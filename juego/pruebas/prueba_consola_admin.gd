@@ -10,6 +10,7 @@ func comprobar(condicion: bool, mensaje: String) -> void:
 func _init() -> void:
 	var script := load("res://scripts/nucleo/consola_admin.gd")
 	comprobar(script != null, "el script de consola de administrador se puede cargar")
+	comprobar(script != null and str(script.CLAVE_SHA256).length() == 64, "la clave se compara mediante un resumen SHA-256 de longitud válida")
 	comprobar(str(ProjectSettings.get_setting("autoload/ConsolaAdmin", "")) == "*res://scripts/nucleo/consola_admin.gd",
 		"ConsolaAdmin está registrada como autoload")
 	var controles := Datos.catalogo("controles")
