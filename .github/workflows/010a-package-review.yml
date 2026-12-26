@@ -6,6 +6,15 @@ on:
     branches:
       - "chatgpt/ORIGIN001-010A6.2-revision-visual-cinematica-20261220"
       - "chatgpt/ORIGIN001-admin-consola-pruebas-20261226"
+      - "chatgpt/ORIGIN001-010A5-impactos-reacrecion-20261226-v2"
+    paths:
+      - ".github/workflows/010a-package-review.yml"
+      - "juego/**"
+      - "docs/**"
+      - "README.md"
+  pull_request:
+    branches:
+      - "chatgpt/ORIGIN001-admin-consola-pruebas-20261226"
     paths:
       - ".github/workflows/010a-package-review.yml"
       - "juego/**"
@@ -26,8 +35,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
-      - name: Checkout exact branch revision
+      - name: Checkout exact PR head (or pushed revision)
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Install archive utilities
         shell: bash
@@ -144,12 +155,21 @@ jobs:
           set -euo pipefail
           REVISION="$(git rev-parse HEAD)"
           PACKAGE_DATE_UTC="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
-          EXPECTED="$GITHUB_SHA"
+          EXPECTED="${{ github.event.pull_request.head.sha || github.sha }}"
           if [ "$REVISION" != "$EXPECTED" ]; then
             echo "::error::El checkout no coincide con el SHA del evento."
             exit 1
           fi
 
+          PR_NUMBER="${{ github.event.pull_request.number || 'sin PR' }}"
+          HEAD_BRANCH="${{ github.event.pull_request.head.ref || github.ref_name }}"
+          if [ "$PR_NUMBER" = "67" ]; then
+            DEPENDENCY_CHAIN="PR #62 → PR #65 → PR #67"
+          elif [ "$PR_NUMBER" = "65" ]; then
+            DEPENDENCY_CHAIN="PR #62 → PR #65"
+          else
+            DEPENDENCY_CHAIN="rama de desarrollo (sin PR)"
+          fi
           PKG_NAME="Ecos-del-Cosmos-ORIGIN001-010A"
           PKG_ROOT="$RUNNER_TEMP/package"
           PKG_DIR="$PKG_ROOT/$PKG_NAME"
@@ -172,11 +192,11 @@ jobs:
           ==============================================================
           Tipo de entrega: proyecto fuente Godot (sin ejecutable exportado)
           Repositorio: SrMrLDavid/Ecos-del-Cosmos
-          Pull request: #62 (borrador, sin fusionar)
-          Rama: $GITHUB_REF_NAME
+          Pull request: #${PR_NUMBER} (borrador, sin fusionar)
+          Rama: $HEAD_BRANCH
           Commit SHA exacto: $REVISION
           Fecha de preparación UTC: $PACKAGE_DATE_UTC
-          Commit base 010A.6.1 / PR #61: 59a3800b480e20aabc944e340af8fc42be10bf60
+          Cadena base: $DEPENDENCY_CHAIN.
           Godot: 4.7.2 estable
           Renderizador: Compatibility
           Proyecto: juego/project.godot
