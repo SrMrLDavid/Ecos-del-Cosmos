@@ -261,3 +261,11 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - Revisión de `apertura_cap_25_0.png`: el cascarón local de impacto crecía a escala 8 y ocultaba el planeta; el material fundido alcanzaba alpha 0.8 y el disco era demasiado grueso/opaco. Se redujo la onda a escala 3.5/0.85 s, alpha de material fundido a 0.28 y el disco a un anillo más fino/translúcido; se reforzó la compresión del remanente.
 - Se añadieron capturas en 24.0 y 24.45 s para ver la aproximación final antes del contacto.
 - HEAD actual `5f7b43103405e9fd7dce710b9d8547b05ff444b0`: headless+visual run `51900302809` y paquete `51900302800` pendientes. No declarar corregido hasta inspeccionar el nuevo artefacto y obtener runs verdes.
+
+
+### Paquete fuente exacto HEAD 5f7b431 (26-dic-2026)
+- Run de paquete `51900298555`: success sobre SHA `5f7b43103405e9fd7dce710b9d8547b05ff444b0`.
+- Artefacto `17893650625`, digest exterior `94257c342c29ef0ad9b4478bfb6a76c0f42bb71e87d371296b56c57dbc5c0a79`.
+- ZIP interior `Ecos-del-Cosmos-ORIGIN001-010A-5f7b43103405.zip`, 278 archivos fuente; SHA-256 `031edae65eaac8d5983f580429a73ac26e9f29056090a621bb5eceac3a9256c1`.
+- Integridad ZIP exterior/interior: OK; no contiene `.git`, `.godot`, `.import`, temporales ni cachés.
+- Headless+visual run `51900290609` sobre el mismo SHA: todas las suites headless y audio estricto pasaron; capturas renderizadas siguen en curso.
