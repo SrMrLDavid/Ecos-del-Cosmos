@@ -35,6 +35,36 @@ func _ejecutar() -> void:
 	# explícitamente cámara, luces y entorno que normalmente crea _ready().
 	cinematica.call("_crear_ambiente")
 
+	# Contrato de morfología: el relieve debe existir en geometría y ser reproducible.
+	var planeta_morfologico := FormasPlaneta.construir({
+		"familia": "rocoso", "forma": "esfera", "atmosfera": {"color": Color(0.35, 0.65, 0.9)}
+	}, 731)
+	var superficie_morfologica := planeta_morfologico.get_node_or_null("SuperficiePlanetaria") as MeshInstance3D
+	var atmosfera_morfologica := planeta_morfologico.get_node_or_null("CapaAtmosferica") as MeshInstance3D
+	comprobar(is_instance_valid(superficie_morfologica) and is_instance_valid(atmosfera_morfologica),
+		"la superficie y la atmósfera se construyen como capas independientes")
+	var malla_morfologica := superficie_morfologica.mesh as ArrayMesh if is_instance_valid(superficie_morfologica) else null
+	var vertices_morfologicos: PackedVector3Array = malla_morfologica.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] if is_instance_valid(malla_morfologica) else PackedVector3Array()
+	var radio_minimo := INF
+	var radio_maximo := 0.0
+	for vertice in vertices_morfologicos:
+		radio_minimo = minf(radio_minimo, vertice.length())
+		radio_maximo = maxf(radio_maximo, vertice.length())
+	comprobar(vertices_morfologicos.size() > 500 and radio_maximo - radio_minimo > 0.005,
+		"el relieve modifica vértices reales y no depende solo de la textura")
+	var planeta_morfologico_repetido := FormasPlaneta.construir({
+		"familia": "rocoso", "forma": "esfera", "atmosfera": {"color": Color(0.35, 0.65, 0.9)}
+	}, 731)
+	var vertices_repetidos: PackedVector3Array = (planeta_morfologico_repetido.get_node("SuperficiePlanetaria") as MeshInstance3D).mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var relieve_reproducible := vertices_morfologicos.size() == vertices_repetidos.size()
+	for indice in mini(vertices_morfologicos.size(), vertices_repetidos.size()):
+		if not vertices_morfologicos[indice].is_equal_approx(vertices_repetidos[indice]):
+			relieve_reproducible = false
+			break
+	comprobar(relieve_reproducible, "la misma semilla genera exactamente el mismo relieve")
+	planeta_morfologico.queue_free()
+	planeta_morfologico_repetido.queue_free()
+
 	cinematica.call("_preparar_fase", 0)
 	var raices: Dictionary = cinematica.get("raices")
 	comprobar(raices.size() == 1 and raices.has(0),
@@ -250,6 +280,20 @@ func _ejecutar() -> void:
 	comprobar(raices.size() == 1 and raices.has(3)
 		and is_instance_valid(raices[3].get_node_or_null("FondoEstelar")),
 		"el fondo estelar permanece durante la fase de enfriamiento del mundo")
+	var mundo_enfriado: Node3D = cinematica.get("cuerpo_central")
+	comprobar(is_instance_valid(mundo_enfriado) and mundo_enfriado.get_parent() == raices[3]
+		and mundo_enfriado.visible and mundo_enfriado.scale.x > 3.0,
+		"el remanente planetario permanece visible y ampliado durante el enfriamiento")
+	# Simula una pérdida del nodo visual y verifica que la fase puede recuperarlo.
+	if is_instance_valid(mundo_enfriado):
+		mundo_enfriado.queue_free()
+		await process_frame
+	cinematica.set("cuerpo_central", null)
+	var recuperado: bool = cinematica.call("_asegurar_cuerpo_central")
+	var mundo_recuperado: Node3D = cinematica.get("cuerpo_central")
+	comprobar(recuperado and is_instance_valid(mundo_recuperado)
+		and mundo_recuperado.get_parent() == raices[3],
+		"la fase de enfriamiento reconstruye el mundo si pierde su nodo visual")
 
 	cinematica.free()
 	Partida.semilla = semilla_anterior
