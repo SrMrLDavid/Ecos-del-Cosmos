@@ -409,8 +409,8 @@ func _crear_colision() -> void:
 	disco_escombros = MeshInstance3D.new()
 	disco_escombros.name = "DiscoEscombros"
 	var malla_disco := TorusMesh.new()
-	malla_disco.inner_radius = 2.35
-	malla_disco.outer_radius = 2.85
+	malla_disco.inner_radius = 2.5
+	malla_disco.outer_radius = 2.75
 	malla_disco.rings = 28
 	malla_disco.ring_segments = 16
 	disco_escombros.mesh = malla_disco
@@ -852,14 +852,14 @@ func _impacto(p: Dictionary) -> void:
 	# Onda local breve: el contacto se comunica por deformación y eyección, no por un anillo gigante.
 	var sh := _concha_onda(Color(1.0, 0.55, 0.2)); sh.position = p["fin"]; r.add_child(sh)
 	var tw := create_tween().set_parallel(true)
-	tw.tween_property(sh, "scale", Vector3.ONE * 3.5, 0.85).from(Vector3.ONE * 0.7).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.tween_method(func(v): (sh.material_override as ShaderMaterial).set_shader_parameter("alfa", v), 0.38, 0.0, 0.85)
+	tw.tween_property(sh, "scale", Vector3.ONE * 2.8, 0.8).from(Vector3.ONE * 0.7).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_method(func(v): (sh.material_override as ShaderMaterial).set_shader_parameter("alfa", v), 0.3, 0.0, 0.8)
 	tw.chain().tween_callback(sh.queue_free)
 	if is_instance_valid(disco_escombros):
 		disco_escombros.visible = true
-		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.38
+		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.22
 		var fade_disco := create_tween()
-		fade_disco.tween_property(disco_escombros.material_override, "albedo_color:a", 0.16, 4.5)
+		fade_disco.tween_property(disco_escombros.material_override, "albedo_color:a", 0.08, 4.5)
 	# Escombros finitos y acotados para Compatibility/móvil.
 	var pa := CPUParticles3D.new(); pa.one_shot = true; pa.amount = 64; pa.lifetime = 4.0; pa.explosiveness = 1.0
 	pa.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE; pa.emission_sphere_radius = 0.45
@@ -1005,15 +1005,19 @@ func _mover_camara() -> void:
 			# El plano cercano debe permitir leer el contacto y la deformación,
 			# no dejar los protoplanetas como dos puntos en un encuadre lejano.
 			camara.position = Vector3(0, 5.5, 17).lerp(Vector3(-1.5, 2.2, 7.8), u)
+			var zoom_impacto := _suavizar_toma((t - 20.5) / 4.5)
+			camara.fov = lerpf(70.0, 48.0, zoom_impacto)
 			camara.look_at(Vector3.ZERO)
 		5:
 			u = _suavizar_toma((t - 34.2) / 6.0)
 			camara.position = Vector3(-0.2, 0.5, 6.2).lerp(Vector3(-0.35, 0.3, 4.6), u)
+			camara.fov = 45.0
 			# El objetivo final coincide con el punto de mira de la cámara jugable.
 			camara.look_at(Vector3(-0.4, 0.65, 3.0))
 		_:
 			u = _suavizar_toma((t - 30.0) / 9.0)
 			camara.position = Vector3(-6, 3, 17).lerp(Vector3(-3.5, 1.5, 11), u)
+			camara.fov = lerpf(52.0, 60.0, u)
 			cuerpo_central.rotation.y = t * 0.12
 			camara.look_at(Vector3.ZERO)
 
