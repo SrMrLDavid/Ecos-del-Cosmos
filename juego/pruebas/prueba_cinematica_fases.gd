@@ -88,8 +88,19 @@ func _ejecutar() -> void:
 	# Activa la fase como lo haría la cinemática real; así sus nodos quedan visibles.
 	cinematica.call("_mostrar_fase", 2)
 	var pista_objetivo := raices[2].get_node_or_null("Orbita_00") as MeshInstance3D
-	comprobar(is_instance_valid(pista_objetivo) and pista_objetivo.mesh is ImmediateMesh,
-		"cada órbita se dibuja con su trayectoria elíptica e inclinación reales")
+	comprobar(is_instance_valid(pista_objetivo) and pista_objetivo.mesh is ImmediateMesh
+		and (pista_objetivo.mesh as ImmediateMesh).get_surface_count() > 0,
+		"cada órbita genera geometría elíptica visible")
+	var material_objetivo := pista_objetivo.material_override as StandardMaterial3D
+	comprobar(is_instance_valid(material_objetivo)
+		and material_objetivo.cull_mode == BaseMaterial3D.CULL_DISABLED
+		and material_objetivo.albedo_color.a >= 0.4,
+		"la órbita del objetivo usa un material visible desde ambos lados")
+	var pista_impactor := raices[2].get_node_or_null("Orbita_02") as MeshInstance3D
+	var material_impactor := pista_impactor.material_override as StandardMaterial3D
+	comprobar(is_instance_valid(material_impactor)
+		and material_impactor.albedo_color.r > material_impactor.albedo_color.b,
+		"la órbita del impactor se distingue cromáticamente de la del objetivo")
 	var objetivo_en_orbita: Node3D = cinematica.get("cuerpo_objetivo_sistema")
 	comprobar(objetivo_en_orbita.position.length() > 10.0,
 		"el mundo objetivo ocupa su posición orbital antes del encuentro")
@@ -161,7 +172,15 @@ func _ejecutar() -> void:
 	var distancia_contacto: float = float(cinematica.get("radio_objetivo")) + float(cinematica.get("radio_impactador")) * 0.95
 	comprobar(distancia_inicio > distancia_contacto + 0.8 and distancia_inicio < distancia_contacto + 3.0,
 		"el impactor inicia el acercamiento desde su posición orbital relativa, sin teletransportarse")
-	cinematica.set("t", 23.0)
+	cinematica.set("t", 24.45)
+	cinematica.call("_mover_camara")
+	cinematica.call("_animar_colision", 0.0)
+	var camara_impacto: Camera3D = cinematica.get("camara")
+	var posicion_impactor_cerca: Vector3 = impactor_reutilizado.position
+	comprobar(camara_impacto.position.length() < 18.0,
+		"la cámara se acerca lo suficiente para leer el contacto entre cuerpos")
+	comprobar(posicion_impactor_cerca.length() <= distancia_contacto + 0.2,
+		"el impactor alcanza el radio de contacto visible antes de la colisión")
 	var fuente_impacto := colision.get_node_or_null("Fuente") as Node3D
 	comprobar(is_instance_valid(fuente_impacto) and fuente_impacto.get_child_count() == 2,
 		"la fase de impactos utiliza dos frentes discretos")
