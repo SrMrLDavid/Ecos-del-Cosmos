@@ -229,19 +229,19 @@ func _crear_sistema_joven() -> void:
 	var r := Node3D.new(); add_child(r); raices[2] = r
 	var e: Dictionary = mundo["datos_sistema"]["estrella"]
 	var est := MeshInstance3D.new(); var sm := SphereMesh.new()
-	var rad: float = clampf(e["radio_rsol"] * 2.0, 1.0, 5.0)
+	var rad: float = clampf(e["radio_rsol"] * 2.4, 1.4, 6.0)
 	sm.radius = rad; sm.height = rad * 2.0; est.mesh = sm
-	var me := StandardMaterial3D.new(); me.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; me.albedo_color = e["color"]
+	var me := StandardMaterial3D.new(); me.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; me.albedo_color = e["color"]; me.emission_enabled = true; me.emission = e["color"] * 0.45
 	est.material_override = me; r.add_child(est)
 	# Disco de polvo y gas del que nacen los mundos.
 	var rng := RandomNumberGenerator.new(); rng.seed = Partida.semilla + 5
 	var pos := PackedVector3Array(); var col := PackedColorArray()
-	for i in 2600:
-		var d := rng.randf_range(8.0, 60.0)
+	for i in 1800:
+		var d := rng.randf_range(8.0, 48.0)
 		var a := rng.randf() * TAU
 		pos.append(Vector3(cos(a) * d, rng.randfn(0, 0.6), sin(a) * d))
-		col.append(Color(0.9, 0.7, 0.5).lerp(Color(0.5, 0.6, 0.9), rng.randf()) * rng.randf_range(0.25, 0.8))
-	r.add_child(_puntos(pos, col, 1.6))
+		col.append(Color(0.9, 0.7, 0.5).lerp(Color(0.5, 0.6, 0.9), rng.randf()) * rng.randf_range(0.18, 0.55))
+	r.add_child(_puntos(pos, col, 1.3))
 	# El cuerpo 0 es el mundo objetivo que continuará en la toma de impacto.
 	# El impactor principal se selecciona por masa, de forma determinista.
 	indice_impactador_principal = -1
@@ -262,7 +262,7 @@ func _crear_sistema_joven() -> void:
 		if i == 0:
 			# Se usa la misma geometría del mundo que aparecerá después del impacto.
 			nodo = FormasPlaneta.construir(planeta_objetivo, Partida.semilla + 99)
-			radio_cuerpo = 0.42
+			radio_cuerpo = 0.72
 			nodo.scale = Vector3.ONE * radio_cuerpo
 		else:
 			radio_cuerpo = 0.35 + 0.55 * sqrt(maxf(masa, 0.01))
@@ -271,7 +271,7 @@ func _crear_sistema_joven() -> void:
 			malla.radius = 1.0
 			malla.height = 2.0
 			esfera.mesh = malla
-			esfera.scale = Vector3.ONE * 0.46
+			esfera.scale = Vector3.ONE * 0.68
 			var material := StandardMaterial3D.new()
 			material.albedo_color = Color(0.38, 0.27, 0.21).lerp(Color(0.72, 0.39, 0.22), clampf(masa, 0.0, 1.0))
 			material.roughness = 1.0
@@ -304,11 +304,18 @@ func _crear_sistema_joven() -> void:
 		# Pista orbital tenue con orientación propia.
 		var mo := StandardMaterial3D.new()
 		mo.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mo.albedo_color = Color(0.42, 0.58, 0.72, 0.18 if i != indice_impactador_principal else 0.28)
+		var color_pista := Color(0.28, 0.78, 0.94, 0.48) if i == 0 else Color(0.96, 0.56, 0.24, 0.68) if i == indice_impactador_principal else Color(0.5, 0.68, 0.82, 0.34)
+		mo.albedo_color = color_pista
 		mo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mo.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mo.emission_enabled = true
+		mo.emission = color_pista.rgb * 0.55
+		mo.emission_energy_multiplier = 0.7
+		mo.render_priority = 1
 		var malla_orbita := ImmediateMesh.new()
 		var normal_plano := Vector3.UP.rotated(Vector3.RIGHT, inclinacion)
-		var ancho_pista := 0.08 if i != indice_impactador_principal else 0.12
+		var ancho_pista := 0.34 if i != indice_impactador_principal else 0.48
+		if i == 0: ancho_pista = 0.4
 		malla_orbita.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP, mo)
 		for segmento in range(97):
 			var angulo_pista := TAU * float(segmento) / 96.0
@@ -398,8 +405,8 @@ func _crear_colision() -> void:
 	disco_escombros = MeshInstance3D.new()
 	disco_escombros.name = "DiscoEscombros"
 	var malla_disco := TorusMesh.new()
-	malla_disco.inner_radius = 2.15
-	malla_disco.outer_radius = 3.0
+	malla_disco.inner_radius = 2.35
+	malla_disco.outer_radius = 2.85
 	malla_disco.rings = 28
 	malla_disco.ring_segments = 16
 	disco_escombros.mesh = malla_disco
@@ -822,16 +829,16 @@ func _animar_colision(delta: float) -> void:
 		var calor := 0.0
 		if t >= ultimo: calor = clampf(1.0 - (t - ultimo) / 6.0, 0.0, 1.0)
 		else: calor = 0.6
-		mf.albedo_color.a = calor * 0.8
+		mf.albedo_color.a = calor * 0.28
 
 func _impacto(p: Dictionary) -> void:
 	choques_hechos += 1
-	luz_choque.light_energy = 18.0
+	luz_choque.light_energy = 12.0
 	var escala_final := Vector3.ONE * (radio_objetivo * (1.06 + 0.04 * float(p.get("masa", 0.4))))
 	# Compresión breve del remanente antes de recuperar una silueta mayor.
-	cuerpo_central.scale = escala_final * Vector3(1.08, 0.84, 0.94)
+	cuerpo_central.scale = escala_final * Vector3(1.12, 0.72, 0.90)
 	var deformacion := create_tween()
-	deformacion.tween_property(cuerpo_central, "scale", escala_final, 0.65).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	deformacion.tween_property(cuerpo_central, "scale", escala_final, 0.85).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	var impactor: Node3D = p["nodo"]
 	if is_instance_valid(impactor):
 		var salida_impactor := create_tween()
@@ -841,14 +848,14 @@ func _impacto(p: Dictionary) -> void:
 	# Onda local breve: el contacto se comunica por deformación y eyección, no por un anillo gigante.
 	var sh := _concha_onda(Color(1.0, 0.55, 0.2)); sh.position = p["fin"]; r.add_child(sh)
 	var tw := create_tween().set_parallel(true)
-	tw.tween_property(sh, "scale", Vector3.ONE * 8.0, 1.1).from(Vector3.ONE * 0.7).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.tween_method(func(v): (sh.material_override as ShaderMaterial).set_shader_parameter("alfa", v), 0.7, 0.0, 1.1)
+	tw.tween_property(sh, "scale", Vector3.ONE * 3.5, 0.85).from(Vector3.ONE * 0.7).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_method(func(v): (sh.material_override as ShaderMaterial).set_shader_parameter("alfa", v), 0.38, 0.0, 0.85)
 	tw.chain().tween_callback(sh.queue_free)
 	if is_instance_valid(disco_escombros):
 		disco_escombros.visible = true
-		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.62
+		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.38
 		var fade_disco := create_tween()
-		fade_disco.tween_property(disco_escombros.material_override, "albedo_color:a", 0.2, 4.5)
+		fade_disco.tween_property(disco_escombros.material_override, "albedo_color:a", 0.16, 4.5)
 	# Escombros finitos y acotados para Compatibility/móvil.
 	var pa := CPUParticles3D.new(); pa.one_shot = true; pa.amount = 64; pa.lifetime = 4.0; pa.explosiveness = 1.0
 	pa.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE; pa.emission_sphere_radius = 0.45
