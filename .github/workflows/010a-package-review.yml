@@ -68,14 +68,14 @@ jobs:
           "$GODOT" --version
           "$GODOT" --headless --audio-driver Dummy --editor --path juego --import --quit
 
-      - name: Run orbit, impact, opening and microcinematic contract tests with transient debris disk
+      - name: Run orbit, impact, opening and microcinematic contract tests with bounded timeout
         shell: bash
         run: |
           set -euo pipefail
           GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
           for SCRIPT in prueba_cinematica_fases.gd prueba_traspaso_cinematica.gd prueba_microcinematica.gd; do
             echo "::group::$SCRIPT"
-            timeout 120s "$GODOT" --headless --audio-driver Dummy --path juego --script "res://pruebas/$SCRIPT"
+            timeout -k 10s 120s "$GODOT" --headless --audio-driver Dummy --path juego --script "res://pruebas/$SCRIPT"
             echo "::endgroup::"
           done
 
