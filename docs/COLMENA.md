@@ -2237,6 +2237,7 @@ No se instaló ni copió código/activos. Los seis candidatos quedan como fuente
 ## 14.143 — Protocolo operativo compartido: planificación viva y trazabilidad en paralelo (25-dic-2026)
 
 - Documento canónico: [PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md](PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md).
+- Plantilla reutilizable de planificación: [PLANTILLA_PLAN_TRABAJO.md](PLANTILLA_PLAN_TRABAJO.md).
 - Aplica a ChatGPT, Claude y cualquier colaborador del proyecto; el PO conserva la autoridad final.
 - Establece planificación obligatoria por bloque, responsable, alcance, archivos, dependencias, riesgos y criterios de aceptación; el plan se adapta ante nuevas ideas, investigaciones, errores, pruebas y decisiones sin renumerar entradas ni borrar historia.
 - La documentación se produce durante el desarrollo: registrar hitos, cambios, decisiones, fuentes, errores, pruebas y pendientes; al cerrar cada bloque actualizar documento especializado, Colmena, Trello y relevo.
