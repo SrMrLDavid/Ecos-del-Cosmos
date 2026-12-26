@@ -132,6 +132,18 @@ func _ejecutar() -> void:
 	cinematica.call("_preparar_fase", 3)
 	raices = cinematica.get("raices")
 	var colision: Node3D = raices[3]
+	var capa_fundida_prueba := cinematica.get("capa_fundida") as MeshInstance3D
+	var luz_choque_prueba := cinematica.get("luz_choque") as OmniLight3D
+	var material_fundido_prueba := capa_fundida_prueba.material_override as StandardMaterial3D if is_instance_valid(capa_fundida_prueba) else null
+	comprobar(is_instance_valid(capa_fundida_prueba)
+		and capa_fundida_prueba.scale.x <= float(cinematica.get("radio_objetivo")) * 1.2,
+		"la capa fundida se mantiene pegada al planeta y no crea un halo gigante")
+	comprobar(is_instance_valid(material_fundido_prueba)
+		and material_fundido_prueba.albedo_color.a <= 0.15,
+		"el resplandor fundido mantiene opacidad moderada")
+	comprobar(is_instance_valid(luz_choque_prueba)
+		and luz_choque_prueba.omni_range <= 24.0,
+		"la luz del impacto tiene alcance local y no baña toda la toma")
 	var fondo_estelar := colision.get_node_or_null("FondoEstelar") as MeshInstance3D
 	comprobar(is_instance_valid(fondo_estelar) and fondo_estelar.mesh is ArrayMesh,
 		"la fase de impacto incluye un fondo estelar procedural")
