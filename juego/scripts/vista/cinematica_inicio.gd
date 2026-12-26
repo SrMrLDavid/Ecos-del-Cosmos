@@ -61,8 +61,14 @@ func _ready() -> void:
 	add_child(Pausa.new())
 
 func _preparar_fase(indice: int) -> void:
-	if fases_preparadas.get(indice, false):
+	# La consola permite volver a fases ya liberadas; el indicador por sí solo no basta.
+	# La fase 4 reutiliza la raíz 3 (colisión/enfriamiento).
+	var clave_raiz := 3 if indice == 4 else indice
+	if fases_preparadas.get(indice, false) and raices.has(clave_raiz) and is_instance_valid(raices[clave_raiz]):
 		return
+	fases_preparadas.erase(indice)
+	if indice == 4 and not raices.has(3):
+		fases_preparadas.erase(3)
 	match indice:
 		0:
 			_crear_universo()
