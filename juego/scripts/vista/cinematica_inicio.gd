@@ -390,11 +390,11 @@ func _crear_colision() -> void:
 	mf.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mf.albedo_color = Color(1.0, 0.45, 0.12, 0.0)
 	capa_fundida.material_override = mf
-	capa_fundida.scale = Vector3.ONE * radio_objetivo * 1.9
+	capa_fundida.scale = Vector3.ONE * radio_objetivo * 1.12
 	r.add_child(capa_fundida)
 	luz_choque = OmniLight3D.new()
 	luz_choque.light_color = Color(1.0, 0.6, 0.3)
-	luz_choque.omni_range = 60.0
+	luz_choque.omni_range = 24.0
 	luz_choque.light_energy = 0.0
 	r.add_child(luz_choque)
 	luz_relleno_mundo = OmniLight3D.new()
@@ -833,11 +833,11 @@ func _animar_colision(delta: float) -> void:
 		var calor := 0.0
 		if t >= ultimo: calor = clampf(1.0 - (t - ultimo) / 6.0, 0.0, 1.0)
 		else: calor = 0.6
-		mf.albedo_color.a = calor * 0.28
+		mf.albedo_color.a = calor * 0.14
 
 func _impacto(p: Dictionary) -> void:
 	choques_hechos += 1
-	luz_choque.light_energy = 12.0
+	luz_choque.light_energy = 4.5
 	var escala_final := Vector3.ONE * (radio_objetivo * (1.06 + 0.04 * float(p.get("masa", 0.4))))
 	# Compresión breve del remanente antes de recuperar una silueta mayor.
 	cuerpo_central.scale = escala_final * Vector3(1.12, 0.72, 0.90)
@@ -852,8 +852,8 @@ func _impacto(p: Dictionary) -> void:
 	# Onda local breve: el contacto se comunica por deformación y eyección, no por un anillo gigante.
 	var sh := _concha_onda(Color(1.0, 0.55, 0.2)); sh.position = p["fin"]; r.add_child(sh)
 	var tw := create_tween().set_parallel(true)
-	tw.tween_property(sh, "scale", Vector3.ONE * 2.8, 0.8).from(Vector3.ONE * 0.7).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.tween_method(func(v): (sh.material_override as ShaderMaterial).set_shader_parameter("alfa", v), 0.3, 0.0, 0.8)
+	tw.tween_property(sh, "scale", Vector3.ONE * 1.55, 0.65).from(Vector3.ONE * 0.65).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_method(func(v): (sh.material_override as ShaderMaterial).set_shader_parameter("alfa", v), 0.16, 0.0, 0.65)
 	tw.chain().tween_callback(sh.queue_free)
 	if is_instance_valid(disco_escombros):
 		disco_escombros.visible = true
