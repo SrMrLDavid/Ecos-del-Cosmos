@@ -2263,3 +2263,14 @@ No se instaló ni copió código/activos. Los seis candidatos quedan como fuente
 - Se inspeccionó el artefacto visual anterior (antes de PR #67): las tomas 23–31.5 s confirman que el encuentro/impacto no se entiende, la eyección no se lee como transferencia de masa y el planeta aparece aislado. Ese artefacto es solo evidencia del defecto anterior, no validación de la nueva rama.
 - Vídeo de referencia mencionado en conversaciones anteriores buscado en archivos disponibles sin coincidencia localizada; no se afirma inspección del vídeo.
 - Estado: PR #67 contiene implementación inicial en validación; falta CI/paquete sobre SHA vigente, artefacto visual nuevo, prueba física/auditiva y aceptación PO. PR #62/#63/#65/#67 siguen sin fusionar; PR #66 queda sustituida; `main` intacta; 010B/Entrada 011 bloqueadas.
+
+
+## 14.145 — Consola Admin y modo de pruebas local (26-dic-2026)
+
+- Idea y requisitos: [I-032 — Consola Admin y modo de pruebas local, reversible y multiplataforma](ideas/I-032_CONSOLA_ADMIN_MODO_PRUEBAS_MULTIPLATAFORMA.md).
+- Primera integración: [PR #65 — Consola Admin](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/65), rama `chatgpt/ORIGIN001-admin-consola-pruebas-20261226`, HEAD `9f500c91cf36c93c352b859305ca0ab439d06894`.
+- La integración contiene acceso por F10/botón HUD, clave de prueba, comandos generales, navegación de fases de apertura y preparación de la protocélula. La protección `Partida.modo_pruebas` bloquea guardados normales durante la sesión de pruebas; los cambios se mantienen en memoria y reiniciar devuelve el modo normal.
+- Guía PO: [GUIA_PRUEBA_PO_010A.md](GUIA_PRUEBA_PO_010A.md), ampliada en PR #67 con el procedimiento de consola, comandos y límites.
+- Límites: no desbloquea etapas no implementadas ni sustituye el editor de criaturas, IA, anatomía o evolución autónoma. La clave en cliente es barrera de comodidad, no seguridad; la consola debe desactivarse en builds públicas.
+- Validación automatizada de PR #65 se reportó en verde; faltan pruebas manuales del PO para bloqueo de guardados, comandos, interfaz táctil/PC y reinicio de sesión. El artefacto visual de CI muestra la interfaz, pero no sustituye la prueba física.
+- Estado: implementado en rama/PR #65, documentación y plan de validación registrados; pendiente aceptación manual del PO. No modificar `main` ni fusionar PR sin autorización.
