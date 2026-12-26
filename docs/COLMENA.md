@@ -2198,3 +2198,18 @@ El PO informa que continúa probando desde PC y teléfono, y que no ve integrado
 - Se separa extinción narrativa de LOD/pooling técnico. La optimización de agentes no borra organismos del canon ni genera recursos.
 - La relación con el recipiente sellado/recurrencia se mantiene como misterio ficticio, no como afirmación de que una caja produzca un universo.
 - Estado: idea en investigación, no canon y no implementada. Se relaciona con §14.139, I-021/I-022 y PR #43.
+
+
+## 14.141 — Extracción de patrones de repositorios públicos para ecología, IA, animación y terreno (26-dic-2026)
+
+Informe: [EXTRACCION_REPOS_PUBLICOS_ECOLOGIA_IA_ANIMACION_TERRENO_2026-12-26.md](auditorias/EXTRACCION_REPOS_PUBLICOS_ECOLOGIA_IA_ANIMACION_TERRENO_2026-12-26.md).
+
+Se leyeron README, licencias y muestras de código (no solo descripciones) de seis repositorios:
+- Artificial Evolution (MIT): energía/hambre/edad/muerte, IDs y linajes, genoma/rasgos, mutación, reproducción y diversidad. Su autoridad Python/NumPy + vista Godot no es portable tal cual; extraer patrones y reconstruir GDScript.
+- Genesis (MIT): ejemplo GDScript 2D con energía, sensores, objetivos comida/presa, movimiento, gasto, reproducción y tradeoffs. Orientación Windows/4GB+, no base 3D.
+- Beehave (MIT): árboles de comportamiento, blackboard, prioridades, SUCCESS/FAILURE/RUNNING, tick rate y métricas. Candidato a prototipo IA, comparar con FSM/utilidad y medir móvil.
+- BaconEggsRL/procedural-animation (MIT): cadenas GDScript y FABRIK con restricciones/anclajes. Los renderizadores curvos dependen de GDExtension C++; binarios inspeccionados Windows x86-64/Web, Android no confirmado. Portar la matemática de cadena, no depender de extensión.
+- Hoimar/Planet-Generator (MIT confirmado por LICENSE/README): quadtree esférico de seis caras, LOD, cola de trabajos y origen flotante; README declara pruebas Godot 3.x, requiere port y validación 4.7.2.
+- TsokasGit/primitive-voxels-godot (CC0): Marching Cubes, chunks, streaming, densidad/material, cuevas y edición. Candidato futuro para terreno local, no para simulación de colisión planetaria.
+
+No se instaló ni copió código/activos. Los seis candidatos quedan como fuentes de patrones y pruebas aisladas, no como dependencias integradas. Se conectan a §14.139, §14.140, PR #38 y tareas Trello AUD-052–AUD-056. El objetivo multiplataforma requiere validar cada dependencia y exportación en PC/móvil/consola compatible.
