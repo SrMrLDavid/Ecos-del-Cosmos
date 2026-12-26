@@ -45,3 +45,12 @@ Ninguno copiado todavía. Se integrarán en ORIGIN 002 (planeta/LOD/galaxia) tra
 ---
 
 **Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.
+
+
+## Referencias Spore privadas — regla de separación y oportunidades (26-dic-2026)
+
+El repositorio privado `ArchivosUtilesDeSporeParaEcosDelCosmos` se mantiene como biblioteca de consulta, no como dependencia del juego. La revisión de sus ramas y muestras confirma recursos estructurados para editor celular/criatura, rigblocks, anatomía, gait, animación, efectos, miniaturas, UI, mapas de piel y audio. Los hallazgos funcionales se trasladan a especificaciones y reconstrucciones originales; no se copian assets, modelos, texturas, animaciones, audio ni código propietario.
+
+La integración de conocimiento queda enlazada en [auditoría de editor, órbitas, cataclismos, linajes y referencias Spore](auditorias/AUDITORIA_INTEGRACION_EDITOR_ORBITAS_CATACLISMOS_LINAJES_Y_REFERENCIAS_SPORE_2026-12-26.md) y en [Colmena §14.139](COLMENA.md).
+
+**Importante:** no hay todavía un editor anatómico integrado en el juego. Los botones actuales aplican partes automáticamente. Las referencias privadas ayudan a especificar el futuro editor, pero no equivalen a implementación.
