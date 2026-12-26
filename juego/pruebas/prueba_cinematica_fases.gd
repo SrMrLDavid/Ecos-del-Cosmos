@@ -76,8 +76,9 @@ func _ejecutar() -> void:
 	comprobar((cinematica.get("planetas_sistema") as Array).size() > 0,
 		"los cuerpos orbitales de la fase activa siguen registrados")
 
+	# Activa la fase como lo haría la cinemática real; así sus nodos quedan visibles.
+	cinematica.call("_mostrar_fase", 2)
 	# En el sistema joven, el frente de onda debe llegar al sistema sin llenar el encuadre.
-	cinematica.set("fase", 2)
 	cinematica.set("t", 16.0)
 	var fuente_sistema := raices[2].get_node_or_null("Fuente") as Node3D
 	comprobar(is_instance_valid(fuente_sistema) and fuente_sistema.get_child_count() == 2,
@@ -88,7 +89,8 @@ func _ejecutar() -> void:
 		var material_onda := onda_sistema.material_override as ShaderMaterial
 		comprobar(onda_sistema.scale.x > 150.0 and onda_sistema.scale.x < 165.0,
 			"la onda del sistema avanza a una velocidad que la lleva hacia la estrella")
-		comprobar(float(material_onda.get_shader_parameter("alfa")) < 0.16,
+		var alfa_onda: float = material_onda.get_shader_parameter("alfa")
+		comprobar(alfa_onda < 0.16,
 			"el frente de onda del sistema es tenue y no domina la composición")
 
 	# La fase de impacto comparte un fondo estelar procedural de un solo draw call.
