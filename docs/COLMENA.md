@@ -2134,3 +2134,14 @@ Plan propuesto: laboratorio aislado de ondas; membrana reactiva; sistema de señ
 - La inspección de las capturas 23 y 25 s detectó cascarones oscuros gigantes durante impactos pese a CI verde. Se corrigió después de esa inspección: las conchas esféricas de la fase de impactos no se dibujan; se mantiene propagación lógica y el evento se expresa mediante fragmentos, polvo y reacreción. Código `28ef9c5902d7f62964ba0f2cdf516301d1f9740d`; test/HEAD `fb8315626f5396ea8c324c5870e4b14f566e598f`.
 - La corrección posterior requiere nueva CI y nuevas capturas sobre el SHA exacto; no atribuirle el éxito de workflows anteriores.
 - Pruebas físicas de hardware, audio y rendimiento aún pendientes. 010A no aceptada; 010B bloqueada.
+
+
+## 14.138 — Modo administrador y consola de pruebas (26-dic-2026)
+
+- Informe: [PROPUESTA_E_IMPLEMENTACION_CONSOLA_ADMIN_PRUEBAS_2026-12-26.md](auditorias/PROPUESTA_E_IMPLEMENTACION_CONSOLA_ADMIN_PRUEBAS_2026-12-26.md).
+- Primera integración en rama separada `feature/consola-admin-pruebas-20261226`, basada en el HEAD de PR #62; no se mezcla con la revisión visual 010A.6.2.
+- Autoload `ConsolaAdmin`, botón solo en escenas compatibles, atajo F10 vía catálogo de controles, clave de sesión y comandos por interfaz de escena.
+- Protocélula: completar química, ADN, membrana, división, pulsos, desbloqueo de evolución y aplicación de partes. Cinemática: saltar a las fases 0–5 y omitirla.
+- La clave `10127921` se compara mediante SHA-256; es solo una barrera local de comodidad, no seguridad anti-trampas. No usar para cuentas, multijugador ni economía.
+- Las etapas futuras aparecen como planeadas y no se pueden abrir hasta tener escenas jugables.
+- Prueba nueva: `juego/pruebas/prueba_consola_admin.gd`. Pendiente CI/importación y prueba real de interfaz/comandos. No cambia numeración ORIGIN, no inicia 010B y no toca `main`.
