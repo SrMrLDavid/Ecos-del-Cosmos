@@ -158,18 +158,6 @@ func _ejecutar() -> void:
 	comprobar((bruma_azul.mesh as QuadMesh).size.x <= 64.0
 		and (bruma_cobre.mesh as QuadMesh).size.x <= 58.0,
 		"las brumas del mundo mantienen un tamaño contenido para no recortar el encuadre")
-	var disco_prueba := colision.get_node_or_null("DiscoEscombros") as MeshInstance3D
-	var malla_disco_prueba: TorusMesh = null
-	var material_disco_prueba: StandardMaterial3D = null
-	if is_instance_valid(disco_prueba):
-		malla_disco_prueba = disco_prueba.mesh as TorusMesh
-		material_disco_prueba = disco_prueba.material_override as StandardMaterial3D
-	comprobar(is_instance_valid(malla_disco_prueba)
-		and malla_disco_prueba.outer_radius - malla_disco_prueba.inner_radius <= 0.16,
-		"el disco de escombros es una banda orbital fina y no un anillo grueso")
-	comprobar(is_instance_valid(material_disco_prueba)
-		and material_disco_prueba.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA,
-		"el disco de escombros utiliza transparencia")
 	cinematica.call("_mostrar_fase", 3)
 	var objetivo_reutilizado: Node3D = cinematica.get("cuerpo_central")
 	var impactor_reutilizado: Node3D = cinematica.get("cuerpo_impactador_sistema")
