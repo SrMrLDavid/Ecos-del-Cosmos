@@ -2260,6 +2260,11 @@ No se instaló ni copió código/activos. Los seis candidatos quedan como fuente
 - Límites: no es hidrodinámica ni simulación N-cuerpos en tiempo real; es una presentación determinista y ligera.
 - Estado: 010A.5 implementada en rama/PR; refinamiento del halo pendiente de CI y revisión de nuevas capturas. Prueba física/auditiva del PO en Windows/Radeon y Moto G54 y aceptación expresa siguen pendientes. PR #62/#63/#65/#67 sin fusionar; `main` intacta; 010B/Entrada 011 bloqueadas.
 
+
+- **Ampliación de alcance solicitada por el PO (26-dic):** [auditoría de brechas de destrucción, eventos probabilísticos y morfología planetaria](auditorias/AUDITORIA_BRECHAS_DESTRUCCION_EVENTOS_PROBABILISTICOS_Y_MORFOLOGIA_PLANETARIA_2026-12-26.md). El código del HEAD inspeccionado todavía no realiza destrucción/reconstrucción planetaria completa: el impactor se elimina al reducir escala a cero, el objetivo ya existe intacto y solo se deforma brevemente; los 12 fragmentos pequeños/64 partículas son una coreografía limitada. La selección actual distingue solo fusión y rasante, no el catálogo probabilístico acordado.
+- **Nueva puerta de aceptación:** catálogo de sucesos ponderados por condiciones y semilla (incluida posibilidad de no tener gran colisión); impacto de embriones, hit-and-run, asteroide/meteorito, lluvia de cuerpos menores, disrupción, encuentro cercano y acreción residual; destrucción, eyección, dispersión y reacreción parcial visibles; morfología planetaria con relieve procedural y capas separadas de superficie/océano/nubes/atmósfera. No marcar como implementado lo que solo esté en documentos.
+- La forma aproximadamente esférica se explica principalmente por gravedad/equilibrio hidrostático, no por la atmósfera; rotación y topografía producen achatamiento/irregularidades y la atmósfera añade limbo difuso.
+- El vídeo original no se localizó en archivos accesibles; se recuperó texto histórico que confirma su existencia. No se afirma que haya sido inspeccionado; solicitar reenvío si no se puede recuperar desde la conversación original.
 ## 14.145 — Consola Admin y modo de pruebas local (26-dic-2026)
 
 - Idea y requisitos: [I-032 — Consola Admin y modo de pruebas local, reversible y multiplataforma](ideas/I-032_CONSOLA_ADMIN_MODO_PRUEBAS_MULTIPLATAFORMA.md).
