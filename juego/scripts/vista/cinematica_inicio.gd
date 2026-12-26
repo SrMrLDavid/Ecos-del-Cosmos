@@ -282,13 +282,17 @@ func _crear_sistema_joven() -> void:
 			nodo = esfera
 		var dist := 22.0 + float(i) * 5.2
 		var excentricidad := 0.015 + 0.012 * float(i % 4)
-		# La mayoría mantiene una inclinación moderada; el cuerpo impactor tiene
-		# un plano algo más inclinado para que su trayectoria sea legible.
+		# La mayoría mantiene una inclinación moderada; el impactor principal
+		# tiene una órbita excéntrica cuyo periastro pasa cerca del objetivo.
 		var inclinacion := 0.0 if i == 0 else deg_to_rad(4.0 + float(i) * 2.2)
-		if i == indice_impactador_principal:
-			inclinacion = deg_to_rad(12.0 + float(i) * 1.5)
 		var nodo_ascendente := float(i) * 0.73
 		var fase_orbital := float(i) * 0.9 + 0.4
+		if i == indice_impactador_principal:
+			dist = 32.5
+			excentricidad = 0.20
+			inclinacion = deg_to_rad(15.0)
+			nodo_ascendente = 3.025
+			fase_orbital = -2.16
 		nodo.set_meta("id_cuerpo", "protoplaneta_%02d" % i)
 		nodo.set_meta("masa", masa)
 		nodo.set_meta("radio_visual", radio_cuerpo)
@@ -422,13 +426,15 @@ func _crear_colision() -> void:
 	var normal_impacto := Vector3(0.62, 0.24, 0.74).normalized()
 	var tangente := Vector3.UP.cross(normal_impacto).normalized()
 	if tangente.length_squared() < 0.01: tangente = Vector3.RIGHT
-	var inicio := normal_impacto * (radio_objetivo + radio_impactador + 10.0) + tangente * 3.4
-	var fin := normal_impacto * (radio_objetivo + radio_impactador * 0.72) + tangente * 0.18
+	var inicio := normal_impacto * (radio_objetivo + radio_impactador + 4.0)
+	var fin := normal_impacto * (radio_objetivo + radio_impactador * 0.72)
+	var control := inicio.lerp(fin, 0.5) + tangente * 1.0 + Vector3.UP * 0.35
 	proyectiles.clear()
 	proyectiles.append({
 		"nodo": cuerpo_impactador_sistema,
 		"inicio": inicio,
 		"fin": fin,
+		"control": control,
 		"t_llegada": T_PRIMER_CHOQUE,
 		"t_salida": 20.5,
 		"hecho": false,
@@ -488,9 +494,31 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 		if proyectiles.is_empty():
 			var normal := Vector3(0.62, 0.24, 0.74).normalized()
 			var tangente := Vector3.UP.cross(normal).normalized()
-			proyectiles.append({"nodo": cuerpo_impactador_sistema, "inicio": normal * (radio_objetivo + radio_impactador + 10.0) + tangente * 3.4, "fin": normal * (radio_objetivo + radio_impactador * 0.72) + tangente * 0.18, "t_llegada": T_PRIMER_CHOQUE, "t_salida": 20.5, "hecho": false, "radio": radio_impactador, "masa": 0.35})
+			var inicio_fallback := normal * (radio_objetivo + radio_impactador + 4.0)
+			var fin_fallback := normal * (radio_objetivo + radio_impactador * 0.72)
+			proyectiles.append({"nodo": cuerpo_impactador_sistema, "inicio": inicio_fallback, "fin": fin_fallback, "control": inicio_fallback.lerp(fin_fallback, 0.5) + tangente * 1.0, "t_llegada": T_PRIMER_CHOQUE, "t_salida": 20.5, "hecho": false, "radio": radio_impactador, "masa": 0.35})
 		var p: Dictionary = proyectiles[0]
 		p["nodo"] = cuerpo_impactador_sistema
+		if not p.has("inicio_base"):
+			# En el primer traslado se conserva la posición orbital real del impactor
+			# respecto al objetivo; no aparece teletransportado en el plano cercano.
+			var inicio_orbital := cuerpo_impactador_sistema.position - cuerpo_objetivo_sistema.position
+			var normal_orbital := inicio_orbital.normalized()
+			if normal_orbital.length_squared() < 0.01: normal_orbital = Vector3(0.62, 0.24, 0.74).normalized()
+			var distancia_contacto := radio_objetivo + radio_impactador * 0.72
+			var inicio_relativo := inicio_orbital
+			if inicio_relativo.length() < distancia_contacto + 1.2:
+				inicio_relativo = normal_orbital * (distancia_contacto + 1.2)
+			var fin_relativo := normal_orbital * distancia_contacto
+			var tangente_orbital := Vector3.UP.cross(normal_orbital).normalized()
+			if tangente_orbital.length_squared() < 0.01: tangente_orbital = Vector3.RIGHT
+			var control_relativo := inicio_relativo.lerp(fin_relativo, 0.5) + tangente_orbital * 1.0 + Vector3.UP * 0.35
+			p["inicio_base"] = inicio_relativo
+			p["fin_base"] = fin_relativo
+			p["control_base"] = control_relativo
+		p["inicio"] = p["inicio_base"]
+		p["fin"] = p["fin_base"]
+		p["control"] = p["control_base"]
 		p["hecho"] = false
 		cuerpo_impactador_sistema.position = p["inicio"]
 		cuerpo_impactador_sistema.visible = true
@@ -762,8 +790,12 @@ func _animar_colision(delta: float) -> void:
 		if p["hecho"] or fase == 4: continue
 		if not is_instance_valid(p["nodo"]): continue
 		var u := clampf((t - p["t_salida"]) / (p["t_llegada"] - p["t_salida"]), 0.0, 1.0)
-		var ease_u := u * u * (3.0 - 2.0 * u)
-		p["nodo"].position = (p["inicio"] as Vector3).lerp(p["fin"], ease_u)
+		var ease_u := u * u
+		var inversa := 1.0 - ease_u
+		var inicio_trayectoria: Vector3 = p["inicio"]
+		var control_trayectoria: Vector3 = p["control"]
+		var fin_trayectoria: Vector3 = p["fin"]
+		p["nodo"].position = inicio_trayectoria * inversa * inversa + control_trayectoria * 2.0 * inversa * ease_u + fin_trayectoria * ease_u * ease_u
 		if u >= 1.0:
 			p["hecho"] = true
 			_impacto(p)
