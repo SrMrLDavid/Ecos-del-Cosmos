@@ -1,0 +1,22 @@
+extends SceneTree
+## Verifica que las herramientas de pruebas estén registradas y no dependan de una escena concreta.
+
+var fallos := 0
+
+func comprobar(condicion: bool, mensaje: String) -> void:
+	print(("OK   " if condicion else "FALLO ") + mensaje)
+	if not condicion: fallos += 1
+
+func _init() -> void:
+	var script := load("res://scripts/nucleo/consola_admin.gd")
+	comprobar(script != null, "el script de consola de administrador se puede cargar")
+	comprobar(str(ProjectSettings.get_setting("autoload/ConsolaAdmin", "")) == "*res://scripts/nucleo/consola_admin.gd",
+		"ConsolaAdmin está registrada como autoload")
+	var controles := Datos.catalogo("controles")
+	comprobar(controles.has("admin_consola"), "el acceso F10 está declarado en el catálogo común de controles")
+	comprobar(Etapas.indice("protocelula") >= 0 and Etapas.escena_de("protocelula") != "",
+		"la consola conserva la ruta de la etapa celular jugable")
+	comprobar(Etapas.escena_de("criatura") == "",
+		"la consola no puede prometer acceso a una etapa futura sin escena jugable")
+	print("Fallos: ", fallos)
+	quit(1 if fallos > 0 else 0)
