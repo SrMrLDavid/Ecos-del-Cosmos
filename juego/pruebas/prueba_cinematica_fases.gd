@@ -64,6 +64,15 @@ func _ejecutar() -> void:
 	raices = cinematica.get("raices")
 	comprobar(raices.size() == 1 and raices.has(1),
 		"tras el fundido se libera el campo primordial y permanece la galaxia")
+	cinematica.call("_mostrar_fase", 1)
+	cinematica.set("t", 7.35)
+	var fuente_galaxia := raices[1].get_node_or_null("Fuente") as Node3D
+	if is_instance_valid(fuente_galaxia) and fuente_galaxia.get_child_count() > 0:
+		cinematica.call("_animar_ondas")
+		var onda_galaxia := fuente_galaxia.get_child(0) as MeshInstance3D
+		var alfa_galaxia: float = (onda_galaxia.material_override as ShaderMaterial).get_shader_parameter("alfa")
+		comprobar(alfa_galaxia < 0.05,
+			"la onda galáctica no crea un anillo luminoso dominante")
 
 	cinematica.call("_preparar_fase", 2)
 	raices = cinematica.get("raices")
@@ -123,6 +132,17 @@ func _ejecutar() -> void:
 	comprobar((bruma_azul.mesh as QuadMesh).size.x <= 64.0
 		and (bruma_cobre.mesh as QuadMesh).size.x <= 58.0,
 		"las brumas del mundo mantienen un tamaño contenido para no recortar el encuadre")
+	cinematica.call("_mostrar_fase", 3)
+	cinematica.set("t", 23.0)
+	var fuente_impacto := colision.get_node_or_null("Fuente") as Node3D
+	comprobar(is_instance_valid(fuente_impacto) and fuente_impacto.get_child_count() == 2,
+		"la fase de impactos utiliza dos frentes discretos")
+	if is_instance_valid(fuente_impacto) and fuente_impacto.get_child_count() > 0:
+		cinematica.call("_animar_ondas")
+		var onda_impacto := fuente_impacto.get_child(0) as MeshInstance3D
+		var alfa_impacto: float = (onda_impacto.material_override as ShaderMaterial).get_shader_parameter("alfa")
+		comprobar(alfa_impacto < 0.05,
+			"las ondas de impacto acompañan sin cubrir la escena")
 
 	cinematica.set("choques_hechos", 1)
 	cinematica.call("_crear_acrecion", {"fin": Vector3(1.4, 0.2, 0.8)})
