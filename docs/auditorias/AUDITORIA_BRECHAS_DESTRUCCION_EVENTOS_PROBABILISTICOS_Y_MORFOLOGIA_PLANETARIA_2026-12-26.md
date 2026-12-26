@@ -118,3 +118,38 @@ No es necesario usar destrucción voxel ni física de cientos de rigid bodies. S
 ## 8. Referencia visual del PO
 
 Se buscó el vídeo de referencia en los archivos accesibles de conversación y biblioteca. No apareció el archivo de vídeo; solo se recuperó texto histórico que confirma que el PO había compartido una referencia de colisión/destrucción planetaria. No se afirmará que el vídeo fue inspeccionado. Si el archivo no se puede recuperar desde la conversación original, habrá que volver a adjuntarlo para comparar planos, tiempos y estilo. La implementación debe basarse en la intención descrita y no copiar literalmente el vídeo.
+
+
+## 9. Estado de implementación del primer corte — 26-dic-2026 (HEAD `008d9b05af8053dcb47027e43d99e7274ce22c26`)
+
+### 9.1 Funciones ya implementadas en la rama PR #67
+- Nuevo selector `CatalogoEventosCosmicos` con tres salidas iniciales: impacto de protoplanetas, encuentro cercano sin contacto y sin gran colisión.
+- La elegibilidad del impacto exige al menos dos cuerpos y una masa secundaria que alcance el umbral configurado frente al objetivo. El encuentro cercano requiere más de un cuerpo; sin compañero queda como resultado válido la ausencia de gran colisión.
+- La selección y parámetros se derivan de RNG sembrado: la misma semilla/formación reproduce el mismo diccionario. Se integra con el montaje y las trayectorias de la cinemática.
+- El encuentro no ejecuta el camino de impacto: mantiene separación, aplica deformación mareal reversible y retira el cuerpo de paso.
+- El impacto real alcanza contacto y activa una fractura visual temporal del cuerpo objetivo con 10–16 fragmentos angulares limitados; después reaparece el remanente. Se oculta el aro toroidal perfecto en impactos ordinarios.
+
+### 9.2 Alcance y límites que permanecen
+- Los pesos son parámetros de diseño no calibrados como frecuencias astrofísicas. La prueba con 200 semillas confirma variedad entre las tres salidas para la formación de test, no una distribución científica universal.
+- La fractura es una coreografía de baja complejidad compatible con Compatibility/móvil, no una simulación hidrodinámica ni un sistema de fractura de corteza. El propio impactor todavía se retira/reduce en el flujo actual; no se modela su descomposición/masa fragmento a fragmento.
+- No se implementaron aún las familias completas de asteroide/meteorito con cráter, lluvia de cuerpos menores, hit-and-run como resultado independiente, disrupción, disco de reacreción residual ni las consecuencias geológicas persistentes de cada familia.
+- La morfología incluye relieve geométrico procedural determinista y atmósfera separada opcional; falta un catálogo geológico completo y morfología específica consistente para impactores, asteroides, embriones y restos.
+- CI de audio usa el driver Dummy y no prueba escucha/calidad real en dispositivos del PO.
+
+### 9.3 Pruebas y artefactos del HEAD exacto
+- HEAD: `008d9b05af8053dcb47027e43d99e7274ce22c26`, PR #67 abierta/borrador.
+- Runs exactos: visual/headless `51973619368` y paquete `51973619405`, ambos success sobre ese SHA.
+- La batería confirmó misma semilla = mismo evento/parametría; 200 semillas dan las tres salidas permitidas; un sistema de un solo cuerpo no inventa impacto; el contacto real activa la fractura; la prueba dirigida terminó con cero fallos.
+- La captura de apertura registra `APERTURA_EVENTO_COSMICO: semilla=741 evento=impacto_protoplanetario`; el proceso de captura reporta `RESULTADO apertura fallos=0`.
+- Artefacto visual `17921757728` (digest del ZIP de capturas: `b31f31d972256111ad7daddc88cc4ca28ea608890f8acda85f28f76a787faac8`). Artefacto de paquete `17921453471`.
+- Proyecto fuente ZIP interno: 280 archivos, SHA-256 `22e383740f2ce0c3b685235b73966fedd17e446af6588ea766f98058a5772f1d`; integridad ZIP y hash de manifiesto comprobados. No es un export para Windows/Android.
+
+### 9.4 Próximas unidades de implementación
+1. Evento de asteroide/meteorito con cráter y eyección localizada, incluida la forma del impactor y una marca persistente.
+2. Lluvia de cuerpos menores con impactos separados, masas/tamaños variados y presupuesto de partículas.
+3. Hit-and-run explícito y destino visible del impactor (fragmentación, escape o reacreción en función del evento).
+4. Disrupción y acreción residual, solo cuando las condiciones permitan disco/anillo/luna.
+5. Persistencia de cicatrices y deformación geológica en el planeta final; tests y capturas independientes para cada familia.
+6. Rendimiento físico y revisión PO en Windows/Radeon y Moto G54 antes del cierre de 010A.
+
+La brecha no se considera resuelta por este primer corte; las nuevas familias siguen pendientes de código, prueba y revisión.

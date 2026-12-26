@@ -382,3 +382,29 @@ No se debe declarar 010A.5 cerrada ni aceptar 010A mientras la cinemática siga 
 
 ### 12.4 Vídeo de referencia
 La búsqueda en archivos disponibles recuperó la conversación que confirma que el PO compartió un vídeo, pero no localizó el archivo audiovisual. No se afirma haberlo inspeccionado. Si no puede recuperarse de la conversación original, se necesitará volver a adjuntarlo para contrastar encuadre, secuencia y estilo. No se copiarán literalmente recursos del vídeo.
+
+
+## 12.5. Corte de implementación verificable — 26-dic-2026 (HEAD `008d9b05af8053dcb47027e43d99e7274ce22c26`)
+
+### Avances de código confirmados
+- Se creó `CatalogoEventosCosmicos` y se integró al guion de apertura. Tres resultados están activos: impacto de protoplanetas, encuentro cercano y ausencia de gran colisión.
+- El encuentro cercano usa una trayectoria que mantiene separación y una deformación reversible; no produce contacto falso.
+- El camino de impacto real llega al contacto y oculta temporalmente la superficie intacta mientras se dispersan 10–16 fragmentos low-poly; el remanente reaparece. Los impactos ordinarios ya no muestran el aro circular perfecto.
+- Se reforzó la prueba de cinemática para seleccionar una semilla de impacto y recorrer la ruta real hasta `_impacto`, no limitarse a llamar el helper de fractura.
+
+### Validación exacta
+- SHA: `008d9b05af8053dcb47027e43d99e7274ce22c26`.
+- Visual/headless run `51973619368`: success.
+- Paquete run `51973619405`: success.
+- Las pruebas del catálogo validan determinismo, variedad entre tres resultados en una muestra de 200 semillas y elegibilidad de un sistema con un único cuerpo. Las suites completas, recursos y audio automatizado terminaron sin fallos.
+- Captura reproducible: semilla `741`, evento `impacto_protoplanetario`. Se inspeccionó la secuencia: aproximación, contacto/fractura, dispersión y remanente. No aparece el halo circular naranja dominante de versiones previas.
+- Artifact visual `17921757728`; artifact de paquete `17921453471`.
+- ZIP fuente interno: 280 archivos, SHA-256 `22e383740f2ce0c3b685235b73966fedd17e446af6588ea766f98058a5772f1d`; integridad y manifiesto comprobados.
+
+### Deudas y secuencia que sigue
+- Los pesos `prototipo_no_calibrado` no representan probabilidades astrofísicas medidas; deben calibrarse/explicitarse como pesos de diseño bajo condiciones planetarias plausibles.
+- El impactor no se fragmenta todavía: se retira/reduce. Los fragmentos actuales son una coreografía estilizada del objetivo, no destrucción planetaria estructural ni reparto material real por pieza.
+- Implementar primero cráter y eyección para asteroides/meteoritos; después lluvia de cuerpos menores, hit-and-run explícito, disrupción y acreción residual.
+- Añadir respuesta geológica persistente en el planeta final, morfología específica de cuerpos menores y pruebas por evento.
+- Ejecutar perfil de rendimiento físico y prueba PO en el PC Radeon y Moto G54; la prueba de audio automatizada Dummy no sustituye una escucha real.
+- PR #67 sigue abierta y en borrador. 010A no se acepta ni se cierra; 010B/Entrada 011 siguen bloqueadas hasta prueba y aceptación expresas del PO.
