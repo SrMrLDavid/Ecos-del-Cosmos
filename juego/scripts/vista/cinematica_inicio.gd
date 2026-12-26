@@ -30,6 +30,13 @@ var musica: AudioStreamPlayer
 
 # colisión
 var cuerpo_central: Node3D
+var cuerpo_objetivo_sistema: Node3D
+var cuerpo_impactador_sistema: Node3D
+var indice_impactador_principal := -1
+var radio_objetivo := 1.82
+var radio_impactador := 0.7
+var resultado_impacto: Dictionary = {}
+var disco_escombros: MeshInstance3D
 var capa_fundida: MeshInstance3D
 var luz_choque: OmniLight3D
 var luz_relleno_mundo: OmniLight3D
@@ -220,7 +227,6 @@ func _crear_sistema_joven() -> void:
 	sm.radius = rad; sm.height = rad * 2.0; est.mesh = sm
 	var me := StandardMaterial3D.new(); me.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; me.albedo_color = e["color"]
 	est.material_override = me; r.add_child(est)
-	r.add_child(_luz_suave(e["color"], rad * 9.0, 0.9))
 	# Disco de polvo y gas del que nacen los mundos.
 	var rng := RandomNumberGenerator.new(); rng.seed = Partida.semilla + 5
 	var pos := PackedVector3Array(); var col := PackedColorArray()
@@ -230,22 +236,61 @@ func _crear_sistema_joven() -> void:
 		pos.append(Vector3(cos(a) * d, rng.randfn(0, 0.6), sin(a) * d))
 		col.append(Color(0.9, 0.7, 0.5).lerp(Color(0.5, 0.6, 0.9), rng.randf()) * rng.randf_range(0.25, 0.8))
 	r.add_child(_puntos(pos, col, 1.6))
-	# Protoplanetas: los mismos cuerpos que luego chocarán. Cada uno orbita a su ritmo.
-	for i in formacion["cuerpos"]:
-		var rad_p: float = 0.5 + 0.9 * sqrt(formacion["masas"][i])
-		var nodo := MeshInstance3D.new(); var s := SphereMesh.new(); s.radius = rad_p; s.height = rad_p * 2.0; nodo.mesh = s
-		var m := StandardMaterial3D.new(); m.albedo_color = Color(0.45, 0.35, 0.3).lerp(Color(0.7, 0.55, 0.4), float(i) / 5.0); m.emission_enabled = true; m.emission = Color(0.5, 0.2, 0.05) * 0.35
-		nodo.material_override = m
+	# El cuerpo 0 es el mundo objetivo que continuará en la toma de impacto.
+	# El impactor principal se selecciona por masa, de forma determinista.
+	indice_impactador_principal = -1
+	var masa_mayor := -1.0
+	for i in range(1, int(formacion["cuerpos"])):
+		var masa_i := float(formacion["masas"][i]) if i < formacion["masas"].size() else 0.1
+		if masa_i > masa_mayor:
+			masa_mayor = masa_i
+			indice_impactador_principal = i
+	cuerpo_objetivo_sistema = null
+	cuerpo_impactador_sistema = null
+	planetas_sistema.clear()
+	var planeta_objetivo: Dictionary = mundo["datos_sistema"]["planetas"][mundo["planeta"]]
+	for i in int(formacion["cuerpos"]):
+		var masa: float = float(formacion["masas"][i]) if i < formacion["masas"].size() else 0.2
+		var nodo: Node3D
+		var radio_cuerpo: float
+		if i == 0:
+			# Se usa la misma geometría del mundo que aparecerá después del impacto.
+			nodo = FormasPlaneta.construir(planeta_objetivo, Partida.semilla + 99)
+			radio_cuerpo = 0.42
+			nodo.scale = Vector3.ONE * radio_cuerpo
+		else:
+			radio_cuerpo = 0.35 + 0.55 * sqrt(maxf(masa, 0.01))
+			var esfera := MeshInstance3D.new()
+			var malla := SphereMesh.new()
+			malla.radius = radio_cuerpo
+			malla.height = radio_cuerpo * 2.0
+			esfera.mesh = malla
+			var material := StandardMaterial3D.new()
+			material.albedo_color = Color(0.38, 0.27, 0.21).lerp(Color(0.72, 0.39, 0.22), clampf(masa, 0.0, 1.0))
+			material.roughness = 1.0
+			material.emission_enabled = true
+			material.emission = Color(0.75, 0.24, 0.07) * 0.12
+			esfera.material_override = material
+			nodo = esfera
 		var dist := 22.0 + float(i) * 5.2
 		var excentricidad := 0.015 + 0.012 * float(i % 4)
-		var inclinacion := deg_to_rad(-5.0 + float(i) * 2.1)
+		# La mayoría mantiene una inclinación moderada; el cuerpo impactor tiene
+		# un plano algo más inclinado para que su trayectoria sea legible.
+		var inclinacion := 0.0 if i == 0 else deg_to_rad(4.0 + float(i) * 2.2)
+		if i == indice_impactador_principal:
+			inclinacion = deg_to_rad(12.0 + float(i) * 1.5)
+		var nodo_ascendente := float(i) * 0.73
 		var fase_orbital := float(i) * 0.9 + 0.4
+		nodo.set_meta("id_cuerpo", "protoplaneta_%02d" % i)
+		nodo.set_meta("masa", masa)
+		nodo.set_meta("radio_visual", radio_cuerpo)
 		nodo.set_meta("dist", dist)
 		nodo.set_meta("ang", fase_orbital)
 		nodo.set_meta("vel", 0.35 / sqrt(dist / 22.0))
 		nodo.set_meta("excentricidad", excentricidad)
 		nodo.set_meta("inclinacion", inclinacion)
-		# Carril orbital tenue: hace legible que cada mundo tiene su propia órbita.
+		nodo.set_meta("nodo_ascendente", nodo_ascendente)
+		# Pista orbital tenue con orientación propia.
 		var orbita := MeshInstance3D.new()
 		var anillo := TorusMesh.new()
 		anillo.inner_radius = dist - 0.035
@@ -253,49 +298,45 @@ func _crear_sistema_joven() -> void:
 		anillo.rings = 4
 		anillo.ring_segments = 96
 		orbita.mesh = anillo
-		orbita.rotation.x = PI * 0.5 + inclinacion
+		orbita.rotation = Vector3(PI * 0.5 + inclinacion, nodo_ascendente, 0.0)
 		var mo := StandardMaterial3D.new()
 		mo.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mo.albedo_color = Color(0.42, 0.58, 0.72, 0.22)
+		mo.albedo_color = Color(0.42, 0.58, 0.72, 0.18 if i != indice_impactador_principal else 0.28)
 		mo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		orbita.material_override = mo
 		r.add_child(orbita)
 		r.add_child(nodo)
 		planetas_sistema.append(nodo)
+		if i == 0:
+			cuerpo_objetivo_sistema = nodo
+		if i == indice_impactador_principal:
+			cuerpo_impactador_sistema = nodo
+			radio_impactador = radio_cuerpo
 	# Una onda entra al sistema desde fuera.
 	var c := Node3D.new(); c.name = "Fuente"; c.position = Vector3(-130, 10, -70); r.add_child(c)
 	for i in 2:
 		var s2 := _concha_onda(Color(0.6, 0.85, 1.0)); s2.name = "Onda%d" % i; c.add_child(s2)
 
 func _crear_colision() -> void:
+	# La escena de impacto reutiliza los dos cuerpos que se vieron en el sistema.
+	# Si una prueba o una ruta de depuración salta fases, se prepara el sistema aquí.
+	if not fases_preparadas.get(2, false):
+		_preparar_fase(2)
 	var r := Node3D.new(); r.name = "ColisionYEnfriamiento"; add_child(r); raices[3] = r
-
-	# Fondo de espacio profundo: una sola malla de puntos y dos brumas aditivas.
-	# La semilla fija la distribución; no depende de procesos aleatorios globales.
-	# Se mantiene ligero para el renderizador Compatibility y dispositivos modestos.
 	var rng_fondo := RandomNumberGenerator.new()
 	rng_fondo.seed = Partida.semilla + 211
 	var estrellas := PackedVector3Array()
 	var colores := PackedColorArray()
 	for _i in 900:
-		var direccion := Vector3(
-			rng_fondo.randf_range(-1.0, 1.0),
-			rng_fondo.randf_range(-1.0, 1.0),
-			rng_fondo.randf_range(-1.0, 1.0)
-		)
-		if direccion.length_squared() < 0.001:
-			direccion = Vector3.UP
+		var direccion := Vector3(rng_fondo.randf_range(-1.0, 1.0), rng_fondo.randf_range(-1.0, 1.0), rng_fondo.randf_range(-1.0, 1.0))
+		if direccion.length_squared() < 0.001: direccion = Vector3.UP
 		direccion = direccion.normalized()
 		estrellas.append(direccion * rng_fondo.randf_range(95.0, 175.0))
-		var tono := Color(0.42, 0.53, 0.78).lerp(
-			Color(0.9, 0.76, 0.56), rng_fondo.randf()
-		)
-		# Se mantiene un rango amplio pero legible: estrellas no uniformemente blancas.
+		var tono := Color(0.42, 0.53, 0.78).lerp(Color(0.9, 0.76, 0.56), rng_fondo.randf())
 		colores.append(tono * rng_fondo.randf_range(0.36, 0.68))
 	var fondo_estelar := _puntos(estrellas, colores, 1.8)
 	fondo_estelar.name = "FondoEstelar"
 	r.add_child(fondo_estelar)
-
 	var bruma_azul := _luz_suave(Color(0.18, 0.32, 0.58), 64.0, 0.09)
 	bruma_azul.name = "NebulosaLejanaAzul"
 	bruma_azul.position = Vector3(-30.0, 12.0, -105.0)
@@ -304,17 +345,26 @@ func _crear_colision() -> void:
 	bruma_cobre.name = "NebulosaLejanaCobre"
 	bruma_cobre.position = Vector3(40.0, -18.0, -115.0)
 	r.add_child(bruma_cobre)
-
-	var p: Dictionary = mundo["datos_sistema"]["planetas"][mundo["planeta"]]
-	cuerpo_central = FormasPlaneta.construir(p, Partida.semilla + 99)
-	cuerpo_central.scale = Vector3.ONE * 0.7 * 2.6
-	r.add_child(cuerpo_central)
-	# Capa de roca fundida que se enfría.
-	capa_fundida = MeshInstance3D.new(); var sm := SphereMesh.new(); sm.radius = 0.52; sm.height = 1.04; capa_fundida.mesh = sm
-	var mf := StandardMaterial3D.new(); mf.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mf.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mf.albedo_color = Color(1.0, 0.45, 0.12, 0.0)
-	capa_fundida.material_override = mf; capa_fundida.scale = Vector3.ONE * 2.6 * 1.02; r.add_child(capa_fundida)
-	luz_choque = OmniLight3D.new(); luz_choque.light_color = Color(1.0, 0.6, 0.3); luz_choque.omni_range = 60.0; luz_choque.light_energy = 0.0; r.add_child(luz_choque)
-	# Luz de relleno desde el lado de cámara: evita que el mundo enfriado quede como una silueta negra.
+	if not is_instance_valid(cuerpo_objetivo_sistema):
+		var planeta_objetivo: Dictionary = mundo["datos_sistema"]["planetas"][mundo["planeta"]]
+		cuerpo_objetivo_sistema = FormasPlaneta.construir(planeta_objetivo, Partida.semilla + 99)
+		cuerpo_objetivo_sistema.scale = Vector3.ONE * 0.42
+	cuerpo_central = cuerpo_objetivo_sistema
+	capa_fundida = MeshInstance3D.new()
+	var sm := SphereMesh.new(); sm.radius = 0.52; sm.height = 1.04
+	capa_fundida.mesh = sm
+	var mf := StandardMaterial3D.new()
+	mf.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mf.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mf.albedo_color = Color(1.0, 0.45, 0.12, 0.0)
+	capa_fundida.material_override = mf
+	capa_fundida.scale = Vector3.ONE * radio_objetivo * 1.9
+	r.add_child(capa_fundida)
+	luz_choque = OmniLight3D.new()
+	luz_choque.light_color = Color(1.0, 0.6, 0.3)
+	luz_choque.omni_range = 60.0
+	luz_choque.light_energy = 0.0
+	r.add_child(luz_choque)
 	luz_relleno_mundo = OmniLight3D.new()
 	luz_relleno_mundo.name = "LuzRellenoMundo"
 	luz_relleno_mundo.light_color = Color(0.58, 0.72, 0.9)
@@ -323,22 +373,100 @@ func _crear_colision() -> void:
 	luz_relleno_mundo.omni_attenuation = 1.0
 	luz_relleno_mundo.position = Vector3(-4.0, 5.0, 8.0)
 	r.add_child(luz_relleno_mundo)
-	# Impactores: llegan con trayectorias desiguales, no todos de frente.
-	var rng := RandomNumberGenerator.new(); rng.seed = Partida.semilla + 11
-	for i in range(1, formacion["cuerpos"]):
-		var rad_p: float = 0.35 + 0.55 * sqrt(formacion["masas"][i])
-		var nodo := MeshInstance3D.new(); var s := SphereMesh.new(); s.radius = rad_p; s.height = rad_p * 2.0; nodo.mesh = s
-		var m := StandardMaterial3D.new(); m.albedo_color = Color(0.55, 0.42, 0.34); m.emission_enabled = true; m.emission = Color(0.8, 0.3, 0.05) * 0.5
-		nodo.material_override = m
-		var dir := Vector3(rng.randfn(), rng.randfn() * 0.4, rng.randfn()).normalized()
-		var inicio := dir * rng.randf_range(34.0, 44.0)
-		var tramo := dir.cross(Vector3.UP).normalized() * rng.randf_range(-0.55, 0.55) * 2.6 # impacto oblicuo
-		nodo.position = inicio; r.add_child(nodo)
-		proyectiles.append({"nodo": nodo, "inicio": inicio, "fin": dir * 2.6 * 0.5 + tramo, "t_llegada": T_PRIMER_CHOQUE + T_ENTRE_CHOQUES * float(i - 1), "t_salida": 20.5 + 0.3 * float(i), "hecho": false, "radio": rad_p})
-	# Dos frentes tenues atraviesan el lugar del choque sin cubrir los cuerpos.
-	var c := Node3D.new(); c.name = "Fuente"; c.position = Vector3(-90, 12, -40); r.add_child(c)
+	# Disco temporal de material ligado: una parte del impacto permanece orbitando.
+	disco_escombros = MeshInstance3D.new()
+	disco_escombros.name = "DiscoEscombros"
+	var malla_disco := TorusMesh.new()
+	malla_disco.inner_radius = 2.15
+	malla_disco.outer_radius = 3.0
+	malla_disco.rings = 28
+	malla_disco.ring_segments = 16
+	disco_escombros.mesh = malla_disco
+	disco_escombros.rotation.x = PI * 0.5
+	disco_escombros.scale = Vector3(1.0, 0.035, 1.0)
+	var material_disco := StandardMaterial3D.new()
+	material_disco.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material_disco.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material_disco.albedo_color = Color(0.8, 0.32, 0.12, 0.0)
+	disco_escombros.material_override = material_disco
+	disco_escombros.visible = false
+	r.add_child(disco_escombros)
+	var fuente_impacto := Node3D.new()
+	fuente_impacto.name = "Fuente"
+	r.add_child(fuente_impacto)
 	for i in 2:
-		var s2 := _concha_onda(Color(0.6, 0.85, 1.0)); s2.name = "Onda%d" % i; c.add_child(s2)
+		var onda_impacto := _concha_onda(Color(0.68, 0.82, 1.0))
+		onda_impacto.name = "Onda%d" % i
+		fuente_impacto.add_child(onda_impacto)
+	if not is_instance_valid(cuerpo_impactador_sistema):
+		var esfera := MeshInstance3D.new()
+		var malla := SphereMesh.new(); malla.radius = 0.7; malla.height = 1.4
+		esfera.mesh = malla
+		var material := StandardMaterial3D.new(); material.albedo_color = Color(0.65, 0.32, 0.18); material.roughness = 1.0
+		esfera.material_override = material
+		cuerpo_impactador_sistema = esfera
+		radio_impactador = 0.7
+	var masa_objetivo := float(formacion["masas"][0]) if formacion.get("masas", []).size() > 0 else 1.0
+	var masa_impactador := float(formacion["masas"][indice_impactador_principal]) if indice_impactador_principal >= 0 and indice_impactador_principal < formacion.get("masas", []).size() else 0.35
+	resultado_impacto = _generar_resultado_impacto(masa_objetivo, masa_impactador, Partida.semilla)
+	var normal_impacto := Vector3(0.62, 0.24, 0.74).normalized()
+	var tangente := Vector3.UP.cross(normal_impacto).normalized()
+	if tangente.length_squared() < 0.01: tangente = Vector3.RIGHT
+	var inicio := normal_impacto * (radio_objetivo + radio_impactador + 10.0) + tangente * 3.4
+	var fin := normal_impacto * (radio_objetivo + radio_impactador * 0.72) + tangente * 0.18
+	proyectiles.clear()
+	proyectiles.append({
+		"nodo": cuerpo_impactador_sistema,
+		"inicio": inicio,
+		"fin": fin,
+		"t_llegada": T_PRIMER_CHOQUE,
+		"t_salida": 20.5,
+		"hecho": false,
+		"radio": radio_impactador,
+		"masa": masa_impactador,
+	})
+
+func _generar_resultado_impacto(masa_objetivo: float, masa_impactador: float, semilla: int) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = semilla + 413
+	var angulo := rng.randf_range(22.0, 62.0)
+	var relacion := clampf(masa_impactador / maxf(masa_objetivo, 0.001), 0.05, 1.5)
+	var fraccion_ligada := clampf(0.09 + (angulo / 90.0) * 0.16 + relacion * 0.03, 0.10, 0.28)
+	var fraccion_escapa := clampf(0.03 + (angulo / 90.0) * 0.07, 0.03, 0.12)
+	var fraccion_reacretada := 1.0 - fraccion_ligada - fraccion_escapa
+	return {
+		"tipo": "fusion_acrecion" if angulo < 40.0 else "impacto_rasante",
+		"angulo_grados": angulo,
+		"relacion_masas": relacion,
+		"fraccion_reacretada": fraccion_reacretada,
+		"fraccion_ligada": fraccion_ligada,
+		"fraccion_escapa": fraccion_escapa,
+		"masa_total_relativa": masa_objetivo + masa_impactador,
+	}
+
+func _activar_colision() -> void:
+	var raiz: Node3D = raices.get(3)
+	if not is_instance_valid(raiz):
+		return
+	if is_instance_valid(cuerpo_central):
+		if cuerpo_central.get_parent() != raiz:
+			var padre_objetivo := cuerpo_central.get_parent()
+			if padre_objetivo != null: padre_objetivo.remove_child(cuerpo_central)
+			raiz.add_child(cuerpo_central)
+		cuerpo_central.position = Vector3.ZERO
+		cuerpo_central.scale = Vector3.ONE * radio_objetivo
+		cuerpo_central.visible = true
+	if is_instance_valid(cuerpo_impactador_sistema):
+		if cuerpo_impactador_sistema.get_parent() != raiz:
+			var padre_impactor := cuerpo_impactador_sistema.get_parent()
+			if padre_impactor != null: padre_impactor.remove_child(cuerpo_impactador_sistema)
+			raiz.add_child(cuerpo_impactador_sistema)
+		if not proyectiles.is_empty():
+			var p: Dictionary = proyectiles[0]
+			cuerpo_impactador_sistema.position = p["inicio"]
+			cuerpo_impactador_sistema.visible = true
+	if is_instance_valid(disco_escombros):
+		disco_escombros.visible = false
 
 const FONDO_ORIGEN := {
 	"fumarola_hidrotermal": Color(0.01, 0.03, 0.07), "poza_de_marea": Color(0.05, 0.09, 0.08), "poza_termal": Color(0.07, 0.06, 0.04),
@@ -399,11 +527,17 @@ func _crear_audio() -> void:
 # ------------------------------------------------------------------ control de fases
 func _mostrar_fase(i: int) -> void:
 	_preparar_fase(i)
+	if i == 3:
+		_activar_colision()
 	fase = i
 	for k in raices:
 		raices[k].visible = (k == i or (i == 4 and k == 3))
-	get_node("LuzEstrella").visible = (i == 2)
-	get_node("LuzSol").visible = (i == 3 or i == 4)
+	var luz_estrella := get_node_or_null("LuzEstrella") as Node3D
+	if is_instance_valid(luz_estrella):
+		luz_estrella.visible = (i == 2)
+	var luz_sol := get_node_or_null("LuzSol") as Node3D
+	if is_instance_valid(luz_sol):
+		luz_sol.visible = (i == 3 or i == 4)
 	if is_instance_valid(luz_relleno_mundo):
 		luz_relleno_mundo.visible = (i == 3 or i == 4)
 	env.background_color = FONDO_ORIGEN[entorno["tipo"]] if i == 5 else Color(0.008, 0.01, 0.02)
@@ -415,8 +549,13 @@ func _enfriar_mundo() -> void:
 	cuerpo_central.scale = Vector3.ONE * 2.6 * 1.25
 	capa_fundida.scale = Vector3.ONE * 2.6 * 1.25 * 1.02
 	(capa_fundida.material_override as StandardMaterial3D).albedo_color.a = 0.0
-	for p in proyectiles: p["nodo"].visible = false
+	for p in proyectiles:
+		if is_instance_valid(p["nodo"]):
+			p["nodo"].visible = false
 	for pa in particulas: pa.emitting = false; pa.visible = false
+	if is_instance_valid(disco_escombros):
+		disco_escombros.visible = true
+		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.2
 	_crear_lunas(true)
 
 func _crear_lunas(listas: bool) -> void:
@@ -424,7 +563,7 @@ func _crear_lunas(listas: bool) -> void:
 	lunas_nodos.clear()
 	var r: Node3D = raices[3]
 	var i := 0
-	for d in formacion["datos_lunas"]:
+	for d in formacion.get("datos_lunas", []):
 		var nodo := MeshInstance3D.new(); var s := SphereMesh.new(); var rr: float = 0.5 * d["radio_rel"] * 2.6 * 1.25 * 1.1
 		s.radius = rr; s.height = rr * 2.0; nodo.mesh = s
 		var m := StandardMaterial3D.new(); m.albedo_color = Color(0.55, 0.53, 0.5).lerp(Color(0.7, 0.62, 0.55), float(i % 3) / 3.0); m.roughness = 1.0
@@ -535,6 +674,13 @@ func _animar_origen() -> void:
 
 func _u_unused(_u: float) -> void: pass
 
+func _posicion_orbital(angulo: float, semieje: float, excentricidad: float, inclinacion: float, nodo_ascendente: float) -> Vector3:
+	var radio := semieje * (1.0 - excentricidad * excentricidad) / (1.0 + excentricidad * cos(angulo))
+	var punto := Vector3(cos(angulo) * radio, 0.0, sin(angulo) * radio)
+	punto = punto.rotated(Vector3.UP, nodo_ascendente)
+	punto = punto.rotated(Vector3.RIGHT, inclinacion)
+	return punto
+
 func _animar_sistema(delta: float) -> void:
 	if fase != 2: return
 	for n in planetas_sistema:
@@ -543,18 +689,17 @@ func _animar_sistema(delta: float) -> void:
 		var semieje: float = n.get_meta("dist")
 		var e: float = n.get_meta("excentricidad")
 		var inclinacion: float = n.get_meta("inclinacion")
-		# Órbita kepleriana simplificada: cada planeta conserva su semieje y su carril.
-		var radio := semieje * (1.0 - e * e) / (1.0 + e * cos(a))
-		var plano := Vector3(cos(a) * radio, 0.0, sin(a) * radio)
-		n.position = Vector3(plano.x, sin(a) * radio * sin(inclinacion), plano.z)
+		var nodo_ascendente: float = n.get_meta("nodo_ascendente")
+		n.position = _posicion_orbital(a, semieje, e, inclinacion, nodo_ascendente)
 
 func _animar_colision(delta: float) -> void:
 	if fase != 3: return
 	for p in proyectiles:
 		if p["hecho"] or fase == 4: continue
+		if not is_instance_valid(p["nodo"]): continue
 		var u := clampf((t - p["t_salida"]) / (p["t_llegada"] - p["t_salida"]), 0.0, 1.0)
-		var ease_u := u * u * (1.0 + 1.2 * (1.0 - u))  # cae acelerando por gravedad
-		p["nodo"].position = (p["inicio"] as Vector3).lerp(p["fin"], clampf(ease_u, 0.0, 1.0))
+		var ease_u := u * u * (3.0 - 2.0 * u)
+		p["nodo"].position = (p["inicio"] as Vector3).lerp(p["fin"], ease_u)
 		if u >= 1.0:
 			p["hecho"] = true
 			_impacto(p)
@@ -571,35 +716,48 @@ func _animar_colision(delta: float) -> void:
 func _impacto(p: Dictionary) -> void:
 	choques_hechos += 1
 	luz_choque.light_energy = 18.0
-	cuerpo_central.scale *= 1.0 + 0.09 * sqrt(p["radio"])
-	p["nodo"].visible = false
+	var escala_final := Vector3.ONE * (radio_objetivo * (1.06 + 0.04 * float(p.get("masa", 0.4))))
+	# Compresión breve del remanente antes de recuperar una silueta mayor.
+	cuerpo_central.scale = escala_final * Vector3(1.08, 0.84, 0.94)
+	var deformacion := create_tween()
+	deformacion.tween_property(cuerpo_central, "scale", escala_final, 0.65).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var impactor: Node3D = p["nodo"]
+	if is_instance_valid(impactor):
+		var salida_impactor := create_tween()
+		salida_impactor.tween_property(impactor, "scale", Vector3.ZERO, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		salida_impactor.tween_callback(impactor.queue_free)
 	var r: Node3D = raices[3]
-	# Onda de choque: cascarón naranja que se expande rápido.
+	# Onda local breve: el contacto se comunica por deformación y eyección, no por un anillo gigante.
 	var sh := _concha_onda(Color(1.0, 0.55, 0.2)); sh.position = p["fin"]; r.add_child(sh)
 	var tw := create_tween().set_parallel(true)
-	tw.tween_property(sh, "scale", Vector3.ONE * 26.0, 1.6).from(Vector3.ONE * 1.0).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.tween_method(func(v): (sh.material_override as ShaderMaterial).set_shader_parameter("alfa", v), 0.9, 0.0, 1.6)
+	tw.tween_property(sh, "scale", Vector3.ONE * 8.0, 1.1).from(Vector3.ONE * 0.7).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_method(func(v): (sh.material_override as ShaderMaterial).set_shader_parameter("alfa", v), 0.7, 0.0, 1.1)
 	tw.chain().tween_callback(sh.queue_free)
-	# Escombros.
-	var pa := CPUParticles3D.new(); pa.one_shot = true; pa.amount = 70; pa.lifetime = 5.0; pa.explosiveness = 1.0
-	pa.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE; pa.emission_sphere_radius = 0.6
-	pa.direction = (p["fin"] as Vector3).normalized(); pa.spread = 110.0
-	pa.initial_velocity_min = 3.0; pa.initial_velocity_max = 11.0; pa.gravity = Vector3.ZERO
-	pa.damping_min = 0.5; pa.damping_max = 1.5; pa.scale_amount_min = 0.5; pa.scale_amount_max = 1.6
-	var pm := SphereMesh.new(); pm.radius = 0.08; pm.height = 0.16; pm.radial_segments = 6; pm.rings = 3
+	if is_instance_valid(disco_escombros):
+		disco_escombros.visible = true
+		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.62
+		var fade_disco := create_tween()
+		fade_disco.tween_property(disco_escombros.material_override, "albedo_color:a", 0.2, 4.5)
+	# Escombros finitos y acotados para Compatibility/móvil.
+	var pa := CPUParticles3D.new(); pa.one_shot = true; pa.amount = 64; pa.lifetime = 4.0; pa.explosiveness = 1.0
+	pa.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE; pa.emission_sphere_radius = 0.45
+	pa.direction = (p["fin"] as Vector3).normalized(); pa.spread = 105.0
+	pa.initial_velocity_min = 2.5; pa.initial_velocity_max = 8.5; pa.gravity = Vector3.ZERO
+	pa.damping_min = 0.6; pa.damping_max = 1.6; pa.scale_amount_min = 0.45; pa.scale_amount_max = 1.3
+	var pm := SphereMesh.new(); pm.radius = 0.075; pm.height = 0.15; pm.radial_segments = 6; pm.rings = 3
 	var mat := StandardMaterial3D.new(); mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mat.albedo_color = Color(1.0, 0.7, 0.35)
 	pm.material = mat; pa.mesh = pm; pa.position = p["fin"]
 	r.add_child(pa); pa.emitting = true; particulas.append(pa)
-
 	_crear_acrecion(p)
 
-## Material expulsado que vuelve a incorporarse a la corteza.
+## Modelo visual de masa: material reacretado + restos ligados + material que escapa = masa total.
+## No es una simulación hidrodinámica; determina una coreografía reproducible y acotada.
 func _crear_acrecion(impacto: Dictionary) -> void:
 	var direccion: Vector3 = (impacto["fin"] as Vector3).normalized()
 	if direccion.length_squared() < 0.001: direccion = Vector3.UP
 	var rng := RandomNumberGenerator.new()
 	rng.seed = Partida.semilla + choques_hechos * 97 + 13
-	var superficie := cuerpo_central.scale.x * 1.04
+	var superficie := radio_objetivo * 1.08
 	var raiz: Node3D = raices[3]
 	var marca := MeshInstance3D.new()
 	marca.name = "MarcaAcrecion"
@@ -618,15 +776,23 @@ func _crear_acrecion(impacto: Dictionary) -> void:
 	marca.position = direccion * superficie
 	marca.scale = Vector3.ONE
 	raiz.add_child(marca)
-	for i in 8:
+	var ligados := clampi(int(round(float(resultado_impacto.get("fraccion_ligada", 0.16)) * 12.0)), 2, 4)
+	var escapes := clampi(int(round(float(resultado_impacto.get("fraccion_escapa", 0.06)) * 12.0)), 1, 2)
+	var reacretados := 12 - ligados - escapes
+	for i in 12:
 		var tangente := Vector3(-direccion.z, rng.randf_range(-0.35, 0.35), direccion.x).normalized()
+		if tangente.length_squared() < 0.01: tangente = Vector3.RIGHT
 		var inicio := direccion * superficie
-		var salida := inicio + direccion * rng.randf_range(1.8, 2.8) + tangente * rng.randf_range(0.6, 1.4)
-		var destino := direccion.rotated(tangente, rng.randf_range(-0.08, 0.08)).normalized() * superficie
+		var vector_salida := (direccion * 0.8 + tangente * rng.randf_range(-0.9, 0.9) + Vector3.UP * rng.randf_range(-0.3, 0.3)).normalized()
+		var salida := inicio + vector_salida * rng.randf_range(1.0, 2.6)
+		var destino := direccion.rotated(tangente, rng.randf_range(-0.1, 0.1)).normalized() * superficie
+		var tipo := "reacrecion"
+		if i >= reacretados and i < reacretados + ligados: tipo = "ligado"
+		elif i >= reacretados + ligados: tipo = "escape"
 		var fragmento := MeshInstance3D.new()
-		fragmento.name = "FragmentoAcrecion"
+		fragmento.name = "Fragmento_" + tipo
 		var roca := SphereMesh.new()
-		roca.radius = rng.randf_range(0.085, 0.15)
+		roca.radius = rng.randf_range(0.075, 0.14)
 		roca.height = roca.radius * 1.7
 		roca.radial_segments = 6
 		roca.rings = 3
@@ -635,12 +801,17 @@ func _crear_acrecion(impacto: Dictionary) -> void:
 		material_roca.albedo_color = Color(0.42, 0.22, 0.12).lerp(Color(0.9, 0.43, 0.16), rng.randf())
 		material_roca.roughness = 1.0
 		material_roca.emission_enabled = true
-		material_roca.emission = Color(0.8, 0.22, 0.06) * 0.18
-		material_roca.emission = Color(1.0, 0.28, 0.055) * 0.32
+		material_roca.emission = Color(1.0, 0.28, 0.055) * 0.24
 		fragmento.material_override = material_roca
 		fragmento.position = inicio
 		raiz.add_child(fragmento)
-		fragmentos_acrecion.append({"nodo": fragmento, "inicio": inicio, "salida": salida, "destino": destino, "progreso": 0.0})
+		fragmentos_acrecion.append({
+			"nodo": fragmento, "tipo": tipo, "inicio": inicio, "salida": salida,
+			"destino": destino, "progreso": 0.0, "duracion": 2.8,
+			"orbita": radio_objetivo * rng.randf_range(1.45, 1.85),
+			"angulo": rng.randf_range(0.0, TAU), "velocidad": rng.randf_range(0.25, 0.55),
+			"vector_escape": vector_salida,
+		})
 
 func _animar_acrecion(delta: float) -> void:
 	for i in range(fragmentos_acrecion.size() - 1, -1, -1):
@@ -649,20 +820,42 @@ func _animar_acrecion(delta: float) -> void:
 		if not is_instance_valid(nodo):
 			fragmentos_acrecion.remove_at(i)
 			continue
-		dato["progreso"] = minf(float(dato["progreso"]) + delta / 1.25, 1.0)
+		var tipo: String = str(dato["tipo"])
+		if tipo == "orbital":
+			dato["angulo"] = float(dato["angulo"]) + delta * float(dato["velocidad"])
+			var orbita: float = float(dato["orbita"])
+			nodo.position = Vector3(cos(float(dato["angulo"])) * orbita, sin(float(dato["angulo"])) * orbita * 0.12, sin(float(dato["angulo"])) * orbita)
+			continue
+		dato["progreso"] = minf(float(dato["progreso"]) + delta / float(dato["duracion"]), 1.0)
 		var u: float = float(dato["progreso"])
-		if u < 0.42:
-			var salida_u := u / 0.42
-			var suave_salida := salida_u * salida_u * (3.0 - 2.0 * salida_u)
-			nodo.position = (dato["inicio"] as Vector3).lerp(dato["salida"], suave_salida)
-		else:
-			var regreso := (u - 0.42) / 0.58
-			var suave_regreso := regreso * regreso * (3.0 - 2.0 * regreso)
-			nodo.position = (dato["salida"] as Vector3).lerp(dato["destino"], suave_regreso)
-		if u > 0.82: nodo.scale = Vector3.ONE * (1.0 - (u - 0.82) / 0.18)
-		if u >= 1.0:
-			nodo.queue_free()
-			fragmentos_acrecion.remove_at(i)
+		var suave := u * u * (3.0 - 2.0 * u)
+		if tipo == "reacrecion":
+			if u < 0.42:
+				var salida_u := u / 0.42
+				nodo.position = (dato["inicio"] as Vector3).lerp(dato["salida"], salida_u * salida_u * (3.0 - 2.0 * salida_u))
+			else:
+				var regreso := (u - 0.42) / 0.58
+				nodo.position = (dato["salida"] as Vector3).lerp(dato["destino"], regreso * regreso * (3.0 - 2.0 * regreso))
+			if u > 0.84: nodo.scale = Vector3.ONE * (1.0 - (u - 0.84) / 0.16)
+			if u >= 1.0:
+				nodo.queue_free()
+				fragmentos_acrecion.remove_at(i)
+		elif tipo == "escape":
+			var inicio_escape: Vector3 = dato["salida"]
+			var fin_escape: Vector3 = inicio_escape + (dato["vector_escape"] as Vector3) * 4.0
+			nodo.position = inicio_escape.lerp(fin_escape, suave)
+			nodo.scale = Vector3.ONE * (1.0 - u)
+			if u >= 1.0:
+				nodo.queue_free()
+				fragmentos_acrecion.remove_at(i)
+		elif tipo == "ligado":
+			var angulo: float = float(dato["angulo"]) + u * 0.8
+			var orbita: float = float(dato["orbita"])
+			var destino_orbital := Vector3(cos(angulo) * orbita, sin(angulo) * orbita * 0.12, sin(angulo) * orbita)
+			nodo.position = (dato["salida"] as Vector3).lerp(destino_orbital, suave)
+			if u >= 1.0:
+				dato["tipo"] = "orbital"
+				dato["angulo"] = angulo
 
 func _suavizar_toma(progreso: float) -> float:
 	var u := clampf(progreso, 0.0, 1.0)

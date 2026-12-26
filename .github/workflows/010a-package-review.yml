@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "chatgpt/ORIGIN001-010A6.2-revision-visual-cinematica-20261220"
+      - "chatgpt/ORIGIN001-010A5-impactos-reacrecion-20261226"
     paths:
       - ".github/workflows/010a-package-review.yml"
       - "juego/**"
@@ -170,11 +171,11 @@ jobs:
           ==============================================================
           Tipo de entrega: proyecto fuente Godot (sin ejecutable exportado)
           Repositorio: SrMrLDavid/Ecos-del-Cosmos
-          Pull request: #62 (borrador, sin fusionar)
+          Pull request: #66 (borrador, apilada sobre #65 y #62; sin fusionar)
           Rama: $GITHUB_REF_NAME
           Commit SHA exacto: $REVISION
           Fecha de preparación UTC: $PACKAGE_DATE_UTC
-          Commit base 010A.6.1 / PR #61: 59a3800b480e20aabc944e340af8fc42be10bf60
+          Cadena base: PR #62 → PR #65 (Consola Admin) → PR #66 (rediseño 010A.5).
           Godot: 4.7.2 estable
           Renderizador: Compatibility
           Proyecto: juego/project.godot
@@ -198,6 +199,7 @@ jobs:
           - Audio validado por arnés headless/Dummy; calidad auditiva real pendiente.
           - La etapa Protocélula es la única etapa jugable. Etapas posteriores permanecen planeadas.
           - La apertura y su guion no se declaran canon definitivo.
+          - La colisión planetaria sigue siendo un modelo visual determinista y no una simulación hidrodinámica real.
           - 010A no queda aceptada hasta que el Product Owner pruebe esta revisión y lo confirme expresamente.
           EOF
 

@@ -133,6 +133,21 @@ func _ejecutar() -> void:
 		and (bruma_cobre.mesh as QuadMesh).size.x <= 58.0,
 		"las brumas del mundo mantienen un tamaño contenido para no recortar el encuadre")
 	cinematica.call("_mostrar_fase", 3)
+	var objetivo_reutilizado: Node3D = cinematica.get("cuerpo_central")
+	var impactor_reutilizado: Node3D = cinematica.get("cuerpo_impactador_sistema")
+	comprobar(objetivo_reutilizado == cinematica.get("cuerpo_objetivo_sistema")
+		and objetivo_reutilizado.get_parent() == colision,
+		"el mundo objetivo conserva su identidad al pasar del sistema joven al impacto")
+	comprobar(impactor_reutilizado.get_parent() == colision,
+		"el protoplaneta impactor es el mismo cuerpo que se vio en su órbita")
+	var inclinacion_objetivo: float = float(objetivo_reutilizado.get_meta("inclinacion"))
+	var inclinacion_impactor: float = float(impactor_reutilizado.get_meta("inclinacion"))
+	comprobar(absf(inclinacion_objetivo - inclinacion_impactor) > 0.08,
+		"el objetivo y el impactor siguen planos orbitales distinguibles")
+	var resultado: Dictionary = cinematica.get("resultado_impacto")
+	var masa_repartida := float(resultado["fraccion_reacretada"]) + float(resultado["fraccion_ligada"]) + float(resultado["fraccion_escapa"])
+	comprobar(is_equal_approx(masa_repartida, 1.0),
+		"el modelo determinista reparte toda la masa entre reacreción, restos ligados y escape")
 	cinematica.set("t", 23.0)
 	var fuente_impacto := colision.get_node_or_null("Fuente") as Node3D
 	comprobar(is_instance_valid(fuente_impacto) and fuente_impacto.get_child_count() == 2,
@@ -149,9 +164,14 @@ func _ejecutar() -> void:
 	var fragmentos: Array = cinematica.get("fragmentos_acrecion")
 	var fragmentos_iniciales := fragmentos.size()
 	var marcas_iniciales := 0
+	var ligados_iniciales := 0
+	for dato in fragmentos:
+		if dato["tipo"] == "ligado": ligados_iniciales += 1
 	for hijo in colision.get_children():
 		if hijo.name == "MarcaAcrecion": marcas_iniciales += 1
-	comprobar(fragmentos_iniciales == 8, "cada impacto registra ocho fragmentos para eyección y reacreción")
+	comprobar(fragmentos_iniciales == 12, "cada impacto distribuye doce fragmentos visuales acotados")
+	comprobar(ligados_iniciales >= 2 and ligados_iniciales <= 4,
+		"una fracción de los restos permanece ligada en órbita")
 	comprobar(marcas_iniciales == 1, "cada impacto deja una marca superficial de remodelación")
 	fragmentos = cinematica.get("fragmentos_acrecion")
 	var posicion_inicial: Vector3 = fragmentos[0]["nodo"].position
@@ -159,9 +179,14 @@ func _ejecutar() -> void:
 	fragmentos = cinematica.get("fragmentos_acrecion")
 	comprobar(not fragmentos.is_empty() and not (fragmentos[0]["nodo"].position as Vector3).is_equal_approx(posicion_inicial),
 		"los fragmentos se desplazan durante la eyección")
-	cinematica.call("_animar_acrecion", 1.25)
-	comprobar((cinematica.get("fragmentos_acrecion") as Array).is_empty(),
-		"los fragmentos se liberan tras reincorporarse a la corteza")
+	cinematica.call("_animar_acrecion", 3.0)
+	fragmentos = cinematica.get("fragmentos_acrecion")
+	comprobar(fragmentos.size() == ligados_iniciales,
+		"el material reacretado y el que escapa se retiran, pero los restos ligados permanecen")
+	var todos_orbitales := true
+	for dato in fragmentos:
+		if dato["tipo"] != "orbital": todos_orbitales = false
+	comprobar(todos_orbitales, "los restos ligados pasan a una órbita persistente alrededor del remanente")
 
 	cinematica.call("_preparar_fase", 4)
 	cinematica.call("_liberar_fases_anteriores", 4)
