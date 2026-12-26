@@ -2149,3 +2149,5 @@ Plan propuesto: laboratorio aislado de ondas; membrana reactiva; sistema de señ
 - PR de implementación: [#65](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/65), borrador apilado sobre #62. PR #64 cerrada sin fusionar por convención de ramas/CI. Se incorporó la rama a los workflows visual y de paquete y la prueba de consola al workflow headless; validar SHA final.
 
 - Protección de partidas añadida: al desbloquear la consola se activa `Partida.modo_pruebas`; `Partida.guardar()` se niega a escribir en disco durante el resto de esa sesión, incluso al cerrar la consola. El modo se restablece al reiniciar el juego. Los comandos de progresión no guardan. La prueba verifica este bloqueo sin tocar ranuras.
+
+- Refinamientos: `fase [0-5]` reconstruye fases ya liberadas para volver a inspeccionarlas; la captura visual incorpora acceso y consola desbloqueada; el botón Admin se reubicó para evitar solaparse con HUD/controles; el historial usa contador explícito; comandos de progreso garantizan descendientes visuales incluso en partidas cargadas como completas.
