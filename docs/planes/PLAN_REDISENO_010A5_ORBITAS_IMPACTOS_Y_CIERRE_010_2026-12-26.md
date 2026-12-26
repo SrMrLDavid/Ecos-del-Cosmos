@@ -178,7 +178,7 @@ Se localizó una PR abierta/en borrador:
 **PR de implementación vigente:** [#67 — órbitas elípticas, continuidad de cuerpos y reacreción](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/67), borrador, apilada directamente sobre el HEAD correcto de PR #65. **PR #66** queda sustituida y marcada NO FUSIONAR.
 **Rama vigente:** `chatgpt/ORIGIN001-010A5-impactos-reacrecion-20261226-v2`.
 **Base vigente:** `chatgpt/ORIGIN001-admin-consola-pruebas-20261226` (HEAD `9f500c91...`, PR #65), que depende de PR #62. La rama `feature/consola-admin-pruebas-20261226` estaba atrasada y no incluía la protección `Partida.modo_pruebas`.
-**Último SHA vigente al corte:** `57e48a8fab17c4dd888c28d08654c7505e5802db`.
+**Último SHA vigente al corte:** `66371096e2a629c7f1db81c0e174d2d8e0ab7b56`.
 
 ### Cambios iniciales en rama
 - Se añadió reutilización de los nodos del mundo objetivo y del impactor vistos en el sistema joven, trasladándolos a la toma de colisión; el objetivo mantiene la geometría del mundo seleccionado.
@@ -198,7 +198,7 @@ Se localizó una PR abierta/en borrador:
 - Commits iniciales en la rama sustituida: `daee826d...`, `b387a7b1...`, `32f80835...`, `f71d4d88...`, `ffcc09c1...`, `f67e6008...`, `daea635a...`.
 - Traslado y adaptación a la base correcta PR #65 en la rama vigente: `7fe50fae...`, `cd126edb...`, `7404cecc...`, `8149d3df...`, `086c7607...`, `8bb7d1f3...`, `57e48a8f...`.
 - En la rama sustituida, sobre SHA `daea635a...`, headless run `51897936274` y paquete run `51897936265` terminaron **success** (todas las suites y empaquetado fuente). Son evidencia preliminar del cambio cinematográfico, pero no validan la base correcta de Consola Admin.
-- La rama vigente PR #67 termina en SHA `57e48a8f...`. Al corte no aparece una ejecución nueva de CI para esa rama; se amplió `.github/workflows/godot-headless.yml` para incluir capturas renderizadas, pero no se debe declarar el workflow ejecutado ni verde hasta obtener un run y revisar su artefacto.
+- La rama vigente PR #67 termina en SHA `66371096e2a629c7f1db81c0e174d2d8e0ab7b56`. Headless + revisión visual run `51899631719` y paquete run `51899631667` están en curso sobre ese SHA. Los tests dirigidos de apertura/microcinemática y detección de dispositivo/prompts terminaron success; las suites funcional/UI, diagnósticos, audio, capturas y empaquetado siguen pendientes. No declarar verde hasta que ambos runs finalicen y se inspeccione el artefacto visual.
 
 ### Referencia visual del PO
 Se buscó el vídeo de referencia mencionado en conversaciones anteriores en la Biblioteca/archivos disponibles, pero no apareció un vídeo coincidente. Por tanto, no se afirma haberlo inspeccionado. El diseño actual se basa en la descripción del PO y la auditoría de código. Si se requiere una comparación fiel con el vídeo, será necesario volver a adjuntarlo.
@@ -233,4 +233,12 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - La aproximación utiliza una curva de Bézier cuadrática con aceleración visual progresiva hasta el punto de contacto.
 - Las trayectorias orbitales se dibujan como cintas triangulares finas y translúcidas (ancho acotado), calculadas con los mismos parámetros de excentricidad, inclinación y nodo ascendente que gobiernan el movimiento.
 - La prueba ahora avanza 7.5 s de órbita, comprueba que el inicio de la aproximación está a una distancia coherente del contacto y valida continuidad de identidad y reparto de masa.
-- HEAD actualizado de PR #67 al corte: `71f8993ba977391f222e378a8d08c81f6c858fea`. CI de esta rama sigue sin run confirmado; no declarar validación superada.
+- HEAD actualizado de PR #67 al corte: `66371096e2a629c7f1db81c0e174d2d8e0ab7b56`. La revisión de código detectó y corrigió una declaración duplicada de `cuerpo_central` antes de ejecutar la validación final.
+
+
+### CI exacto sobre el HEAD vigente (26-dic-2026)
+- Se añadió un trigger `pull_request` a los workflows en la base PR #65 y se alinearon ambos archivos en PR #67. Los checkouts usan `github.event.pull_request.head.sha` para validar el commit de la PR, no el merge ref.
+- HEAD probado: `66371096e2a629c7f1db81c0e174d2d8e0ab7b56`.
+- Headless + visual: run `51899631719`; targeted tests de apertura/microcinemática y device/prompt pasaron; funcional/UI sigue en curso, después recursos/audio/capturas.
+- Paquete fuente: run `51899631667`; importación de proyecto en curso.
+- El run de paquete `51899492070` usó el SHA previo `d52f6f6...` y no cuenta como validación final.
