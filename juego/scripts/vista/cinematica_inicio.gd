@@ -498,6 +498,9 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 			for dato in fragmentos_acrecion:
 				if is_instance_valid(dato.get("nodo")): dato["nodo"].queue_free()
 			fragmentos_acrecion.clear()
+			for luna in lunas_nodos:
+				if is_instance_valid(luna): luna.queue_free()
+			lunas_nodos.clear()
 			for hijo in raiz.get_children():
 				if hijo.name == "MarcaAcrecion" or str(hijo.name).begins_with("Fragmento_"):
 					hijo.queue_free()
@@ -619,7 +622,8 @@ func _enfriar_mundo() -> void:
 	_crear_lunas(true)
 
 func _crear_lunas(listas: bool) -> void:
-	for n in lunas_nodos: n.queue_free()
+	for n in lunas_nodos:
+		if is_instance_valid(n): n.queue_free()
 	lunas_nodos.clear()
 	var r: Node3D = raices[3]
 	var i := 0
@@ -744,9 +748,13 @@ func _posicion_orbital(angulo: float, semieje: float, excentricidad: float, incl
 func _animar_sistema(delta: float) -> void:
 	if fase != 2: return
 	for n in planetas_sistema:
-		var a: float = n.get_meta("ang") + delta * n.get_meta("vel")
+		var a: float = float(n.get_meta("ang")) + delta * float(n.get_meta("vel"))
 		n.set_meta("ang", a)
-		n.position = _posicion_orbital(a, n.get_meta("dist"), n.get_meta("excentricidad"), n.get_meta("inclinacion"), n.get_meta("nodo_ascendente"))
+		var semieje: float = float(n.get_meta("dist"))
+		var excentricidad: float = float(n.get_meta("excentricidad"))
+		var inclinacion: float = float(n.get_meta("inclinacion"))
+		var nodo_ascendente: float = float(n.get_meta("nodo_ascendente"))
+		n.position = _posicion_orbital(a, semieje, excentricidad, inclinacion, nodo_ascendente)
 
 func _animar_colision(delta: float) -> void:
 	if fase != 3: return
