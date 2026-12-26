@@ -91,13 +91,18 @@ func _ejecutar() -> void:
 	comprobar(is_instance_valid(pista_objetivo) and pista_objetivo.mesh is ImmediateMesh
 		and (pista_objetivo.mesh as ImmediateMesh).get_surface_count() > 0,
 		"cada órbita genera geometría elíptica visible")
-	var material_objetivo := pista_objetivo.material_override as StandardMaterial3D
+	var material_objetivo: StandardMaterial3D = null
+	if is_instance_valid(pista_objetivo):
+		material_objetivo = pista_objetivo.material_override as StandardMaterial3D
 	comprobar(is_instance_valid(material_objetivo)
 		and material_objetivo.cull_mode == BaseMaterial3D.CULL_DISABLED
 		and material_objetivo.albedo_color.a >= 0.4,
 		"la órbita del objetivo usa un material visible desde ambos lados")
-	var pista_impactor := raices[2].get_node_or_null("Orbita_02") as MeshInstance3D
-	var material_impactor := pista_impactor.material_override as StandardMaterial3D
+	var indice_impactor_prueba := int(cinematica.get("indice_impactador_principal"))
+	var pista_impactor := raices[2].get_node_or_null("Orbita_%02d" % indice_impactor_prueba) as MeshInstance3D
+	var material_impactor: StandardMaterial3D = null
+	if is_instance_valid(pista_impactor):
+		material_impactor = pista_impactor.material_override as StandardMaterial3D
 	comprobar(is_instance_valid(material_impactor)
 		and material_impactor.albedo_color.r > material_impactor.albedo_color.b,
 		"la órbita del impactor se distingue cromáticamente de la del objetivo")
