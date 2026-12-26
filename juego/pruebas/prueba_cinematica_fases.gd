@@ -235,8 +235,27 @@ func _ejecutar() -> void:
 		"la cámara se acerca lo suficiente para leer el contacto entre cuerpos")
 	comprobar(camara_impacto.fov <= 50.0,
 		"el encuadre utiliza un zoom cinematográfico cercano durante el impacto")
-	comprobar(posicion_impactor_cerca.length() <= distancia_contacto + 0.2,
-		"el impactor alcanza el radio de contacto visible antes de la colisión")
+	var evento_actual := cinematica.get("evento_cosmico") as Dictionary
+	if str(evento_actual.get("id", "")) == CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
+		comprobar(posicion_impactor_cerca.length() <= distancia_contacto + 0.2,
+			"el impactor alcanza el radio de contacto visible antes de la colisión")
+	else:
+		comprobar(posicion_impactor_cerca.length() > distancia_contacto,
+			"la pasada seleccionada mantiene separación y no simula un contacto inexistente")
+	# La coreografía de impacto debe separar brevemente la superficie en fragmentos
+	# visibles y recuperar el mundo como remanente, sin depender de un aro perfecto.
+	var cuerpo_prueba: Node3D = cinematica.get("cuerpo_central")
+	cinematica.call("_crear_rotura_visual", {"fin": Vector3(1.2, 0.3, 0.8), "masa": 0.42}, Vector3.ONE * float(cinematica.get("radio_objetivo")))
+	var rotura_prueba: Array = cinematica.get("fragmentos_rotura")
+	comprobar(not cuerpo_prueba.visible and rotura_prueba.size() >= 10 and rotura_prueba.size() <= 16,
+		"el impacto produce una fractura visible acotada y oculta la superficie intacta durante la eyección")
+	cinematica.call("_limpiar_rotura_visual")
+	var rotura_limpia: Array = cinematica.get("fragmentos_rotura")
+	comprobar(cuerpo_prueba.visible and rotura_limpia.is_empty(),
+		"la limpieza y el salto de fase recuperan el remanente sin fragmentos huérfanos")
+	var disco_prueba: MeshInstance3D = cinematica.get("disco_escombros")
+	comprobar(not disco_prueba.visible,
+		"un impacto ordinario no genera un anillo toroidal artificialmente perfecto")
 	var fuente_impacto := colision.get_node_or_null("Fuente") as Node3D
 	comprobar(is_instance_valid(fuente_impacto) and fuente_impacto.get_child_count() == 2,
 		"la fase de impactos utiliza dos frentes discretos")

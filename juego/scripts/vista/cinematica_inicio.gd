@@ -45,6 +45,7 @@ var choques_hechos := 0
 var lunas_nodos: Array = []
 var particulas: Array = []
 var fragmentos_acrecion: Array[Dictionary] = []
+var fragmentos_rotura: Array[Node3D] = []
 # ondas
 var conchas: Array = []
 var planetas_sistema: Array = []
@@ -547,6 +548,7 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 		cuerpo_impactador_sistema.position = p["inicio"]
 		cuerpo_impactador_sistema.visible = true
 		if choques_hechos > 0:
+			_limpiar_rotura_visual()
 			for dato in fragmentos_acrecion:
 				if is_instance_valid(dato.get("nodo")): dato["nodo"].queue_free()
 			fragmentos_acrecion.clear()
@@ -570,8 +572,10 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 	else:
 		if is_instance_valid(cuerpo_impactador_sistema):
 			cuerpo_impactador_sistema.visible = false
-	if is_instance_valid(disco_escombros) and not mostrar_impactor:
-		disco_escombros.visible = choques_hechos > 0
+	if is_instance_valid(disco_escombros):
+		# La banda toroidal perfecta se reserva para una futura disrupción de disco;
+		# un impacto ordinario deja fragmentos discretos, no un aro geométrico uniforme.
+		disco_escombros.visible = false
 
 const FONDO_ORIGEN := {
 	"fumarola_hidrotermal": Color(0.01, 0.03, 0.07), "poza_de_marea": Color(0.05, 0.09, 0.08), "poza_termal": Color(0.07, 0.06, 0.04),
@@ -668,6 +672,7 @@ func _asegurar_cuerpo_central() -> bool:
 	return true
 
 func _enfriar_mundo() -> void:
+	_limpiar_rotura_visual()
 	if not _asegurar_cuerpo_central():
 		push_error("No se pudo recuperar el cuerpo central para la fase de enfriamiento.")
 		return
@@ -682,9 +687,9 @@ func _enfriar_mundo() -> void:
 			pa.emitting = false
 			pa.visible = false
 	if is_instance_valid(disco_escombros):
-		disco_escombros.visible = choques_hechos > 0
+		disco_escombros.visible = false
 		disco_escombros.scale = Vector3(1.55, 0.035, 1.55)
-		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.2
+		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.0
 	var factor_orbita := (2.6 * 1.25) / radio_objetivo
 	for dato in fragmentos_acrecion:
 		if str(dato.get("tipo", "")) in ["ligado", "orbital"]:
@@ -857,10 +862,9 @@ func _impacto(p: Dictionary) -> void:
 	choques_hechos += 1
 	luz_choque.light_energy = 4.5
 	var escala_final := Vector3.ONE * (radio_objetivo * (1.06 + 0.04 * float(p.get("masa", 0.4))))
-	# Compresión breve del remanente antes de recuperar una silueta mayor.
-	cuerpo_central.scale = escala_final * Vector3(1.12, 0.72, 0.90)
-	var deformacion := create_tween()
-	deformacion.tween_property(cuerpo_central, "scale", escala_final, 0.85).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# La superficie se fragmenta durante el contacto. Los fragmentos son una
+	# aproximación visual determinista y limitada, no una simulación hidrodinámica.
+	_crear_rotura_visual(p, escala_final)
 	var impactor: Node3D = p["nodo"]
 	if is_instance_valid(impactor):
 		var salida_impactor := create_tween()
@@ -874,11 +878,8 @@ func _impacto(p: Dictionary) -> void:
 	tw.tween_method(func(v): (sh.material_override as ShaderMaterial).set_shader_parameter("alfa", v), 0.09, 0.0, 0.5)
 	tw.chain().tween_callback(sh.queue_free)
 	if is_instance_valid(disco_escombros):
-		disco_escombros.visible = true
-		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.18
-		var fade_disco := create_tween()
-		fade_disco.tween_property(disco_escombros.material_override, "albedo_color:a", 0.0, 3.5)
-		fade_disco.tween_callback(Callable(disco_escombros, "hide"))
+		disco_escombros.visible = false
+		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.0
 	# Escombros finitos y acotados para Compatibility/móvil.
 	var pa := CPUParticles3D.new(); pa.one_shot = true; pa.amount = 64; pa.lifetime = 4.0; pa.explosiveness = 1.0
 	pa.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE; pa.emission_sphere_radius = 0.45
@@ -890,6 +891,75 @@ func _impacto(p: Dictionary) -> void:
 	pm.material = mat; pa.mesh = pm; pa.position = p["fin"]
 	r.add_child(pa); pa.emitting = true; particulas.append(pa)
 	_crear_acrecion(p)
+
+## Dispersa fragmentos rocosos de baja resolución y luego deja visible el remanente.
+## La cantidad depende de la relación de masas; no intenta resolver la física interna del impacto.
+func _crear_rotura_visual(impacto: Dictionary, escala_final: Vector3) -> void:
+	if not is_instance_valid(cuerpo_central) or not raices.has(3):
+		return
+	_limpiar_rotura_visual()
+	var raiz: Node3D = raices[3]
+	var direccion_impacto: Vector3 = impacto.get("fin", Vector3.FORWARD)
+	direccion_impacto = direccion_impacto.normalized()
+	if direccion_impacto.length_squared() < 0.001:
+		direccion_impacto = Vector3.FORWARD
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(Partida.semilla) + choques_hechos * 313 + 71
+	var masas_formacion: Array = formacion.get("masas", [1.0])
+	var masa_objetivo_fractura := 1.0
+	if not masas_formacion.is_empty():
+		masa_objetivo_fractura = maxf(float(masas_formacion[0]), 0.001)
+	var relacion := clampf(float(impacto.get("masa", 0.4)) / masa_objetivo_fractura, 0.05, 1.5)
+	var cantidad := clampi(10 + int(round(relacion * 4.0)), 10, 16)
+	cuerpo_central.visible = false
+	for i in cantidad:
+		var direccion := Vector3(rng.randf_range(-1.0, 1.0), rng.randf_range(-1.0, 1.0), rng.randf_range(-1.0, 1.0)).normalized()
+		if direccion.length_squared() < 0.001:
+			direccion = Vector3.UP
+		# Algo más de eyección en el hemisferio que recibió el impacto.
+		if i % 2 == 0:
+			direccion = (direccion + direccion_impacto * 0.85).normalized()
+		var roca := MeshInstance3D.new()
+		roca.name = "FragmentoRotura_%02d" % i
+		var malla := SphereMesh.new()
+		malla.radius = 1.0
+		malla.height = 2.0
+		malla.radial_segments = 6
+		malla.rings = 3
+		roca.mesh = malla
+		var material := StandardMaterial3D.new()
+		material.roughness = 1.0
+		material.albedo_color = Color(0.22, 0.14, 0.12).lerp(Color(0.78, 0.36, 0.18), rng.randf_range(0.1, 0.8))
+		material.emission_enabled = true
+		material.emission = Color(1.0, 0.24, 0.07) * rng.randf_range(0.05, 0.16)
+		roca.material_override = material
+		var tamano := rng.randf_range(0.18, 0.34) * (1.0 + minf(relacion, 0.8) * 0.22)
+		roca.scale = Vector3(tamano * rng.randf_range(0.75, 1.35), tamano * rng.randf_range(0.55, 1.05), tamano * rng.randf_range(0.75, 1.3))
+		roca.position = direccion * radio_objetivo * rng.randf_range(0.55, 0.92)
+		roca.rotation = Vector3(rng.randf_range(-PI, PI), rng.randf_range(-PI, PI), rng.randf_range(-PI, PI))
+		raiz.add_child(roca)
+		fragmentos_rotura.append(roca)
+		var destino := direccion * radio_objetivo * rng.randf_range(1.18, 1.82)
+		var movimiento := create_tween().set_parallel(true)
+		movimiento.tween_property(roca, "position", destino, rng.randf_range(0.62, 0.92)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		movimiento.tween_property(roca, "rotation", roca.rotation + Vector3(rng.randf_range(-1.8, 1.8), rng.randf_range(-1.8, 1.8), rng.randf_range(-1.8, 1.8)), 0.82)
+	var cierre := create_tween()
+	cierre.tween_interval(1.25)
+	cierre.tween_callback(func():
+		if is_instance_valid(cuerpo_central):
+			cuerpo_central.visible = true
+			cuerpo_central.scale = escala_final * Vector3(0.84, 0.66, 0.84)
+			var recuperar := create_tween()
+			recuperar.tween_property(cuerpo_central, "scale", escala_final, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_limpiar_rotura_visual())
+
+func _limpiar_rotura_visual() -> void:
+	for fragmento in fragmentos_rotura:
+		if is_instance_valid(fragmento):
+			fragmento.queue_free()
+	fragmentos_rotura.clear()
+	if is_instance_valid(cuerpo_central):
+		cuerpo_central.visible = true
 
 ## Modelo visual de masa: material reacretado + restos ligados + material que escapa = masa total.
 ## No es una simulación hidrodinámica; determina una coreografía reproducible y acotada.
