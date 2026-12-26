@@ -227,9 +227,6 @@ func _crear_sistema_joven() -> void:
 	sm.radius = rad; sm.height = rad * 2.0; est.mesh = sm
 	var me := StandardMaterial3D.new(); me.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; me.albedo_color = e["color"]
 	est.material_override = me; r.add_child(est)
-	var luz_estelar := _luz_suave(e["color"], rad * 9.0, 0.9)
-	luz_estelar.name = "LuzEstrella"
-	add_child(luz_estelar)
 	# Disco de polvo y gas del que nacen los mundos.
 	var rng := RandomNumberGenerator.new(); rng.seed = Partida.semilla + 5
 	var pos := PackedVector3Array(); var col := PackedColorArray()
@@ -368,13 +365,6 @@ func _crear_colision() -> void:
 	luz_choque.omni_range = 60.0
 	luz_choque.light_energy = 0.0
 	r.add_child(luz_choque)
-	var luz_sol := OmniLight3D.new()
-	luz_sol.name = "LuzSol"
-	luz_sol.light_color = Color(1.0, 0.62, 0.38)
-	luz_sol.light_energy = 1.7
-	luz_sol.omni_range = 34.0
-	luz_sol.position = Vector3(-5.0, 6.0, 9.0)
-	add_child(luz_sol)
 	luz_relleno_mundo = OmniLight3D.new()
 	luz_relleno_mundo.name = "LuzRellenoMundo"
 	luz_relleno_mundo.light_color = Color(0.58, 0.72, 0.9)
@@ -542,8 +532,12 @@ func _mostrar_fase(i: int) -> void:
 	fase = i
 	for k in raices:
 		raices[k].visible = (k == i or (i == 4 and k == 3))
-	get_node("LuzEstrella").visible = (i == 2)
-	get_node("LuzSol").visible = (i == 3 or i == 4)
+	var luz_estrella := get_node_or_null("LuzEstrella") as Node3D
+	if is_instance_valid(luz_estrella):
+		luz_estrella.visible = (i == 2)
+	var luz_sol := get_node_or_null("LuzSol") as Node3D
+	if is_instance_valid(luz_sol):
+		luz_sol.visible = (i == 3 or i == 4)
 	if is_instance_valid(luz_relleno_mundo):
 		luz_relleno_mundo.visible = (i == 3 or i == 4)
 	env.background_color = FONDO_ORIGEN[entorno["tipo"]] if i == 5 else Color(0.008, 0.01, 0.02)
