@@ -467,7 +467,7 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 		cuerpo_central.scale = Vector3.ONE * radio_objetivo
 		cuerpo_central.visible = true
 	if mostrar_impactor:
-		if not is_instance_valid(cuerpo_impactador_sistema):
+		if not is_instance_valid(cuerpo_impactador_sistema) or cuerpo_impactador_sistema.is_queued_for_deletion():
 			var esfera := MeshInstance3D.new()
 			var malla := SphereMesh.new()
 			malla.radius = 1.0
@@ -507,6 +507,7 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 			choques_hechos = 0
 		if is_instance_valid(disco_escombros):
 			disco_escombros.visible = false
+			disco_escombros.scale = Vector3(1.0, 0.035, 1.0)
 			(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.0
 		if is_instance_valid(capa_fundida):
 			(capa_fundida.material_override as StandardMaterial3D).albedo_color.a = 0.0
@@ -608,8 +609,13 @@ func _enfriar_mundo() -> void:
 			pa.emitting = false
 			pa.visible = false
 	if is_instance_valid(disco_escombros):
-		disco_escombros.visible = true
+		disco_escombros.visible = choques_hechos > 0
+		disco_escombros.scale = Vector3(1.55, 0.035, 1.55)
 		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.2
+	var factor_orbita := (2.6 * 1.25) / radio_objetivo
+	for dato in fragmentos_acrecion:
+		if str(dato.get("tipo", "")) in ["ligado", "orbital"]:
+			dato["orbita"] = float(dato.get("orbita_base", dato.get("orbita", radio_objetivo * 1.6))) * factor_orbita
 	_crear_lunas(true)
 
 func _crear_lunas(listas: bool) -> void:
@@ -857,10 +863,11 @@ func _crear_acrecion(impacto: Dictionary) -> void:
 		fragmento.material_override = material_roca
 		fragmento.position = inicio
 		raiz.add_child(fragmento)
+		var radio_orbita := radio_objetivo * rng.randf_range(1.45, 1.85)
 		fragmentos_acrecion.append({
 			"nodo": fragmento, "tipo": tipo, "inicio": inicio, "salida": salida,
 			"destino": destino, "progreso": 0.0, "duracion": 2.8,
-			"orbita": radio_objetivo * rng.randf_range(1.45, 1.85),
+			"orbita": radio_orbita, "orbita_base": radio_orbita,
 			"angulo": rng.randf_range(0.0, TAU), "velocidad": rng.randf_range(0.25, 0.55),
 			"vector_escape": vector_salida,
 		})
