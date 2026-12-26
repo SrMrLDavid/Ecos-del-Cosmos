@@ -27,11 +27,14 @@ func _crear_interfaz() -> void:
 	boton.tooltip_text = "Abrir herramientas de pruebas"
 	boton.custom_minimum_size = Vector2(92, 38)
 	boton.anchor_left = 1.0
+	boton.anchor_top = 1.0
 	boton.anchor_right = 1.0
+	boton.anchor_bottom = 1.0
+	# Franja libre justo encima de los controles de acción inferiores de la célula.
 	boton.offset_left = -108.0
 	boton.offset_right = -12.0
-	boton.offset_top = 12.0
-	boton.offset_bottom = 52.0
+	boton.offset_top = -224.0
+	boton.offset_bottom = -184.0
 	boton.pressed.connect(_alternar_panel)
 	add_child(boton)
 
