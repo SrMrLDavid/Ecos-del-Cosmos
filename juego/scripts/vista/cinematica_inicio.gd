@@ -484,7 +484,8 @@ func _animar_ondas() -> void:
 			if k == 2:
 				a = clampf(0.45 / (radio * 0.18 + 10.0), 0.0, 0.045)
 			else:
-				a = clampf(14.0 / (radio * 0.18 + 6.0), 0.0, 0.7)
+				# En galaxia e impactos, la onda acompaña la escena sin dibujar anillos dominantes.
+				a = clampf(0.55 / (radio * 0.18 + 6.0), 0.0, 0.06)
 			a *= clampf((360.0 - radio) / 80.0, 0.0, 1.0)
 			(ch.material_override as ShaderMaterial).set_shader_parameter("alfa", a)
 
