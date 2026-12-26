@@ -2250,14 +2250,15 @@ No se instaló ni copió código/activos. Los seis candidatos quedan como fuente
 ## 14.144 — Rediseño de órbitas, impactos, reacreción y formación planetaria (26-dic-2026)
 
 - Plan vivo y evidencia: [PLAN_REDISENO_010A5_ORBITAS_IMPACTOS_Y_CIERRE_010_2026-12-26.md](planes/PLAN_REDISENO_010A5_ORBITAS_IMPACTOS_Y_CIERRE_010_2026-12-26.md).
-- PR de implementación: [PR #67 — 010A.5 órbitas, impactos y reacreción](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/67), rama `chatgpt/ORIGIN001-010A5-impactos-reacrecion-20261226-v2`, HEAD actual `50ded94179a45464b901f728d12a0cafaa52d941`.
+- PR de implementación: [PR #67 — 010A.5 órbitas, impactos y reacreción](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/67), rama `chatgpt/ORIGIN001-010A5-impactos-reacrecion-20261226-v2`, HEAD actual `9229b95930c626102b015cf9634cec00fe56e333`.
 - Cadena apilada y orden de revisión: PR #61 → PR #62 → PR #65 → PR #67. PR #67 incorpora la base vigente de PR #65; PR #66 se conserva como historial y está sustituida: **NO FUSIONAR**.
 - Se conservan identidades de objetivo e impactor entre vista orbital y plano cercano; órbitas elípticas/inclinadas diferenciadas, aproximación sin teletransporte, contacto calibrado, deformación del remanente, eyección, fragmentos y reparto determinista de masa entre reacreción, restos ligados y escape.
-- El disco de escombros se presenta como banda fina/translúcida temporal que se desvanece y oculta. El cascarón local de choque sigue bajo revisión visual para evitar que domine el plano.
-- HEAD `fbe0f7ed7a898de4e786f64c3db621589d6ff4ed`: runs PR `51902883322` (headless+visual) y `51902883337` (paquete) terminaron success. Capturas revisadas: órbitas diferenciadas y contacto/eyección visibles; el cascarón de choque todavía es circular y notorio en los planos de impacto.
-- HEAD `f4a373e...` falló por sintaxis del callback de ocultación; corregido mediante `Callable(disco_escombros, "hide")`. HEAD actual `50ded94179a45464b901f728d12a0cafaa52d941`: run push `51948872535` superó importación, pruebas dirigidas, entrada, suites funcionales/UI, diagnósticos y audio estricto; captura visual y paquete fuente continúan en curso. No atribuir al HEAD actual el éxito de un SHA anterior.
+- El disco de escombros es una banda fina/translúcida temporal que se desvanece y oculta. La revisión visual identificó que el halo naranja de choque seguía dominando el contacto; la capa fundida, luz local y cascarón de onda se redujeron y se añadieron aserciones para evitar que vuelva a crecer.
+- HEAD `50ded94179a45464b901f728d12a0cafaa52d941`: runs PR `51948877096` (headless+visual) y `51948877170` (paquete) terminaron success. Se inspeccionó captura `apertura_cap_24_5.png`: contacto legible, pero halo circular excesivo.
+- Artefactos de ese SHA: visual ID `17912476881`; paquete ID `17911689750`. ZIP interno contiene 278 archivos fuente; SHA-256 `830c1f8faf0755ee306b588bca62cb7ffcd636b08cd5c4297d4c1a2e86edab08`; integridad ZIP verificada. Es fuente para importar en Godot 4.7.2, no ejecutable.
+- HEAD actual `9229b95930c626102b015cf9634cec00fe56e333`: aserciones nuevas verifican capa fundida ≤1.2 radios, alpha ≤0.15 y luz local ≤24. Runs exactos en curso: PR headless+visual `51949320503`, PR paquete `51949320584`, push headless+visual `51949316586`, push paquete `51949316592`.
 - Límites: no es hidrodinámica ni simulación N-cuerpos en tiempo real; es una presentación determinista y ligera.
-- Estado: 010A.5 implementada en rama/PR; falta inspeccionar capturas y paquete del HEAD actual, prueba física/auditiva del PO en Windows/Radeon y Moto G54 y aceptación expresa. PR #62/#63/#65/#67 siguen sin fusionar; `main` intacta; 010B/Entrada 011 bloqueadas.
+- Estado: 010A.5 implementada en rama/PR; refinamiento del halo pendiente de CI y revisión de nuevas capturas. Prueba física/auditiva del PO en Windows/Radeon y Moto G54 y aceptación expresa siguen pendientes. PR #62/#63/#65/#67 sin fusionar; `main` intacta; 010B/Entrada 011 bloqueadas.
 
 ## 14.145 — Consola Admin y modo de pruebas local (26-dic-2026)
 
