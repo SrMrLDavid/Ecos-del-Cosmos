@@ -308,10 +308,18 @@ func _crear_sistema_joven() -> void:
 		mo.albedo_color = Color(0.42, 0.58, 0.72, 0.18 if i != indice_impactador_principal else 0.28)
 		mo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		var malla_orbita := ImmediateMesh.new()
-		malla_orbita.surface_begin(Mesh.PRIMITIVE_LINE_STRIP, mo)
+		var normal_plano := Vector3.UP.rotated(Vector3.RIGHT, inclinacion)
+		var ancho_pista := 0.08 if i != indice_impactador_principal else 0.12
+		malla_orbita.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP, mo)
 		for segmento in range(97):
 			var angulo_pista := TAU * float(segmento) / 96.0
-			malla_orbita.surface_add_vertex(_posicion_orbital(angulo_pista, dist, excentricidad, inclinacion, nodo_ascendente))
+			var punto_pista := _posicion_orbital(angulo_pista, dist, excentricidad, inclinacion, nodo_ascendente)
+			var anterior := _posicion_orbital(angulo_pista - 0.01, dist, excentricidad, inclinacion, nodo_ascendente)
+			var siguiente := _posicion_orbital(angulo_pista + 0.01, dist, excentricidad, inclinacion, nodo_ascendente)
+			var tangente_pista := (siguiente - anterior).normalized()
+			var lado_pista := normal_plano.cross(tangente_pista).normalized() * ancho_pista * 0.5
+			malla_orbita.surface_add_vertex(punto_pista - lado_pista)
+			malla_orbita.surface_add_vertex(punto_pista + lado_pista)
 		malla_orbita.surface_end()
 		var orbita := MeshInstance3D.new()
 		orbita.name = "Orbita_%02d" % i
