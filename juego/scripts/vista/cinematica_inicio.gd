@@ -652,7 +652,25 @@ func _mostrar_fase(i: int) -> void:
 		_enfriar_mundo()
 	_liberar_fases_anteriores(i)
 
+func _asegurar_cuerpo_central() -> bool:
+	if is_instance_valid(cuerpo_central) and not cuerpo_central.is_queued_for_deletion():
+		return true
+	if not raices.has(3) or not is_instance_valid(raices[3]):
+		return false
+	# Recuperación defensiva: la fase de mundo nunca debe quedarse con un encuadre vacío
+	# si una transición libera o invalida el nodo visual del objetivo.
+	var planeta_objetivo: Dictionary = mundo["datos_sistema"]["planetas"][mundo["planeta"]]
+	cuerpo_central = FormasPlaneta.construir(planeta_objetivo, Partida.semilla + 99)
+	cuerpo_central.name = "MundoRemanenteRecuperado"
+	cuerpo_central.position = Vector3.ZERO
+	cuerpo_central.scale = Vector3.ONE * radio_objetivo
+	raices[3].add_child(cuerpo_central)
+	return true
+
 func _enfriar_mundo() -> void:
+	if not _asegurar_cuerpo_central():
+		push_error("No se pudo recuperar el cuerpo central para la fase de enfriamiento.")
+		return
 	cuerpo_central.scale = Vector3.ONE * 2.6 * 1.25
 	capa_fundida.scale = Vector3.ONE * 2.6 * 1.25 * 1.02
 	(capa_fundida.material_override as StandardMaterial3D).albedo_color.a = 0.0
@@ -999,7 +1017,10 @@ func _mover_camara() -> void:
 			camara.look_at(Vector3.ZERO)
 		2:
 			u = _suavizar_toma((t - 13.0) / 7.5)
-			camara.position = Vector3(0, 70, 105).lerp(Vector3(0, 28, 62), u).rotated(Vector3.UP, u * 0.6)
+			# Acercamiento para que los cuerpos y sus órbitas sean legibles en 1280x720
+			# sin convertir el sistema en un primer plano de la estrella.
+			camara.position = Vector3(0, 44, 82).lerp(Vector3(0, 20, 48), u).rotated(Vector3.UP, u * 0.45)
+			camara.fov = 54.0
 			camara.look_at(Vector3.ZERO)
 		3:
 			u = _suavizar_toma((t - 20.5) / 9.5)
@@ -1019,7 +1040,8 @@ func _mover_camara() -> void:
 			u = _suavizar_toma((t - 30.0) / 9.0)
 			camara.position = Vector3(-6, 3, 17).lerp(Vector3(-3.5, 1.5, 11), u)
 			camara.fov = lerpf(52.0, 60.0, u)
-			cuerpo_central.rotation.y = t * 0.12
+			if is_instance_valid(cuerpo_central) and not cuerpo_central.is_queued_for_deletion():
+				cuerpo_central.rotation.y = t * 0.12
 			camara.look_at(Vector3.ZERO)
 
 # ------------------------------------------------------------------ omitir y entregar el control
