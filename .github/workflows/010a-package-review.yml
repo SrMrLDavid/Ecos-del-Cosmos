@@ -1,5 +1,5 @@
 name: ORIGIN 001 010A source review package
-# 010A.5: package the same exact revision used by headless/visual validation.
+# 010A.5: package the same exact revision used by headless/visual validation after merging PR #65.
 # Consola Admin: la rama de herramientas comparte revisión de regresión y paquete fuente con ORIGIN 001.
 
 on:
