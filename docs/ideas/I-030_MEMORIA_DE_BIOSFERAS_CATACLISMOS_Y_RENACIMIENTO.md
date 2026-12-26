@@ -45,3 +45,15 @@ El recipiente/manzana puede servir como misterio sobre patrones, memoria física
 - aprobación expresa del PO antes de fijar canon.
 
 **No implementado. No modifica la regla de planeta virgen.**
+
+## Ampliación del PO — reinicio a escala planetaria, estelar y galáctica (26-dic-2026)
+
+La propuesta se amplía: la partida puede comenzar después de un evento que haya destruido o transformado cualquier escala de historia, no solo después de la extinción de una biosfera planetaria. Puede tratarse de un planeta, sistema estelar o región galáctica, y también de una intervención tecnológica o anomalía ficticia. La vida anterior es opcional; si existió, la nueva vida no necesita descender de ella. El “reinicio” significa pérdida de organización y memoria biológica/cultural, no desaparición literal de masa y energía.
+
+Una colisión entre dos planetas debe contemplar varios destinos para la materia: remanente fusionado o parcialmente acrecido, material que queda ligado y puede reacretarse, disco de escombros, lunas/anillos, fragmentos en órbita estelar, meteoritos/asteroides y material que escapa. No todos los fragmentos deben regresar al cuerpo final. El resultado depende de masas, composición, velocidad, ángulo, energía y rotación; puede haber fusión, impacto rasante, erosión, eyección o disrupción. La animación debe mostrar el proceso completo y el planeta nuevo debe surgir del material que realmente quedó ligado.
+
+La historia cósmica se generará por semilla y podrá resumirse sin simular miles de millones de años en tiempo real. Se conservarán huellas descubribles cuando corresponda. Eventos galácticos deben respetar escalas: restos de un planeta no generan galaxias. Catástrofes tecnológicas y anómalas se etiquetan como ficción, no como fenómenos naturales.
+
+El estudio asociado separa recurrencia de Poincaré, flecha del tiempo, mono infinito, cerebros de Boltzmann y escenarios de de Sitter. La recurrencia matemática no garantiza reconstrucción exacta de objetos; la recurrencia cosmológica depende de supuestos debatidos. El misterio del recipiente permanece abierto y ficticio.
+
+**Estado:** ampliación documentada, no aprobada como canon ni implementada. La regla de mundo inicial permanece pendiente de decisión del PO.
