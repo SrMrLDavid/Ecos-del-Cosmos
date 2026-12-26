@@ -46,3 +46,18 @@ La oportunidad principal es extraer patrones de arquitectura (definición → pl
 La plataforma objetivo se amplía explícitamente a PC, móviles, consolas y otros dispositivos compatibles. Cada sistema nuevo debe diseñarse con entrada abstracta (ratón/teclado, mando y táctil), UI adaptable/safe areas, perfiles de calidad y memoria, y dependencias que puedan exportarse a cada plataforma. No se promete compatibilidad universal sin builds y pruebas por plataforma.
 
 Informe de integración y límites: [Auditoría de editor, órbitas, cataclismos, linajes y referencias Spore](auditorias/AUDITORIA_INTEGRACION_EDITOR_ORBITAS_CATACLISMOS_LINAJES_Y_REFERENCIAS_SPORE_2026-12-26.md). Ver Colmena §14.139.
+
+
+## Extracción de patrones de repositorios públicos — 26-dic-2026
+
+Se leyeron README, licencias y muestras de código de Artificial Evolution, Genesis, Beehave, BaconEggsRL/procedural-animation, Hoimar/Planet-Generator y TsokasGit/primitive-voxels-godot. El informe de detalle está en [EXTRACCION_REPOS_PUBLICOS_ECOLOGIA_IA_ANIMACION_TERRENO_2026-12-26.md](auditorias/EXTRACCION_REPOS_PUBLICOS_ECOLOGIA_IA_ANIMACION_TERRENO_2026-12-26.md), conectado con Colmena §14.141.
+
+Hallazgos concretos:
+- **Artificial Evolution (MIT):** los scripts separan estado individual (ID, energía, edad, muerte, progenitor, generación, mutaciones), rasgos corporales, genoma, reproducción, costes energéticos y diversidad de linajes. El motor científico es Python/NumPy y Godot es la vista 3D; no importar el motor completo al proyecto multiplataforma.
+- **Genesis (MIT):** muestra GDScript 2D con energía, radio sensorial, objetivos de comida/presa, movimiento, gasto energético, reproducción y variación/tradeoffs. README limita su orientación a Windows 10/11 y 4 GB+ RAM; tomar patrones, no base 3D.
+- **Beehave (MIT, Godot 4.x):** árboles de comportamiento, blackboard, SUCCESS/FAILURE/RUNNING, selector por prioridades, tick rate y métricas. Candidato a prototipo de IA, no requisito universal; FSM/utilidad puede ser más ligera.
+- **BaconEggsRL/procedural-animation (MIT):** cadena GDScript y FABRIK con restricciones y anclajes, útil para tentáculos/cuerpos alargados. Los renderizadores curvos dependen de GDExtension C++; los binarios inspeccionados son Windows x86-64 y Web, sin Android confirmado. Portar la matemática de cadena, no la extensión.
+- **Hoimar/Planet-Generator (MIT confirmado por LICENSE y README):** quadtree de seis caras, LOD, cola de trabajos y origen flotante. El README declara pruebas en Godot 3.x; no se adopta sin port a 4.7.2 y pruebas.
+- **TsokasGit/primitive-voxels-godot (CC0):** Marching Cubes, densidad/materiales, chunks, streaming, cuevas y edición. Candidato para terreno destructible/cuevas, no para colisión/reacreción planetaria; probar memoria y colisiones en móvil.
+
+No se ha instalado ni copiado código. Cada candidato requiere prueba aislada, revisión de dependencias/assets y build para cada plataforma. El objetivo es extraer algoritmos y estructuras, no importar proyectos completos.
