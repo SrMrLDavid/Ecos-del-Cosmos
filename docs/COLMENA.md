@@ -3,6 +3,8 @@
 > **Estado:** versión inicial de coordinación y auditoría; no es todavía un inventario exhaustivo ni una declaración de que todo el contenido esté validado.
 > **Fecha de corte:** 2026-12-23.
 > **Propósito:** ser la semilla/centro de navegación de la enredadera documental del proyecto. Conecta documentos especializados, código, versiones, decisiones, investigaciones, ramas, PR, pruebas y tareas; no duplica sus contenidos.
+>
+> **Protocolo operativo para todos los agentes:** [PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md](PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md). Define planificación viva, desarrollo y documentación simultáneos, autoridad del PO, reglas de ramas/PR, verificación, relevo y sincronización Trello.
 
 ## 1. Principio de organización
 
@@ -2230,3 +2232,15 @@ No se instaló ni copió código/activos. Los seis candidatos quedan como fuente
 - Se reafirma el requisito multiplataforma desde el diseño: PC, móviles y consolas compatibles, perfiles de calidad, entradas táctiles/mando/teclado y pruebas físicas por plataforma.
 - Estado: investigación e ideas registradas; no implementado. No se modifica la regla vigente de mundo inicial ni el canon hasta decisión expresa del PO. No se modifica `main`, no se fusionan PR y no se inicia 010B.
 - Fuentes: Encyclopedia of Mathematics (Poincaré); Cambridge, *Foundations of Statistical Mechanics*; Arovas/UCSD (irreversibilidad y recurrencia); Boddy, Carroll & Pollack (de Sitter y fluctuaciones); Goheer, Kleban & Susskind (de Sitter); Annual Review (impactos gigantes); AGU (presupuestos energéticos); ApJ/IOP (discos de escombros). Enlaces completos en el estudio asociado.
+
+
+## 14.143 — Protocolo operativo compartido: planificación viva y trazabilidad en paralelo (25-dic-2026)
+
+- Documento canónico: [PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md](PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md).
+- Aplica a ChatGPT, Claude y cualquier colaborador del proyecto; el PO conserva la autoridad final.
+- Establece planificación obligatoria por bloque, responsable, alcance, archivos, dependencias, riesgos y criterios de aceptación; el plan se adapta ante nuevas ideas, investigaciones, errores, pruebas y decisiones sin renumerar entradas ni borrar historia.
+- La documentación se produce durante el desarrollo: registrar hitos, cambios, decisiones, fuentes, errores, pruebas y pendientes; al cerrar cada bloque actualizar documento especializado, Colmena, Trello y relevo.
+- Distingue idea, investigación, propuesta, decisión, planificación, implementación en rama, integración, prueba automática, revisión visual/auditiva, prueba física y aceptación del PO.
+- Consolida reglas de autoridad y resolución de contradicciones, ramas/PR, preservación de `main` y respaldos, separación CISPPH/Spore/Ecos, propiedad intelectual, multiplataforma, criterios de cierre y relevo entre agentes.
+- Revisión histórica: existían `GUIA_CHATGPT.md` y `COORDINACION.md` en una rama documental antigua; contenían reglas útiles pero también límites de rol y permisos fechados que ya no describen necesariamente el turno actual. Este protocolo conserva las salvaguardas y establece que prevalece la instrucción explícita más reciente del PO.
+- Estado: creado en la rama de PR #63; pendiente de revisión del PO. No modifica código del juego ni `main`. La tarjeta Trello GOV-001 refleja su revisión y adopción operativa.
