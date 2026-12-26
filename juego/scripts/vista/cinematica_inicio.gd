@@ -318,8 +318,8 @@ func _crear_sistema_joven() -> void:
 			var siguiente := _posicion_orbital(angulo_pista + 0.01, dist, excentricidad, inclinacion, nodo_ascendente)
 			var tangente_pista := (siguiente - anterior).normalized()
 			var lado_pista := normal_plano.cross(tangente_pista).normalized() * ancho_pista * 0.5
-			malla_orbita.surface_add_vertex(punto_pista - lado_pista)
 			malla_orbita.surface_add_vertex(punto_pista + lado_pista)
+			malla_orbita.surface_add_vertex(punto_pista - lado_pista)
 		malla_orbita.surface_end()
 		var orbita := MeshInstance3D.new()
 		orbita.name = "Orbita_%02d" % i
