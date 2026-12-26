@@ -410,7 +410,7 @@ func _crear_colision() -> void:
 		fuente_impacto.add_child(onda_impacto)
 	if not is_instance_valid(cuerpo_impactador_sistema):
 		var esfera := MeshInstance3D.new()
-		var malla := SphereMesh.new(); malla.radius = 0.7; malla.height = 1.4
+		var malla := SphereMesh.new(); malla.radius = 1.0; malla.height = 2.0
 		esfera.mesh = malla
 		var material := StandardMaterial3D.new(); material.albedo_color = Color(0.65, 0.32, 0.18); material.roughness = 1.0
 		esfera.material_override = material
