@@ -24,6 +24,9 @@ func _init(parametros: Dictionary, semilla: int) -> void:
 		lista.append({
 			"pos": Vector3(rng.randf(), rng.randf(), rng.randf()) * MundoMicro.PARCHE,
 			"vel": Vector3.ZERO,
+			# Fenotipos visuales individuales: variación heredable por semilla, sin coste de nodos extra.
+			"escala": Vector3(rng.randf_range(0.72, 1.28), rng.randf_range(0.72, 1.28), rng.randf_range(0.72, 1.28)),
+			"pigmento": Color.from_hsv(rng.randf_range(0.36, 0.53), rng.randf_range(0.22, 0.62), rng.randf_range(0.72, 1.0)),
 			"ancho": rng.randf_range(float(p["ancho_min"]), float(p["ancho_max"])),   # sensibilidad individual
 			"estado": DERIVA, "t": 0.0, "rumbo_t": 0.0,
 			"dir": _direccion(), "ultimo_pulso": 0})
@@ -96,3 +99,11 @@ func excitacion(i: int) -> float:
 	if m["estado"] == SOBRESALTO: return 1.0
 	if m["estado"] == ALEJAMIENTO: return maxf(0.0, 1.0 - m["t"] / float(p["t_alejamiento"])) * 0.6
 	return 0.0
+
+## Escala individual determinista; la contracción por sobresalto se aplica encima en el renderizador.
+func escala_visual(i: int) -> Vector3:
+	return lista[i]["escala"] as Vector3
+
+## Pigmento individual determinista, modulado por excitación en el renderizador.
+func pigmento_visual(i: int) -> Color:
+	return lista[i]["pigmento"] as Color

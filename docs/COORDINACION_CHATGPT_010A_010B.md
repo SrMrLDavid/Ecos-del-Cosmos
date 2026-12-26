@@ -201,3 +201,48 @@ Por tanto, **el head vigente de #46 ya estaba basado directamente en el head act
 Las ramas históricas #47/#48, la rama experimental #52, el camino antiguo #49–#51 y el audio original #53/#54 se conservan como historial y antecedentes; no deben confundirse con la cadena canónica reconciliada anterior ni integrarse otra vez sin una auditoría específica.
 
 No hay merge pendiente autorizado. Todos los PR de la cadena actual siguen como borradores abiertos; PR #47 figura históricamente cerrado/merged, y no se intenta revertir ni reescribir ese registro.
+
+
+## Reanudación de 010A.6.2 — 2026-12-20
+
+- PR #62: `chatgpt/ORIGIN001-010A6.2-revision-visual-cinematica-20261220`, hija de #61, sin fusionar.
+- Añade captura renderizada de la apertura completa, arnés de primera división, validación de contenido de imágenes y logging de fase/transición/cámara.
+- Incidencias de arnés corregidas durante la revisión: el autoload Cargador se resuelve por ruta desde SceneTree, se limpia el velo que el arranque normal retira, el viewport se calienta antes de capturar, los tiempos cinematográficos no se miden por cantidad fija de frames y la luminancia se calcula con `Image.get_pixel()`.
+- La prueba de apertura identificó que las marcas 23/26/28 s pertenecen a fase 3 con transición apagada; las capturas eran oscuras pero tenían planeta y escombros. El umbral se cambió a detalle central más luminancia media.
+- Cambios visuales actuales: campo estelar determinista de 900 puntos y dos brumas suaves en la fase de colisión, reutilizados al enfriar el mundo.
+- La prueba `prueba_cinematica_fases.gd` cubre el fondo procedural y su persistencia.
+- CI headless #50574412845 y #50574788522 concluyeron en éxito global, incluida validación estricta de audio (Fallos: 0 y código de salida 0).
+- CI #50575112627 y revisión renderizada #50575112633 están comprobando la última revisión sobre el SHA que incorpora el campo estelar.
+- Sigue pendiente la aceptación de 010A, el paquete fuente verificable y la guía. No iniciar 010B ni reanudar Claude.
+
+
+## Estado de 010A.6.2 y relevo a 010B — 2026-12-20
+
+- PR #62 / rama `chatgpt/ORIGIN001-010A6.2-revision-visual-cinematica-20261220` sigue abierto y en borrador, hija exacta de PR #61.
+- SHA validado de código: `a59359ddd41358f6d0f68fb40b074c1164ed2f9e`.
+- CI headless #50575463888 y revisión renderizada #50575463857 terminaron ambas en success.
+- El test de fases comprueba el fondo estelar procedural, brillo mínimo, dos brumas y persistencia; la revisión visual confirmó las 13 marcas de apertura y las cuatro capturas de microcinemática.
+- Guía de pruebas del PO añadida: `docs/GUIA_PRUEBA_PO_010A.md`.
+- Siguiente trabajo: empaquetar proyecto fuente completo, verificar ZIP/hash y confirmar que el manifiesto referencia el SHA exacto; después terminar Puerta A y ofrecer el paquete al PO.
+- No hay ejecutable Windows/Android configurado; no hay pruebas físicas ni escucha real de audio; deben figurar como límites.
+- Claude sigue pausado. No integrar #62, no modificar `main` y no iniciar 010B antes de la aceptación explícita del PO.
+
+
+## Incidencia de documentación en main — 2026-12-20
+
+La creación inicial de `docs/GUIA_PRUEBA_PO_010A.md` omitió el parámetro de rama y GitHub usó `main` por defecto. Se detectó por la ausencia de la guía en el workflow de empaquetado. El archivo se copió a la rama PR #62 y se retiró de `main` en `adb730f0e43a707a2f03fbbbdd351fd02f2f6241`. La eliminación afectó solo ese documento; los commits de añadir/eliminar permanecen en el historial, sin reescritura. El contenido de la guía en PR #62 se corrigió después para eliminar 12 escapes Markdown indebidos en `8004e68162ce0e9c00e990e04e0afeae646d81ee`. El árbol actual de `main` no contiene el documento ni recibió código del juego en esta incidencia.
+
+
+## Replanificación por observaciones del PO — 2026-12-20
+
+Informe detallado: `docs/reportes/2026-12-20_observaciones_PO_evolucion_colision_orbitas_y_planificacion.md`.
+
+El PO confirma que el modo Evolución sigue prácticamente como lo dejó Claude, que las hijas de «Dividir» se mantienen pegadas al jugador sin autonomía/contribución, y que aún no hay editor de criaturas integrado como herramienta jugable. También observa que los impactos de la apertura no muestran la acreción/transformación planetaria y que los planetas del sistema joven no comunican órbitas independientes.
+
+Decisiones:
+- No se inventa una Entrada oficial 010C: 010 = Mundo celular; 011 = Célula y etapa. 010A/010B son subentregas internas.
+- 010A sigue siendo la prioridad y no está aceptada. Su cierre debe incluir corrección y revisión visual del sistema orbital y la transformación por impactos de la cinemática, además de continuidad, identidad sonora, paquete y guía.
+- 010B sigue bloqueada hasta la aceptación explícita de 010A. Su alcance biológico/editor se amplía en criterios verificables: linaje con hijas autónomas y útiles, herencia/variación, consecuencias funcionales de rasgos, editor integrado con previsualización y evolución que conecte genotipo, fenotipo, comportamiento y supervivencia.
+- La simulación planetaria persistente y los contratos de sistema orbital/lore deben quedar documentados antes del relevo a Entrada 011, evitando que Claude tenga que rehacerlos.
+- Claude sigue pausado; no se modifica main ni se fusiona ningún PR.
+- CI #50642955775 (headless), #50642955679 (renderizado) y #50642976664 (paquete fuente) terminaron en success en la rama #62. Esto valida el código/paquete de esa revisión, no resuelve las nuevas observaciones ni sustituye las pruebas del PO.

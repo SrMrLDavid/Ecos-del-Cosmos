@@ -1,0 +1,235 @@
+name: ORIGIN 001 010A source review package
+
+on:
+  push:
+    branches:
+      - "chatgpt/ORIGIN001-010A6.2-revision-visual-cinematica-20261220"
+    paths:
+      - ".github/workflows/010a-package-review.yml"
+      - "juego/**"
+      - "docs/**"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 010a-source-package-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-package:
+    name: Verify exact revision and package complete Godot source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout exact branch revision
+        uses: actions/checkout@v4
+
+      - name: Install archive utilities
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zip unzip rsync
+
+      - name: Download and verify Godot 4.7.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="Godot_v4.7.2-stable_linux.x86_64.zip"
+          URL="https://github.com/godotengine/godot/releases/download/4.7.2-stable/$ARCHIVE"
+          curl --fail --location --retry 3 --retry-delay 2 "$URL" --output "$ARCHIVE"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $ARCHIVE" | sha256sum --check
+          unzip -q "$ARCHIVE" -d .godot-ci
+          chmod +x ".godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+
+      - name: Import the exact project source
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          "$GODOT" --version
+          "$GODOT" --headless --audio-driver Dummy --editor --path juego --import --quit
+
+      - name: Run opening and microcinematic contract tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          for SCRIPT in prueba_cinematica_fases.gd prueba_traspaso_cinematica.gd prueba_microcinematica.gd; do
+            echo "::group::$SCRIPT"
+            timeout 120s "$GODOT" --headless --audio-driver Dummy --path juego --script "res://pruebas/$SCRIPT"
+            echo "::endgroup::"
+          done
+
+      - name: Run input detection and dynamic prompt tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          timeout 30s "$GODOT" --headless --audio-driver Dummy --path juego --script res://pruebas/prueba_detector_entrada.gd
+
+      - name: Run complete functional and UI test collection
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          TESTS=$(find juego/pruebas -maxdepth 1 -type f -name 'prueba_*.gd' ! -name 'prueba_audio.gd' ! -name 'prueba_cinematica_fases.gd' ! -name 'prueba_traspaso_cinematica.gd' ! -name 'prueba_microcinematica.gd' ! -name 'prueba_detector_entrada.gd' | sort)
+          if [ -z "$TESTS" ]; then
+            echo "No se encontraron pruebas funcionales"
+            exit 1
+          fi
+          printf '%s\n' "$TESTS" | while IFS= read -r TEST; do
+            SCRIPT="res://pruebas/$(basename "$TEST")"
+            echo "::group::$SCRIPT"
+            FIRST_LINE=$(awk 'NF && $0 !~ /^[[:space:]]*#/ {print; exit}' "$TEST")
+            if [ "$FIRST_LINE" = "extends Node" ]; then
+              SCENE="res://pruebas/escenas_$(basename "$TEST" .gd).tscn"
+              if [ ! -f "juego/pruebas/$(basename "$SCENE")" ]; then
+                echo "Falta la escena de ejecución para la prueba Node: $SCENE"
+                exit 1
+              fi
+              timeout 180s "$GODOT" --headless --audio-driver Dummy --path juego "$SCENE"
+            else
+              timeout 180s "$GODOT" --headless --audio-driver Dummy --path juego --script "$SCRIPT"
+            fi
+            echo "::endgroup::"
+          done
+
+      - name: Strict resource and shutdown diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          for TEST in prueba_navegacion.gd prueba_pantalla.gd prueba_pausa.gd; do
+            LOG="$RUNNER_TEMP/$(basename "$TEST" .gd)-verbose.log"
+            SCENE="res://pruebas/escenas_$(basename "$TEST" .gd).tscn"
+            if timeout 180s "$GODOT" --headless --audio-driver Dummy --verbose --path juego "$SCENE" >"$LOG" 2>&1; then STATUS=0; else STATUS=$?; fi
+            grep -E -A 5 -B 1 'ObjectDB instances were leaked|resources still in use|Leaked instance:|Leaked resource:|RID allocations' "$LOG" || true
+            if [ "$STATUS" -ne 0 ] || grep -Eq 'Fallos: [1-9][0-9]*' "$LOG" || ! grep -q 'Fallos: 0' "$LOG"; then
+              cat "$LOG"
+              exit 1
+            fi
+          done
+          LOG="$RUNNER_TEMP/menu-1280-verbose.log"
+          if timeout 180s "$GODOT" --headless --audio-driver Dummy --verbose --path juego --script res://pruebas/prueba_menu_1280.gd >"$LOG" 2>&1; then STATUS=0; else STATUS=$?; fi
+          grep -E -A 5 -B 1 'ObjectDB instances were leaked|resources still in use|Leaked instance:|Leaked resource:|RID allocations' "$LOG" || true
+          if [ "$STATUS" -ne 0 ] || grep -Eq 'Fallos: [1-9][0-9]*' "$LOG" || ! grep -q 'Fallos: 0' "$LOG"; then
+            cat "$LOG"
+            exit 1
+          fi
+
+      - name: Strict audio shutdown validation
+        shell: bash
+        run: |
+          set -u
+          ulimit -c 0 || true
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          LOG="$RUNNER_TEMP/audio-test.log"
+          if timeout 120s "$GODOT" --headless --audio-driver Dummy --path juego res://pruebas/escenas_prueba_audio.tscn >"$LOG" 2>&1; then STATUS=0; else STATUS=$?; fi
+          cat "$LOG"
+          if [ "$STATUS" -eq 124 ] || grep -Eq 'Fallos: [1-9][0-9]*' "$LOG" || ! grep -q 'Fallos: 0' "$LOG" || [ "$STATUS" -ne 0 ]; then
+            echo "::error::La validación estricta de audio no terminó con cero fallos y salida normal."
+            exit 1
+          fi
+          echo "Aserciones de audio completadas y proceso cerrado normalmente."
+
+      - name: Assemble source-only package and manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          REVISION="$(git rev-parse HEAD)"
+          PACKAGE_DATE_UTC="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+          EXPECTED="$GITHUB_SHA"
+          if [ "$REVISION" != "$EXPECTED" ]; then
+            echo "::error::El checkout no coincide con el SHA del evento."
+            exit 1
+          fi
+
+          PKG_NAME="Ecos-del-Cosmos-ORIGIN001-010A"
+          PKG_ROOT="$RUNNER_TEMP/package"
+          PKG_DIR="$PKG_ROOT/$PKG_NAME"
+          OUT="$GITHUB_WORKSPACE/artifacts"
+          mkdir -p "$PKG_DIR" "$OUT"
+
+          rsync -a \
+            --exclude='.godot/' \
+            --exclude='capturas/' \
+            --exclude='*.tmp' \
+            --exclude='*.log' \
+            --exclude='.DS_Store' \
+            juego/ "$PKG_DIR/juego/"
+          rsync -a docs/ "$PKG_DIR/docs/"
+          cp README.md "$PKG_DIR/README.md"
+          cp docs/GUIA_PRUEBA_PO_010A.md "$PKG_DIR/GUIA_PRUEBA_PO_010A.md"
+
+          cat > "$PKG_DIR/MANIFIESTO_VERSION.txt" <<EOF
+          Ecos del Cosmos — ORIGIN 001 / candidata 010A
+          ==============================================================
+          Tipo de entrega: proyecto fuente Godot (sin ejecutable exportado)
+          Repositorio: SrMrLDavid/Ecos-del-Cosmos
+          Pull request: #62 (borrador, sin fusionar)
+          Rama: $GITHUB_REF_NAME
+          Commit SHA exacto: $REVISION
+          Fecha de preparación UTC: $PACKAGE_DATE_UTC
+          Commit base 010A.6.1 / PR #61: 59a3800b480e20aabc944e340af8fc42be10bf60
+          Godot: 4.7.2 estable
+          Renderizador: Compatibility
+          Proyecto: juego/project.godot
+          Guía de prueba: GUIA_PRUEBA_PO_010A.md
+          Documentación: docs/
+
+          Alcance:
+          - Menú, opciones, navegación y tres ranuras de partida.
+          - Carga, dioramas, apertura procedural y continuidad de cámara.
+          - Protocélula 3D, controles, primera división y microcinemática.
+          - Pruebas funcionales/UI, entrada, audio estricto y revisión renderizada.
+
+          No incluido:
+          - No se incluye una build ejecutable Windows ni APK Android.
+          - No existe export_presets.cfg versionado en esta revisión y no se certificó una exportación.
+          - No se incluyen cachés de importación .godot, .git, capturas temporales ni logs de CI.
+          - El SHA-256 del ZIP se entrega en el archivo externo SHA256SUM.txt del mismo artefacto.
+
+          Límites de validación:
+          - CI Ubuntu/Xvfb/Mesa a 1280x720; no certifica Windows, Radeon HD 4300/4500 ni Moto G54.
+          - Audio validado por arnés headless/Dummy; calidad auditiva real pendiente.
+          - La etapa Protocélula es la única etapa jugable. Etapas posteriores permanecen planeadas.
+          - La apertura y su guion no se declaran canon definitivo.
+          - 010A no queda aceptada hasta que el Product Owner pruebe esta revisión y lo confirme expresamente.
+          EOF
+
+          test -f "$PKG_DIR/juego/project.godot"
+          test -f "$PKG_DIR/docs/GUIA_PRUEBA_PO_010A.md"
+          test -f "$PKG_DIR/MANIFIESTO_VERSION.txt"
+          if [ -d "$PKG_DIR/.git" ] || find "$PKG_DIR/juego" -type d \( -name '.godot' -o -name 'capturas' \) -print -quit | grep -q .; then
+            echo "::error::Se encontró una caché o captura temporal dentro del proyecto de juego."
+            exit 1
+          fi
+
+          ZIP_NAME="$PKG_NAME-$(printf '%s' "$REVISION" | cut -c1-12).zip"
+          ZIP_PATH="$OUT/$ZIP_NAME"
+          (cd "$PKG_ROOT" && zip -qr "$ZIP_PATH" "$PKG_NAME")
+          unzip -tq "$ZIP_PATH"
+          if unzip -Z1 "$ZIP_PATH" | grep -E '(^|/)(\.git|\.godot)(/|$)|^Ecos-del-Cosmos-ORIGIN001-010A/juego/capturas(/|$)' ; then
+            echo "::error::El ZIP contiene caché o capturas temporales del juego."
+            exit 1
+          fi
+          HASH="$(sha256sum "$ZIP_PATH" | awk '{print $1}')"
+          printf '%s  %s\n' "$HASH" "$ZIP_NAME" > "$OUT/SHA256SUM.txt"
+          printf 'Revision: %s\nArchivos fuente: %s\nZIP: %s\nSHA-256: %s\n' \
+            "$REVISION" "$(find "$PKG_DIR" -type f | wc -l)" "$ZIP_NAME" "$HASH" \
+            | tee "$OUT/RESUMEN_ENTREGA.txt"
+
+      - name: Upload source package and integrity hashes
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecos-del-cosmos-origin001-010a-source-${{ github.sha }}
+          path: |
+            artifacts/*.zip
+            artifacts/SHA256SUM.txt
+            artifacts/RESUMEN_ENTREGA.txt
+          if-no-files-found: error
+          retention-days: 30

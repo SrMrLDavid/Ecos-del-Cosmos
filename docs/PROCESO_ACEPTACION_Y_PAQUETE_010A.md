@@ -141,3 +141,84 @@ La reconciliación PR #61 obtuvo CI #50566960442 en éxito con el test estricto 
 La CI integrada [#50570018140](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50570018140) en el head 8ca05be029abcc0e2c9a221c8e311f17ad1a24e7 pasó importación, suites dirigidas, detector, batería funcional/UI, diagnósticos detallados de recursos y audio estricto (cero fallos y código de salida 0). La revisión renderizada [#50570018124](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/50570018124) subió seis capturas 1280×720: menú, opciones (dos posiciones), protocélula teclado, protocélula táctil y pausa.
 
 Estas evidencias respaldan una revisión interna de 010A. No son una build Windows ni una prueba en el PC antiguo/Moto G54. No demuestran tacto físico, mando real, rendimiento de hardware objetivo ni calidad auditiva. Por tanto no se ha preparado ni entregado ZIP de aceptación y no se declara 010A aceptada. El siguiente paso es integrar y auditar el resto del alcance 010A, revisar las limitaciones pendientes y solo después preparar el paquete exacto y la guía para el PO.
+
+
+## 10. Continuación de 010A.6.2 — evidencia y cambios (2026-12-20)
+
+- PR #62 continúa sobre PR #61 y permanece en borrador. No se ha fusionado nada ni se ha alterado `main`.
+- CI headless #50574412845 (run 258) terminó en éxito con cero fallos, cierre limpio de audio y sin diagnósticos de ObjectDB/RID al finalizar.
+- CI headless #50574788522 (run 259) también terminó en éxito sobre el cambio del criterio de luminancia.
+- La revisión renderizada #50574788578 (run 20) guardó las 13 marcas de la apertura y permitió inspeccionar las marcas 23/26/28 s. Sus objetos son visibles, pero el fondo oscuro y los cuerpos pequeños no alcanzaban el umbral inicial de píxeles brillantes. El registro confirma fase 3 activa, raíz visible y transición apagada; no era un fundido negro.
+- El arnés se ajustó para comprobar detalle central y luminancia media, evitando rechazar por defecto escenas de espacio profundo. No se rebajó la validación a una mera comprobación de archivo existente.
+- Se incorporó un fondo estelar procedural determinista de una sola malla de 900 puntos y dos brumas discretas a la fase de impacto/enfriamiento. La prueba de fases verifica el número de puntos, su tipo de malla y su persistencia en la fase 4.
+- CI #50575112627 (run 262) y revisión renderizada #50575112633 (run 23) validan la nueva malla, el código de prueba y las capturas completas; los resultados deben registrarse cuando terminen.
+- La Puerta A sigue abierta: falta cerrar la inspección de capturas, revisar composición final, completar el recorrido funcional interno, preparar el ZIP y la guía, y declarar los límites de las pruebas físicas que no puedo ejecutar en el PC antiguo/Moto G54.
+- 010B sigue bloqueada hasta que el PO reciba y pruebe la revisión exacta y la acepte expresamente.
+
+
+## 11. Estado de la puerta interna tras 010A.6.2 — 2026-12-20
+
+- Revisión de código: `a59359ddd41358f6d0f68fb40b074c1164ed2f9e`.
+- CI headless #50575463888 / run 265: success, cero fallos, importación limpia y audio con cierre normal.
+- CI renderizada #50575463857 / run 26: success; menú, opciones, protocélula teclado/táctil, pausa, carga/dioramas, 13 marcas de apertura y cuatro momentos de primera división renderizados.
+- Se inspeccionó el artefacto CI #17344812958; es evidencia temporal y no el paquete fuente de entrega.
+- Existe guía de pruebas en `docs/GUIA_PRUEBA_PO_010A.md`.
+- Sigue faltando generar, verificar y entregar el ZIP fuente completo con su manifiesto y hash SHA-256. No hay preset de exportación en `juego/export_presets.cfg`, por lo que no se afirma que exista una build Windows/Android.
+- No se han ejecutado pruebas físicas en Windows, el PC con Radeon antigua ni el Moto G54. La escucha de audio real tampoco se ha hecho.
+- La Puerta A no se declara cerrada hasta completar empaquetado, verificación independiente del ZIP, última revisión estática y documentación de los límites. El PO aún no ha probado ni aceptado esta versión.
+- 010B permanece bloqueada hasta la prueba del PO y su aceptación expresa.
+
+
+## 12. Incidencia de archivo de guía en main y restauración del árbol — 2026-12-20
+
+Se registró una incidencia de herramienta: al crear `docs/GUIA_PRUEBA_PO_010A.md` se omitió el parámetro de rama y se usó por defecto `main`. El commit `d64ed2888461ca48440a33f68269a34f80a99e9c` añadió únicamente ese documento.
+
+Se corrigió:
+1. Copia íntegra de la guía a la rama #62.
+2. Eliminación del mismo archivo de `main` en `adb730f0e43a707a2f03fbbbdd351fd02f2f6241`, sin otros archivos afectados.
+3. La rama #62 contiene la guía en el commit `1f6d0283019991dcda39054a4c5b45d5f246f99a`, posteriormente corregida en formato Markdown mediante `8004e68162ce0e9c00e990e04e0afeae646d81ee`.
+
+El contenido actual de `main` vuelve a no incluir la guía; los dos commits de añadir y retirar permanecen en el historial. No se reescribió el historial ni se alteró código del juego en `main`. No se ejecutará ninguna otra escritura en `main` durante esta entrega.
+
+
+## 13. Incidencia reportada por el PO: fases de apertura superpuestas — 2026-12-20
+
+El PO informó que, antes de cargar cada parte de la cinemática inicial, parece comenzar a mostrarse/interponerse una escena sobre la anterior. La revisión del código de juego/scripts/vista/cinematica_inicio.gd identificó una causa concreta compatible con el síntoma: _orquestar() llama a _preparar_fase(k) con 2.5 segundos de anticipación; cada constructor añade una raíz nueva al árbol mediante add_child(), que queda visible por defecto. La raíz futura podía renderizarse durante el intervalo previo al fundido aunque la fase lógica aún no hubiera cambiado.
+
+Corrección inicial aplicada en la rama del PR #62:
+- Al terminar de preparar una raíz futura, se oculta inmediatamente si su índice no coincide con la fase activa.
+- Se añadió una aserción a prueba_cinematica_fases.gd para comprobar que la fase futura queda oculta mientras se precarga.
+- Commit de corrección: 1beb020ecb85a8c26a5343e1f5fdf09f92283d34.
+- Commit de regresión: 70a67a40ab343529c1e67d903c6773b65561dea3.
+
+Estado: corrección propuesta, todavía no validada por CI ni por inspección renderizada. No se declara resuelto hasta comprobar la transición entre todas las fases en capturas secuenciales y, posteriormente, en el equipo del PO. El paquete ZIP anterior no contiene esta corrección y debe considerarse obsoleto para una prueba de aceptación. No pedir al PO que evalúe la apertura usando ese ZIP como versión corregida.
+
+
+## 14. Observación del PO: identidad sonora sin renovación — 2026-12-20
+
+El PO informa que el sonido de la candidata sigue percibiéndose igual al material que había dejado Claude. La inspección del paquete confirma que el catálogo de sonidos sigue identificado como recetas de ORIGIN001-E007 y que el tema de apertura usa el archivo tema_cinematica.ogg ya existente. La CI previa comprobó el funcionamiento técnico y la liberación de reproductores con Audio Dummy; no creó una nueva identidad sonora ni evaluó timbres mediante escucha humana.
+
+Por tanto, no se considera cumplido el objetivo de dirección sonora acordado para Ecos del Cosmos. Sigue pendiente una revisión auditiva real y una propuesta de sonido original, orgánico y contextual, evitando depender de pitidos sintéticos repetitivos o de una capa de sonidos genéricos. No se afirmará que el audio está renovado por el mero hecho de que el test técnico pase.
+
+
+## 15. Cambio visible de ecosistema: fenotipos individuales de microbios — 2026-12-20
+
+Se inició el giro de trabajo hacia contenido jugable/visible en lugar de dedicar la entrega solo a infraestructura. El parche microscópico ahora asigna a cada microbio, de forma determinista por semilla, una escala tridimensional y un pigmento propios. El renderizador aplica esa forma individual y conserva la respuesta de contracción/brillo al sobresalto. No se añadieron nodos por individuo: se mantiene MultiMesh para contener el coste de dibujo.
+
+Archivos:
+- `juego/scripts/etapas/celula/microbios.gd`: genera y expone escala/pigmento individuales con el RNG de la semilla.
+- `juego/scripts/etapas/celula/escena_celula.gd`: representa la variación mediante transformaciones y colores por instancia.
+- `juego/pruebas/prueba_microbios.gd`: comprueba que la misma semilla reproduce los fenotipos y que existe variación entre individuos.
+
+Commits: `bcb2a24f06486acbd1dd61024e4fa3ca5609bf52`, `9e34904aedfb361017480d2351163353fed647d8`, `d77d1959f7cb0883a09abcb81181d24bba62db8d`.
+
+Estado: implementación subida a la rama del PR #62; CI headless, revisión renderizada y empaquetado están en curso. No se declara validado hasta que terminen y se inspeccionen sus resultados. Es una ampliación visual acotada del ecosistema, no una etapa nueva ni una afirmación de que la evolución completa esté implementada.
+
+
+## 16. Sistema joven: carriles orbitales independientes — 2026-12-20
+
+Se corrigió la animación del sistema joven en `juego/scripts/vista/cinematica_inicio.gd`. Antes los protoplanetas se colocaban en radios iniciales distintos pero la animación contraía cada radio hasta el 80% durante la fase, haciendo que las órbitas parecieran converger. Ahora cada cuerpo conserva un semieje mayor propio, recibe excentricidad baja e inclinación deterministas por índice, y se anima sobre una órbita elíptica simplificada. Se añadieron carriles orbitales tenues como guía visual. La velocidad angular sigue diferenciada por distancia.
+
+Commit: `42345260260dd47a806ec17600a7c42383b3a4e2`.
+
+Alcance: mejora de legibilidad y coherencia visual de la fase de sistema joven; no constituye todavía una simulación gravitatoria N-cuerpos ni implementa la historia/lore persistente de cada planeta. Pendiente: CI, inspección de capturas y revisión en la cámara de la cinemática, especialmente separación de carriles y legibilidad en Compatibility.

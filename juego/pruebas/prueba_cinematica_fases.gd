@@ -18,7 +18,8 @@ func _ejecutar() -> void:
 	# Datos mínimos deterministas: esta prueba cubre el montaje, no la búsqueda de un mundo habitable.
 	var universo := Universo.new(Partida.UNIVERSO)
 	var estrella := {"radio_rsol": 1.0, "color": Color(1.0, 0.82, 0.58)}
-	var datos_sistema := {"estrella": estrella}
+	var planeta := {"familia": "rocoso", "forma": "esfera", "anillos": false}
+	var datos_sistema := {"estrella": estrella, "planetas": [planeta]}
 	var mundo := {"galaxia": 0, "sistema": 0, "planeta": 0, "datos_sistema": datos_sistema}
 	var formacion := {"cuerpos": 3, "masas": [1.0, 1.4, 2.0]}
 	var entorno := {"tipo": "poza_termal"}
@@ -57,10 +58,21 @@ func _ejecutar() -> void:
 	raices = cinematica.get("raices")
 	comprobar(raices.size() == 2 and raices.has(0) and raices.has(1),
 		"la galaxia se prepara como siguiente fase sin borrar la actual")
+	comprobar(not (raices[1] as Node3D).visible,
+		"la fase futura permanece oculta mientras se prepara la transición")
 	cinematica.call("_liberar_fases_anteriores", 1)
 	raices = cinematica.get("raices")
 	comprobar(raices.size() == 1 and raices.has(1),
 		"tras el fundido se libera el campo primordial y permanece la galaxia")
+	cinematica.call("_mostrar_fase", 1)
+	cinematica.set("t", 7.35)
+	var fuente_galaxia := raices[1].get_node_or_null("Fuente") as Node3D
+	if is_instance_valid(fuente_galaxia) and fuente_galaxia.get_child_count() > 0:
+		cinematica.call("_animar_ondas")
+		var onda_galaxia := fuente_galaxia.get_child(0) as MeshInstance3D
+		var alfa_galaxia: float = (onda_galaxia.material_override as ShaderMaterial).get_shader_parameter("alfa")
+		comprobar(alfa_galaxia < 0.05,
+			"la onda galáctica no crea un anillo luminoso dominante")
 
 	cinematica.call("_preparar_fase", 2)
 	raices = cinematica.get("raices")
@@ -72,6 +84,91 @@ func _ejecutar() -> void:
 		"al entrar al sistema se liberan las geometrías de la galaxia anterior")
 	comprobar((cinematica.get("planetas_sistema") as Array).size() > 0,
 		"los cuerpos orbitales de la fase activa siguen registrados")
+
+	# Activa la fase como lo haría la cinemática real; así sus nodos quedan visibles.
+	cinematica.call("_mostrar_fase", 2)
+	# En el sistema joven, el frente de onda debe llegar al sistema sin llenar el encuadre.
+	cinematica.set("t", 16.0)
+	var fuente_sistema := raices[2].get_node_or_null("Fuente") as Node3D
+	comprobar(is_instance_valid(fuente_sistema) and fuente_sistema.get_child_count() == 2,
+		"el sistema joven usa dos frentes de onda, no tres anillos superpuestos")
+	if is_instance_valid(fuente_sistema) and fuente_sistema.get_child_count() > 0:
+		cinematica.call("_animar_ondas")
+		var onda_sistema := fuente_sistema.get_child(0) as MeshInstance3D
+		var material_onda := onda_sistema.material_override as ShaderMaterial
+		comprobar(onda_sistema.scale.x > 150.0 and onda_sistema.scale.x < 165.0,
+			"la onda del sistema avanza a una velocidad que la lleva hacia la estrella")
+		var alfa_onda: float = material_onda.get_shader_parameter("alfa")
+		comprobar(alfa_onda < 0.05,
+			"el frente de onda del sistema es tenue y no domina la composición")
+
+	# La fase de impacto comparte un fondo estelar procedural de un solo draw call.
+	cinematica.call("_preparar_fase", 3)
+	raices = cinematica.get("raices")
+	var colision: Node3D = raices[3]
+	var fondo_estelar := colision.get_node_or_null("FondoEstelar") as MeshInstance3D
+	comprobar(is_instance_valid(fondo_estelar) and fondo_estelar.mesh is ArrayMesh,
+		"la fase de impacto incluye un fondo estelar procedural")
+	if is_instance_valid(fondo_estelar) and fondo_estelar.mesh is ArrayMesh:
+		var malla := fondo_estelar.mesh as ArrayMesh
+		var datos_malla := malla.surface_get_arrays(0)
+		var vertices: PackedVector3Array = datos_malla[Mesh.ARRAY_VERTEX]
+		var colores: PackedColorArray = datos_malla[Mesh.ARRAY_COLOR]
+		comprobar(malla.get_surface_count() == 1
+			and malla.surface_get_primitive_type(0) == Mesh.PRIMITIVE_POINTS
+			and vertices.size() == 900 and colores.size() == 900,
+			"el campo usa una única malla de 900 puntos y sus colores")
+		var luminancia_total := 0.0
+		for color in colores:
+			luminancia_total += color.get_luminance()
+		var luminancia_media := luminancia_total / float(maxi(colores.size(), 1))
+		comprobar(luminancia_media > 0.15,
+			"las estrellas conservan brillo suficiente para distinguirse del fondo")
+	comprobar(colision.get_node_or_null("NebulosaLejanaAzul") != null
+		and colision.get_node_or_null("NebulosaLejanaCobre") != null,
+		"el fondo incorpora dos brumas de color discretas")
+	var bruma_azul := colision.get_node("NebulosaLejanaAzul") as MeshInstance3D
+	var bruma_cobre := colision.get_node("NebulosaLejanaCobre") as MeshInstance3D
+	comprobar((bruma_azul.mesh as QuadMesh).size.x <= 64.0
+		and (bruma_cobre.mesh as QuadMesh).size.x <= 58.0,
+		"las brumas del mundo mantienen un tamaño contenido para no recortar el encuadre")
+	cinematica.call("_mostrar_fase", 3)
+	cinematica.set("t", 23.0)
+	var fuente_impacto := colision.get_node_or_null("Fuente") as Node3D
+	comprobar(is_instance_valid(fuente_impacto) and fuente_impacto.get_child_count() == 2,
+		"la fase de impactos utiliza dos frentes discretos")
+	if is_instance_valid(fuente_impacto) and fuente_impacto.get_child_count() > 0:
+		cinematica.call("_animar_ondas")
+		var onda_impacto := fuente_impacto.get_child(0) as MeshInstance3D
+		var alfa_impacto: float = (onda_impacto.material_override as ShaderMaterial).get_shader_parameter("alfa")
+		comprobar(alfa_impacto < 0.05 and not onda_impacto.visible,
+			"el impacto se comunica con fragmentos y reacreción, sin conchas gigantes")
+
+	cinematica.set("choques_hechos", 1)
+	cinematica.call("_crear_acrecion", {"fin": Vector3(1.4, 0.2, 0.8)})
+	var fragmentos: Array = cinematica.get("fragmentos_acrecion")
+	var fragmentos_iniciales := fragmentos.size()
+	var marcas_iniciales := 0
+	for hijo in colision.get_children():
+		if hijo.name == "MarcaAcrecion": marcas_iniciales += 1
+	comprobar(fragmentos_iniciales == 8, "cada impacto registra ocho fragmentos para eyección y reacreción")
+	comprobar(marcas_iniciales == 1, "cada impacto deja una marca superficial de remodelación")
+	fragmentos = cinematica.get("fragmentos_acrecion")
+	var posicion_inicial: Vector3 = fragmentos[0]["nodo"].position
+	cinematica.call("_animar_acrecion", 0.25)
+	fragmentos = cinematica.get("fragmentos_acrecion")
+	comprobar(not fragmentos.is_empty() and not (fragmentos[0]["nodo"].position as Vector3).is_equal_approx(posicion_inicial),
+		"los fragmentos se desplazan durante la eyección")
+	cinematica.call("_animar_acrecion", 1.25)
+	comprobar((cinematica.get("fragmentos_acrecion") as Array).is_empty(),
+		"los fragmentos se liberan tras reincorporarse a la corteza")
+
+	cinematica.call("_preparar_fase", 4)
+	cinematica.call("_liberar_fases_anteriores", 4)
+	raices = cinematica.get("raices")
+	comprobar(raices.size() == 1 and raices.has(3)
+		and is_instance_valid(raices[3].get_node_or_null("FondoEstelar")),
+		"el fondo estelar permanece durante la fase de enfriamiento del mundo")
 
 	cinematica.free()
 	Partida.semilla = semilla_anterior
