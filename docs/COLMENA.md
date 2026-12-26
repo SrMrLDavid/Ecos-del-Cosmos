@@ -4,7 +4,7 @@
 > **Fecha de corte:** 2026-12-23.
 > **Propósito:** ser la semilla/centro de navegación de la enredadera documental del proyecto. Conecta documentos especializados, código, versiones, decisiones, investigaciones, ramas, PR, pruebas y tareas; no duplica sus contenidos.
 >
- > **Protocolo operativo para todos los agentes:** [PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md](PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md). Define planificación viva, desarrollo y documentación simultáneos, autoridad del PO, reglas de ramas/PR, verificación, relevo y sincronización Trello.\n> **Plantilla de planificación:** [PLANTILLA_PLAN_TRABAJO.md](PLANTILLA_PLAN_TRABAJO.md), para definir objetivo, alcance, responsable, archivos, dependencias, pasos, pruebas, evidencia y relevo.
+ > **Protocolo operativo para todos los agentes:** [PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md](PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md). Define planificación viva, desarrollo y documentación simultáneos, autoridad del PO, reglas de ramas/PR, verificación, relevo y sincronización Trello.\n> **Plantilla de planificación:** [PLANTILLA_PLAN_TRABAJO.md](PLANTILLA_PLAN_TRABAJO.md), para definir objetivo, alcance, responsable, archivos, dependencias, pasos, pruebas, evidencia y relevo.\n> **Entrada obligatoria de agentes:** [AGENTS.md](../AGENTS.md) para todos los agentes y [CLAUDE.md](../CLAUDE.md) como punto de entrada específico para Claude; ambos remiten al protocolo completo.
 
 ## 1. Principio de organización
 
