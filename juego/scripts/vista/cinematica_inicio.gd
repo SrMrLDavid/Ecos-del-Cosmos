@@ -687,16 +687,16 @@ func _etiquetar_evento_cosmico() -> void:
 		return
 	match str(evento_cosmico.get("id", "")):
 		CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
-			etiqueta_evento.text = "IMPACTO PROTOPLANETARIO"
+			etiqueta_evento.text = tr("CIN_EVENT_IMPACT")
 			etiqueta_evento.add_theme_color_override("font_color", Color(0.96, 0.80, 0.62))
 		CatalogoEventosCosmicos.ENCUENTRO_CERCANO:
-			etiqueta_evento.text = "ENCUENTRO CERCANO · SIN CONTACTO"
+			etiqueta_evento.text = tr("CIN_EVENT_CLOSE_PASS")
 			etiqueta_evento.add_theme_color_override("font_color", Color(0.70, 0.86, 0.94))
 		CatalogoEventosCosmicos.SIN_GRAN_COLISION:
-			etiqueta_evento.text = "SIN GRAN COLISIÓN MAYOR"
+			etiqueta_evento.text = tr("CIN_EVENT_NO_COLLISION")
 			etiqueta_evento.add_theme_color_override("font_color", Color(0.82, 0.84, 0.78))
 		_:
-			etiqueta_evento.text = "EVENTO CÓSMICO DESCONOCIDO"
+			etiqueta_evento.text = tr("CIN_EVENT_UNKNOWN")
 
 func _crear_audio() -> void:
 	musica = AudioStreamPlayer.new()
