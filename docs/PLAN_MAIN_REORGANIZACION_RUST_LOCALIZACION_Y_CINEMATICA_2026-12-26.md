@@ -40,3 +40,12 @@ No convertir el juego entero a Rust. Godot oficialmente soporta GDScript, C# y C
 - No borrar ramas/PR ni fusionar.
 - No confundir el permiso de ChatGPT para trabajar en main con permiso automático de Claude.
 - No entregar ZIP grande por chat.
+
+
+## Continuidad — aislamiento de directorios externos para importación de Godot (26-dic-2026)
+
+El primer workflow main `51995524842` sobre SHA `9f16926...` quedó cancelado al ser reemplazado por nuevos pushes mientras se atascaba en el import de recursos. El siguiente `51996235716` sobre `b17bdfb...` seguía demasiado tiempo en el paso de importación. No se ha registrado aún fallo de GDScript: las pruebas ni siquiera habían empezado.
+
+Se añadió `.gdignore` en lotes separados para mantener fuera del escaneo del proyecto activo estos directorios externos/experimentales, conservándolos íntegros en Git: `assets`, `addons`, `program`, `ui_widgets`, `editor`, `samples`, `shaders`, `thirdparty`, `demo`, `solar_system`, `camera`, `ship`, `gui`. Los directorios `third_party`, `EquipoSinNombre`, `src`, `engine`, `lib`, `locale`, `Rust`, `project`, `ProjectSettings` y `.github` ya estaban excluidos en lotes anteriores. No se borró material ni se cambió su licencia.
+
+HEAD actual de main en este corte: `120cd0d79a4a623d0d76532a4d376a784b9862d9`. Workflow nuevo `51997554907` (run 4) en cola/in progress; verificar el resultado de importación, pruebas y captura antes de entregar al PO.

@@ -21,3 +21,16 @@
 
 ## Política de integración
 La presencia en el repo no demuestra pertenencia al runtime. Antes de integrar un módulo hay que establecer autoría, licencia, mantenimiento, dependencias, tamaño, compatibilidad Godot 4.7.2, Windows/Android, pruebas y mejora real. No borrar, reescribir ni activar dependencias importadas sin autorización y verificación.
+
+
+## Segundo barrido de procedencia y exclusión del escaneo — 26-dic-2026
+
+- `juego/program/`, `juego/ui_widgets/`, `juego/editor/`, `juego/shaders/` y `juego/samples/` contienen módulos de **I, Voyager**, con cabeceras Apache-2.0 y marca registrada de Charlie Whitfield.
+- Ejemplos revisados: `IVBinaryAsteroidsBuilder` usa `IVSmallBodiesGroup`, ficheros `.ivbinary` y utilidades IVUnits; `IVBodyProximityMonitor` depende de `IVBody`, `IVGlobal`, `IVCoreSettings`, HUDs y árboles de cuerpos; `IVFarwarpManager` necesita la cámara/árbol IV y sus shaders globales. No son scripts aislados de gameplay para importar tal cual.
+- Conceptos que pueden inspirar adaptaciones: LOD/sleep-wake, hysteresis de visibilidad, monitor de proximidad y compresión de distancias lejanas. Para Ecos hay que implementarlos sobre nuestras propias entidades, cámara y presupuesto móvil; no incorporar la arquitectura IV completa.
+- `juego/assets/` contiene material de Thrive/Unity: el README indica licencias CC en general con excepciones de fuentes e iconos. Se conserva, no se redistribuye ni se integra en el runtime sin revisión por recurso/licencia.
+- `juego/addons/` incluye lens flare y gdUnit4. No hay evidencia de que estén habilitados o referenciados desde los scripts/escenas principales actuales.
+- `juego/solar_system/`, `juego/camera/`, `juego/ship/` y `juego/gui/` son un prototipo orbital separado con sus propias escenas y dependencias. No aparece conectado a `project.godot` ni hay referencias `res://...` desde los scripts activos; puede estudiarse como referencia de órbitas/cámara.
+- La presencia de estos archivos no equivale a función integrada. Se excluyen del escaneo/importación del proyecto Godot principal mediante `.gdignore`, pero siguen versionados y disponibles para auditoría.
+- Carpetas excluidas en commits `b17bdfb...`, `8443dde...` y `120cd0d...`: `EquipoSinNombre`, `src`, `engine`, `lib`, `locale`, `Rust`, `project`, `ProjectSettings`, `.github`, `assets`, `addons`, `program`, `ui_widgets`, `editor`, `samples`, `shaders`, `thirdparty`, `demo`, `solar_system`, `camera`, `ship`, `gui`. El ejemplo `juego/third_party` ya contiene su propio `.gdignore`.
+- No se eliminó ningún archivo importado. La intención es dejar de tratar proyectos ajenos como recursos del juego, no descartar tus referencias ni impedir su portado selectivo.
