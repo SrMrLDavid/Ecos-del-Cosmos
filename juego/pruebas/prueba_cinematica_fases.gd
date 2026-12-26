@@ -31,6 +31,9 @@ func _ejecutar() -> void:
 	cinematica.set("mundo", mundo)
 	cinematica.set("formacion", formacion)
 	cinematica.set("entorno", entorno)
+	# El test instancia el nodo por script, fuera de una escena .tscn; prepara
+	# explícitamente cámara, luces y entorno que normalmente crea _ready().
+	cinematica.call("_crear_ambiente")
 
 	cinematica.call("_preparar_fase", 0)
 	var raices: Dictionary = cinematica.get("raices")
