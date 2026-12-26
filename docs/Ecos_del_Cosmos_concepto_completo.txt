@@ -680,3 +680,9 @@ Fecha/hora indicada por el desarrollador: 11/10/2026, 10:32 p. m.
 Estado al cerrar: la base 2D sigue siendo el proyecto principal funcional; las entradas 006–009 han sido probadas en distintos alcances según esta bitácora; Entrada 010 está preparada y necesita prueba en Godot antes de confirmar que la construcción modular funciona. Las próximas tareas son verificar Entrada 010 y registrar sus resultados; luego se decidirá la Entrada 011 según la prueba, sin adelantarse a la física estructural avanzada.
 
 Fin del documento maestro consolidado. Añadir cada nueva sesión como una nueva sección cronológica fechada, sin borrar las entradas anteriores. Cambiar el estado de funciones solo cuando haya evidencia de una prueba real.
+
+Índice central (Documento Colmena): COLMENA.md — mapa de autoridad, estado, versiones y relaciones documentales.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

@@ -75,3 +75,7 @@ Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`
 | DB #7 | 012 | Prevista (candidata a cierre) |
 
 ORIGIN 001 solo se cierra al pasar la lista de verificación del apartado 5 de `ORIGIN_001.md`. Después empieza ORIGIN 002.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

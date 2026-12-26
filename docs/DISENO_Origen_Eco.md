@@ -15,3 +15,7 @@ Una señal sonora muy antigua cruza la galaxia. Al llegar a un mundo con las con
 - Cada nivel se calcula con fórmulas reales aproximadas: relación masa-luminosidad, temperatura de equilibrio, zona habitable, tercera ley de Kepler, gravedad y velocidad de escape.
 - Los planetas pueden ser esfera, esferoide achatado (rotación rápida), elipsoide, irregular (cuerpos por debajo de unos 255 km, que no alcanzan el equilibrio hidrostático), binario de contacto, y de forma ficticia cúbica cristalina o toroidal, ambas muy raras.
 - Los mundos cúbicos se justifican como cuerpos de material cristalino; no son la norma.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

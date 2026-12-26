@@ -19,3 +19,7 @@ Resumen de la información aportada por el usuario, con cómo se usará en el ju
 - **Fotótrofo / mixótrofo**: usa luz (fotorreceptor/pigmentos), solo o junto a moléculas.
 - **Quimiolitótrofo**: obtiene energía de minerales (amonio, sulfuro, hierro). Natural en fumarolas.
 Pendiente: depredadores y competidores (otras protocélulas con inteligencia propia) y niveles superiores (plancton).
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

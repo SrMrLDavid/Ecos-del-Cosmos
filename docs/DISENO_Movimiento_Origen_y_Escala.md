@@ -25,3 +25,7 @@ Hoy el volumen es una caja (240×140×240) con paredes. Plan: mundo por "fragmen
 
 ## Historia (propuesta para decidir contigo)
 No borrar el motor (universo, partidas, cargas, calidad, protección). Reescribir historia y escenas: el Eco como misterio que la célula no entiende, escenarios variados por partida y cinemáticas nuevas.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

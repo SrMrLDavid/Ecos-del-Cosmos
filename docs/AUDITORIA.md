@@ -33,3 +33,7 @@ Alcance: 4 319 líneas de GDScript, 9 escenas, 7 audios, 8 suites de pruebas. Ca
 
 - Nada de esta reconstrucción se ha probado en el Moto g54.
 - Audio no escuchado. Rendimiento medido solo en un renderizador por software (llvmpipe), que no dice nada de la GPU real del teléfono: por eso se añadió el contador de FPS en la pausa.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

@@ -48,3 +48,7 @@ Se quitó. Al completar la química el juego dice que tu linaje continúa y te d
 - **H1 hecho**: nueva estructura de carpetas, pausa en célula/cinemática/laboratorio, guardado v2, Escala, Etapas.
 - **H2 hecho en simulación y pruebas**: mundo celular periódico sin paredes, mapa macro con corrientes y gradientes, 5 hábitats. Sin probar en el teléfono.
 - **Siguiente**: H3 (procariota). Antes, validar 012 en el Moto g54.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

@@ -69,3 +69,7 @@ Distinción: **representación funcional** (se recorre y se ve, ligada a la semi
 - **En ORIGIN 001, los siete niveles se recorren de verdad:** la galaxia de la partida con tu estrella resaltada (de `Universo`), el sistema con su estrella, órbitas y lunas reales de los datos, el planeta, la atmósfera, el sitio, el hábitat y el parche. Todo sale de la misma semilla y del registro `Sitio`.
 - **Completo en 001:** cadena de datos y `Sitio`; selector de mundos con los 5 hábitats y atmósfera primordial; consulta de terreno; transición continua; aterrizaje en el hábitat exacto.
 - **Para ORIGIN 002 (generación y simulación avanzadas):** formación del planeta por acreción y colisiones; planeta con detalle según la distancia (LOD); movimiento orbital simulado y galaxia/sistema con generación más rica. El registro `Sitio` no cambia.
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.

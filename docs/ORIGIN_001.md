@@ -130,3 +130,7 @@ Los números reales se anotarán en el registro; si no se alcanzan, se baja el c
 | Guardado | Ranuras, migración, recuperación, linaje y posición | Datos de etapas posteriores (se añaden como campos nuevos) |
 | Rendimiento | Presupuestos, degradación, pruebas en dispositivos | Optimización de contenido de versiones futuras |
 | Roblox | Núcleo sin dibujo y datos en JSON (portables) | El port en sí |
+
+---
+
+**Índice central:** [Documento Colmena](COLMENA.md) — mapa de autoridad, estado, versiones y relaciones documentales.
