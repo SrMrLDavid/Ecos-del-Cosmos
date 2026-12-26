@@ -2186,3 +2186,15 @@ El PO informa que continúa probando desde PC y teléfono, y que no ve integrado
 - PR #44 y §14.130: evolución ramificada, anatomía y editor; especificaciones, no implementación actual.
 
 **Estado:** diagnóstico confirmado y propuesta documentada. No se ha modificado `main`, no se ha fusionado ninguna PR, no se han copiado activos Spore y 010B no se ha iniciado.
+
+
+### 14.140 — Idea I-030: memoria de biosferas, cataclismos y renacimiento (26-dic-2026)
+
+- Idea: [I-030_MEMORIA_DE_BIOSFERAS_CATACLISMOS_Y_RENACIMIENTO.md](ideas/I-030_MEMORIA_DE_BIOSFERAS_CATACLISMOS_Y_RENACIMIENTO.md).
+- El PO propone que algunas partidas puedan comenzar en mundos que tuvieron vida antigua y fueron devastados por sucesos naturales, cósmicos, biológicos, tecnológicos o anómalos; tras grandes escalas temporales, podrían surgir nuevas condiciones y nuevas biosferas.
+- La idea diferencia origen primario de renacimiento tras catástrofe, y conserva evidencias descubribles (fósiles, química, capas geológicas, restos orbitales, ruinas o anomalías).
+- No se cambia la regla anterior de planeta virgen de PR #43: queda pendiente que el PO decida si “virgen” significa sin vida actual o sin vida en toda su historia.
+- Los eventos se ponderan por semilla/contexto y respetan escalas de masa/energía; restos planetarios pueden formar discos, lunas, anillos, meteoritos o material de otros cuerpos, pero no una galaxia.
+- Se separa extinción narrativa de LOD/pooling técnico. La optimización de agentes no borra organismos del canon ni genera recursos.
+- La relación con el recipiente sellado/recurrencia se mantiene como misterio ficticio, no como afirmación de que una caja produzca un universo.
+- Estado: idea en investigación, no canon y no implementada. Se relaciona con §14.139, I-021/I-022 y PR #43.
