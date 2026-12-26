@@ -25,7 +25,7 @@ window/stretch/mode="canvas_items"
 
 [internationalization]
 locale/fallback="es"
-locale/translations=PackedStringArray("res://localizacion/ecos_del_cosmos.csv")
+locale/translations=PackedStringArray("res://localizacion/ecos_del_cosmos.es.translation", "res://localizacion/ecos_del_cosmos.en.translation", "res://localizacion/ecos_del_cosmos.zh_CN.translation")
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
