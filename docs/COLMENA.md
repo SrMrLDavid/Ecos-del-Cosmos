@@ -2106,3 +2106,13 @@ Plan propuesto: laboratorio aislado de ondas; membrana reactiva; sistema de señ
 - Corrección de prueba aplicada en PR #62: `2e1452610c4fb9f992305a2787b83a00a27a2bc8`. Se activa la fase mediante el flujo real y se lee el parámetro del shader con variable tipada; no se relajan los umbrales.
 - Nuevas ejecuciones para el SHA corregido: headless #51873729513, revisión visual #51873729472 y paquete #51873729471. Estado pendiente al registrar.
 - No aceptar 010A ni iniciar 010B hasta tener CI verde, artefacto visual inspeccionado y prueba física/aceptación del PO.
+
+
+## 14.136 — Revisión del artefacto 010A.6.2 y segundo ajuste de ondas (26-dic-2026)
+
+- Informe: [REVISION_VISUAL_ARTEFACTO_010A6_2_Y_AJUSTE_ATENUACION_ONDAS_2026-12-26.md](auditorias/REVISION_VISUAL_ARTEFACTO_010A6_2_Y_AJUSTE_ATENUACION_ONDAS_2026-12-26.md).
+- Se inspeccionaron los artefactos visual y fuente del SHA `2e1452610c4fb9f992305a2787b83a00a27a2bc8`. Ambos ZIP pasan `unzip -t`; el paquete interno incluye `project.godot` y su SHA coincide con `SHA256SUM.txt`.
+- La inspección humana de las capturas de 16 y 19 s mostró que el cascarón seguía dominando el encuadre aunque la CI estuviera verde. Se redujo aproximadamente diez veces la amplitud del frente del sistema joven, con máximo 0.045, y se endureció el test a `alfa_onda < 0.05`.
+- Código en PR #62: `504087f1ff1ce96574c9a096b15a2475eeb3dcf6`; prueba y HEAD actual: `b62a5ebc6f615556d34b73c59dcfae8bf3247158`.
+- Nuevas ejecuciones: visual #51875915132, headless #51875915119 y paquete #51875915204. Pendiente inspeccionar el artefacto nuevo y confirmar los tres resultados.
+- No aceptar 010A ni iniciar 010B hasta completar revisión visual, CI y prueba física/aceptación del PO.
