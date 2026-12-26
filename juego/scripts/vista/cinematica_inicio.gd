@@ -482,7 +482,7 @@ func _animar_ondas() -> void:
 			ch.scale = Vector3.ONE * maxf(radio, 0.1)
 			var a: float
 			if k == 2:
-				a = clampf(5.5 / (radio * 0.18 + 10.0), 0.0, 0.24)
+				a = clampf(0.45 / (radio * 0.18 + 10.0), 0.0, 0.045)
 			else:
 				a = clampf(14.0 / (radio * 0.18 + 6.0), 0.0, 0.7)
 			a *= clampf((360.0 - radio) / 80.0, 0.0, 1.0)
