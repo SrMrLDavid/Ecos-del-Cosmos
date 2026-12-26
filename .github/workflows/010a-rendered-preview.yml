@@ -1,4 +1,5 @@
 name: ORIGIN 001 rendered visual review
+# Consola Admin: la rama de herramientas comparte revisión de regresión y paquete fuente con ORIGIN 001.
 
 on:
   push:
