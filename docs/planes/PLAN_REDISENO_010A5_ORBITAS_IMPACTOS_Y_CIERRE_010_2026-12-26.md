@@ -321,3 +321,15 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - El callback se corrigió después en HEAD `50ded94179a45464b901f728d12a0cafaa52d941`; el paquete push run `51948872535` está en curso. No se debe atribuir a este HEAD el éxito de los runs de `fbe0f7e...` hasta que finalice la nueva ejecución.
 - Estado de revisión: la continuidad orbital, el contacto y la dispersión se entienden mejor que en la versión anterior; todavía se debe evaluar si reducir aún más el cascarón circular mejoraría la lectura sin perder claridad del impacto. No añadir más cambios visuales hasta inspeccionar el artefacto de `50ded94...` salvo que la nueva captura revele una regresión.
 - No se ha hecho prueba en el equipo físico del PO. El ZIP de CI es fuente Godot, no ejecutable instalable. 010A no está aceptada; 010B/Entrada 011 siguen bloqueadas.
+
+
+## Continuidad — segundo corte del 26-dic-2026 (07:42 Bogotá)
+
+- HEAD `50ded94179a45464b901f728d12a0cafaa52d941`: runs PR `51948877096` (Godot headless + visual) y `51948877170` (paquete) terminaron success. Pruebas dirigidas, importación, input, funcional/UI, recursos, audio estricto, capturas y ZIP fuente completaron sin errores.
+- Artefactos del SHA `50ded941...`: visual `origin001-visual-review-1280x720-50ded94179a45464b901f728d12a0cafaa52d941`, ID `17912476881`, digest del artefacto `afc57e2e46e331563fe513a81a71bb9b689bf34cd8af7b7c759b9ff66aa82cc2`; paquete `ecos-del-cosmos-origin001-010a-source-50ded94179a45464b901f728d12a0cafaa52d941`, ID `17911689750`.
+- ZIP interno `Ecos-del-Cosmos-ORIGIN001-010A-50ded94179a4.zip`: 278 archivos fuente; hash SHA-256 `830c1f8faf0755ee306b588bca62cb7ffcd636b08cd5c4297d4c1a2e86edab08`; `unzip -t` pasó. No es un ejecutable: se abre/importa en Godot 4.7.2.
+- Inspección de captura `apertura_cap_24_5.png`: la aproximación y contacto se distinguen, pero persiste un halo naranja circular excesivo (capa fundida a escala amplia, luz de rango global y onda local grande). No se considera resuelto solo porque CI esté verde.
+- Corrección posterior en rama: capa fundida reducida a escala 1.12 del radio del objetivo; opacidad máxima 0.14; luz de choque limitada a rango 24 y energía 4.5; cascarón de onda local reducido a escala 1.55 y alpha 0.16 con duración menor.
+- Se añadieron aserciones que impiden reintroducir halo fundido mayor que 1.2 radios, alpha superior a 0.15 o luz con rango mayor a 24.
+- HEAD actual `9229b95930c626102b015cf9634cec00fe56e333`; validación exacta pendiente: PR headless+visual `51949320503`, PR paquete `51949320584`, push headless+visual `51949316586`, push paquete `51949316592`.
+- El PO aún debe realizar prueba física/auditiva en Windows/Radeon y Moto G54 y aceptar 010A expresamente. No iniciar 010B/011.
