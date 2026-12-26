@@ -291,7 +291,7 @@ func _crear_sistema_joven() -> void:
 			dist = 32.5
 			excentricidad = 0.20
 			inclinacion = deg_to_rad(15.0)
-			nodo_ascendente = 3.025
+			nodo_ascendente = -3.025
 			fase_orbital = -2.16
 		nodo.set_meta("id_cuerpo", "protoplaneta_%02d" % i)
 		nodo.set_meta("masa", masa)
