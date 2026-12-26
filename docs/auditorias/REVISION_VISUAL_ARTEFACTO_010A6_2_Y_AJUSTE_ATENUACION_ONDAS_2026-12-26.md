@@ -43,3 +43,19 @@ Estaban en ejecución al redactar este informe. Se inspeccionarán las capturas 
 ## Límites y aceptación
 
 La revisión automatizada y el paquete fuente no sustituyen la prueba manual en Godot 4.7.2 sobre Windows/Radeon HD 4300/4500, Moto G54, escucha de audio y medición de rendimiento. El paquete es fuente Godot, no ejecutable Windows ni APK. 010A permanece pendiente de prueba física y aceptación expresa del PO. No se fusiona PR ni se modifica `main`; 010B permanece bloqueada.
+
+
+## Hallazgo ampliado: galaxia e impactos
+
+La inspección del resto de las capturas del mismo artefacto encontró que el problema no estaba limitado al sistema joven: la onda de la galaxia (7.35 s) y los tres cascarones de la fase de impactos (23–25 s) también ocupaban demasiado encuadre. Se amplía la corrección para todas las fases con frentes de onda:
+
+- En galaxia e impactos, la amplitud pasa a `clampf(0.55 / (radio * 0.18 + 6.0), 0.0, 0.06)`.
+- El sistema joven conserva su atenuación más baja, con máximo 0.045.
+- La fase de impactos pasa de tres a dos frentes.
+- Las pruebas ahora verifican amplitud discreta en galaxia, sistema joven e impactos, además de comprobar dos frentes en impactos.
+
+Commits adicionales:
+- Atenuación compartida y pruebas de galaxia/impactos: `bc37f69c448ee60feb891912837aa451a6d0ca9d`.
+- Dos frentes en impactos: `bb4576c1f858346188454950e1ad47ac3cc042aa`.
+
+El HEAD actual de PR #62 es `bb4576c1f858346188454950e1ad47ac3cc042aa`. Las ejecuciones de CI y revisión visual deben corresponder a este SHA, no a los anteriores.
