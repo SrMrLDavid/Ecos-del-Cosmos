@@ -227,7 +227,9 @@ func _crear_sistema_joven() -> void:
 	sm.radius = rad; sm.height = rad * 2.0; est.mesh = sm
 	var me := StandardMaterial3D.new(); me.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; me.albedo_color = e["color"]
 	est.material_override = me; r.add_child(est)
-	r.add_child(_luz_suave(e["color"], rad * 9.0, 0.9))
+	var luz_estelar := _luz_suave(e["color"], rad * 9.0, 0.9)
+	luz_estelar.name = "LuzEstrella"
+	r.add_child(luz_estelar)
 	# Disco de polvo y gas del que nacen los mundos.
 	var rng := RandomNumberGenerator.new(); rng.seed = Partida.semilla + 5
 	var pos := PackedVector3Array(); var col := PackedColorArray()
@@ -392,6 +394,13 @@ func _crear_colision() -> void:
 	disco_escombros.material_override = material_disco
 	disco_escombros.visible = false
 	r.add_child(disco_escombros)
+	var fuente_impacto := Node3D.new()
+	fuente_impacto.name = "Fuente"
+	r.add_child(fuente_impacto)
+	for i in 2:
+		var onda_impacto := _concha_onda(Color(0.68, 0.82, 1.0))
+		onda_impacto.name = "Onda%d" % i
+		fuente_impacto.add_child(onda_impacto)
 	if not is_instance_valid(cuerpo_impactador_sistema):
 		var esfera := MeshInstance3D.new()
 		var malla := SphereMesh.new(); malla.radius = 0.7; malla.height = 1.4
@@ -444,13 +453,17 @@ func _activar_colision() -> void:
 		return
 	if is_instance_valid(cuerpo_central):
 		if cuerpo_central.get_parent() != raiz:
-			cuerpo_central.reparent(raiz, true)
+			var padre_objetivo := cuerpo_central.get_parent()
+			if padre_objetivo != null: padre_objetivo.remove_child(cuerpo_central)
+			raiz.add_child(cuerpo_central)
 		cuerpo_central.position = Vector3.ZERO
 		cuerpo_central.scale = Vector3.ONE * radio_objetivo
 		cuerpo_central.visible = true
 	if is_instance_valid(cuerpo_impactador_sistema):
 		if cuerpo_impactador_sistema.get_parent() != raiz:
-			cuerpo_impactador_sistema.reparent(raiz, true)
+			var padre_impactor := cuerpo_impactador_sistema.get_parent()
+			if padre_impactor != null: padre_impactor.remove_child(cuerpo_impactador_sistema)
+			raiz.add_child(cuerpo_impactador_sistema)
 		if not proyectiles.is_empty():
 			var p: Dictionary = proyectiles[0]
 			cuerpo_impactador_sistema.position = p["inicio"]
