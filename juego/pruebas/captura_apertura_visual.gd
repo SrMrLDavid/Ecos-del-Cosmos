@@ -41,7 +41,27 @@ func _ejecutar() -> void:
 		quit(1)
 		return
 
-	Partida.semilla = 731
+	# Elegimos una semilla real cuyo mundo inicial permita un impacto protoplanetario.
+	# Así la evidencia renderizada incluye contacto/fractura, no solo un sobrevuelo.
+	var semilla_impacto := -1
+	var mundo_impacto: Dictionary = {}
+	for candidata in range(731, 771):
+		var mundo_candidato: Dictionary = Partida.mundo(candidata)
+		var evento_candidato: Dictionary = CatalogoEventosCosmicos.seleccionar(
+			mundo_candidato.get("formacion", {}), candidata)
+		if str(evento_candidato.get("id", "")) == CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
+			semilla_impacto = candidata
+			mundo_impacto = mundo_candidato
+			break
+	if semilla_impacto < 0:
+		push_error("No se encontró una semilla de impacto entre 731 y 770.")
+		quit(1)
+		return
+	Partida.semilla = semilla_impacto
+	Partida._cache = mundo_impacto
+	Partida._cache_sem = semilla_impacto
+	print("APERTURA_EVENTO_COSMICO: semilla=", semilla_impacto,
+		" evento=", CatalogoEventosCosmicos.seleccionar(mundo_impacto["formacion"], semilla_impacto).get("id"))
 	Partida.etapa = "protocelula"
 	Partida.completadas = []
 	Partida.pulsos = 0

@@ -22,6 +22,17 @@ func _ejecutar() -> void:
 	var datos_sistema := {"estrella": estrella, "planetas": [planeta]}
 	var mundo := {"galaxia": 0, "sistema": 0, "planeta": 0, "datos_sistema": datos_sistema}
 	var formacion := {"cuerpos": 3, "masas": [1.0, 1.4, 2.0]}
+	# Para que la ruta real de impacto se ejercite siempre, buscamos una semilla
+	# reproducible que el catálogo marque como impacto para esta formación.
+	var semilla_con_impacto := -1
+	for candidata in range(500):
+		var candidata_evento: Dictionary = CatalogoEventosCosmicos.seleccionar(formacion, candidata)
+		if str(candidata_evento.get("id", "")) == CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
+			semilla_con_impacto = candidata
+			break
+	comprobar(semilla_con_impacto >= 0, "existe una semilla reproducible que habilita un impacto protoplanetario")
+	if semilla_con_impacto >= 0:
+		Partida.semilla = semilla_con_impacto
 	var entorno := {"tipo": "poza_termal"}
 
 	# Contrato del catálogo: reproducibilidad, elegibilidad y variedad entre semillas.
@@ -260,9 +271,15 @@ func _ejecutar() -> void:
 	else:
 		comprobar(posicion_impactor_cerca.length() > distancia_contacto,
 			"la pasada seleccionada mantiene separación y no simula un contacto inexistente")
-	# La coreografía de impacto debe separar brevemente la superficie en fragmentos
-	# visibles y recuperar el mundo como remanente, sin depender de un aro perfecto.
+	# Se avanza al instante exacto de contacto para probar el camino real _animar_colision -> _impacto.
+	cinematica.set("t", 24.5)
+	cinematica.call("_animar_colision", 0.0)
 	var cuerpo_prueba: Node3D = cinematica.get("cuerpo_central")
+	var fragmentos_impacto_real: Array = cinematica.get("fragmentos_rotura")
+	comprobar(int(cinematica.get("choques_hechos")) == 1 and not cuerpo_prueba.visible
+		and fragmentos_impacto_real.size() >= 10 and fragmentos_impacto_real.size() <= 16,
+		"el contacto real activa la fractura y sustituye temporalmente la superficie por fragmentos")
+	# La coreografía puede verificarse también de forma aislada para depurar limpieza y saltos de fase.
 	cinematica.call("_crear_rotura_visual", {"fin": Vector3(1.2, 0.3, 0.8), "masa": 0.42}, Vector3.ONE * float(cinematica.get("radio_objetivo")))
 	var rotura_prueba: Array = cinematica.get("fragmentos_rotura")
 	comprobar(not cuerpo_prueba.visible and rotura_prueba.size() >= 10 and rotura_prueba.size() <= 16,
@@ -284,8 +301,6 @@ func _ejecutar() -> void:
 		comprobar(alfa_impacto < 0.05 and not onda_impacto.visible,
 			"el impacto se comunica con fragmentos y reacreción, sin conchas gigantes")
 
-	cinematica.set("choques_hechos", 1)
-	cinematica.call("_crear_acrecion", {"fin": Vector3(1.4, 0.2, 0.8)})
 	var fragmentos: Array = cinematica.get("fragmentos_acrecion")
 	var fragmentos_iniciales := fragmentos.size()
 	var marcas_iniciales := 0
