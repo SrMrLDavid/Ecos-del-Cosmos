@@ -288,3 +288,10 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - Targeted tests de apertura/orbitas/impacto/traspaso/microcinemática: success en run `51901547939`.
 - Headless visual run `51901547939` sigue con funcional/UI, diagnósticos, audio y capturas pendientes.
 - Paquete run de PR `51901547915` y run push `51901543926` están en curso; ambos usan el mismo HEAD. No declarar validación final hasta revisar todos los pasos y artefactos.
+
+
+### Revisión visual aprobada en CI y refinamiento final (26-dic-2026)
+- HEAD `4c6339cadbbd461f5b4e47ec4c8a3db26b91328f`: paquete run PR `51901637900` y headless+visual run PR `51901637952` terminaron success. Se generaron capturas y ZIP fuente en el mismo SHA.
+- Revisión humana de las capturas: sistema joven legible con pistas orbitales diferenciadas; aproximación y contacto en 24.5 s visibles; fragmentos y reacreción aparecen. Deuda restante: el disco de escombros y el cascarón todavía dominaban el encuadre.
+- Refinamiento posterior en HEAD `3d26e2d8b05cf49cc7f811500be18f76281c5b79`: FOV de cámara más cerrado durante el impacto, disco más fino y menos opaco, cascarón local menor y menos intenso; el plano de enfriamiento abre ligeramente el encuadre.
+- Validación actual de HEAD `3d26e2d8b05cf49cc7f811500be18f76281c5b79`: headless+visual PR run `51902038067` y paquete PR run `51902038075` pendientes; package push run `51902034322` también se inició. Inspeccionar artefactos nuevos antes de decidir si la deuda visual está resuelta.
