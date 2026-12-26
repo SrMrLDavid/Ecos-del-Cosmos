@@ -7,6 +7,7 @@ const CLAVE_SHA256 := "bb2a04e8cf51cad8a5e7b8411bb39100532ae0d529b0156cea9612d15
 const MAX_LINEAS := 80
 
 var desbloqueada := false
+var lineas_salida := 0
 var panel: PanelContainer
 var boton: Button
 var zona_acceso: VBoxContainer
@@ -204,6 +205,8 @@ func _objetivo_activo() -> Node:
 func _anotar(mensaje: String) -> void:
 	if not is_instance_valid(salida): return
 	salida.append_text(mensaje + "\n")
-	if salida.get_line_count() > MAX_LINEAS:
+	lineas_salida += 1
+	if lineas_salida > MAX_LINEAS:
 		salida.clear()
+		lineas_salida = 1
 		salida.append_text("Historial limpiado para limitar memoria.\n")
