@@ -31,8 +31,10 @@ func _ejecutar() -> void:
 	cinematica.set("mundo", mundo)
 	cinematica.set("formacion", formacion)
 	cinematica.set("entorno", entorno)
-	# El test instancia el nodo por script, fuera de una escena .tscn; prepara
-	# explícitamente cámara, luces y entorno que normalmente crea _ready().
+	# Se incorpora al árbol para que look_at(), visibilidad efectiva y liberación
+	# de nodos reproduzcan el comportamiento de la escena real.
+	root.add_child(cinematica)
+	# El test prepara explícitamente cámara, luces y entorno que normalmente crea _ready().
 	cinematica.call("_crear_ambiente")
 
 	# Contrato de morfología: el relieve debe existir en geometría y ser reproducible.
@@ -274,7 +276,7 @@ func _ejecutar() -> void:
 		if dato["tipo"] != "orbital": todos_orbitales = false
 	comprobar(todos_orbitales, "los restos ligados pasan a una órbita persistente alrededor del remanente")
 
-	cinematica.call("_preparar_fase", 4)
+	cinematica.call("_mostrar_fase", 4)
 	cinematica.call("_liberar_fases_anteriores", 4)
 	raices = cinematica.get("raices")
 	comprobar(raices.size() == 1 and raices.has(3)
@@ -295,7 +297,8 @@ func _ejecutar() -> void:
 		and mundo_recuperado.get_parent() == raices[3],
 		"la fase de enfriamiento reconstruye el mundo si pierde su nodo visual")
 
-	cinematica.free()
+	cinematica.queue_free()
+	await process_frame
 	Partida.semilla = semilla_anterior
 	print("RESULTADO fallos=", fallos)
 	quit(1 if fallos > 0 else 0)
