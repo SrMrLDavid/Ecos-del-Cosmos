@@ -445,7 +445,7 @@ func _crear_colision() -> void:
 	var tangente := Vector3.UP.cross(normal_impacto).normalized()
 	if tangente.length_squared() < 0.01: tangente = Vector3.RIGHT
 	var inicio := normal_impacto * (radio_objetivo + radio_impactador + 4.0)
-	var fin := normal_impacto * (radio_objetivo + radio_impactador * 0.72)
+	var fin := normal_impacto * (radio_objetivo + radio_impactador * 0.95)
 	var control := inicio.lerp(fin, 0.5) + tangente * 1.0 + Vector3.UP * 0.35
 	proyectiles.clear()
 	proyectiles.append({
@@ -519,7 +519,7 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 			var normal := Vector3(0.62, 0.24, 0.74).normalized()
 			var tangente := Vector3.UP.cross(normal).normalized()
 			var inicio_fallback := normal * (radio_objetivo + radio_impactador + 4.0)
-			var fin_fallback := normal * (radio_objetivo + radio_impactador * 0.72)
+			var fin_fallback := normal * (radio_objetivo + radio_impactador * 0.95)
 			proyectiles.append({"nodo": cuerpo_impactador_sistema, "inicio": inicio_fallback, "fin": fin_fallback, "control": inicio_fallback.lerp(fin_fallback, 0.5) + tangente * 1.0, "t_llegada": T_PRIMER_CHOQUE, "t_salida": 20.5, "hecho": false, "radio": radio_impactador, "masa": 0.35})
 		var p: Dictionary = proyectiles[0]
 		p["nodo"] = cuerpo_impactador_sistema
@@ -529,7 +529,7 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 			var inicio_orbital := posicion_orbital_relativa if capturar_posicion_orbital else Vector3.ZERO
 			var normal_orbital := inicio_orbital.normalized()
 			if normal_orbital.length_squared() < 0.01: normal_orbital = Vector3(0.62, 0.24, 0.74).normalized()
-			var distancia_contacto := radio_objetivo + radio_impactador * 0.72
+			var distancia_contacto := radio_objetivo + radio_impactador * 0.95
 			var inicio_relativo := inicio_orbital
 			if inicio_relativo.length() < distancia_contacto + 1.2:
 				inicio_relativo = normal_orbital * (distancia_contacto + 1.2)
@@ -1002,7 +1002,9 @@ func _mover_camara() -> void:
 			camara.look_at(Vector3.ZERO)
 		3:
 			u = _suavizar_toma((t - 20.5) / 9.5)
-			camara.position = Vector3(0, 9, 30).lerp(Vector3(-3, 4.5, 13.5), u)
+			# El plano cercano debe permitir leer el contacto y la deformación,
+			# no dejar los protoplanetas como dos puntos en un encuadre lejano.
+			camara.position = Vector3(0, 5.5, 17).lerp(Vector3(-1.5, 2.2, 7.8), u)
 			camara.look_at(Vector3.ZERO)
 		5:
 			u = _suavizar_toma((t - 34.2) / 6.0)
@@ -1055,7 +1057,7 @@ func _terminar() -> void:
 	await Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false)
 
 func _capturar() -> void:
-	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 24.0, 24.45, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:
+	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 24.0, 24.45, 24.5, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:
 		if t >= ts and not capturas_hechas.has(ts):
 			capturas_hechas[ts] = true
 			get_viewport().get_texture().get_image().save_png("/tmp/claude-0/cap_%s.png" % str(ts).replace(".", "_"))
