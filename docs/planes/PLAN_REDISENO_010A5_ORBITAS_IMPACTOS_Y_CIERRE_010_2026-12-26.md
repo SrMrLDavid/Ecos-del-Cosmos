@@ -341,3 +341,44 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - Segunda reducción: capa fundida a 0.92× radio del objetivo, alpha máximo 0.10; onda local a escala 0.92, alpha 0.09 y 0.5 s; luz local se mantiene con rango 24 y energía 4.5.
 - Las aserciones de regresión se endurecieron: capa fundida ≤0.95× radio, alpha ≤0.11 y luz ≤24.
 - HEAD actual `7a497d802ac2ae9d1e783f818919b6f5e7ba0f7d`; validación push `51949853566` (paquete) y `51949853640` (headless+visual) pendiente. Revisar las nuevas capturas antes de más cambios.
+
+
+## 12. Revisión ampliada solicitada por el PO: eventos probabilísticos, destrucción real y morfología planetaria (26-dic-2026)
+
+**Auditoría detallada:** [AUDITORIA_BRECHAS_DESTRUCCION_EVENTOS_PROBABILISTICOS_Y_MORFOLOGIA_PLANETARIA_2026-12-26.md](../auditorias/AUDITORIA_BRECHAS_DESTRUCCION_EVENTOS_PROBABILISTICOS_Y_MORFOLOGIA_PLANETARIA_2026-12-26.md).
+
+El PO aclaró que el objetivo no es simplemente corregir el halo naranja: la cinemática debe poder presentar sucesos distintos según probabilidad y semilla, y mostrar destrucción/reconstrucción cuando el suceso lo requiera. Se amplía por tanto el alcance funcional y los criterios de aceptación de 010A.5.
+
+### 12.1 Estado honesto del código inspeccionado
+En HEAD `7a497d802ac2ae9d1e783f818919b6f5e7ba0f7d`:
+- Existe una coreografía básica de impacto; no hay todavía destrucción/reconstrucción planetaria completa.
+- El impactor se reduce a escala cero y se elimina; no se fractura ni se convierte en nube de fragmentos.
+- El planeta objetivo ya está construido intacto antes del impacto; solo se comprime/deforma brevemente y recupera escala.
+- Se crean hasta 64 partículas, una marca y 12 fragmentos pequeños por evento. Estos gestos no equivalen a fractura extensa del planeta.
+- La clase de resultado actual solo distingue fusión/acreción e impacto rasante según ángulo. No hay todavía catálogo probabilístico con impactos menores, lluvia de cuerpos, hit-and-run, disrupción, encuentro cercano y ausencia de colisión gigante.
+- Las proporciones de masa son aproximaciones para coreografía, no una simulación física exacta.
+- `FormasPlaneta` contempla algunas formas, pero la mayoría de cuerpos de la cinemática siguen siendo esferas; la forma irregular es de baja resolución y no equivale a relieve geológico. No hay atmósfera independiente en esta clase.
+
+### 12.2 Nuevo alcance obligatorio
+**A. Selección procedural de eventos:** catálogo ponderado por precondiciones, arquitectura orbital, masas, composición y semilla. La misma semilla debe reproducir el mismo suceso; distintas semillas pueden elegir sucesos diferentes. Debe existir la posibilidad de no tener colisión gigante.
+
+**B. Familias de eventos:** acreción/impacto de embriones; impacto rasante; asteroide/meteorito con cráter y eyección local; lluvia de cuerpos menores; disrupción/fragmentación; encuentro cercano sin colisión; acreción del disco/bombardeo residual. Las catástrofes estelares/galácticas y anomalías se mantienen en escalas narrativas/físicas apropiadas, no como impactos planetarios gigantes.
+
+**C. Destrucción/reconstrucción legible:** aproximación → contacto → deformación → fractura/eyección → dispersión/disco → remanente → reacreción parcial → enfriamiento/diferenciación. Los restos deben tener destinos visibles distintos: reincorporados, ligados orbitalmente o escapados. No se debe sustituir una colisión por un destello y un cambio de color.
+
+**D. Morfología de mundos:** relieve geométrico procedural, cráteres, cuencas, montañas, grietas y dorsales; formas diferenciadas para cuerpos menores/embriones/planetas; achatamiento por rotación cuando proceda; superficie sólida, océano, nubes y atmósfera como capas separadas. La atmósfera afecta al contorno aparente con bruma/limbo, pero no es la causa de que el cuerpo sea redondo: la gravedad y el equilibrio hidrostático son la explicación física principal.
+
+**E. Consecuencias persistentes:** la forma final debe conservar cicatrices y cambios de corteza/relieve; lunas/anillos solo aparecen cuando el evento y la masa ligada lo permiten.
+
+### 12.3 Puertas y orden
+1. Completar el catálogo y el contrato de evento con pruebas deterministas/estadísticas.
+2. Construir morfología procedural de cuerpos y capas atmosféricas dentro del presupuesto Compatibility/móvil.
+3. Implementar una coreografía de destrucción y reacreción con identidad de cuerpos, fragmentos y destinos.
+4. Añadir eventos secundarios y variedad por semilla.
+5. Ajustar cámara/sonido, capturar y revisar cada tipo de evento.
+6. Actualizar guía, paquete y manifiesto; pruebas físicas y aceptación del PO.
+
+No se debe declarar 010A.5 cerrada ni aceptar 010A mientras la cinemática siga presentando el impactor desapareciendo sin causa, el planeta intacto desde antes del choque o la ausencia del catálogo de sucesos acordado. La documentación de estos bloques no cuenta como implementación.
+
+### 12.4 Vídeo de referencia
+La búsqueda en archivos disponibles recuperó la conversación que confirma que el PO compartió un vídeo, pero no localizó el archivo audiovisual. No se afirma haberlo inspeccionado. Si no puede recuperarse de la conversación original, se necesitará volver a adjuntarlo para contrastar encuadre, secuencia y estilo. No se copiarán literalmente recursos del vídeo.
