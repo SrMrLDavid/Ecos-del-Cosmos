@@ -279,3 +279,12 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - Se consolidó la validación final en `.github/workflows/010a-package-review.yml`, que ahora ejecuta todas las suites, audio, capturas renderizadas y empaquetado en un mismo run/SHA.
 - HEAD vigente: `0e6f7bfdd20b0b544f6ec02805d2a8e85f81ee95`.
 - Run unificado: `51901269163` (pendiente). Debe terminar success y el artefacto visual debe inspeccionarse antes de declarar 010A.5 validada.
+
+
+### Corrección del arnés de pruebas y revalidación (26-dic-2026)
+- Run unificado anterior `51901269163` sobre `0e6f7bf...` falló en el test `prueba_cinematica_fases.gd`: el test crea un `Node3D` con script fuera de una escena, por lo que no se ejecuta `_ready()`; el `WorldEnvironment.environment` y la `Camera3D` quedaban nulos. La prueba intentaba cambiar `background_color` y mover la cámara, y agotó su timeout.
+- Corrección del arnés: llamada explícita a `_crear_ambiente()` antes de preparar las fases, para inicializar cámara, luces y entorno como en el juego.
+- HEAD actual `4c6339cadbbd461f5b4e47ec4c8a3db26b91328f`.
+- Targeted tests de apertura/orbitas/impacto/traspaso/microcinemática: success en run `51901547939`.
+- Headless visual run `51901547939` sigue con funcional/UI, diagnósticos, audio y capturas pendientes.
+- Paquete run de PR `51901547915` y run push `51901543926` están en curso; ambos usan el mismo HEAD. No declarar validación final hasta revisar todos los pasos y artefactos.
