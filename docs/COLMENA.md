@@ -2116,3 +2116,11 @@ Plan propuesto: laboratorio aislado de ondas; membrana reactiva; sistema de señ
 - Código en PR #62: `504087f1ff1ce96574c9a096b15a2475eeb3dcf6`; prueba y HEAD actual: `b62a5ebc6f615556d34b73c59dcfae8bf3247158`.
 - Nuevas ejecuciones: visual #51875915132, headless #51875915119 y paquete #51875915204. Pendiente inspeccionar el artefacto nuevo y confirmar los tres resultados.
 - No aceptar 010A ni iniciar 010B hasta completar revisión visual, CI y prueba física/aceptación del PO.
+
+
+### Ampliación de §14.136 — ondas galácticas y de impactos
+
+- La revisión de las capturas restantes detectó cascarones dominantes también en galaxia (7.35 s) e impactos (23–25 s), no solo en sistema joven.
+- Se aplica atenuación común más estricta a galaxia e impactos (máximo 0.06), se conserva máximo 0.045 para sistema joven y se reducen los frentes de impactos de tres a dos.
+- Pruebas ampliadas a las tres fases: commits `bc37f69c448ee60feb891912837aa451a6d0ca9d` (atenuación y pruebas) y `bb4576c1f858346188454950e1ad47ac3cc042aa` (dos frentes en impactos).
+- HEAD actual de PR #62: `bb4576c1f858346188454950e1ad47ac3cc042aa`; validar solo los workflows y artefactos de este SHA antes de dar por resuelto el encuadre.
