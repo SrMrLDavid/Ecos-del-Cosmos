@@ -93,6 +93,7 @@ func _ejecutar() -> void:
 	var objetivo_en_orbita: Node3D = cinematica.get("cuerpo_objetivo_sistema")
 	comprobar(objetivo_en_orbita.position.length() > 10.0,
 		"el mundo objetivo ocupa su posición orbital antes del encuentro")
+	cinematica.call("_animar_sistema", 7.5)
 	# En el sistema joven, el frente de onda debe llegar al sistema sin llenar el encuadre.
 	cinematica.set("t", 16.0)
 	var fuente_sistema := raices[2].get_node_or_null("Fuente") as Node3D
@@ -154,6 +155,12 @@ func _ejecutar() -> void:
 	var masa_repartida := float(resultado["fraccion_reacretada"]) + float(resultado["fraccion_ligada"]) + float(resultado["fraccion_escapa"])
 	comprobar(is_equal_approx(masa_repartida, 1.0),
 		"el modelo determinista reparte toda la masa entre reacreción, restos ligados y escape")
+	var proyectiles: Array = cinematica.get("proyectiles")
+	var datos_impacto: Dictionary = proyectiles[0]
+	var distancia_inicio: float = (datos_impacto["inicio"] as Vector3).length()
+	var distancia_contacto: float = float(cinematica.get("radio_objetivo")) + float(cinematica.get("radio_impactador")) * 0.72
+	comprobar(distancia_inicio > distancia_contacto + 0.8 and distancia_inicio < distancia_contacto + 3.0,
+		"el impactor inicia el acercamiento desde su posición orbital relativa, sin teletransportarse")
 	cinematica.set("t", 23.0)
 	var fuente_impacto := colision.get_node_or_null("Fuente") as Node3D
 	comprobar(is_instance_valid(fuente_impacto) and fuente_impacto.get_child_count() == 2,
