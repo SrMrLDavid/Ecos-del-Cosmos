@@ -7,6 +7,12 @@ on:
     paths:
       - ".github/workflows/godot-headless.yml"
       - "juego/**"
+  pull_request:
+    branches:
+      - "chatgpt/ORIGIN001-admin-consola-pruebas-20261226"
+    paths:
+      - ".github/workflows/godot-headless.yml"
+      - "juego/**"
   workflow_dispatch:
 
 permissions:
@@ -22,8 +28,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Checkout
+      - name: Checkout exact PR head (or pushed revision)
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Download Godot 4.7.2
         shell: bash
@@ -201,7 +209,7 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: origin001-visual-review-1280x720-${{ github.sha }}
+          name: origin001-visual-review-1280x720-${{ github.event.pull_request.head.sha || github.sha }}
           path: artifacts/visual-review/*.png
           if-no-files-found: error
           retention-days: 7
