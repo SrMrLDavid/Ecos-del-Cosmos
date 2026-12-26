@@ -93,6 +93,30 @@ func _ejecutar() -> void:
 		fallos += 1
 	_guardar("04-protocelula-teclado")
 
+	# La consola global debe aparecer sobre una etapa compatible y adaptarse al mismo viewport.
+	var admin := root.get_node_or_null("ConsolaAdmin")
+	if admin == null:
+		push_error("No se encontró el autoload ConsolaAdmin")
+		fallos += 1
+	else:
+		var boton_admin := admin.get("boton") as Button
+		if boton_admin == null or not boton_admin.visible:
+			push_error("El botón Admin no apareció en la etapa protocelular")
+			fallos += 1
+		admin.call("_alternar_panel")
+		await _esperar(5)
+		_guardar("05-admin-acceso")
+		admin.call("_validar_clave", "10127921")
+		var panel_admin := admin.get("panel") as Control
+		if panel_admin == null or not bool(admin.get("desbloqueada")):
+			push_error("La clave de prueba no desbloqueó la consola")
+			fallos += 1
+		else:
+			panel_admin.visible = true
+			await _esperar(5)
+			_guardar("06-admin-consola")
+			panel_admin.visible = false
+
 	# Cambio deliberado de dispositivo para comprobar la presentación táctil.
 	var detector := root.get_node_or_null("DetectorEntrada")
 	if is_instance_valid(detector):
@@ -104,7 +128,7 @@ func _ejecutar() -> void:
 		if subir == null or bajar == null or not subir.visible or not bajar.visible:
 			push_error("Las flechas táctiles no aparecieron al pasar a modo táctil")
 			fallos += 1
-		_guardar("05-protocelula-tactil")
+		_guardar("07-protocelula-tactil")
 	else:
 		push_error("No se encontró DetectorEntrada para la captura táctil")
 		fallos += 1
@@ -113,7 +137,7 @@ func _ejecutar() -> void:
 	if pausa != null:
 		pausa.alternar()
 		await _esperar(8)
-		_guardar("06-pausa")
+		_guardar("08-pausa")
 	else:
 		push_error("La escena no expone el nodo Pausa para la captura")
 		fallos += 1
@@ -121,7 +145,7 @@ func _ejecutar() -> void:
 	origen.free()
 	await _esperar(3)
 	await _liberar_audio()
-	print("CAPTURAS: 6 previstas; fallos=", fallos)
+	print("CAPTURAS: 8 previstas; fallos=", fallos)
 	quit(1 if fallos > 0 else 0)
 
 func _esperar(fotogramas: int) -> void:

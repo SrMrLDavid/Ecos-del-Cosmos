@@ -1,9 +1,16 @@
-name: Godot 4.7.2 headless checks
+name: Godot 4.7.2 checks and visual review
 
 on:
   push:
     branches:
       - "chatgpt/**"
+    paths:
+      - ".github/workflows/godot-headless.yml"
+      - "juego/**"
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    branches:
+      - "chatgpt/ORIGIN001-admin-consola-pruebas-20261226"
     paths:
       - ".github/workflows/godot-headless.yml"
       - "juego/**"
@@ -22,8 +29,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Checkout
+      - name: Checkout exact PR head (or pushed revision)
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Download Godot 4.7.2
         shell: bash
@@ -49,7 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
-          for SCRIPT in prueba_cinematica_fases.gd prueba_traspaso_cinematica.gd prueba_microcinematica.gd; do
+          for SCRIPT in prueba_cinematica_fases.gd prueba_traspaso_cinematica.gd prueba_microcinematica.gd prueba_consola_admin.gd; do
             echo "::group::${SCRIPT}"
             timeout 120s "$GODOT" --headless --audio-driver Dummy --path juego --script "res://pruebas/${SCRIPT}"
             echo "::endgroup::"
@@ -175,3 +184,33 @@ jobs:
           else
             echo "::error::No se pudo instalar GDB; no hay traza nativa disponible."
           fi
+
+      - name: Install Xvfb and software rendering support
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+
+      - name: Capture menu, loading, opening, microcinematic and pause
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$GITHUB_WORKSPACE/.godot-ci/Godot_v4.7.2-stable_linux.x86_64"
+          mkdir -p artifacts/visual-review
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_revision_visual.gd
+          rm -rf juego/capturas
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_carga_visual.gd
+          test -n "$(find juego/capturas -maxdepth 1 -type f -name '*.png' -print -quit)"
+          cp juego/capturas/*.png artifacts/visual-review/
+          timeout 150s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_apertura_visual.gd
+          timeout 90s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_microcinematica_visual.gd
+
+      - name: Upload visual review artifact
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: origin001-visual-review-1280x720-${{ github.event.pull_request.head.sha || github.sha }}
+          path: artifacts/visual-review/*.png
+          if-no-files-found: error
+          retention-days: 7

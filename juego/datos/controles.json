@@ -109,6 +109,12 @@
         "eje": 2,
         "signo": 1
       }
+    },
+    "admin_consola": {
+      "teclas": [
+        "F10"
+      ],
+      "mando": null
     }
   }
 }

@@ -43,6 +43,7 @@ var conchas: Array = []
 var planetas_sistema: Array = []
 
 func _ready() -> void:
+	add_to_group("admin_objetivo")
 	captura = "--captura" in OS.get_cmdline_user_args()
 	Partida.asegurar()
 	var pm := Partida.mundo()
@@ -60,8 +61,14 @@ func _ready() -> void:
 	add_child(Pausa.new())
 
 func _preparar_fase(indice: int) -> void:
-	if fases_preparadas.get(indice, false):
+	# La consola permite volver a fases ya liberadas; el indicador por sí solo no basta.
+	# La fase 4 reutiliza la raíz 3 (colisión/enfriamiento).
+	var clave_raiz := 3 if indice == 4 else indice
+	if fases_preparadas.get(indice, false) and raices.has(clave_raiz) and is_instance_valid(raices[clave_raiz]):
 		return
+	fases_preparadas.erase(indice)
+	if indice == 4 and not raices.has(3):
+		fases_preparadas.erase(3)
 	match indice:
 		0:
 			_crear_universo()
@@ -430,6 +437,28 @@ func _crear_lunas(listas: bool) -> void:
 		nodo.material_override = m
 		nodo.set_meta("orb", float(d["orbita_rel"]) * 2.6 * 1.25 * 0.5 + 1.4); nodo.set_meta("ang", float(i) * 2.1); nodo.set_meta("sent", d["sentido"]); nodo.set_meta("incl", 0.12 * float(i % 3))
 		r.add_child(nodo); lunas_nodos.append(nodo); i += 1
+
+## Interfaz de la ConsolaAdmin para inspeccionar y recorrer la apertura sin reiniciar.
+func admin_estado() -> Dictionary:
+	return {"escena": "cinematica_inicio", "fase": fase, "tiempo": snappedf(t, 0.1), "terminado": terminado, "semilla": Partida.semilla}
+
+func admin_ejecutar(comando: String, args: Array) -> String:
+	match comando:
+		"fase":
+			if args.is_empty(): return "Fases: 0 expansión, 1 galaxia, 2 sistema joven, 3 impactos, 4 mundo enfriado, 5 origen celular."
+			var destino := clampi(int(args[0]), 0, 5)
+			terminado = false
+			en_montaje = false
+			t = T_FASES[destino]
+			_mostrar_fase(destino)
+			boton_saltar.visible = true
+			_mover_camara()
+			return "Vista trasladada a fase %d (%s)." % [destino, ["expansión", "galaxia", "sistema joven", "impactos", "mundo", "origen celular"][destino]]
+		"omitir_cinematica":
+			_saltar_cinematica()
+			return "Se solicitó omitir la cinemática y entrar en la etapa inicial."
+		_ :
+			return "Comando no disponible durante la cinemática: %s. Usa fase [0-5] u omitir_cinematica." % comando
 
 func _process(delta: float) -> void:
 	if terminado: return

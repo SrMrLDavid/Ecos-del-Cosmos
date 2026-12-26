@@ -1,10 +1,12 @@
 name: ORIGIN 001 rendered visual review
+# Consola Admin: la rama de herramientas comparte revisión de regresión y paquete fuente con ORIGIN 001.
 
 on:
   push:
     branches:
       - "chatgpt/ORIGIN001-010A6.1-audio-sobre-PR60-corregido-20261220"
       - "chatgpt/ORIGIN001-010A6.2-revision-visual-cinematica-20261220"
+      - "chatgpt/ORIGIN001-admin-consola-pruebas-20261226"
     paths:
       - ".github/workflows/010a-rendered-preview.yml"
       - "juego/**"

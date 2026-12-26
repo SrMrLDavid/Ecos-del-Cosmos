@@ -72,6 +72,7 @@ var tarjeta_ayuda_entrada: PanelContainer
 var temblor := 0.0
 
 func _ready() -> void:
+	add_to_group("admin_objetivo")
 	captura = "--captura" in OS.get_cmdline_user_args()
 	if captura: Cargador.fundir_a(0.0, 0.01)
 	Partida.asegurar()
@@ -485,6 +486,74 @@ func _process(delta: float) -> void:
 	t_guardado += delta; Partida.segundos_jugados += delta
 	if t_guardado > 20.0 and not captura: t_guardado = 0.0; _guardar()
 	if captura: _capturar()
+
+## Interfaz controlada por ConsolaAdmin. Solo existe para acelerar pruebas locales.
+func admin_estado() -> Dictionary:
+	return {"escena": "protocelula", "fase": sim.fase, "membrana": sim.membrana, "quimica": sim.carga.duplicate(), "adn": sim.adn, "pulsos": sim.pulsos_sentidos, "divisiones": sim.divisiones, "mejoras": sim.mejoras.duplicate()}
+
+func admin_ejecutar(comando: String, args: Array) -> String:
+	match comando:
+		"llenar_quimica":
+			for k in 3: sim.carga[k] = SimCelula.NECESARIAS
+			if sim.fase == "quimica": sim.fase = "lista"
+			b_accion.visible = sim.fase == "lista"
+			_actualizar_ui()
+			return "Química completada. La célula ya puede dividirse."
+		"adn":
+			var cantidad := clampi(int(args[0]) if args.size() > 0 else 500, 0, 1000000)
+			sim.adn = cantidad
+			_actualizar_ui()
+			return "ADN establecido en %d." % sim.adn
+		"membrana":
+			sim.membrana = clampf(float(args[0]) if args.size() > 0 else 100.0, 0.0, 100.0)
+			_actualizar_ui()
+			return "Membrana: %.1f%%." % sim.membrana
+		"dividir":
+			if sim.fase == "quimica":
+				for k in 3: sim.carga[k] = SimCelula.NECESARIAS
+				sim.fase = "lista"
+			if sim.fase != "lista": return "La división requiere fase lista; usa desbloquear_evolucion para preparar una prueba completa."
+			_accion()
+			return "Orden de división enviada; se conserva la microcinemática de división."
+		"desbloquear_evolucion":
+			if sim.fase == "quimica" or sim.fase == "lista":
+				if sim.fase == "quimica":
+					for k in 3: sim.carga[k] = SimCelula.NECESARIAS
+					sim.fase = "lista"
+				if sim.dividir(): _hijas()
+			if hijas_nodos.is_empty(): _hijas()
+			sim.divisiones = maxi(sim.divisiones, 1)
+			sim.pulsos_sentidos = SimCelula.PULSOS_META
+			sim.fase = "completo"
+			sim.adn = maxi(sim.adn, 10000)
+			if not "protocelula" in Partida.completadas: Partida.completadas.append("protocelula")
+			panel_fin.visible = true
+			_actualizar_ui()
+			return "Protocélula completada en memoria para pruebas: descendientes creados y 10000 ADN mínimo. El guardado normal está bloqueado."
+		"pulsos":
+			if sim.fase not in ["dividida", "completo"]: return "Primero debes dividirte."
+			if hijas_nodos.is_empty(): _hijas()
+			sim.divisiones = maxi(sim.divisiones, 1)
+			sim.pulsos_sentidos = SimCelula.PULSOS_META
+			sim.fase = "completo"
+			if not "protocelula" in Partida.completadas: Partida.completadas.append("protocelula")
+			panel_fin.visible = true
+			_actualizar_ui()
+			return "Pulsos completados en memoria. La etapa celular queda marcada como terminada; el guardado normal está bloqueado."
+		"evolucionar":
+			if args.is_empty(): return "Partes disponibles: " + str(Genoma.PARTES.keys())
+			var parte := str(args[0])
+			if not Genoma.PARTES.has(parte): return "Parte desconocida. Usa evolucionar sin argumentos para listar opciones."
+			if sim.fase not in ["dividida", "completo"]:
+				sim.fase = "completo"; sim.pulsos_sentidos = SimCelula.PULSOS_META
+			if hijas_nodos.is_empty(): _hijas()
+			sim.divisiones = maxi(sim.divisiones, 1)
+			sim.adn = maxi(sim.adn, int(Genoma.PARTES[parte]["coste"]))
+			_evolucionar(parte)
+			_actualizar_ui()
+			return "Evolución aplicada: %s." % parte if sim.tiene(parte) else "No se pudo aplicar esa evolución."
+		_ :
+			return "Comando no disponible en la etapa celular: %s." % comando
 
 func _recoger() -> void:
 	Partida.pulsos = sim.pulsos_sentidos; Partida.mejoras = sim.mejoras.duplicate(); Partida.adn = sim.adn; Partida.macro = sim.macro
