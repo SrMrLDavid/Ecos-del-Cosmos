@@ -13,6 +13,8 @@ static var mejoras: Array = []         # partes del genoma evolucionadas
 static var adn := 0
 static var macro := Vector3.ZERO       # posición macroscópica (mm) dentro del hábitat; (0,0,0) = inicio
 static var segundos_jugados := 0.0
+## Se activa al desbloquear la consola: evita que las pruebas contaminen ranuras normales.
+static var modo_pruebas := false
 static var _cache: Dictionary = {}
 static var _cache_sem := -1
 ## La escena en juego la registra para que `guardar_ahora()` (pausa, segundo plano) recoja el estado vivo antes de escribir.
@@ -91,6 +93,9 @@ static func a_diccionario() -> Dictionary:
 
 ## Guarda en la ranura activa (escritura verificada con copia de la anterior; ver `Partidas`).
 static func guardar() -> bool:
+	if modo_pruebas:
+		Registro.anotar("aviso", "guardado omitido: el modo de pruebas protege las ranuras normales durante esta sesión")
+		return false
 	Partidas.preparar()
 	if not Partidas.escribir(Partidas.activa, a_diccionario()): return false
 	Eventos.emitir(Eventos.PARTIDA_GUARDADA, {"etapa": etapa, "pulsos": pulsos, "ranura": Partidas.activa})
