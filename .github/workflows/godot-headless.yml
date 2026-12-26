@@ -8,6 +8,7 @@ on:
       - ".github/workflows/godot-headless.yml"
       - "juego/**"
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches:
       - "chatgpt/ORIGIN001-admin-consola-pruebas-20261226"
     paths:
