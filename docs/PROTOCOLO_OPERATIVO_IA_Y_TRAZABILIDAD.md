@@ -48,7 +48,7 @@ Si dos fuentes chocan:
 
 ## 4. Planificación obligatoria antes de cada bloque de trabajo
 
-Antes de editar, investigar de forma extensa o ejecutar una tarea multietapa, crear o actualizar un plan que incluya:
+Antes de editar, investigar de forma extensa o ejecutar una tarea multietapa, crear o actualizar un plan que incluya la [Plantilla de plan de trabajo](PLANTILLA_PLAN_TRABAJO.md) (o una tarjeta Trello equivalente si el alcance es pequeño):
 
 - ID/nombre de tarea y fase/entrada oficial a la que pertenece.
 - Objetivo y problema que resuelve.
@@ -213,7 +213,7 @@ Este protocolo puede evolucionar. Cualquier agente puede proponer mejoras cuando
 
 ## 15. Instrucción breve para cualquier agente
 
-Antes de actuar: lee este protocolo, `docs/COLMENA.md`, la documentación de la fase, la tarjeta Trello y el último relevo; consulta el estado real de ramas/PR.
+Antes de actuar: lee este protocolo, la [Plantilla de plan de trabajo](PLANTILLA_PLAN_TRABAJO.md), `docs/COLMENA.md`, la documentación de la fase, la tarjeta Trello y el último relevo; consulta el estado real de ramas/PR.
 
 Mientras actúas: trabaja en una rama y con alcance definido; registra hitos, decisiones, fuentes, cambios, errores y pruebas a medida que ocurren; adapta el plan sin alterar el canon por tu cuenta.
 
