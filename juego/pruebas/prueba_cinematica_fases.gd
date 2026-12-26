@@ -235,7 +235,7 @@ func _ejecutar() -> void:
 		"la cámara se acerca lo suficiente para leer el contacto entre cuerpos")
 	comprobar(camara_impacto.fov <= 50.0,
 		"el encuadre utiliza un zoom cinematográfico cercano durante el impacto")
-	var evento_actual := cinematica.get("evento_cosmico") as Dictionary
+	var evento_actual: Dictionary = cinematica.get("evento_cosmico")
 	if str(evento_actual.get("id", "")) == CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
 		comprobar(posicion_impactor_cerca.length() <= distancia_contacto + 0.2,
 			"el impactor alcanza el radio de contacto visible antes de la colisión")
