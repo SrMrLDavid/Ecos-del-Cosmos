@@ -155,7 +155,7 @@ func _bloquear() -> void:
 	zona_acceso.visible = true
 	entrada_clave.clear()
 	boton.text = "🔒 Admin"
-	_anotar("Consola bloqueada. El estado de la partida no se revierte.")
+	_anotar("Consola bloqueada. El modo de pruebas y el bloqueo de guardado siguen activos hasta cerrar el juego.")
 
 func _ejecutar_texto(texto: String) -> void:
 	var limpio := texto.strip_edges()
@@ -188,7 +188,7 @@ func _ejecutar_texto(texto: String) -> void:
 		return
 	var resultado: Variant = objetivo.call("admin_ejecutar", comando, args)
 	_anotar(str(resultado))
-	if comando in ["dividir", "omitir_cinematica"]:
+	if comando in ["dividir", "omitir_cinematica", "fase"]:
 		panel.visible = false
 
 func _objetivo_activo() -> Node:
