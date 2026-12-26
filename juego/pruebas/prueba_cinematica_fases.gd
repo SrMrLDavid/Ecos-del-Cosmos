@@ -174,6 +174,8 @@ func _ejecutar() -> void:
 	var proyectiles: Array = cinematica.get("proyectiles")
 	var datos_impacto: Dictionary = proyectiles[0]
 	var distancia_inicio: float = (datos_impacto["inicio"] as Vector3).length()
+	# El punto de contacto se aproxima a la suma de radios físicos; el factor 0.95
+	# compensa la pequeña diferencia entre el radio nominal y la silueta renderizada.
 	var distancia_contacto: float = float(cinematica.get("radio_objetivo")) + float(cinematica.get("radio_impactador")) * 0.95
 	comprobar(distancia_inicio > distancia_contacto + 0.8 and distancia_inicio < distancia_contacto + 3.0,
 		"el impactor inicia el acercamiento desde su posición orbital relativa, sin teletransportarse")
