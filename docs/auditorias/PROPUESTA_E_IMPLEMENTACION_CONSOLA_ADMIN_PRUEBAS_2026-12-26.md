@@ -68,3 +68,11 @@ La integración está en la PR borrador [#65](https://github.com/SrMrLDavid/Ecos
 ## Protección de partidas añadida
 
 Al desbloquear el modo, `Partida.modo_pruebas` se activa para toda la sesión. `Partida.guardar()` devuelve `false` antes de tocar disco, incluidos los guardados automáticos de la etapa celular. Los comandos `desbloquear_evolucion` y `pulsos` ya no intentan guardar. El modo no se desactiva al bloquear la interfaz: se reinicia al cerrar el proceso, de modo que no se puede reanudar el autoguardado accidentalmente en una partida alterada por trucos. Prueba añadida para confirmar que la escritura se bloquea sin preparar ni modificar las ranuras.
+
+
+## Ajustes de inspección visual y recorridos repetidos
+
+- El comando `fase [0-5]` reconstruye una fase si la cinemática ya había liberado sus nodos, para permitir volver a una toma sin reiniciar toda la partida.
+- La captura visual `captura_revision_visual.gd` incluye ahora dos imágenes dedicadas: pantalla de acceso y consola desbloqueada.
+- La primera inspección del artefacto mostró que el botón Admin se superponía al HUD superior derecho. Se reubicó en la franja inferior derecha, encima de los controles de acción y fuera del HUD. También se sustituyó el conteo de líneas visual de RichTextLabel por un contador explícito para que el historial no se limpie al abrir.
+- `desbloquear_evolucion`, `pulsos` y `evolucionar` crean las dos hijas visuales incluso si la partida cargada ya estaba marcada como completa, de modo que se pueda inspeccionar el resultado.
