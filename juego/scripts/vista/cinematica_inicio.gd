@@ -928,10 +928,11 @@ func _crear_acrecion(impacto: Dictionary) -> void:
 func _animar_acrecion(delta: float) -> void:
 	for i in range(fragmentos_acrecion.size() - 1, -1, -1):
 		var dato: Dictionary = fragmentos_acrecion[i]
-		var nodo: MeshInstance3D = dato["nodo"]
-		if not is_instance_valid(nodo):
+		var nodo_referencia: Variant = dato.get("nodo")
+		if not is_instance_valid(nodo_referencia) or not nodo_referencia is MeshInstance3D:
 			fragmentos_acrecion.remove_at(i)
 			continue
+		var nodo: MeshInstance3D = nodo_referencia as MeshInstance3D
 		var tipo: String = str(dato["tipo"])
 		if tipo == "orbital":
 			dato["angulo"] = float(dato["angulo"]) + delta * float(dato["velocidad"])
