@@ -68,7 +68,7 @@ jobs:
           "$GODOT" --version
           "$GODOT" --headless --audio-driver Dummy --editor --path juego --import --quit
 
-      - name: Run orbit, impact, opening and microcinematic contract tests on exact SHA
+      - name: Run orbit, impact, opening and microcinematic contract tests with transient debris disk
         shell: bash
         run: |
           set -euo pipefail
