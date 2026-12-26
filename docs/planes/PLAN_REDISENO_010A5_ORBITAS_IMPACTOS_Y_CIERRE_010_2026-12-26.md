@@ -295,3 +295,11 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - Revisión humana de las capturas: sistema joven legible con pistas orbitales diferenciadas; aproximación y contacto en 24.5 s visibles; fragmentos y reacreción aparecen. Deuda restante: el disco de escombros y el cascarón todavía dominaban el encuadre.
 - Refinamiento posterior en HEAD `3d26e2d8b05cf49cc7f811500be18f76281c5b79`: FOV de cámara más cerrado durante el impacto, disco más fino y menos opaco, cascarón local menor y menos intenso; el plano de enfriamiento abre ligeramente el encuadre.
 - Validación actual de HEAD `3d26e2d8b05cf49cc7f811500be18f76281c5b79`: headless+visual PR run `51902038067` y paquete PR run `51902038075` pendientes; package push run `51902034322` también se inició. Inspeccionar artefactos nuevos antes de decidir si la deuda visual está resuelta.
+
+
+### Banda de escombros temporal y última comprobación (26-dic-2026)
+- La revisión visual del HEAD `3d26e2d...` confirmó que la cámara de impacto se acercó, el contacto era legible y había eyección de fragmentos; aun así, el disco orbital permanecía demasiado marcado en tomas posteriores.
+- El disco de escombros ahora es una banda más fina (`outer-inner = 0.15`), con transparencia y alpha inicial 0.18; se desvanece a cero y se oculta tras 3.5 s. Los fragmentos individuales siguen representando material ligado/escape.
+- Se añadieron aserciones para verificar geometría/transparencia del disco y FOV de impacto cercano.
+- HEAD actual de PR #67: `f4a373e49ba15ff0c2adf39e8ac294909608bf86`.
+- Validación unificada final: paquete run `51902526287` (en curso), que ejecuta importación, pruebas dirigidas, suites funcionales/UI, diagnósticos, audio, capturas renderizadas y ZIP fuente en un mismo SHA.
