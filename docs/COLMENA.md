@@ -2212,4 +2212,4 @@ Se leyeron README, licencias y muestras de código (no solo descripciones) de se
 - Hoimar/Planet-Generator (MIT confirmado por LICENSE/README): quadtree esférico de seis caras, LOD, cola de trabajos y origen flotante; README declara pruebas Godot 3.x, requiere port y validación 4.7.2.
 - TsokasGit/primitive-voxels-godot (CC0): Marching Cubes, chunks, streaming, densidad/material, cuevas y edición. Candidato futuro para terreno local, no para simulación de colisión planetaria.
 
-No se instaló ni copió código/activos. Los seis candidatos quedan como fuentes de patrones y pruebas aisladas, no como dependencias integradas. Se conectan a §14.139, §14.140, PR #38 y tareas Trello AUD-052–AUD-056. El objetivo multiplataforma requiere validar cada dependencia y exportación en PC/móvil/consola compatible.
+No se instaló ni copió código/activos. Los seis candidatos quedan como fuentes de patrones y pruebas aisladas, no como dependencias integradas. Se conectan a §14.139, §14.140, PR #38 y tareas Trello AUD-052, AUD-053 y AUD-059–AUD-061. El objetivo multiplataforma requiere validar cada dependencia y exportación en PC/móvil/consola compatible.
