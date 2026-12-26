@@ -6,6 +6,7 @@ on:
     branches:
       - "chatgpt/ORIGIN001-010A6.2-revision-visual-cinematica-20261220"
       - "chatgpt/ORIGIN001-admin-consola-pruebas-20261226"
+      - "chatgpt/ORIGIN001-010A5-impactos-reacrecion-20261226-v2"
     paths:
       - ".github/workflows/010a-package-review.yml"
       - "juego/**"
@@ -172,11 +173,11 @@ jobs:
           ==============================================================
           Tipo de entrega: proyecto fuente Godot (sin ejecutable exportado)
           Repositorio: SrMrLDavid/Ecos-del-Cosmos
-          Pull request: #62 (borrador, sin fusionar)
+          Pull request: #67 (borrador, apilada sobre #65 → #62; sin fusionar)
           Rama: $GITHUB_REF_NAME
           Commit SHA exacto: $REVISION
           Fecha de preparación UTC: $PACKAGE_DATE_UTC
-          Commit base 010A.6.1 / PR #61: 59a3800b480e20aabc944e340af8fc42be10bf60
+          Cadena base: PR #62 → PR #65 (Consola Admin) → PR #67 (rediseño cinematográfico 010A.5).
           Godot: 4.7.2 estable
           Renderizador: Compatibility
           Proyecto: juego/project.godot
