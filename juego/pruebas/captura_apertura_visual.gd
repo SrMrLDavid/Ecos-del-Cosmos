@@ -2,7 +2,7 @@ extends SceneTree
 ## Renderiza la apertura real completa para inspeccionar sus fases, cámara y continuidad.
 ## Ejecuta con Xvfb + OpenGL Compatibility. Las capturas son artefactos de CI, no recursos del juego.
 
-const TIEMPOS := [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 24.0, 24.45, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]
+const TIEMPOS := [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 24.0, 24.45, 24.5, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]
 var fallos := 0
 var salida := ""
 
