@@ -142,10 +142,11 @@ func _validar_clave(valor: String) -> void:
 		entrada_clave.clear()
 		return
 	desbloqueada = true
+	Partida.modo_pruebas = true
 	zona_acceso.visible = false
 	zona_consola.visible = true
 	boton.text = "⚙ Consola"
-	_anotar("Modo administrador activado para esta sesión.")
+	_anotar("Modo administrador activado. Guardado normal BLOQUEADO hasta cerrar el juego para proteger tus partidas.")
 	entrada_comando.grab_focus()
 
 func _bloquear() -> void:
@@ -187,6 +188,8 @@ func _ejecutar_texto(texto: String) -> void:
 		return
 	var resultado: Variant = objetivo.call("admin_ejecutar", comando, args)
 	_anotar(str(resultado))
+	if comando in ["dividir", "omitir_cinematica"]:
+		panel.visible = false
 
 func _objetivo_activo() -> Node:
 	var nodos := get_tree().get_nodes_in_group("admin_objetivo")
