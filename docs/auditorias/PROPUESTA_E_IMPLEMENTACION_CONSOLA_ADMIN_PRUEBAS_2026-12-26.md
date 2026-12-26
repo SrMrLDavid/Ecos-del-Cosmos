@@ -2,7 +2,7 @@
 
 **Fecha:** 2026-12-26  
 **Estado:** primera integración en rama separada; pendiente CI y revisión de funcionamiento.  
-**Rama:** `feature/consola-admin-pruebas-20261226`  
+**Rama:** `chatgpt/ORIGIN001-admin-consola-pruebas-20261226`  
 **Base:** HEAD de PR #62 al iniciar el trabajo.
 
 ## Objetivo
@@ -58,3 +58,8 @@ El mismo contrato permitirá agregar herramientas de inspección y saltos a etap
 ## Límites de validación
 
 Esta integración no está aceptada todavía. Se requiere importación Godot, prueba headless, comprobación visual/táctil de la interfaz, ejecución real de comandos, verificación de que el guardado ocurre solo cuando se indica y revisión de que el modo no se filtra a escenas que no lo admiten. No cambia la numeración de ORIGIN ni desbloquea 010B. PR #62 sigue separada y `main` no se modifica.
+
+
+## Pull Request y automatización
+
+La integración está en la PR borrador [#65](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/65), apilada sobre la rama de PR #62. La PR #64 se cerró sin fusionar porque su rama inicial no coincidía con el filtro de CI; la PR #65 usa la convención `chatgpt/**`. Se añadió la rama a los workflows de revisión visual y paquete, y la prueba de consola al workflow headless. Las ejecuciones aún deben confirmarse sobre el último SHA.
