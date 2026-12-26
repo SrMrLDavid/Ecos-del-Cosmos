@@ -17,6 +17,7 @@ buses/default_bus_layout="res://default_bus_layout.tres"
 
 Cargador="*res://scripts/nucleo/cargador.gd"
 DetectorEntrada="*res://scripts/nucleo/detector_entrada.gd"
+ConsolaAdmin="*res://scripts/nucleo/consola_admin.gd"
 
 [display]
 
