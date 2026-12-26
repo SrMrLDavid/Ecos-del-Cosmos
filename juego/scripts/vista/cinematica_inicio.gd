@@ -334,9 +334,9 @@ func _crear_colision() -> void:
 		var tramo := dir.cross(Vector3.UP).normalized() * rng.randf_range(-0.55, 0.55) * 2.6 # impacto oblicuo
 		nodo.position = inicio; r.add_child(nodo)
 		proyectiles.append({"nodo": nodo, "inicio": inicio, "fin": dir * 2.6 * 0.5 + tramo, "t_llegada": T_PRIMER_CHOQUE + T_ENTRE_CHOQUES * float(i - 1), "t_salida": 20.5 + 0.3 * float(i), "hecho": false, "radio": rad_p})
-	# Ondas que ya atraviesan el lugar del choque.
+	# Dos frentes tenues atraviesan el lugar del choque sin cubrir los cuerpos.
 	var c := Node3D.new(); c.name = "Fuente"; c.position = Vector3(-90, 12, -40); r.add_child(c)
-	for i in 3:
+	for i in 2:
 		var s2 := _concha_onda(Color(0.6, 0.85, 1.0)); s2.name = "Onda%d" % i; c.add_child(s2)
 
 const FONDO_ORIGEN := {
