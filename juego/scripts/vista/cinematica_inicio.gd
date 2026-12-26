@@ -1055,7 +1055,7 @@ func _terminar() -> void:
 	await Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false)
 
 func _capturar() -> void:
-	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:
+	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 24.0, 24.45, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:
 		if t >= ts and not capturas_hechas.has(ts):
 			capturas_hechas[ts] = true
 			get_viewport().get_texture().get_image().save_png("/tmp/claude-0/cap_%s.png" % str(ts).replace(".", "_"))
