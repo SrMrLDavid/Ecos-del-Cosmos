@@ -36,6 +36,7 @@ var indice_impactador_principal := -1
 var radio_objetivo := 1.82
 var radio_impactador := 0.7
 var resultado_impacto: Dictionary = {}
+var evento_cosmico: Dictionary = {}
 var disco_escombros: MeshInstance3D
 var capa_fundida: MeshInstance3D
 var luz_choque: OmniLight3D
@@ -228,6 +229,7 @@ func _crear_galaxia() -> void:
 
 func _crear_sistema_joven() -> void:
 	var r := Node3D.new(); add_child(r); raices[2] = r
+	evento_cosmico = CatalogoEventosCosmicos.seleccionar(formacion, Partida.semilla)
 	var e: Dictionary = mundo["datos_sistema"]["estrella"]
 	var est := MeshInstance3D.new(); var sm := SphereMesh.new()
 	var rad: float = clampf(e["radio_rsol"] * 2.4, 1.4, 6.0)
@@ -288,11 +290,20 @@ func _crear_sistema_joven() -> void:
 		var nodo_ascendente := float(i) * 0.73
 		var fase_orbital := float(i) * 0.9 + 0.4
 		if i == indice_impactador_principal:
-			dist = 32.5
-			excentricidad = 0.20
-			inclinacion = deg_to_rad(15.0)
-			nodo_ascendente = -3.025
-			fase_orbital = -2.16
+			if str(evento_cosmico.get("id", CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO)) == CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
+				# Solo el evento seleccionado como impacto recibe una órbita de encuentro.
+				dist = 32.5
+				excentricidad = 0.20
+				inclinacion = deg_to_rad(15.0)
+				nodo_ascendente = -3.025
+				fase_orbital = -2.16
+			else:
+				# Los eventos sin contacto conservan una órbita amplia.
+				dist = 34.0
+				excentricidad = 0.07
+				inclinacion = deg_to_rad(8.0 + float(i) * 1.5)
+				nodo_ascendente = -1.85
+				fase_orbital = 0.35
 		nodo.set_meta("id_cuerpo", "protoplaneta_%02d" % i)
 		nodo.set_meta("masa", masa)
 		nodo.set_meta("radio_visual", radio_cuerpo)
@@ -459,13 +470,25 @@ func _crear_colision() -> void:
 		"hecho": false,
 		"radio": radio_impactador,
 		"masa": masa_impactador,
+		"tipo_evento": str(evento_cosmico.get("id", CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO)),
 	})
 
 func _generar_resultado_impacto(masa_objetivo: float, masa_impactador: float, semilla: int) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = semilla + 413
-	var angulo := rng.randf_range(22.0, 62.0)
+	var angulo := float(evento_cosmico.get("angulo_grados", rng.randf_range(22.0, 62.0)))
 	var relacion := clampf(masa_impactador / maxf(masa_objetivo, 0.001), 0.05, 1.5)
+	var tipo_evento := str(evento_cosmico.get("id", CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO))
+	if tipo_evento != CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
+		return {
+			"tipo": tipo_evento,
+			"angulo_grados": angulo,
+			"relacion_masas": relacion,
+			"fraccion_reacretada": 1.0,
+			"fraccion_ligada": 0.0,
+			"fraccion_escapa": 0.0,
+			"masa_total_relativa": masa_objetivo + masa_impactador,
+		}
 	var fraccion_ligada := clampf(0.09 + (angulo / 90.0) * 0.16 + relacion * 0.03, 0.10, 0.28)
 	var fraccion_escapa := clampf(0.03 + (angulo / 90.0) * 0.07, 0.03, 0.12)
 	var fraccion_reacretada := 1.0 - fraccion_ligada - fraccion_escapa
@@ -521,7 +544,7 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 			var tangente := Vector3.UP.cross(normal).normalized()
 			var inicio_fallback := normal * (radio_objetivo + radio_impactador + 4.0)
 			var fin_fallback := normal * (radio_objetivo + radio_impactador * 0.95)
-			proyectiles.append({"nodo": cuerpo_impactador_sistema, "inicio": inicio_fallback, "fin": fin_fallback, "control": inicio_fallback.lerp(fin_fallback, 0.5) + tangente * 1.0, "t_llegada": T_PRIMER_CHOQUE, "t_salida": 20.5, "hecho": false, "radio": radio_impactador, "masa": 0.35})
+			proyectiles.append({"nodo": cuerpo_impactador_sistema, "inicio": inicio_fallback, "fin": fin_fallback, "control": inicio_fallback.lerp(fin_fallback, 0.5) + tangente * 1.0, "t_llegada": T_PRIMER_CHOQUE, "t_salida": 20.5, "hecho": false, "radio": radio_impactador, "masa": 0.35, "tipo_evento": str(evento_cosmico.get("id", CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO))})
 		var p: Dictionary = proyectiles[0]
 		p["nodo"] = cuerpo_impactador_sistema
 		if not p.has("inicio_base"):
@@ -534,10 +557,22 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 			var inicio_relativo := inicio_orbital
 			if inicio_relativo.length() < distancia_contacto + 1.2:
 				inicio_relativo = normal_orbital * (distancia_contacto + 1.2)
-			var fin_relativo := normal_orbital * distancia_contacto
 			var tangente_orbital := Vector3.UP.cross(normal_orbital).normalized()
 			if tangente_orbital.length_squared() < 0.01: tangente_orbital = Vector3.RIGHT
-			var control_relativo := inicio_relativo.lerp(fin_relativo, 0.5) + tangente_orbital * 1.0 + Vector3.UP * 0.35
+			var tipo_evento := str(p.get("tipo_evento", CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO))
+			var fin_relativo: Vector3
+			var control_relativo: Vector3
+			if tipo_evento == CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
+				fin_relativo = normal_orbital * distancia_contacto
+				control_relativo = inicio_relativo.lerp(fin_relativo, 0.5) + tangente_orbital * 1.0 + Vector3.UP * 0.35
+			else:
+				# Curva de pasada: extremos opuestos y periastro separado de la superficie.
+				var margen := float(evento_cosmico.get("margen_pasada", 0.7))
+				var radio_pasada := distancia_contacto + margen
+				var longitud := maxf(inicio_relativo.length(), radio_pasada + 2.0)
+				inicio_relativo = normal_orbital * longitud
+				fin_relativo = -normal_orbital * longitud
+				control_relativo = tangente_orbital * (radio_pasada * 2.0)
 			p["inicio_base"] = inicio_relativo
 			p["fin_base"] = fin_relativo
 			p["control_base"] = control_relativo
@@ -712,7 +747,7 @@ func _crear_lunas(listas: bool) -> void:
 
 ## Interfaz de la ConsolaAdmin para inspeccionar y recorrer la apertura sin reiniciar.
 func admin_estado() -> Dictionary:
-	return {"escena": "cinematica_inicio", "fase": fase, "tiempo": snappedf(t, 0.1), "terminado": terminado, "semilla": Partida.semilla}
+	return {"escena": "cinematica_inicio", "fase": fase, "tiempo": snappedf(t, 0.1), "terminado": terminado, "semilla": Partida.semilla, "evento_cosmico": str(evento_cosmico.get("id", "sin_seleccionar"))}
 
 func admin_ejecutar(comando: String, args: Array) -> String:
 	match comando:
@@ -845,7 +880,10 @@ func _animar_colision(delta: float) -> void:
 		p["nodo"].position = inicio_trayectoria * inversa * inversa + control_trayectoria * 2.0 * inversa * ease_u + fin_trayectoria * ease_u * ease_u
 		if u >= 1.0:
 			p["hecho"] = true
-			_impacto(p)
+			if str(p.get("tipo_evento", CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO)) == CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
+				_impacto(p)
+			else:
+				_registrar_pasada_sin_contacto(p)
 	if luz_choque.light_energy > 0.0:
 		luz_choque.light_energy = maxf(0.0, luz_choque.light_energy - delta * 14.0)
 	var mf := capa_fundida.material_override as StandardMaterial3D
@@ -857,6 +895,24 @@ func _animar_colision(delta: float) -> void:
 		if t >= ultimo: calor = clampf(1.0 - (t - ultimo) / 6.0, 0.0, 1.0)
 		else: calor = 0.6
 		mf.albedo_color.a = calor * 0.10
+
+## Un encuentro cercano o una pasada amplia no se convierten en impacto.
+## La malla solo recibe una deformación de marea breve y reversible.
+func _registrar_pasada_sin_contacto(p: Dictionary) -> void:
+	var tipo_evento := str(p.get("tipo_evento", CatalogoEventosCosmicos.ENCUENTRO_CERCANO))
+	if is_instance_valid(cuerpo_central):
+		var escala_base := Vector3.ONE * radio_objetivo
+		var factor := 1.045 if tipo_evento == CatalogoEventosCosmicos.ENCUENTRO_CERCANO else 1.015
+		cuerpo_central.scale = escala_base * Vector3(factor, 1.0 / factor, 1.0)
+		var marea := create_tween()
+		marea.tween_property(cuerpo_central, "scale", escala_base, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	var cuerpo: Node3D = p.get("nodo")
+	if is_instance_valid(cuerpo):
+		var fin_pasada: Vector3 = p.get("fin", Vector3.ZERO)
+		var salida := fin_pasada + fin_pasada.normalized() * 8.0
+		var retirada := create_tween().set_parallel(true)
+		retirada.tween_property(cuerpo, "position", salida, 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		retirada.tween_property(cuerpo, "scale", Vector3.ONE * radio_impactador * 0.55, 1.6)
 
 func _impacto(p: Dictionary) -> void:
 	choques_hechos += 1
