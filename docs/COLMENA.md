@@ -2250,7 +2250,7 @@ No se instaló ni copió código/activos. Los seis candidatos quedan como fuente
 ## 14.144 — Rediseño de órbitas, impactos, reacreción y formación planetaria (26-dic-2026)
 
 - Plan vivo y evidencia: [PLAN_REDISENO_010A5_ORBITAS_IMPACTOS_Y_CIERRE_010_2026-12-26.md](planes/PLAN_REDISENO_010A5_ORBITAS_IMPACTOS_Y_CIERRE_010_2026-12-26.md).
-- PR de implementación: [PR #67 — 010A.5 órbitas, impactos y reacreción](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/67), rama `chatgpt/ORIGIN001-010A5-impactos-reacrecion-20261226-v2`, HEAD actual `9229b95930c626102b015cf9634cec00fe56e333`.
+- PR de implementación: [PR #67 — 010A.5 órbitas, impactos y reacreción](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/67), rama `chatgpt/ORIGIN001-010A5-impactos-reacrecion-20261226-v2`, HEAD actual `7a497d802ac2ae9d1e783f818919b6f5e7ba0f7d`.
 - Cadena apilada y orden de revisión: PR #61 → PR #62 → PR #65 → PR #67. PR #67 incorpora la base vigente de PR #65; PR #66 se conserva como historial y está sustituida: **NO FUSIONAR**.
 - Se conservan identidades de objetivo e impactor entre vista orbital y plano cercano; órbitas elípticas/inclinadas diferenciadas, aproximación sin teletransporte, contacto calibrado, deformación del remanente, eyección, fragmentos y reparto determinista de masa entre reacreción, restos ligados y escape.
 - El disco de escombros es una banda fina/translúcida temporal que se desvanece y oculta. La revisión visual identificó que el halo naranja de choque seguía dominando el contacto; la capa fundida, luz local y cascarón de onda se redujeron y se añadieron aserciones para evitar que vuelva a crecer.
