@@ -1,0 +1,173 @@
+# Auditoría de continuidad cinematográfica 010A.5 — órbitas, impactos y reacreción (26-dic-2026)
+
+**Estado:** auditoría estática de código y trazabilidad. No se ha implementado la corrección descrita aquí.
+**PR de desarrollo:** [#62 — 010A.6.2](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/62), rama `chatgpt/ORIGIN001-010A6.2-revision-visual-cinematica-20261220`.
+**SHA de referencia verificado:** `03db0cab30cd7bb6f20e14b580afdf8f0e49f42a` (corrección de iluminación). Confirmar HEAD real otra vez antes de editar.
+**Colmena:** §14.144.
+**Trello:** [AUD-053 — Rediseño de órbitas, impactos y reacreción planetaria](https://trello.com/c/iIayLTVk/60-aud-053-redise%C3%B1o-de-%C3%B3rbitas-impactos-y-reacreci%C3%B3n-planetaria).
+
+## 1. Alcance revisado
+
+Se inspeccionó `juego/scripts/vista/cinematica_inicio.gd` en la rama de PR #62, incluyendo:
+- construcción de sistema joven y pistas orbitales;
+- construcción de la escena separada de colisión/enfriamiento;
+- movimiento de proyectiles e impactos;
+- generación y animación de fragmentos de acreción;
+- fases, cámara, liberación de raíces y traspaso a la etapa celular.
+
+También se consultaron `juego/scripts/nucleo/partida.gd`, la guía `docs/GUIA_PRUEBA_PO_010A.md`, el body y comentarios de PR #62, y la PR #65 apilada para herramientas de prueba.
+
+**No se inspeccionó el vídeo de referencia en esta auditoría:** no se localizó ni abrió su archivo en el contexto consultado. La secuencia propuesta debe contrastarse con ese vídeo cuando se recupere.
+
+## 2. Hallazgos de órbitas
+
+En `_crear_sistema_joven()` los cuerpos visibles se generan como esferas y reciben parámetros individuales:
+- semieje/distancia: `22.0 + i * 5.2`;
+- excentricidad: `0.015 + 0.012 * (i % 4)`;
+- inclinación: `-5.0 + i * 2.1` grados;
+- fase inicial: `i * 0.9 + 0.4`;
+- velocidad: `0.35 / sqrt(dist / 22.0)`.
+
+En `_animar_sistema()` se actualiza un radio polar simplificado y una coordenada vertical derivada de la inclinación. Las pistas se crean con toros concéntricos, orientación común salvo inclinación y baja opacidad.
+
+**Conclusión:** no son literalmente una sola órbita: los semiejes y velocidades difieren. Sin embargo, las inclinaciones están dentro de un intervalo pequeño (aprox. −5° a +5.5°), las pistas comparten una presentación muy parecida y los cuerpos son visualmente homogéneos. Desde la cámara actual es fácil leerlas como carriles coplanares o una misma órbita. La diferencia matemática no se traduce en legibilidad suficiente.
+
+## 3. Hallazgos de continuidad entre sistema e impacto
+
+La fase 2 construye los planetas del sistema joven dentro de una raíz propia. Al entrar en la fase 3 se libera la raíz anterior y se construye otra escena `ColisionYEnfriamiento`. La nueva escena no conserva referencias a los nodos planetarios de la fase 2 ni identifica cuál de esos cuerpos continúa como planeta objetivo.
+
+La fase de colisión construye directamente el cuerpo central final desde los datos del planeta seleccionado y crea una lista de impactores adicionales. Sus trayectorias se generan con direcciones aleatorias reproducibles por semilla, pero no se presentan con identidad, masa relativa o relación inequívoca con los cuerpos vistos en la fase 2.
+
+**Conclusión:** falta continuidad perceptible entre el sistema orbital mostrado y los cuerpos de la colisión. El espectador no puede identificar con seguridad qué planeta se aproxima, cuál recibe el impacto ni si el evento es planeta-planeta o fragmentos menores.
+
+## 4. Hallazgos de impactos y reconstrucción
+
+En `_animar_colision()` el impacto se dispara por tiempo de llegada calculado, no por una prueba geométrica de contacto entre mallas. Al llegar:
+- `_impacto()` incrementa `choques_hechos`;
+- enciende una luz de choque;
+- aumenta la escala del cuerpo central;
+- oculta el nodo impactor (`p["nodo"].visible = false`);
+- crea un cascarón de choque temporal y partículas;
+- llama a `_crear_acrecion()`.
+
+El planeta central ya existe como malla final antes del impacto. No hay fractura de su silueta, separación de fragmentos de la corteza, pérdida parcial de masa, disco de escombros ligado ni una fase visible de reacreción del cuerpo principal.
+
+`_crear_acrecion()` añade una marca superficial y ocho fragmentos pequeños por impacto. `_animar_acrecion()` los desplaza brevemente hacia fuera y de regreso a la superficie, y luego los elimina. Esto es un gesto visual de acreción, no una reconstrucción de un planeta fragmentado. Las lunas se crean desde `formacion["datos_lunas"]` al enfriarse el mundo; no se ve su procedencia desde el disco de restos del impacto.
+
+**Conclusión:** la implementación actual comunica una lluvia de impactores sobre un planeta preexistente con destellos/partículas y marcas. No comunica todavía una colisión entre protoplanetas con fractura, dispersión, redistribución de masa y reacreción extensa. Las pruebas actuales verifican contratos, parámetros de ondas, fases y estabilidad; no prueban por sí mismas una colisión planetaria legible.
+
+## 5. Correcciones previas que sí están verificadas
+
+- La propiedad incorrecta `TorusMesh.radial_segments` se corrigió a `ring_segments` en la cadena previa.
+- La iluminación de relleno `LuzRellenoMundo` evita que la toma de mundo quede casi negra; el artefacto renderizado asociado a `03db0cab...` fue inspeccionado.
+- Iteraciones previas redujeron la dominancia de cascarones de onda; comentarios de PR #62 registran varias inspecciones y ajustes de CI.
+- La observación de que las ondas ocupaban demasiado encuadre fue registrada; ocultar la concha en la fase de impactos resolvió el problema de composición de la onda, pero no resuelve la claridad del impacto.
+
+Estas correcciones no se deben revertir al rediseñar la secuencia.
+
+## 6. Propuesta de rediseño para 010A.5
+
+### 6.1 Contrato determinista de evento
+
+Crear un pequeño modelo de evento basado en la semilla de la partida. Como mínimo, registrar:
+- ID estable de cada cuerpo;
+- masa relativa, radio, densidad/composición visual;
+- semieje, excentricidad, inclinación, nodo ascendente y anomalía/fase;
+- cuerpo objetivo e impactor identificados;
+- velocidad relativa y ángulo de impacto;
+- clase de resultado seleccionada;
+- fracciones aproximadas de masa final, restos ligados, satélite/disco y material que escapa.
+
+No ejecutar hidrodinámica real ni una simulación gravitatoria costosa. Usar reglas deterministas y resultados artísticos acotados.
+
+### 6.2 Órbitas legibles sin falsificar la escala
+
+- Dar a cada órbita diferencias visibles pero plausibles de inclinación, excentricidad, fase y orientación del plano (nodo ascendente).
+- Dibujar carriles finos y tenues, sin anillos brillantes dominantes.
+- Separar visualmente los radios orbitales y evitar que las pistas se superpongan desde el encuadre elegido.
+- Mantener coherencia entre semieje, velocidad orbital aproximada y masa estelar; no sortear valores sin relación.
+- Marcar de forma visual discreta el par que va a interactuar (cambio de cámara, encuadre, trayectoria o material), sin convertir la escena en una interfaz llena de etiquetas.
+
+### 6.3 Continuidad de los cuerpos
+
+El cuerpo objetivo y el impactor que se ven en el sistema deben ser los mismos IDs/modelos que continúan en la fase de impacto. La cámara debe seguir el par o cortar de forma comprensible al mismo evento. No crear un planeta final desconectado y después arrojarle rocas anónimas.
+
+### 6.4 Coreografía legible de impacto
+
+Secuencia mínima:
+1. aproximación con trayectorias distintas;
+2. identificación visual inequívoca de dos cuerpos;
+3. contacto físico visible;
+4. deformación/compresión breve;
+5. eyección de material y fragmentación superficial;
+6. expansión del disco/nube de restos;
+7. reacreción parcial, con algunos fragmentos que se unen al remanente y otros que permanecen en órbita o escapan;
+8. cuerpo final con silueta/materiales alterados;
+9. enfriamiento, diferenciación y transición al origen de vida.
+
+El evento debe permitir distinguir si se trata de fusión, impacto rasante/hit-and-run, eyección/cráter o disrupción. Para esta apertura puede elegirse una secuencia principal fija por semilla; no es necesario mostrar todos los resultados en una sola cinemática.
+
+### 6.5 Conservación narrativa y visual de masa
+
+No todos los restos deben regresar. Mostrar categorías visuales coherentes:
+- masa incorporada al cuerpo final;
+- material que queda ligado como disco o satélite;
+- fragmentos en órbita estelar;
+- material expulsado que escapa.
+
+No mostrar una luna nueva si no se ha generado material ligado suficiente. No convertir la escena en una explosión Hollywood genérica: escala, ángulo y masa determinan el resultado.
+
+### 6.6 Restricciones de plataforma
+
+- Mantener Compatibility y presupuesto modesto.
+- Preferir pocas mallas reutilizadas, instancias agrupadas y partículas limitadas; evitar cientos de rigid bodies o fractura física en tiempo real.
+- Separar datos del evento y capa visual para que la semilla reproduzca la misma secuencia.
+- Probar a 1280×720 y al menos un perfil móvil de baja calidad.
+- Las capturas de CI no sustituyen la prueba del PO en su Radeon y Moto G54.
+
+## 7. Plan de implementación y puertas
+
+1. Confirmar el HEAD real de PR #62 y revisar cambios posteriores a este corte.
+2. Recuperar/inspeccionar el vídeo de referencia del PO y registrar qué principios visuales se tomarán, sin copiar recursos.
+3. Diseñar el contrato determinista del evento y una storyboard técnica con tiempos/cámara.
+4. Implementar órbitas distinguibles y continuidad de IDs entre fases.
+5. Implementar una colisión principal visible con deformación, fragmentación, dispersión y reacreción parcial.
+6. Implementar el remanente, disco/satélite/escape y enfriamiento.
+7. Añadir pruebas deterministas para masas/fracciones, IDs, orden temporal, límites de fragmentos y liberación de nodos.
+8. Ejecutar CI headless, revisión renderizada y paquete sobre el mismo SHA; inspeccionar manualmente las capturas.
+9. Auditar PR #65 (Consola Admin) como herramienta de prueba solicitada por el PO; decidir si se incorpora a la candidata final 010A o se entrega como herramienta opcional, sin fusionar PR por separado.
+10. Actualizar la guía de prueba y entregar un ZIP fuente con manifiesto/hash del SHA final.
+11. Esperar la prueba física/auditiva del PO y su aceptación expresa. Solo entonces liberar la puerta de 010B/Entrada 011.
+
+## 8. Estado de la Consola Admin — PR #65
+
+Se localizó una PR abierta/en borrador:
+- [PR #65 — Consola Admin](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/65).
+- Rama: `feature/consola-admin-pruebas-20261226`.
+- Base apilada sobre la rama de PR #62; no debe integrarse ni redirigirse por separado sin reconciliar dependencias.
+- Autoload `ConsolaAdmin`, acceso por clave local, F10, comandos de estado/etapas, fase/omitir cinemática y herramientas de protocélula/evolución.
+- `Partida.modo_pruebas` bloquea guardados normales tras activar consola durante esa sesión para evitar contaminar ranuras.
+- CI reportada sobre HEAD `9f500c91cf36c93c352b859305ca0ab439d06894`: headless `51886818413`, visual `51886818434`, paquete `51886818411`, los tres en success. Capturas de acceso y consola inspeccionadas; paquete fuente 278 archivos.
+- Pendiente ejecutar manualmente los comandos, saltos de fase, verificar que el bloqueo de guardado no tiene rutas de bypass y probar interfaz táctil/PC/Moto G54.
+- La clave/hash de cliente es una barrera de comodidad, no seguridad real. No debe habilitar herramientas de desarrollo en builds públicas ni usarse como control de seguridad online.
+- La consola no es editor anatómico, no implementa IA de población ni convierte descendientes en organismos autónomos.
+
+## 9. Límites y no objetivos
+
+- Esta auditoría no afirma que se haya modificado o probado el código de colisión.
+- No se ejecutó Godot localmente ni se validó hardware físico.
+- No se implementa un motor de impactos planetarios científicamente exacto; se implementa una presentación determinista y coherente.
+- No se cambia el canon de universo compartido, historia de biosferas o misterio de la manzana.
+- No se inicia 010B ni Entrada 011.
+- No se fusiona PR #62, #63 o #65 y no se modifica `main`.
+
+## 10. Criterios de aceptación de la corrección
+
+- El espectador puede identificar sin explicación verbal el cuerpo objetivo y el impactor.
+- Las órbitas no parecen un único carril; cada una se distingue desde la cámara y mantiene movimiento consistente.
+- Se ve el contacto y una consecuencia física en la silueta/material del remanente.
+- Se distingue material que vuelve, material que queda ligado y material que escapa.
+- La toma final muestra el planeta resultante, no solo el planeta original con color cambiado.
+- La secuencia es determinista por semilla y no excede límites de rendimiento definidos.
+- CI, capturas, paquete y manifiesto corresponden al mismo SHA.
+- El PO prueba el paquete exacto y acepta expresamente antes de 010B/011.
