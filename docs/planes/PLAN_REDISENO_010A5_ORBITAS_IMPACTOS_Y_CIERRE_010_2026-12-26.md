@@ -301,5 +301,13 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - La revisión visual del HEAD `3d26e2d...` confirmó que la cámara de impacto se acercó, el contacto era legible y había eyección de fragmentos; aun así, el disco orbital permanecía demasiado marcado en tomas posteriores.
 - El disco de escombros ahora es una banda más fina (`outer-inner = 0.15`), con transparencia y alpha inicial 0.18; se desvanece a cero y se oculta tras 3.5 s. Los fragmentos individuales siguen representando material ligado/escape.
 - Se añadieron aserciones para verificar geometría/transparencia del disco y FOV de impacto cercano.
-- HEAD actual de PR #67: `f4a373e49ba15ff0c2adf39e8ac294909608bf86`.
+- HEAD actual de PR #67: `fbe0f7ed7a898de4e786f64c3db621589d6ff4ed`.
 - Validación unificada final: paquete run `51902526287` (en curso), que ejecuta importación, pruebas dirigidas, suites funcionales/UI, diagnósticos, audio, capturas renderizadas y ZIP fuente en un mismo SHA.
+
+
+### Corrección de ámbito del callback y reintento (26-dic-2026)
+- El run `51902526287` sobre `f4a373e...` detectó error de parseo: `fade_disco` se declaraba dentro del bloque `if` pero el callback de ocultación estaba fuera de su ámbito. No fue un fallo de la lógica física ni de las pruebas visuales.
+- Corrección: el callback ahora queda dentro del mismo bloque de validez y comprueba que el nodo siga válido antes de ocultarlo.
+- Se retiraron las aserciones directas sobre la clase/recurso TorusMesh para mantener el contrato de prueba centrado en el comportamiento visible; se conserva la aserción de zoom FOV y contacto. La transparencia y el fade se verifican en captura.
+- El workflow aplica timeout con terminación forzada tras el margen de gracia para que un test bloqueado no consuma indefinidamente el runner.
+- HEAD actual `fbe0f7ed7a898de4e786f64c3db621589d6ff4ed`; paquete unificado run `51902877444` pendiente.
