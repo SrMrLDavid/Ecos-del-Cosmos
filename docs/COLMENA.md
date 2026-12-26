@@ -2147,3 +2147,5 @@ Plan propuesto: laboratorio aislado de ondas; membrana reactiva; sistema de señ
 - Prueba nueva: `juego/pruebas/prueba_consola_admin.gd`. Pendiente CI/importación y prueba real de interfaz/comandos. No cambia numeración ORIGIN, no inicia 010B y no toca `main`.
 
 - PR de implementación: [#65](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/65), borrador apilado sobre #62. PR #64 cerrada sin fusionar por convención de ramas/CI. Se incorporó la rama a los workflows visual y de paquete y la prueba de consola al workflow headless; validar SHA final.
+
+- Protección de partidas añadida: al desbloquear la consola se activa `Partida.modo_pruebas`; `Partida.guardar()` se niega a escribir en disco durante el resto de esa sesión, incluso al cerrar la consola. El modo se restablece al reiniciar el juego. Los comandos de progresión no guardan. La prueba verifica este bloqueo sin tocar ranuras.
