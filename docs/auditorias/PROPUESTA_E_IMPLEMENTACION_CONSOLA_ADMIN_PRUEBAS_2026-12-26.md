@@ -40,7 +40,7 @@ Protocélula:
 - `pulsos`: completar los ecos requeridos tras la división.
 - `evolucionar [parte]`: aplicar una parte del catálogo; sin argumento lista las partes.
 
-Los comandos que cambian recursos/progreso se ejecutan únicamente después de escribirlos. Algunos guardan explícitamente la partida (por ejemplo, desbloqueo completo); la consola no realiza guardados ocultos al abrirse.
+Los comandos que cambian recursos/progreso se ejecutan únicamente después de escribirlos. Los comandos cambian el estado en memoria; al desbloquear la consola, `Partida.modo_pruebas` bloquea todo guardado normal durante esa sesión. El bloqueo persiste aunque se cierre la consola y solo se restablece al cerrar y volver a abrir el juego. Así se evita contaminar las ranuras normales.
 
 ## Futuras extensiones
 
@@ -63,3 +63,8 @@ Esta integración no está aceptada todavía. Se requiere importación Godot, pr
 ## Pull Request y automatización
 
 La integración está en la PR borrador [#65](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/65), apilada sobre la rama de PR #62. La PR #64 se cerró sin fusionar porque su rama inicial no coincidía con el filtro de CI; la PR #65 usa la convención `chatgpt/**`. Se añadió la rama a los workflows de revisión visual y paquete, y la prueba de consola al workflow headless. Las ejecuciones aún deben confirmarse sobre el último SHA.
+
+
+## Protección de partidas añadida
+
+Al desbloquear el modo, `Partida.modo_pruebas` se activa para toda la sesión. `Partida.guardar()` devuelve `false` antes de tocar disco, incluidos los guardados automáticos de la etapa celular. Los comandos `desbloquear_evolucion` y `pulsos` ya no intentan guardar. El modo no se desactiva al bloquear la interfaz: se reinicia al cerrar el proceso, de modo que no se puede reanudar el autoguardado accidentalmente en una partida alterada por trucos. Prueba añadida para confirmar que la escritura se bloquea sin preparar ni modificar las ranuras.
