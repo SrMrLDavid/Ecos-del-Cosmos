@@ -419,7 +419,6 @@ func _crear_colision() -> void:
 		"radio": radio_impactador,
 		"masa": masa_impactador,
 	})
-	congelar_impacto = false
 
 func _generar_resultado_impacto(masa_objetivo: float, masa_impactador: float, semilla: int) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
