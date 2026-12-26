@@ -198,7 +198,7 @@ Se localizó una PR abierta/en borrador:
 - Commits iniciales en la rama sustituida: `daee826d...`, `b387a7b1...`, `32f80835...`, `f71d4d88...`, `ffcc09c1...`, `f67e6008...`, `daea635a...`.
 - Traslado y adaptación a la base correcta PR #65 en la rama vigente: `7fe50fae...`, `cd126edb...`, `7404cecc...`, `8149d3df...`, `086c7607...`, `8bb7d1f3...`, `57e48a8f...`.
 - En la rama sustituida, sobre SHA `daea635a...`, headless run `51897936274` y paquete run `51897936265` terminaron **success** (todas las suites y empaquetado fuente). Son evidencia preliminar del cambio cinematográfico, pero no validan la base correcta de Consola Admin.
-- La rama vigente PR #67 termina en SHA `66371096e2a629c7f1db81c0e174d2d8e0ab7b56`. Headless + revisión visual run `51899631719` y paquete run `51899631667` están en curso sobre ese SHA. En headless run `51899631719` ya pasaron importación, apertura/microcinemática, device/prompt, funcional/UI, diagnóstico de navegación/recursos y audio estricto; la captura visual sigue en curso. En paquete run `51899631667` ya pasaron importación, pruebas dirigidas, input/prompt y funcional/UI; diagnóstico de recursos en curso, audio y ZIP pendientes. No declarar verde hasta que ambos runs finalicen y se inspeccione el artefacto visual.
+- La rama vigente PR #67 termina en SHA `66371096e2a629c7f1db81c0e174d2d8e0ab7b56`. Headless + revisión visual run `51899631719` y paquete run `51899631667` están en curso sobre ese SHA. En headless run `51899631719` ya pasaron importación, apertura/microcinemática, device/prompt, funcional/UI, diagnóstico de navegación/recursos y audio estricto; la captura visual sigue en curso. Paquete run `51899631667` terminó success sobre SHA `66371096e2a629c7f1db81c0e174d2d8e0ab7b56`: importación, pruebas dirigidas, input/prompt, funcional/UI, diagnóstico de recursos, audio estricto, ZIP y manifiesto pasaron. Artifact `17893076663`; ZIP interior 278 archivos fuente, SHA-256 `849814af646bdade423e7cf903272bffdc0ea8054aeb5789d479c4f86ad9df47`; SHA-256 exterior `61284de112f98fde3b48f24d1c350f7ac37aa15b52748219d6ddf6f823fd8caf`. Ambos ZIP verificados sin cachés ni archivos temporales. No declarar verde hasta que ambos runs finalicen y se inspeccione el artefacto visual.
 
 ### Referencia visual del PO
 Se buscó el vídeo de referencia mencionado en conversaciones anteriores en la Biblioteca/archivos disponibles, pero no apareció un vídeo coincidente. Por tanto, no se afirma haberlo inspeccionado. El diseño actual se basa en la descripción del PO y la auditoría de código. Si se requiere una comparación fiel con el vídeo, será necesario volver a adjuntarlo.
@@ -242,3 +242,13 @@ Se descargó e inspeccionó el artefacto histórico `origin001-visual-review-128
 - Headless + visual: run `51899631719`; targeted tests de apertura/microcinemática y device/prompt pasaron; funcional/UI sigue en curso, después recursos/audio/capturas.
 - Paquete fuente: run `51899631667`; importación de proyecto en curso.
 - El run de paquete `51899492070` usó el SHA previo `d52f6f6...` y no cuenta como validación final.
+
+
+### Paquete fuente exacto validado
+- Run `51899631667`: success.
+- Artefacto Actions `17893076663` (exterior `ecos-del-cosmos-origin001-010a-source-9af886231ea0fdac19cedb6f723330e05fb99986`).
+- Archivo interior `Ecos-del-Cosmos-ORIGIN001-010A-66371096e2a6.zip`, 278 archivos fuente.
+- SHA-256 interior: `849814af646bdade423e7cf903272bffdc0ea8054aeb5789d479c4f86ad9df47`.
+- SHA-256 exterior: `61284de112f98fde3b48f24d1c350f7ac37aa15b52748219d6ddf6f823fd8caf` (coincide con digest de artefacto).
+- `unzip -t` en ZIP exterior e interior: OK. No contiene `.git`, `.godot`, `.import`, temporales ni cachés. Es solo fuente; no ejecutable ni APK.
+- Headless/visual run `51899631719`: suites headless, navegación/recursos y audio estricto pasaron; captura visual 1280×720 todavía en curso.
