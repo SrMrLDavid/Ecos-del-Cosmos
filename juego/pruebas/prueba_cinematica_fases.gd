@@ -90,7 +90,7 @@ func _ejecutar() -> void:
 		comprobar(onda_sistema.scale.x > 150.0 and onda_sistema.scale.x < 165.0,
 			"la onda del sistema avanza a una velocidad que la lleva hacia la estrella")
 		var alfa_onda: float = material_onda.get_shader_parameter("alfa")
-		comprobar(alfa_onda < 0.16,
+		comprobar(alfa_onda < 0.05,
 			"el frente de onda del sistema es tenue y no domina la composición")
 
 	# La fase de impacto comparte un fondo estelar procedural de un solo draw call.
