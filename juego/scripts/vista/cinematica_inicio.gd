@@ -7,6 +7,8 @@ const SEMILLA := 20261206
 const T_FASES := [0.0, 7.0, 13.0, 20.5, 30.0, 34.2]
 const T_PRIMER_CHOQUE := 24.5   # debe coincidir con tools/componer_tema.py
 const T_ENTRE_CHOQUES := 1.1
+# Umbral visual para diferenciar una colisión real de una tangencia.
+const FRACCION_SOLAPAMIENTO_IMPACTOR := 0.55
 const DURACION := 40.5
 
 var universo: Universo
@@ -15,6 +17,7 @@ var formacion: Dictionary
 var entorno: Dictionary
 var env: Environment
 var titulo: Label
+var etiqueta_evento: Label
 var camara: Camera3D
 var boton_saltar: Button
 var transicion: Transicion
@@ -361,6 +364,13 @@ func _crear_sistema_joven() -> void:
 	for i in 2:
 		var s2 := _concha_onda(Color(0.6, 0.85, 1.0)); s2.name = "Onda%d" % i; c.add_child(s2)
 
+func _distancia_contacto_total() -> float:
+	return radio_objetivo + radio_impactador
+
+func _distancia_final_impacto() -> float:
+	var solapamiento := maxf(radio_impactador * FRACCION_SOLAPAMIENTO_IMPACTOR, 0.12)
+	return maxf(_distancia_contacto_total() - solapamiento, radio_objetivo * 0.45)
+
 func _crear_colision() -> void:
 	# La escena de impacto reutiliza los dos cuerpos que se vieron en el sistema.
 	# Si una prueba o una ruta de depuración salta fases, se prepara el sistema aquí.
@@ -456,9 +466,10 @@ func _crear_colision() -> void:
 	var normal_impacto := Vector3(0.62, 0.24, 0.74).normalized()
 	var tangente := Vector3.UP.cross(normal_impacto).normalized()
 	if tangente.length_squared() < 0.01: tangente = Vector3.RIGHT
-	var inicio := normal_impacto * (radio_objetivo + radio_impactador + 4.0)
-	var fin := normal_impacto * (radio_objetivo + radio_impactador * 0.95)
-	var control := inicio.lerp(fin, 0.5) + tangente * 1.0 + Vector3.UP * 0.35
+	var inicio := normal_impacto * (_distancia_contacto_total() + 4.0)
+	var fin := normal_impacto * _distancia_final_impacto()
+	# Conserva una pequeña componente lateral, pero atraviesa la silueta objetivo.
+	var control := inicio.lerp(fin, 0.5) + tangente * radio_impactador * 0.18 + Vector3.UP * radio_impactador * 0.10
 	proyectiles.clear()
 	proyectiles.append({
 		"nodo": cuerpo_impactador_sistema,
@@ -543,8 +554,9 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 			var normal := Vector3(0.62, 0.24, 0.74).normalized()
 			var tangente := Vector3.UP.cross(normal).normalized()
 			var inicio_fallback := normal * (radio_objetivo + radio_impactador + 4.0)
-			var fin_fallback := normal * (radio_objetivo + radio_impactador * 0.95)
-			proyectiles.append({"nodo": cuerpo_impactador_sistema, "inicio": inicio_fallback, "fin": fin_fallback, "control": inicio_fallback.lerp(fin_fallback, 0.5) + tangente * 1.0, "t_llegada": T_PRIMER_CHOQUE, "t_salida": 20.5, "hecho": false, "radio": radio_impactador, "masa": 0.35, "tipo_evento": str(evento_cosmico.get("id", CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO))})
+			var fin_fallback := normal * _distancia_final_impacto()
+			var control_fallback := inicio_fallback.lerp(fin_fallback, 0.5) + tangente * radio_impactador * 0.18 + Vector3.UP * radio_impactador * 0.10
+			proyectiles.append({"nodo": cuerpo_impactador_sistema, "inicio": inicio_fallback, "fin": fin_fallback, "control": control_fallback, "t_llegada": T_PRIMER_CHOQUE, "t_salida": 20.5, "hecho": false, "radio": radio_impactador, "masa": 0.35, "tipo_evento": str(evento_cosmico.get("id", CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO))})
 		var p: Dictionary = proyectiles[0]
 		p["nodo"] = cuerpo_impactador_sistema
 		if not p.has("inicio_base"):
@@ -553,7 +565,7 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 			var inicio_orbital := posicion_orbital_relativa if capturar_posicion_orbital else Vector3.ZERO
 			var normal_orbital := inicio_orbital.normalized()
 			if normal_orbital.length_squared() < 0.01: normal_orbital = Vector3(0.62, 0.24, 0.74).normalized()
-			var distancia_contacto := radio_objetivo + radio_impactador * 0.95
+			var distancia_contacto := _distancia_contacto_total()
 			var inicio_relativo := inicio_orbital
 			if inicio_relativo.length() < distancia_contacto + 1.2:
 				inicio_relativo = normal_orbital * (distancia_contacto + 1.2)
@@ -563,8 +575,9 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 			var fin_relativo: Vector3
 			var control_relativo: Vector3
 			if tipo_evento == CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
-				fin_relativo = normal_orbital * distancia_contacto
-				control_relativo = inicio_relativo.lerp(fin_relativo, 0.5) + tangente_orbital * 1.0 + Vector3.UP * 0.35
+				# El centro del impactor termina dentro de la superficie del objetivo.
+				fin_relativo = normal_orbital * _distancia_final_impacto()
+				control_relativo = inicio_relativo.lerp(fin_relativo, 0.5) + tangente_orbital * radio_impactador * 0.18 + Vector3.UP * radio_impactador * 0.10
 			else:
 				# Curva de pasada: extremos opuestos y periastro separado de la superficie.
 				var margen := float(evento_cosmico.get("margen_pasada", 0.7))
@@ -576,6 +589,7 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 			p["inicio_base"] = inicio_relativo
 			p["fin_base"] = fin_relativo
 			p["control_base"] = control_relativo
+			p["margen_solapamiento"] = radio_impactador * FRACCION_SOLAPAMIENTO_IMPACTOR
 		p["inicio"] = p["inicio_base"]
 		p["fin"] = p["fin_base"]
 		p["control"] = p["control_base"]
@@ -655,6 +669,34 @@ func _crear_ui() -> void:
 	titulo.offset_left = -560.0; titulo.offset_right = 560.0; titulo.offset_top = -200.0; titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.add_theme_font_size_override("font_size", 54); titulo.add_theme_color_override("font_color", Color(0.8, 0.95, 1.0))
 	titulo.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9)); titulo.modulate.a = 0.0; cl.add_child(titulo)
+	etiqueta_evento = Label.new()
+	etiqueta_evento.set_anchors_preset(Control.PRESET_CENTER)
+	etiqueta_evento.offset_left = -520.0; etiqueta_evento.offset_right = 520.0
+	etiqueta_evento.offset_top = -310.0; etiqueta_evento.offset_bottom = -270.0
+	etiqueta_evento.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	etiqueta_evento.add_theme_font_size_override("font_size", 20)
+	etiqueta_evento.add_theme_color_override("font_color", Color(0.88, 0.82, 0.70))
+	etiqueta_evento.add_theme_color_override("font_shadow_color", Color(0.02, 0.025, 0.035, 0.95))
+	etiqueta_evento.add_theme_constant_override("shadow_offset_x", 2)
+	etiqueta_evento.add_theme_constant_override("shadow_offset_y", 2)
+	etiqueta_evento.visible = false
+	cl.add_child(etiqueta_evento)
+
+func _etiquetar_evento_cosmico() -> void:
+	if not is_instance_valid(etiqueta_evento):
+		return
+	match str(evento_cosmico.get("id", "")):
+		CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
+			etiqueta_evento.text = "IMPACTO PROTOPLANETARIO"
+			etiqueta_evento.add_theme_color_override("font_color", Color(0.96, 0.80, 0.62))
+		CatalogoEventosCosmicos.ENCUENTRO_CERCANO:
+			etiqueta_evento.text = "ENCUENTRO CERCANO · SIN CONTACTO"
+			etiqueta_evento.add_theme_color_override("font_color", Color(0.70, 0.86, 0.94))
+		CatalogoEventosCosmicos.SIN_GRAN_COLISION:
+			etiqueta_evento.text = "SIN GRAN COLISIÓN MAYOR"
+			etiqueta_evento.add_theme_color_override("font_color", Color(0.82, 0.84, 0.78))
+		_:
+			etiqueta_evento.text = "EVENTO CÓSMICO DESCONOCIDO"
 
 func _crear_audio() -> void:
 	musica = AudioStreamPlayer.new()
@@ -676,6 +718,10 @@ func _mostrar_fase(i: int) -> void:
 	elif i == 4:
 		_activar_colision(false)
 	fase = i
+	if is_instance_valid(etiqueta_evento):
+		etiqueta_evento.visible = i == 3
+		if i == 3:
+			_etiquetar_evento_cosmico()
 	for k in raices:
 		raices[k].visible = (k == i or (i == 4 and k == 3))
 	var luz_estrella := get_node_or_null("LuzEstrella") as Node3D

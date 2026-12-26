@@ -250,9 +250,12 @@ func _ejecutar() -> void:
 	var proyectiles: Array = cinematica.get("proyectiles")
 	var datos_impacto: Dictionary = proyectiles[0]
 	var distancia_inicio: float = (datos_impacto["inicio"] as Vector3).length()
-	# El punto de contacto se aproxima a la suma de radios físicos; el factor 0.95
-	# compensa la pequeña diferencia entre el radio nominal y la silueta renderizada.
-	var distancia_contacto: float = float(cinematica.get("radio_objetivo")) + float(cinematica.get("radio_impactador")) * 0.95
+	# La referencia usa la suma de los radios visibles. Se exige penetración adicional,
+	# no simple tangencia ni un roce que a ojo parezca que el cuerpo esquiva al objetivo.
+	var radio_objetivo_test: float = float(cinematica.get("radio_objetivo"))
+	var radio_impactor_test: float = float(cinematica.get("radio_impactador"))
+	var distancia_contacto: float = radio_objetivo_test + radio_impactor_test
+	var margen_solapamiento_test: float = radio_impactor_test * 0.55
 	comprobar(distancia_inicio > distancia_contacto + 0.8 and distancia_inicio < distancia_contacto + 3.0,
 		"el impactor inicia el acercamiento desde su posición orbital relativa, sin teletransportarse")
 	cinematica.set("t", 24.45)
@@ -266,11 +269,12 @@ func _ejecutar() -> void:
 		"el encuadre utiliza un zoom cinematográfico cercano durante el impacto")
 	var evento_actual: Dictionary = cinematica.get("evento_cosmico")
 	if str(evento_actual.get("id", "")) == CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
-		comprobar(posicion_impactor_cerca.length() <= distancia_contacto + 0.2,
-			"el impactor alcanza el radio de contacto visible antes de la colisión")
+		var solapamiento_real := distancia_contacto - posicion_impactor_cerca.length()
+		comprobar(solapamiento_real >= margen_solapamiento_test * 0.90,
+			"el impactor penetra la superficie con solapamiento visible; no basta con rozarla")
 	else:
-		comprobar(posicion_impactor_cerca.length() > distancia_contacto,
-			"la pasada seleccionada mantiene separación y no simula un contacto inexistente")
+		comprobar(posicion_impactor_cerca.length() > distancia_contacto + 0.35,
+			"el encuentro cercano conserva separación visible y no simula un contacto")
 	# Se avanza al instante exacto de contacto para probar el camino real _animar_colision -> _impacto.
 	cinematica.set("t", 24.5)
 	cinematica.call("_animar_colision", 0.0)
