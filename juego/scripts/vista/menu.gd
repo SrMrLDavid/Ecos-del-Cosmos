@@ -2,7 +2,7 @@ extends Node3D
 ## Menú principal: escena viva (la célula nada entre partículas y burbujas de luz), logo con brillo,
 ## botones de vidrio con icono, tarjeta de novedades y opciones de calidad y volumen.
 
-const NOVEDADES := "El mismo universo para todos. Cada partida comienza en un planeta virgen distinto y vive su propio origen de vida."
+const NOVEDADES := "MENU_NEWS_BODY"
 const SOMBRA_LOGO := """
 shader_type canvas_item;
 uniform float alto = 100.0;
@@ -207,17 +207,17 @@ func _crear_ui() -> void:
 	var vista_menu := get_viewport().get_visible_rect().size
 	var ancho_boton := clampf(vista_menu.x * 0.36, 280.0, 380.0)
 	var alto_boton := clampf(vista_menu.y * 0.075, 48.0, 56.0)
-	btn_continuar = TemaHud.boton_menu("Continuar", "▶", ancho_boton, alto_boton); btn_continuar.pressed.connect(func(): _sonido(1.0); _continuar()); columna.add_child(btn_continuar)
-	var btn_n := TemaHud.boton_menu("Nueva partida", "✚", ancho_boton, alto_boton); btn_n.pressed.connect(func(): _sonido(1.0); _nueva()); columna.add_child(btn_n)
-	var btn_pa := TemaHud.boton_menu("Partidas", "☰", ancho_boton, alto_boton); btn_pa.pressed.connect(func(): _sonido(1.0); _ir("partidas")); columna.add_child(btn_pa)
+	btn_continuar = TemaHud.boton_menu(tr("MENU_CONTINUE"), "▶", ancho_boton, alto_boton); btn_continuar.pressed.connect(func(): _sonido(1.0); _continuar()); columna.add_child(btn_continuar)
+	var btn_n := TemaHud.boton_menu(tr("MENU_NEW_GAME"), "✚", ancho_boton, alto_boton); btn_n.pressed.connect(func(): _sonido(1.0); _nueva()); columna.add_child(btn_n)
+	var btn_pa := TemaHud.boton_menu(tr("MENU_SAVES"), "☰", ancho_boton, alto_boton); btn_pa.pressed.connect(func(): _sonido(1.0); _ir("partidas")); columna.add_child(btn_pa)
 	# Las herramientas de desarrollo no compiten con las acciones de la partida en una compilación pública.
 	if OS.is_debug_build():
-		var btn_l := TemaHud.boton_menu("Laboratorios", "⚗", ancho_boton, alto_boton)
+		var btn_l := TemaHud.boton_menu(tr("MENU_LABS"), "⚗", ancho_boton, alto_boton)
 		btn_l.pressed.connect(func(): _sonido(1.0); _ir("laboratorios"))
 		columna.add_child(btn_l)
-	var btn_o := TemaHud.boton_menu("Opciones", "⚙", ancho_boton, alto_boton); btn_o.pressed.connect(func(): _sonido(1.1); _ir("opciones")); columna.add_child(btn_o)
+	var btn_o := TemaHud.boton_menu(tr("MENU_OPTIONS"), "⚙", ancho_boton, alto_boton); btn_o.pressed.connect(func(): _sonido(1.1); _ir("opciones")); columna.add_child(btn_o)
 	if not OS.has_feature("mobile"):
-		var btn_s := TemaHud.boton_menu("Salir", "✕", ancho_boton, alto_boton); btn_s.pressed.connect(func(): get_tree().quit()); columna.add_child(btn_s)
+		var btn_s := TemaHud.boton_menu(tr("MENU_EXIT"), "✕", ancho_boton, alto_boton); btn_s.pressed.connect(func(): get_tree().quit()); columna.add_child(btn_s)
 	paneles["principal"] = columna
 	for b in columna.get_children():
 		if b is Button: b.mouse_entered.connect(func(): _sonido(1.7, -14.0))
@@ -228,8 +228,8 @@ func _crear_ui() -> void:
 	# Tarjeta de novedades: composición física mediante componentes reutilizables.
 	var vt := VBoxContainer.new()
 	vt.add_theme_constant_override("separation", 8)
-	vt.add_child(TemaHud.insignia("UNIVERSO VIVO", "vida"))
-	var ln := TemaHud.etiqueta(NOVEDADES.replace("\\n", "\n"), 15, TemaHud.TINTA)
+	vt.add_child(TemaHud.insignia(tr("MENU_NEWS_TAG"), "vida"))
+	var ln := TemaHud.etiqueta(tr(NOVEDADES).replace("\\n", "\n"), 15, TemaHud.TINTA)
 	ln.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ln.custom_minimum_size = Vector2(320, 0)
 	vt.add_child(ln)
@@ -279,20 +279,42 @@ func _crear_opciones(padre: Control) -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	desplazamiento.add_child(v)
-	var t1 := TemaHud.etiqueta("Opciones", 30, TemaHud.ACENTO)
+	var t1 := TemaHud.etiqueta(tr("OPTIONS_TITLE"), 30, TemaHud.ACENTO)
 	t1.add_theme_font_override("font", TemaHud.fuente())
 	v.add_child(t1)
+
+	# Selector de idioma. La preferencia se guarda y se refresca solo el menú.
+	var bloque_idioma := VBoxContainer.new()
+	bloque_idioma.add_theme_constant_override("separation", 8)
+	bloque_idioma.add_child(TemaHud.insignia(tr("OPTIONS_LANGUAGE_TAG"), "vida"))
+	bloque_idioma.add_child(TemaHud.etiqueta(tr("OPTIONS_LANGUAGE_LABEL"), 16, TemaHud.TENUE))
+	var selector_idioma := OptionButton.new()
+	selector_idioma.custom_minimum_size = Vector2(0, 48)
+	for opcion in Localizacion.OPCIONES:
+		var indice_idioma := selector_idioma.item_count
+		selector_idioma.add_item(str(opcion["nombre"]))
+		selector_idioma.set_item_metadata(indice_idioma, str(opcion["codigo"]))
+		if str(opcion["codigo"]) == Ajustes.idioma:
+			selector_idioma.select(indice_idioma)
+	selector_idioma.item_selected.connect(func(indice: int):
+		Ajustes.idioma = str(selector_idioma.get_item_metadata(indice))
+		Ajustes.guardar()
+		Localizacion.aplicar(Ajustes.idioma)
+		Cargador.ir_a("res://escenas/menu.tscn", false, "ajustes")
+	)
+	bloque_idioma.add_child(selector_idioma)
+	v.add_child(TemaHud.tarjeta_de_contenido(bloque_idioma, "papel", 12, 0.98))
 
 	# Calidad gráfica en una tarjeta propia.
 	var imagen := VBoxContainer.new()
 	imagen.add_theme_constant_override("separation", 9)
-	imagen.add_child(TemaHud.insignia("IMAGEN", "agua"))
-	imagen.add_child(TemaHud.etiqueta("Calidad gráfica", 16, TemaHud.TENUE))
+	imagen.add_child(TemaHud.insignia(tr("OPTIONS_IMAGE_TAG"), "agua"))
+	imagen.add_child(TemaHud.etiqueta(tr("OPTIONS_GRAPHIC_QUALITY"), 16, TemaHud.TENUE))
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
 	imagen.add_child(fila)
 	var grupo_calidad := ButtonGroup.new()
-	for par in [["auto", "Automática"], ["baja", "Baja"], ["media", "Media"], ["alta", "Alta"]]:
+	for par in [["auto", tr("OPTIONS_AUTO")], ["baja", tr("OPTIONS_LOW")], ["media", tr("OPTIONS_MEDIUM")], ["alta", tr("OPTIONS_HIGH")]]:
 		var clave: String = par[0]
 		var b := TemaHud.pestana(par[1], grupo_calidad, Ajustes.calidad == clave, 140.0, 48.0)
 		b.pressed.connect(func():
@@ -311,21 +333,21 @@ func _crear_opciones(padre: Control) -> void:
 	# Los cuatro buses son iguales en Opciones y en Pausa.
 	var sonido := VBoxContainer.new()
 	sonido.add_theme_constant_override("separation", 7)
-	sonido.add_child(TemaHud.insignia("SONIDO", "papel"))
-	sonido.add_child(_deslizador("General", Ajustes.maestro, func(x: float): Ajustes.maestro = x; Ajustes.aplicar_volumen()))
-	sonido.add_child(_deslizador("Música", Ajustes.musica, func(x: float): Ajustes.musica = x; Ajustes.aplicar_volumen()))
-	sonido.add_child(_deslizador("Ambiente", Ajustes.ambiente, func(x: float): Ajustes.ambiente = x; Ajustes.aplicar_volumen()))
-	sonido.add_child(_deslizador("Efectos", Ajustes.efectos, func(x: float): Ajustes.efectos = x; Ajustes.aplicar_volumen(); _sonido(1.0)))
+	sonido.add_child(TemaHud.insignia(tr("OPTIONS_SOUND_TAG"), "papel"))
+	sonido.add_child(_deslizador(tr("OPTIONS_GENERAL"), Ajustes.maestro, func(x: float): Ajustes.maestro = x; Ajustes.aplicar_volumen()))
+	sonido.add_child(_deslizador(tr("OPTIONS_MUSIC"), Ajustes.musica, func(x: float): Ajustes.musica = x; Ajustes.aplicar_volumen()))
+	sonido.add_child(_deslizador(tr("OPTIONS_AMBIENCE"), Ajustes.ambiente, func(x: float): Ajustes.ambiente = x; Ajustes.aplicar_volumen()))
+	sonido.add_child(_deslizador(tr("OPTIONS_EFFECTS"), Ajustes.efectos, func(x: float): Ajustes.efectos = x; Ajustes.aplicar_volumen(); _sonido(1.0)))
 	v.add_child(TemaHud.tarjeta_de_contenido(sonido, "papel", 12, 0.98))
 
 	v.add_child(TemaHud.separador(0.28))
-	var br := TemaHud.boton("Restaurar efectos de fondo desactivados por fallo", 16)
+	var br := TemaHud.boton(tr("OPTIONS_RESTORE_EFFECTS"), 16)
 	br.pressed.connect(func(): Ajustes.reiniciar_etapas(); _refrescar_calidad())
 	v.add_child(br)
-	var bcr := TemaHud.boton("Créditos", 18)
+	var bcr := TemaHud.boton(tr("MENU_CREDITS"), 18)
 	bcr.pressed.connect(func(): _ir("creditos"))
 	v.add_child(bcr)
-	var bc := TemaHud.boton("Volver", 20)
+	var bc := TemaHud.boton(tr("MENU_BACK"), 20)
 	bc.pressed.connect(func(): Ajustes.guardar(); _atras())
 	v.add_child(bc)
 
@@ -345,8 +367,8 @@ func _refrescar_calidad() -> void:
 		boton.button_pressed = k == Ajustes.calidad
 	if boton_restaurar: boton_restaurar.visible = not Ajustes.etapas_off.is_empty()
 	var nombres := ["Baja", "Media", "Alta"]
-	l_detectado.text = "En uso: %s. Dispositivo: %s (%d núcleos). Si el juego va lento, baja la calidad." % [nombres[Ajustes.nivel()], RenderingServer.get_video_adapter_name(), OS.get_processor_count()]
-	if not Ajustes.etapas_off.is_empty(): l_detectado.text += "\nEfectos omitidos porque el juego se cerró al crearlos: " + ", ".join(Ajustes.etapas_off)
+	l_detectado.text = tr("OPTIONS_PROFILE_INFO") % [tr("OPTIONS_LEVEL_" + str(nombres[Ajustes.nivel()]).to_upper()), RenderingServer.get_video_adapter_name(), OS.get_processor_count()]
+	if not Ajustes.etapas_off.is_empty(): l_detectado.text += "\n" + tr("OPTIONS_DISABLED_EFFECTS") + ": " + ", ".join(Ajustes.etapas_off)
 
 func _crear_confirmacion(padre: Control) -> void:
 	velo_conf = ColorRect.new(); velo_conf.color = Color(0, 0.02, 0.04, 0.6); velo_conf.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -505,9 +527,9 @@ func _refrescar_principal() -> void:
 	var avisos: Array = []
 	for e in Partidas.listar():
 		match str(e["estado"]):
-			"copia": avisos.append("La ranura %d se recuperó de su copia de seguridad." % e["ranura"])
-			"danada": avisos.append("La ranura %d está dañada; revísala en Partidas." % e["ranura"])
-			"futura": avisos.append("La ranura %d es de una versión más nueva del juego." % e["ranura"])
+			"copia": avisos.append(tr("SAVE_SLOT_RECOVERED") % int(e["ranura"]))
+			"danada": avisos.append(tr("SAVE_SLOT_DAMAGED") % int(e["ranura"]))
+			"futura": avisos.append(tr("SAVE_SLOT_FUTURE") % int(e["ranura"]))
 	l_aviso_ranuras.text = "\n".join(avisos)
 	l_aviso_ranuras.visible = not avisos.is_empty()
 	# El contenido del aviso y el botón Continuar pueden aparecer después del encaje inicial.

@@ -14,6 +14,8 @@ func _ready() -> void:
 	capa = CanvasLayer.new(); capa.layer = 100; add_child(capa)
 	velo = ColorRect.new(); velo.color = Color(0.01, 0.02, 0.04, 1.0); velo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	velo.set_anchors_preset(Control.PRESET_FULL_RECT); capa.add_child(velo)
+	Ajustes.cargar()
+	Localizacion.aplicar(Ajustes.idioma)
 	Sonido.preparar()
 	Registro.iniciar_sesion()
 	Partidas.preparar()

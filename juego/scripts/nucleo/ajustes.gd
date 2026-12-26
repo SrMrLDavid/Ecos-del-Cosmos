@@ -5,6 +5,7 @@ extends RefCounted
 
 const RUTA := "user://ajustes.json"
 static var calidad := "auto"       # auto | baja | media | alta
+static var idioma := "auto"        # auto | es | en | zh_CN
 static var maestro := 1.0
 static var musica := 0.8
 static var ambiente := 0.8
@@ -20,6 +21,7 @@ static func cargar() -> void:
 	var d: Variant = JSON.parse_string(f.get_as_text())
 	if typeof(d) != TYPE_DICTIONARY: return
 	if str(d.get("calidad", "auto")) in ["auto", "baja", "media", "alta"]: calidad = str(d["calidad"])
+	if str(d.get("idioma", "auto")) in ["auto", "es", "en", "zh_CN"]: idioma = str(d.get("idioma", "auto"))
 	maestro = clampf(float(d.get("maestro", 1.0)), 0.0, 1.0)
 	musica = clampf(float(d.get("musica", 0.8)), 0.0, 1.0)
 	ambiente = clampf(float(d.get("ambiente", 0.8)), 0.0, 1.0)
@@ -30,7 +32,7 @@ static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f == null:
 		Registro.anotar("error", "ajustes: no se pudo guardar"); return
-	f.store_string(JSON.stringify({"calidad": calidad, "maestro": maestro, "musica": musica, "ambiente": ambiente, "efectos": efectos, "mostrar_fps": mostrar_fps}))
+	f.store_string(JSON.stringify({"calidad": calidad, "idioma": idioma, "maestro": maestro, "musica": musica, "ambiente": ambiente, "efectos": efectos, "mostrar_fps": mostrar_fps}))
 	Calidad.reiniciar()
 	Eventos.emitir(Eventos.AJUSTE_CAMBIADO, {"calidad": calidad, "musica": musica, "efectos": efectos})
 

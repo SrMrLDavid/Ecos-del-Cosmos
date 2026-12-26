@@ -1,0 +1,38 @@
+keys,es,en,zh_CN
+MENU_CONTINUE,Continuar,Continue,继续
+MENU_NEW_GAME,Nueva partida,New game,新游戏
+MENU_SAVES,Partidas,Saves,存档
+MENU_OPTIONS,Opciones,Options,选项
+MENU_EXIT,Salir,Exit,退出
+MENU_LABS,Laboratorios,Labs,实验室
+MENU_CREDITS,Créditos,Credits,制作人员
+MENU_BACK,Volver,Back,返回
+MENU_NEWS_TAG,UNIVERSO VIVO,LIVING UNIVERSE,活的宇宙
+MENU_NEWS_BODY,"El mismo universo para todos. Cada partida comienza en un planeta virgen distinto y vive su propio origen de vida.","One shared universe. Each session begins on a different untouched planet and experiences its own origin of life.","所有玩家共享同一个宇宙。每次游戏都从不同的原始星球开始，经历各自的生命起源。"
+OPTIONS_TITLE,Opciones,Options,选项
+OPTIONS_LANGUAGE_TAG,IDIOMA,LANGUAGE,语言
+OPTIONS_LANGUAGE_LABEL,Idioma del juego,Game language,游戏语言
+OPTIONS_IMAGE_TAG,IMAGEN,DISPLAY,画面
+OPTIONS_GRAPHIC_QUALITY,Calidad gráfica,Graphics quality,画面质量
+OPTIONS_AUTO,Automática,Automatic,自动
+OPTIONS_LOW,Baja,Low,低
+OPTIONS_MEDIUM,Media,Medium,中
+OPTIONS_HIGH,Alta,High,高
+OPTIONS_SOUND_TAG,SONIDO,AUDIO,声音
+OPTIONS_GENERAL,General,Master,主音量
+OPTIONS_MUSIC,Música,Music,音乐
+OPTIONS_AMBIENCE,Ambiente,Ambience,环境
+OPTIONS_EFFECTS,Efectos,Effects,音效
+OPTIONS_RESTORE_EFFECTS,Restaurar efectos de fondo desactivados por fallo,Restore background effects disabled after a failure,恢复因错误而停用的背景效果
+OPTIONS_PROFILE_INFO,"En uso: %s. Dispositivo: %s (%d núcleos). Si el juego va lento, baja la calidad.","Active: %s. Device: %s (%d cores). Lower quality if the game runs slowly.","当前：%s。设备：%s（%d 核心）。如果游戏运行缓慢，请降低画质。"
+OPTIONS_LEVEL_BAJA,Baja,Low,低
+OPTIONS_LEVEL_MEDIA,Media,Medium,中
+OPTIONS_LEVEL_ALTA,Alta,High,高
+OPTIONS_DISABLED_EFFECTS,Efectos desactivados tras un cierre inesperado,Effects disabled after an unexpected shutdown,异常退出后停用的效果
+SAVE_SLOT_RECOVERED,"La ranura %d se recuperó de su copia de seguridad.","Slot %d was recovered from its backup.","存档槽 %d 已从备份恢复。"
+SAVE_SLOT_DAMAGED,"La ranura %d está dañada; revísala en Partidas.","Slot %d is damaged; review it in Saves.","存档槽 %d 已损坏；请在存档中检查。"
+SAVE_SLOT_FUTURE,"La ranura %d es de una versión más nueva del juego.","Slot %d belongs to a newer game version.","存档槽 %d 来自更新版本的游戏。"
+CIN_EVENT_IMPACT,IMPACTO PROTOPLANETARIO,PROTOPLANET IMPACT,原行星撞击
+CIN_EVENT_CLOSE_PASS,ENCUENTRO CERCANO · SIN CONTACTO,CLOSE ENCOUNTER · NO CONTACT,近距离掠过 · 未发生碰撞
+CIN_EVENT_NO_COLLISION,SIN GRAN COLISIÓN MAYOR,NO MAJOR COLLISION,没有大型碰撞
+CIN_EVENT_UNKNOWN,EVENTO CÓSMICO DESCONOCIDO,UNKNOWN COSMIC EVENT,未知宇宙事件
