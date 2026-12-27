@@ -710,6 +710,16 @@ func _etiquetar_evento_cosmico() -> void:
 		_:
 			etiqueta_evento.text = tr("CIN_EVENT_UNKNOWN")
 
+## Al salir de la cinemática se detiene su música y se suelta el stream OGG.
+## El reproductor pertenece a esta escena, no al gestor persistente Sonido.
+func _liberar_audio() -> void:
+	if is_instance_valid(musica):
+		musica.stop()
+		musica.stream = null
+
+func _exit_tree() -> void:
+	_liberar_audio()
+
 func _crear_audio() -> void:
 	musica = AudioStreamPlayer.new()
 	musica.stream = load("res://audio/tema_cinematica.ogg")
