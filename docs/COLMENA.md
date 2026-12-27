@@ -91,3 +91,5 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 
 - CI [52187521280](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/52187521280) success sobre SHA `cbc4f040`: importación, pruebas, startup y captura Compatibility 16/16 a 1280×720. Contacto visible a 24,45 s, fractura a 24,5 s, eyección a 25 s y remanente a 26 s. Sigue siendo un único impactor; la fusión multicuerpo completa queda pendiente para ORIGIN 002.
 - El test de fases no abre playback OGG real; los mensajes de playback retenido ya no aparecen en esa prueba. La liberación real de audio sigue pendiente de una prueba dedicada con reproducción activa.
+
+- Brecha confirmada en la apertura: hay varios protoplanetas en órbita, pero la escena crea un solo proyectil; `T_ENTRE_CHOQUES` no se usa y el modelo recibe un solo impactor. La salida `cantidad_satelites` tampoco gobierna la creación de lunas. Ver sección 13 de `DISEÑO_CATASTROFES_COLISIONES_PLANETARIAS_Y_RENACIMIENTO.md`. La PR #67 no resuelve este punto.
