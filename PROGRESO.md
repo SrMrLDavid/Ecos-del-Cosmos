@@ -154,3 +154,18 @@ Ver docs/DISENO_Movimiento_Origen_y_Escala.md
 **Sin probar físicamente:** Windows con Radeon, Moto G54, controles reales, escucha del audio y rendimiento. El artefacto usa render por software y no sustituye la prueba del PO.
 
 **No hecho:** cobertura de todas las semillas/eventos; cráteres de meteoritos/asteroides, lluvia de cuerpos menores, hit-and-run independiente, disrupción y destino detallado del impactor. La destrucción sigue siendo una coreografía visual limitada, no una simulación física completa. 010A no aceptada; no iniciar 010B/Entrada 011.
+
+
+## Actualización 27-dic-2026 — reconciliación 010A.6.x, N1, colisiones y optimización
+
+**Recuperación de 010A:** la última subentrega localizada es 010A.6.2 (PR #62, HEAD `fb8315626f5396ea8c324c5870e4b14f566e598f`). PR #62, #65 y #67 siguen abiertas/en borrador. Las CI de 010A.6.2 y de la cadena orbital reportaron éxito en sus SHA, pero los paquetes son fuente y no ejecutables verificados. La siguiente tarea se registra provisionalmente como 010A.6.x — reconciliación global y cierre; no se cambia numeración oficial.
+
+**N1:** commit `ed660b10c9b0a54e4ac6a5457e7e685297f3b273`, añade 246 archivos C# de bibliotecas Thrive bajo `juego/EquipoSinNombre/`. Se conserva como referencia MIT, no se conecta automáticamente al runtime.
+
+**Reconciliación:** main contiene más funciones, pruebas, localización y consola que la rama #62; hay once archivos activos compartidos con diferencias. No fusionar/reemplazar en bloque; portar por contrato y preservar los cambios más recientes de main.
+
+**Vídeo del PO:** inspeccionado el adjunto `1000081245.mp4`. Se registró la dirección de colisión de varios cuerpos, eyección, reacreción y formación de un remanente, con destinos distintos para fragmentos ligados y material que escapa. Diseño detallado en `docs/DISEÑO_CATASTROFES_COLISIONES_PLANETARIAS_Y_RENACIMIENTO.md`.
+
+**Optimización:** árbol main 13.453 blobs (~305,4 MiB); `juego/` 13.322 blobs (~299,5 MiB). Antes del nuevo lote, 192,1 MiB quedaban elegibles para escaneo de Godot. Se añadieron `.gdignore` a `doc`, `docs`, `readmeImages`, `_media`, `User` y `VD Extra Resources`, sin borrar archivos. El plan de medición está en `docs/PLAN_OPTIMIZACION_ESPACIO_RAM_CPU_GPU_2026-12-27.md`. El consumo real de RAM/FPS y el tamaño de build no están medidos todavía.
+
+**Permisos:** el PO autorizó a ChatGPT y Claude a editar main con las salvaguardas documentadas. 010A no está aceptada; 010B/Entrada 011 continúan bloqueadas.
