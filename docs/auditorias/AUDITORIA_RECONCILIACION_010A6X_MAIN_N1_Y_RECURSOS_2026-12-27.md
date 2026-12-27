@@ -1,0 +1,125 @@
+# Auditoría de reconciliación 010A.6.x, main, N1 y referencias — 27-dic-2026
+
+**Estado:** auditoría de integración en curso. No certifica 010A ni autoriza 010B.
+**Rama:** `main`.
+**Respaldo anterior al lote:** `respaldo/main-antes-integracion-010A6X-N1-optimizacion-20261227`.
+**HEAD al iniciar:** `e571f5d3e9fe64a79142be1c789e85eaddb21b71`.
+**HEAD tras primera reducción de escaneo:** `6b40a702d657d1e5d9425faa984db7e79cf6db70`.
+
+## 1. Recuperación exacta del trabajo 010A.6.x
+
+La última subentrega identificable de la cadena reconciliada es **010A.6.2 — revisión renderizada de apertura, carga y primera división**:
+- PR #62, rama `chatgpt/ORIGIN001-010A6.2-revision-visual-cinematica-20261220`, HEAD `fb8315626f5396ea8c324c5870e4b14f566e598f`.
+- La CI headless `51876815466`, paquete fuente `51876815501` y revisión visual `51876815519` terminaron en success sobre ese HEAD.
+- El paquete interno descrito por la PR es fuente Godot, 274 archivos, sin ejecutable Windows ni APK verificados.
+- PR #62 sigue abierta/en borrador. No equivale a 010A aceptada.
+
+La cadena apilada más reciente de la parte orbital es:
+- PR #65: Consola Admin, herramientas locales de pruebas.
+- PR #67: órbitas, continuidad de cuerpos, impacto y reacreción; HEAD de trabajo registrado `008d9b05af8053dcb47027e43d99e7274ce22c26`.
+- CI de la revisión orbital `51973619368` y paquete `51973619405`: success en ese SHA; artefacto fuente interno de 280 archivos, SHA-256 `22e383740f2ce0c3b685235b73966fedd17e446af6588ea766f98058a5772f1d`.
+- Estas pruebas pertenecen a la rama apilada 010A, no al HEAD actual de main.
+
+**No se asigna todavía un número oficial nuevo a la siguiente tarea.** El trabajo pendiente se denomina aquí `010A.6.x — reconciliación global y cierre`: integrar funcionalmente la cadena 010A con main, N1 y el inventario de referencias, cerrar brechas, optimizar y solo entonces preparar la Puerta A. No se fusionan PR automáticamente.
+
+## 2. Main y 010A no son árboles intercambiables
+
+Comparación de los árboles consultados:
+- `main`: 13.453 blobs en el repositorio; 13.322 bajo `juego/`.
+- PR #62: 336 blobs.
+- Comparten las diez escenas principales de `juego/escenas/`.
+- En rutas activas compartidas se detectaron diferencias en once archivos: `project.godot`, cinemática, menú, ajustes, cargador, partida, formas planetarias, escena celular y arneses de captura/prueba.
+- Main contiene más archivos de pruebas, localización propia, Consola Admin y documentación de continuidad que no aparecen en la rama #62.
+
+Ejemplos de por qué no se debe fusionar #62 a ciegas:
+- Main ya declara el autoload `ConsolaAdmin`; la versión de #62 no lo conserva.
+- Main registra traducciones es/en/zh_CN; la versión de #62 tiene rótulos codificados directamente en varios lugares.
+- Las versiones de cámara, formas planetarias, simulación celular y pruebas difieren. La rama 010A contiene cambios valiosos, pero también código anterior a correcciones posteriores de main.
+
+**Regla de reconciliación:** conservar la base funcional más reciente de main y portar por contrato cada capacidad 010A que falte. Mantener las pruebas y archivos exclusivos de main. No reemplazar `juego/`, `project.godot` ni scripts completos por el contenido de una rama apilada antigua. Comparar función, consumidores, escena, datos y pruebas antes de cada port.
+
+## 3. Funciones de main que deben preservarse y comprobarse
+
+El proyecto activo es `juego/project.godot`, Godot 4.7.2 Compatibility, escena inicial `res://escenas/aviso.tscn`. El árbol consultado contiene diez escenas principales, 180 archivos bajo `scripts/` (incluye herramientas C# externas, no todos son gameplay) y 38 scripts de prueba GDScript.
+
+Capacidades propias visibles en el árbol y el historial `PROGRESO.md`:
+- universo determinista, astronomía aproximada y catálogos científicos;
+- galaxias, estrellas, sistemas, planetas y formas planetarias;
+- generación procedural de superficie/atmósfera y laboratorio de planetas;
+- menú, partidas, persistencia, carga, opciones, pausa y calidad adaptable;
+- localización propia, detector de entrada, teclado/ratón, mando y táctil;
+- etapa de origen celular 3D, química, alimentación, división, genoma y evolución inicial;
+- célula gelatinosa, flagelo/cilios y microcinemáticas;
+- audio sintetizado y mezcla por buses;
+- cinemática cósmica, catálogo inicial de sucesos y Consola Admin de desarrollo;
+- laboratorio de rendimiento y pruebas de universo, planeta, física, persistencia, entrada, interfaz y cinemática.
+
+La existencia de un script o entrada histórica no prueba que todo el recorrido sea funcional en el HEAD actual. La integración final exige recorrer escenas y consumidores, ejecutar la batería actual y verificar regresiones.
+
+## 4. Commit N1 identificado
+
+[Commit N1](https://github.com/SrMrLDavid/Ecos-del-Cosmos/commit/ed660b10c9b0a54e4ac6a5457e7e685297f3b273), mensaje: “Cambios por hacer, Cosas por arreglar y hacer limpieza, optimizar y mejorar codigo”.
+
+El commit añade 246 archivos C# bajo `juego/EquipoSinNombre/` (más configuración y plantillas de herramientas). El subárbol contiene bibliotecas de Thrive:
+- `ScriptsBase` y `SharedBase`;
+- `DevCenterCommunication`;
+- `FeedParser`;
+- `LauncherThriveShared`;
+- proyectos de pruebas.
+
+La licencia MIT aparece en el subárbol. No es una implementación de sistemas biológicos/cósmicos lista para conectar al runtime. Posibles aprendizajes: separación de herramientas de desarrollo, validación de datos, empaquetado, serialización, comunicación y pruebas. No activar .NET ni copiar la arquitectura completa solo por estar presente.
+
+## 5. Referencia de vídeo del PO
+
+Se inspeccionó el vídeo adjunto `1000081245.mp4` (67,4 s, vertical 1080×1920). Es una referencia visual de una secuencia Minecraft/voxel con cuerpos planetarios, choque, destello, fractura, eyección de bloques, dispersión y un remanente planetario con superficie incandescente. No es una simulación científica que debamos copiar literalmente.
+
+La intención expresada por el PO:
+- en un sistema con varios cuerpos grandes, dos o más planetas/embriones/asteroides pueden colisionar;
+- la gravedad del conjunto reúne parte de la masa y forma un remanente/nuevo planeta;
+- material ligado puede formar lunas, anillos o satélites;
+- material que escapa puede permanecer como asteroides/cometas u otros cuerpos;
+- el resultado depende de las condiciones del sistema y del algoritmo;
+- si el mundo tenía vida, la catástrofe debe mostrar consecuencias ecológicas; si era virgen/estéril, la historia puede abrir una nueva oportunidad de origen de vida tras enfriamiento y evolución química.
+
+La traducción visual para Ecos debe ser original: materialidad artesanal, cuerpos con relieve y capas planetarias, fragmentos legibles y reacreción, no bloques de Minecraft ni activos copiados.
+
+## 6. Referencias privadas de Spore
+
+Repositorio privado: `SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos`.
+- Árbol consultado: 49.996 archivos, ~102,7 MiB de blobs en HEAD.
+- Categorías destacadas: 10.613 archivos en `animations~`, 8.896 en `gameEffects_3~`, 3.705 en `editor_rigblock~`, además de rigblocks de criatura/vehículo/célula, plantillas de editores, habilidades, propiedades, shaders y materiales.
+- La raíz visible contiene `README.md`, `.gitattributes` y `Spore (Game & Graphics)/`. El README describe `originales/`, `manifiestos/`, `estudios/` y reconstrucciones, pero esas carpetas/manifiestos no aparecen en el árbol actual consultado. Registrar esa brecha; no afirmar que el archivo maestro y los manifiestos estén terminados.
+- El archivo conserva datos extraídos de Spore; privacidad no equivale a licencia de redistribución.
+
+Rutas útiles para estudio conceptual: `CreatureAbilities/`, `CellEditorTemplates/`, `CreatureEditorTemplates/`, `AnimationRemapping/`, `creature_rigblock~/`, `editor_rigblock~/`, `gameEffects_3~/`, `gameEffects_pfx~/`, `materials_shaders~/`, `planetTerrainScripts_gamePlay~/` y `space_conversations~/`.
+
+Se estudiarán contratos y comportamientos (capacidades, montaje modular, locomoción, estados, objetivos, VFX, materiales, editores y progresión). Se reimplementarán con código y recursos originales de Ecos. No copiar modelos, animaciones, texturas, sonidos, shaders ni código protegido de Spore.
+
+## 7. Permiso y protección de main
+
+El PO autorizó expresamente a **ChatGPT y Claude** a modificar directamente `main`, incluida `juego/`. Esta autorización individual no permite fusionar PR, cerrar PR, borrar ramas, reescribir historia, cambiar la numeración oficial ni eliminar referencias. Ambos agentes deben:
+1. leer el HEAD antes de cada lote;
+2. verificar un respaldo;
+3. hacer cambios pequeños y reversibles;
+4. detenerse si main cambia inesperadamente;
+5. validar el SHA exacto y actualizar Colmena/Trello;
+6. separar pruebas CI, revisión visual/auditiva, pruebas físicas y aceptación del PO.
+
+## 8. Próximos lotes
+
+1. Reconciliar contratos 010A.6.1/.6.2 (audio, entrada, UI, carga, apertura, primera división) con main sin sobrescribir mejoras de main.
+2. Revisar las diez escenas principales y el inventario de funciones: marcar presente, funcional probado, incompleto, solo referencia o sin verificar.
+3. Desarrollar el catálogo ampliado de catástrofes y un modelo determinista de masa/energía simplificado con conservación de masa, remanente, material ligado y material de escape.
+4. Crear resultados distintos para mundo virgen/estéril y mundo con biosfera; no generar vida instantánea tras una colisión.
+5. Auditar y aislar recursos externos no usados para reducir importación y tamaño de entrega, sin borrar fuentes.
+6. Extender el laboratorio de rendimiento para medir memoria, carga, CPU, GPU, draw calls y p95 en configuraciones reproducibles.
+7. Reutilizar ideas de Spore mediante implementaciones originales: capacidades modulares, comportamiento autónomo, animación sensible al entorno, edición y ecología.
+8. Solo después de cerrar Puerta A, preparar la entrega exacta de 010A y guía; esperar pruebas y aceptación expresa del PO antes de 010B.
+
+## 9. Límites de esta auditoría
+
+- No se ha compilado Thrive, OpenSpore, Unity ni la demo voxel como parte de Ecos.
+- No se ha demostrado que todo recurso de `juego/` esté referenciado o sin uso; el aislamiento por `.gdignore` se hace por lotes tras revisión.
+- No se ha medido aún el consumo real de RAM/CPU/GPU ni el tamaño de una build exportada del HEAD actual.
+- La inspección del vídeo aporta una referencia visual, no especificaciones físicas cuantitativas.
+- El análisis del repositorio privado identifica categorías y rutas; no equivale a estudiar individualmente los 49.996 archivos.
