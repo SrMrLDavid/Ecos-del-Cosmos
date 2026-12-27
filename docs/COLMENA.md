@@ -65,3 +65,5 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - El impacto debe distinguir mundo con biosfera y mundo virgen/estéril; la vida nueva solo puede aparecer después de enfriamiento y una etapa de origen, no instantáneamente.
 - El repositorio privado de Spore contiene ~49.996 archivos (~102,7 MiB); el README describe manifiestos/estudios que todavía no aparecen como carpetas en el árbol consultado. Crear un índice de estudio antes de dar por completa la integración de referencias.
 - Se añadieron `.gdignore` a seis directorios de documentación/demo para reducir escaneo; no se borró ni movió contenido.
+
+- [Estudio de referencias Spore por sistemas](ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md) — 49.996 recursos clasificados por familias y mapa de adaptación original a biología, animación, ecología, planetas y espacio.
