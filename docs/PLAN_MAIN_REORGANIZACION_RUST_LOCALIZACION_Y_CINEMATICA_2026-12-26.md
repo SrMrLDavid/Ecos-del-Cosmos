@@ -143,3 +143,12 @@ El PO autorizó directamente a ChatGPT y Claude a escribir en main el 27-dic-202
 - Cobertura de pruebas main: [matriz](MATRIZ_COBERTURA_PRUEBAS_MAIN.md). Se detectaron 39 archivos en `juego/pruebas/`; la CI se amplió para ejecutar las pruebas SceneTree activas y cuatro pruebas Node mediante runner. `prueba_jugable.gd` queda como prueba de prototipo de superficie archivado, no como gate de ORIGIN 001.
 
 - Matriz funcional creada: `docs/MATRIZ_INTEGRACION_FUNCIONAL_MAIN_010A_REFERENCIAS.md`. Usarla como checklist vivo: ninguna función útil de main se pierde, ninguna referencia externa se integra sin licencia/contrato/prueba/medición.
+
+
+## Recursos externos y Planet LOD — 27-dic-2026
+
+- Auditoría: `docs/auditorias/AUDITORIA_RECURSOS_PESADOS_Y_REFERENCIAS_2026-12-27.md`.
+- Se examinaron 56 scripts, 10 escenas y 8 catálogos; se mantuvieron los cinco OGG con consumidores reales y DejaVuSans usado por HUD.
+- Planet LOD quedó aislado como referencia en `juego/referencias_externas/planet_lod/`: quadtree, pooling, split-budget, culling y origin-shifting son aprendizajes potenciales para ORIGIN 002, no implementación activa.
+- Se añadieron siete `.gdignore` para assets externos. El proyecto queda con 44 carpetas ignoradas, 254,7 MiB excluidos y 44,8 MiB elegibles; el clon no cambia.
+- La cinemática ahora detiene y vacía su AudioStreamPlayer al salir; el test de fases tiene opción `audio_desactivado` para no abrir playback real en un test de geometría. Falta revisar CI nueva y confirmar ausencia de retenciones.
