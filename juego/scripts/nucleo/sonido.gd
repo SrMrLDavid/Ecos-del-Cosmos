@@ -135,6 +135,20 @@ static func segundo_plano(si: bool) -> void:
 	var i := AudioServer.get_bus_index("Master")
 	if i >= 0: AudioServer.set_bus_mute(i, si)
 
+## Cierre total del subsistema de audio para apagar la aplicación o limpiar una prueba.
+## No usar al cambiar de escena: la música y el ambiente deben persistir entre escenas.
+static func liberar() -> void:
+	if is_instance_valid(_nodo):
+		_nodo.liberar_reproductores()
+		_nodo.queue_free()
+	_nodo = null
+	_recetas.clear()
+	_cache_efectos.clear()
+	_cache_amb.clear()
+	_ultimo_ms.clear()
+	_pendiente_amb = ""
+	_atenuado = false
+
 static func estado() -> Dictionary:
 	var e := {"nodo": listo(), "reproducidos": reproducidos, "atenuado": _atenuado, "ambiente": "", "ambiente_generando": "", "musica": "", "efectos_listos": _cache_efectos.size()}
 	if is_instance_valid(_nodo):
@@ -186,6 +200,23 @@ class Nodo extends Node:
 	var _pre_res: Array = []
 	var _pre_ids: Array = []
 	var _amb_db := -2.0
+
+	func liberar_reproductores() -> void:
+		for p in voces:
+			if is_instance_valid(p):
+				p.stop()
+				p.stream = null
+		for p in amb:
+			if is_instance_valid(p):
+				p.stop()
+				p.stream = null
+		if is_instance_valid(mus):
+			mus.stop()
+			mus.stream = null
+		mus_actual = ""
+		amb_actual = ""
+		amb_generando = ""
+		amb_pedido = ""
 
 	func _init() -> void:      # los reproductores existen desde que se crea el nodo, aunque aún no esté en el árbol
 		process_mode = Node.PROCESS_MODE_ALWAYS     # sigue sonando con el juego en pausa
