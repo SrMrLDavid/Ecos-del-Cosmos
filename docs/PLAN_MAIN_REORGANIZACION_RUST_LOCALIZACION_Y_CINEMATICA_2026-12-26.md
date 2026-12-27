@@ -139,3 +139,5 @@ El PO autorizó directamente a ChatGPT y Claude a escribir en main el 27-dic-202
 
 - Aislamiento documental/demo validado: 35 `.gdignore`, 11.369 archivos / 185,6 MiB fuera del escaneo y 1.959 archivos / 113,8 MiB elegibles; workflow `52171461963` success sobre SHA `6b40a702...`. El tamaño del clon Git no cambia.
 - Índice de estudio Spore creado: `docs/ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md`.
+
+- Cobertura de pruebas main: [matriz](MATRIZ_COBERTURA_PRUEBAS_MAIN.md). Se detectaron 39 archivos en `juego/pruebas/`; la CI se amplió para ejecutar las pruebas SceneTree activas y cuatro pruebas Node mediante runner. `prueba_jugable.gd` queda como prueba de prototipo de superficie archivado, no como gate de ORIGIN 001.
