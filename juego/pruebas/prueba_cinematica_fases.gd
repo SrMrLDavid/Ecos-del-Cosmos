@@ -241,6 +241,10 @@ func _ejecutar() -> void:
 	var direccion_prevista_contacto := Vector3(0.0, 5.5, 17.0).lerp(
 		Vector3(-1.5, 2.2, 7.8), float(progreso_contacto)).normalized()
 	var direccion_trayectoria := cinematica.call("_direccion_frontal_camara") as Vector3
+	var proyectiles_regresion: Array = cinematica.get("proyectiles")
+	var fin_trayectoria_regresion: Vector3 = proyectiles_regresion[0]["fin"]
+	comprobar(fin_trayectoria_regresion.normalized().dot(direccion_prevista_contacto) > 0.999,
+		"el punto de llegada del impactor coincide con el eje de visión en el contacto")
 	comprobar(direccion_camara_fase_anterior.dot(direccion_prevista_contacto) < 0.97,
 		"la prueba reproduce el encuadre heredado de la fase orbital")
 	comprobar(direccion_trayectoria.dot(direccion_prevista_contacto) > 0.999,
