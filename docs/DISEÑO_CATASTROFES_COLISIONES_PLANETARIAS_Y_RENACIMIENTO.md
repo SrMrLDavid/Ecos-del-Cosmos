@@ -142,3 +142,18 @@ La CI `52187521280` (success, Godot 4.7.2, SHA `cbc4f0405c7f0255e75929fb633da8f2
 Esto confirma que, para esa semilla, la secuencia no roza el planeta sin tocarlo. No demuestra que todas las semillas generen un impacto, porque el catálogo también contempla encuentro cercano y ausencia de gran colisión; esas dos ramas deben permanecer no destructivas.
 
 La visualización sigue usando un solo impactor y fragmentación de baja complejidad. El algoritmo acepta varias masas, pero el montaje de escena no les da todavía cuerpos independientes ni destinos orbitales. Faltan contacto de 2+ cuerpos, fusión/reacreción desde sus masas/composiciones, satélites/anillos con masa asignada y material de escape con trayectorias persistentes. No se declara este sistema completo; la simulación multicuerpo corresponde a ORIGIN 002.
+
+
+## 13. Brecha real de la implementación actual: varios cuerpos orbitales no equivalen a varios impactos
+
+La inspección directa de `cinematica_inicio.gd` (main) encontró:
+- `_crear_sistema_joven()` muestra varios cuerpos y órbitas distintas; solo selecciona un índice `indice_impactador_principal` para la órbita de encuentro.
+- `_crear_colision()` limpia `proyectiles` y añade exactamente un proyectil con masa `masa_impactador`.
+- `_activar_colision()` solo asegura/reutiliza `proyectiles[0]`; su segundo `proyectiles.append` es un fallback cuando el array está vacío, no un segundo impactor.
+- `T_ENTRE_CHOQUES := 1.1` aparece solo en su declaración y no controla un segundo choque.
+- `ModeloColisionCosmica.calcular_reparto()` acepta un `Array` de masas, pero la escena le pasa `[masa_impactador]` (un solo elemento). La prueba del modelo sí prueba dos valores, pero esa prueba unitaria no implica integración multicuerpo en la escena.
+- El modelo devuelve `cantidad_satelites`, pero `cinematica_inicio.gd` no consulta ese campo. Las lunas actuales se generan desde `formacion.datos_lunas`, no como resultado de la masa ligada del impacto.
+
+La rama PR #67 también contiene un solo `proyectiles.append` real en su constructor de impacto y el mismo fallback; no aporta una secuencia multicuerpo terminada. Su mejora de órbitas/penetración de superficie puede conservarse, pero no debe etiquetarse como fusión de varios planetas.
+
+**Conclusión de estado:** la colisión de un cuerpo contra el objetivo ya tiene contacto y fragmentación comprobables; la cadena de masa está preparada para recibir varias masas como dato, pero el montaje visual no lo integra. El siguiente diseño ORIGIN 002 deberá convertir cuerpos elegibles en impactores independientes, asignar llegadas/ángulos reproducibles, calcular el resultado con el conjunto completo y materializar los restos ligados/escape/lunas desde ese reparto.
