@@ -60,6 +60,9 @@ func _ejecutar() -> void:
 	cinematica.set("mundo", mundo)
 	cinematica.set("formacion", formacion)
 	cinematica.set("entorno", entorno)
+	cinematica.set("audio_desactivado", true)
+	# La suite de fases no valida mezcla/escucha y no debe abrir un playback OGG real.
+	# El cierre de música de producción queda en _exit_tree(); la prueba de audio tiene su propia suite.
 	# Se incorpora al árbol para que look_at(), visibilidad efectiva y liberación
 	# de nodos reproduzcan el comportamiento de la escena real.
 	root.add_child(cinematica)
@@ -382,16 +385,10 @@ func _ejecutar() -> void:
 		and mundo_recuperado.get_parent() == raices[3],
 		"la fase de enfriamiento reconstruye el mundo si pierde su nodo visual")
 
-	cinematica.call("_liberar_audio")
-	var musica_liberada: AudioStreamPlayer = cinematica.get("musica")
-	comprobar(is_instance_valid(musica_liberada) and not musica_liberada.playing
-		and musica_liberada.stream == null,
-		"la cinemática detiene su música y libera el recurso OGG al salir")
 	cinematica.queue_free()
-	Sonido.liberar()
 	await process_frame
 	await process_frame
 	Partida.semilla = semilla_anterior
-	comprobar(not Sonido.listo(), "el cierre de la prueba libera el nodo persistente y sus reproductores de audio")
+	comprobar(not is_instance_valid(cinematica), "la prueba libera la escena de cinemática y todos sus nodos visuales")
 	print("RESULTADO fallos=", fallos)
 	quit(1 if fallos > 0 else 0)
