@@ -29,8 +29,17 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 ## Estado de main — 27-dic-2026
 
 - Main está autorizada para cambios directos de ChatGPT; Claude debe seguir solicitando permiso propio para escribir en main. No se fusionan PR ni se borran ramas por esta autorización.
-- HEAD de entrega actual: `0747528fbe79d59e944a576ca4bc3acb63f05e0a`. Respaldo antes de la corrección de contacto: `respaldo/main-antes-fix-impacto-frontal-20261227`.
+- Último código de juego: `62d0f6ec2c2cb2f578dc8b33cffdebe993a15c53`; HEAD global de main al corte documental: `d86281c161bb05b7295d61885e5e682ac0a33050` (informe). Respaldo antes del lote de alineación de cámara: `respaldo/main-antes-alineacion-camara-impacto-20261227`.
 - Incidencia del PO: dos impactos parecían roces por ocultación del impactor detrás del planeta. Corrección: trayectoria frontal, penetración del centro y prueba de hemisferio visible. CI run `52160152235` success; 16 capturas Compatibility inspeccionadas (artefacto `17996321299`).
 - Proyecto activo: `juego/project.godot`; no integrar de forma masiva Thrive/OpenSpore/I, Voyager/Unity/voxel demos. Revisar [inventario externo](INVENTARIO_COMPONENTES_EXTERNOS_EN_JUEGO.md).
 - El canal de entrega del proyecto es GitHub main; no adjuntar ZIPs de más de 200 MB salvo petición expresa.
 - Rust sigue como candidato opcional por GDExtension tras perfilado, con fallback GDScript; localización parcial es/en/zh_CN; 010A no aceptada hasta prueba física/auditiva del PO.
+
+
+### Actualización de contacto cinematográfico — 27-dic-2026
+
+- Nueva auditoría: [alineación de cámara e impacto](auditorias/AUDITORIA_ALINEACION_CAMARA_IMPACTO_MAIN_2026-12-27.md).
+- Hallazgo: la trayectoria se preparaba con la posición heredada de cámara de la fase orbital, antes de que la fase de impacto actualizara su encuadre. El desfase calculado respecto al encuadre de contacto era de ~26,9°.
+- Corrección en `juego/scripts/vista/cinematica_inicio.gd`: calcular la dirección con la pose prevista de cámara en `T_PRIMER_CHOQUE`; mantener separado el evento de impacto y los sobrevuelos sin contacto.
+- Regresión en `juego/pruebas/prueba_cinematica_fases.gd`: reproducir la pose anterior y comprobar la alineación del eje y del punto final de trayectoria.
+- Código de juego actual: `62d0f6ec2c2cb2f578dc8b33cffdebe993a15c53`. Workflow `52165093817` pendiente al último corte; no declarar la corrección validada hasta confirmar CI y capturas del mismo SHA.
