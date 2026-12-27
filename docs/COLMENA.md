@@ -79,3 +79,12 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - Próxima implementación: secuencia de dos o más cuerpos, conservación y destinos de fragmentos visibles, y luego resultado del planeta en ORIGIN 002.
 
 - [Matriz de integración funcional main + 010A + referencias](MATRIZ_INTEGRACION_FUNCIONAL_MAIN_010A_REFERENCIAS.md) — inventario de los sistemas del main, qué aporta 010A, qué puede inspirar Spore/Thrive y qué sigue pendiente.
+
+
+## Segunda ronda de auditoría de recursos — 27-dic-2026
+
+- [Auditoría de recursos pesados y referencias](auditorias/AUDITORIA_RECURSOS_PESADOS_Y_REFERENCIAS_2026-12-27.md) — 56 scripts, 10 escenas, 8 catálogos; dependencias activas, audio a preservar, referencias externas y reducción de escaneo.
+- Se aislaron siete directorios sin referencias activas halladas: `public`, `images`, `sounds`, `textures`, `materials`, `props`, `resources`.
+- El módulo Planet LOD se conserva en `juego/referencias_externas/planet_lod/`, con sus UIDs, y queda fuera de la carga Godot.
+- Resultado del árbol: 44 `.gdignore`, 11.620 archivos / 254,7 MiB excluidos del escaneo; 1.722 / 44,8 MiB elegibles. El clon sigue ~305,4 MiB, así que la reducción de descargas requiere separar referencias o un paquete selectivo.
+- Se identificó el playback OGG retenido en la prueba de cinemática. La escena libera su stream al salir y la prueba de fases se ejecuta sin playback real. CI del SHA más reciente pendiente para cerrar el diagnóstico.
