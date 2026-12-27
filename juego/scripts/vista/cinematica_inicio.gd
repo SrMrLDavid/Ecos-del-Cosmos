@@ -365,12 +365,15 @@ func _crear_sistema_joven() -> void:
 		var s2 := _concha_onda(Color(0.6, 0.85, 1.0)); s2.name = "Onda%d" % i; c.add_child(s2)
 
 func _direccion_frontal_camara() -> Vector3:
-	# Dirige el impacto hacia el hemisferio visible para que el objetivo
-	# no oculte al impactor durante el contacto.
-	var direccion := camara.position if is_instance_valid(camara) else Vector3(-0.3, 4.1, 13.2)
-	if direccion.length_squared() < 0.001:
-		direccion = Vector3(0.0, 0.0, 1.0)
-	return direccion.normalized()
+	# La trayectoria se prepara antes de que la cámara termine de abandonar
+	# el encuadre del sistema joven. No usar camara.position en ese instante:
+	# apuntaría el impacto hacia una posición obsoleta y podría ocultarlo.
+	var progreso_contacto := _suavizar_toma((T_PRIMER_CHOQUE - 20.5) / 9.5)
+	var posicion_prevista := Vector3(0.0, 5.5, 17.0).lerp(
+		Vector3(-1.5, 2.2, 7.8), progreso_contacto)
+	if posicion_prevista.length_squared() < 0.001:
+		posicion_prevista = Vector3(-0.3, 4.1, 13.2)
+	return posicion_prevista.normalized()
 
 func _distancia_contacto_total() -> float:
 	return radio_objetivo + radio_impactador
