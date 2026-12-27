@@ -43,3 +43,25 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - Corrección en `juego/scripts/vista/cinematica_inicio.gd`: calcular la dirección con la pose prevista de cámara en `T_PRIMER_CHOQUE`; mantener separado el evento de impacto y los sobrevuelos sin contacto.
 - Regresión en `juego/pruebas/prueba_cinematica_fases.gd`: reproducir la pose anterior y comprobar la alineación del eje y del punto final de trayectoria.
 - Código de juego: `62d0f6ec2c2cb2f578dc8b33cffdebe993a15c53`. Workflow `52165093817` SUCCESS sobre ese SHA; pruebas funcionales sin fallos y 16 capturas Compatibility a 1280×720/1995 fotogramas. Artefacto visual `17998590444`, inspeccionado en 23.0, 24.45, 24.5 y 26.0. Contacto visible para semilla 741; el efecto sigue siendo estilizado y no es destrucción física completa.
+
+
+## Reconciliación 010A.6.x, N1 y optimización — 27-dic-2026
+
+- [Auditoría de reconciliación 010A.6.x + main + N1](auditorias/AUDITORIA_RECONCILIACION_010A6X_MAIN_N1_Y_RECURSOS_2026-12-27.md) — recuperación de la última subentrega, comparación de árboles, inventario funcional y procedencia.
+- [Diseño de catástrofes, colisiones múltiples y renacimiento](DISEÑO_CATASTROFES_COLISIONES_PLANETARIAS_Y_RENACIMIENTO.md) — requisitos del PO y vídeo de referencia.
+- [Plan de optimización de disco, RAM, CPU y GPU](PLAN_OPTIMIZACION_ESPACIO_RAM_CPU_GPU_2026-12-27.md) — línea base de tamaños, exclusiones y métricas pendientes.
+- [Inventario externo](INVENTARIO_COMPONENTES_EXTERNOS_EN_JUEGO.md) — N1, Thrive, OpenSpore, I, Voyager, voxel y recursos aislados.
+- [Decisión GDScript/Rust](DECISION_TECNICA_LENGUAJES_Y_RUST_GODOT_2026-12-26.md) — investigación del PO corregida y contrastada con documentación Godot 4.7.
+
+### Estado y permisos
+- El PO autorizó expresamente tanto a ChatGPT como a Claude a editar `main` con respaldo, HEAD esperado y commits reversibles. No autoriza fusiones, cierres de PR, borrados ni reescritura de historia.
+- Respaldo previo: `respaldo/main-antes-integracion-010A6X-N1-optimizacion-20261227`.
+- 010A.6.2 sigue siendo la última subentrega recuperada. La tarea siguiente se denomina temporalmente `010A.6.x — reconciliación global y cierre`; no inventar numeración oficial.
+- PR #62, #65 y #67 continúan abiertas/en borrador. No fusionar a ciegas: main tiene funciones y pruebas que faltan en la rama apilada; portar por contrato.
+- 010B y la Entrada 011 de ORIGIN 001 siguen bloqueadas hasta la aceptación expresa del PO de la versión exacta 010A.
+
+### Nuevas directrices
+- El vídeo del PO ya fue inspeccionado; no usar la antigua nota de que el archivo no estaba disponible.
+- El impacto debe distinguir mundo con biosfera y mundo virgen/estéril; la vida nueva solo puede aparecer después de enfriamiento y una etapa de origen, no instantáneamente.
+- El repositorio privado de Spore contiene ~49.996 archivos (~102,7 MiB); el README describe manifiestos/estudios que todavía no aparecen como carpetas en el árbol consultado. Crear un índice de estudio antes de dar por completa la integración de referencias.
+- Se añadieron `.gdignore` a seis directorios de documentación/demo para reducir escaneo; no se borró ni movió contenido.
