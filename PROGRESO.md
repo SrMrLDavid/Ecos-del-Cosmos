@@ -184,3 +184,18 @@ Ver docs/DISENO_Movimiento_Origen_y_Escala.md
 **Cobertura:** `docs/MATRIZ_COBERTURA_PRUEBAS_MAIN.md` clasifica 39 archivos en `juego/pruebas/`. Se añadió un runner para cuatro pruebas que heredan de Node y se amplió la CI para ejecutar las 23 pruebas SceneTree activas y las cuatro Node. `prueba_jugable.gd` queda como prueba histórica del prototipo de superficie, fuera del gate ORIGIN 001. La CI ampliada todavía no ha terminado.
 
 **Pendiente:** integrar dos o más cuerpos visuales en la colisión; usar el presupuesto de satélites/fragmentos en destinos visibles; distinguir biosfera previa y mundo virgen; generar el remanente a partir de la composición; probar múltiples semillas y el hardware real del PO.
+
+
+## Continuidad — auditoría de recursos pesados y limpieza de audio (27-dic-2026)
+
+**Reanudación exacta:** el trabajo interrumpido estaba en la auditoría de dependencias y recursos de main. Se había terminado el barrido de los 56 scripts GDScript, pero faltaba cruzar rutas con escenas/materiales y excluir lo que no formaba parte del runtime.
+
+**Módulo Planet LOD:** se identificó como módulo no referenciado por escenas jugables: `Planet`, `PlanetCamera`, `Quad`, `Chunk`, `TerrainNoise`. Se trasladó con sus UIDs a `juego/referencias_externas/planet_lod/`, documentado y con `.gdignore`. Aporta ideas de quadtree, LOD, pooling de chunks, culling y origin shifting, pendientes de adaptación original y perfilado.
+
+**Recursos:** tras inspeccionar 56 scripts, 10 escenas y 8 catálogos, se añadieron `.gdignore` a `public`, `images`, `sounds`, `textures`, `materials`, `props` y `resources`. Se conserva todo el contenido. Las rutas activas de audio y la fuente HUD se mantienen. Los MP3 y OGG sin referencia de `audio/` se conservan pendientes de origen/licencia y no deben incorporarse automáticamente al paquete.
+
+**Tamaño de escaneo calculado:** 44 directorios `.gdignore`; 11.620 archivos / 254,7 MiB excluidos de escaneo/importación; 1.722 archivos / 44,8 MiB elegibles. Aproximadamente 69,1 MiB menos quedan elegibles frente al lote anterior. El árbol sigue en ~305,4 MiB, por lo que el tamaño de clone/descarga no se ha reducido.
+
+**Limpieza de audio:** se confirmó que el playback OGG retenido era generado por `cinematica_inicio.gd`. La escena detiene y vacía el stream en `_exit_tree()`. La prueba de fases ahora puede desactivar el audio real y se centra en geometría/tiempos. El nuevo workflow debe confirmar que los avisos de OGG/ObjectDB desaparecen; si no, seguirán como deuda pendiente.
+
+**Auditoría detallada:** `docs/auditorias/AUDITORIA_RECURSOS_PESADOS_Y_REFERENCIAS_2026-12-27.md`. **Colmena:** actualizado. 010A no está aceptada y 010B sigue bloqueada.
