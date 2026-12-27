@@ -1,0 +1,38 @@
+# Matriz de integración funcional — main + 010A + referencias
+
+**Corte:** 27-dic-2026. **Propósito:** que ninguna función útil de main se pierda al reconciliar 010A ni se integre una referencia externa sin contrato y prueba.
+
+| Sistema | Implementación encontrada en main | Aporte 010A / ramas | Referencia externa útil | Estado real y siguiente acción |
+|---|---|---|---|---|
+| Arranque y navegación | `aviso.tscn`, `carga.tscn`, `menu.tscn`, `nucleo/cargador.gd`, `navegacion.gd` | carga artesanal, menú y traspaso multiplataforma | Thrive LauncherShared solo como patrón de herramientas | Implementado; ampliar pruebas de navegación y pantallas Node |
+| Ajustes y accesibilidad | `ajustes.gd`, `calidad.gd`, `tema_hud.gd`, detector de entrada | opciones, teclado/ratón, mando/táctil y layout | patrones de UI/editor de Spore | Implementado; Moto G54 real pendiente |
+| Persistencia | `partida.gd`, ranuras y migración | flujo de entrada/salida y paquete | SharedBase/serialización Thrive como lectura | Implementado según pruebas históricas; integrar `prueba_persistencia` en CI |
+| Universo | `universo.gd`, catálogos y semillas | continuidad de apertura | eventos/espacio Spore como conceptos | Implementado; ejecutar pruebas de universo en CI ampliada |
+| Sistemas y planetas | `Partida.mundo`, `FormasPlaneta`, `planeta_proc`, catálogo de planetas | apertura y escenas de presentación | `planetTerrainScripts_gamePlay~` como receta de terreno | Procedural; mejorar contrato de formación y biomas, medir LOD/carga |
+| Cinemática cósmica | `cinematica_inicio.gd`, `CatalogoEventosCosmicos`, `ModeloColisionCosmica` | revisión visual, cámara, impactos, reacreción | VFX y efectos Spore como referencia conceptual | Impacto visible validado para semilla 741; un solo impactor y fragmentación estilizada; multi-cuerpo pendiente |
+| Audio | `sonido.gd`, `datos/sonidos.json`, OGG originales/procedurales | buses, precarga, audio de cinemática | sonidos Spore solo como estudio, no copiar | Prueba numérica con Dummy; escucha humana pendiente; respetar preferencia orgánica del PO |
+| Origen celular | `origen.tscn`, `SimCelula`, `MundoMicro`, microbios y moléculas | primera división y transición | CellEditorTemplates/CellAbilities como contratos de capacidad | Núcleo implementado; probar 4 hábitats, química, alimentación, reproducción y transición |
+| Genoma y capacidades | `Genoma`, partes y dieta | integración de primera división | `CreatureAbilities`, CellEditorTemplates | Parte del sistema existe; ampliar a capacidades data-driven con costes y contrapartidas |
+| Criatura | `Criatura`, malla procedural | transición microcinemática | rigblocks, CreatureEditorTemplates, AnimationRemapping | Malla y pruebas; editor anatómico, IK y locomoción contextual pendientes |
+| IA/ecología | `Microbios`, población y rutinas iniciales | transición y vida emergente | SchedulerCreatures, CreatureGoalCards, herdtypes, DramaEvents | Conducta inicial; ecosistema multicapa y necesidades avanzadas pendientes |
+| Consola Admin | autoload `ConsolaAdmin`, pruebas | PR #65 | Thrive DevCenterCommunication como referencia de tooling | Implementada para desarrollo; mantener fuera del usuario final |
+| Rendimiento | `lab_rendimiento.tscn`, `calidad.json`, perfil baja/media/alta | Compatibility y captura de apertura | patrones de pooling/LOD de motores externos | Laboratorio parcial; añadir RAM/carga, probar Radeon y Android |
+| Superficie antigua | `Terreno`, `Jugador`, `prueba_jugable` | no forma parte de 010A actual | demo voxel/terrain | Prototipo histórico fuera del flujo ORIGIN 001; conservar sin mezclar con la etapa celular |
+| Thrive N1 | `juego/EquipoSinNombre/` | no es código de 010A | 246 archivos C# MIT, herramientas compartidas | Referencia aislada, no compilada ni conectada al runtime |
+| Spore privado | repositorio de recursos extraídos | investigación conceptual | animación, habilidades, editores, IA, VFX, planeta y espacio | Solo referencia; sin copiar assets/código |
+| Voxel/terreno destructible | carpetas externas ignoradas | no es dependencia activa | destrucción de geometría y persistencia | Mantener en cuarentena; no activar sin licencia, compatibilidad y medición |
+
+## Criterios de estado
+
+- **Implementado:** existe código integrado, no implica que esté probado en todos los dispositivos.
+- **Validado por CI:** prueba automatizada en un SHA exacto; no equivale a validación visual/auditiva del PO.
+- **Referencia aislada:** archivos conservados, sin dependencia en el runtime.
+- **Pendiente:** diseño o implementación incompletos; no afirmar que ya existe.
+
+## Reglas de reconciliación
+
+1. La implementación más reciente de main es la base; las PR #62/#65/#67 se comparan por función, no se fusionan a ciegas.
+2. Un sistema de referencia externa solo entra cuando hay requisito propio, licencia/procedencia, código original, prueba y medición.
+3. La cadena de desarrollo de ORIGIN se mantiene separada de los prototipos históricos y del material de investigación.
+4. La etapa celular sigue siendo el núcleo de ORIGIN 001; la formación planetaria multicuerpo completa corresponde a ORIGIN 002.
+5. La aceptación 010A requiere paquete reproducible, checklist y pruebas del PO; no iniciar 010B antes de esa aceptación.
