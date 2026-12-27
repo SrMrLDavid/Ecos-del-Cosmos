@@ -49,3 +49,35 @@ El primer workflow main `51995524842` sobre SHA `9f16926...` quedó cancelado al
 Se añadió `.gdignore` en lotes separados para mantener fuera del escaneo del proyecto activo estos directorios externos/experimentales, conservándolos íntegros en Git: `assets`, `addons`, `program`, `ui_widgets`, `editor`, `samples`, `shaders`, `thirdparty`, `demo`, `solar_system`, `camera`, `ship`, `gui`. Los directorios `third_party`, `EquipoSinNombre`, `src`, `engine`, `lib`, `locale`, `Rust`, `project`, `ProjectSettings` y `.github` ya estaban excluidos en lotes anteriores. No se borró material ni se cambió su licencia.
 
 HEAD actual de main en este corte: `120cd0d79a4a623d0d76532a4d376a784b9862d9`. Workflow nuevo `51997554907` (run 4) en cola/in progress; verificar el resultado de importación, pruebas y captura antes de entregar al PO.
+
+
+## Continuidad — corrección del contacto y entrega desde main (27-dic-2026)
+
+**HEAD listo para descargar:** `0747528fbe79d59e944a576ca4bc3acb63f05e0a`.
+**Respaldo previo al lote:** `respaldo/main-antes-fix-impacto-frontal-20261227` → `06ac4b02f5fb90fd08d4857a2c031f072b3f6572`.
+
+### Incidencia reportada por el PO
+El PO observó dos aperturas en las que un protoplaneta parecía rozar el mundo y pasar de largo. La inspección de la captura anterior confirmó que el impactor quedaba parcialmente oculto detrás del planeta. El cálculo anterior tenía solapamiento geométrico, pero la aproximación no se leía como contacto en pantalla.
+
+### Corrección implementada
+- `3281507de17f97071533c02a807ac7c7c8a169a0`: trayectoria del impacto redirigida hacia el hemisferio que mira a cámara; se conserva el punto de partida orbital, pero el tramo final entra en la superficie. El solapamiento de diseño sube a 1.25 radios del impactor, por lo que el centro cruza la superficie objetivo en el punto final. Se añadieron pruebas de penetración real y alineación con cámara.
+- `0747528fbe79d59e944a576ca4bc3acb63f05e0a`: se mantiene la captura visual con el conjunto de 16 marcas que exige el workflow; el test funcional sigue usando el instante 24.48 para comprobar la penetración profunda.
+- Capturas revisadas del artefacto `17996321299`: en `24.45` el impactor está claramente superpuesto sobre la cara visible del planeta; en `24.5` comienza la fractura; en `26.0` se ven eyecciones alrededor del remanente. Esto elimina el efecto de “pasar por detrás” que originó el reporte, en la semilla visual 741.
+- Workflow Godot 4.7.2 run `52160152235`, sobre el HEAD `0747528...`: **success** en importación, pruebas de cinemática/localización/entrada, smoke test, render Compatibility, 16 capturas y post-checkout. Las pruebas nuevas verifican que el centro del impactor atraviese la superficie y que el contacto ocurra en el hemisferio visible.
+- La primera ejecución intermedia `52159812617` falló únicamente porque se añadió una captura redundante (17) sin actualizar el contador (16); se retiró esa marca y la ejecución final del HEAD actual pasó.
+
+### Estado de la carpeta juego/
+- El commit `ed660b10...` llamado `N1` añadió 246 archivos C# a `juego/EquipoSinNombre/` (bibliotecas del proyecto Thrive, con licencia MIT identificada en su subárbol), no una implementación directa de mecánicas de Ecos. Se conserva como referencia; no se compila ni se enlaza automáticamente al juego.
+- `juego/Cargo.toml` raíz corresponde a OpenSpore/Bevy (GPL-3.0-or-later) y requiere recursos originales de Spore; no es el runtime Godot de Ecos. `juego/Rust/voxel_native` es otro experimento GDExtension separado. I, Voyager, Unity, demos de terreno/voxels y otros prototipos permanecen aislados mediante `.gdignore` y/o fuera de la escena de inicio.
+- No integrar masivamente estas carpetas. Cualquier función útil se debe reimplementar/adaptar de forma selectiva después de comprobar licencia, dependencias, API, compatibilidad y mejora medible. La lista de procedencia está en `docs/INVENTARIO_COMPONENTES_EXTERNOS_EN_JUEGO.md`.
+
+### Lenguajes, optimización y localización
+- GDScript sigue siendo la capa principal. Godot documenta GDScript, C# y C++/GDExtension como lenguajes oficiales; Rust se integra mediante bindings comunitarios. `godot-rust 0.5.4` añade nivel API Godot 4.7, pero aún exige builds y pruebas propias. No se migra todo el proyecto.
+- Próximo proceso: perfilar primero CPU/GPU/memoria; optimizar algoritmos, asignaciones, generación, nodos, LOD, pooling y cachés. Solo un cuello de botella medido puede justificar un prototipo Rust opcional con fallback GDScript.
+- Localización propia actual: español, inglés y chino simplificado para menú, opciones y etiquetas de eventos; el resto de la interfaz/scripts aún no está completamente traducido.
+- Durante la primera importación limpia, Godot imprime avisos transitorios de que todavía no encuentra los recursos `.translation` antes de completar el escaneo/import. El smoke test y las pruebas de idioma posteriores a la importación pasan; conviene revisar ese arranque de importación para evitar ruido, pero no bloquea el build actual.
+
+### Intervención del PO y límites
+- **El HEAD `0747528...` está listo para que el PO lo descargue desde la rama `main` y pruebe la colisión.** No se adjunta ZIP de proyecto; el repositorio es el canal de entrega.
+- Prueba solicitada: iniciar una partida nueva y observar el impacto protoplanetario cuando la etiqueta diga “IMPACTO PROTOPLANETARIO”; comprobar que el cuerpo entra claramente en el planeta y que la superficie se fragmenta. Comparar con “ENCUENTRO CERCANO · SIN CONTACTO”, que debe pasar separado. Escuchar el audio real y probar en Windows/Radeon y Moto G54.
+- CI y capturas de Linux no sustituyen la revisión física. No declarar 010A aceptada ni iniciar 010B/011 hasta la confirmación expresa del PO.

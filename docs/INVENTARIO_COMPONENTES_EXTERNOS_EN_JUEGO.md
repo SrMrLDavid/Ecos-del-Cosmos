@@ -34,3 +34,10 @@ La presencia en el repo no demuestra pertenencia al runtime. Antes de integrar u
 - La presencia de estos archivos no equivale a función integrada. Se excluyen del escaneo/importación del proyecto Godot principal mediante `.gdignore`, pero siguen versionados y disponibles para auditoría.
 - Carpetas excluidas en commits `b17bdfb...`, `8443dde...` y `120cd0d...`: `EquipoSinNombre`, `src`, `engine`, `lib`, `locale`, `Rust`, `project`, `ProjectSettings`, `.github`, `assets`, `addons`, `program`, `ui_widgets`, `editor`, `samples`, `shaders`, `thirdparty`, `demo`, `solar_system`, `camera`, `ship`, `gui`. El ejemplo `juego/third_party` ya contiene su propio `.gdignore`.
 - No se eliminó ningún archivo importado. La intención es dejar de tratar proyectos ajenos como recursos del juego, no descartar tus referencias ni impedir su portado selectivo.
+
+
+## Aclaración tras el commit N1 — 27-dic-2026
+
+El commit `ed660b10c9b0a54e4ac6a5457e7e685297f3b273` añadió 246 archivos C# bajo `juego/EquipoSinNombre/` (bibliotecas de Thrive, con LICENSE MIT en el subárbol). La auditoría de su estructura muestra bibliotecas de launcher, comunicación, scripts de mantenimiento y pruebas; no una colección de mecánicas jugables listas para enchufar a Ecos. Se conservan, aisladas, para estudiar patrones concretos. La raíz `juego/Cargo.toml` es OpenSpore/Bevy GPL-3.0-or-later y `juego/Rust/voxel_native` es un experimento GDExtension separado. Ninguno es dependencia activa del runtime Godot.
+
+No integrar ni copiar carpetas enteras. Para cada capacidad que interese (por ejemplo, LOD, consultas espaciales, herramientas de datos o terreno), extraer primero su comportamiento, licencia y dependencias; después diseñar una implementación propia y pequeña para el modelo de Ecos, con pruebas y fallback en Godot. Los directorios externos permanecen versionados, pero fuera del escaneo/importación del proyecto activo.

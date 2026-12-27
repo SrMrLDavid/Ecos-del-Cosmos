@@ -127,3 +127,17 @@ Ver docs/DISENO_Movimiento_Origen_y_Escala.md
 ## Entrada 011 — Estudio de repositorios y plan maestro
 **Hecho:** estudio de los 18 repositorios (licencias, Godot, compatibilidad con movil) en docs/ESTUDIO_REPOSITORIOS.md; plan maestro de la evolucion celula→criatura y orden de construccion en docs/PLAN_MAESTRO.md; se quito el salto a la superficie al terminar la quimica (ahora el linaje continua); mundo de la celula mas bajo (64) para que no parezca superficie-fondo.
 **No hecho:** todo lo de los hitos H1-H10. Ningun codigo de terceros copiado todavia.
+
+
+## Actualización 27-dic-2026 — corrección de contacto cinematográfico y trabajo desde main
+
+**Funciona (CI Godot 4.7.2, HEAD `0747528fbe79d59e944a576ca4bc3acb63f05e0a`):**
+- El impacto protoplanetario ahora termina en la cara visible del mundo y penetra la superficie; el test verifica penetración del centro y alineación con cámara, no solo solapamiento entre radios.
+- La captura de semilla 741 muestra impactor sobre la cara visible antes del contacto, fractura al comenzar el impacto y eyecciones alrededor del remanente.
+- Workflow `52160152235`: importación, pruebas dirigidas/funcionales, localización, controles, smoke test y captura Compatibility (16 imágenes) completados con éxito.
+- Se creó respaldo previo en `respaldo/main-antes-fix-impacto-frontal-20261227`. El proyecto se entrega desde GitHub `main`, sin ZIP grande por chat.
+- Reglas comunes AGENTS/CLAUDE/protocolo reafirmadas: ChatGPT puede escribir en main con respaldo y SHA esperado; el permiso no se transfiere a Claude.
+
+**Sin probar físicamente:** visual, audio, rendimiento y controles en PC Radeon y Moto G54. Las capturas son de Linux con renderizador por software.
+
+**No hecho:** catálogo completo de eventos, cráter/meteorito, lluvia de cuerpos menores, hit-and-run independiente, disrupción, destino completo del impactor, cicatrices persistentes; localización completa de HUD/pausa/diálogos; perfilado real en hardware del PO; prototipo Rust con benchmarks. No iniciar 010B/011 ni declarar 010A aceptada.

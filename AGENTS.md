@@ -12,7 +12,7 @@
 5. Registrar hitos y resultados en GitHub mientras se trabaja; actualizar Colmena y Trello al cerrar cada bloque sustancial.
 
 ## Autorización de trabajo directo en main
-El PO autorizó expresamente a ChatGPT, el **26-dic-2026**, a trabajar directamente sobre la rama `main`, incluida la carpeta `juego/`. Esta autorización se registra como excepción a la antigua regla general de no editar main.
+El PO autorizó expresamente a ChatGPT a trabajar directamente sobre la rama `main`, incluida la carpeta `juego/`, y reafirmó esta autorización el **27-dic-2026**. Esta autorización se registra como excepción a la antigua regla general de no editar main.
 
 - La autorización directa concedida a ChatGPT **no se transfiere automáticamente a Claude**. Claude necesita una autorización directa del PO para escribir en main; mientras tanto puede revisar, investigar, preparar propuestas y trabajar en ramas.
 - Antes de cada lote en main, leer el HEAD exacto y comprobar que no cambió.

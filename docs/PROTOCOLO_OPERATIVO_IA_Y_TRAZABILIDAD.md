@@ -1,6 +1,6 @@
 # Protocolo operativo de IA y trazabilidad — Ecos del Cosmos
 
-**Versión:** main, 26-dic-2026. **PO:** autoridad final.
+**Versión:** main, 27-dic-2026. **PO:** autoridad final.
 
 ## 1. Jerarquía y estados
 La instrucción explícita más reciente del PO prevalece. No convertir una sugerencia de agente en una decisión. Distinguir:
@@ -16,7 +16,7 @@ La instrucción explícita más reciente del PO prevalece. No convertir una suge
 - aceptación expresa del PO.
 
 ## 2. Permiso de main
-El PO autorizó a ChatGPT el 26-dic-2026 a trabajar directamente en main, incluida la carpeta juego. Esta excepción sustituye para ChatGPT la antigua prohibición general de edición directa de main.
+El PO autorizó a ChatGPT a trabajar directamente en main, incluida la carpeta juego, y reafirmó el permiso el 27-dic-2026. Esta excepción sustituye para ChatGPT la antigua prohibición general de edición directa de main.
 - No se transfiere a Claude automáticamente: Claude requiere autorización explícita del PO.
 - Leer HEAD actual antes de cada lote.
 - Crear o verificar un respaldo antes de cambios sensibles.
