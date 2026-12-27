@@ -141,3 +141,5 @@ El PO autorizó directamente a ChatGPT y Claude a escribir en main el 27-dic-202
 - Índice de estudio Spore creado: `docs/ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md`.
 
 - Cobertura de pruebas main: [matriz](MATRIZ_COBERTURA_PRUEBAS_MAIN.md). Se detectaron 39 archivos en `juego/pruebas/`; la CI se amplió para ejecutar las pruebas SceneTree activas y cuatro pruebas Node mediante runner. `prueba_jugable.gd` queda como prueba de prototipo de superficie archivado, no como gate de ORIGIN 001.
+
+- Matriz funcional creada: `docs/MATRIZ_INTEGRACION_FUNCIONAL_MAIN_010A_REFERENCIAS.md`. Usarla como checklist vivo: ninguna función útil de main se pierde, ninguna referencia externa se integra sin licencia/contrato/prueba/medición.
