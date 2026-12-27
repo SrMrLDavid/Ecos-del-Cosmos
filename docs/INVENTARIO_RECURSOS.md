@@ -48,3 +48,10 @@ Ninguno copiado todavía. Se integrarán en ORIGIN 002 (planeta/LOD/galaxia) tra
 - N1/Thrive: commit `ed660b10c9b0a54e4ac6a5457e7e685297f3b273`, 246 archivos C# de bibliotecas MIT en `juego/EquipoSinNombre/`. Mantener como referencia de herramientas/validación; no se integran al runtime por defecto.
 - Spore: repositorio privado con 49.996 recursos (~102,7 MiB); estudiar por familias usando `ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md`. No copiar ni redistribuir recursos propietarios.
 - El material antiguo de prototipos 2D, voxel y superficie se conserva como referencia o prototipo archivado; no sustituye la arquitectura 3D actual ni se activa sin un hito y prueba.
+
+
+## Auditoría de recursos pesados — 27-dic-2026
+
+La auditoría `docs/auditorias/AUDITORIA_RECURSOS_PESADOS_Y_REFERENCIAS_2026-12-27.md` identifica las dependencias activas y los recursos de referencia. Se mantienen los OGG `sting_salto`, `ambiente_origen`, `tema_cinematica`, `eco_recogido` y `baliza_eco`, además de la fuente HUD. Se excluyen del escaneo Godot siete carpetas sin referencias encontradas: `public`, `images`, `sounds`, `textures`, `materials`, `props`, `resources`.
+
+La familia Planet LOD queda conservada en `juego/referencias_externas/planet_lod/` y no forma parte del runtime. Los recursos de audio MP3/OGG sin referencia se mantienen pendientes de revisión de procedencia/licencia.
