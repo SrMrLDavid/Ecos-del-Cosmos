@@ -382,6 +382,11 @@ func _ejecutar() -> void:
 		and mundo_recuperado.get_parent() == raices[3],
 		"la fase de enfriamiento reconstruye el mundo si pierde su nodo visual")
 
+	cinematica.call("_liberar_audio")
+	var musica_liberada: AudioStreamPlayer = cinematica.get("musica")
+	comprobar(is_instance_valid(musica_liberada) and not musica_liberada.playing
+		and musica_liberada.stream == null,
+		"la cinemática detiene su música y libera el recurso OGG al salir")
 	cinematica.queue_free()
 	Sonido.liberar()
 	await process_frame
