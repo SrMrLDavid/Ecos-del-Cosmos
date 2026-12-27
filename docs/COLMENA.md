@@ -77,3 +77,5 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - Los presupuestos de fragmentos ahora se escalan por calidad; falta validar el lote visual en el siguiente workflow.
 - [Matriz de cobertura](MATRIZ_COBERTURA_PRUEBAS_MAIN.md): 39 archivos de pruebas/evidencia; CI ampliada para 23 pruebas SceneTree activas y 4 pruebas Node mediante runner. Workflow `52172938956` pendiente en cola al último corte.
 - Próxima implementación: secuencia de dos o más cuerpos, conservación y destinos de fragmentos visibles, y luego resultado del planeta en ORIGIN 002.
+
+- [Matriz de integración funcional main + 010A + referencias](MATRIZ_INTEGRACION_FUNCIONAL_MAIN_010A_REFERENCIAS.md) — inventario de los sistemas del main, qué aporta 010A, qué puede inspirar Spore/Thrive y qué sigue pendiente.
