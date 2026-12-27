@@ -106,3 +106,18 @@ Plan: mantener GDScript para escenas, UI, simulación y coordinación. Rust opci
 ## Primer reparto de masa y calidad gráfica
 
 `ModeloColisionCosmica` añade un reparto determinista con conservación de masa. La cinemática usa el resultado para el impacto actual; el API admite varias masas impactoras pero la escena todavía envía una. Los presupuestos de 12–32 fragmentos se escalan por calidad: 10–24 mallas de fractura, 8–32 nodos de reacreción y partículas CPU reducidas en perfil bajo. CI ampliada pendiente sobre `b366ce1...`; no fijar aún estos límites como presupuesto definitivo.
+
+
+## Segunda ronda de aislamiento de recursos — 27-dic-2026
+
+Auditoría completa de rutas activas: `docs/auditorias/AUDITORIA_RECURSOS_PESADOS_Y_REFERENCIAS_2026-12-27.md`.
+
+Se añadieron `.gdignore` a `public/`, `images/`, `sounds/`, `textures/`, `materials/`, `props/` y `resources/`; se aisló Planet LOD en `referencias_externas/planet_lod/`. Conteo recalculado del árbol:
+- 44 directorios `.gdignore`;
+- 11.620 archivos / 254,7 MiB excluidos del escaneo;
+- 1.722 archivos / 44,8 MiB elegibles.
+Comparado con la primera medición (35 dirs, 185,6 MiB excluidos y 113,8 MiB elegibles), aproximadamente 69,1 MiB menos quedan elegibles para el escaneo/importación.
+
+**Importante:** no cambia el tamaño del clon Git (sigue ~305,4 MiB). No se han medido RAM, CPU/GPU, FPS ni tamaño de exportación. Se necesita un empaquetador que omita material ignorado y separar referencias a otro repositorio para reducir descargas. Los archivos no se han borrado.
+
+El grupo de audio MP3 y OGG sin referencia se mantiene pendiente por licencia/procedencia; no incluirlo automáticamente en la entrega 010A.
