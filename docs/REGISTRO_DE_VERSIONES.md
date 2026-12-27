@@ -75,3 +75,8 @@ Objetivo, sistemas, dependencias y verificación de cierre: `docs/ORIGIN_001.md`
 | DB #7 | 012 | Prevista (candidata a cierre) |
 
 ORIGIN 001 solo se cierra al pasar la lista de verificación del apartado 5 de `ORIGIN_001.md`. Después empieza ORIGIN 002.
+
+
+## Nota de continuidad 010A.6.x — 27-dic-2026
+
+`010A.6.x` es una subentrega técnica de integración/aceptación que se trabaja en paralelo sobre el proyecto ORIGIN; no es una nueva numeración de Entrada oficial ni cambia las entradas definidas en `ORIGIN_001.md`. La última subentrega recuperada es 010A.6.2. Su cierre exige reconciliar main, ramas apiladas, pruebas, paquete fuente y validación del PO. 010B queda bloqueada hasta la aceptación expresa de 010A. La formación planetaria multicuerpo completa sigue en ORIGIN 002.
