@@ -995,7 +995,7 @@ func _impacto(p: Dictionary) -> void:
 		disco_escombros.visible = false
 		(disco_escombros.material_override as StandardMaterial3D).albedo_color.a = 0.0
 	# Escombros finitos y acotados para Compatibility/móvil.
-	var pa := CPUParticles3D.new(); pa.one_shot = true; pa.amount = 64; pa.lifetime = 4.0; pa.explosiveness = 1.0
+	var pa := CPUParticles3D.new(); pa.one_shot = true; pa.amount = maxi(16, int(round(64.0 * Ajustes.factor_particulas()))); pa.lifetime = 4.0; pa.explosiveness = 1.0
 	pa.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE; pa.emission_sphere_radius = 0.45
 	pa.direction = (p["fin"] as Vector3).normalized(); pa.spread = 105.0
 	pa.initial_velocity_min = 2.5; pa.initial_velocity_max = 8.5; pa.gravity = Vector3.ZERO
@@ -1024,7 +1024,9 @@ func _crear_rotura_visual(impacto: Dictionary, escala_final: Vector3) -> void:
 	if not masas_formacion.is_empty():
 		masa_objetivo_fractura = maxf(float(masas_formacion[0]), 0.001)
 	var relacion := clampf(float(impacto.get("masa", 0.4)) / masa_objetivo_fractura, 0.05, 1.5)
-	var cantidad := clampi(10 + int(round(relacion * 4.0)), 10, 16)
+	var factor_calidad := Ajustes.factor_particulas()
+	var presupuesto_fragmentos := int(resultado_impacto.get("cantidad_fragmentos", 16))
+	var cantidad := clampi(int(round(float(presupuesto_fragmentos) * factor_calidad)), 10, 24)
 	cuerpo_central.visible = false
 	for i in cantidad:
 		var direccion := Vector3(rng.randf_range(-1.0, 1.0), rng.randf_range(-1.0, 1.0), rng.randf_range(-1.0, 1.0)).normalized()
@@ -1104,10 +1106,15 @@ func _crear_acrecion(impacto: Dictionary) -> void:
 	marca.position = direccion * superficie
 	marca.scale = Vector3.ONE
 	raiz.add_child(marca)
-	var ligados := clampi(int(round(float(resultado_impacto.get("fraccion_ligada", 0.16)) * 12.0)), 2, 4)
-	var escapes := clampi(int(round(float(resultado_impacto.get("fraccion_escapa", 0.06)) * 12.0)), 1, 2)
-	var reacretados := 12 - ligados - escapes
-	for i in 12:
+	var factor_calidad := Ajustes.factor_particulas()
+	var presupuesto_fragmentos := int(resultado_impacto.get("cantidad_fragmentos", 12))
+	var cantidad_total := clampi(int(round(float(presupuesto_fragmentos) * factor_calidad)), 8, 32)
+	var max_ligados := mini(8, cantidad_total - 2)
+	var ligados := clampi(int(round(float(resultado_impacto.get("fraccion_ligada", 0.16)) * float(cantidad_total))), 2, max_ligados)
+	var max_escapes := mini(6, cantidad_total - ligados - 1)
+	var escapes := clampi(int(round(float(resultado_impacto.get("fraccion_escapa", 0.06)) * float(cantidad_total))), 1, max_escapes)
+	var reacretados := cantidad_total - ligados - escapes
+	for i in cantidad_total:
 		var tangente := Vector3(-direccion.z, rng.randf_range(-0.35, 0.35), direccion.x).normalized()
 		if tangente.length_squared() < 0.01: tangente = Vector3.RIGHT
 		var inicio := direccion * superficie
