@@ -304,12 +304,12 @@ func _ejecutar() -> void:
 	var cuerpo_prueba: Node3D = cinematica.get("cuerpo_central")
 	var fragmentos_impacto_real: Array = cinematica.get("fragmentos_rotura")
 	comprobar(int(cinematica.get("choques_hechos")) == 1 and not cuerpo_prueba.visible
-		and fragmentos_impacto_real.size() >= 10 and fragmentos_impacto_real.size() <= 16,
+		and fragmentos_impacto_real.size() >= 10 and fragmentos_impacto_real.size() <= 24,
 		"el contacto real activa la fractura y sustituye temporalmente la superficie por fragmentos")
 	# La coreografía puede verificarse también de forma aislada para depurar limpieza y saltos de fase.
 	cinematica.call("_crear_rotura_visual", {"fin": Vector3(1.2, 0.3, 0.8), "masa": 0.42}, Vector3.ONE * float(cinematica.get("radio_objetivo")))
 	var rotura_prueba: Array = cinematica.get("fragmentos_rotura")
-	comprobar(not cuerpo_prueba.visible and rotura_prueba.size() >= 10 and rotura_prueba.size() <= 16,
+	comprobar(not cuerpo_prueba.visible and rotura_prueba.size() >= 10 and rotura_prueba.size() <= 24,
 		"el impacto produce una fractura visible acotada y oculta la superficie intacta durante la eyección")
 	cinematica.call("_limpiar_rotura_visual")
 	var rotura_limpia: Array = cinematica.get("fragmentos_rotura")
@@ -336,8 +336,14 @@ func _ejecutar() -> void:
 		if dato["tipo"] == "ligado": ligados_iniciales += 1
 	for hijo in colision.get_children():
 		if hijo.name == "MarcaAcrecion": marcas_iniciales += 1
-	comprobar(fragmentos_iniciales == 12, "cada impacto distribuye doce fragmentos visuales acotados")
-	comprobar(ligados_iniciales >= 2 and ligados_iniciales <= 4,
+	var fragmentos_esperados := clampi(
+		int(round(float(resultado.get("cantidad_fragmentos", 12)) * Ajustes.factor_particulas())),
+		8,
+		32
+	)
+	comprobar(fragmentos_iniciales == fragmentos_esperados,
+		"la reacreción respeta el presupuesto de fragmentos y la calidad seleccionada")
+	comprobar(ligados_iniciales >= 2 and ligados_iniciales <= 8,
 		"una fracción de los restos permanece ligada en órbita")
 	comprobar(marcas_iniciales == 1, "cada impacto deja una marca superficial de remodelación")
 	fragmentos = cinematica.get("fragmentos_acrecion")
