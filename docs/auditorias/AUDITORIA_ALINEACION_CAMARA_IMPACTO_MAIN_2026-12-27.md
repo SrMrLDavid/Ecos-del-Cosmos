@@ -1,6 +1,6 @@
 # Auditoría y corrección de alineación de cámara en el impacto — main (27-dic-2026)
 
-**Estado:** corrección implementada en `main`; validación automatizada del SHA final en curso al redactar esta bitácora. No es aceptación de 010A.
+**Estado:** corrección implementada en `main`; CI y revisión de capturas automatizadas superadas sobre el SHA exacto `62d0f6ec2c2cb2f578dc8b33cffdebe993a15c53`. No es aceptación de 010A.
 **Tarea relacionada:** AUD-053 — Rediseño de órbitas, impactos y reacreción planetaria.
 **Plan activo:** `docs/PLAN_MAIN_REORGANIZACION_RUST_LOCALIZACION_Y_CINEMATICA_2026-12-26.md`.
 **Respaldo:** `respaldo/main-antes-alineacion-camara-impacto-20261227`, creado antes de editar.
@@ -51,9 +51,13 @@ En `juego/pruebas/prueba_cinematica_fases.gd`:
 - Workflow anterior `52160152235` — success sobre SHA `0747528...`; valida la versión anterior del arreglo de penetración, no los cambios de esta bitácora.
 - Workflow `52164905057` — failure sobre SHA `8263ec3...`. Falló al cargar el test por una advertencia de inferencia de tipo Variant en la nueva variable `progreso_contacto`; la suite de pruebas no llegó a ejecutarse. La línea se corrigió declarando el tipo `float` explícitamente.
 - Workflows intermedios `52165055086` y `52165089495` fueron cancelados por nuevos pushes mientras se actualizaba el test.
-- Workflow `52165093817` — ejecutándose sobre SHA `62d0f6e...` en la última consulta. Debe confirmarse el resultado completo y revisar el artefacto visual antes de declarar el bloque validado.
+- Workflow `52165093817` — **success** sobre SHA `62d0f6ec2c2cb2f578dc8b33cffdebe993a15c53`. Importación, ocho pruebas dirigidas, smoke test, render Compatibility, captura y subida de artefacto completados.
+- Log: `APERTURA_EVENTO_COSMICO: semilla=741 evento=impacto_protoplanetario`; `APERTURA_VISUAL_OK: 16 capturas 1280x720; 1995 fotogramas renderizados`; `RESULTADO apertura fallos=0`. Las suites de prueba registraron `RESULTADO fallos=0`.
+- Artefacto visual: [17998590444](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/52165093817), 16 capturas, 2.911.998 bytes; SHA-256 del ZIP `a3ddf78a7052b939df29cb5aa1b78b660cd627275e474342d4d7dedd95d35f34`.
+- Revisión manual de capturas del artefacto: `23.0` muestra la aproximación; `24.45` muestra el impactor superpuesto en el hemisferio visible; `24.5` muestra la fractura y fragmentación; `26.0` muestra el remanente y los restos dispersos. La secuencia ya no presenta el paso por detrás observado en la incidencia original para la semilla 741.
+- La inspección también confirma el límite visual: la destrucción es estilizada y acotada; los fragmentos no equivalen a una simulación física completa ni resuelven aún el destino detallado del impactor.
 
-**Aún no se ha demostrado** con esta bitácora que la corrección final haya pasado CI ni que todas las semillas/eventos produzcan impactos legibles. La prueba del PO en Windows/Radeon y Moto G54, escucha real y rendimiento siguen pendientes.
+**Aún no se ha demostrado** que todas las semillas/eventos produzcan impactos legibles. La prueba del PO en Windows/Radeon y Moto G54, escucha real y rendimiento siguen pendientes.
 
 ## 7. Estado de documentación y coordinación
 
@@ -65,9 +69,11 @@ En `juego/pruebas/prueba_cinematica_fases.gd`:
 
 ## 8. Próximos pasos
 
-1. Confirmar que el workflow `52165093817` termina sobre `62d0f6e...`.
-2. Si pasa, inspeccionar las capturas del impacto y el artefacto de 16 cuadros del mismo SHA; si falla, corregir la causa antes de continuar.
-3. Actualizar esta bitácora, el plan main, Colmena y Trello con el resultado real.
-4. Probar múltiples semillas que seleccionen impacto, encuentro cercano y ausencia de gran colisión; no confundir un sobrevuelo intencional con un impacto fallido.
-5. Continuar los lotes pendientes de localización y auditoría/perfilado sin migración masiva a Rust.
-6. Mantener 010B y Entrada 011 bloqueadas hasta la aceptación expresa del PO de 010A.
+1. Probar múltiples semillas que seleccionen impacto, encuentro cercano y ausencia de gran colisión; no confundir un sobrevuelo intencional con un impacto fallido.
+2. Completar la ampliación del catálogo (asteroide/meteorito con cráter, lluvia de cuerpos menores, hit-and-run y disrupción) sin perder el determinismo.
+3. Continuar la localización de HUD/pausa/diálogos y la auditoría/perfilado; no migrar masivamente a Rust.
+4. Solicitar al PO la prueba física/auditiva en Windows/Radeon y Moto G54 cuando el bloque 010A esté listo para entrega.
+5. Mantener 010B y Entrada 011 bloqueadas hasta la aceptación expresa del PO de 010A.
+
+
+**Nota de importación:** el log de la primera inicialización limpia muestra mensajes `Cannot open file` para los tres `.translation` antes de que Godot complete el import. La etapa de importación posterior, las pruebas de idioma y el workflow completo pasan. Registrar como ruido de primer import a revisar, no como fallo de la corrección de cámara.
