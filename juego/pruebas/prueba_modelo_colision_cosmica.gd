@@ -19,10 +19,20 @@ func _ejecutar() -> void:
 	comprobar(a == b, "la misma semilla y los mismos cuerpos reproducen el mismo reparto")
 	comprobar(float(a.get("masa_total_relativa", 0.0)) > 1.0,
 		"el modelo suma la masa del objetivo y de varios impactores")
-	var suma_masas := float(a.get("masa_remanente", 0.0)) 		+ float(a.get("masa_ligada", 0.0)) 		+ float(a.get("masa_escape", 0.0)) 		+ float(a.get("masa_gas_escapa", 0.0))
+	var suma_masas := (
+		float(a.get("masa_remanente", 0.0))
+		+ float(a.get("masa_ligada", 0.0))
+		+ float(a.get("masa_escape", 0.0))
+		+ float(a.get("masa_gas_escapa", 0.0))
+	)
 	comprobar(absf(suma_masas - float(a.get("masa_total_relativa", 0.0))) < Modelo.TOLERANCIA_MASA,
 		"remanente, restos ligados, escape y gas suman la masa inicial")
-	var suma_fracciones := float(a.get("fraccion_remanente", 0.0)) 		+ float(a.get("fraccion_ligada", 0.0)) 		+ float(a.get("fraccion_escapa", 0.0)) 		+ float(a.get("fraccion_gas_escapa", 0.0))
+	var suma_fracciones := (
+		float(a.get("fraccion_remanente", 0.0))
+		+ float(a.get("fraccion_ligada", 0.0))
+		+ float(a.get("fraccion_escapa", 0.0))
+		+ float(a.get("fraccion_gas_escapa", 0.0))
+	)
 	comprobar(is_equal_approx(suma_fracciones, 1.0),
 		"las fracciones de destino conservan el 100 por ciento de la masa")
 	comprobar(float(a.get("fraccion_remanente", 0.0)) >= 0.52,
