@@ -67,3 +67,5 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - Se añadieron `.gdignore` a seis directorios de documentación/demo para reducir escaneo; no se borró ni movió contenido.
 
 - [Estudio de referencias Spore por sistemas](ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md) — 49.996 recursos clasificados por familias y mapa de adaptación original a biología, animación, ecología, planetas y espacio.
+
+- [Matriz de cobertura de pruebas de main](MATRIZ_COBERTURA_PRUEBAS_MAIN.md) — 39 archivos de pruebas/evidencia clasificados, suite activa ampliada y límites de CI/headless.
