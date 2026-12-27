@@ -383,7 +383,10 @@ func _ejecutar() -> void:
 		"la fase de enfriamiento reconstruye el mundo si pierde su nodo visual")
 
 	cinematica.queue_free()
+	Sonido.liberar()
+	await process_frame
 	await process_frame
 	Partida.semilla = semilla_anterior
+	comprobar(not Sonido.listo(), "el cierre de la prueba libera el nodo persistente y sus reproductores de audio")
 	print("RESULTADO fallos=", fallos)
 	quit(1 if fallos > 0 else 0)
