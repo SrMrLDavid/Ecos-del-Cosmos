@@ -52,7 +52,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for SCRIPT in             prueba_cinematica_fases.gd             prueba_traspaso_cinematica.gd             prueba_microcinematica.gd             prueba_detector_entrada.gd             prueba_consola_admin.gd             prueba_localizacion.gd             prueba_menu_1280.gd             prueba_plataforma.gd
+          for SCRIPT in             prueba_modelo_colision_cosmica.gd             prueba_cinematica_fases.gd             prueba_traspaso_cinematica.gd             prueba_microcinematica.gd             prueba_detector_entrada.gd             prueba_consola_admin.gd             prueba_localizacion.gd             prueba_menu_1280.gd             prueba_plataforma.gd
           do
             echo "::group::$SCRIPT"
             timeout 150s "$GODOT" --headless --audio-driver Dummy --path juego --script "res://pruebas/$SCRIPT"
