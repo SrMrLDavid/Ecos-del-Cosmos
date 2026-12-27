@@ -189,6 +189,11 @@ func _ejecutar() -> void:
 		comprobar(alfa_onda < 0.05,
 			"el frente de onda del sistema es tenue y no domina la composición")
 
+	# Reproduce la transición real: la cámara aún mira desde el sistema joven
+	# cuando se prepara la colisión. La trayectoria debe usar la pose futura.
+	cinematica.set("t", 20.5)
+	cinematica.call("_mover_camara")
+	var direccion_camara_fase_anterior := (cinematica.get("camara") as Camera3D).position.normalized()
 	# La fase de impacto comparte un fondo estelar procedural de un solo draw call.
 	cinematica.call("_preparar_fase", 3)
 	raices = cinematica.get("raices")
@@ -232,6 +237,14 @@ func _ejecutar() -> void:
 		and (bruma_cobre.mesh as QuadMesh).size.x <= 58.0,
 		"las brumas del mundo mantienen un tamaño contenido para no recortar el encuadre")
 	cinematica.call("_mostrar_fase", 3)
+	var progreso_contacto := cinematica.call("_suavizar_toma", (24.5 - 20.5) / 9.5)
+	var direccion_prevista_contacto := Vector3(0.0, 5.5, 17.0).lerp(
+		Vector3(-1.5, 2.2, 7.8), float(progreso_contacto)).normalized()
+	var direccion_trayectoria := cinematica.call("_direccion_frontal_camara") as Vector3
+	comprobar(direccion_camara_fase_anterior.dot(direccion_prevista_contacto) < 0.97,
+		"la prueba reproduce el encuadre heredado de la fase orbital")
+	comprobar(direccion_trayectoria.dot(direccion_prevista_contacto) > 0.999,
+		"la trayectoria se calcula con la pose de cámara prevista al contacto, no con la anterior")
 	var objetivo_reutilizado: Node3D = cinematica.get("cuerpo_central")
 	var impactor_reutilizado: Node3D = cinematica.get("cuerpo_impactador_sistema")
 	comprobar(objetivo_reutilizado == cinematica.get("cuerpo_objetivo_sistema")
@@ -276,8 +289,8 @@ func _ejecutar() -> void:
 			"el impactor se solapa más de un radio propio; no basta con rozar la envolvente")
 		comprobar(penetracion_real >= radio_impactor_test * 0.10,
 			"el centro del impactor cruza la superficie del planeta")
-		comprobar(alineacion_camara >= 0.90,
-			"el impacto ocurre en el hemisferio visible y no detrás del planeta")
+		comprobar(alineacion_camara >= 0.98,
+			"el impacto queda alineado con la cámara en el hemisferio visible")
 	else:
 		comprobar(posicion_impactor_cerca.length() > distancia_contacto + 0.35,
 			"el encuentro cercano conserva separación visible y no simula un contacto")
