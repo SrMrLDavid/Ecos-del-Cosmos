@@ -38,3 +38,8 @@ Reglas: la simulación (`Sim*`, `Mundo*`) nunca dibuja ni toca nodos; se prueba 
 
 ## Cómo se integran los repositorios
 Ver PLAN_MAESTRO.md y ESTUDIO_REPOSITORIOS.md. En esta entrada se adoptó la jerarquía de escalas de GODS (galaxia → sistema → planeta → superficie) como diseño de `Escala`/`Etapas`; no se copió código. El código de Hoimar/Planet-Generator (LOD por cuadtree) y de GODS (generación de galaxia) se adapta en H5/H6, donde se necesita.
+
+
+## Modelo de eventos y colisiones — 27-dic-2026
+
+`CatalogoEventosCosmicos` selecciona un suceso reproducible por semilla. `ModeloColisionCosmica` es un modelo puro (`RefCounted`, funciones estáticas, sin nodos ni dibujo) que reparte masa y devuelve un contrato de resultado para la cinemática: remanente, restos ligados, material sólido que escapa y gas que escapa. La vista consume el resultado y decide cómo mostrarlo. En la siguiente estabilización se evaluará mover el modelo desde `scripts/vista/` a `scripts/ciencia/` para reflejar su naturaleza de simulación; no duplicar la clase durante esa migración.
