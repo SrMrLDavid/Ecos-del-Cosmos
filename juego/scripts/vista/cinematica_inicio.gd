@@ -30,6 +30,8 @@ var en_montaje := false
 var captura := false
 var capturas_hechas := {}
 var musica: AudioStreamPlayer
+## Permite que los tests de cinemática validen la puesta en escena sin abrir un flujo OGG real.
+var audio_desactivado := false
 
 # colisión
 var cuerpo_central: Node3D
@@ -63,7 +65,8 @@ func _ready() -> void:
 	mundo["datos_sistema"]["planetas"][mundo["planeta"]]["lunas"] = formacion["lunas"]
 	_crear_ambiente()
 	_crear_ui()
-	_crear_audio()
+	if not audio_desactivado:
+		_crear_audio()
 	# Solo se construye la primera fase al inicio. Las demás se preparan antes de entrar en ellas.
 	_preparar_fase(0)
 	_mostrar_fase(0)
