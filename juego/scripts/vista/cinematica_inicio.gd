@@ -511,18 +511,14 @@ func _generar_resultado_impacto(masa_objetivo: float, masa_impactador: float, se
 			"fraccion_escapa": 0.0,
 			"masa_total_relativa": masa_objetivo + masa_impactador,
 		}
-	var fraccion_ligada := clampf(0.09 + (angulo / 90.0) * 0.16 + relacion * 0.03, 0.10, 0.28)
-	var fraccion_escapa := clampf(0.03 + (angulo / 90.0) * 0.07, 0.03, 0.12)
-	var fraccion_reacretada := 1.0 - fraccion_ligada - fraccion_escapa
-	return {
-		"tipo": "fusion_acrecion" if angulo < 40.0 else "impacto_rasante",
-		"angulo_grados": angulo,
-		"relacion_masas": relacion,
-		"fraccion_reacretada": fraccion_reacretada,
-		"fraccion_ligada": fraccion_ligada,
-		"fraccion_escapa": fraccion_escapa,
-		"masa_total_relativa": masa_objetivo + masa_impactador,
-	}
+	var velocidad_relativa := float(evento_cosmico.get("velocidad_relativa", 1.0))
+	var reparto := ModeloColisionCosmica.calcular_reparto(
+		masa_objetivo, [masa_impactador], angulo, velocidad_relativa, semilla
+	)
+	reparto["tipo"] = "fusion_acrecion" if angulo < 40.0 else "impacto_rasante"
+	reparto["angulo_grados"] = angulo
+	reparto["relacion_masas"] = relacion
+	return reparto
 
 func _activar_colision(mostrar_impactor: bool = true) -> void:
 	var raiz: Node3D = raices.get(3)
