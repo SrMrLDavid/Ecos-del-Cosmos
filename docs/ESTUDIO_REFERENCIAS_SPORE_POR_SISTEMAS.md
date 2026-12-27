@@ -89,3 +89,17 @@ El README de la biblioteca propone conservar ZIP originales, manifiestos, estudi
 - **SPACE-01:** eventos, diálogos, comercio y herramientas de exploración.
 
 Cada ficha se conectará con la Colmena y con el hito de juego que la necesita. No se crea una copia masiva de los recursos originales en el proyecto activo.
+
+
+## 6. Muestras de datos inspeccionadas (no copiar al runtime)
+
+Se abrieron muestras concretas de las propiedades extraídas para comprobar qué tipo de información contienen:
+
+- `CreatureAbilities/TribalAccessory_Attack1.prop.prop_t`: define daño de habilidad (`creatureAbilityDamage`) y rango de capacidades requeridas. Aprendizaje: una parte/acción debe tener capacidad, potencia y requisitos explícitos; en Ecos se modelará como datos originales con coste energético, tiempo de recuperación, biomecánica y contrapartidas.
+- `CellEditorTemplates/CellFilterMouthTemplate.prop.prop_t`: relaciona una boca filtradora con varias partes compatibles, capacidades de filtro/boca, precio y desbloqueos aleatorios. Aprendizaje: el editor debe derivar capacidades de las partes instaladas y registrar qué piezas/variantes se desbloquean; no usar el catálogo de partes de Spore.
+- `CreatureEditorTemplates/CreatureAntennaTemplate.prop.prop_t`: contiene ejes de deformación, orientación a superficies, pinning y manejadores de rotación/estiramiento. Aprendizaje: el editor propio necesita anclajes, ejes, límites, orientación y deformación procedimental; esto conecta con IK y animación contextual.
+- `spaceevents~/FetchAnimal.prop.prop_t`: define duración, rango, recompensa y cuándo empieza el temporizador de una misión. Aprendizaje: las misiones espaciales pueden describirse como contratos de datos con objetivos, límites, riesgo, recompensa y condiciones de inicio.
+- `planetTerrainScripts_gamePlay~/bumpy_organic.prop.prop_t`: compone el terreno mediante muchas operaciones de elevación, continente, océano, montaña, grieta y aplanado. Aprendizaje: un bioma/tema planetario puede ser una receta determinista de operaciones geomorfológicas, no solo una textura de color.
+- `SchedulerCreatures/0x106FC089.prop.prop_t`: incluye ventanas horarias de comer, dormir y beber. Aprendizaje: la ecología puede usar agendas/ritmos diarios y necesidades, simplificadas por distancia/LOD para no simular cada criatura a máxima frecuencia.
+
+Estas muestras confirman que el repositorio aporta sobre todo **configuración data-driven y contratos de comportamiento**, no una API lista para llamar desde Godot. El siguiente paso de investigación será crear fichas BIO-01, BIO-02, ECO-01, PLAN-01 y SPACE-01 con datos propios y pruebas.
