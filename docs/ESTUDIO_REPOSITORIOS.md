@@ -53,3 +53,10 @@ Fuentes:
 - Godot 4.7 feature list: https://docs.godotengine.org/en/4.7/about/list_of_features.html
 - .NET support policy: https://dotnet.microsoft.com/en-us/platform/support/policy
 - .NET 11 release: https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/
+
+
+### Profundización N1 — patrones y equivalencias Ecos (27-dic-2026)
+
+Se revisaron muestras concretas de SharedBase/Archive (IArchivable, DefaultArchiveManager, SArchiveWriterBase), ScriptsBase (ProjectGodotCheck, TscnCheck, JSONCheck) y la configuración SDK/proyectos. El inventario de patrones y su correspondencia con Datos, Partidas, prueba_arquitectura y CI queda en `docs/ESTUDIO_N1_THRIVE_BIBLIOTECAS_Y_PATRONES.md`.
+
+La conclusión no es añadir un segundo subsistema: Ecos ya dispone de validación JSON por esquema, I/O centralizado, persistencia JSON con versión/checksum/migración/backup, y prueba de arquitectura. Lo que conviene adoptar es la disciplina de contratos y chequeos estáticos; se debe evitar una segunda infraestructura .NET 11. Se detectó además AsyncMutex.cs con procedencia de gist sin licencia adjunta; no reutilizar ese código.
