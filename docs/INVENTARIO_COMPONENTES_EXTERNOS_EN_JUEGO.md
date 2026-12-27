@@ -41,3 +41,12 @@ La presencia en el repo no demuestra pertenencia al runtime. Antes de integrar u
 El commit `ed660b10c9b0a54e4ac6a5457e7e685297f3b273` añadió 246 archivos C# bajo `juego/EquipoSinNombre/` (bibliotecas de Thrive, con LICENSE MIT en el subárbol). La auditoría de su estructura muestra bibliotecas de launcher, comunicación, scripts de mantenimiento y pruebas; no una colección de mecánicas jugables listas para enchufar a Ecos. Se conservan, aisladas, para estudiar patrones concretos. La raíz `juego/Cargo.toml` es OpenSpore/Bevy GPL-3.0-or-later y `juego/Rust/voxel_native` es un experimento GDExtension separado. Ninguno es dependencia activa del runtime Godot.
 
 No integrar ni copiar carpetas enteras. Para cada capacidad que interese (por ejemplo, LOD, consultas espaciales, herramientas de datos o terreno), extraer primero su comportamiento, licencia y dependencias; después diseñar una implementación propia y pequeña para el modelo de Ecos, con pruebas y fallback en Godot. Los directorios externos permanecen versionados, pero fuera del escaneo/importación del proyecto activo.
+
+
+## Actualización de aislamiento y tamaño — 27-dic-2026
+
+- Se añadieron `.gdignore` en `juego/doc/`, `juego/docs/`, `juego/readmeImages/`, `juego/_media/`, `juego/User/` y `juego/VD Extra Resources/`. Son documentación, capturas de README y recursos guardados de demostraciones externas. El contenido se conserva íntegro en Git.
+- Antes del lote actual, 29 directorios ignorados excluían aproximadamente 10.897 archivos / 107,4 MiB; quedaban 2.425 archivos / 192,1 MiB elegibles para escaneo/importación. La cifra exacta posterior se recalculará en CI.
+- Todavía requieren auditoría de referencias/licencias antes de ignorar o mover: `textures/`, `sounds/`, `public/`, `images/`, `audio/`, `data/`, `props/` y `terrain/`.
+- `juego/audio/` contiene los OGG usados por el juego y MP3 grandes cuya procedencia/uso debe comprobarse. No excluir toda la carpeta ni borrar archivos.
+- La exclusión con `.gdignore` reduce el escaneo/importación del editor, no el tamaño del clon Git. Para reducir el clon/paquete se requiere una fase posterior de empaquetado o separación de referencias, con rutas y licencias verificadas.
