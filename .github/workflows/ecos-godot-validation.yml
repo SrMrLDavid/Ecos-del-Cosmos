@@ -46,6 +46,9 @@ jobs:
           "$GODOT" --version
           "$GODOT" --headless --audio-driver Dummy --editor --path juego --import --quit
           test -f juego/project.godot
+          grep -Fqx 'config/features=PackedStringArray("4.7", "GL Compatibility")' juego/project.godot
+          grep -Fqx 'run/main_scene="res://escenas/aviso.tscn"' juego/project.godot
+          grep -Fqx 'config/name="Ecos del Cosmos"' juego/project.godot
           test -f juego/localizacion/ecos_del_cosmos.csv
 
       - name: Cinematic, language and input tests
