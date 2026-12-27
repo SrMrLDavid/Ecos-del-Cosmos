@@ -29,7 +29,7 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 ## Estado de main — 27-dic-2026
 
 - Main está autorizada para cambios directos de ChatGPT; Claude debe seguir solicitando permiso propio para escribir en main. No se fusionan PR ni se borran ramas por esta autorización.
-- Último código de juego: `62d0f6ec2c2cb2f578dc8b33cffdebe993a15c53`; HEAD global de main al corte documental: `d86281c161bb05b7295d61885e5e682ac0a33050` (informe). Respaldo antes del lote de alineación de cámara: `respaldo/main-antes-alineacion-camara-impacto-20261227`.
+- Último SHA de código del juego en este bloque: `62d0f6ec2c2cb2f578dc8b33cffdebe993a15c53`; consultar el HEAD vivo de `main` para los commits documentales posteriores. Respaldo antes del lote de alineación de cámara: `respaldo/main-antes-alineacion-camara-impacto-20261227`.
 - Incidencia del PO: dos impactos parecían roces por ocultación del impactor detrás del planeta. Corrección: trayectoria frontal, penetración del centro y prueba de hemisferio visible. CI run `52160152235` success; 16 capturas Compatibility inspeccionadas (artefacto `17996321299`).
 - Proyecto activo: `juego/project.godot`; no integrar de forma masiva Thrive/OpenSpore/I, Voyager/Unity/voxel demos. Revisar [inventario externo](INVENTARIO_COMPONENTES_EXTERNOS_EN_JUEGO.md).
 - El canal de entrega del proyecto es GitHub main; no adjuntar ZIPs de más de 200 MB salvo petición expresa.
@@ -42,4 +42,4 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - Hallazgo: la trayectoria se preparaba con la posición heredada de cámara de la fase orbital, antes de que la fase de impacto actualizara su encuadre. El desfase calculado respecto al encuadre de contacto era de ~26,9°.
 - Corrección en `juego/scripts/vista/cinematica_inicio.gd`: calcular la dirección con la pose prevista de cámara en `T_PRIMER_CHOQUE`; mantener separado el evento de impacto y los sobrevuelos sin contacto.
 - Regresión en `juego/pruebas/prueba_cinematica_fases.gd`: reproducir la pose anterior y comprobar la alineación del eje y del punto final de trayectoria.
-- Código de juego actual: `62d0f6ec2c2cb2f578dc8b33cffdebe993a15c53`. Workflow `52165093817` pendiente al último corte; no declarar la corrección validada hasta confirmar CI y capturas del mismo SHA.
+- Código de juego: `62d0f6ec2c2cb2f578dc8b33cffdebe993a15c53`. Workflow `52165093817` SUCCESS sobre ese SHA; pruebas funcionales sin fallos y 16 capturas Compatibility a 1280×720/1995 fotogramas. Artefacto visual `17998590444`, inspeccionado en 23.0, 24.45, 24.5 y 26.0. Contacto visible para semilla 741; el efecto sigue siendo estilizado y no es destrucción física completa.
