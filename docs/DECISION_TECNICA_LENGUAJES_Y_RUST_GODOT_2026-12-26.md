@@ -29,3 +29,23 @@ Eso demuestra que hay una vía técnica para experimentar con Godot 4.7, pero **
 - Generación procedural masiva de geometría, si el perfilado prueba que GDScript es el límite.
 
 No migrar de una sola vez genoma, escenas, UI, estados de juego, guardado o lógica de eventos. La decisión final depende de benchmarks en el hardware objetivo y pruebas de integración/exportación.
+
+
+## Aclaración de la investigación comparativa del PO — 27-dic-2026
+
+La investigación compartida por el PO acierta en que Rust y C++ permiten código nativo y que una arquitectura híbrida puede reservar el scripting para lógica/contenido. Hay que corregir las afirmaciones absolutas antes de convertirlas en decisiones:
+- Rust no es universalmente más rápido ni siempre genera binarios menores que C++; ambos pueden ofrecer rendimiento comparable y el resultado depende de compilación, bibliotecas, algoritmos, asignaciones y plataforma.
+- Rust evita muchas clases de errores de memoria en código seguro, pero no garantiza ausencia absoluta de fugas, bloqueos o consumo excesivo.
+- C++/Bedrock no garantiza por sí solo que un juego consuma la mitad de RAM que Java Edition. La comparación entre ediciones depende también del motor, heap, contenido, versión, configuración y plataforma.
+- La JVM y el GC tienen costes, pero no implican automáticamente consumo alto en toda aplicación Java; el tamaño de heap y el comportamiento dependen de cada juego.
+- Lua/WASM no vienen integrados automáticamente como capa de mods de Godot: añadirlos introduce runtime, API, sandbox, mantenimiento y costes de memoria. Se estudiarán solo si el diseño de mods lo requiere.
+
+Godot 4.7 documenta oficialmente GDScript, C# y C/C++ vía GDExtension; Rust aparece como binding comunitaria y puede no estar lista para producción en todas las versiones. GDScript no tiene GC trazador y el motor administra referencias; la documentación señala que el coste de muchos juegos suele depender más de algoritmos, llamadas al motor y GPU que de traducir toda la lógica a otro lenguaje.
+
+Fuentes oficiales:
+- https://docs.godotengine.org/en/4.7/getting_started/step_by_step/scripting_languages.html
+- https://docs.godotengine.org/en/4.7/tutorials/scripting/other_languages.html
+- https://docs.godotengine.org/en/4.7/engine_details/engine_api/gdextension/index.html
+- https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/importing_images.html
+
+**Decisión vigente:** GDScript sigue como base; perfilar primero; Rust opcional mediante GDExtension con fallback solo si una medición lo justifica. No adoptar OpenSpore/Bevy ni el voxel_native como runtime.
