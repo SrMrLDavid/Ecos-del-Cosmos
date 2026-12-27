@@ -97,3 +97,12 @@ Plan: mantener GDScript para escenas, UI, simulación y coordinación. Rust opci
 - Godot 4.7 — otros lenguajes/bindings: https://docs.godotengine.org/en/4.7/tutorials/scripting/other_languages.html
 - Godot 4.7 — compresión de imágenes: https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/importing_images.html
 - Godot 4.7 — GDExtension: https://docs.godotengine.org/en/4.7/engine_details/engine_api/gdextension/index.html
+
+
+## Medición posterior a los seis .gdignore — 27-dic-2026
+
+Árbol main recalculado: 35 directorios con `.gdignore`; 11.369 archivos (~185,6 MiB) fuera del escaneo/importación de Godot y 1.959 archivos (~113,8 MiB) elegibles. Workflow `52171461963` success sobre SHA `6b40a702d657d1e5d9425faa984db7e79cf6db70`. No cambia el tamaño del clon Git ni la cantidad de archivos almacenados en GitHub.
+
+## Primer reparto de masa y calidad gráfica
+
+`ModeloColisionCosmica` añade un reparto determinista con conservación de masa. La cinemática usa el resultado para el impacto actual; el API admite varias masas impactoras pero la escena todavía envía una. Los presupuestos de 12–32 fragmentos se escalan por calidad: 10–24 mallas de fractura, 8–32 nodos de reacreción y partículas CPU reducidas en perfil bajo. CI ampliada pendiente sobre `b366ce1...`; no fijar aún estos límites como presupuesto definitivo.
