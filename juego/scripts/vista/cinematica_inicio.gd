@@ -368,7 +368,7 @@ func _direccion_frontal_camara() -> Vector3:
 	# La trayectoria se prepara antes de que la cámara termine de abandonar
 	# el encuadre del sistema joven. No usar camara.position en ese instante:
 	# apuntaría el impacto hacia una posición obsoleta y podría ocultarlo.
-	var progreso_contacto := _suavizar_toma((T_PRIMER_CHOQUE - 20.5) / 9.5)
+	var progreso_contacto := _suavizar_toma((T_PRIMER_CHOQUE - T_FASES[3]) / (T_FASES[4] - T_FASES[3]))
 	var posicion_prevista := Vector3(0.0, 5.5, 17.0).lerp(
 		Vector3(-1.5, 2.2, 7.8), progreso_contacto)
 	if posicion_prevista.length_squared() < 0.001:
