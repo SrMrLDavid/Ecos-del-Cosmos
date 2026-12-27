@@ -169,3 +169,5 @@ Ver docs/DISENO_Movimiento_Origen_y_Escala.md
 **Optimización:** árbol main 13.453 blobs (~305,4 MiB); `juego/` 13.322 blobs (~299,5 MiB). Antes del nuevo lote, 192,1 MiB quedaban elegibles para escaneo de Godot. Se añadieron `.gdignore` a `doc`, `docs`, `readmeImages`, `_media`, `User` y `VD Extra Resources`, sin borrar archivos. El plan de medición está en `docs/PLAN_OPTIMIZACION_ESPACIO_RAM_CPU_GPU_2026-12-27.md`. El consumo real de RAM/FPS y el tamaño de build no están medidos todavía.
 
 **Permisos:** el PO autorizó a ChatGPT y Claude a editar main con las salvaguardas documentadas. 010A no está aceptada; 010B/Entrada 011 continúan bloqueadas.
+
+**Validación de aislamiento (main):** workflow `52171461963` success sobre SHA `6b40a702d657d1e5d9425faa984db7e79cf6db70`. Con 35 `.gdignore`, el árbol estima 11.369 archivos / 185,6 MiB excluidos del escaneo de Godot y 1.959 / 113,8 MiB elegibles. No reduce el clon Git. Índice de estudio Spore creado en `docs/ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md`.
