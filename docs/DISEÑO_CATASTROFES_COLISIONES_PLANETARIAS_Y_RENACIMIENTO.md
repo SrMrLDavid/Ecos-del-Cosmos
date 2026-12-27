@@ -104,3 +104,27 @@ No copiar bloques, texturas, modelos, efectos ni música del vídeo.
 5. Integrar el historial de biosfera/planeta virgen y el enfriamiento/renacimiento.
 6. Optimizar la representación mediante agrupación, LOD, pooling y límites por calidad.
 
+
+
+## 10. Relación con el Eco, cataclismos del concepto y alcance de ORIGIN
+
+La colisión **no transporta ni crea vida por sí sola**. El documento de identidad `DISENO_Origen_Eco.md` establece que una señal sonora antigua —el Eco— es el misterio que despierta/guía el origen de la vida. La colisión puede crear o destruir condiciones, aportar minerales/volátiles y preparar química prebiótica; el Eco mantiene su función narrativa. Si un mundo estéril se vuelve habitable, la etapa de origen ocurre después del enfriamiento y de la química adecuada, y el Eco es el evento que conecta esa oportunidad con la vida del juego.
+
+Si un planeta ya tenía biosfera, se registra si sobreviven refugios, si la biosfera queda fragmentada o si la superficie queda esterilizada. La recuperación ecológica de supervivientes no debe confundirse con una nueva abiogénesis.
+
+El concepto completo también pide cataclismos raros, señales previas cuando sean razonables, oportunidades de estudiar/evacuar/refugiarse y consecuencias persistentes. La limitación de población y la simulación de entidades lejanas deben ser reglas ecológicas/LOD transparentes, no una purga invisible activada solo para ahorrar RAM. Estas catástrofes jugables pertenecen a etapas posteriores; la cinemática de origen solo presenta una parte del sistema.
+
+**Alcance de versión:** `ORIGIN_001.md` excluye la simulación completa de formación planetaria por colisiones; `HOJA_DE_RUTA.md` la coloca en ORIGIN 002. El trabajo 010A.6.x puede corregir y enriquecer la secuencia de apertura y su modelo simplificado de impacto, pero la simulación multicuerpo completa, con generación del planeta resultante, queda como sistema ORIGIN 002. No ampliar silenciosamente el alcance de ORIGIN 001.
+
+## 11. Primer modelo implementado en main (27-dic-2026)
+
+Se añadió `juego/scripts/vista/modelo_colision_cosmica.gd` (`ModeloColisionCosmica`) y se conectó a `cinematica_inicio.gd`:
+- reparte la masa entre remanente, material ligado, material sólido que escapa y gas que escapa;
+- garantiza suma de fracciones = 1 y balance de masa dentro de tolerancia;
+- acepta una lista de varios impactores en su API, aunque la cinemática actual todavía le pasa un único impactor;
+- genera un presupuesto determinista de 12–32 fragmentos y una estimación de satélites, todavía no completamente conectados al conteo visual;
+- no pretende resolver hidrodinámica, gravedad N-body ni composición real.
+
+Prueba nueva: `juego/pruebas/prueba_modelo_colision_cosmica.gd`; la prueba de cinemática existente también verifica el nuevo término de gas. Workflow `52172138494` **SUCCESS** sobre SHA `e25055f982d293f8015c02f184bd520ffb7e80d6`. Artefacto visual `18000503013` (16 capturas, 1280×720).
+
+Revisión de capturas de semilla 741: 23.0 aproximación; 24.45 contacto frontal visible; 24.5 fractura; 25.0 eyección; 26.0 remanente con restos/cicatrices. La incidencia de roce no se reproduce en esta semilla. La secuencia sigue siendo una colisión de un impactor contra un objetivo, con fragmentación estilizada y no una fusión multicuerpo de varios planetas. Falta integrar los cuerpos adicionales y hacer que el nuevo remanente derive de su masa/composición.
