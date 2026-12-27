@@ -79,3 +79,13 @@ La compatibilidad de framework, dependencias, herramientas y plataformas no se r
 - Godot 4.7 plataformas y funcionalidades: https://docs.godotengine.org/en/4.7/about/list_of_features.html
 - .NET support policy: https://dotnet.microsoft.com/en-us/platform/support/policy
 - .NET 11 release: https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/
+
+
+## 7. Adaptación N1 aplicada a CI (27-dic-2026)
+
+Se adaptó el principio de ProjectGodotCheck a la validación Bash existente, sin incorporar C# ni .NET:
+- el workflow exige que project.godot declare features Godot 4.7 + GL Compatibility;
+- exige que la escena de inicio siga siendo res://escenas/aviso.tscn;
+- exige el nombre de aplicación Ecos del Cosmos.
+
+El cambio se añadió al paso de importación de .github/workflows/ecos-godot-validation.yml. Workflow activado: 52188459937, SHA 2e50d151acc3e67e8356696ce3f21790be4b070a. Su resultado debe registrarse al terminar; esta nota solo acredita que el cambio se envió a CI.
