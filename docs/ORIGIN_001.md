@@ -130,3 +130,10 @@ Los números reales se anotarán en el registro; si no se alcanzan, se baja el c
 | Guardado | Ranuras, migración, recuperación, linaje y posición | Datos de etapas posteriores (se añaden como campos nuevos) |
 | Rendimiento | Presupuestos, degradación, pruebas en dispositivos | Optimización de contenido de versiones futuras |
 | Roblox | Núcleo sin dibujo y datos en JSON (portables) | El port en sí |
+
+
+## Aclaración de alcance — 27-dic-2026
+
+La secuencia de apertura puede mostrar un suceso cósmico/impacto estilizado como parte de la narrativa, y el flujo 010A.6.x corrige su lectura visual, su contacto y su continuidad. Esto **no cambia** el alcance oficial de ORIGIN 001: la simulación completa de formación planetaria por acreción/colisiones, con múltiples cuerpos y cálculo del planeta resultante, continúa en ORIGIN 002 según `HOJA_DE_RUTA.md`.
+
+El diseño de la colisión se conecta con `DISEÑO_CATASTROFES_COLISIONES_PLANETARIAS_Y_RENACIMIENTO.md`. La colisión no sustituye el origen narrativo por el Eco: puede crear condiciones prebióticas, pero la señal del Eco sigue siendo el misterio que despierta/guía la vida. No renumerar las entradas oficiales por la existencia de la subentrega técnica 010A.6.x.
