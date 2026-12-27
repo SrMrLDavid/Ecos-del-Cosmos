@@ -171,3 +171,16 @@ Ver docs/DISENO_Movimiento_Origen_y_Escala.md
 **Permisos:** el PO autorizó a ChatGPT y Claude a editar main con las salvaguardas documentadas. 010A no está aceptada; 010B/Entrada 011 continúan bloqueadas.
 
 **Validación de aislamiento (main):** workflow `52171461963` success sobre SHA `6b40a702d657d1e5d9425faa984db7e79cf6db70`. Con 35 `.gdignore`, el árbol estima 11.369 archivos / 185,6 MiB excluidos del escaneo de Godot y 1.959 / 113,8 MiB elegibles. No reduce el clon Git. Índice de estudio Spore creado en `docs/ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md`.
+
+
+## Actualización 27-dic-2026 — primer modelo de masa y cobertura de pruebas
+
+**Modelo implementado:** `juego/scripts/vista/modelo_colision_cosmica.gd` reparte masa de forma determinista entre remanente, material ligado, material sólido que escapa y gas que escapa. La cinemática lo usa en `_generar_resultado_impacto`. Acepta varias masas de impactores en su API, pero la escena todavía le pasa un único impactor. No es simulación N-body ni hidrodinámica.
+
+**Pruebas:** `prueba_modelo_colision_cosmica.gd` valida semilla, varios impactores como datos, balance de masa y presupuestos acotados. Workflow `52172138494` success sobre SHA `e25055f982d293f8015c02f184bd520ffb7e80d6`; artefacto visual `18000503013` revisado. Se inspeccionaron aproximación, contacto, fractura, eyección y remanente para semilla 741. La secuencia sigue siendo un impacto de un solo cuerpo, no la fusión de varios planetas.
+
+**Optimización visual:** commits `1676e19` y `5d34990` conectan el presupuesto de fragmentos con la calidad: fractura principal 10–24 mallas, reacreción 8–32 nodos y partículas CPU escaladas. Validación posterior y suite ampliada pendientes; workflow `52172938956` está en cola sobre el commit del runner de pruebas.
+
+**Cobertura:** `docs/MATRIZ_COBERTURA_PRUEBAS_MAIN.md` clasifica 39 archivos en `juego/pruebas/`. Se añadió un runner para cuatro pruebas que heredan de Node y se amplió la CI para ejecutar las 23 pruebas SceneTree activas y las cuatro Node. `prueba_jugable.gd` queda como prueba histórica del prototipo de superficie, fuera del gate ORIGIN 001. La CI ampliada todavía no ha terminado.
+
+**Pendiente:** integrar dos o más cuerpos visuales en la colisión; usar el presupuesto de satélites/fragmentos en destinos visibles; distinguir biosfera previa y mundo virgen; generar el remanente a partir de la composición; probar múltiples semillas y el hardware real del PO.
