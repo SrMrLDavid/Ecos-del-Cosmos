@@ -16,8 +16,7 @@ La instrucción explícita más reciente del PO prevalece. No convertir una suge
 - aceptación expresa del PO.
 
 ## 2. Permiso de main
-El PO autorizó a ChatGPT a trabajar directamente en main, incluida la carpeta juego, y reafirmó el permiso el 27-dic-2026. Esta excepción sustituye para ChatGPT la antigua prohibición general de edición directa de main.
-- No se transfiere a Claude automáticamente: Claude requiere autorización explícita del PO.
+El PO autorizó expresamente a ChatGPT y Claude a trabajar directamente en main, incluida la carpeta juego, el 27-dic-2026. Esta autorización conjunta sustituye la antigua prohibición general de edición directa de main para ambos agentes.
 - Leer HEAD actual antes de cada lote.
 - Crear o verificar un respaldo antes de cambios sensibles.
 - Actualizar refs con SHA esperado y force=false. Si el SHA cambia, reconciliar; no sobrescribir.
