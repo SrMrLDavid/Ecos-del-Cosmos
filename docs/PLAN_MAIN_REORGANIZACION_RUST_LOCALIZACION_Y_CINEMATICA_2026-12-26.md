@@ -16,11 +16,11 @@
 3. `9d81729c533217a66763388a72eee457b3bb2a8f`: se registra CSV en la configuración de Godot y se traducen los rótulos de los eventos de la cinemática.
 
 ## Lotes pendientes
-- Lote 4: normas globales para agentes, protocolo, plan, inventario externo, README, Colmena y workflow de CI con Godot 4.7.2 + captura de apertura.
-- Lote 5: resolver cualquier error de parse/import/test en el HEAD exacto; revisar capturas de aproximación/contacto/fragmentación.
-- Lote 6: traducir gradualmente menús restantes, pausa, HUD, controles, editor y diálogos. Las traducciones iniciales no significan que todo el juego esté localizado.
-- Lote 7: auditoría de código de main, perfilado y optimización incremental; separar módulos externos. No hacer limpiezas masivas.
-- Lote 8: prototipo medido de GDExtension solo si se detecta un cuello de botella claro. GDScript sigue como capa principal.
+- Lote 4: **completado en main** — normas globales, protocolo, plantilla, inventario externo, README, Colmena y workflow Godot 4.7.2 con captura de apertura.
+- Lote 5: **completado para la incidencia de contacto del 27-dic** — importación, pruebas, smoke test, Compatibility y capturas revisadas sobre SHA `62d0f6e`. La ampliación multi-semilla y el catálogo de meteoritos/asteroides siguen en AUD-053.
+- Lote 6: pendiente — traducir gradualmente menús restantes, pausa, HUD, controles, editor y diálogos. Las traducciones iniciales no significan que todo el juego esté localizado.
+- Lote 7: pendiente — auditoría de código de main, perfilado y optimización incremental; separar módulos externos. No hacer limpiezas masivas.
+- Lote 8: futuro — prototipo medido de GDExtension solo si se detecta un cuello de botella claro. GDScript sigue como capa principal.
 
 ## Rust: decisión técnica provisional
 No convertir el juego entero a Rust. Godot oficialmente soporta GDScript, C# y C++ vía GDExtension; Rust usa bindings comunitarios. godot-rust 0.5.4 añadió API 4.7, por lo que se puede investigar sobre Godot 4.7.2, pero requiere pruebas propias y builds para cada plataforma.
@@ -98,7 +98,7 @@ La prueba de fases reproduce la cámara anterior, comprueba el eje de trayectori
 ### Validación al corte
 - `52164905057` falló al analizar el test en SHA `8263ec3...` por inferencia Variant; no alcanzó a ejecutar la suite. Corregido en `d1645aa...`.
 - `52165055086` y `52165089495` se cancelaron por pushes posteriores.
-- `52165093817` está en curso sobre SHA `62d0f6e...`. Importación completada hasta el último chequeo; pruebas y captura aún pendientes.
+- `52165093817` **SUCCESS** sobre SHA `62d0f6ec2c2cb2f578dc8b33cffdebe993a15c53`: importación, pruebas, smoke test, Compatibility y 16 capturas completados; `RESULTADO fallos=0`, `APERTURA_VISUAL_OK`, 1995 fotogramas. Artefacto `17998590444` revisado manualmente en los cuadros de aproximación, contacto, fractura y dispersión.
 - No atribuir el éxito de `52160152235` (SHA anterior `0747528...`) a este nuevo cambio.
 
 ### Próximos pasos
@@ -107,3 +107,6 @@ La prueba de fases reproduce la cámara anterior, comprueba el eje de trayectori
 3. Mantener pendientes las pruebas físicas/auditivas del PO en Windows/Radeon y Moto G54.
 4. Continuar Lote 6 de localización y Lote 7 de auditoría/perfilado; no iniciar migración Rust sin cuello de botella medido.
 5. 010B y Entrada 011 siguen bloqueadas hasta aceptación expresa de 010A.
+
+
+**Cierre del bloque de alineación (27-dic):** el contacto de la semilla visual 741 quedó validado por CI y revisión del artefacto. Esto no completa AUD-053 ni 010A: faltan pruebas de varias semillas/eventos, catálogo de meteoritos/asteroides y destino detallado del impactor, además de prueba física/auditiva del PO.
