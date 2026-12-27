@@ -1,0 +1,3 @@
+# Materiales del módulo Planet LOD de referencia, no utilizados por el juego activo.
+# La familia Planet/PlanetCamera/Quad/Chunk/TerrainNoise está aislada en referencias_externas/planet_lod.
+# Se conserva para estudio; retirar este .gdignore solo al reintegrar y probar sus dependencias.
