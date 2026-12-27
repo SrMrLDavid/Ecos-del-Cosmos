@@ -50,3 +50,5 @@ No integrar ni copiar carpetas enteras. Para cada capacidad que interese (por ej
 - Todavía requieren auditoría de referencias/licencias antes de ignorar o mover: `textures/`, `sounds/`, `public/`, `images/`, `audio/`, `data/`, `props/` y `terrain/`.
 - `juego/audio/` contiene los OGG usados por el juego y MP3 grandes cuya procedencia/uso debe comprobarse. No excluir toda la carpeta ni borrar archivos.
 - La exclusión con `.gdignore` reduce el escaneo/importación del editor, no el tamaño del clon Git. Para reducir el clon/paquete se requiere una fase posterior de empaquetado o separación de referencias, con rutas y licencias verificadas.
+
+- Resultado del lote de aislamiento (27-dic): 35 directorios con `.gdignore`, 11.369 archivos / 185,6 MiB excluidos del escaneo; 1.959 archivos / 113,8 MiB elegibles. Workflow `52171461963` success sobre SHA `6b40a702d657d1e5d9425faa984db7e79cf6db70`.
