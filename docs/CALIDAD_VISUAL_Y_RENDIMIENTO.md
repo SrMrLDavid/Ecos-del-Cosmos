@@ -49,3 +49,8 @@ Nunca se recorta de forma automática: la silueta, la luz principal, la niebla p
 
 ## 7. Puerta de calidad por entrada
 Cada entrada con dibujo nuevo entrega: captura antes y después en PC, medición (FPS, llamadas de dibujo, memoria) y, en su compilación interna, prueba en el Moto g54. Sin eso no se cierra.
+
+
+## Presupuesto visual de impactos — 27-dic-2026
+
+El primer modelo de colisión devuelve un presupuesto determinista de 12–32 fragmentos. La coreografía lo escala por `Ajustes.factor_particulas()`: fractura principal limitada a 10–24 mallas, reacreción a 8–32 nodos y partículas CPU reducidas por el perfil. La meta es que calidad baja conserve una lectura clara del contacto/fractura sin pagar el coste de calidad alta. Estos topes son iniciales; medir p95, memoria y estabilidad en PC Radeon/Moto g54 antes de fijarlos como presupuesto definitivo.
