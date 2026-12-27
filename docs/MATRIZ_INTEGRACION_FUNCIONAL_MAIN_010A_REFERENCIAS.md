@@ -18,7 +18,7 @@
 | Consola Admin | autoload `ConsolaAdmin`, pruebas | PR #65 | Thrive DevCenterCommunication como referencia de tooling | Implementada para desarrollo; mantener fuera del usuario final |
 | Rendimiento | `lab_rendimiento.tscn`, `calidad.json`, perfil baja/media/alta | Compatibility y captura de apertura | patrones de pooling/LOD de motores externos | Laboratorio parcial; añadir RAM/carga, probar Radeon y Android |
 | Superficie antigua | `Terreno`, `Jugador`, `prueba_jugable` | no forma parte de 010A actual | demo voxel/terrain | Prototipo histórico fuera del flujo ORIGIN 001; conservar sin mezclar con la etapa celular |
-| Thrive N1 | `juego/EquipoSinNombre/` | no es código de 010A | 246 archivos C# MIT, herramientas compartidas | Referencia aislada, no compilada ni conectada al runtime |
+| Thrive N1 | `juego/EquipoSinNombre/` | no es código de 010A | 246 archivos C# MIT; los `.csproj` usan `net11.0`/C# 15 | Referencia aislada: Godot 4.7 documenta base .NET 8; no es integrable directamente al runtime actual |
 | Spore privado | repositorio de recursos extraídos | investigación conceptual | animación, habilidades, editores, IA, VFX, planeta y espacio | Solo referencia; sin copiar assets/código |
 | Voxel/terreno destructible | carpetas externas ignoradas | no es dependencia activa | destrucción de geometría y persistencia | Mantener en cuarentena; no activar sin licencia, compatibilidad y medición |
 
