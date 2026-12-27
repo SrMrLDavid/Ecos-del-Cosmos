@@ -255,10 +255,10 @@ func _ejecutar() -> void:
 	var radio_objetivo_test: float = float(cinematica.get("radio_objetivo"))
 	var radio_impactor_test: float = float(cinematica.get("radio_impactador"))
 	var distancia_contacto: float = radio_objetivo_test + radio_impactor_test
-	var margen_solapamiento_test: float = radio_impactor_test * 0.85
+	var margen_solapamiento_test: float = radio_impactor_test * 1.25
 	comprobar(distancia_inicio > distancia_contacto + 0.8 and distancia_inicio < distancia_contacto + 3.0,
 		"el impactor inicia el acercamiento desde su posición orbital relativa, sin teletransportarse")
-	cinematica.set("t", 24.45)
+	cinematica.set("t", 24.48)
 	cinematica.call("_mover_camara")
 	cinematica.call("_animar_colision", 0.0)
 	var camara_impacto: Camera3D = cinematica.get("camara")
@@ -270,8 +270,14 @@ func _ejecutar() -> void:
 	var evento_actual: Dictionary = cinematica.get("evento_cosmico")
 	if str(evento_actual.get("id", "")) == CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
 		var solapamiento_real := distancia_contacto - posicion_impactor_cerca.length()
+		var penetracion_real := radio_objetivo_test - posicion_impactor_cerca.length()
+		var alineacion_camara := posicion_impactor_cerca.normalized().dot(camara_impacto.position.normalized())
 		comprobar(solapamiento_real >= margen_solapamiento_test * 0.90,
-			"el impactor penetra la superficie con solapamiento visible; no basta con rozarla")
+			"el impactor se solapa más de un radio propio; no basta con rozar la envolvente")
+		comprobar(penetracion_real >= radio_impactor_test * 0.10,
+			"el centro del impactor cruza la superficie del planeta")
+		comprobar(alineacion_camara >= 0.90,
+			"el impacto ocurre en el hemisferio visible y no detrás del planeta")
 	else:
 		comprobar(posicion_impactor_cerca.length() > distancia_contacto + 0.35,
 			"el encuentro cercano conserva separación visible y no simula un contacto")

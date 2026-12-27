@@ -8,7 +8,7 @@ const T_FASES := [0.0, 7.0, 13.0, 20.5, 30.0, 34.2]
 const T_PRIMER_CHOQUE := 24.5   # debe coincidir con tools/componer_tema.py
 const T_ENTRE_CHOQUES := 1.1
 # Umbral visual para diferenciar una colisión real de una tangencia.
-const FRACCION_SOLAPAMIENTO_IMPACTOR := 0.85
+const FRACCION_SOLAPAMIENTO_IMPACTOR := 1.25
 const DURACION := 40.5
 
 var universo: Universo
@@ -364,6 +364,14 @@ func _crear_sistema_joven() -> void:
 	for i in 2:
 		var s2 := _concha_onda(Color(0.6, 0.85, 1.0)); s2.name = "Onda%d" % i; c.add_child(s2)
 
+func _direccion_frontal_camara() -> Vector3:
+	# Dirige el impacto hacia el hemisferio visible para que el objetivo
+	# no oculte al impactor durante el contacto.
+	var direccion := camara.position if is_instance_valid(camara) else Vector3(-0.3, 4.1, 13.2)
+	if direccion.length_squared() < 0.001:
+		direccion = Vector3(0.0, 0.0, 1.0)
+	return direccion.normalized()
+
 func _distancia_contacto_total() -> float:
 	return radio_objetivo + radio_impactador
 
@@ -463,7 +471,7 @@ func _crear_colision() -> void:
 	var masa_objetivo := float(formacion["masas"][0]) if formacion.get("masas", []).size() > 0 else 1.0
 	var masa_impactador := float(formacion["masas"][indice_impactador_principal]) if indice_impactador_principal >= 0 and indice_impactador_principal < formacion.get("masas", []).size() else 0.35
 	resultado_impacto = _generar_resultado_impacto(masa_objetivo, masa_impactador, Partida.semilla)
-	var normal_impacto := Vector3(0.62, 0.24, 0.74).normalized()
+	var normal_impacto := _direccion_frontal_camara()
 	var tangente := Vector3.UP.cross(normal_impacto).normalized()
 	if tangente.length_squared() < 0.01: tangente = Vector3.RIGHT
 	var inicio := normal_impacto * (_distancia_contacto_total() + 4.0)
@@ -575,9 +583,14 @@ func _activar_colision(mostrar_impactor: bool = true) -> void:
 			var fin_relativo: Vector3
 			var control_relativo: Vector3
 			if tipo_evento == CatalogoEventosCosmicos.IMPACTO_PROTOPLANETARIO:
-				# El centro del impactor termina dentro de la superficie del objetivo.
-				fin_relativo = normal_orbital * _distancia_final_impacto()
-				control_relativo = inicio_relativo.lerp(fin_relativo, 0.5) + tangente_orbital * radio_impactador * 0.18 + Vector3.UP * radio_impactador * 0.10
+				# Se conserva el punto orbital de partida, pero la curva termina en la
+				# cara visible del mundo y penetra la superficie, no solo la envolvente.
+				var direccion_visible := _direccion_frontal_camara()
+				var tangente_visible := Vector3.UP.cross(direccion_visible).normalized()
+				if tangente_visible.length_squared() < 0.01:
+					tangente_visible = Vector3.RIGHT
+				fin_relativo = direccion_visible * _distancia_final_impacto()
+				control_relativo = inicio_relativo.lerp(fin_relativo, 0.5) + tangente_visible * radio_impactador * 0.035
 			else:
 				# Curva de pasada: extremos opuestos y periastro separado de la superficie.
 				var margen := float(evento_cosmico.get("margen_pasada", 0.7))
@@ -1259,7 +1272,7 @@ func _terminar() -> void:
 	await Cargador.ir_a(Etapas.escena_de(Etapas.inicial()), false)
 
 func _capturar() -> void:
-	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 24.0, 24.45, 24.5, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:
+	for ts in [4.0, 7.35, 10.0, 16.0, 19.0, 23.0, 24.0, 24.45, 24.48, 24.5, 25.0, 26.0, 28.0, 31.5, 35.0, 36.7, 39.5]:
 		if t >= ts and not capturas_hechas.has(ts):
 			capturas_hechas[ts] = true
 			get_viewport().get_texture().get_image().save_png("/tmp/claude-0/cap_%s.png" % str(ts).replace(".", "_"))
