@@ -52,10 +52,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for SCRIPT in             prueba_modelo_colision_cosmica.gd             prueba_cinematica_fases.gd             prueba_traspaso_cinematica.gd             prueba_microcinematica.gd             prueba_detector_entrada.gd             prueba_consola_admin.gd             prueba_localizacion.gd             prueba_menu_1280.gd             prueba_plataforma.gd
+          for SCRIPT in $(find juego/pruebas -maxdepth 1 -type f -name 'prueba_*.gd' -printf '%f\\n' | sort)
           do
+            case "$SCRIPT" in
+              prueba_audio.gd|prueba_navegacion.gd|prueba_pantalla.gd|prueba_pausa.gd|prueba_jugable.gd) continue ;;
+            esac
             echo "::group::$SCRIPT"
-            timeout 150s "$GODOT" --headless --audio-driver Dummy --path juego --script "res://pruebas/$SCRIPT"
+            timeout 90s "$GODOT" --headless --audio-driver Dummy --path juego --script "res://pruebas/$SCRIPT"
+            echo "::endgroup::"
+          done
+          for SCRIPT in prueba_audio.gd prueba_navegacion.gd prueba_pantalla.gd prueba_pausa.gd
+          do
+            echo "::group::node-$SCRIPT"
+            timeout 90s "$GODOT" --headless --audio-driver Dummy --path juego --script res://pruebas/ejecutar_prueba_nodo.gd -- "res://pruebas/$SCRIPT"
             echo "::endgroup::"
           done
 
