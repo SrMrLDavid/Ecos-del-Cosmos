@@ -128,3 +128,17 @@ Se añadió `juego/scripts/vista/modelo_colision_cosmica.gd` (`ModeloColisionCos
 Prueba nueva: `juego/pruebas/prueba_modelo_colision_cosmica.gd`; la prueba de cinemática existente también verifica el nuevo término de gas. Workflow `52172138494` **SUCCESS** sobre SHA `e25055f982d293f8015c02f184bd520ffb7e80d6`. Artefacto visual `18000503013` (16 capturas, 1280×720).
 
 Revisión de capturas de semilla 741: 23.0 aproximación; 24.45 contacto frontal visible; 24.5 fractura; 25.0 eyección; 26.0 remanente con restos/cicatrices. La incidencia de roce no se reproduce en esta semilla. La secuencia sigue siendo una colisión de un impactor contra un objetivo, con fragmentación estilizada y no una fusión multicuerpo de varios planetas. Falta integrar los cuerpos adicionales y hacer que el nuevo remanente derive de su masa/composición.
+
+
+## 12. Evidencia de la apertura validada — 27-dic-2026
+
+La CI `52187521280` (success, Godot 4.7.2, SHA `cbc4f0405c7f0255e75929fb633da8f2f1c0f696`) generó 16 capturas a 1280×720. En la semilla de prueba se observó:
+- 24,45 s: contacto/solapamiento visible del impactor con el objetivo;
+- 24,5 s: fractura de la superficie;
+- 25,0 s: eyección de fragmentos;
+- 26,0 s: remanente visible con cicatrices y material;
+- 28–31,5 s: persistencia del remanente durante enfriamiento.
+
+Esto confirma que, para esa semilla, la secuencia no roza el planeta sin tocarlo. No demuestra que todas las semillas generen un impacto, porque el catálogo también contempla encuentro cercano y ausencia de gran colisión; esas dos ramas deben permanecer no destructivas.
+
+La visualización sigue usando un solo impactor y fragmentación de baja complejidad. El algoritmo acepta varias masas, pero el montaje de escena no les da todavía cuerpos independientes ni destinos orbitales. Faltan contacto de 2+ cuerpos, fusión/reacreción desde sus masas/composiciones, satélites/anillos con masa asignada y material de escape con trayectorias persistentes. No se declara este sistema completo; la simulación multicuerpo corresponde a ORIGIN 002.
