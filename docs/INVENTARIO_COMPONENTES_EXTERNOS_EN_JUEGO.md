@@ -52,3 +52,15 @@ No integrar ni copiar carpetas enteras. Para cada capacidad que interese (por ej
 - La exclusión con `.gdignore` reduce el escaneo/importación del editor, no el tamaño del clon Git. Para reducir el clon/paquete se requiere una fase posterior de empaquetado o separación de referencias, con rutas y licencias verificadas.
 
 - Resultado del lote de aislamiento (27-dic): 35 directorios con `.gdignore`, 11.369 archivos / 185,6 MiB excluidos del escaneo; 1.959 archivos / 113,8 MiB elegibles. Workflow `52171461963` success sobre SHA `6b40a702d657d1e5d9425faa984db7e79cf6db70`.
+
+
+## Auditoría de referencias y aislamiento de carpetas — 27-dic-2026
+
+Informe: `docs/auditorias/AUDITORIA_RECURSOS_PESADOS_Y_REFERENCIAS_2026-12-27.md`.
+
+- Scripts activos inspeccionados: 56; escenas principales: 10; catálogos JSON: 8.
+- Se identificaron los cinco OGG que deben permanecer disponibles y la fuente DejaVuSans usada por HUD.
+- Se pusieron siete directorios no conectados al flujo activo bajo `.gdignore`: `public/`, `images/`, `sounds/`, `textures/`, `materials/`, `props/`, `resources/`.
+- El módulo Planet LOD (Planet, PlanetCamera, Quad, Chunk, TerrainNoise y sus UIDs) se conserva en `referencias_externas/planet_lod/` con README y `.gdignore`.
+- Audio MP3 y OGG no referenciados permanecen en `audio/` sin mover, a la espera de confirmar procedencia/licencia; no incluirlos en el paquete de 010A automáticamente.
+- 44 carpetas ignoradas: 11.620 archivos / 254,7 MiB fuera de escaneo; 1.722 archivos / 44,8 MiB elegibles. El clon Git sigue aproximadamente en 305,4 MiB.
