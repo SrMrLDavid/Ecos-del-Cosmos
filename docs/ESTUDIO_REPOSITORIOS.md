@@ -27,3 +27,11 @@ Restricción clave: tu celular usa Godot Android con el renderizador **Compatibi
 2. Evolución y rivales: **Genesis** + árboles de comportamiento propios (inspirados en LifeSim, sin copiar código).
 3. Terreno editable (voxel): **después**, cuando exista una prueba de que un módulo nativo funciona en tu móvil.
 4. Cada pieza que tomemos se anota en `docs/CREDITOS.md` con su licencia.
+
+
+## Referencias añadidas — 27-dic-2026
+
+- **N1 / Thrive shared libraries:** `SrMrLDavid/Ecos-del-Cosmos:juego/EquipoSinNombre/`, commit `ed660b10c9b0a54e4ac6a5457e7e685297f3b273`. Contiene bibliotecas C# con licencia MIT (SharedBase, ScriptsBase, DevCenterCommunication, FeedParser y LauncherThriveShared). Se conserva aislado; estudiar patrones de herramientas, validación, datos y pruebas. No es una mecánica lista para el runtime Godot ni una razón para añadir .NET.
+- **Spore (repositorio privado):** 49.996 recursos extraídos (~102,7 MiB). Usar solo como referencia conceptual para capacidades, editores, animación, IA, efectos, materiales y sistemas planetarios/espaciales. No copiar recursos/código de Spore ni redistribuirlos. Índice: `ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md`.
+- **Voxel/terreno destructible:** mantener en cuarentena; estudiar geometría, fractura y persistencia, pero no activar una extensión nativa hasta validar Compatibility, Android arm64, licencias, RAM y build. La etapa actual no necesita un mundo de cubos.
+- **Regla de integración:** tomar una capacidad concreta, documentar origen/licencia, crear una implementación propia, añadir prueba y medir en Compatibility antes de incluirla.
