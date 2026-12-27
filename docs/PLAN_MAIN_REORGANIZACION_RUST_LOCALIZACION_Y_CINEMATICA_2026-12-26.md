@@ -136,3 +136,6 @@ La prueba de fases reproduce la cámara anterior, comprueba el eje de trayectori
 
 ### Permiso actualizado
 El PO autorizó directamente a ChatGPT y Claude a escribir en main el 27-dic-2026. Se reflejó en `AGENTS.md`, `CLAUDE.md` y el Protocolo operativo. Siguen prohibidas las fusiones/cierres de PR, borrados y reescritura de historia sin autorización separada.
+
+- Aislamiento documental/demo validado: 35 `.gdignore`, 11.369 archivos / 185,6 MiB fuera del escaneo y 1.959 archivos / 113,8 MiB elegibles; workflow `52171461963` success sobre SHA `6b40a702...`. El tamaño del clon Git no cambia.
+- Índice de estudio Spore creado: `docs/ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md`.
