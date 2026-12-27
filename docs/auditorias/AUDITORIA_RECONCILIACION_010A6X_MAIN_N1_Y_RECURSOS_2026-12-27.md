@@ -40,7 +40,7 @@ Ejemplos de por qué no se debe fusionar #62 a ciegas:
 
 ## 3. Funciones de main que deben preservarse y comprobarse
 
-El proyecto activo es `juego/project.godot`, Godot 4.7.2 Compatibility, escena inicial `res://escenas/aviso.tscn`. El árbol consultado contiene diez escenas principales, 180 archivos bajo `scripts/` (incluye herramientas C# externas, no todos son gameplay) y 38 scripts de prueba GDScript.
+El proyecto activo es `juego/project.godot`, Godot 4.7.2 Compatibility, escena inicial `res://escenas/aviso.tscn`. El árbol consultado contiene diez escenas principales; 180 entradas bajo `scripts/` (56 GDScript, 32 C#, 87 archivos `.uid` y otros); y 38 scripts de prueba GDScript.
 
 Capacidades propias visibles en el árbol y el historial `PROGRESO.md`:
 - universo determinista, astronomía aproximada y catálogos científicos;
@@ -123,3 +123,12 @@ El PO autorizó expresamente a **ChatGPT y Claude** a modificar directamente `ma
 - No se ha medido aún el consumo real de RAM/CPU/GPU ni el tamaño de una build exportada del HEAD actual.
 - La inspección del vídeo aporta una referencia visual, no especificaciones físicas cuantitativas.
 - El análisis del repositorio privado identifica categorías y rutas; no equivale a estudiar individualmente los 49.996 archivos.
+
+
+## 10. Resultado de aislamiento inicial en main
+
+Tras añadir seis `.gdignore`, el árbol `main` quedó en 13.462 blobs (~305,4 MiB). Bajo `juego/` hay 13.328 blobs (~299,5 MiB). El proyecto activo queda con 35 directorios ignorados: 11.369 archivos (~185,6 MiB) excluidos del escaneo de Godot y 1.959 archivos (~113,8 MiB) elegibles para escaneo/importación. La cifra es una estimación del árbol Git y reglas `.gdignore`, no una medición del tiempo real de importación.
+
+Workflow main `52171461963` terminó en **success** sobre SHA `6b40a702d657d1e5d9425faa984db7e79cf6db70`. Esto confirma que la configuración y pruebas automatizadas de main siguen pasando tras el aislamiento documental/demo. No mide RAM ni certifica PC/Moto G54.
+
+El índice de estudio por sistemas del repositorio privado Spore quedó creado en `docs/ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md`.
