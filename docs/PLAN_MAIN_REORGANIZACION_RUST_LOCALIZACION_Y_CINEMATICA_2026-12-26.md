@@ -81,3 +81,29 @@ El PO observó dos aperturas en las que un protoplaneta parecía rozar el mundo 
 - **El HEAD `0747528...` está listo para que el PO lo descargue desde la rama `main` y pruebe la colisión.** No se adjunta ZIP de proyecto; el repositorio es el canal de entrega.
 - Prueba solicitada: iniciar una partida nueva y observar el impacto protoplanetario cuando la etiqueta diga “IMPACTO PROTOPLANETARIO”; comprobar que el cuerpo entra claramente en el planeta y que la superficie se fragmenta. Comparar con “ENCUENTRO CERCANO · SIN CONTACTO”, que debe pasar separado. Escuchar el audio real y probar en Windows/Radeon y Moto G54.
 - CI y capturas de Linux no sustituyen la revisión física. No declarar 010A aceptada ni iniciar 010B/011 hasta la confirmación expresa del PO.
+
+
+## Continuidad — corrección de alineación de cámara en el contacto (27-dic-2026)
+
+**Auditoría:** `docs/auditorias/AUDITORIA_ALINEACION_CAMARA_IMPACTO_MAIN_2026-12-27.md`.
+**Respaldo previo:** `respaldo/main-antes-alineacion-camara-impacto-20261227`.
+**Último SHA de código:** `62d0f6ec2c2cb2f578dc8b33cffdebe993a15c53`.
+**Último commit documental:** `c1a002c8f4e2d2ee7a793b67d9adea243d0905d7`.
+
+### Hallazgo y corrección
+La transición llamaba a `_activar_colision(true)` antes de que `_mover_camara()` actualizara la cámara al encuadre de impacto. `_direccion_frontal_camara()` leía la posición antigua de la fase orbital; el vector heredado difería ~26,9° del vector previsto al contacto. Ahora la dirección usa la interpolación prevista en `T_PRIMER_CHOQUE`, derivada de las constantes de fase.
+
+La prueba de fases reproduce la cámara anterior, comprueba el eje de trayectoria y el punto final, y exige alineación ≥0,98. El test también tipa explícitamente como `float` el resultado de la llamada dinámica para cumplir el modo de advertencias como errores de Godot 4.7.2.
+
+### Validación al corte
+- `52164905057` falló al analizar el test en SHA `8263ec3...` por inferencia Variant; no alcanzó a ejecutar la suite. Corregido en `d1645aa...`.
+- `52165055086` y `52165089495` se cancelaron por pushes posteriores.
+- `52165093817` está en curso sobre SHA `62d0f6e...`. Importación completada hasta el último chequeo; pruebas y captura aún pendientes.
+- No atribuir el éxito de `52160152235` (SHA anterior `0747528...`) a este nuevo cambio.
+
+### Próximos pasos
+1. Confirmar workflow y capturas del SHA `62d0f6e...`; corregir cualquier fallo antes de avanzar.
+2. Probar varias semillas para distinguir impacto, encuentro cercano y ausencia de gran colisión.
+3. Mantener pendientes las pruebas físicas/auditivas del PO en Windows/Radeon y Moto G54.
+4. Continuar Lote 6 de localización y Lote 7 de auditoría/perfilado; no iniciar migración Rust sin cuello de botella medido.
+5. 010B y Entrada 011 siguen bloqueadas hasta aceptación expresa de 010A.
