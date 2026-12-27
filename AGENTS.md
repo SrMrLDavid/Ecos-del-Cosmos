@@ -51,3 +51,6 @@ El PO autorizó expresamente a **ChatGPT y Claude** a trabajar directamente sobr
 - No afirmar que el PO probó, escuchó o aceptó algo sin que lo confirme.
 
 **Secuencia obligatoria:** planificar → investigar/desarrollar → registrar hitos → probar → actualizar Colmena → actualizar Trello → dejar relevo.
+
+## Regla de integración total de recursos
+No concluir que una función o recurso es inútil porque no tenga referencias desde las escenas activas. Clasificarlo por capacidad y fase de destino. Todo `.gdignore` usado para recursos potencialmente útiles es una cuarentena temporal de importación, no una decisión de descarte. Cada elemento aprovechable debe tener ruta de integración/portado o alternativa original documentada. La optimización no puede eliminar funciones, sistemas ecológicos, calidad visual o comportamiento solo para reducir tamaño/RAM; debe usar calidad adaptable, streaming, LOD, pooling, compresión correcta y perfilado. Consultar [Plan de integración total](docs/PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md).

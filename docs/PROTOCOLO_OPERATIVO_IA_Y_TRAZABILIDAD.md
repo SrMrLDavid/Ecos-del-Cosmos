@@ -53,3 +53,9 @@ CISPPH sigue separado. Thrive, OpenSpore, la demo de terreno, voxel, Unity, bibl
 
 ## 8. Fases
 010A no está aceptada solo por CI. No iniciar 010B ni Entrada 011 hasta que el PO pruebe y acepte formalmente 010A.
+
+## 9. Integración total y optimización sin pérdida funcional
+- La falta de una referencia en las escenas activas solo demuestra que no se encontró un consumidor actual; no es evidencia suficiente para descartar una capacidad o recurso.
+- `.gdignore` significa cuarentena temporal de escaneo/importación. El material útil necesita una ruta de incorporación por fase, portado original o sustitución funcional.
+- Las optimizaciones deben conservar resultados jugables y calidad observable. Usar LOD, streaming, pooling, compresión validada, instancing, cachés y simulación por niveles; no purgar mecánicas, población o detalles relevantes sin contrato explícito.
+- Registrar para cada familia procedencia/licencia, fase destino, consumidor, adaptación, fallback, métricas y pruebas en [Plan de integración total](PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md).

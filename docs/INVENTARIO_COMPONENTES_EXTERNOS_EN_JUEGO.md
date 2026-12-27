@@ -64,3 +64,18 @@ Informe: `docs/auditorias/AUDITORIA_RECURSOS_PESADOS_Y_REFERENCIAS_2026-12-27.md
 - El módulo Planet LOD (Planet, PlanetCamera, Quad, Chunk, TerrainNoise y sus UIDs) se conserva en `referencias_externas/planet_lod/` con README y `.gdignore`.
 - Audio MP3 y OGG no referenciados permanecen en `audio/` sin mover, a la espera de confirmar procedencia/licencia; no incluirlos en el paquete de 010A automáticamente.
 - 44 carpetas ignoradas: 11.620 archivos / 254,7 MiB fuera de escaneo; 1.722 archivos / 44,8 MiB elegibles. El clon Git sigue aproximadamente en 305,4 MiB.
+
+## Relectura de cuarentenas: las funciones útiles deben volver por fase — 27-dic-2026
+
+La etiqueta “no conectado al runtime actual” solo describe el estado del árbol en este corte; no es una recomendación de descarte. Las carpetas `.gdignore` se mantienen como cuarentena temporal para no importar accidentalmente demos enteras, pero cada capacidad aprovechable recibe un destino en el plan de integración total.
+
+### Integración prevista
+- HDRI/PBR con crédito CC0 de Poly Haven: portar a entornos de superficie y materiales de construcción/roca, con variantes para equipos de gama baja.
+- Blue Marble de NASA Visible Earth: preset terrestre/referencia específica con crédito y alternativa procedural.
+- Texturas, mapas de planetas, rocas, hierba y guijarros sin crédito aún visible: rastrear procedencia por archivo; si no puede usarse su contenido, reconstruir recursos originales que conserven su función visual.
+- Planet LOD y shaders/materiales acoplados: preservar sus ideas de quadtree, presupuesto de actualización, pooling, culling, origin shifting y sincronización del relieve; reimplementar bajo el contrato del planeta de Ecos si la licencia no permite copiar.
+- Sonidos de nave, vuelo, superficie, excavación y ambiente: evaluar por archivo, licencia y escucha; crear sonido original si no es reutilizable.
+- Terrain/voxel: aprovechar persistencia, edición, instancing, streaming y deformación, adaptados a terreno orgánico continuo y no cúbico.
+- Thrive/N1, I, Voyager y Spore: extraer patrones específicos con dependencias y licencias comprobadas. No activar el paquete entero.
+
+La lista de tareas y aceptación está en [Plan de integración total](PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md). No se ha eliminado contenido ni se ha declarado terminada su integración.

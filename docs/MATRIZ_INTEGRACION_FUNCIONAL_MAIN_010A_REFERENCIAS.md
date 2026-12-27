@@ -36,3 +36,23 @@
 3. La cadena de desarrollo de ORIGIN se mantiene separada de los prototipos históricos y del material de investigación.
 4. La etapa celular sigue siendo el núcleo de ORIGIN 001; la formación planetaria multicuerpo completa corresponde a ORIGIN 002.
 5. La aceptación 010A requiere paquete reproducible, checklist y pruebas del PO; no iniciar 010B antes de esa aceptación.
+
+## Integración total de recursos y capacidades — 27-dic-2026
+
+Esta sección corrige el sentido de “referencia aislada”: no significa que la función esté descartada. La matriz completa de procedencia, destino y portado está en [PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md](PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md).
+
+| Familia | Capacidad/recursos que deben preservarse | Destino funcional | Acción siguiente | Estado |
+|---|---|---|---|---|
+| HDRI `public/hdri` (Poly Haven CC0) | Cielos, iluminación, dirección solar y perfiles día/noche | Superficie/biomas | Crear perfil de entorno y conectar con sol/atmósfera | Portado/mejorado para superficie |
+| PBR `public/textures` (Poly Haven CC0) | Albedo, normal GL y ARM | Rocas, edificios y materiales de superficie | Materiales propios con calidad adaptable y validación de canales | Pendiente de consumidor |
+| Blue Marble `public/space` (NASA dominio público) | Mapa terrestre 4K | Preset terrestre/atlas planetario | Integración opcional por preset, no textura genérica | Pendiente |
+| `textures/` | Roca, arena, hierba, grava, nieve, normales, estrellas | Biomas/terreno/cuerpos celestes según procedencia | Identificar licencia; adaptar o recrear; mantener fallback procedural | Cuarentena temporal |
+| `images/` | Mapas planetarios, Sol, Luna, Júpiter, Marte, cubemap de galaxia, órbitas | Atlas/referencias/cubemap | Trazar fuente por archivo y optimizar resolución | Cuarentena temporal |
+| `props/` | Rocas, guijarros, hierba, escenas OBJ | Detalle de superficie y recursos de bioma | Revisar licencia; LOD/instancing/colisiones simples o recreación | Cuarentena temporal |
+| Planet LOD + `materials/` | Quadtree, chunks, ruido CPU/GPU, culling, origin shifting | Planetas próximos/superficie | Reimplementar conceptos sobre PlanetaProc/FormasPlaneta con pruebas | Referencia de adaptación |
+| `sounds/` y extras `audio/` | Efectos de nave, vuelo, superficie, excavación, ambiente, burbuja y pulso | Navegación, superficie, biología y sucesos | Identificar licencias y escuchar; integrar si encajan o recrear | Cuarentena/revisión |
+| `resources/` y `terrain/` | LOD, instancing, persistencia y deformación del terreno | Superficie editable no voxel | Extraer contratos/ideas, comprobar licencia e implementar en Ecos | Referencia de adaptación |
+| GENESIS/EON | Canto, ecos, catálogo de especies, supervivencia, registro, recolección, refugio, industria | Biología, superficie y civilización por etapas | Portar capacidades históricas; “archivo” no implica descarte | Portado por fase |
+| Spore/Thrive/I, Voyager | Capacidades, anatomía, animación/IK, IA/ecología, validación, LOD y herramientas | Sistemas del juego de acuerdo con roadmap | Reimplementar sin copiar assets/código protegido ni dependencias completas | Referencia de adaptación |
+
+**Regla de estado:** ningún recurso se considera integrado por estar en Git o por desaparecer el `.gdignore`. Debe tener consumidor, uso comprobable, procedencia/licencia, fallback de calidad, pruebas y métricas. Tampoco se considera descartado por no usarse aún.

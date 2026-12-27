@@ -2,6 +2,8 @@
 
 La Colmena ordena y enlaza la enredadera de documentación; no duplica el contenido de cada documento especializado.
 
+**Regla vigente:** conservar y mejorar todas las capacidades útiles del proyecto. Los `.gdignore` de recursos aprovechables son cuarentena temporal, no descarte. Ver [Plan de integración total de capacidades y recursos](PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md).
+
 ## Reglas y coordinación
 - [AGENTS.md](../AGENTS.md) — reglas comunes de ChatGPT, Claude y colaboradores.
 - [CLAUDE.md](../CLAUDE.md) — entrada específica de Claude.
@@ -97,3 +99,6 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - [Estudio N1 — bibliotecas Thrive y patrones reutilizables](ESTUDIO_N1_THRIVE_BIBLIOTECAS_Y_PATRONES.md) — inspección de 11 proyectos .NET/248 archivos: serialización versionada, verificadores de proyecto/escena/JSON, pruebas y restricciones .NET 11. Decisión: no integrar al runtime Godot; adaptar conceptos solo donde completen lo existente.
 
 - Se adaptó ProjectGodotCheck de N1 a CI propia sin .NET: el workflow ahora comprueba Godot 4.7 + GL Compatibility, escena inicial aviso.tscn y nombre de aplicación. Run 52188459937 pendiente al último corte.
+
+## Corrección del criterio de cuarentena e integración total — 27-dic-2026
+La auditoría anterior detectó carpetas sin consumidores en las diez escenas actuales y las puso bajo `.gdignore` para limitar la importación. El PO aclaró que eso no debe convertirse en exclusión funcional: las familias de recursos útiles deben mejorarse e incorporarse en la etapa que les corresponde. `.gdignore` es solo una cuarentena temporal. La documentación nueva define el mapa de destino y los criterios de integración; no se borró contenido ni se cerró ninguna PR.

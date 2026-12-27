@@ -55,3 +55,16 @@ Ninguno copiado todavía. Se integrarán en ORIGIN 002 (planeta/LOD/galaxia) tra
 La auditoría `docs/auditorias/AUDITORIA_RECURSOS_PESADOS_Y_REFERENCIAS_2026-12-27.md` identifica las dependencias activas y los recursos de referencia. Se mantienen los OGG `sting_salto`, `ambiente_origen`, `tema_cinematica`, `eco_recogido` y `baliza_eco`, además de la fuente HUD. Se excluyen del escaneo Godot siete carpetas sin referencias encontradas: `public`, `images`, `sounds`, `textures`, `materials`, `props`, `resources`.
 
 La familia Planet LOD queda conservada en `juego/referencias_externas/planet_lod/` y no forma parte del runtime. Los recursos de audio MP3/OGG sin referencia se mantienen pendientes de revisión de procedencia/licencia.
+
+## Aclaración del PO: las capacidades históricas no se descartan — 27-dic-2026
+
+Los veredictos históricos **Archivo** y **Reescribir** no significan perder la función. Describen que el prototipo antiguo no necesariamente debe ejecutarse tal cual. Sus capacidades se preservan y se modernizan para la fase correcta:
+
+- Navegación espacial, descubrimiento y control: portado a la experiencia 3D correspondiente.
+- Supervivencia, oxígeno, temperatura y ciclos: rehacer como sistemas ambientales dependientes de biología y planeta.
+- Recolección, minería, refugios, construcción y terreno editable: portar a la fase de superficie con geometría continua y estética original, no con bloques de Minecraft.
+- Ecos, canto, nacimiento, cuaderno y catálogo de especies: conectar a la narrativa del Eco, bestiario, linajes y ecología.
+- Tecnología, recetas e industria: conservar para civilización/progresión avanzada.
+- Datos de química, planetas, materiales, suelos y vegetación: modernizar, validar científicamente y conectar con generación de mundos/biomas.
+
+No todo tiene que aparecer en ORIGIN 001/010A. La etapa destino debe respetarse, pero cada capacidad útil debe tener un hito de portado, implementación equivalente o sustitución explícita. Ver [Plan de integración total](PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md).

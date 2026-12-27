@@ -22,3 +22,6 @@ Antes de actuar, lee [AGENTS.md](AGENTS.md), [Colmena](docs/COLMENA.md), [Protoc
 
 ## Relevo
 Al terminar, deja rama/PR/commit SHA, archivos, pruebas exactas, capturas/artefactos, limitaciones, estado Colmena/Trello y próximo paso. No afirmes que ChatGPT y Claude fueron notificados si no ocurrió.
+
+## Integración total y no descarte por falta de referencias
+No confundas “sin referencia desde una escena actual” con “sin utilidad”. Cada sistema, recurso y código aprovechable debe mapearse a una etapa del juego y mejorarse/portarse allí; el `.gdignore` es cuarentena temporal de importación, no descarte. No borres ni dejes sin destino capacidades útiles por optimizar. Consulta [Plan de integración total](docs/PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md) y actualiza su matriz.

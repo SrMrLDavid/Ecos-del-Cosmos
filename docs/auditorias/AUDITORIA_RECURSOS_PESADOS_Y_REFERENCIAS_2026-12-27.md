@@ -132,3 +132,22 @@ Evidencia visual: artefacto CI `18005489396`, 16 capturas de apertura a 1280×72
 **Limpieza de audio:** en esta ejecución no aparecen líneas de playback OGG/ObjectDB retenidos al cerrar la prueba de fases. La prueba ahora desactiva el playback real porque valida cinemática/visual y no audio; la escena tiene `_exit_tree()` que detiene y vacía su AudioStreamPlayer en salida normal. Esto elimina la fuga inducida por el test de geometría, pero la liberación completa de una reproducción real debe seguir verificándose desde la suite específica de audio y una prueba de salida con playback.
 
 Artefacto: [workflow y capturas](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/52187521280).
+
+## 11. Corrección de criterio: la ausencia de referencias no es descarte — 27-dic-2026
+
+La búsqueda de rutas `res://`, `load()`, `preload()` y escenas responde una pregunta concreta: “¿qué usa el flujo activo actual?”. No responde “¿qué debe contener el juego final?”. Por tanto, las conclusiones de las secciones 3 y 4 deben entenderse como **sin consumidor detectado en el flujo actual**, no como “sin valor” ni “no integrar”.
+
+### Evidencia de procedencia ya confirmada
+- `juego/public/hdri/CREDITS.md`: siete Qwantani HDRI de Poly Haven, CC0.
+- `juego/public/textures/CREDITS.md`: cinco conjuntos PBR de Poly Haven, CC0, con albedo/normal OpenGL/ARM y autores identificados.
+- `juego/public/space/CREDITS.md`: Blue Marble de NASA Visible Earth / NASA Earth Observatory, dominio público.
+  
+Estos recursos son candidatos concretos de integración por fase: perfiles de entorno y luz solar para superficie; materiales PBR para rocas/estructuras; mapa terrestre para un preset específico. El crédito existente se debe preservar.
+
+### Estado correcto por familia
+- `textures/`, `images/`, `props/`, `sounds/`: cuarentena de importación temporal; falta rastrear la procedencia/licencia de cada archivo. Se deben integrar los que tengan permiso o reconstruir alternativas originales.
+- `materials/` y Planet LOD: código/materiales de referencia con dependencias acopladas; portar conceptos de LOD, pooling, culling, origin shifting y ruido coherente a la arquitectura propia.
+- `resources/` y `terrain/`: conservar la investigación de recursos voxel/terreno e iVoyager; adaptar capacidades de persistencia, instancing y modificación a superficies orgánicas propias, sin activar el motor completo.
+- `sounds/` y audio extra: revisar fuente, licencia y escucha; preservar la intención de audio orgánico y evitar pitidos repetitivos.
+  
+**No se debe eliminar ningún recurso por esta auditoría.** Tampoco basta con quitar `.gdignore`: la integración requiere consumidor de juego, calidad adaptable, fallback, pruebas y métricas. Consultar el [plan de integración total](../PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md).
