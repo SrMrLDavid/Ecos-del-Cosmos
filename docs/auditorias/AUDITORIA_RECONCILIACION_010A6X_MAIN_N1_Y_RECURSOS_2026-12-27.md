@@ -40,7 +40,7 @@ Ejemplos de por qué no se debe fusionar #62 a ciegas:
 
 ## 3. Funciones de main que deben preservarse y comprobarse
 
-El proyecto activo es `juego/project.godot`, Godot 4.7.2 Compatibility, escena inicial `res://escenas/aviso.tscn`. El árbol consultado contiene diez escenas principales; 180 entradas bajo `scripts/` (56 GDScript, 32 C#, 87 archivos `.uid` y otros); y 38 scripts de prueba GDScript.
+El proyecto activo es `juego/project.godot`, Godot 4.7.2 Compatibility, escena inicial `res://escenas/aviso.tscn`. El árbol consultado contiene diez escenas principales; 180 entradas bajo `scripts/` (56 GDScript, 32 C#, 87 archivos `.uid` y otros); y 39 archivos GDScript bajo `pruebas/` (28 pruebas, 8 capturadores y 3 herramientas/demos).
 
 Capacidades propias visibles en el árbol y el historial `PROGRESO.md`:
 - universo determinista, astronomía aproximada y catálogos científicos;
