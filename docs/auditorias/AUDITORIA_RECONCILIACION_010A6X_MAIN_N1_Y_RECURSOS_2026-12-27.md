@@ -132,3 +132,19 @@ Tras añadir seis `.gdignore`, el árbol `main` quedó en 13.462 blobs (~305,4 M
 Workflow main `52171461963` terminó en **success** sobre SHA `6b40a702d657d1e5d9425faa984db7e79cf6db70`. Esto confirma que la configuración y pruebas automatizadas de main siguen pasando tras el aislamiento documental/demo. No mide RAM ni certifica PC/Moto G54.
 
 El índice de estudio por sistemas del repositorio privado Spore quedó creado en `docs/ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md`.
+
+
+## 11. Jerarquía documental y contradicciones que deben conservarse visibles
+
+- `ORIGIN_001.md` y `HOJA_DE_RUTA.md` son la definición activa de alcance ORIGIN; sitúan la formación completa del planeta por acreción/colisiones en ORIGIN 002.
+- `DISENO_Origen_Eco.md` mantiene el Eco como misterio/origen narrativo de la vida. La colisión puede preparar condiciones, no sustituir el Eco ni depositar vida automáticamente.
+- `DISENO_CONTINUIDAD_ESCALAS.md` exige una cadena única semilla → estrella → planeta → historia de formación → sitio → hábitat → célula, con atmósfera primordial y sin oxígeno libre de partida.
+- `CALIDAD_VISUAL_Y_RENDIMIENTO.md` conserva los presupuestos de Compatibility, política de degradación y la regla de que optimizar no significa empobrecer el juego.
+- `ESTUDIO_REPOSITORIOS.md`, `INVENTARIO_RECURSOS.md`, `CREDITOS.md` y el nuevo estudio Spore definen qué puede adaptarse y qué debe permanecer aislado.
+- `Ecos_del_Cosmos_concepto_completo.txt` es un archivo histórico consolidado de octubre 2026. Contiene una visión antigua de juego 2D y metas de largo plazo; no debe sobrescribir la arquitectura 3D actual. Se conservan ideas compatibles (cataclismos raros, avisos, ecosistemas persistentes, población resumida, accesibilidad, ciencia, música/Eco), no su implementación 2D.
+- `PLAN_MAESTRO.md` declara estar sustituido por `HOJA_DE_RUTA.md`; usarlo solo como referencia histórica.
+- Hay colisiones de numeración entre registros GENESIS/EON, entradas ORIGIN 001 y el flujo de entregas `010A.6.x`. No renumerar ni asumir que una Entrada 011 histórica equivale a la Puerta 010A/010B.
+
+## 12. Estado del primer modelo de colisión
+
+El modelo puro de reparto de masa está en main y la cinemática lo usa para el impacto actual. La CI `52172138494` terminó SUCCESS sobre `e25055f982d293f8015c02f184bd520ffb7e80d6`; se revisaron las 16 capturas. El artefacto confirma contacto y fractura para semilla 741, pero sigue mostrando un único impactor y una fragmentación breve/estilizada. El presupuesto de fragmentos/satélites del modelo aún no gobierna toda la coreografía visual. El siguiente paso de código es conectar ese presupuesto y preparar la secuencia de dos o más cuerpos sin alterar los encuentros cercanos ni los eventos sin gran colisión.
