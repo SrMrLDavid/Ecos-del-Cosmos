@@ -141,3 +141,16 @@ Ver docs/DISENO_Movimiento_Origen_y_Escala.md
 **Sin probar físicamente:** visual, audio, rendimiento y controles en PC Radeon y Moto G54. Las capturas son de Linux con renderizador por software.
 
 **No hecho:** catálogo completo de eventos, cráter/meteorito, lluvia de cuerpos menores, hit-and-run independiente, disrupción, destino completo del impactor, cicatrices persistentes; localización completa de HUD/pausa/diálogos; perfilado real en hardware del PO; prototipo Rust con benchmarks. No iniciar 010B/011 ni declarar 010A aceptada.
+
+
+## Actualización 27-dic-2026 — alineación de cámara y revisión visual del impacto
+
+**Funciona (CI y revisión visual del artefacto, SHA de código `62d0f6ec2c2cb2f578dc8b33cffdebe993a15c53`):**
+- La trayectoria usa la pose prevista de la cámara al instante de contacto, no la posición heredada del sistema joven.
+- La regresión reproduce el cambio de fase y comprueba que el eje y el punto final de trayectoria coinciden con la cámara prevista.
+- Workflow `52165093817`: importación, pruebas dirigidas, smoke test y render Compatibility superados; 16 capturas 1280×720 y 1995 fotogramas; `RESULTADO fallos=0`.
+- Se inspeccionaron los cuadros 23.0 (aproximación), 24.45 (contacto visible), 24.5 (fractura) y 26.0 (dispersión/restos). Artefacto `17998590444`.
+
+**Sin probar físicamente:** Windows con Radeon, Moto G54, controles reales, escucha del audio y rendimiento. El artefacto usa render por software y no sustituye la prueba del PO.
+
+**No hecho:** cobertura de todas las semillas/eventos; cráteres de meteoritos/asteroides, lluvia de cuerpos menores, hit-and-run independiente, disrupción y destino detallado del impactor. La destrucción sigue siendo una coreografía visual limitada, no una simulación física completa. 010A no aceptada; no iniciar 010B/Entrada 011.
