@@ -112,3 +112,23 @@ Para reducir el espacio ocupado por el clon/descarga del repositorio será neces
 ## 9. Limpieza de prueba de audio
 
 La prueba de fases de cinemática estaba reproduciendo `tema_cinematica.ogg` aunque su objetivo es comprobar geometría/tiempos. El reporte anterior detectó retención del playback OGG al terminar. La escena ahora detiene y vacía su reproductor en `_exit_tree()`; el test de fases puede desactivar la reproducción real con `audio_desactivado`, mientras la prueba de audio se mantiene en su suite específica. El resultado de esta separación debe confirmarse con la CI del nuevo SHA antes de declarar cerrado el aviso de recursos retenidos.
+
+
+## 10. Validación CI y revisión de la apertura — 27-dic-2026
+
+La CI [52187521280](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/52187521280) terminó en **success** sobre SHA `cbc4f0405c7f0255e75929fb633da8f2f1c0f696` (Godot 4.7.2). Ese commit contiene las exclusiones `.gdignore`, el módulo Planet LOD en cuarentena y la prueba de fases en modo silencioso. La comparación `cbc4f04...main` confirma que los diez commits posteriores solo modificaron documentación; el código y los recursos validados no cambiaron.
+
+Evidencia visual: artefacto CI `18005489396`, 16 capturas de apertura a 1280×720, 2,9 MB:
+- 24,0 s: aproxima el impactor al planeta.
+- 24,45 s: se observa solapamiento/contacto entre el cuerpo secundario y el objetivo; no es la pasada tangencial que se había reportado en las semillas anteriores.
+- 24,5 s: la superficie entra en fractura y aparecen fragmentos.
+- 25,0 s: los fragmentos y material expulsado se dispersan.
+- 26,0 s: el remanente vuelve a verse con cicatrices y fragmentos restantes.
+- 28–31,5 s: el planeta se mantiene visible durante la transición de enfriamiento.
+- 35–39,5 s: transición hacia el origen celular.
+
+**Límite visual:** la escena sigue siendo un impacto de un solo impactor contra el planeta objetivo. El modelo acepta una lista de masas impactoras, pero el llamador cinematográfico continúa enviando una sola. La escena no representa todavía una colisión de dos o más planetas, ni calcula el planeta final a partir de composición combinada, satélites y cuerpos que escapan. La simulación multicuerpo completa permanece como alcance ORIGIN 002; no se declara resuelta por estas capturas.
+
+**Limpieza de audio:** en esta ejecución no aparecen líneas de playback OGG/ObjectDB retenidos al cerrar la prueba de fases. La prueba ahora desactiva el playback real porque valida cinemática/visual y no audio; la escena tiene `_exit_tree()` que detiene y vacía su AudioStreamPlayer en salida normal. Esto elimina la fuga inducida por el test de geometría, pero la liberación completa de una reproducción real debe seguir verificándose desde la suite específica de audio y una prueba de salida con playback.
+
+Artefacto: [workflow y capturas](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/52187521280).
