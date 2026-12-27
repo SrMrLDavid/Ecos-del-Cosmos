@@ -261,7 +261,7 @@ func _ejecutar() -> void:
 	comprobar(absf(inclinacion_objetivo - inclinacion_impactor) > 0.08,
 		"el objetivo y el impactor siguen planos orbitales distinguibles")
 	var resultado: Dictionary = cinematica.get("resultado_impacto")
-	var masa_repartida := float(resultado["fraccion_reacretada"]) + float(resultado["fraccion_ligada"]) + float(resultado["fraccion_escapa"])
+	var masa_repartida := float(resultado["fraccion_reacretada"]) + float(resultado["fraccion_ligada"]) + float(resultado["fraccion_escapa"]) + float(resultado.get("fraccion_gas_escapa", 0.0))
 	comprobar(is_equal_approx(masa_repartida, 1.0),
 		"el modelo determinista reparte toda la masa entre reacreción, restos ligados y escape")
 	var proyectiles: Array = cinematica.get("proyectiles")
