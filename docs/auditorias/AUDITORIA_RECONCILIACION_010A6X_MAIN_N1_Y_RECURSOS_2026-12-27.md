@@ -148,3 +148,8 @@ El índice de estudio por sistemas del repositorio privado Spore quedó creado e
 ## 12. Estado del primer modelo de colisión
 
 El modelo puro de reparto de masa está en main y la cinemática lo usa para el impacto actual. La CI `52172138494` terminó SUCCESS sobre `e25055f982d293f8015c02f184bd520ffb7e80d6`; se revisaron las 16 capturas. El artefacto confirma contacto y fractura para semilla 741, pero sigue mostrando un único impactor y una fragmentación breve/estilizada. El presupuesto de fragmentos/satélites del modelo aún no gobierna toda la coreografía visual. El siguiente paso de código es conectar ese presupuesto y preparar la secuencia de dos o más cuerpos sin alterar los encuentros cercanos ni los eventos sin gran colisión.
+
+
+## Addendum: comprobación de multiplicidad de impactos
+
+La escena principal no implementa aún varios impactos en cadena: `_crear_colision()` crea un único proyectil; `_activar_colision()` solo configura `proyectiles[0]`; `T_ENTRE_CHOQUES` está declarado pero no se usa; y el llamador del modelo envía `[masa_impactador]`. La función de reparto y su prueba admiten varias masas, pero eso todavía no está conectado al montaje visual. La PR #67 también tiene un solo proyectil real en el constructor. Por ello se clasifica la colisión actual como **impacto individual con eyección/reacreción estilizadas**, no como formación planetaria multicuerpo.
