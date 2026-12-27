@@ -199,3 +199,9 @@ Ver docs/DISENO_Movimiento_Origen_y_Escala.md
 **Limpieza de audio:** se confirmó que el playback OGG retenido era generado por `cinematica_inicio.gd`. La escena detiene y vacía el stream en `_exit_tree()`. La prueba de fases ahora puede desactivar el audio real y se centra en geometría/tiempos. El nuevo workflow debe confirmar que los avisos de OGG/ObjectDB desaparecen; si no, seguirán como deuda pendiente.
 
 **Auditoría detallada:** `docs/auditorias/AUDITORIA_RECURSOS_PESADOS_Y_REFERENCIAS_2026-12-27.md`. **Colmena:** actualizado. 010A no está aceptada y 010B sigue bloqueada.
+
+**CI final de la auditoría de recursos:** workflow `52187521280` success sobre `cbc4f0405c7f0255e75929fb633da8f2f1c0f696`. Importación, batería, arranque y revisión renderizada Compatibility pasaron; 16 capturas 1280×720 se generaron. La comparación `cbc4f04...main` muestra que los commits posteriores solo actualizaron docs.
+
+**Revisión visual:** 24,45 s contacto visible; 24,5 s fractura; 25 s eyección; 26 s remanente con cicatrices. Se corrige la incidencia de tangencia para esta semilla, no para todas las posibles semillas. La escena sigue usando un impactor; multi-cuerpo y la formación final completa siguen pendientes de ORIGIN 002.
+
+**Audio:** la prueba de fases ya no inicia OGG real (no mide sonido) y los avisos de playback retenido desaparecieron en CI. La cinemática detiene/vacía su player en `_exit_tree()`; aún falta validar salida de escena con reproducción real en una suite específica.
