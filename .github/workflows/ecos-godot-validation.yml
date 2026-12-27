@@ -58,7 +58,11 @@ jobs:
               prueba_audio.gd|prueba_navegacion.gd|prueba_pantalla.gd|prueba_pausa.gd|prueba_jugable.gd) continue ;;
             esac
             echo "::group::$SCRIPT"
-            timeout 90s "$GODOT" --headless --audio-driver Dummy --path juego --script "res://pruebas/$SCRIPT"
+            if [ "$SCRIPT" = "prueba_cinematica_fases.gd" ]; then
+              timeout 90s "$GODOT" --verbose --headless --audio-driver Dummy --path juego --script "res://pruebas/$SCRIPT"
+            else
+              timeout 90s "$GODOT" --headless --audio-driver Dummy --path juego --script "res://pruebas/$SCRIPT"
+            fi
             echo "::endgroup::"
           done
           for SCRIPT in prueba_audio.gd prueba_navegacion.gd prueba_pantalla.gd prueba_pausa.gd
