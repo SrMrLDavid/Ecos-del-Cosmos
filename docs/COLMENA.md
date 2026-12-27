@@ -93,3 +93,5 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - El test de fases no abre playback OGG real; los mensajes de playback retenido ya no aparecen en esa prueba. La liberación real de audio sigue pendiente de una prueba dedicada con reproducción activa.
 
 - Brecha confirmada en la apertura: hay varios protoplanetas en órbita, pero la escena crea un solo proyectil; `T_ENTRE_CHOQUES` no se usa y el modelo recibe un solo impactor. La salida `cantidad_satelites` tampoco gobierna la creación de lunas. Ver sección 13 de `DISEÑO_CATASTROFES_COLISIONES_PLANETARIAS_Y_RENACIMIENTO.md`. La PR #67 no resuelve este punto.
+
+- [Estudio N1 — bibliotecas Thrive y patrones reutilizables](ESTUDIO_N1_THRIVE_BIBLIOTECAS_Y_PATRONES.md) — inspección de 11 proyectos .NET/248 archivos: serialización versionada, verificadores de proyecto/escena/JSON, pruebas y restricciones .NET 11. Decisión: no integrar al runtime Godot; adaptar conceptos solo donde completen lo existente.
