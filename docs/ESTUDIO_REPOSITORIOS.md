@@ -35,3 +35,21 @@ Restricción clave: tu celular usa Godot Android con el renderizador **Compatibi
 - **Spore (repositorio privado):** 49.996 recursos extraídos (~102,7 MiB). Usar solo como referencia conceptual para capacidades, editores, animación, IA, efectos, materiales y sistemas planetarios/espaciales. No copiar recursos/código de Spore ni redistribuirlos. Índice: `ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md`.
 - **Voxel/terreno destructible:** mantener en cuarentena; estudiar geometría, fractura y persistencia, pero no activar una extensión nativa hasta validar Compatibility, Android arm64, licencias, RAM y build. La etapa actual no necesita un mundo de cubos.
 - **Regla de integración:** tomar una capacidad concreta, documentar origen/licencia, crear una implementación propia, añadir prueba y medir en Compatibility antes de incluirla.
+
+
+### Compatibilidad N1/Thrive con el runtime actual — 27-dic-2026
+
+Se inspeccionaron `Directory.Build.props`, `SharedBase.csproj`, `ScriptsBase.csproj`, `DevCenterCommunication.csproj`, `LauncherThriveShared.csproj` y `FeedParser.csproj` dentro de `juego/EquipoSinNombre/`:
+- Los proyectos principales apuntan a `net11.0` y `LangVersion 15`.
+- Usan paquetes/herramientas como StyleCop, NetAnalyzers, DiffPlex, CommandLineParser, Karambolo.PO, Newtonsoft.Json, AngleSharp y SmartFormat.
+- Son bibliotecas compartidas de Thrive, Thrive Launcher y otros servicios Revolutionary Games, no módulos de gameplay Godot listos para instanciar.
+
+Godot 4.7 documenta su runtime .NET con base .NET 8; .NET 11 es una versión independiente publicada en noviembre de 2026. Por ello estas bibliotecas `net11.0` no se pueden consumir directamente desde el runtime .NET de Godot 4.7.2 sin adaptar/recompilar el conjunto y cambiar el entorno objetivo. La edición del juego actual ni siquiera usa C# en runtime.
+
+**Decisión:** N1 permanece como referencia/tooling aislado. Si alguna utilidad aislada de datos/validación resulta útil, se extraerá su contrato y se reimplementará en GDScript/Rust o se mantendrá como herramienta desktop independiente, según benchmark. No introducir .NET 11 ni convertir el proyecto de Godot a C# por defecto.
+
+Fuentes:
+- Godot 4.7 scripting languages: https://docs.godotengine.org/en/4.7/getting_started/step_by_step/scripting_languages.html
+- Godot 4.7 feature list: https://docs.godotengine.org/en/4.7/about/list_of_features.html
+- .NET support policy: https://dotnet.microsoft.com/en-us/platform/support/policy
+- .NET 11 release: https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/
