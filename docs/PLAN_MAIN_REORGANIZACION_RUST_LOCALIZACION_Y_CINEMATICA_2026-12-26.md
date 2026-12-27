@@ -1,6 +1,6 @@
 # Plan activo — main, contacto cinematográfico, localización, Rust y limpieza de arquitectura
 
-**Corte:** 26-dic-2026. **Rama:** main. **Estado:** en desarrollo; 010A aún no aceptada.
+**Corte:** 27-dic-2026. **Rama:** main. **Estado:** en desarrollo; 010A aún no aceptada.
 
 ## Punto de partida verificado
 - HEAD antes del trabajo: `ed660b10c9b0a54e4ac6a5457e7e685297f3b273`.

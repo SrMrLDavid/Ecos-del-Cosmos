@@ -4,7 +4,7 @@ Antes de actuar, lee [AGENTS.md](AGENTS.md), [Colmena](docs/COLMENA.md), [Protoc
 
 ## Autoridad y permisos
 - El PO es la autoridad final; su instrucción explícita más reciente prevalece.
-- El PO autorizó el 26-dic-2026 a ChatGPT para trabajar directamente en main. Ese permiso **no autoriza automáticamente a Claude** a escribir en main. Claude debe recibir permiso explícito del PO para editar main; puede revisar e investigar sin ese permiso.
+- El PO autorizó a ChatGPT para trabajar directamente en main el 26-dic-2026 y reafirmó el permiso el 27-dic-2026. Ese permiso **no autoriza automáticamente a Claude** a escribir en main. Claude debe recibir permiso explícito del PO para editar main; puede revisar e investigar sin ese permiso.
 - No fusionar PR, borrar ramas, hacer force-push ni descartar cambios del PO sin permiso directo.
 
 ## Reglas de trabajo
