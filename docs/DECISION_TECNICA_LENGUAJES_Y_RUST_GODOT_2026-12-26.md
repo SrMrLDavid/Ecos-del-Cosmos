@@ -49,3 +49,16 @@ Fuentes oficiales:
 - https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/importing_images.html
 
 **Decisión vigente:** GDScript sigue como base; perfilar primero; Rust opcional mediante GDExtension con fallback solo si una medición lo justifica. No adoptar OpenSpore/Bevy ni el voxel_native como runtime.
+
+
+## Verificación específica del código N1/Thrive — 27-dic-2026
+
+Se leyeron varios `.csproj` y `Directory.Build.props` de `juego/EquipoSinNombre/`. Los proyectos apuntan a `net11.0` y `LangVersion 15`, con dependencias como StyleCop/NetAnalyzers, DiffPlex, CommandLineParser, Newtonsoft.Json, AngleSharp y SmartFormat. Godot 4.7 documenta un runtime .NET basado en .NET 8; .NET 11 salió el 10-nov-2026 y tiene su propio ciclo de soporte. Por tanto, esas bibliotecas no se pueden incorporar directamente como scripts C# del runtime Godot 4.7.2 actual. Además, el proyecto principal está en GDScript y usa el build estándar/Compatibility.
+
+Esto refuerza la decisión de no compilar ni añadir el N1 al runtime. Su licencia MIT permite usar el código sujeto a avisos, pero no resuelve compatibilidad ni justifica el coste de runtime, tamaño y soporte móvil. Se estudiarán patrones concretos y se reimplementarán solo cuando aporten una mejora medida.
+
+Fuentes oficiales:
+- https://docs.godotengine.org/en/4.7/getting_started/step_by_step/scripting_languages.html
+- https://docs.godotengine.org/en/4.7/about/list_of_features.html
+- https://dotnet.microsoft.com/en-us/platform/support/policy
+- https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/
