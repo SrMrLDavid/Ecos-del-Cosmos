@@ -69,3 +69,10 @@ Distinción: **representación funcional** (se recorre y se ve, ligada a la semi
 - **En ORIGIN 001, los siete niveles se recorren de verdad:** la galaxia de la partida con tu estrella resaltada (de `Universo`), el sistema con su estrella, órbitas y lunas reales de los datos, el planeta, la atmósfera, el sitio, el hábitat y el parche. Todo sale de la misma semilla y del registro `Sitio`.
 - **Completo en 001:** cadena de datos y `Sitio`; selector de mundos con los 5 hábitats y atmósfera primordial; consulta de terreno; transición continua; aterrizaje en el hábitat exacto.
 - **Para ORIGIN 002 (generación y simulación avanzadas):** formación del planeta por acreción y colisiones; planeta con detalle según la distancia (LOD); movimiento orbital simulado y galaxia/sistema con generación más rica. El registro `Sitio` no cambia.
+
+
+## Historia de formación y colisiones — actualización 27-dic-2026
+
+La historia de formación del planeta es un contrato de datos, no solo una cinemática: el resultado de ORIGIN 002 (masas, composición, volátiles, lunas/anillos, restos ligados/escape, atmósfera y estado térmico) alimenta el mismo `Sitio` y no cambia la cadena semilla → estrella → planeta → sitio → hábitat → célula. La atmósfera del mundo al origen debe ser primordial; no se asigna oxígeno libre como si ya hubiera una biosfera madura.
+
+El nuevo diseño de eventos está en `DISEÑO_CATASTROFES_COLISIONES_PLANETARIAS_Y_RENACIMIENTO.md`. La versión actual de 010A solo necesita una secuencia introductoria legible y reproducible; la simulación multicuerpo completa se construye en ORIGIN 002.
