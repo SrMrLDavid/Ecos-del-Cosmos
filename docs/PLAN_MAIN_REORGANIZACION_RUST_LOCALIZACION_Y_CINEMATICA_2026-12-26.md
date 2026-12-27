@@ -110,3 +110,29 @@ La prueba de fases reproduce la cámara anterior, comprueba el eje de trayectori
 
 
 **Cierre del bloque de alineación (27-dic):** el contacto de la semilla visual 741 quedó validado por CI y revisión del artefacto. Esto no completa AUD-053 ni 010A: faltan pruebas de varias semillas/eventos, catálogo de meteoritos/asteroides y destino detallado del impactor, además de prueba física/auditiva del PO.
+
+
+## Continuidad — reconciliación 010A.6.x + main + N1 + optimización (27-dic-2026)
+
+**Auditoría:** `docs/auditorias/AUDITORIA_RECONCILIACION_010A6X_MAIN_N1_Y_RECURSOS_2026-12-27.md`.
+**Diseño de colisiones:** `docs/DISEÑO_CATASTROFES_COLISIONES_PLANETARIAS_Y_RENACIMIENTO.md`.
+**Optimización:** `docs/PLAN_OPTIMIZACION_ESPACIO_RAM_CPU_GPU_2026-12-27.md`.
+**Respaldo:** `respaldo/main-antes-integracion-010A6X-N1-optimizacion-20261227`.
+
+### Estado recuperado de 010A.6.x
+- Última subentrega identificada: 010A.6.2, PR #62, HEAD `fb8315626f5396ea8c324c5870e4b14f566e598f`.
+- PR #62 y sus CI históricas pasaron en ese HEAD; paquete fuente de 274 archivos, sin ejecutable Windows/APK verificado.
+- La cadena de colisión #67 reporta CI y paquete success sobre `008d9b05af8053dcb47027e43d99e7274ce22c26`, pero su propia documentación reconoce que todavía no es destrucción planetaria completa.
+- No crear numeración nueva sin decisión del PO. Siguiente lote: reconciliación global 010A.6.x sobre main, conservando los cambios adicionales de main y portando funciones útiles de la cadena 010A.
+
+### Lotes nuevos
+1. Inventariar todas las funciones/escenas de main y clasificarlas como funcional probada, implementada sin prueba, incompleta, solo referencia externa o sin verificar.
+2. Reconciliar 010A.6.1/.6.2: audio, entrada, UI, carga, apertura, microcinemática y primera división. No reemplazar archivos completos de main por ramas anteriores.
+3. Desarrollar el catálogo ampliado de eventos cósmicos y un modelo determinista de masa/destinos; diferenciar planeta con biosfera de mundo virgen.
+4. Estudiar Spore por categorías y extraer comportamientos/conceptos; reimplementar con código/recursos originales y licencia limpia.
+5. Auditar directorios no ignorados y reducir el escaneo de Godot en lotes pequeños. Las seis nuevas carpetas documentales/demo ya tienen `.gdignore`; queda pendiente el recálculo exacto de bytes y CI.
+6. Ampliar el laboratorio para medir RAM, carga y p95; no migrar a Rust sin perfilado.
+7. Reconciliar el paquete fuente y la guía de prueba para Puerta A. No iniciar 010B/Entrada 011 antes de aceptación expresa.
+
+### Permiso actualizado
+El PO autorizó directamente a ChatGPT y Claude a escribir en main el 27-dic-2026. Se reflejó en `AGENTS.md`, `CLAUDE.md` y el Protocolo operativo. Siguen prohibidas las fusiones/cierres de PR, borrados y reescritura de historia sin autorización separada.
