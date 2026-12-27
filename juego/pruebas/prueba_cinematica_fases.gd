@@ -237,7 +237,7 @@ func _ejecutar() -> void:
 		and (bruma_cobre.mesh as QuadMesh).size.x <= 58.0,
 		"las brumas del mundo mantienen un tamaño contenido para no recortar el encuadre")
 	cinematica.call("_mostrar_fase", 3)
-	var progreso_contacto := cinematica.call("_suavizar_toma", (24.5 - 20.5) / 9.5)
+	var progreso_contacto: float = float(cinematica.call("_suavizar_toma", (24.5 - 20.5) / 9.5))
 	var direccion_prevista_contacto := Vector3(0.0, 5.5, 17.0).lerp(
 		Vector3(-1.5, 2.2, 7.8), float(progreso_contacto)).normalized()
 	var direccion_trayectoria := cinematica.call("_direccion_frontal_camara") as Vector3
