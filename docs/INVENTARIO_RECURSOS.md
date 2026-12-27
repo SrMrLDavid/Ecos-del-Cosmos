@@ -41,3 +41,10 @@ Ninguno copiado todavía. Se integrarán en ORIGIN 002 (planeta/LOD/galaxia) tra
 ## Lo que no he podido verificar
 - No existe en mis archivos nada de GENESIS posterior a la Entrada 023.
 - Las afirmaciones "funcionaba en GENESIS" vienen del registro y de tu registro de consola de la Entrada 015; yo no he ejecutado ese proyecto aquí.
+
+
+## Referencias de integración — 27-dic-2026
+
+- N1/Thrive: commit `ed660b10c9b0a54e4ac6a5457e7e685297f3b273`, 246 archivos C# de bibliotecas MIT en `juego/EquipoSinNombre/`. Mantener como referencia de herramientas/validación; no se integran al runtime por defecto.
+- Spore: repositorio privado con 49.996 recursos (~102,7 MiB); estudiar por familias usando `ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md`. No copiar ni redistribuir recursos propietarios.
+- El material antiguo de prototipos 2D, voxel y superficie se conserva como referencia o prototipo archivado; no sustituye la arquitectura 3D actual ni se activa sin un hito y prueba.
