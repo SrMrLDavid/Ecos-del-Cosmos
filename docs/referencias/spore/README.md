@@ -28,7 +28,7 @@ git clone --recurse-submodules https://github.com/SrMrLDavid/Ecos-del-Cosmos.git
 - [Estudio 001 — animación, anatomía, editor, células y VFX](estudios/2026-12-18_ESTUDIO_001_primera_lectura.md)
 - [Estudio 002 — UI, editor de criaturas y mapas de piel](estudios/2026-12-18_ESTUDIO_002_muestras_visuales_UI_editor_y_piel.md)
 - [Descripción del inventario remoto](manifiestos/README_INVENTARIO_REMOTO.md)
-- Diez CSV de inventario, que describen las 49.994 rutas de `Spore (Game & Graphics)/` en el commit de referencia documentado en el índice.
+- Diez CSV de inventario para las 49.994 rutas de `Spore (Game & Graphics)/` y cinco CSV nuevos para las 29.771 rutas de `Spore Audio/`. El inventario combinado suma 79.765 archivos de esas dos familias; `Player Creations/` añade un archivo de configuración.
 
 Los documentos fueron portados desde la rama `study/01-inventario-y-analisis-inicial` del repositorio privado. La PR #5 (`[BORRADOR] Estudios 001–002 e inventario maestro P1/P2`) se mantiene abierta en el repositorio privado; esta centralización documental no la cierra ni la fusiona.
 
@@ -51,6 +51,17 @@ Estas dos familias quedan localizadas en el archivo central privado, pero requie
 5. No se conectará el submódulo a `juego/project.godot`, ni se importará automáticamente desde Godot. Es una biblioteca de consulta fuera del runtime.
 6. Los archivos legibles, manifiestos, hashes, observaciones, decisiones y reconstrucciones propias se irán centralizando y actualizando aquí.
 7. El inventario remoto refleja blobs Git y punteros LFS según su documentación; no sustituye hashes SHA-256 de cada contenido binario extraído.
+
+## Conteo ampliado verificado al 27-dic-2026
+
+| Familia | Archivos | Estado |
+|---|---:|---|
+| Spore (Game & Graphics) | 49.994 | 10 CSV + Estudios 001–002 |
+| Spore Audio | 29.771 | 5 CSV + Estudio 003 |
+| Player Creations | 1 | Configuración localizada; estudio pendiente |
+| **Total** | **79.766** | Inventario de rutas Git completo para las tres familias en el commit fijado |
+
+Audio tiene 20.411 archivos `.snr`, 8.848 `.prop_t`, 289 `.pd`, 79 `.pdr`, 65 `.instrument`, entre otros. Los CSV registran tamaño/hash del blob Git; no equivalen a decodificación de los contenidos ni a hashes de los datos de audio subyacentes.
 
 ## Próximas áreas de estudio
 
