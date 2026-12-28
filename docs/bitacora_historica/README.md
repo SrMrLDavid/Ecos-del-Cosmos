@@ -54,6 +54,9 @@ La carpeta reconstrucciones contiene documentos derivados de la bitácora, etiqu
 - 10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md — cobertura y procedencia del libro de ideas recuperado entre PR #1, #14, #33 y #63.
 - 11_MATRIZ_RECONCILIACION_FUENTES_MAESTRAS_Y_PROGRESO.md — jerarquía y relación entre documentos de concepto, registros históricos, progreso y Colmenas.
 - 12_MAPA_ANEXOS_Y_RECONSTRUCCIONES.md — correspondencia entre los 14 anexos del Registro v1.6 y los archivos derivados.
+- 17_RECONSTRUCCION_DIRECCION_ARTISTICA_Y_REGLAS_MATERIALES.md — Anexo 05, transcripción íntegra y reconciliación artística.
+- 18_RECONSTRUCCION_CIENCIA_ELEMENTOS_Y_RECURSOS_PLANETARIOS.md — Anexo 06, transcripción íntegra y modelo científico de recursos.
+- 19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md — Anexo 07, transcripción íntegra y evolución de la guía visual.
 
 Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
 
