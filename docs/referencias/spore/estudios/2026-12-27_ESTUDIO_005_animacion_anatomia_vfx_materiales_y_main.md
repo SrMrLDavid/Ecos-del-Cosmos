@@ -170,3 +170,17 @@ Esta selección se consultó después de redactar la primera matriz para comprob
 ### Ajuste de interpretación
 
 La evidencia refuerza que conviene modelar por separado **familia de pieza, plantilla heredada, capacidades, geometría/hull, rig, escala, material, conexiones y transición entre etapas**. No demuestra que Ecos necesite replicar el mismo número de campos: su contrato debe reflejar la biología propia, la escala celular y los requisitos de ejecución. Tampoco se debe diseñar un sistema de gait articulado como requisito para organismos ameboides o gelatinosos.
+
+
+## 10. Procedencia y aislamiento del contenido existente en main
+
+La comparación con Spore no puede tratar todo `juego/` como código original de Ecos. La propia documentación del repositorio principal conserva registros de terceros:
+
+- `juego/3RD_PARTY.md` — blob `362e9539a604d866a82ea5e74d9c7be5edca3251` — contiene avisos de copyright/licencia de software y archivos procedentes de I, Voyager.
+- `juego/IVOYAGER_ASSETS.md` — blob `442b68453bd85949ba202ce7f074974cf5cf3b09` — documenta los assets distribuidos por I, Voyager, sus fuentes, transformaciones, atribuciones y licencias individuales.
+- `juego/src/.gdignore` — blob `146b20de40a6954b0cae3585029434246db17448` — clasifica `src/` como material externo/experimental, fuera del runtime activo y sujeto a revisión de procedencia, licencia y dependencias.
+- `juego/assets/.gdignore`, `juego/ui_widgets/.gdignore` y `juego/program/.gdignore` — blob `96610d683a04f0b44bfa05378d2d99005408e7b1` — contienen la misma advertencia de material externo/experimental conservado en Git, no perteneciente al runtime activo, que debe portarse selectivamente y no borrarse.
+
+Esto concuerda con el inventario: `juego/src/` tiene 4.013 archivos, `assets/` 3.174, `ui_widgets/` 161 y `program/` 69. Son bibliotecas/familias grandes que deben revisarse como unidades separadas. Los `.gdignore` son una barrera de importación/escaneo, no una declaración de que el contenido carezca de valor.
+
+**Decisión de procedencia:** antes de traducir C#/Rust/GDScript/shaders o mover recursos, construir un mapa de licencia y autoría por subproyecto. Preservar la fuente original y, si una capacidad resulta valiosa, especificar qué comportamiento se reconstruirá de forma independiente y qué atribuciones/obligaciones aplican. La licencia general de una biblioteca no sustituye las licencias individuales de sus assets.
