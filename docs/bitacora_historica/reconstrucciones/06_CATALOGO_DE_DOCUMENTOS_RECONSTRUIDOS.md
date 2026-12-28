@@ -126,3 +126,8 @@ Cuando una referencia histórica no exista en GitHub ni esté disponible como ad
 4. Arte, audio, UI y accesibilidad.
 5. Entradas históricas y scripts/escenas de prototipos desaparecidos.
 6. Inventarios de referencias, herramientas, licencias y recursos externos.
+
+
+## Actualización — reconstrucción 35
+
+- [35_VERIFICACION_EXTERNA_CC53_CC55_DIFERENCIACION_EDIACARA_CAMBRICO.md](35_VERIFICACION_EXTERNA_CC53_CC55_DIFERENCIACION_EDIACARA_CAMBRICO.md): verificación externa dirigida de las fuentes S53–S55 para CC-53–CC-55. No cierra el documento científico ni aprueba mecánicas.
