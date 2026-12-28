@@ -40,7 +40,16 @@ Esta limitación no impide revisar los índices y documentos de reconstrucción 
 
 ## Reconstrucciones temáticas derivadas
 
-La carpeta reconstrucciones contiene documentos nuevos derivados de la bitácora: concepto y sistemas; biología, evolución y criterios científicos; prototipos/entradas/pruebas; investigación CC; dirección artística/audio/accesibilidad; y catálogo de documentos perdidos y reconstruidos. Se etiquetan como reconstrucciones desde la fuente y no como archivos originales recuperados.
+La carpeta reconstrucciones contiene documentos derivados de la bitácora, etiquetados como reconstrucciones y no como archivos originales recuperados:
+
+- 01_CONCEPTO_Y_SISTEMAS.md — visión y sistemas del videojuego.
+- 02_BIOLOGIA_EVOLUCION_Y_CRITERIOS_CIENTIFICOS.md — biología, evolución, decisiones y límites científicos.
+- 03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS.md — prototipos y Entradas 001–010/016.
+- 04_CIENCIAS_CC_Y_REFERENCIAS_PENDIENTES.md — CC-01–CC-55 y vacíos bibliográficos.
+- 05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD.md — estética, sonido, UI y accesibilidad.
+- 06_CATALOGO_DE_DOCUMENTOS_RECONSTRUIDOS.md — originales hallados, mencionados, ausentes y reglas de reconstrucción.
+- 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md — módulos, geología, HUD, misión y pruebas.
+- 08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md — 14 anexos completos que ya están preservados dentro del Registro Maestro v1.6.
 
 Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
 
