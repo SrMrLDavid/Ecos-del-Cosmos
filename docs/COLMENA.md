@@ -19,6 +19,7 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - [Expediente de bitácora histórica](bitacora_historica/README.md) — fuente primaria, procedencia, snapshots de PR #1/#63 y reconstrucciones 01–27; esta rama de archivo sigue separada de main hasta revisión del PO.
 - [Reconciliación M-01–M-04](bitacora_historica/reconstrucciones/27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md) — ciencia, biología y continuidad de linaje; auditoría de runtime actual pendiente.
 - [Reconciliación de materiales y catálogos](bitacora_historica/reconstrucciones/28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md) — separa geoquímica, PBR de arquitectura, materialidad artesanal y perfiles biológicos; recuperar catálogo histórico y auditar los ocho JSON runtime sigue pendiente.
+- [Reconciliación narrativa y origen cósmico](bitacora_historica/reconstrucciones/29_RECONCILIACION_NARRATIVA_PRIMER_DESPERTAR_MANZANA_ORIGEN_COSMICO.md) — compara primer despertar, manzana/recipiente, acreción y colisiones; mantiene hipótesis no canónicas y el límite ORIGIN 001/002.
 
 ## Proyecto y versiones
 - Proyecto activo: `juego/project.godot`, escena inicial `res://escenas/aviso.tscn`, Godot 4.7.2 Compatibility.
