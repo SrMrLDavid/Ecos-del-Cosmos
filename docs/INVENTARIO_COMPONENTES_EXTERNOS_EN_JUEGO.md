@@ -79,3 +79,10 @@ La etiqueta “no conectado al runtime actual” solo describe el estado del ár
 - Thrive/N1, I, Voyager y Spore: extraer patrones específicos con dependencias y licencias comprobadas. No activar el paquete entero.
 
 La lista de tareas y aceptación está en [Plan de integración total](PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md). No se ha eliminado contenido ni se ha declarado terminada su integración.
+
+
+## Recursos CC0/PD portados a rutas activas — 28-dic-2026
+
+- Blue Marble NASA y siete HDRI Qwantani Poly Haven ya se consumen por los sistemas planetarios/superficie, con CI verde.
+- Cinco conjuntos PBR Poly Haven (15 mapas) están en una biblioteca de arquitectura con tres niveles de calidad y laboratorio; CI 52195496972 success.
+- Las segundas rutas bajo `public/` se consolidan a destinos activos; autores, créditos y mismos blobs se mantienen, y los commits previos conservan las rutas históricas.

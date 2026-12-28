@@ -43,9 +43,9 @@ Esta sección corrige el sentido de “referencia aislada”: no significa que l
 
 | Familia | Capacidad/recursos que deben preservarse | Destino funcional | Acción siguiente | Estado |
 |---|---|---|---|---|
-| HDRI `public/hdri` (Poly Haven CC0) | Cielos, iluminación, dirección solar y perfiles día/noche | Superficie/biomas | Crear perfil de entorno y conectar con sol/atmósfera | Portado/mejorado para superficie |
-| PBR `public/textures` (Poly Haven CC0) | Albedo, normal GL y ARM | Rocas, edificios y materiales de superficie | Materiales propios con calidad adaptable y validación de canales | Pendiente de consumidor |
-| Blue Marble `public/space` (NASA dominio público) | Mapa terrestre 4K | Preset terrestre/atlas planetario | Integración opcional por preset, no textura genérica | Pendiente |
+| HDRI `recursos_planetarios/hdri` (Poly Haven CC0) | Cielos, metadatos solares, iluminación día/noche | Prototipo 3D de superficie | Integrados con Datos, bajo demanda y fallback procedural | Integrado; CI 52192783604 success, hardware pendiente |
+| PBR `recursos_materiales/arquitectura` (Poly Haven CC0) | Cinco familias y 15 mapas albedo/normal/ARM | Arquitectura, refugios, ruinas y pavimentos | Biblioteca de 3 niveles y laboratorio previsualizable | Integrado biblioteca/lab; CI 52195496972 success; consumidor de construcción pendiente |
+| Blue Marble `recursos_planetarios/blue_marble_nasa.webp` (NASA PD) | Mapa terrestre 4K equirectangular | Preset Terra/laboratorio | PlanetaProc opcional y fallback procedural | Integrado; CI 52191907315 success |
 | `textures/` | Roca, arena, hierba, grava, nieve, normales, estrellas | Biomas/terreno/cuerpos celestes según procedencia | Identificar licencia; adaptar o recrear; mantener fallback procedural | Cuarentena temporal |
 | `images/` | Mapas planetarios, Sol, Luna, Júpiter, Marte, cubemap de galaxia, órbitas | Atlas/referencias/cubemap | Trazar fuente por archivo y optimizar resolución | Cuarentena temporal |
 | `props/` | Rocas, guijarros, hierba, escenas OBJ | Detalle de superficie y recursos de bioma | Revisar licencia; LOD/instancing/colisiones simples o recreación | Cuarentena temporal |
@@ -85,3 +85,14 @@ Consultar [MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md](MAPA_PORTAD
 | Juego principal | No se modifica Partida.nueva ni el selector de inicio | Sigue siendo universo procedural aleatorio |
 | Integración de datos | Parámetros históricos retenidos sin asignar Kelvin/unidad física no declarada | Integrado; balance/ciencia por revisar |
 
+
+
+## Recursos con licencia conocida integrados — 28-dic-2026
+
+| Familia | Ruta activa | Capacidad incorporada | Verificación / pendiente |
+|---|---|---|---|
+| Blue Marble NASA | `juego/recursos_planetarios/blue_marble_nasa.webp` | Textura equirectangular opcional y preset Terra | CI 52191907315 success; revisar visualmente en PC/móvil |
+| Siete HDRI Qwantani Poly Haven CC0 | `juego/recursos_planetarios/hdri/` | Perfiles solares, panorama día/noche, luz e irradiancia | CI 52192783604 success; revisar hardware y flujo de partida |
+| Cinco conjuntos PBR Poly Haven CC0 | `juego/recursos_materiales/arquitectura/` | 15 mapas, biblioteca tres niveles y laboratorio | CI 52195496972 success; construcción/refugios por integrar |
+
+Las segundas rutas antiguas bajo `juego/public/hdri`, `juego/public/textures` y `juego/public/space/earth.webp` se reubicaron el 28-dic-2026. El contenido y la atribución permanecen en las rutas activas, con commits previos en historial Git.

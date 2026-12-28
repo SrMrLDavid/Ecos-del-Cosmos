@@ -35,3 +35,10 @@ Commit `16e8bebfd078e5da9523588951219b46fab18cac`:
 - `PlanetaLab` añade Oryos, Iriion, Velos, Zarion y Oryeth, conserva Terra y los planetas aleatorios, y enseña composición atmosférica, recursos y parámetros históricos. Las abundancias elementales se muestran en el tooltip.
 - `Partida.nueva()` conserva el comportamiento de inicio aleatorio. Los escenarios son actualmente presets seleccionables del laboratorio, no una sustitución automática del universo ni del flujo de partida.
 - CI `52193771075` terminó en success sobre este commit; importación, pruebas de lógica, arranque y captura de Compatibility. La captura automática de CI es de la apertura del juego; la revisión visual específica del PlanetLab sigue pendiente en PC y móvil.
+
+
+## Biblioteca PBR y consolidación de recursos — 28-dic-2026
+
+- `BibliotecaMaterialesArquitectura`: cinco conjuntos CC0 de Poly Haven, quince mapas, tres niveles de calidad; laboratorio de preview y prueba de escena. CI `52195496972` SUCCESS sobre SHA `b558ac74b618de89463299f56844a9f7408cacec`; artefacto `18009073834`.
+- Se consolidan Blue Marble NASA, siete HDRI Qwantani y quince mapas PBR a sus destinos activos; se conservan los blobs/créditos y se retiran las segundas rutas. Ahorro estimado ~11,85 MiB en árbol de trabajo/paquetes, sin reducción equivalente del almacén Git.
+- Pendiente: revisión estética en PC/Moto G54 y conexión de biblioteca PBR a construcción/refugios tras portar esas mecánicas.

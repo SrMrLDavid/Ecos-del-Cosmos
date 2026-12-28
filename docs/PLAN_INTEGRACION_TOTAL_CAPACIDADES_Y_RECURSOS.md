@@ -37,9 +37,9 @@ La palabra **«Archivo»** en inventarios históricos debe leerse como memoria d
 
 | Fuente / carpeta | Lo que contiene y procedencia conocida | Sistema de destino | Trabajo de integración/mejora |
 |---|---|---|---|
-| `juego/public/hdri/` | Siete HDRI Qwantani 1K de Poly Haven; `CREDITS.md` declara CC0. `index.json` incluye dirección, elevación, color e irradiancia del sol y color medio del cielo. | Entornos de superficie, ciclos día/noche, iluminación y atmósfera de biomas. | Crear perfiles de entorno seleccionables por planeta/bioma; reducir calidad/resolución en móvil; usar sus datos solares para luz coherente. No usar como fondo del espacio profundo. |
-| `juego/public/textures/` | Cinco conjuntos PBR 1K de Poly Haven; `CREDITS.md` declara CC0 e identifica autores. Incluyen albedo, normal OpenGL y mapas ARM. | Rocas, estructuras, refugios, construcciones y materiales de superficie/civilización. | Materiales PBR propios con variantes de calidad; comprobar canal ARM, orientación normal y escalado; compartir recursos y evitar duplicados. No aplicar una pared de ladrillo como textura universal de planetas. |
-| `juego/public/space/earth.webp` | Blue Marble Next Generation de NASA Visible Earth / NASA Earth Observatory; `CREDITS.md` lo identifica como dominio público. | Preset de planeta terrestre de referencia, atlas de mundo o material educativo. | Conservar metadatos/crédito; ofrecerlo como preset/ejemplo específico, no asignarlo a cada planeta oceánico aleatorio. Mantener alternativa procedural. |
+| `juego/recursos_planetarios/hdri/` | Siete HDRI Qwantani 1K de Poly Haven CC0 y catálogo solar. | Entornos de superficie, ciclo día/noche e iluminación de biomas. | Integrados bajo demanda en el prototipo 3D de superficie mediante `PerfilEntornoPlanetario`; radiancia 64 y fallback procedural. Pendiente de perfilado de hardware y conexión al flujo de partida. |
+| `juego/recursos_materiales/arquitectura/` | Cinco conjuntos PBR 1K de Poly Haven CC0; albedo, normal OpenGL y ARM. | Mampostería, muros, refugios, ruinas, cimientos y pavimentos. | Biblioteca y laboratorio integrados; baja=albedo, media=albedo+normal, alta=PBR completo. No se usan como geología universal. Conectar a construcción/refugios cuando ese sistema se porte. |
+| `juego/recursos_planetarios/blue_marble_nasa.webp` | Blue Marble Next Generation de NASA Visible Earth / NASA Earth Observatory, dominio público. | Preset terrestre de referencia y laboratorio planetario. | Integrado como textura opcional de `PlanetaProc` y preset Terra; la generación procedural continúa por defecto. |
 | `juego/textures/` | Mapas de roca, hierba, arena, grava, suelo, nieve, estrellas, normales y gradientes; licencia/procedencia de esta carpeta aún por confirmar. | Biblioteca de biomas, relieve y materiales de superficie; mapas auxiliares para cuerpos celestes si corresponden. | Reconstruir procedencia archivo por archivo; validar resolución/UV/normal; convertir a variantes comprimidas; crear materiales propios y fallback procedural. Hasta aclarar licencia, no redistribuir como recursos finales. |
 | `juego/images/` | Mapas de Sol, Tierra, Júpiter, Marte, Luna, asteroide, Vía Láctea/cubemap, órbitas y espacio; procedencia pendiente por archivo. | Referencias, atlas, cubemap, presets celestes y herramientas de diseño. | Identificar fuente/licencia y resolución; conectar solo las imágenes adecuadas o rehacerlas proceduralmente. Evitar cargar texturas 8K en dispositivos de baja memoria. |
 | `juego/props/` | OBJ/escenas de rocas grandes, rocas, guijarros y hierba; procedencia pendiente. | Decoración planetaria, suelo, biomas, zonas de recolección y efectos de impacto. | Revisión de licencia; retopología/normalización de escala; colisión simplificada; LOD e instancing/pooling; variantes originales si la fuente no permite redistribución. |
@@ -140,7 +140,7 @@ Un recurso no está “incorporado” por estar versionado, por quitarle `.gdign
 
 ## 11. Primer portado real de recurso licenciado — Blue Marble NASA
 
-Se incorpora una copia activa del mapa terrestre de referencia en `juego/recursos_planetarios/blue_marble_nasa.webp`, conservando el original en `juego/public/space/` como referencia histórica. El blob Git es idéntico; no se altera el original ni se duplican sus datos en el almacén de objetos.
+El mapa terrestre fue reubicado desde `juego/public/space/earth.webp` a `juego/recursos_planetarios/blue_marble_nasa.webp`. Se conserva el mismo blob, atribución e historial Git de la ruta anterior; se elimina la segunda ruta física para evitar duplicación en el árbol de trabajo.
 
 - Crédito y procedencia: NASA Visible Earth / NASA Earth Observatory, Blue Marble Next Generation (diciembre de 2004), con topografía y batimetría; crédito de fuente Reto Stöckli. La fuente del proyecto lo identifica como dominio público.
 - `PlanetaProc` admite ahora el campo opcional `textura_superficie`. Si no se proporciona, el planeta conserva exactamente el material procedural por vértices. Si se proporciona y la textura existe, se crea una proyección equirectangular UV y se usa la textura solo para ese planeta.
@@ -152,7 +152,7 @@ Esta es una primera integración real, no el cierre de la biblioteca visual. No 
 
 ## 12. Integración de perfiles HDRI solares en superficie — 27-dic-2026
 
-Se incorporan a la ruta activa los siete HDRI Qwantani de Poly Haven CC0 y el catálogo de metadatos de `public/hdri/` a `juego/recursos_planetarios/hdri/`. Se conservan los archivos originales bajo `public/`; las copias usan los mismos blobs Git, no conversiones ni modificaciones.
+Los siete HDRI Qwantani, su `index.json` y sus créditos fueron reubicados desde `juego/public/hdri/` a `juego/recursos_planetarios/hdri/`. Se conserva exactamente cada blob e historial Git; se elimina la segunda ruta física, sin modificar panoramas ni metadatos.
 
 - Nuevo `PerfilEntornoPlanetario.gd`: consume el catálogo a través de `Datos.catalogo("perfiles_hdri")`, elige mañana/mediodía/tarde/atardecer/noche a partir de la elevación local y de si el sol asciende o desciende; aplica el panorama, el color de luz y la irradiancia del perfil. Mantiene referenciado un único panorama activo por instancia y usa caché ignorada al cargarlo para no retener deliberadamente todos los horarios. El esquema HDRI queda validado por `Datos.validar_todo()`; se elimina el acceso a JSON desde el controlador ambiental.
 - La radiancia se limita a 64 para equipos modestos y se procesa incrementalmente. El HDRI se carga bajo demanda, nunca desde el menú espacial ni para todos los planetas al iniciar.
@@ -183,3 +183,17 @@ Commit `16e8bebfd078e5da9523588951219b46fab18cac`:
 - `Partida.nueva()` conserva el comportamiento de inicio aleatorio. Los escenarios son actualmente presets seleccionables del laboratorio, no una sustitución automática del universo ni del flujo de partida.
 - CI `52193771075` terminó en success sobre este commit; importación, pruebas de lógica, arranque y captura de Compatibility. La captura automática de CI es de la apertura del juego; la revisión visual específica del PlanetLab sigue pendiente en PC y móvil.
 
+
+
+## 14. Biblioteca PBR de arquitectura y consolidación de rutas — 28-dic-2026
+
+Se integraron cinco conjuntos CC0 de Poly Haven (brick_wall_005, concrete_wall_008, plastered_wall_02, damaged_plaster y asphalt_03), cada uno con diffuse/albedo, normal OpenGL y ARM. Procedencia y autores: `juego/recursos_materiales/arquitectura/CREDITS.md`.
+
+- `BibliotecaMaterialesArquitectura` crea materiales de calidad baja (albedo), media (albedo+normal) y alta (ORM con albedo, normal y ARM), bajo demanda.
+- `laboratorio_materiales.tscn` permite inspeccionar una familia a la vez, cambiar calidad y regresar al PlanetLab. Aplica tinte cálido y normal atenuada sin modificar mapas fuente.
+- Destino: arquitectura/refugios/caminos/ruinas, no recubrir todo el terreno ni los planetas aleatorios. La conexión a construcción/refugios depende del portado de esas mecánicas históricas.
+- CI `52195496972` terminó en SUCCESS sobre SHA `b558ac74b618de89463299f56844a9f7408cacec`: importación, los tres niveles en los cinco conjuntos, instancia de escena, muestra/material, arranque y captura Compatibility. Artefacto `18009073834` (~2,9 MB). Revisión artística específica en PC/móvil pendiente.
+
+### Consolidación física de recursos CC0/PD
+
+Se reubicaron los siete HDRI, sus créditos/índice, los quince mapas PBR y sus créditos, y el mapa Blue Marble a sus rutas activas. Los 27 archivos de origen dejaron de tener una segunda copia bajo `juego/public/`; se conservaron contenidos, créditos y versiones anteriores en Git. Se evitan ~11,85 MiB de duplicación en el árbol de trabajo/paquetes y una segunda ruta de escaneo/importación. No se afirma que el almacén de objetos Git se reduzca en esa cantidad: Git ya reutilizaba blobs idénticos.

@@ -112,3 +112,13 @@ El mapa detallado de funcionalidades que deben migrarse desde el prototipo hist�
 
 Los cinco mundos históricos de Entrada 023 están disponibles en PlanetaLab con semilla y datos conservados; la vista gráfica usa parámetros separados y no confunde escala normalizada con unidades físicas. Su validación y generación pasó CI 52193771075. El mapa funcional de GENESIS mantiene pendientes los sistemas de supervivencia, ecología, recolección, refugios, construcción, geología, tecnología y audio: el inventario no se contabiliza como portado.
 
+
+
+## Integración visual y consolidación de recursos — 28-dic-2026
+
+- Blue Marble NASA: textura opcional en PlanetaProc; CI 52191907315 success.
+- Siete HDRI Qwantani Poly Haven CC0: perfiles día/noche en prototipo 3D de superficie; CI 52192783604 success.
+- Cinco conjuntos PBR Poly Haven CC0: biblioteca adaptable y laboratorio de preview con escena real; CI 52195496972 success (artefacto 18009073834).
+- Detalle de portado y estados: [plan de integración total](PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md) y [matriz funcional](MATRIZ_INTEGRACION_FUNCIONAL_MAIN_010A_REFERENCIAS.md).
+- Las segundas copias físicas se reubican en las carpetas activas: mismos contenidos y créditos, commits antiguos en historial. Ahorro estimado en árbol de trabajo/paquetes ~11,85 MiB; el object database Git no se reduce en la misma proporción.
+- PBR aún no está conectado a construcción/refugios, cuyo portado desde GENESIS queda pendiente. No se declara terminada la superficie ni 010A.

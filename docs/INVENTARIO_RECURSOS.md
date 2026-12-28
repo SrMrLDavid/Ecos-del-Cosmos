@@ -68,3 +68,12 @@ Los veredictos históricos **Archivo** y **Reescribir** no significan perder la 
 - Datos de química, planetas, materiales, suelos y vegetación: modernizar, validar científicamente y conectar con generación de mundos/biomas.
 
 No todo tiene que aparecer en ORIGIN 001/010A. La etapa destino debe respetarse, pero cada capacidad útil debe tener un hito de portado, implementación equivalente o sustitución explícita. Ver [Plan de integración total](PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md).
+
+
+## Recursos licenciados integrados en rutas activas — 28-dic-2026
+
+- Blue Marble NASA: `juego/recursos_planetarios/blue_marble_nasa.webp`, preset opcional en PlanetaProc; CI 52191907315 success.
+- Siete HDRI Qwantani Poly Haven CC0: `juego/recursos_planetarios/hdri/`, ambiente de superficie y selección solar, radiancia 64 y fallback; CI 52192783604 success.
+- Cinco materiales PBR de arquitectura Poly Haven CC0: `juego/recursos_materiales/arquitectura/`, quince mapas y tres variantes de calidad; laboratorio validado en CI 52195496972 success.
+- Las segundas rutas bajo `juego/public/hdri/`, `juego/public/textures/` y `juego/public/space/earth.webp` se retiran solo después de comprobar que los mismos blobs y créditos existen en rutas activas; historial Git conserva la procedencia.
+- Pendiente: conectar PBR al sistema de construcción/refugios y prueba visual en PC/Moto G54.
