@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "estado": "preparacion_no_runtime",
+  "regla": "La simetría es una opción de diseño y desarrollo, no un requisito universal de la vida.",
+  "patrones": [
+    {"id":"asimetria_organica","modo":"ninguna","orden":1,"eje":[0,1,0],"permitir_variacion":true,"etapas":[0,1,2,3],"nota":"Permite cuerpos irregulares, polarizados o cambiantes."},
+    {"id":"radial_simple","modo":"radial","orden":4,"eje":[0,1,0],"permitir_variacion":true,"etapas":[0,1,2],"nota":"Organización alrededor de un eje; el orden es un parámetro, no una regla fija."},
+    {"id":"bilateral_basica","modo":"bilateral","orden":2,"eje":[0,1,0],"permitir_variacion":true,"etapas":[2,3],"nota":"Plano bilateral opcional para anatomías que lo desarrollen."},
+    {"id":"rotacional_modular","modo":"rotacional","orden":6,"eje":[0,1,0],"permitir_variacion":true,"etapas":[1,2,3],"nota":"Distribución rotacional de módulos."},
+    {"id":"helicoidal_variable","modo":"helicoidal","orden":3,"eje":[0,0,1],"permitir_variacion":true,"etapas":[0,1,2],"nota":"Organización helicoidal; requiere una geometría específica posterior."},
+    {"id":"colonia_irregular","modo":"colonial","orden":1,"eje":[0,1,0],"permitir_variacion":true,"etapas":[0,1,2],"nota":"Colonia de unidades conectadas sin simetría obligatoria."}
+  ]
+}
