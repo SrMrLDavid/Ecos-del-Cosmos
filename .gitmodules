@@ -1,0 +1,4 @@
+[submodule "referencias/spore-archivo"]
+	path = referencias/spore-archivo
+	url = https://github.com/SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos.git
+	branch = carga/referencias-spore-p1-p2
