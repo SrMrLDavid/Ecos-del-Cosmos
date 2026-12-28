@@ -362,7 +362,7 @@ El PO entregó una fuente histórica de 856.213 bytes, 838.144 caracteres UTF-8 
 - [Cronología y decisiones](bitacora_historica/CRONOLOGIA_Y_DECISIONES.md) — evolución de concepto, EON/GENESIS/ORIGIN, etapas y decisiones recuperadas.
 - [Conflictos y estados](bitacora_historica/CONFLICTOS_Y_ESTADOS.md) — diferencias entre fuentes, vigencia, PR y criterios de aceptación.
 - [C.I.S.P.P.H. separado](bitacora_historica/CISPPH_SEPARADO.md) — contexto académico independiente; no transferir su contenido al juego.
-- [Recuperación y grafo documental](bitacora_historica/RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — documentos, ZIP, ramas, PR, rutas y vacíos por recuperar.
+- [Hallazgos históricos y huecos](bitacora_historica/HALLAZGOS_HISTORICOS_Y_HUECOS.md) — datos antiguos, semillas, entradas, prototipo HTML, ciencia, pruebas, arte y recuperaciones pendientes.\n- [Recuperación y grafo documental](bitacora_historica/RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — documentos, ZIP, ramas, PR, rutas y vacíos por recuperar.
 - [Índice de URLs originales](bitacora_historica/FUENTES_URL_ORIGINALES.md) — 127 apariciones / 86 direcciones únicas; una URL listada no significa validación de la fuente.
 
 **Limitación explícita:** el original bruto conserva su hash en el registro y sigue disponible como adjunto original de la conversación, pero todavía no se ha escrito en GitHub. El lector documental puede insertar anotaciones; no se usará para fingir una copia idéntica. La transferencia del original queda pendiente hasta verificar el mismo SHA descargándolo desde GitHub. Este expediente no afirma que los ZIP/scripts/conversaciones citados pero no adjuntos hayan sido recuperados.
