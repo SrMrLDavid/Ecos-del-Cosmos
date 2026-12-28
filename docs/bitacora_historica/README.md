@@ -76,6 +76,10 @@ Las ideas con ID I-001–I-032 estaban distribuidas entre varias ramas y PR con 
 
 Los snapshots son copias históricas referenciales. No fusionan las PR, no cambian los estados de las ideas y no convierten propuestas en funcionalidades aprobadas o implementadas.
 
+## Manifiesto de PR #63
+
+El expediente incluye [MANIFIESTO_PR63_128_ARCHIVOS.md](MANIFIESTO_PR63_128_ARCHIVOS.md), con las 128 rutas modificadas por PR #63, los 38 archivos fuente replicados como snapshots y las 90 rutas aún disponibles en la rama original sin duplicar. También se conserva una copia de la Colmena extensa de esa PR en `fuentes_colmena/COLMENA_PR63_SNAPSHOT.md`.
+
 ## Separación de proyectos
 
 C.I.S.P.P.H. es un proyecto académico independiente. Sus documentos, personas, requisitos, acuerdos y entregas no forman parte del canon, runtime, hoja de ruta ni backlog de Ecos del Cosmos. Se conserva su contexto en su propio expediente, y solo se señalan metodologías o herramientas que podrían estudiarse como referencia, sin trasladar decisiones.
