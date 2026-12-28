@@ -380,6 +380,7 @@ La bitácora no solo menciona archivos que hoy pueden faltar: conserva suficient
 - [Entradas 011–023 y Protocolo de Umbral](bitacora_historica/reconstrucciones/07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md) — módulos, pruebas, corrección geológica, HUD, misión y estados por versión.
 - [Inventario de los 14 anexos íntegros](bitacora_historica/reconstrucciones/08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md) — líneas, nombres originales, hashes históricos y discrepancias de recuperación.
 - [Análisis de tres fragmentos GDScript](bitacora_historica/reconstrucciones/09_ANALISIS_TRES_FRAGMENTOS_GDSCRIPT.md) — qué aportaban los prototipos iniciales y qué no habían implementado.
+- [Matriz de ideas I-001–I-032](bitacora_historica/reconstrucciones/10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md) — recupera las ideas distribuidas entre PR #1, #14, #33 y #63 sin borrar procedencias ni diferencias de estado.
 - [Entradas 011–023 y Protocolo de Umbral](bitacora_historica/reconstrucciones/07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md) — módulos, pruebas, corrección geológica, HUD, misión y estados por versión.
 - [Inventario de los 14 anexos íntegros](bitacora_historica/reconstrucciones/08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md) — líneas, nombres originales, hashes históricos y discrepancias de recuperación.
 
