@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "estado": "ejemplos_de_interfaz_no_runtime",
+  "intenciones": [
+    {
+      "id": "evitar_peligro",
+      "accion": "alejarse",
+      "prioridad": 90,
+      "confianza": 0.9,
+      "estimulo_id": "peligro_cercano",
+      "motivo": "Reducir exposición a un peligro confirmado."
+    },
+    {
+      "id": "orientar_hacia_pulso",
+      "accion": "orientarse",
+      "prioridad": 45,
+      "confianza": 0.7,
+      "estimulo_id": "pulso_detectado",
+      "motivo": "Orientarse hacia el origen de una señal mecánica."
+    },
+    {
+      "id": "buscar_recurso",
+      "accion": "acercarse",
+      "prioridad": 35,
+      "confianza": 0.6,
+      "estimulo_id": "gradiente_recurso",
+      "motivo": "Explorar un gradiente de recurso si no existe una amenaza más urgente."
+    },
+    {
+      "id": "reposo",
+      "accion": "descansar",
+      "prioridad": 10,
+      "confianza": 0.8,
+      "motivo": "Reducir actividad cuando no hay necesidades urgentes."
+    }
+  ]
+}
