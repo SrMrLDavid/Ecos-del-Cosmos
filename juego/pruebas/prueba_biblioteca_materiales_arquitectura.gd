@@ -8,6 +8,11 @@ func ok(condicion: bool, mensaje: String) -> void:
 		fallos += 1
 
 func _init() -> void:
+	# El árbol SceneTree debe completar la inicialización antes de añadir
+	# una escena y comprobar los nodos creados en _ready().
+	call_deferred("_ejecutar")
+
+func _ejecutar() -> void:
 	var ids := BibliotecaMaterialesArquitectura.listar_ids()
 	ok(ids.size() == 5, "la biblioteca contiene cinco conjuntos de materiales Poly Haven")
 	for id_var in ids:
