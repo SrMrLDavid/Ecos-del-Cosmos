@@ -171,7 +171,7 @@ Cada fase debe tener: datos validados, prueba lógica, integración en una escen
 | Prototipo de superficie 2D | Fuente histórica inventariada; sus interacciones deben migrar a 3D. |
 | Prototipo de superficie 3D | Movimiento radial, terreno, ciclo solar, lunas, balizas, audio y entrada táctil existentes. |
 | Blue Marble opcional | Incorporado a PlanetaProc/laboratorio; CI 52191907315 success. |
-| Perfiles HDRI | Conectados al prototipo 3D; el primer intento de CI reveló acceso JSON fuera de Datos; corregido centralizando el catálogo y añadiendo esquema. CI correctiva 52192783604 pendiente al redactar esta revisión. |
+| Perfiles HDRI | Conectados al prototipo 3D; la primera CI reveló acceso JSON fuera de Datos; corregido centralizando el catálogo y añadiendo esquema. CI correctiva 52192783604 completada en success, incluidas captura visual y subida de evidencia. |
 | Supervivencia completa | Pendiente de portado modular. |
 | Ocho especies/ecología/canto/cría | Fuente preservada; portado integrado pendiente. |
 | Recolección (42 nodos) | Fuente preservada; migración del voxel a esfera pendiente. |

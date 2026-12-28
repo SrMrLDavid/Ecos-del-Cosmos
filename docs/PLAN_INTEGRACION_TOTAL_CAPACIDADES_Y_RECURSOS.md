@@ -166,3 +166,8 @@ La documentación de Godot 4.7 confirma que `PanoramaSkyMaterial` admite panoram
 ## 13. Mapa detallado de recuperación funcional GENESIS 023
 
 El inventario de capacidades que debe portarse a la arquitectura actual está desglosado por fuente, métodos, datos, destino y pruebas en [MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md](MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md). No debe confundirse prototipo 2D/voxel antiguo con descarte de su función.
+
+
+## Verificación de perfiles HDRI
+
+CI 52192783604: success. La validación de arquitectura detectó y evitó lecturas JSON directas desde el controlador; el reintento tras centralizar el catálogo en Datos completó todos los pasos y la captura visual.

@@ -63,7 +63,7 @@ Esta sección corrige el sentido de “referencia aislada”: no significa que l
 | Capacidad | Origen | Estado actual | Próximo criterio |
 |---|---|---|---|
 | Planeta con textura equirectangular opcional | Blue Marble NASA + PlanetaProc | Implementado en laboratorio de referencia; CI 52191907315 success | Revisar costuras/colores en capturas y memoria en PC/móvil. |
-| Cielos e iluminación HDRI por horario | Siete Qwantani Poly Haven CC0 + índice solar | Conectado al prototipo 3D; catálogo validado por `Datos`; primera CI falló por acceso JSON directo, corrección en este commit | Revisar iluminación y carga bajo demanda; solo atmósferas templadas compatibles. |
+| Cielos e iluminación HDRI por horario | Siete Qwantani Poly Haven CC0 + índice solar | Conectado al prototipo 3D; catálogo validado por `Datos`; CI 52192783604 success | Revisar iluminación y carga bajo demanda; solo atmósferas templadas compatibles. |
 | Día/noche, dirección solar y rotación | MundoJugable 3D y modelo orbital | Conservado; HDRI aporta color/irradiancia sin sustituir órbita | Pruebas por latitud y horas del día. |
 | Mecánicas de supervivencia/energía, oxígeno, temperatura | GENESIS Entrada 023 2D | Contrato y capacidades en inventario; portado completo pendiente | Integrar en sistema ambiental 3D con límites de metabolismo por biología. |
 | Ecos móviles, balizas, escaneo, recolección y cuaderno | GENESIS 2D + mundo 3D actual | Parte presente como balizas/recogida; observación/escaneo/cuaderno por integrar | Unificar en descubrimiento/bestiario y señales orgánicas. |

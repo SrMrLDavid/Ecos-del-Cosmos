@@ -14,3 +14,12 @@ Auditoría completa (docs/AUDITORIA.md) y nueva arquitectura (docs/ARQUITECTURA.
 - Pruebas: `prueba_celula` (antes prueba_origen) con escalas, periodicidad, corrientes, guardado y migración; todas las suites en 0 fallos.
 - Verificado solo en escritorio con renderizador por software. **No probado en el Moto g54.**
 - Repos: en esta entrada solo se adoptó la jerarquía de escalas de GODS como diseño. No se copió código de ningún repositorio todavía.
+
+
+## Integración total de recursos y capacidades — 27-dic-2026
+
+- Política de no pérdida funcional y plan de integración por fases: [PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md](PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md), commit `2fc6eeb233223223184b671f28255e424673574c`.
+- Mapa detallado de portado de GENESIS Entrada 023: [MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md](MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md), commit `bd5a828acfa8b8ed9eab06e5accc7ce6e14d8aab`.
+- Blue Marble NASA integrado como preset opcional de PlanetaProc; CI `52191907315` success; commit `dfd6f1a535850746b120c0e8bea2babea249c5e4`.
+- Siete perfiles HDRI Qwantani CC0 integrados al prototipo de superficie con selección por fase solar, catálogo validado por Datos y radiancia limitada; CI `52192783604` success; commit `e9c17aca4e6a0c14d03338ed283be6329f45a6ac` con corrección arquitectónica en `d8ddaa137036a76658719d88faf5008027e275e3`.
+- El portado completo de supervivencia, ecología/IA, canto/cría, 42 nodos de recolección, refugios, derrumbes, industria, cuaderno y audio permanece en fases pendientes; no se declara integrado por estar inventariado.
