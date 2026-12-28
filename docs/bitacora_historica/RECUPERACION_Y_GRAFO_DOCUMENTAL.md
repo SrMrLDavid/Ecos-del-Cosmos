@@ -17,6 +17,20 @@
 | Referencias privadas Spore | `SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos`, submódulo `referencias/spore-archivo/` | Privado; main conserva índices/estudios, no todos los binarios |
 | C.I.S.P.P.H. | `SrMrLDavid/CISPPH`, OneDrive y Trello académico | Proyecto separado; no inspeccionado como un todo en esta tarea |
 
+## Hallazgo: 14 anexos íntegros ya conservados dentro del Registro Maestro v1.6
+
+El Registro Maestro v1.6 existe en main y contiene 14 anexos integrados desde las líneas 1786–3795. No son solo menciones: el texto completo de esos anexos está incorporado en el contenedor. El índice por anexo, nombre original, SHA histórico declarado y rango de líneas se conserva en [08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md](reconstrucciones/08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md).
+
+El archivo contenedor tiene SHA-256 2e1795b8e31ede11f1a984f4ac99f7fe4ea4bc2b. Los SHA atribuidos a los archivos originales individuales son los valores que el Registro Maestro declara al consolidarlos; no se han recalculado sobre binarios independientes.
+
+Los anexos 02–14 contienen, entre otros, análisis de los tres fragmentos de código iniciales, bloques conceptuales de Entradas 011–017, dirección artística/materiales, ciencia/recursos, guía visual, narrativa temprana, referencia HTML y traspasos de Entradas 010–018. Por tanto, el contenido textual de estas fuentes no está completamente perdido: parte ya se preserva dentro de este archivo de main.
+
+**Discrepancia de identidad:** el Anexo 01 declara un Texto pegado.txt con SHA-256 8fc779661576662246032ab467040619d7c86ac778acdfae6e4ad50eca584b22; el adjunto recibido el 28-dic-2026 se verificó con SHA-256 3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c. Los nombres coinciden, los hashes no. No tratarlos como el mismo archivo hasta cotejar bytes.
+
+## Entradas 011–023 ya descritas en fuentes del repositorio
+
+El Registro Maestro v1.6 contiene las secciones 26–51 y anexos de soporte, con historial de las Entradas 011–023. La reconstrucción temática detallada está en [07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md](reconstrucciones/07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md). El archivo fuente de main conserva esos detalles y no debe reemplazarse.
+
 ## ZIP y entregas que deben preservarse
 
 La bitácora hace referencia, entre otras, a:
