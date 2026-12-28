@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "reglas_fuente": "conectores_anatomicos.json",
+  "casos": [
+    {
+      "id": "cilio_en_membrana",
+      "resultado_esperado": true,
+      "rasgo": "cilios_locomotores",
+      "etapa_actual": 0,
+      "capacidades": [],
+      "conector_requerido": "anclaje_filamento",
+      "conector_disponible": "anclaje_filamento",
+      "motivo": "Una interfaz de filamento puede anclarse a la membrana."
+    },
+    {
+      "id": "sensor_en_membrana",
+      "resultado_esperado": true,
+      "rasgo": "sensor_vibracional",
+      "etapa_actual": 0,
+      "capacidades": [],
+      "conector_requerido": "parche_sensorial",
+      "conector_disponible": "parche_sensorial",
+      "motivo": "El parche sensorial comparte las interfaces de membrana y estímulo."
+    },
+    {
+      "id": "tejido_en_etapa_microbiana",
+      "resultado_esperado": false,
+      "rasgo": "anclaje_tecido",
+      "etapa_actual": 0,
+      "capacidades": [],
+      "conector_requerido": "union_tecido",
+      "conector_disponible": "union_tecido",
+      "motivo": "No cumple etapa mínima."
+    },
+    {
+      "id": "articulacion_sin_soporte",
+      "resultado_esperado": false,
+      "rasgo": "articulacion_flexible",
+      "etapa_actual": 2,
+      "capacidades": [],
+      "conector_requerido": "articulacion_flexible",
+      "conector_disponible": "articulacion_flexible",
+      "motivo": "No cumple capacidad de soporte."
+    },
+    {
+      "id": "interfaces_incompatibles",
+      "resultado_esperado": false,
+      "rasgo": "cilios_locomotores",
+      "etapa_actual": 0,
+      "capacidades": [],
+      "conector_requerido": "anclaje_filamento",
+      "conector_disponible": "abertura_ingesta",
+      "motivo": "No comparten interfaz funcional."
+    }
+  ],
+  "nota": "Casos declarativos; no son pruebas GDScript ejecutadas."
+}
