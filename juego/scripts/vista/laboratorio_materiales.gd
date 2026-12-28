@@ -143,7 +143,8 @@ func mostrar_material() -> void:
 		return
 	muestra.material_override = nuevo
 	var d := BibliotecaMaterialesArquitectura.definicion(id)
-	var calidad_txt := ["Baja · albedo", "Media · albedo + normal", "Alta · PBR completo"][calidad]
+	var etiquetas_calidad: Array[String] = ["Baja · albedo", "Media · albedo + normal", "Alta · PBR completo"]
+	var calidad_txt: String = etiquetas_calidad[calidad]
 	panel_texto.text = "%s\n%s\n\nFuente: Poly Haven · CC0\nMapas: Diffuse, OpenGL Normal y ARM\nUso previsto: %s\n\nEl tinte cálido y la normal atenuada son una adaptación visual para acercar el material a la estética artesanal del juego." % [
 		str(d.get("nombre", id)), id, str(d.get("uso", "Arquitectura y construcción"))
 	]
