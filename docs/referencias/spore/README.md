@@ -75,3 +75,8 @@ Audio tiene 20.411 archivos `.snr`, 8.848 `.prop_t`, 289 `.pd`, 79 `.pdr`, 65 `.
 - Comparación de cada capacidad con el código actual de Ecos para decidir conservar, adaptar, fusionar o crear una implementación independiente.
 
 - [Estudio 004 — correspondencia entre referencias Spore y sistemas actuales de Ecos](estudios/2026-12-27_ESTUDIO_004_correspondencia_con_sistemas_ecos.md): mapa de capacidades ya presentes, brechas probables y prioridades de integración sin duplicar módulos.
+
+
+## Estudio comparativo ampliado — 27-dic-2026
+
+- [Estudio 005 — animación, anatomía, VFX, materiales y correspondencia con main](estudios/2026-12-27_ESTUDIO_005_animacion_anatomia_vfx_materiales_y_main.md): inspección directa de muestras legibles y árboles completos por subfamilia; compara canales/eventos/gait, rigblocks/conectores, efectos, shaders/materiales y sistemas existentes de Ecos. Distingue evidencia, brechas probables y trabajo pendiente. No modifica el runtime ni implica que los 79.766 archivos hayan sido inspeccionados individualmente.
