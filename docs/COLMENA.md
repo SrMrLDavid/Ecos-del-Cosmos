@@ -318,3 +318,11 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - Se amplió el catálogo de ejemplos con dos rasgos multicelulares de etapa mínima 2 (anclaje de tejido y articulación flexible), condicionados a capacidades de tejido/soporte.
 - Se creó matriz de las seis partes actuales: cinco tienen ramas geométricas explícitas en Genoma.preparar; la boca está catalogada y representada por Criatura, pero no tiene rama explícita en Genoma.preparar. Se registra como ruta a investigar, no como error confirmado.
 - JSON parseados; se comprobó que los cinco casos declarativos de compatibilidad referencian rasgos y conectores existentes. GDScript y comportamiento aún pendientes de Godot 4.7.2.
+
+
+### Preparación activa de integración — Lote 006 (28-dic-2026)
+
+- Se añadió contrato opcional de patrones anatómicos: asimetría, radial, bilateral, rotacional, helicoidal y colonial.
+- La asimetría es válida; bilateral exige orden 2; radial/rotacional/helicoidal requieren orden mínimo 2; el eje debe ser finito y no nulo.
+- Se añadieron seis patrones y seis casos declarativos. La simetría no se asigna automáticamente por etapa ni obliga a replicar toda la anatomía.
+- JSON parseados y referencias de patrones verificadas. GDScript pendiente de parseo/ejecución Godot 4.7.2.
