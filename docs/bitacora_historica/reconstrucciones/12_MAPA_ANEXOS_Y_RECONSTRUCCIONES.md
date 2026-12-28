@@ -20,12 +20,13 @@
 | 12 | Informe de traspaso Entrada 017; líneas 3467–3578 | [24_RECONSTRUCCION_TRASPASO_ENTRADA_017.md](24_RECONSTRUCCION_TRASPASO_ENTRADA_017.md); 03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS | Corrección de flujo solo en suelos `suelto: true`; ideas de IA social/audio/terreno expresamente futuras. |
 | 13 | Informe de traspaso Entrada 018, 14-oct-2026; líneas 3579–3648 | [25_RECONSTRUCCION_TRASPASO_ENTRADA_018.md](25_RECONSTRUCCION_TRASPASO_ENTRADA_018.md); 03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS | Resultados reportados por el creador; crujido previo al derrumbe no confirmado auditivamente. |
 | 14 | Arquitectura modular, ruta jugable y relación con C.I.S.P.P.H.; líneas 3649–3795 | [26_RECONSTRUCCION_ARQUITECTURA_MODULAR_RUTA_JUGABLE_Y_SEPARACION_CISPPH.md](26_RECONSTRUCCION_ARQUITECTURA_MODULAR_RUTA_JUGABLE_Y_SEPARACION_CISPPH.md); 01_CONCEPTO_Y_SISTEMAS; CISPPH_SEPARADO | Mantener C.I.S.P.P.H. separado; el bucle jugable y los hitos son propuestas del corte 14-oct-2026. |
+| — | Reconciliación de mecánicas biológicas M-01–M-04 (no es un anexo nuevo) | [27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md](27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md); snapshots científicos y auditoría PR #63 | Cotejo documental completado en la rama; el estado del runtime debe reauditarse contra el HEAD actual de main antes de implementación. |
 
 ## Huecos de reconstrucción especializada detectados
 
 Las reconstrucciones 17–26 ya preservan y analizan los anexos 05–14. Por tanto, los siguientes huecos ya no son «anexos sin documento», sino reconciliaciones técnicas/documentales adicionales:
 
-1. Contrastar el diseño M-01–M-04 del Anexo 06 con la auditoría biológica de PR #63, sin asumir aprobación de mecánicas.
+1. **M-01–M-04:** cotejo documental completado en [reconciliación 27](27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md). Sigue pendiente reauditar el HEAD actual de main; el informe PR #63 inspeccionó el SHA histórico `adb730f0e43a707a2f03fbbbdd351fd02f2f6241` y no certifica el runtime del 28-dic.
 2. Comparar los materiales/recursos de los anexos 05/06 con los catálogos actuales y la BibliotecaMaterialesArquitectura, identificando duplicados, ausencias y contradicciones.
 3. Comparar el misterio temprano «El primer despertar» con el replanteamiento posterior de cinemática y origen del universo, escena por escena, manteniendo separado el canon confirmado de las preguntas abiertas.
 4. Localizar y recuperar el prototipo HTML ejecutable y cotejarlo con la referencia descriptiva del Anexo 09 y la prueba 3D de Entrada 010.
