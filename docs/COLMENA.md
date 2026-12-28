@@ -301,3 +301,11 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - Se añadieron casos declarativos de aceptación para membrana, tejido y mineral poroso. Son criterios de prueba, no resultados de ejecución.
 - Fuentes comparadas: biblioteca PBR arquitectónica, texturas UI artesanales y materiales de `Criatura`. No se modificó el runtime ni se copiaron recursos privados.
 - Validación GDScript pendiente con Godot 4.7.2; el JSON de perfiles y sus casos se parseó y se comprobó que los tres perfiles tienen caso correspondiente.
+
+
+### Preparación activa de integración — Lote 004 (28-dic-2026)
+
+- Se añadió `EcosEvaluadorClipAnatomico`, evaluador determinista de pistas normalizadas y eventos temporales. Interpola valores escalares y vectores numéricos, conserva valores discretos y detecta eventos cruzados cuando el clip vuelve a cero.
+- Se añadieron dos ejemplos sintéticos (contracción de membrana y apéndice), sin copiar ni convertir animaciones de Spore.
+- El evaluador no crea rigs, huesos ni AnimationPlayer y no impone anatomía articulada a microorganismos. Se apoya en el contrato de clip del Lote 001.
+- JSON parseado; validación estructural preliminar de los dos clips: canales, claves ordenadas en 0..1 y eventos dentro de rango, todos correctos. GDScript pendiente de Godot 4.7.2.
