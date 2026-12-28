@@ -1,0 +1,130 @@
+# Hallazgos históricos recuperados y huecos de documentación
+
+Este anexo identifica información concreta que estaba dispersa en el documento recibido, en el árbol histórico y en conversaciones consolidadas. Los estados describen lo que la fuente afirma; no sustituyen verificación del código ni aceptación del PO.
+
+## 1. Semillas, configuraciones y ambientes iniciales
+
+La historia conserva identificadores que ayudan a relacionar prototipos y pruebas:
+- Oryos — semilla 731.
+- Iriion — semilla 2048.
+- Velos — aparecen las semillas 1883 y 3107 en cortes diferentes; discrepancia a mantener hasta asociarla a su archivo/prototipo.
+- Zarion — semilla 4201.
+- Oryeth — semilla 5932.
+- Prototipos iniciales de fondo estelar: canvas/área 2000×1400, 350 estrellas y semilla 12345 en uno de los cortes.
+
+No reutilizar una semilla solo por el nombre del planeta; comprobar el corte de código y archivo de datos. Las semillas actuales del juego pueden diferir de los prototipos históricos.
+
+## 2. Entradas y capacidades que merecen anclaje individual
+
+### Entradas 001–010 del registro GENESIS/EON
+
+La versión 1.0 del documento maestro de 11-oct-2026 registra:
+- 001 primera célula funcional;
+- 002 descubrimiento en superficie;
+- 003 primera forma de vida;
+- 004 cuaderno científico;
+- 005 memoria persistente del juego 2D;
+- 006 prototipo planetario 3D aislado;
+- 007 excavación voxel 3D;
+- 008 persistencia de excavación 3D;
+- 009 soportes/estabilidad experimental;
+- 010 construcción modular 3D preparada y pendiente de prueba.
+
+La bitácora posterior incluye ZIP y variantes de estas entregas. Las capacidades de cada versión deben cotejarse con el contenido real de su paquete; no asumir que el número de entrada más alto incluye todos los archivos o funciones anteriores.
+
+### Entrada 016 — agrupación de sistemas de supervivencia y creación
+
+El historial de desarrollo recuerda una versión con:
+- guardados `user://ecos_del_cosmos_excavacion_entrada016.json` y `...progreso_entrada016.json`;
+- audio a 22.050 Hz;
+- módulos de audio/notas, industria, cuaderno, ciclo de supervivencia, ecos 3D, fantasma de construcción, recolección, refugios y derrumbes;
+- recetas/tecnologías, partes recolectables y varios niveles de refugio.
+Se debe consultar el script/paquete de esa Entrada antes de declarar que esos sistemas siguen presentes, se portaron o están completos. Son evidencia de capacidades históricas y reutilizables, no prueba de que pertenezcan al runtime actual.
+
+### Entradas 017–023 y archivo GENESIS
+
+La fuente enlaza progresión de estabilidad, terreno, soporte, construcción, órbitas/escala y una entrega 023 que queda en `archivo/GENESIS/entregas/`. En el repositorio actual hay archivos de GENESIS/EON y entregas ZIP; debe completarse una matriz de contenido por ZIP (escenas, scripts, datos, recursos, Markdown, checksum) antes de declarar equivalencia con main.
+
+## 3. Prototipo HTML/JavaScript y fragmentos GDScript
+
+El documento maestro de octubre contiene una sección independiente:
+- prototipo editable HTML/JavaScript;
+- tres fragmentos GDScript recibidos;
+- comparación de sus funciones y limitaciones;
+- pruebas de consola y hojas de ruta.
+La fuente deja claro que los fragmentos y el prototipo son artefactos de referencia, no un proyecto Godot completo ni necesariamente parte del runtime vigente. Pendiente localizar el HTML y los tres fragmentos exactos, extraerlos y documentar si sus algoritmos ya tienen equivalentes en `juego/`.
+
+## 4. Evidencia científica y etiquetas
+
+Las consolidaciones usan distinciones como evidencia respaldada, hipótesis, simplificación jugable y ficción. También recuperan matrices científicas CC-01 a CC-55 y requisitos de investigación. La cifra 55 es identificador de cobertura, no 55 funciones implementadas.
+
+Puntos concretos:
+- la mecanosensibilidad microbiana tiene base biológica; identificar deliberadamente el origen de una onda y alejarse de él se describe como simplificación jugable;
+- adaptación metabólica, orgánulos, flagelos/cilios, fagocitosis, endosimbiosis y etapas procariota/eucariota requieren precisión científica por etapa;
+- transferencia horizontal de genes no es lo mismo que una filogenia estrictamente ramificada;
+- selección, mutación y herencia deben distinguirse de la edición voluntaria de rasgos por el jugador;
+- la biología extraterrestre y los Ecos pueden usar reglas ficticias, pero deben etiquetarse como ficción interna y no afirmarse como biología terrestre comprobada;
+- Poincaré: recurrencia en condiciones matemáticas determinadas no equivale a reconstrucción exacta en tiempo finito ni demuestra un mecanismo cosmológico de reinicio universal.
+
+Recuperación pendiente: cruzar cada CC-xx con su bibliografía exacta, afirmación, nivel de evidencia, sistema/etapa y estado de revisión actual. No inferir que la referencia externa fue leída solo porque aparece en una tabla.
+
+## 5. Pruebas y criterios de aceptación recuperados
+
+La bitácora recuerda resultados muy distintos:
+- pruebas headless y unitarias en escritorio;
+- CI de importación, JSON, escenas, audio, empaquetado y capturas;
+- revisión de imágenes y paquetes fuente;
+- ejecución real por el PO en su ordenador;
+- pruebas todavía pendientes en móvil, mando, bajo consumo o hardware antiguo;
+- aceptación formal del PO.
+
+La observación del PO de que dos hijas quedaban pegadas al jugador es una prueba de experiencia que corrige la interpretación de la CI. Debe conservarse como un hallazgo de comportamiento: instanciar dos mallas `Criatura` no demuestra vida autónoma, metabolismo, conducta, reproducción o población.
+
+Cada referencia a un resultado debe ligarse a SHA/commit, run ID, seed, dispositivo, procedimiento y resultado exacto. Si falta un elemento, el resultado queda como parcial o sin verificar.
+
+## 6. Dirección artística, audio y experiencia
+
+La fuente conserva exigencias que no deben reducirse a «poner un tema visual»:
+- estética artesanal: plastilina, papel, cartón, madera, materiales orgánicos, miniaturas/dioramas y movimiento stop-motion;
+- UI con materialidad física y jerarquía legible, sin paneles planos ni neón genérico como sustituto de diseño;
+- universo vivo y navegación entre escalas como propuesta I-029, aún sujeta a diseño/decisión y presupuesto;
+- ecos/ondas más sutiles, con interacción física con el entorno y cuidado de fatiga auditiva;
+- sonido orgánico y contextual, no beeps genéricos repetitivos;
+- separar música/síntesis, sonido de efectos, eventos semánticos, animación y presentación; no duplicar gestores existentes.
+
+La propuesta de un menú multiescala no se debe confundir con el menú 3D de célula existente: una auditoría histórica describía que este último aún no ejecutaba un viaje real por universo/galaxia/sistema/planeta.
+
+## 7. Spore, P1/P2 y recursos externos: cifras con significado diferente
+
+El archivo histórico conserva extracción y carga de P1/P2, subárboles, manifests, archivos LFS, estudios y PR de referencia. No combinar:
+- entradas de ZIP (archivo + directorio),
+- archivos extraídos,
+- blobs Git,
+- objetos transferidos por Git LFS,
+- rutas inmediatas/familias,
+- archivos cuyo contenido fue inspeccionado,
+- archivos binarios que solo se inventariaron.
+
+El estado actual del índice Spore en main dice que hay 49.994 archivos de Game & Graphics y 29.771 de Audio, y que no todos se inspeccionaron individualmente. La fuente privada permanece como referencia; no copiar código, modelos, sonidos, voces, animaciones o texturas propietarias. Las capacidades abstractas pueden inspirar una implementación nueva.
+
+## 8. Arquitectura actual y trabajos que no se deben duplicar
+
+Los hallazgos históricos deben conectarse al runtime existente antes de abrir sistemas paralelos. Puntos actuales a mapear:
+- `Genoma`, `Criatura`, `SimCelula`, `Microbios`, `MundoMicro`, `MicrocinematicaDivision`;
+- `Partida`, `Etapas`, `Eventos`, `Sintesis`, `Sonido`;
+- `BibliotecaMaterialesArquitectura`, `TemaArtesanal`, perfiles de locomoción, datos de partes/hábitat;
+- `CatalogoEventosCosmicos`, `ModeloColisionCosmica`, `CinematicaInicio`, formas/generación planetaria.
+La preparación PR #68 lotes 001–009 ya introduce contratos de anatomía, presentación, locomoción, materiales, clips, conectores, simetría, percepción, conducta, reproducción, linaje, poblaciones y LOD fuera del runtime. Esas propuestas no pueden darse por compiladas ni integradas hasta validación Godot 4.7.2.
+
+## 9. Huecos prioritarios
+
+1. Transferencia lossless del documento bruto a GitHub y comprobación de hash en descarga.
+2. Comparación de los documentos maestros 1.0, 1.6 y el concepto 29, preservando anexos.
+3. Recuperación del libro I-001–I-019 y reconciliación I-020–I-032.
+4. Recuperación del prototipo HTML y los tres fragmentos GDScript.
+5. Reconciliación de ZIP 009/010/023, con árbol, archivos, hash, escenas y datos.
+6. Relación CC-01–CC-55 con bibliografía y sistemas.
+7. Verificación de branches, PR, comentarios, reviews, checks y artefactos citados en el documento original.
+8. Pruebas manuales/visuales/auditivas de experiencias clave y su vínculo con acceptance gate.
+9. Separación y recuperación independiente de archivos OneDrive de C.I.S.P.P.H.
+10. Reconciliación de los estados operativos de Trello con AGENTS/CLAUDE/protocolo y PO.
