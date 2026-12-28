@@ -177,3 +177,15 @@ Las capturas de `52197059831` confirman contacto visible y fragmentación breve 
 
 ### Siguiente integración
 Portar el adaptador de supervivencia a la escena 3D y conectar datos/fisiología/refugio/persistencia/HUD con pruebas separadas. Mantener la simulación pura y los sistemas de presentación separados. No iniciar 010B/011 sin aceptación formal de 010A.
+
+
+## 14. Reconciliación de PRs y revisión visual ampliada — 28-dic-2026
+
+- PR #62 (HEAD `fb8315626f5396ea8c324c5870e4b14f566e598f`) incluye varios impactores secuenciales, arneses de captura y documentos de coordinación/aceptación/observaciones. Los documentos se conservan en main con addenda. Sus arneses de menú, carga/dioramas y microcinemática ya estaban en main pero no se ejecutaban desde el workflow; se añaden al flujo principal. El loop multi-impactor de esa rama no pasa masas individuales al modelo agregado, por lo que se conserva como referencia visual, no como física lista para integrar.
+- PR #65 (HEAD `604b121ed78c6b949c911c22c8beb33191af53d3`): consola, prueba y escena celular coinciden con main. Se detectó que el botón Admin podía aparecer en builds de distribución. Se limita a builds debug o a override explícito `ECOS_ADMIN_TOOLS=1`; el workflow usa el override solo en captura.
+- PR #67 (HEAD `008d9b05af8053dcb47027e43d99e7274ce22c26`): `formas_planeta.gd` y `catalogo_eventos_cosmicos.gd` coinciden con main; la prueba de fases de main es más extensa.
+- Main crea el sistema joven con varios cuerpos/orbitas, pero solo añade el impactor principal a `proyectiles` y pasa una masa al modelo. El animador acepta una lista, pero la escena actual solo la llena con un cuerpo. El impacto actual es objetivo + impactor (dos cuerpos), no multicuerpo agregado.
+- El modelo calcula masa total relativa y fracciones de material, pero la escena no usa todas las masas de la formación para el resultado, y el número de satélites del modelo no gobierna lunas formadas desde restos. Las lunas actuales vienen del generador de sistema joven.
+- La CI visual existente muestra contacto y eyección breve; el planeta conserva casi toda su forma. La destrucción y reacreción multicuerpo del PO sigue pendiente, planificada para ORIGIN 002 sin copiar estética ni assets del vídeo.
+- El workflow ampliado ejecutará cuatro familias de capturas y exige 34 PNG; también corre `prueba_jugable.gd`. El paquete incluye documentación y checksum, excluye capturas temporales y las áreas .gdignore.
+- No se fusionan PRs ni se avanza a 010B/011 sin aceptación del PO.

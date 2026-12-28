@@ -106,3 +106,14 @@ Las segundas rutas antiguas bajo `juego/public/hdri`, `juego/public/textures` y 
 | Refugio y protección | El núcleo recibe un diccionario con protección/sellado | Geometría, evaluación de paredes/techo, aislamiento y conexión con refugios siguen pendientes; conservar el contrato histórico. |
 | HUD/controles/luces/colapso | No incluidos en el núcleo puro | Reasignar a HUD, Entrada, ciclo solar y flujo de reaparición; no eliminar funciones del prototipo GENESIS. |
 | Persistencia | `serializar/restaurar` versión 1 en el modelo | Prueba round-trip pasa; falta conexión con `Partida` y guardados reales. |
+
+
+## Reconciliación PRs / herramientas de desarrollo / evidencia visual — 28-dic-2026
+
+| Área | Evidencia actual | Acción / estado |
+|---|---|---|
+| Consola Admin (PR #65) | Código ya integrado en main; autoload persistente | Visible solo en debug o override explícito. En builds de distribución no construye UI ni procesa entrada. |
+| Visual review (PR #62) | Capturadores de apertura, revisión de menú/protocélula, carga/dioramas y microcinemática ya presentes | Workflow principal ejecutará las cuatro familias y validará 34 PNG 1280×720. |
+| Sistema planetario/impacto (PR #67) | FormasPlaneta y catálogo de eventos idénticos a rama PR #67; test de fases ampliado en main | Impacto actual objetivo + un impactor principal. La escena aún no usa todas las masas ni crea lunas desde restos. |
+| Varios impactores (PR #62) | Variante histórica en rama PR #62 | No copiar sin rediseño: secuencia visual no demuestra modelo agregado de masas. Reutilizar como referencia en ORIGIN 002. |
+| Prueba de terreno/jugador | `prueba_jugable.gd` ya existía, pero se excluía del loop CI | Se incorpora a la batería automática. |

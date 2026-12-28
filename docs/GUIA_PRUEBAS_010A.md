@@ -40,3 +40,8 @@
 Envía el nombre de la pantalla/fase, qué hiciste justo antes, el texto exacto del error, una captura o vídeo y la resolución. Incluye el SHA del código que aparece en `MANIFIESTO_PAQUETE_010A.txt`. No borres la carpeta ni los registros antes de reportar.
 
 **Criterio:** esta es una candidata de prueba, no la aceptación final de 010A. No habilita 010B ni Entrada 011.
+
+
+## Nota de herramientas de desarrollo
+
+La consola Admin es una herramienta de desarrollo: aparece en builds debug o si se habilita explícitamente `ECOS_ADMIN_TOOLS=1`. En builds normales de distribución no crea su interfaz ni procesa entradas. No es necesaria para probar el recorrido normal.

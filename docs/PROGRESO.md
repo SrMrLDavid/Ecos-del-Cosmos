@@ -51,3 +51,12 @@ Commit `16e8bebfd078e5da9523588951219b46fab18cac`:
 - CI `52197059831` SUCCESS: importación, todas las pruebas, arranque y captura de apertura Compatibility. Artefacto visual `18009044808` (16 capturas).
 - Portado parcial: núcleo de fisiología/atmósfera/temperatura/energía/reloj/descanso/persistencia probado. Todavía no conectado a la escena de superficie, jugador o Partida. Refugios geométricos, UI, input, luces y reaparición quedan pendientes en sus módulos propios.
 - La captura mantiene un impacto individual con fragmentación breve; no demuestra colisión multicuerpo ni destrucción/reacreción completa.
+
+
+## Reconciliación de PRs y protección de herramientas — 28-dic-2026
+
+- Portados a main los documentos históricos de PR #62: coordinación, guía extendida PO, protocolo de aceptación y dos informes de observaciones.
+- La consola de PR #65 ya estaba integrada; se protege para builds de desarrollo/override, evitando que el botón Admin aparezca en distribución.
+- PR #67: formas planetarias y catálogo de eventos ya coinciden con main; pruebas de fases ampliadas en main.
+- Se amplía CI con capturas de menú/opciones/protocélula/admin/pausa, carga/dioramas y primera división, además de apertura. La prueba jugable de terreno/jugador pasa a ejecutarse.
+- Se documenta que PR #62 tenía varios impactores visuales, pero no un cálculo agregado de masa por cada uno; main usa un impactor principal con modelo más completo. El diseño multicuerpo permanece para ORIGIN 002.

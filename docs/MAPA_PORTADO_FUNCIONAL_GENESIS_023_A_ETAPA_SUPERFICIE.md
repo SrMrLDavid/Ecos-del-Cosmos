@@ -203,3 +203,8 @@ Commit de código: `abbc9f36919f7efe6c62f49d2c112a4a73835211` (`sim_supervivenci
 - La geometría/validación de refugios, UI/barras, input/eventos, conexión con guardados, daño/respawn y diagnóstico deben portarse a sus módulos actuales. La lógica antigua `calcular_refugio()` no desaparece: queda pendiente como responsabilidad del módulo de refugios/adapter de escena.
 
 La captura de apertura del mismo SHA muestra el contacto frontal y fragmentación breve (24,45–25,0 s), pero a 28 s el cuerpo principal permanece casi intacto y aún se ven restos. Es una evidencia del impacto individual actual, no de destrucción planetaria multicuerpo ni de reacreción completa. Revisión de imágenes del artefacto: 16 capturas de 1280×720.
+
+
+## Colisión y reacreción: comparación de PRs — 28-dic-2026
+
+Main conserva el impacto entre el planeta objetivo y un único impactor principal, seleccionado por masa. El modelo matemático acepta varias masas, pero la escena pasa una sola. PR #62 contiene una variante visual con varios proyectiles secuenciales; no se adopta como física agregada porque no conserva una masa individual por cuerpo en el cálculo. La destrucción multicuerpo, transferencia de composición y formación de lunas/cometas a partir de restos permanece como objetivo de ORIGIN 002. Ver `docs/auditorias/COMPARATIVA_PR62_PR65_PR67_MAIN_2026-12-27.md`.

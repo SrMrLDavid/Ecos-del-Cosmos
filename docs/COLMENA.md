@@ -132,3 +132,14 @@ Los cinco mundos históricos de Entrada 023 están disponibles en PlanetaLab con
 - Pendiente conservar fuera del núcleo puro: evaluación geométrica de refugios, HUD, entrada, luces, evento de colapso/reaparición, persistencia desde Partida y diagnóstico. No se descartan métodos históricos; se reasignan a sus módulos.
 - No asignar presión total o Kelvin a los perfiles GENESIS cuando la fuente no lo proporciona. La prueba usa fixtures sintéticos etiquetados como parámetros de test.
 - Informe y matriz de funciones: [auditoría 010A.6.x](auditorias/AUDITORIA_RECONCILIACION_010A6X_MAIN_N1_Y_RECURSOS_2026-12-27.md) y [mapa GENESIS](MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md).
+
+
+## Reconciliación de PR #62/#65/#67 y cierre de evidencias — 28-dic-2026
+
+- Se portaron a `docs/` los documentos históricos de coordinación, guía PO, protocolo de aceptación y los dos informes de observaciones de PR #62, con addenda que actualizan su estado. Se añade la comparativa de PRs.
+- PR #65 ya estaba selectivamente integrada: consola admin, prueba y escena celular coinciden byte a byte con su rama. La consola se protegerá para que solo cree UI en build debug o con `ECOS_ADMIN_TOOLS=1`; no aparecerá por defecto en distribución.
+- PR #67: `formas_planeta.gd` y `catalogo_eventos_cosmicos.gd` coinciden con main; la prueba de fases en main es más completa.
+- PR #62: el loop de varios impactores permanece en su rama, no en main. Es visual y no modela todavía una transferencia de masa agregada por todos los impactores. No se descarta; se reserva como referencia para ORIGIN 002.
+- Workflow ampliado en preparación: además de apertura, captura menú/opciones/protocélula/admin/pausa, carga/dioramas y microcinemática; objetivo 34 PNG 1280×720. Paquete fuente incluirá docs, README, manifiesto y SHA-256; se volverá a importar/ejecutar después de extraer.
+- Comparativa: [COMPARATIVA_PR62_PR65_PR67_MAIN_2026-12-27.md](auditorias/COMPARATIVA_PR62_PR65_PR67_MAIN_2026-12-27.md).
+- La puerta 010A sigue pendiente de inspección completa y aceptación del PO. 010B y Entrada 011 permanecen bloqueadas.
