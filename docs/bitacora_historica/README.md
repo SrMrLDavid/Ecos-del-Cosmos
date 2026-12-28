@@ -112,6 +112,7 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 - reconstrucciones/27 — cotejo M-01–M-04 con diseño de protocélula, ciencia CC-01–CC-55 y auditoría histórica; requiere reauditoría del HEAD actual antes de implementación.
 - reconstrucciones/28 — separación y cotejo de materiales geoquímicos históricos, biblioteca PBR de arquitectura, materialidad artesanal y perfiles biológicos de PR #68; recuperación de datos originales pendiente.
 - reconstrucciones/29 — reconciliación del primer despertar, manzana/recipiente, origen cósmico, colisiones y alcance ORIGIN 001/002; no elige canon narrativo.
+- reconstrucciones/30 — reauditoría estática M-01–M-04 sobre main, con ocho catálogos JSON, recursos planetarios y cobertura de pruebas; no sustituye ejecución Godot.
 
 ## Estados usados en toda la reconstrucción
 
