@@ -261,3 +261,14 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 
 
 - Manifiestos de navegación añadidos: [resumen de 509 familias Game & Graphics](referencias/spore/manifiestos/RESUMEN_FAMILIAS_GAME_GRAPHICS_2026-12-27.csv) y [resumen por familias Spore Audio](referencias/spore/manifiestos/RESUMEN_FAMILIAS_AUDIO_2026-12-27.csv). Desglosan rutas, extensiones y tamaños de blobs Git para priorizar lotes sin tratar los binarios como ya interpretados.
+
+
+### Preparación activa de integración — Lote 001 (27-dic-2026)
+
+- **PR borrador #68:** [Preparación de integración 001 — contratos originales de anatomía y presentación](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/68).
+- Rama aislada: `preparacion/integracion-capacidades-v1`, basada en `main` `ec770e6af779ceae0cc2dd306ad970f01351c902`.
+- Los siete archivos bajo `preparacion_integracion/` contienen contratos GDScript originales, ejemplos JSON, mapa de correspondencias e informe de lote. Se encuentran fuera de `juego/`: no se importan ni activan en Godot.
+- Se empezó a convertir el estudio en artefactos: rasgo anatómico que amplía el concepto de `Genoma`, evento semántico que no sustituye `Eventos`, y presupuesto de presentación que respeta hardware bajo. Los sistemas existentes `Criatura`, `SimCelula`, `Microbios`, `Sintesis`, `Sonido`, `TemaArtesanal` y `BibliotecaMaterialesArquitectura` se conservan como base.
+- No se han copiado recursos/código propietarios de Spore. No se ha cambiado runtime ni formato de partidas. El código aún requiere parseo/pruebas con Godot 4.7.2 y revisión antes de considerarse integrable.
+- **Regla de avance:** continuar creando lotes originales preparados en el repositorio principal; fusionarlos con sistemas existentes por adaptadores/migraciones verificadas, no agregarlos como subsistemas paralelos. La integración a `juego/` queda bloqueada hasta validar cada lote.
+- 010A sigue pendiente de aceptación del usuario; 010B/Entrada 011 continúan bloqueadas.
