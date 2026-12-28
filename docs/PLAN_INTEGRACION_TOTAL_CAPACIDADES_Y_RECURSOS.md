@@ -136,3 +136,15 @@ Un recurso no está “incorporado” por estar versionado, por quitarle `.gdign
 - `main` al inicio de este registro: `36aa5e45192f24526bc6e7274a8fd1cf609362e1`.
 - Respaldo creado: `respaldo/main-antes-integracion-total-recursos-20261227`.
 - Workflow actual verificado: [52188459937](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/52188459937), success en SHA `2e50d151acc3e67e8356696ce3f21790be4b070a`; render de software Linux, no prueba física en PC/Radeon/Moto G54.
+
+
+## 11. Primer portado real de recurso licenciado — Blue Marble NASA
+
+Se incorpora una copia activa del mapa terrestre de referencia en `juego/recursos_planetarios/blue_marble_nasa.webp`, conservando el original en `juego/public/space/` como referencia histórica. El blob Git es idéntico; no se altera el original ni se duplican sus datos en el almacén de objetos.
+
+- Crédito y procedencia: NASA Visible Earth / NASA Earth Observatory, Blue Marble Next Generation (diciembre de 2004), con topografía y batimetría; crédito de fuente Reto Stöckli. La fuente del proyecto lo identifica como dominio público.
+- `PlanetaProc` admite ahora el campo opcional `textura_superficie`. Si no se proporciona, el planeta conserva exactamente el material procedural por vértices. Si se proporciona y la textura existe, se crea una proyección equirectangular UV y se usa la textura solo para ese planeta.
+- `PlanetaLab` incluye un preset de referencia Terra para observar la capacidad sin aplicar el mapa a los mundos aleatorios.
+- `prueba_planeta.gd` valida disponibilidad del recurso, creación del material, cobertura UV y límites de coordenadas. La ejecución CI de este nuevo SHA todavía debe confirmar el resultado.
+
+Esta es una primera integración real, no el cierre de la biblioteca visual. No se ha activado toda la carpeta `public/` ni se han importado las demos de terceros. Las HDRI y texturas PBR CC0 mantienen sus destinos de superficie/estructuras definidos arriba.

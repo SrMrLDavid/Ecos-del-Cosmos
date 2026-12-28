@@ -47,6 +47,15 @@ func _montar(res: Dictionary) -> void:
 	var m := ArrayMesh.new(); m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, res["arrays"])
 	cuerpo = MeshInstance3D.new(); cuerpo.mesh = m
 	var mat := StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true; mat.roughness = 0.82; mat.metallic_specular = 0.25
+	var ruta_textura := str(datos.get("textura_superficie", "")).strip_edges()
+	if not ruta_textura.is_empty():
+		var textura := load(ruta_textura) as Texture2D
+		if textura:
+			mat.albedo_texture = textura
+			mat.vertex_color_use_as_albedo = false
+			mat.roughness = clampf(float(datos.get("rugosidad_superficie", 0.88)), 0.05, 1.0)
+		else:
+			push_warning("PlanetaProc: no se pudo cargar la textura '%s'; se conserva el color procedural." % ruta_textura)
 	cuerpo.material_override = mat; add_child(cuerpo)
 	var fam: String = datos.get("familia", "rocoso")
 	var atm: String = datos.get("atmosfera", "ninguna")
@@ -111,6 +120,8 @@ static func _ruido(sem: int, tipo: int, octavas: int = 5) -> FastNoiseLite:
 static func generar(p: Dictionary, sem: int, res: int) -> Dictionary:
 	var fam: String = p.get("familia", "rocoso")
 	var atm: String = p.get("atmosfera", "ninguna")
+	var ruta_textura := str(p.get("textura_superficie", "")).strip_edges()
+	var usa_textura := not ruta_textura.is_empty()
 	var temp: float = float(p.get("temperatura_k", 280.0))
 	var rr := RandomNumberGenerator.new(); rr.seed = sem * 31 + 7
 	var cont := _ruido(sem, FastNoiseLite.TYPE_SIMPLEX_SMOOTH, 5)
@@ -128,10 +139,15 @@ static func generar(p: Dictionary, sem: int, res: int) -> Dictionary:
 	if fam == "oceanico": amp = 0.016
 	if fam == "cuerpo_menor": amp = 0.2
 	if gas: amp = 0.0
+	# Un mapa equirectangular ya contiene el relieve visual; se deja solo una
+	# ondulación física muy suave para no desalinear costas y montañas del mapa.
+	if usa_textura: amp = 0.003
 	var tcentro := clampf((temp - 285.0) / 45.0, -2.0, 1.2)
 	var n := res + 1
 	var verts := PackedVector3Array(); var norms := PackedVector3Array(); var cols := PackedColorArray(); var idx := PackedInt32Array()
+	var uvs := PackedVector2Array()
 	verts.resize(6 * n * n); norms.resize(6 * n * n); cols.resize(6 * n * n)
+	if usa_textura: uvs.resize(6 * n * n)
 	var base_ejes := [[Vector3.RIGHT, Vector3.UP, Vector3.BACK], [Vector3.LEFT, Vector3.UP, Vector3.FORWARD], [Vector3.UP, Vector3.BACK, Vector3.RIGHT],
 		[Vector3.DOWN, Vector3.FORWARD, Vector3.RIGHT], [Vector3.BACK, Vector3.UP, Vector3.LEFT], [Vector3.FORWARD, Vector3.UP, Vector3.RIGHT]]
 	var agua_total := 0
@@ -158,6 +174,15 @@ static func generar(p: Dictionary, sem: int, res: int) -> Dictionary:
 				var r := 1.0 + amp * hr
 				var k := f * n * n + j * n + i
 				verts[k] = d * r
+				if usa_textura:
+					# Rotación de 45°: sitúa la costura del mapa sobre una arista
+					# del cubo-esfera en vez de atravesar una cara y estirar el continente.
+					var lon_x := (d.x - d.z) * 0.7071067811865476
+					var lon_z := (d.x + d.z) * 0.7071067811865476
+					uvs[k] = Vector2(
+						atan2(lon_x, lon_z) / TAU + 0.5,
+						acos(clampf(d.y, -1.0, 1.0)) / PI
+					)
 				# normal por diferencias finitas del relieve
 				var t1 := d.cross(Vector3.UP if absf(d.y) < 0.95 else Vector3.RIGHT).normalized(); var t2 := d.cross(t1)
 				var e := 0.012
@@ -196,7 +221,8 @@ static func generar(p: Dictionary, sem: int, res: int) -> Dictionary:
 				idx.append_array(PackedInt32Array([a0, a1, b0, a1, b1, b0]))
 	var arr := []; arr.resize(Mesh.ARRAY_MAX)
 	arr[Mesh.ARRAY_VERTEX] = verts; arr[Mesh.ARRAY_NORMAL] = norms; arr[Mesh.ARRAY_COLOR] = cols; arr[Mesh.ARRAY_INDEX] = idx
-	return {"arrays": arr, "info": {"mar": mar, "amp": amp, "cobertura_agua": float(agua_total) / float(6 * n * n), "anillos": bool(p.get("anillos", false))}}
+	if usa_textura: arr[Mesh.ARRAY_TEX_UV] = uvs
+	return {"arrays": arr, "info": {"mar": mar, "amp": amp, "cobertura_agua": float(agua_total) / float(6 * n * n), "anillos": bool(p.get("anillos", false)), "textura_superficie": usa_textura}}
 
 static func _paleta_gas(fam: String, sem: int) -> Array:
 	var r := RandomNumberGenerator.new(); r.seed = sem + 99

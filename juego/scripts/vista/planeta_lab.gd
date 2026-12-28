@@ -46,6 +46,22 @@ func _reunir() -> void:
 	# el primero siempre es uno con océanos (el más parecido a casa) para que se vea el contraste
 	for i in lista.size():
 		if lista[i][0]["familia"] == "oceanico": var x = lista[i]; lista.remove_at(i); lista.push_front(x); break
+	# Muestra de referencia con mapa NASA de dominio público. No reemplaza la
+	# generación procedural de los planetas aleatorios ni define el estilo final.
+	var tierra_referencia := {
+		"nombre": "Terra · Blue Marble (NASA)",
+		"familia": "oceanico",
+		"atmosfera": "ninguna",
+		"temperatura_k": 288.0,
+		"radio_tierras": 1.0,
+		"gravedad_g": 1.0,
+		"rotacion_horas": 24.0,
+		"lunas": 1,
+		"anillos": false,
+		"textura_superficie": "res://recursos_planetarios/blue_marble_nasa.webp",
+		"rugosidad_superficie": 0.92
+	}
+	lista.push_front([tierra_referencia, 20041204])
 
 func _estrellas() -> void:
 	var rr := RandomNumberGenerator.new(); rr.seed = 5
@@ -78,7 +94,8 @@ func _siguiente() -> void:
 	actual.generado.connect(func(): estado.visible = false)
 	actual.iniciar(p, par[1], [64, 80, 104][nivel])
 	var fam_txt := {"rocoso": "Rocoso", "oceanico": "Océanico", "helado": "Helado", "carbonoso": "Carbonoso", "gigante_gaseoso": "Gigante gaseoso", "gigante_helado": "Gigante helado", "cuerpo_menor": "Cuerpo menor"}
-	etiqueta.text = "%s\nTipo: %s\nRadio: %.2f R⊕  ·  Gravedad: %.2f g\nTemperatura: %.0f K (%.0f °C)\nAtmósfera: %s\nDía: %.0f h  ·  Lunas: %d%s" % [p["nombre"], fam_txt.get(p["familia"], p["familia"]), p["radio_tierras"], p["gravedad_g"], p["temperatura_k"], p["temperatura_k"] - 273.15, str(p["atmosfera"]).replace("_", " "), p["rotacion_horas"], p["lunas"], "  ·  Anillos" if p["anillos"] else ""]
+	var nota_mapa := "\nMapa de color: Blue Marble · NASA (dominio público)" if p.has("textura_superficie") else ""
+	etiqueta.text = "%s\nTipo: %s\nRadio: %.2f R⊕  ·  Gravedad: %.2f g\nTemperatura: %.0f K (%.0f °C)\nAtmósfera: %s\nDía: %.0f h  ·  Lunas: %d%s%s" % [p["nombre"], fam_txt.get(p["familia"], p["familia"]), p["radio_tierras"], p["gravedad_g"], p["temperatura_k"], p["temperatura_k"] - 273.15, str(p["atmosfera"]).replace("_", " "), p["rotacion_horas"], p["lunas"], "  ·  Anillos" if p["anillos"] else "", nota_mapa]
 	dist = 3.6 if not p["anillos"] else 5.2
 
 func _process(delta: float) -> void:
