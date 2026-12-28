@@ -21,13 +21,14 @@
 | 13 | Informe de traspaso Entrada 018, 14-oct-2026; líneas 3579–3648 | [25_RECONSTRUCCION_TRASPASO_ENTRADA_018.md](25_RECONSTRUCCION_TRASPASO_ENTRADA_018.md); 03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS | Resultados reportados por el creador; crujido previo al derrumbe no confirmado auditivamente. |
 | 14 | Arquitectura modular, ruta jugable y relación con C.I.S.P.P.H.; líneas 3649–3795 | [26_RECONSTRUCCION_ARQUITECTURA_MODULAR_RUTA_JUGABLE_Y_SEPARACION_CISPPH.md](26_RECONSTRUCCION_ARQUITECTURA_MODULAR_RUTA_JUGABLE_Y_SEPARACION_CISPPH.md); 01_CONCEPTO_Y_SISTEMAS; CISPPH_SEPARADO | Mantener C.I.S.P.P.H. separado; el bucle jugable y los hitos son propuestas del corte 14-oct-2026. |
 | — | Reconciliación de mecánicas biológicas M-01–M-04 (no es un anexo nuevo) | [27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md](27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md); snapshots científicos y auditoría PR #63 | Cotejo documental completado en la rama; el estado del runtime debe reauditarse contra el HEAD actual de main antes de implementación. |
+| — | Reconciliación de materiales y catálogos (no es un anexo nuevo) | [28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md](28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md); Anexos 05/06, inventario GENESIS, main y PR #68 Lote 003 | Separadas las familias geoquímica/PBR/UI/biológica; faltan los datos fuente completos de 17 materiales y el inventario de los ocho JSON runtime. |
 
 ## Huecos de reconstrucción especializada detectados
 
 Las reconstrucciones 17–26 ya preservan y analizan los anexos 05–14. Por tanto, los siguientes huecos ya no son «anexos sin documento», sino reconciliaciones técnicas/documentales adicionales:
 
 1. **M-01–M-04:** cotejo documental completado en [reconciliación 27](27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md). Sigue pendiente reauditar el HEAD actual de main; el informe PR #63 inspeccionó el SHA histórico `adb730f0e43a707a2f03fbbbdd351fd02f2f6241` y no certifica el runtime del 28-dic.
-2. Comparar los materiales/recursos de los anexos 05/06 con los catálogos actuales y la BibliotecaMaterialesArquitectura, identificando duplicados, ausencias y contradicciones.
+2. **Materiales/recursos:** comparación conceptual completada en [reconciliación 28](28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md). Sigue pendiente recuperar el catálogo histórico de 17 materiales y auditar los ocho JSON runtime con sus consumidores; no confundir PBR de arquitectura con geoquímica.
 3. Comparar el misterio temprano «El primer despertar» con el replanteamiento posterior de cinemática y origen del universo, escena por escena, manteniendo separado el canon confirmado de las preguntas abiertas.
 4. Localizar y recuperar el prototipo HTML ejecutable y cotejarlo con la referencia descriptiva del Anexo 09 y la prueba 3D de Entrada 010.
 5. Cotejar la arquitectura propuesta en el Anexo 14 con la arquitectura real de main, las entradas posteriores y los sistemas que ya existen, sin ordenar una reescritura.
