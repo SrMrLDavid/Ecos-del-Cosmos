@@ -1,0 +1,28 @@
+# Preparación de integración — capacidades evolutivas y presentación
+
+Este directorio contiene **trabajo de integración preparado**, no conectado al juego. Está fuera de `juego/`, por lo que Godot no lo importa ni registra sus clases automáticamente. Su finalidad es construir contratos y prototipos originales, contrastarlos y probarlos antes de decidir qué se incorpora al runtime.
+
+## Principios
+
+1. No copiar código, sonidos, imágenes, modelos, texturas ni datos propietarios de Spore.
+2. Reproducir capacidades, no la implementación ni la estética antigua: anatomía modular, animación por canales, eventos temporizados, VFX parametrizados, perfiles de materiales y audio semántico.
+3. Reutilizar los sistemas de Ecos: `Genoma`, `Criatura`, `SimCelula`, `Microbios`, `Eventos`, `Sintesis`, `Sonido`, `TemaArtesanal` y `BibliotecaMaterialesArquitectura`.
+4. No duplicar sus responsabilidades ni sustituirlos sin evidencia.
+5. GDScript es el primer destino de prototipos de gameplay y datos por su integración nativa con Godot. C++/Rust solo se evaluarán con perfilado que demuestre necesidad.
+6. Ningún recurso de Spore se redistribuye aquí. Las referencias y hashes permanecen documentados en `docs/referencias/spore/`.
+
+## Contenido de esta primera entrega
+
+- `contratos/rasgo_anatomico.gd`: contrato de rasgo/pieza que separa biología, unión, capacidad y representación.
+- `contratos/evento_presentacion.gd`: evento semántico neutral para animación, audio, VFX y cámara.
+- `contratos/perfil_presentacion.gd`: presupuestos de presentación y selección de calidad.
+- `datos/ejemplos_rasgos.json`: ejemplos originales de rasgos biológicos, no copias de piezas de Spore.
+- `datos/mapa_capacidades.json`: mapa de integración y reglas para no duplicar sistemas.
+
+## Estado y límites
+
+Los scripts son prototipos de contrato GDScript. **No se han ejecutado con Godot ni se han conectado a escenas, autoloads o guardados**. Antes de moverlos a `juego/scripts/` se requiere una prueba headless con Godot 4.7.2, validación de datos, revisión de nomenclatura global y comprobación de consumidores. La rama está separada de `main`; no hay PR fusionada.
+
+## Flujo para cada siguiente lote
+
+Inspeccionar fuentes → documentar evidencia y licencia → mapear consumidores de Ecos → diseñar contrato → implementar prototipo original aquí → probar y medir → revisar contigo → integrar por lote pequeño con backup, UID/rutas y rollback.
