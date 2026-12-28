@@ -392,7 +392,9 @@ La bitácora no solo menciona archivos que hoy pueden faltar: conserva suficient
 - [Matriz de evidencias y aceptación](bitacora_historica/reconstrucciones/14_MATRIZ_EVIDENCIAS_PRUEBAS_Y_ACEPTACION.md) — distingue CI, ejecución, pruebas visuales/auditivas, dispositivos y aceptación PO.
 - [Reconciliación de fuentes maestras y progreso](bitacora_historica/reconstrucciones/15_RECONCILIACION_DE_FUENTES_MAESTRAS_Y_LINEAS_DE_PROGRESO.md) — compara concepto temprano, Documento Maestro 1.0, Registro 1.6 y ambos PROGRESO.
 - [Estado de recuperación de los 14 anexos](bitacora_historica/reconstrucciones/16_ESTADO_RECUPERACION_14_ANEXOS.md) — comprueba los nombres en el árbol de main y diferencia contenido en contenedor de archivos independientes.
-- [Reconstrucción 17 — dirección artística y reglas de materiales](bitacora_historica/reconstrucciones/17_RECONSTRUCCION_DIRECCION_ARTISTICA_Y_REGLAS_MATERIALES.md) — conserva íntegro el Anexo 05, separa su propuesta 3D histórica de la dirección artesanal posterior y conecta las reglas de materiales con los anexos 06–07.
+- [Reconstrucción 17 — dirección artística y reglas de materiales](bitacora_historica/reconstrucciones/17_RECONSTRUCCION_DIRECCION_ARTISTICA_Y_REGLAS_MATERIALES.md) — conserva íntegro el Anexo 05 y separa su propuesta histórica de la dirección posterior.
+- [Reconstrucción 18 — ciencia, elementos y recursos planetarios](bitacora_historica/reconstrucciones/18_RECONSTRUCCION_CIENCIA_ELEMENTOS_Y_RECURSOS_PLANETARIOS.md) — preserva el Anexo 06 y el modelo de elemento, material, depósito y nombre local.
+- [Reconstrucción 19 — guía de dirección visual](bitacora_historica/reconstrucciones/19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md) — preserva el Anexo 07 y compara su gramática retro/liminal con la dirección artesanal posterior.
 
 Los documentos fuente conservados en archivo/GENESIS, los registros de progreso y el Plan de Integración siguen siendo referencias separadas; estas reconstrucciones los enlazan y complementan, no los sustituyen.
 
