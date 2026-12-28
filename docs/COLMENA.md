@@ -366,6 +366,20 @@ El PO entregó una fuente histórica de 856.213 bytes, 838.144 caracteres UTF-8 
 - [Recuperación y grafo documental](bitacora_historica/RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — documentos, ZIP, ramas, PR, rutas y vacíos por recuperar.
 - [Índice de URLs originales](bitacora_historica/FUENTES_URL_ORIGINALES.md) — 127 apariciones / 86 direcciones únicas; una URL listada no significa validación de la fuente.
 
+
+### Reconstrucciones temáticas derivadas de la bitácora
+
+La bitácora no solo menciona archivos que hoy pueden faltar: conserva suficiente información para reconstruir documentación temática. Estos archivos nuevos se etiquetan como reconstrucciones, no como originales recuperados:
+
+- [Reconstrucción del concepto y sistemas](bitacora_historica/reconstrucciones/01_CONCEPTO_Y_SISTEMAS.md) — universo, progresión, ciclo vital, Ecos, Estática, IA, ciencia, arqueología, enfermedades, civilizaciones, accesibilidad y rendimiento.
+- [Biología, evolución y criterios científicos](bitacora_historica/reconstrucciones/02_BIOLOGIA_EVOLUCION_Y_CRITERIOS_CIENTIFICOS.md) — decisiones del PO, primera división, herencia, linajes y matriz CC.
+- [Prototipos, entradas y pruebas históricas](bitacora_historica/reconstrucciones/03_CRONOLOGIA_PROTOBITOS_Y_ENTRADAS.md) — Entradas 001–010/016, semillas, guardados, scripts y resultados reportados.
+- [Ciencia CC-01–CC-55 y referencias pendientes](bitacora_historica/reconstrucciones/04_CIENCIAS_CC_Y_REFERENCIAS_PENDIENTES.md) — alcance recuperado y vacíos bibliográficos.
+- [Dirección artística, audio y accesibilidad](bitacora_historica/reconstrucciones/05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD.md) — evolución 2D/2.5D/3D, estética artesanal y reglas de acceso.
+- [Catálogo de documentos reconstruidos](bitacora_historica/reconstrucciones/06_CATALOGO_DE_DOCUMENTOS_RECONSTRUIDOS.md) — archivos existentes, citados, ausentes y protocolo de reconstrucción.
+
+Los documentos fuente conservados en archivo/GENESIS, los registros de progreso y el Plan de Integración siguen siendo referencias separadas; estas reconstrucciones los enlazan y complementan, no los sustituyen.
+
 **Limitación explícita:** el original bruto conserva su hash en el registro y sigue disponible como adjunto original de la conversación, pero todavía no se ha escrito en GitHub. El lector documental puede insertar anotaciones; no se usará para fingir una copia idéntica. La transferencia del original queda pendiente hasta verificar el mismo SHA descargándolo desde GitHub. Este expediente no afirma que los ZIP/scripts/conversaciones citados pero no adjuntos hayan sido recuperados.
 
 **Frontera de proyectos:** C.I.S.P.P.H. permanece independiente. El único uso transferible posible son metodologías/herramientas examinadas como referencia, no requisitos ni código del videojuego.
