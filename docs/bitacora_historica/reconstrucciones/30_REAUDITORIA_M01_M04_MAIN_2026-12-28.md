@@ -83,9 +83,9 @@ La impresión de descendientes pegados al jugador está respaldada por el códig
 
 Separar las capas futuras: identidad persistente del organismo, genoma heredable, variación reproducible, estado fisiológico, necesidades, conducta autónoma, reproducción, parentesco/linaje, selección y extinción. La elección del jugador puede ser una interfaz [C], pero no sustituye los procesos poblacionales.
 
-## 6. Inventario exacto de los ocho catálogos JSON actuales
+## 6. Inventario de catálogos JSON: ocho con esquema y dos auxiliares identificados
 
-La lista de `Datos.ESQUEMAS` en `juego/scripts/nucleo/datos.gd` (blob SHA `1edcb7f7674952ebd40b6aedc446ea324e1a4309`) confirma ocho catálogos:
+La lista de `Datos.ESQUEMAS` en `juego/scripts/nucleo/datos.gd` (blob SHA `1edcb7f7674952ebd40b6aedc446ea324e1a4309`) confirma ocho catálogos con validación de esquema. Además, la revisión de consumidores encontró al menos dos JSON auxiliares que existen y se usan, pero no están registrados en `ESQUEMAS`:
 
 | Catálogo | Entradas actuales | Alcance |
 |---|---:|---|
@@ -97,6 +97,8 @@ La lista de `Datos.ESQUEMAS` en `juego/scripts/nucleo/datos.gd` (blob SHA `1edcb
 | `calidad.json` | 3 | Perfiles de calidad |
 | `perfiles_hdri.json` | 7 | Perfiles de iluminación/entorno |
 | `perfiles_planetarios_genesis.json` | 5 | Perfiles ilustrativos de Oryos, Iriion, Velos, Zarion y Oryeth |
+| `microbios.json` | 1 objeto de parámetros | Microbios sensoriales; `SimCelula` lo carga con `Datos.catalogo("microbios")`, pero no tiene esquema en `ESQUEMAS` y no entra en `validar_todo()` |
+| `sonidos.json` | 3 secciones (`efectos`, `ambientes`, `musica`) | Recetas de audio; `Sonido` las carga con `Datos.seccion("sonidos", ...)`, sin esquema específico en `ESQUEMAS` |
 
 ### Qué contiene realmente el catálogo planetario
 
@@ -108,7 +110,7 @@ La lista de `Datos.ESQUEMAS` en `juego/scripts/nucleo/datos.gd` (blob SHA `1edcb
 
 `Datos.validar_todo()` valida cinco perfiles, semillas únicas, cuatro recursos por planeta, campos básicos, abundancias 0..1, composición gaseosa sumando 100% y abundancias elementales 0..1. No comprueba los IDs de recursos contra un catálogo global de materiales ni valida su química.
 
-**Conclusión:** los ocho catálogos actuales sí contienen perfiles planetarios y recursos locales, pero no equivalen al catálogo histórico GENESIS de 17 materiales ni al catálogo de 21 elementos. El catálogo de materiales geoquímicos global sigue siendo un hueco real de estructura/datos, no una ausencia de todo dato de recursos.
+**Conclusión:** hay ocho catálogos registrados en `ESQUEMAS` y al menos dos JSON auxiliares identificados (`microbios`, `sonidos`) que se usan sin validación por `validar_todo()`. No se debe llamar a esto inventario exhaustivo de todos los JSON de la carpeta hasta obtener el listado completo. Los perfiles planetarios contienen recursos locales, pero no equivalen al catálogo histórico GENESIS de 17 materiales ni al de 21 elementos. El catálogo geoquímico global sigue siendo un hueco real; los dos auxiliares deben incorporarse a una política de esquema/validación o documentarse explícitamente como excepciones.
 
 ## 7. Cobertura de pruebas y límites de evidencia
 
