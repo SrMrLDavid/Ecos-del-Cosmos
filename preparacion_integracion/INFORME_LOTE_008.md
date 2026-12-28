@@ -41,7 +41,7 @@ El concepto describe evolución por selección, mutación y herencia; adaptacion
 
 ## Validación realizada y pendiente
 
-- Se comprobará sintaxis JSON, referencias cruzadas de estrategia/perfil y estructura de linajes.
+- Los cuatro JSON se parsearon correctamente: 8 estrategias con IDs únicos, 4 perfiles con estrategias existentes, 6 casos de estrategia, 4 casos de perfil y 3 casos de linaje. Los casos negativos incluyen definiciones completas; se comprobaron las referencias de los casos positivos.
 - GDScript no se ha parseado ni ejecutado con Godot 4.7.2; no se afirma compilación.
 - Pendiente: validadores headless, pruebas de migración de guardados, herencia de rasgos y comportamiento de poblaciones con LOD.
 - Pendiente de diseño: distinguir compatibilidad biológica, señales de cortejo, consentimiento multijugador y control de descendientes sin asumir un modelo universal.
