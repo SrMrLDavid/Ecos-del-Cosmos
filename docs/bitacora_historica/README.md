@@ -57,6 +57,8 @@ La carpeta reconstrucciones contiene documentos derivados de la bitácora, etiqu
 - 17_RECONSTRUCCION_DIRECCION_ARTISTICA_Y_REGLAS_MATERIALES.md — Anexo 05, transcripción íntegra y reconciliación artística.
 - 18_RECONSTRUCCION_CIENCIA_ELEMENTOS_Y_RECURSOS_PLANETARIOS.md — Anexo 06, transcripción íntegra y modelo científico de recursos.
 - 19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md — Anexo 07, transcripción íntegra y evolución de la guía visual.
+- 20_RECONSTRUCCION_PROPUESTA_NARRATIVA_PRIMER_DESPERTAR.md — Anexo 08, borrador narrativo y preguntas del misterio.
+- 21_RECONSTRUCCION_REFERENCIA_CONSTRUCCION_HTML.md — Anexo 09, referencia de construcción y estado de recuperación del prototipo.
 
 Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
 
