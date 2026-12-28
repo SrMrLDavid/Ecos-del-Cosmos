@@ -397,6 +397,11 @@ La bitácora no solo menciona archivos que hoy pueden faltar: conserva suficient
 - [Reconstrucción 19 — guía de dirección visual](bitacora_historica/reconstrucciones/19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md) — preserva el Anexo 07 y compara su gramática retro/liminal con la dirección artesanal posterior.
 - [Reconstrucción 20 — propuesta narrativa del primer despertar](bitacora_historica/reconstrucciones/20_RECONSTRUCCION_PROPUESTA_NARRATIVA_PRIMER_DESPERTAR.md) — conserva el Anexo 08 como borrador histórico, con la secuencia de apertura y preguntas de misterio.
 - [Reconstrucción 21 — referencia de construcción HTML](bitacora_historica/reconstrucciones/21_RECONSTRUCCION_REFERENCIA_CONSTRUCCION_HTML.md) — conserva el Anexo 09 y separa la descripción de mecánicas del prototipo HTML ejecutable, aún no localizado.
+- [Reconstrucción 22 — traspaso Entradas 010–016 parcial](bitacora_historica/reconstrucciones/22_RECONSTRUCCION_TRASPASO_ENTRADAS_010_016_PARCIAL.md) — transcripción literal del Anexo 10 y su estado histórico parcial.
+- [Reconstrucción 23 — traspaso Entrada 016 completa](bitacora_historica/reconstrucciones/23_RECONSTRUCCION_TRASPASO_ENTRADA_016_COMPLETA.md) — transcripción literal del Anexo 11, módulos, límites y pruebas pendientes.
+- [Reconstrucción 24 — traspaso Entrada 017](bitacora_historica/reconstrucciones/24_RECONSTRUCCION_TRASPASO_ENTRADA_017.md) — transcripción literal del Anexo 12, corrección de cavidades y propuestas de IA/audio/terreno.
+- [Reconstrucción 25 — traspaso Entrada 018](bitacora_historica/reconstrucciones/25_RECONSTRUCCION_TRASPASO_ENTRADA_018.md) — transcripción literal del Anexo 13 y resultados de prueba reportados.
+- [Reconstrucción 26 — arquitectura y ruta jugable](bitacora_historica/reconstrucciones/26_RECONSTRUCCION_ARQUITECTURA_MODULAR_RUTA_JUGABLE_Y_SEPARACION_CISPPH.md) — transcripción literal del Anexo 14, con la frontera explícita de C.I.S.P.P.H.
 
 Los documentos fuente conservados en archivo/GENESIS, los registros de progreso y el Plan de Integración siguen siendo referencias separadas; estas reconstrucciones los enlazan y complementan, no los sustituyen.
 
