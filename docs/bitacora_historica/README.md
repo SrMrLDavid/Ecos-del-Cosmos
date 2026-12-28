@@ -107,6 +107,8 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 - reconstrucciones/14_MATRIZ_EVIDENCIAS_PRUEBAS_Y_ACEPTACION.md — clases de prueba y aceptación.
 - reconstrucciones/15_RECONCILIACION_DE_FUENTES_MAESTRAS_Y_LINEAS_DE_PROGRESO.md — fuentes maestras y secuencias de progreso cotejadas.
 - reconstrucciones/16_ESTADO_RECUPERACION_14_ANEXOS.md — estado de los 14 archivos individuales y política de reconstrucción.
+- reconstrucciones/17–21 — transcripciones literales y análisis de los anexos 05–09.
+- reconstrucciones/22–26 — transcripciones literales y análisis de los anexos 10–14; cortes históricos de Entradas 010–018 y arquitectura modular/ruta jugable.
 
 ## Estados usados en toda la reconstrucción
 
