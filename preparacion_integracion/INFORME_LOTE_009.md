@@ -44,7 +44,7 @@ Ecos ya tiene un modelo ambiental celular con gradientes y moléculas, pero no u
 
 ## Validación realizada y pendiente
 
-- Se comprobará sintaxis JSON y referencias de IDs entre perfiles, poblaciones y LOD.
+- Los cuatro JSON se parsearon correctamente: cuatro perfiles de población, dos perfiles LOD, dos casos de población y seis casos LOD; se verificaron IDs únicos, referencias y orden de umbrales/frecuencias.
 - GDScript no se ha parseado ni ejecutado con Godot 4.7.2; no se afirma compilación.
 - Pendiente: pruebas headless de niveles LOD, conservación de tendencias y consistencia de conteos agregados.
 - Pendiente: benchmarks de CPU/RAM con 1–2 GB de RAM y GPU Compatibility antigua; los radios y frecuencias no están calibrados.
