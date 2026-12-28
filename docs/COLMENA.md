@@ -200,3 +200,15 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - Los basenames repetidos no demuestran conflictos por sí solos. Investigar `class_name`, autoloads, UID, rutas, plugins, API Godot 3/4 y el primer error real del log.
 - No se movió ni eliminó código en esta pasada. Siguiente puerta: log exacto del cierre inesperado + importación limpia en copia aislada + grafo de dependencias antes de la primera migración.
 - Auditoría registrada en commit `41ca0b49c43b68afdeeb0aee4d226ca555c2789f`; plan de reorganización integral en `159a65754d84e92a4a8a18e9f57f5f7c4e8c7d00`; tarjeta Trello ARQ-001: https://trello.com/c/FkVuRIty/67-arq-001-reorganizaci%C3%B3n-integral-de-scripts-recursos-y-eventos-c%C3%B3smicos.
+
+
+### Auditoría de responsabilidades y consolidación — 27-dic-2026
+
+- [Auditoría de responsabilidades y candidatos de consolidación](auditorias/AUDITORIA_RESPONSABILIDADES_Y_CONSOLIDACION_MODULOS_2026-12-27.md) — inspección de contratos en núcleo, cinemática, planetas, simulación, datos, eventos y audio.
+- Se confirma que `CatalogoEventosCosmicos` selecciona el suceso, `ModeloColisionCosmica` calcula un reparto simplificado de masa y `Eventos` es el bus interno de notificaciones: no son duplicados y no deben fusionarse.
+- `CinematicaInicio` concentra muchas tareas de presentación y coordinación; es candidata a refactor por responsabilidades, después de mapear dependencias y pruebas.
+- `FormasPlaneta` y `PlanetaProc` tienen solapamiento conceptual en generación/presentación planetaria, pero todavía no se ha demostrado duplicación ni igualdad de consumidores. Se compararán contratos y capacidades antes de consolidar.
+- `Sintesis` y `Sonido` conservan la separación entre generación de muestras y reproducción/mezcla; no unirlos.
+- La raíz de `juego/scripts/` incluye una familia C# de herramientas de build, empaquetado y localización además de las subcarpetas GDScript. No mezclar herramientas con runtime.
+- No se movió, fusionó ni eliminó código. El log del cierre inesperado de Godot sigue pendiente; no se atribuye causa raíz.
+- Documento registrado en commit `c7fbf41e222bd52873f56b7d8b14ad964d4c8fda`.
