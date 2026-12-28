@@ -151,3 +151,8 @@ Consulta [README del archivo central](README.md) para el conteo actualizado y la
 ## Correspondencia con la arquitectura actual de Ecos
 
 Se añadió [Estudio 004 — correspondencia entre referencias Spore y sistemas actuales de Ecos](estudios/2026-12-27_ESTUDIO_004_correspondencia_con_sistemas_ecos.md). Identifica sistemas propios ya existentes para genoma, criatura procedural, simulación celular, locomoción y audio; separa las brechas probables (conectores anatómicos tipados, canales/eventos de animación, lip-sync y locomoción contextual avanzada) de capacidades ya implementadas. La regla es ampliar y conectar los módulos existentes antes de crear reemplazos.
+
+
+## Estudio 005 — comparación ampliada con main
+
+[Estudio 005 — animación, anatomía, VFX, materiales y correspondencia con main](estudios/2026-12-27_ESTUDIO_005_animacion_anatomia_vfx_materiales_y_main.md). Incluye hashes de muestras, recuentos verificados por subárbol, comparación con módulos existentes de Ecos y un protocolo previo a cualquier traducción/fusión. La consulta global de la raíz privada quedó truncada; los árboles separados de Game & Graphics y Audio sí se consultaron completos. El estudio no afirma inspección individual de cada archivo.
