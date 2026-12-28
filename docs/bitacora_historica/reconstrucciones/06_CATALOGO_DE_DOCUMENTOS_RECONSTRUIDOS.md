@@ -88,7 +88,12 @@ Se conserva referencia a prototipo HTML/JavaScript inicial (ecos-del-cosmos-edit
 - [18_RECONSTRUCCION_CIENCIA_ELEMENTOS_Y_RECURSOS_PLANETARIOS.md](18_RECONSTRUCCION_CIENCIA_ELEMENTOS_Y_RECURSOS_PLANETARIOS.md): transcripción íntegra del Anexo 06, modelo elemento/material/depósito/alias y pendientes de datos deterministas.
 - [19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md](19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md): transcripción íntegra del Anexo 07, gramática visual, presupuesto gráfico y reconciliación con dirección artesanal posterior.
 - [20_RECONSTRUCCION_PROPUESTA_NARRATIVA_PRIMER_DESPERTAR.md](20_RECONSTRUCCION_PROPUESTA_NARRATIVA_PRIMER_DESPERTAR.md): transcripción íntegra del Anexo 08, apertura temprana y preguntas de misterio; se conserva como borrador no canónico.
-- [21_RECONSTRUCCION_REFERENCIA_CONSTRUCCION_HTML.md](21_RECONSTRUCCION_REFERENCIA_CONSTRUCCION_HTML.md): transcripción íntegra del Anexo 09, mecánicas descritas de construcción HTML y frontera con la prueba 3D; el HTML ejecutable sigue sin verificarse.
+- [21_RECONSTRUCCION_REFERENCIA_CONSTRUCCION_HTML.md](21_RECONSTRUCCION_REFERENCIA_CONSTRUCCION_HTML.md): transcripción íntegra del Anexo 09 y límites de recuperación del prototipo.
+- [22_RECONSTRUCCION_TRASPASO_ENTRADAS_010_016_PARCIAL.md](22_RECONSTRUCCION_TRASPASO_ENTRADAS_010_016_PARCIAL.md): transcripción literal del Anexo 10 (líneas 3053–3255), corte 010–016 parcial.
+- [23_RECONSTRUCCION_TRASPASO_ENTRADA_016_COMPLETA.md](23_RECONSTRUCCION_TRASPASO_ENTRADA_016_COMPLETA.md): transcripción literal del Anexo 11 (líneas 3256–3466), Entrada 016 A–D implementada/revisión estática, pendiente de prueba.
+- [24_RECONSTRUCCION_TRASPASO_ENTRADA_017.md](24_RECONSTRUCCION_TRASPASO_ENTRADA_017.md): transcripción literal del Anexo 12 (líneas 3467–3578), corrección de flujo granular e ideas futuras.
+- [25_RECONSTRUCCION_TRASPASO_ENTRADA_018.md](25_RECONSTRUCCION_TRASPASO_ENTRADA_018.md): transcripción literal del Anexo 13 (líneas 3579–3648), resultados reportados, prioridades visuales y bucle jugable.
+- [26_RECONSTRUCCION_ARQUITECTURA_MODULAR_RUTA_JUGABLE_Y_SEPARACION_CISPPH.md](26_RECONSTRUCCION_ARQUITECTURA_MODULAR_RUTA_JUGABLE_Y_SEPARACION_CISPPH.md): transcripción literal del Anexo 14 (líneas 3649–3795), arquitectura, ruta jugable y frontera C.I.S.P.P.H.
 - fuentes_cientificas/README.md: índice de snapshots del documento CC-01–CC-55, matriz, cuatro puntos de control y actualización del GOE.
 - fuentes_auditorias/README.md: índice de 27 snapshots de auditorías técnicas y propuestas desde PR #63.
 
