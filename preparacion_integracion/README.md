@@ -73,3 +73,15 @@ Los dos lotes suman ahora 16 archivos en esta rama. Los GDScript siguen pendient
 - `datos/patrones_simetria.json`: seis patrones que incluyen asimetría, radial, bilateral, rotacional, helicoidal y colonia irregular.
 - `datos/pruebas_patrones_simetria.json`: seis casos declarativos positivos/negativos.
 - `INFORME_LOTE_006.md`: reglas, límites y validación pendiente.
+
+
+## Lote 007 — percepción sensorial e intenciones conductuales
+
+- `contratos/estimulo_sensorial.gd`: observaciones normalizadas con modalidad, intensidad, distancia, dirección, confianza, tiempo y fuente.
+- `contratos/perfil_sensorial.gd`: umbral, sensibilidad, alcance opcional, coste y capacidades requeridas.
+- `contratos/intencion_conductual.gd` y `contratos/selector_intencion_conductual.gd`: intenciones explicables y arbitraje determinista por prioridad/confianza; no mueven organismos ni sustituyen la IA/controlador de cada etapa.
+- `datos/mapa_sensorial_conductual.json`: evidencia runtime para fotorreceptor, mecanorreceptor, fuente térmica, boca, espinas y entrada de movimiento; separa sensor, dato ambiental y rasgo no sensorial.
+- `datos/perfiles_sensoriales.json`, `datos/ejemplos_intenciones_conductuales.json` y `datos/pruebas_sensoriales_conductuales.json`: perfiles existentes/propuestos y casos declarativos.
+- `INFORME_LOTE_007.md`: fuentes examinadas, límites y validación pendiente.
+
+Los umbrales y sensibilidades son ejemplos sin calibración. Química, termorrecepción y resonancia siguen como propuestas; no se declaran funciones runtime.
