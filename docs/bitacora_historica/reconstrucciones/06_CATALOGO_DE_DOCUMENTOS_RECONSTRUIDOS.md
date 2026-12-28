@@ -52,6 +52,7 @@ Se conserva referencia a prototipo HTML/JavaScript inicial (ecos-del-cosmos-edit
 - 08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md: índice de los catorce anexos completos ya preservados dentro del Registro Maestro v1.6.
 - 09_ANALISIS_TRES_FRAGMENTOS_GDSCRIPT.md: análisis recuperado de los tres fragmentos de código iniciales.
 - 10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md: mapa de ideas distribuidas entre PR #1, #14, #33 y #63.
+- 11_MATRIZ_RECONCILIACION_FUENTES_MAESTRAS_Y_PROGRESO.md: conciliación de fuentes maestras, documentos de progreso y linajes de numeración.
 - fuentes_cientificas/README.md: índice de snapshots del documento CC-01–CC-55, matriz, cuatro puntos de control y actualización del GOE.
 - fuentes_auditorias/README.md: índice de 27 snapshots de auditorías técnicas y propuestas desde PR #63.
 
