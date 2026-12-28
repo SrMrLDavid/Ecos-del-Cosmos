@@ -59,6 +59,12 @@ Estas piezas complementan los documentos históricos ya presentes en archivo/GEN
 
 La carpeta [fuentes_cientificas](fuentes_cientificas/) contiene snapshots del documento original CC-01–CC-55 de PR #1, la matriz de trazabilidad con 55 filas de PR #63, cuatro puntos de control científicos y la actualización S46/CC-48. El índice `fuentes_cientificas/README.md` explica procedencia, alcance y limitaciones. Estos snapshots recuperan el material que estaba en las ramas históricas; no representan validación científica integral ni aprobación de mecánicas.
 
+## Auditorías y propuestas técnicas recuperadas
+
+La carpeta [fuentes_auditorias](fuentes_auditorias/) preserva 27 snapshots procedentes de PR #63, con sus rutas de origen y blob SHA en el encabezado de cada archivo. Incluye análisis de continuidad de etapas/prototipos, guardados, selector de mundos, editor biológico, morfogénesis, locomoción, animación procedural/IK, órbitas, cataclismos, destrucción, cinemática de origen, microbiología, audio y referencias audiovisuales. El índice `fuentes_auditorias/README.md` describe su cobertura.
+
+Estos informes son fotografías de auditoría/propuesta a las fechas indicadas. No se elevan automáticamente a decisiones vigentes ni sustituyen una prueba de runtime o aceptación del PO.
+
 ## Libro de ideas recuperado
 
 Las ideas con ID I-001–I-032 estaban distribuidas entre varias ramas y PR con coberturas distintas. El índice [10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md](reconstrucciones/10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md) enlaza snapshots con su procedencia original:
