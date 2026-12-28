@@ -395,6 +395,8 @@ La bitácora no solo menciona archivos que hoy pueden faltar: conserva suficient
 - [Reconstrucción 17 — dirección artística y reglas de materiales](bitacora_historica/reconstrucciones/17_RECONSTRUCCION_DIRECCION_ARTISTICA_Y_REGLAS_MATERIALES.md) — conserva íntegro el Anexo 05 y separa su propuesta histórica de la dirección posterior.
 - [Reconstrucción 18 — ciencia, elementos y recursos planetarios](bitacora_historica/reconstrucciones/18_RECONSTRUCCION_CIENCIA_ELEMENTOS_Y_RECURSOS_PLANETARIOS.md) — preserva el Anexo 06 y el modelo de elemento, material, depósito y nombre local.
 - [Reconstrucción 19 — guía de dirección visual](bitacora_historica/reconstrucciones/19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md) — preserva el Anexo 07 y compara su gramática retro/liminal con la dirección artesanal posterior.
+- [Reconstrucción 20 — propuesta narrativa del primer despertar](bitacora_historica/reconstrucciones/20_RECONSTRUCCION_PROPUESTA_NARRATIVA_PRIMER_DESPERTAR.md) — conserva el Anexo 08 como borrador histórico, con la secuencia de apertura y preguntas de misterio.
+- [Reconstrucción 21 — referencia de construcción HTML](bitacora_historica/reconstrucciones/21_RECONSTRUCCION_REFERENCIA_CONSTRUCCION_HTML.md) — conserva el Anexo 09 y separa la descripción de mecánicas del prototipo HTML ejecutable, aún no localizado.
 
 Los documentos fuente conservados en archivo/GENESIS, los registros de progreso y el Plan de Integración siguen siendo referencias separadas; estas reconstrucciones los enlazan y complementan, no los sustituyen.
 
