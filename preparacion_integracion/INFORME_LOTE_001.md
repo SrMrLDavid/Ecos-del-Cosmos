@@ -42,3 +42,14 @@ La comparación de las muestras Spore mostró que varias capacidades se expresan
 - No se importan recursos privados/propietarios.
 - No hay dependencias del runtime hasta aprobación.
 - Se documenta una ruta de migración y rollback antes de tocar datos de partidas.
+
+## Ampliación del lote antes de revisión
+
+Se añadieron dos contratos y dos catálogos declarativos:
+
+- `EcosClipAnatomico` valida pistas, canales y eventos con tiempo normalizado 0..1. No asume que la longitud numérica de los clips de Spore sea segundos o frames, ni impone animación articulada a todas las formas de vida.
+- `EcosPerfilMaterialOrganico` describe propiedades semánticas de membrana, tejido, mineral, pigmento y secreción. No carga ni duplica texturas; el futuro adaptador resolverá materiales con proveedores de Ecos.
+- `eventos_biologicos.json` enlaza hechos de simulación con intenciones de presentación y límites de frecuencia para evitar sonidos/efectos repetitivos.
+- `perfiles_materiales.json` define perfiles propios que luego podrán traducirse a materiales/shaders Godot.
+
+Estos archivos siguen siendo prototipos sin parseo ni prueba de runtime.
