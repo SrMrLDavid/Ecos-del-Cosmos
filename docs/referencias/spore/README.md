@@ -1,0 +1,64 @@
+# Archivo central de referencias Spore — Ecos del Cosmos
+
+Este directorio concentra en el repositorio principal los **índices, estudios técnicos y manifiestos de inventario** del archivo Spore, mientras mantiene los archivos originales en el repositorio privado enlazado como submódulo.
+
+## Fuente original preservada
+
+- Repositorio privado: [ArchivosUtilesDeSporeParaEcosDelCosmos](https://github.com/SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos)
+- Rama fijada por el submódulo: `carga/referencias-spore-p1-p2`
+- Commit fijado: `37da35485aece7c86ed9af4385b83730414a808d`
+- Ruta dentro del repositorio principal: `referencias/spore-archivo/`
+- El repositorio privado conserva los archivos originales, Git LFS y su estructura. El submódulo no copia esos binarios al repositorio público ni los incorpora al runtime de Godot.
+
+Para obtener también el contenido privado en un clon local (requiere acceso autenticado al repositorio privado):
+
+```bash
+git submodule update --init --recursive
+```
+
+Al clonar desde cero:
+
+```bash
+git clone --recurse-submodules https://github.com/SrMrLDavid/Ecos-del-Cosmos.git
+```
+
+## Contenido documental centralizado aquí
+
+- [Índice maestro](INDICE_MAESTRO.md)
+- [Estudio 001 — animación, anatomía, editor, células y VFX](estudios/2026-12-18_ESTUDIO_001_primera_lectura.md)
+- [Estudio 002 — UI, editor de criaturas y mapas de piel](estudios/2026-12-18_ESTUDIO_002_muestras_visuales_UI_editor_y_piel.md)
+- [Descripción del inventario remoto](manifiestos/README_INVENTARIO_REMOTO.md)
+- Diez CSV de inventario, que describen las 49.994 rutas de `Spore (Game & Graphics)/` en el commit de referencia documentado en el índice.
+
+Los documentos fueron portados desde la rama `study/01-inventario-y-analisis-inicial` del repositorio privado. La PR #5 (`[BORRADOR] Estudios 001–002 e inventario maestro P1/P2`) se mantiene abierta en el repositorio privado; esta centralización documental no la cierra ni la fusiona.
+
+## Alcance exacto del inventario
+
+El índice y los diez CSV describen el árbol `Spore (Game & Graphics)/` con 49.994 archivos. No deben interpretarse como inventario exhaustivo de cada carpeta añadida posteriormente.
+
+En el commit fijado del submódulo también aparecen:
+- `Spore Audio/`, con `audio~`, `audio_mouthmap~`, `extra~` y un directorio hexadecimal de recursos.
+- `Player Creations/`, que en el árbol consultado contiene `config.properties`.
+
+Estas dos familias quedan localizadas en el archivo central privado, pero requieren manifiestos y estudios propios antes de considerarse auditadas.
+
+## Reglas de conservación, derechos e integración
+
+1. El submódulo privado es el archivo de referencia íntegro; no se modifican sus originales durante el análisis.
+2. Este repositorio público contiene documentación, inventarios de rutas y código/reconstrucciones independientes, no copias públicas de modelos, texturas, audio, animaciones, código propietario u otros activos expresivos de Spore.
+3. La privacidad del repositorio fuente no equivale a una licencia de redistribución. Cada recurso candidato necesita revisión de derechos y procedencia.
+4. Los patrones técnicos generales se pueden estudiar y reconstruir con código y arte originales para Ecos del Cosmos.
+5. No se conectará el submódulo a `juego/project.godot`, ni se importará automáticamente desde Godot. Es una biblioteca de consulta fuera del runtime.
+6. Los archivos legibles, manifiestos, hashes, observaciones, decisiones y reconstrucciones propias se irán centralizando y actualizando aquí.
+7. El inventario remoto refleja blobs Git y punteros LFS según su documentación; no sustituye hashes SHA-256 de cada contenido binario extraído.
+
+## Próximas áreas de estudio
+
+- Animación, locomoción, gait y eventos sincronizados.
+- Anatomía modular, conectores, restricciones, rig, LOD y capacidades biológicas.
+- Materiales, mapas de piel, shaders y técnicas de variación.
+- VFX, partículas, audio y sincronización contextual.
+- UI, navegación, bibliotecas, filtros y editores.
+- Audio de Spore: estructura, metadatos y relación entre voz/boca/eventos; sin reutilizar grabaciones protegidas.
+- Player Creations: estructura, formatos y metadatos, con revisión de privacidad/derechos antes de incorporar ejemplos.
+- Comparación de cada capacidad con el código actual de Ecos para decidir conservar, adaptar, fusionar o crear una implementación independiente.
