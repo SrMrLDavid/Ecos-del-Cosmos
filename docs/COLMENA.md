@@ -234,3 +234,12 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - El submódulo está fuera de `juego/`; Godot no debe importarlo ni incluirlo en runtime.
 - No se verificó localmente cada uno de los 21.366 objetos LFS durante esta operación. No se alteró ni eliminó el repositorio privado.
 - Commit del informe de integración: `7085e00bb0c8bf6f863aa6aa3beedd950eceb183`.
+
+### Ampliación del archivo Spore: inventario de audio — 27-dic-2026
+
+- [Estudio 003 — inventario y arquitectura de Spore Audio](referencias/spore/estudios/2026-12-27_ESTUDIO_003_audio_inventario_y_arquitectura.md).
+- Se generaron cinco manifiestos `INVENTARIO_SPORE_AUDIO_parte_01.csv` a `parte_05.csv` en `docs/referencias/spore/manifiestos/`, con rutas, extensión, tamaño de blob Git y SHA de cada archivo del árbol de audio.
+- Conteo verificado por árbol recursivo no truncado: 49.994 archivos Game & Graphics + 29.771 Spore Audio + 1 Player Creations = **79.766 archivos** en el snapshot privado fijado.
+- Spore Audio contiene 20.411 `.snr`, 8.848 `.prop_t`, 289 `.pd`, 79 `.pdr`, 65 `.instrument`, 41 `.sns` y otras extensiones. Se inspeccionaron muestras de metadatos de lip-sync, instrumentos y Pure Data; no se reprodujeron ni decodificaron audios.
+- `Player Creations/` contiene únicamente `config.properties` en el árbol consultado; queda pendiente revisar si la fuente original tiene otros datos no incluidos en este snapshot.
+- Conteo y alcance actualizados en `docs/referencias/spore/README.md`, `INDICE_MAESTRO.md` y el informe de integración.
