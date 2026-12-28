@@ -24,6 +24,7 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - [Inventario de prototipos HTML](bitacora_historica/reconstrucciones/31_INVENTARIO_Y_RECUPERACION_PROTOTIPOS_HTML.md) — conserva estructura y funciones descritas, separa los paquetes históricos y registra que el HTML/ZIP original no está disponible en las fuentes accesibles.
 - [Reconciliación de arquitectura y cinemática](bitacora_historica/reconstrucciones/32_RECONCILIACION_ARQUITECTURA_ORIGIN001_CINEMATICA_CI.md) — arquitectura actual, ORIGIN 001/002, pruebas CI #94 y evaluación visual de impacto; prueba geométrica correcta no equivale a explosión artística aprobada.
 - [Historia original y misterio de la manzana](bitacora_historica/reconstrucciones/33_RECONCILIACION_HISTORIA_ORIGINAL_18DIC_Y_MANZANA.md) — recupera la dirección aceptada Big Bang→protocélula jugable; el misterio de la manzana es posterior y no la sustituye; storyboard final pendiente.
+- [Verificación científica CC-44–CC-52](bitacora_historica/reconstrucciones/34_VERIFICACION_EXTERNA_FUENTES_CC44_CC52.md) — fuentes clave y matices revisados; la matriz CC-01–CC-55 sigue abierta y requiere verificación fila por fila.
 
 ## Proyecto y versiones
 - Proyecto activo: `juego/project.godot`, escena inicial `res://escenas/aviso.tscn`, Godot 4.7.2 Compatibility.
