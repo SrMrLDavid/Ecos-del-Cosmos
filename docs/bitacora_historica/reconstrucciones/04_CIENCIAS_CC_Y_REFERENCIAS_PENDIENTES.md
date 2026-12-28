@@ -1,66 +1,102 @@
-# Registro recuperado de investigación científica — CC-01 a CC-55
+# Reconstrucción y trazabilidad de investigación científica — CC-01 a CC-55
 
-**Naturaleza:** índice de contenido científico recuperado y protocolo de reconstrucción; no es la bibliografía completa.  
-**Fuente:** consolidaciones históricas, especialmente Parte 3 y registros de investigación de diciembre de 2026.  
-**Estado general:** primera pasada temática declarada; revisión y trazabilidad completa pendientes.
+**Naturaleza:** mapa de recuperación y estado; no es una nueva revisión científica.  
+**Fuentes primarias recuperadas:** documento original de contenido científico en PR #1, matriz de trazabilidad y puntos de control en PR #63, además de la bitácora entregada el 28-dic-2026.  
+**Estado:** las 55 filas y el mapa de trazabilidad están preservados como snapshots; la verificación individual de todos los subclaims y la aceptación de diseño siguen abiertas.
 
-## 1. Estado declarado por la fuente
+## 1. Corrección del diagnóstico anterior
 
-La bitácora describe una primera pasada de 55 temas científicos, identificados consecutivamente como CC-01 a CC-55, con 56 claves bibliográficas definidas y utilizadas. Los temas CC-01–CC-44 corresponden a revisión anterior; CC-45–CC-55 completaron una primera pasada adicional el 21-dic-2026. La fuente advierte que esa primera pasada no equivale a validación final.
+Una versión inicial de este documento indicaba que no se habían reconstruido las 55 fichas y que solo se conservaban explícitamente CC-45–CC-55. Tras revisar PR #63 y la rama histórica de PR #1, esa formulación requiere precisión:
 
-El documento de control citado es PUNTO_CONTROL_CIENTIFICO_CC45_CC55_CELULAS_COMPLEJAS_Y_ANIMALES_2026-12-21.md, registrado en Colmena §14.99, relacionado con PR #63 y tarjeta Trello AUD-030.
+- El **documento científico original** con las 55 filas CC-01–CC-55 está preservado como snapshot.
+- La **matriz de trazabilidad** también contiene las 55 filas, los estados de revisión, los informes relacionados, claves de bibliografía sugerida y el pendiente principal de cada tema.
+- Se recuperaron cuatro puntos de control científicos de subconjuntos del catálogo y una actualización específica de S46/CC-48.
+- Lo que no está cerrado no es la existencia del inventario, sino la trazabilidad exhaustiva de cada subafirmación, cifra y ejemplo hacia su fuente; tampoco está aprobada automáticamente la traducción al juego.
 
-## 2. Temas recuperados explícitamente para CC-45–CC-55
+El índice completo y los snapshots exactos están en [fuentes_cientificas/README.md](../fuentes_cientificas/README.md).
 
-| Rango | Tema recuperado |
+## 2. Inventario de fuentes y procedencia
+
+| Fuente | Procedencia | Qué aporta |
+|---|---|---|
+| `CONTENIDO_CIENTIFICO.md` | PR #1, blob `f6ebc45c0378c48730f808e02d17b04f898f10cd` | Documento base original de diseño científico, CC-01–CC-55 y mecánicas M-01–M-04 |
+| `MATRIZ_TRAZABILIDAD_CIENTIFICA_CC01_CC55_2026-12-21.md` | PR #63, blob `a1afd8b3f305239531f2c177042eeda2a8514176` | Matriz con ID, tema exacto, R1/R2/R3/P, informes/anchors, referencias S01–S56 y pendientes |
+| Punto de control CC-01–03/19/30–31/36–48 | PR #63 | Revisión dirigida de temas seleccionados; no valida las 55 filas |
+| Punto de control CC-04–CC-18 | PR #63 | Estrellas, remanentes, medios cósmicos y transitorios |
+| Punto de control CC-20–CC-29/33–35 | PR #63 | Partículas, objetos menores, Theia, nucleosíntesis y agua |
+| Punto de control CC-45–CC-55 | PR #63 | Arqueas, oxígeno, eucariogénesis, multicelularidad y animales |
+| Actualización S46/CC-48 | PR #63 | Actualización bibliográfica específica del Gran Evento de Oxidación |
+
+Las fuentes se copian como snapshots identificados en `docs/bitacora_historica/fuentes_cientificas/`. No se sobrescriben los documentos de PR #1 o #63 ni se fusionan esas PR.
+
+## 3. Temas recuperados en la matriz CC-01–CC-55
+
+| Rango | Temas de las filas originales |
 |---|---|
-| CC-45–CC-50 | arqueas, bacterias, estromatolitos, fotosíntesis oxigénica, Gran Evento de Oxidación (GOE) y origen de eucariotas |
-| CC-51–CC-53 | multicelularidad, coanoflagelados y especialización celular |
-| CC-54–CC-55 | biota de Ediacara y diversificación cámbrica |
+| CC-01–CC-03 | Materia bariónica, materia oscura y energía oscura |
+| CC-04–CC-10 | Protoestrellas, enanas marrones/blancas, estrellas de neutrones, púlsares, magnetares y objetos Thorne–Żytkow |
+| CC-11–CC-18 | Estructuras a gran escala, filamentos/vacíos, medio interestelar/intergaláctico, cuásares, blázares, GRB y FRB |
+| CC-19–CC-23 | Fondo cósmico de microondas, rayos cósmicos, neutrinos, ondas gravitacionales y antimateria |
+| CC-24–CC-29 | Planetas errantes/enanos, lunas, posibles sublunas, centauros/TNO, polvo cósmico y micrometeoritos |
+| CC-30–CC-35 | Impacto gigante de Theia, Big Bang/primeros elementos, primeras estrellas, supernovas/enriquecimiento, formación de sistemas planetarios y origen del agua terrestre |
+| CC-36–CC-44 | Tierra habitable, fuentes hidrotermales, charcas/ciclos/gotas/hielo, moléculas orgánicas, lípidos/vesículas, nucleótidos, mundo de ARN, protocélulas y LUCA |
+| CC-45–CC-55 | Arqueas/bacterias, estromatolitos, cianobacterias/fotosíntesis oxigénica, Gran Oxidación, endosimbiosis, huésped/eucariogénesis, multicelularidad, coanoflagelados, especialización celular, Ediacara y diversificación cámbrica |
 
-La fuente señala que CC-01–CC-44 se trataron en la pasada previa, pero no expone aquí los títulos, afirmaciones y citas individuales. No se completan por deducción.
+La tabla anterior es una guía temática de rangos; para los títulos exactos, las categorías y las fuentes se debe consultar la matriz snapshot.
 
-## 3. Correcciones y distinciones que deben conservarse
+## 4. Estados de revisión y su significado
 
-- S46 corresponde a CC-48 (Gran Evento de Oxidación), no a CC-46 (estromatolitos).
-- Una revisión abierta de Crockford y colaboradores, fechada el 17-abr-2026, fue citada para evidencias antes, durante y después del GOE.
-- La fuente separa producción localizada de oxígeno por fotosíntesis oxigénica y acumulación atmosférica global de oxígeno; no son un único acontecimiento simultáneo.
-- Se mencionan investigaciones de 2026 sobre arqueas Asgard y el origen de células eucariotas.
-- Se conservan condiciones prebióticas anóxicas, protocélulas, biogénesis y la diferencia entre división celular y evolución.
-- Se corrige la confusión entre flagelos bacterianos y cilios eucariotas.
-- Gotas atmosféricas aparecen como hábitat potencial excepcional, no como afirmación de que allí surgió la vida terrestre.
-- La recurrencia de Poincaré no se utiliza para afirmar reconstrucción exacta de una manzana ni un Big Bang cíclico demostrado.
+La matriz original define:
+- **R1:** revisión dirigida con al menos una fuente identificable de primer nivel.
+- **R2:** revisión con controversia, dependencia de modelo, proxies indirectos o límites relevantes.
+- **R3:** actualización con fuente reciente.
+- **P:** queda pendiente cerrar trazabilidad de subclaims/cifras/ejemplos o revisar la formulación original.
+- **N/A:** la columna de propuesta/mecánica es diseño, no hecho científico.
 
-## 4. Referencias conservadas sin URL específica
+**R1/R2/R3 no significan ciencia cerrada, aprobación del PO ni mecánica implementada.** El encabezado del documento original indica que su clasificación inicial era preliminar y que no se habían consultado fuentes primarias durante aquella sesión. Las auditorías posteriores mejoraron la trazabilidad de temas concretos, pero no convierten todo el catálogo en una revisión exhaustiva.
 
-La fuente conserva algunas referencias como título, dominio o descripción, sin URL completa:
-- «Ślad proto-Ziemi odkryty w najstarszych skałach | Urania - Postępy Astronomii», sobre indicios de proto-Tierra.
-- «Egy másik bolygó maradványait rejti a földköpeny mélye», sobre posibles restos de otro cuerpo en el manto terrestre.
-- «How many times has Earth orbited the sun?», para escalas orbitales y temporales.
-- «Astrobiology: The Search for Life Beyond Earth | Futurism», para origen de la vida.
-- nature.com, para investigaciones de 2026 sobre arqueas Asgard y origen de eucariotas.
-- annualreviews.org, para impactos y acreción planetaria.
-- cambridge.org, para recurrencia de Poincaré y sus condiciones.
-- Sproyt y repositorios públicos citados en otras partes de la fuente.
+## 5. Correcciones y temas sensibles conservados
 
-No se crean URLs para estas entradas. Las 86 direcciones originales que sí aparecen completas están registradas en FUENTES_URL_ORIGINALES.md.
+- **CC-26/27/28:** CC-26 son lunas; CC-27 son posibles sublunas; CC-28 centauros/TNO. La matriz indica que una versión anterior tenía numeración desplazada.
+- **CC-32:** la actualización sobre las primeras estrellas incorpora observaciones espectroscópicas recientes de JWST/Hebe; la atribución a Population III y sus características poblacionales continúan dependiendo de modelos.
+- **CC-39/41:** Bennu presenta moléculas y componentes relevantes para química prebiótica, pero eso no demuestra vida ni detección de ATP completo.
+- **CC-46/47/48:** estromatolitos, fotosíntesis oxigénica y Gran Oxidación son temas distintos y consecutivos. La producción local de O₂ no equivale a su acumulación atmosférica global.
+- **CC-48 / S46:** S46 corresponde a la Gran Oxidación (CC-48), no a estromatolitos (CC-46). La revisión Crockford et al. (2026) añade evidencia y contexto, pero no elimina incertidumbres de proxies, magnitud, trayectoria o final del GOE.
+- **CC-50:** las fuentes de 2026 dejan diferencias en el orden y la contribución de los socios bacterianos en la eucariogénesis.
+- **CC-52:** la posición de la raíz del árbol animal sigue discutida; no fijar una única hipótesis como canon científico.
+- **CC-38:** gotas atmosféricas se conservan como escenario/hábitat hipotético de interés para el juego, no como afirmación de que la vida terrestre surgió allí.
+- **Poincaré:** la recurrencia no garantiza reconstrucción exacta de una manzana ni un Big Bang cíclico demostrado.
 
-## 5. Límite documental explícito
+## 6. Referencias sin URL específica en la bitácora
 
-Todavía no se han reconstruido las 55 fichas completas ni las 56 claves bibliográficas. Se necesita recuperar el punto de control de CC45–CC55 y los documentos relacionados de la Colmena histórica/PR #63; luego comparar CC-01–CC-44 con sus fuentes originales.
+La bitácora principal también conserva títulos o dominios sin dirección completa, entre ellos:
+- «Ślad proto-Ziemi odkryty w najstarszych skałach | Urania - Postępy Astronomii».
+- «Egy másik bolygó maradványait rejti a földköpeny mélye».
+- «How many times has Earth orbited the sun?».
+- «Astrobiology: The Search for Life Beyond Earth | Futurism».
+- Menciones a nature.com, annualreviews.org y cambridge.org sin una URL individual inequívoca.
 
-Hasta entonces:
-- CC-01–CC-55: rango de trabajo existente históricamente, con integridad del inventario declarada por la fuente, pero fichas completas recuperables.
-- CC-45–CC-55: temas resumidos explícitamente arriba.
-- 56 referencias: cantidad declarada, contenido individual pendiente de cotejo.
-- Cualquier afirmación científica individual requiere fuente, fecha, tipo de evidencia, incertidumbre y relación con mecánica.
+No se inventan direcciones para esos casos. Las URLs completas presentes en la fuente de 28-dic están en `FUENTES_URL_ORIGINALES.md`; las claves S01–S56 y URLs asociadas están preservadas en la matriz de trazabilidad.
 
-## 6. Plantilla para recuperar cada CC
+## 7. Relación con sistemas de Ecos del Cosmos
 
-Cada ficha recuperada debe contener: ID original CC-xx y título; pregunta de investigación; afirmación concreta; fuente bibliográfica íntegra y URL original si existe; fecha de publicación y revisión; tipo de evidencia (observación, experimento, fósil, modelo, revisión, hipótesis); calidad e incertidumbre; distinción entre dato real, extrapolación, ficción y abstracción jugable; mecánicas relacionadas; decisión del PO o estado de propuesta; documento anterior que complementa/corrige; estado de revisión.
+La investigación puede informar, una vez revisada y aprobada por etapa, sistemas como:
+- `Genoma`, `Criatura`, `SimCelula`, `Microbios`, `MundoMicro` y `MicrocinematicaDivision`;
+- metabolismo, sensores, locomoción y adaptación;
+- taxonomía, parentesco, filogenia y transferencia horizontal;
+- enfermedades, parasitismo, simbiosis y redes ecológicas;
+- materiales, geología planetaria, eventos cósmicos y cuaderno científico.
 
-## 7. Sistemas relacionados
+La conexión temática no demuestra que el sistema exista en runtime ni que todas las afirmaciones sean aplicables a una mecánica. Las propuestas M-01–M-04 permanecen en el documento científico original como material de diseño, no como aprobación de implementación.
 
-La investigación científica se conecta como referencia, no como código ya implementado, con Genoma, Criatura, SimCelula, Microbios, MundoMicro, MicrocinematicaDivision, catálogo de materiales, eventos cósmicos, biomas, metabolismo, sentidos, parentesco, filogenia, enfermedades, ecosistemas y cuaderno científico.
+## 8. Trabajo pendiente real
 
-La ciencia debe informar las reglas del juego; las simplificaciones se documentan y no se presentan como biología real.
+1. Auditar cada fila y subclaim contra la fuente citada; la matriz es un mapa, no sustituto de la bibliografía primaria.
+2. Verificar fechas de publicación, alcance, incertidumbre, método y si cada fuente respalda la afirmación concreta.
+3. Identificar lagunas de las claves S01–S56 y referencias que solo están expresadas como título/dominio.
+4. Añadir addenda fechados para corregir cifras, interpretaciones o etiquetas; no reescribir la procedencia original.
+5. Mantener separados hecho observado, modelo, hipótesis, interpretación, ficción y concesión jugable.
+6. Revisar las mecánicas M-01–M-04 por separado de la ciencia: una fuente científica correcta no implica que una mecánica sea viable o aprobada.
+7. Obtener aprobación expresa del PO antes de tratar cualquier propuesta científica como canon del juego.
+
+**Estado:** contenido base CC-01–CC-55 y matriz con fuentes/revisión preservados en snapshots dentro de esta rama de archivo. La verificación exhaustiva de cada subclaim y la aceptación de las mecánicas siguen pendientes.
