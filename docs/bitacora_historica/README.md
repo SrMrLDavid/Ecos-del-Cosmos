@@ -1,7 +1,7 @@
 # Archivo histórico y reconstrucción documental — Ecos del Cosmos
 
 **Corte de recepción:** 28-dic-2026  
-**Fuente primaria:** documento suministrado por el PO en esta conversación, nombre recibido: `Texto pegado(2).txt`.  
+**Fuente primaria:** documento suministrado por el PO, inicialmente recibido como Texto pegado(2).txt y vuelto a adjuntar como Texto pegado.txt; ambas cargas verifican el mismo SHA-256 y tamaño.  
 **SHA-256 de la fuente original:** `3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c`.  
 **Tamaño:** 856.213 bytes; 838.144 caracteres decodificados UTF-8; 1.793 líneas.  
 **Estado de esta rama:** expediente de reconstrucción e índices preparado para revisión. No se fusiona ni modifica `main`.
@@ -37,11 +37,26 @@ Esta limitación no impide revisar los índices y documentos de reconstrucción 
 - [Recuperación y grafo documental](RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — archivos, ramas, PR, ZIP, investigación y tareas por recuperar.
 - [Índice de enlaces originales](FUENTES_URL_ORIGINALES.md) — URLs halladas en la fuente; no se inventan direcciones faltantes.
 
+
+## Reconstrucciones temáticas derivadas
+
+La carpeta reconstrucciones contiene documentos nuevos derivados de la bitácora: concepto y sistemas; biología, evolución y criterios científicos; prototipos/entradas/pruebas; investigación CC; dirección artística/audio/accesibilidad; y catálogo de documentos perdidos y reconstruidos. Se etiquetan como reconstrucciones desde la fuente y no como archivos originales recuperados.
+
+Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
+
 ## Separación de proyectos
 
 C.I.S.P.P.H. es un proyecto académico independiente. Sus documentos, personas, requisitos, acuerdos y entregas no forman parte del canon, runtime, hoja de ruta ni backlog de Ecos del Cosmos. Se conserva su contexto en su propio expediente, y solo se señalan metodologías o herramientas que podrían estudiarse como referencia, sin trasladar decisiones.
 
 El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `archivo/EON` del repositorio principal se tratan como archivo histórico de Ecos del Cosmos; la palabra GENESIS o una numeración coincidente no basta para deducir que dos elementos pertenecen al mismo proyecto.
+
+
+## Documentos fuente del repositorio que complementan este expediente
+
+- archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt — concepto histórico temprano.
+- archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt — Documento Maestro de concepto 1.0, corte 11-oct-2026.
+- archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt — Registro Maestro v1.6, corte 14-oct-2026.
+- PROGRESO.md y docs/PROGRESO.md — cronologías de progreso distintas; no fusionar por nombre.
 
 ## Estados usados en toda la reconstrucción
 
