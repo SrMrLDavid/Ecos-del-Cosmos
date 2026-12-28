@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "juego/**"
+      - "docs/**"
+      - "README.md"
       - ".github/workflows/ecos-godot-validation.yml"
   pull_request:
     branches: [main]
@@ -58,7 +60,7 @@ jobs:
           for SCRIPT in $(find juego/pruebas -maxdepth 1 -type f -name 'prueba_*.gd' -printf '%f\n' | sort)
           do
             case "$SCRIPT" in
-              prueba_audio.gd|prueba_navegacion.gd|prueba_pantalla.gd|prueba_pausa.gd|prueba_jugable.gd) continue ;;
+              prueba_audio.gd|prueba_navegacion.gd|prueba_pantalla.gd|prueba_pausa.gd) continue ;;
             esac
             echo "::group::$SCRIPT"
             if [ "$SCRIPT" = "prueba_cinematica_fases.gd" ]; then
@@ -93,6 +95,31 @@ jobs:
           timeout 180s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_apertura_visual.gd
           test "$(find artifacts/visual-review -maxdepth 1 -type f -name 'apertura_*.png' | wc -l)" -eq 16
 
+
+      - name: Capture menu, options, protocell, admin and pause on Compatibility
+        env:
+          ECOS_ADMIN_TOOLS: "1"
+        run: |
+          set -euo pipefail
+          timeout 180s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 ECOS_ADMIN_TOOLS=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_revision_visual.gd
+
+      - name: Capture loading screen and four dioramas
+        run: |
+          set -euo pipefail
+          timeout 180s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_carga_visual.gd
+
+      - name: Capture first-division microcinematic on Compatibility
+        run: |
+          set -euo pipefail
+          timeout 180s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_microcinematica_visual.gd
+
+      - name: Verify complete rendered evidence
+        run: |
+          set -euo pipefail
+          COUNT="$(find artifacts/visual-review -maxdepth 1 -type f -name '*.png' | wc -l)"
+          echo "Capturas renderizadas: $COUNT"
+          test "$COUNT" -eq 34
+
       - name: Upload rendered evidence
         uses: actions/upload-artifact@v4
         with:
@@ -115,17 +142,25 @@ jobs:
           ignored = sorted({p.parent.relative_to(root).as_posix() for p in root.rglob(".gdignore")})
           excluded_audio = sorted(p.relative_to(root).as_posix() for p in (root / "audio").glob("*.mp3"))
           ignored_set = set(ignored)
+          included_count = 0
+          included_bytes = 0
           with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
               for current, dirs, files in os.walk(root):
                   current_path = pathlib.Path(current)
                   rel_current = current_path.relative_to(root)
-                  dirs[:] = [d for d in dirs if d != ".godot" and (rel_current / d).as_posix() not in ignored_set]
+                  dirs[:] = [d for d in dirs if d not in (".godot", "capturas") and (rel_current / d).as_posix() not in ignored_set]
                   for name in sorted(files):
                       p = current_path / name
                       rel = p.relative_to(root).as_posix()
                       if name == ".gdignore" or (rel.startswith("audio/") and p.suffix.lower() == ".mp3"):
                           continue
                       z.write(p, f"Ecos-del-Cosmos/{rel}")
+                      included_count += 1
+                      included_bytes += p.stat().st_size
+              for p in pathlib.Path("docs").rglob("*"):
+                  if p.is_file():
+                      z.write(p, f"Ecos-del-Cosmos/documentacion/{p.relative_to('docs').as_posix()}")
+              z.write("README.md", "Ecos-del-Cosmos/README_REPOSITORIO.md")
               z.write("docs/GUIA_PRUEBAS_010A.md", "INSTRUCCIONES_PRUEBA_010A.md")
               manifest = [
                   "Ecos del Cosmos — paquete fuente de pruebas ORIGIN 001 / 010A",
@@ -137,6 +172,9 @@ jobs:
                   "MP3 no referenciados por el catalogo activo y con derechos de grabacion no verificados:",
                   *[f"  - {p}" for p in excluded_audio],
                   "Cache .godot omitida; Godot la regenera al importar.",
+                  "Capturas temporales de CI en juego/capturas omitidas; las PNG se publican en el artefacto visual.",
+                  f"Archivos no ignorados incluidos: {included_count}; bytes sin comprimir: {included_bytes}.",
+                  "La documentacion del repositorio se incluye bajo Ecos-del-Cosmos/documentacion/.",
                   "Las demas escenas, scripts, datos, pruebas y recursos no ignorados se incluyen.",
               ]
               z.writestr("MANIFIESTO_PAQUETE_010A.txt", "\n".join(manifest) + "\n")
@@ -145,6 +183,9 @@ jobs:
           if size >= 200 * 1024 * 1024:
               raise SystemExit("El ZIP supera el limite operativo de 200 MiB; no se publicara.")
           PY
+          ZIP_PATH="$(find artifacts/package -maxdepth 1 -type f -name '*.zip' -print -quit)"
+          unzip -t "$ZIP_PATH"
+          (cd artifacts/package && sha256sum "$(basename "$ZIP_PATH")" > "$(basename "$ZIP_PATH").sha256" && sha256sum -c "$(basename "$ZIP_PATH").sha256")
           mkdir -p artifacts/package_verify
           unzip -q artifacts/package/*.zip -d artifacts/package_verify
           PKG_PROJECT="$GITHUB_WORKSPACE/artifacts/package_verify/Ecos-del-Cosmos"
@@ -152,11 +193,15 @@ jobs:
           timeout 30s "$GODOT" --headless --audio-driver Dummy --path "$PKG_PROJECT" --quit-after 6
           timeout 90s "$GODOT" --headless --audio-driver Dummy --path "$PKG_PROJECT" --script res://pruebas/prueba_arquitectura.gd
           timeout 90s "$GODOT" --headless --audio-driver Dummy --path "$PKG_PROJECT" --script res://pruebas/prueba_supervivencia_ambiental.gd
+          timeout 90s "$GODOT" --headless --audio-driver Dummy --path "$PKG_PROJECT" --script res://pruebas/prueba_recursos_activos_paquete.gd
+          timeout 90s "$GODOT" --headless --audio-driver Dummy --path "$PKG_PROJECT" --script res://pruebas/prueba_consola_admin.gd
+          timeout 90s "$GODOT" --headless --audio-driver Dummy --path "$PKG_PROJECT" --script res://pruebas/prueba_jugable.gd
+          timeout 90s "$GODOT" --verbose --headless --audio-driver Dummy --path "$PKG_PROJECT" --script res://pruebas/prueba_cinematica_fases.gd
 
       - name: Upload source test candidate
         uses: actions/upload-artifact@v4
         with:
           name: ecos-del-cosmos-010A-source-${{ github.sha }}
-          path: artifacts/package/*.zip
+          path: artifacts/package/*
           if-no-files-found: error
           retention-days: 14

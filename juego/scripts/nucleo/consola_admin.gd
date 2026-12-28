@@ -17,7 +17,17 @@ var entrada_comando: LineEdit
 var salida: RichTextLabel
 var aviso: Label
 
+static func herramientas_habilitadas() -> bool:
+	# La consola es una herramienta de desarrollo; no aparece por defecto en builds de distribución.
+	return OS.is_debug_build() or OS.get_environment("ECOS_ADMIN_TOOLS") == "1"
+
 func _ready() -> void:
+	if not herramientas_habilitadas():
+		visible = false
+		process_mode = Node.PROCESS_MODE_DISABLED
+		set_process(false)
+		set_process_unhandled_input(false)
+		return
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_crear_interfaz()
 	set_process_unhandled_input(true)

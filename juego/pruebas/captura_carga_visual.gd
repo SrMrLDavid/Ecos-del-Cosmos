@@ -2,20 +2,24 @@ extends SceneTree
 ## Capturas de revisión visual de 010A.4: pantalla de carga y los cuatro dioramas.
 ## Se ejecuta con Xvfb y renderizador Compatibility; los PNG son artefactos temporales de CI.
 
-const RUTA_CAPTURAS := "res://capturas"
+func _ruta_salida() -> String:
+	var raiz := OS.get_environment("GITHUB_WORKSPACE")
+	if raiz.is_empty():
+		raiz = ProjectSettings.globalize_path("res://..")
+	return raiz.path_join("artifacts/visual-review")
 
 func _initialize() -> void:
 	call_deferred("_ejecutar")
 
 func _guardar(nombre: String) -> bool:
-	var directorio := ProjectSettings.globalize_path(RUTA_CAPTURAS)
+	var directorio := _ruta_salida()
 	var error_dir := DirAccess.make_dir_recursive_absolute(directorio)
 	if error_dir != OK and error_dir != ERR_ALREADY_EXISTS:
 		push_error("No se pudo crear el directorio de capturas: %s" % error_dir)
 		return false
 	var imagen := root.get_texture().get_image()
-	if imagen == null or imagen.is_empty():
-		push_error("El viewport no produjo una imagen para %s." % nombre)
+	if imagen == null or imagen.is_empty() or imagen.get_width() != 1280 or imagen.get_height() != 720:
+		push_error("El viewport no produjo una imagen 1280×720 válida para %s." % nombre)
 		return false
 	var ruta := directorio.path_join(nombre)
 	var error := imagen.save_png(ruta)
@@ -26,6 +30,7 @@ func _guardar(nombre: String) -> bool:
 	return true
 
 func _ejecutar() -> void:
+	DisplayServer.window_set_size(Vector2i(1280, 720))
 	root.size = Vector2i(1280, 720)
 	await process_frame
 	Partida.semilla = 731
