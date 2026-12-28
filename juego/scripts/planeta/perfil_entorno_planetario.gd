@@ -4,7 +4,6 @@ extends RefCounted
 ## Si falla la carga, el mundo debe conservar su cielo procedural de respaldo.
 
 const RUTA_BASE := "res://recursos_planetarios/hdri/"
-const RUTA_CATALOGO := "res://recursos_planetarios/hdri/index.json"
 const IRRADIANCIA_MAXIMA := 18.876
 const TAMANO_RADIANZA_MOVIL := Sky.RADIANCE_SIZE_64
 
@@ -18,15 +17,9 @@ var _irradiancia := 0.0
 func _init(datos_catalogo: Dictionary = {}) -> void:
 	catalogo = datos_catalogo if not datos_catalogo.is_empty() else cargar_catalogo()
 
-static func cargar_catalogo(ruta: String = RUTA_CATALOGO) -> Dictionary:
-	if not FileAccess.file_exists(ruta):
-		push_warning("PerfilEntornoPlanetario: no existe el catálogo HDRI: %s" % ruta)
-		return {}
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(ruta))
-	if not parsed is Dictionary:
-		push_warning("PerfilEntornoPlanetario: catálogo HDRI inválido.")
-		return {}
-	return parsed
+static func cargar_catalogo() -> Dictionary:
+	# La lectura y validación de JSON se centraliza en Datos.
+	return Datos.catalogo("perfiles_hdri")
 
 ## Selección estable por elevación local y sentido de movimiento del sol.
 ## La dirección astronómica real sigue procediendo del sistema orbital del planeta.
@@ -98,3 +91,13 @@ func color_sol_actual() -> Color:
 
 func irradiancia_actual() -> float:
 	return _irradiancia
+
+func restaurar_fallback(entorno: Environment) -> void:
+	if entorno == null:
+		return
+	if entorno.sky == cielo_actual:
+		entorno.sky = null
+	entorno.background_mode = Environment.BG_COLOR
+	entorno.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	clave_actual = ""
+	cielo_actual = null

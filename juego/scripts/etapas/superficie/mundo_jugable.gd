@@ -251,6 +251,7 @@ func _ciclo_dia() -> void:
 			(estrellas.material_override as StandardMaterial3D).albedo_color.a = 1.0 - smoothstep(-0.12, 0.25, elev)
 			disco_sol.global_position = camara.global_position + s * 8000.0
 			return
+		perfil_entorno.restaurar_fallback(env)
 	# Fallback original: mundos sin atmósfera templada o si falla la carga HDRI.
 	var dia := smoothstep(-0.12, 0.25, elev)
 	var crepusculo := clampf(1.0 - absf(elev) * 5.0, 0.0, 1.0)

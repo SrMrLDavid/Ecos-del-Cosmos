@@ -18,6 +18,7 @@ const ESQUEMAS := {
 	"controles": {"raiz": "acciones", "campos": {"teclas": "list"}},
 	"calidad": {"raiz": "perfiles", "campos": {"nombre": "str", "nivel": "num", "particulas": "num", "paso_modelado": "num",
 		"paso_modelado_int": "num", "hz_animacion": "num", "msaa": "num", "escala_3d_min": "num", "glow": "bool"}},
+	"perfiles_hdri": {"raiz": "perfiles", "campos": {"file": "str", "sun": "v3", "elevation": "num", "sunColour": "v3", "sunIrradiance": "num", "skyColour": "v3"}},
 }
 
 static var _cache: Dictionary = {}
