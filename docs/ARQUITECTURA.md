@@ -2,7 +2,7 @@
 
 ```
 juego/scripts/
-  nucleo/    Ajustes, Cargador (autoload), Consejos, Partida (guardado v2), Escala, Etapas
+  nucleo/    Ajustes, Cargador (autoload), Consejos, Partida (estado), Partidas (persistencia/guardado v2), Escala, Etapas
   ciencia/   Universo, Ciencia  (determinista, sin dibujo)
   planeta/   PlanetaProc, FormasPlaneta
   etapas/
@@ -28,9 +28,9 @@ Reglas: la simulación (`Sim*`, `Mundo*`) nunca dibuja ni toca nodos; se prueba 
 
 ## Convenciones (las hace cumplir `pruebas/prueba_arquitectura.gd`)
 1. **La simulación no dibuja ni lee entrada.** `ciencia/*`, `sim_*.gd`, `mundo_micro`, `genoma`, `escala`, `etapas`, `sdf_malla` y `version` no usan nodos, `Input`, `get_tree()`, `preload` ni archivos.
-2. **Solo `Partida`, `Ajustes` y `Datos` tocan archivos.**
-3. **Los números de diseño viven en `juego/datos/*.json`** (hábitats, partes, escalas, locomoción) y se leen con `Datos.catalogo()/obtener()`. No se copian al código. Un id inexistente devuelve `{}` y deja el motivo en `Datos.errores`.
-4. **Cada catálogo tiene esquema** en `Datos.ESQUEMAS`; `Datos.validar_todo()` debe devolver una lista vacía. Un catálogo nuevo se agrega ahí.
+2. **Persistencia y archivos:** `Partidas` gestiona las ranuras/archivos de guardado (temporales, respaldo, hash y migración); `Partida` coordina el estado de la sesión; `Ajustes` guarda preferencias; `Datos` lee y valida catálogos. No afirmar que `Partida` sea el único módulo de guardado.
+3. **Los números de diseño viven en `juego/datos/*.json`** (hábitats, partes, escalas, locomoción, microbios, sonidos y perfiles) y se leen con `Datos.catalogo()/obtener()/seccion()`. No se copian al código. Un id inexistente devuelve `{}` y deja el motivo en `Datos.errores`.
+4. **Catálogos con esquema:** ocho catálogos están registrados en `Datos.ESQUEMAS`; `microbios.json` y `sonidos.json` son JSON auxiliares consumidos por el runtime pero no tienen esquema en esa lista en el corte auditado. Se deben registrar o documentar explícitamente como excepciones y validarlos antes de considerarlos cubiertos por `Datos.validar_todo()`.
 5. `null` en un JSON significa «sin límite físico»; `MundoMicro.perfil()` lo convierte a ±INF.
 
 ## Guardado v2
