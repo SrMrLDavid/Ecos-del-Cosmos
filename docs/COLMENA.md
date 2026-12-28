@@ -250,3 +250,11 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - Se comprobó que ya existen `Genoma`, `Criatura`, `SimCelula`, `datos/locomocion.json`, `Sintesis` y `Sonido`; por tanto no se deben recrear ni fusionar sin motivo. Las brechas probables se centran en conectores anatómicos tipados, simetría opcional, canales/eventos de animación, locomoción contextual avanzada y sincronización expresiva propia.
 - `Sintesis` y `Sonido` siguen separados; la referencia Spore Audio se utiliza solo para estudiar arquitectura de instrumentos, eventos y metadatos, no para reutilizar grabaciones.
 - Se marcó `juego/character/character_audio.gd` como candidato con procedencia pendiente y `juego/src/` como familia externa que no debe mezclarse con scripts propios sin revisar su origen.
+
+
+### Auditoría comparativa Spore ↔ Ecos — 27-dic-2026
+
+- [Estudio 005 — animación, anatomía, VFX, materiales y correspondencia con main](referencias/spore/estudios/2026-12-27_ESTUDIO_005_animacion_anatomia_vfx_materiales_y_main.md) — primera ronda ampliada basada en muestras legibles con hashes y árboles completos por subfamilia; compara los patrones observados con Genoma, Criatura, SimCelula, Microbios, Eventos, audio, materiales y shaders presentes. No se modificó el runtime.
+- Corte de árboles: 49.994 Game & Graphics + 29.771 Spore Audio + 1 Player Creations = 79.766 archivos privados localizados; el árbol global recursivo se truncó, pero los dos subárboles principales se consultaron por separado sin truncamiento. En Ecos, `juego/` tiene 13.357 archivos en el corte `201033bd9b0462734b2d17efd393971db7e03540`.
+- Próxima fase: atribución/licencias y grafo de dependencias del contenido de `juego/`, seguido de lotes de animación, anatomía/rig/LOD, VFX, materiales/shaders, terreno, UI y datos de comportamiento. No traducir ni fusionar masivamente hasta comprobar consumidores, pruebas y rendimiento.
+- 010A continúa pendiente de prueba y aceptación expresa del PO; 010B/Entrada 011 permanecen bloqueadas.
