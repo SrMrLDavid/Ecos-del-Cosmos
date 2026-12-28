@@ -53,6 +53,7 @@ La carpeta reconstrucciones contiene documentos derivados de la bitácora, etiqu
 - 09_ANALISIS_TRES_FRAGMENTOS_GDSCRIPT.md — análisis preservado de PlanetaProcedural, CriaturaJugador y GestorFrecuenciasEcos.
 - 10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md — cobertura y procedencia del libro de ideas recuperado entre PR #1, #14, #33 y #63.
 - 11_MATRIZ_RECONCILIACION_FUENTES_MAESTRAS_Y_PROGRESO.md — jerarquía y relación entre documentos de concepto, registros históricos, progreso y Colmenas.
+- 12_MAPA_ANEXOS_Y_RECONSTRUCCIONES.md — correspondencia entre los 14 anexos del Registro v1.6 y los archivos derivados.
 
 Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
 
