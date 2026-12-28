@@ -49,6 +49,12 @@ Fuentes concretas:
 
 Los estados R1/R2/R3 describen la existencia de revisión documentada, no ciencia cerrada, no aprobación del PO ni implementación. El cierre pendiente es revisar cada subclaim, dato, fecha, proxy y URL y asegurar que la fuente citada realmente lo respalde. La reconstrucción científica 04 y el índice `fuentes_cientificas/README.md` describen este alcance. No se sobrescriben los documentos originales de PR #1/#63 ni se fusionan.
 
+## Colmena y manifiesto de PR #63
+
+La Colmena histórica de la rama PR #63 se preservó como snapshot en `fuentes_colmena/COLMENA_PR63_SNAPSHOT.md`. Su blob de origen fue `a7f8e03199955bef8a1894ed5fd55d86a4f05ed3` y tenía 263.331 caracteres.
+
+Se generó `MANIFIESTO_PR63_128_ARCHIVOS.md` desde la lista completa de archivos cambiados de PR #63: 128 rutas; 38 fuentes copiadas al expediente (1 Colmena, 27 auditorías, 6 documentos científicos y 4 fichas de ideas); 90 rutas siguen en la rama original y no se han duplicado aquí. La existencia de las rutas restantes en la PR no implica que se hayan auditado íntegramente.
+
 ## ZIP y entregas que deben preservarse
 
 La bitácora hace referencia, entre otras, a:
