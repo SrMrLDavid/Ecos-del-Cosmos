@@ -114,6 +114,7 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 - reconstrucciones/29 — reconciliación del primer despertar, manzana/recipiente, origen cósmico, colisiones y alcance ORIGIN 001/002; no elige canon narrativo.
 - reconstrucciones/30 — reauditoría estática M-01–M-04 sobre main, con ocho catálogos JSON, recursos planetarios y cobertura de pruebas; no sustituye ejecución Godot.
 - reconstrucciones/31 — inventario de prototipos HTML y búsqueda de artefactos ejecutables; distingue artefacto privado, ZIP editable, Entrada 010 Godot y C.I.S.P.P.H.; los binarios HTML no están localizados.
+- reconstrucciones/32 — cotejo de arquitectura actual y ORIGIN 001/002, cinemática de colisiones, pruebas CI #94 y evaluación visual del impacto.
 
 ## Estados usados en toda la reconstrucción
 
