@@ -36,7 +36,7 @@ Separar tres responsabilidades sin crear simulaciones paralelas:
 
 ## Límites y seguridad de diseño
 
-- Los umbrales y sensibilidades de los perfiles son valores de ejemplo, no mediciones científicas ni parámetros ya calibrados.
+- Los umbrales y sensibilidades de los perfiles son valores de ejemplo, no mediciones científicas ni parámetros ya calibrados. La distancia de cada estímulo declara su unidad y el tiempo usa el reloj de etapa en segundos; no se mezclan µm, mm y unidades de juego.
 - Los sensores propuestos de química, temperatura y resonancia no están implementados.
 - El selector no es una IA completa, no aprende y no genera objetivos. Solo arbitra candidatos válidos.
 - No se añadió un segundo bus de eventos, gestor de locomoción, motor de IA ni gestor de audio.
