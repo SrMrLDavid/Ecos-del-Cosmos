@@ -37,9 +37,11 @@ Se conserva referencia a prototipo HTML/JavaScript inicial (ecos-del-cosmos-edit
 **Reconstrucciones elaboradas en esta carpeta:**
 - 01_CONCEPTO_Y_SISTEMAS.md: visión y sistemas.
 - 02_BIOLOGIA_EVOLUCION_Y_CRITERIOS_CIENTIFICOS.md: biología, evolución, decisiones del PO y CC.
-- 03_CRONOLOGIA_PROTOBITOS_Y_ENTRADAS.md: prototipos y entradas con estados de prueba.
+- 03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS.md: prototipos y entradas con estados de prueba.
 - 04_CIENCIAS_CC_Y_REFERENCIAS_PENDIENTES.md: estado recuperado de investigación científica y vacíos.
 - 05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD.md: historia de dirección visual, audio y accesibilidad.
+- 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md: reconstrucción detallada del segundo tramo de entradas.
+- 08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md: índice de los catorce anexos completos ya preservados dentro del Registro Maestro v1.6.
 
 Estas reconstrucciones se basan en la bitácora y llevan esa etiqueta. No sustituyen archivos fuente perdidos ni constituyen una nueva aprobación de diseño.
 
