@@ -272,3 +272,5 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - No se han copiado recursos/código propietarios de Spore. No se ha cambiado runtime ni formato de partidas. El código aún requiere parseo/pruebas con Godot 4.7.2 y revisión antes de considerarse integrable.
 - **Regla de avance:** continuar creando lotes originales preparados en el repositorio principal; fusionarlos con sistemas existentes por adaptadores/migraciones verificadas, no agregarlos como subsistemas paralelos. La integración a `juego/` queda bloqueada hasta validar cada lote.
 - 010A sigue pendiente de aceptación del usuario; 010B/Entrada 011 continúan bloqueadas.
+
+- El Lote 001 se amplió a **11 archivos**: incluye también `EcosClipAnatomico`, `EcosPerfilMaterialOrganico`, eventos biológicos con límites de frecuencia y perfiles de materiales orgánicos. La PR #68 sigue en borrador; su rama no está fusionada y los scripts aún no se han validado en Godot.
