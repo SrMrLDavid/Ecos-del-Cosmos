@@ -1,0 +1,49 @@
+# Archivo histórico y reconstrucción documental — Ecos del Cosmos
+
+**Corte de recepción:** 28-dic-2026  
+**Fuente primaria:** documento suministrado por el PO en esta conversación, nombre recibido: `Texto pegado(2).txt`.  
+**SHA-256 de la fuente original:** `3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c`.  
+**Tamaño:** 856.213 bytes; 838.144 caracteres decodificados UTF-8; 1.793 líneas.  
+**Estado de esta rama:** expediente de reconstrucción e índices preparado para revisión. No se fusiona ni modifica `main`.
+
+## Propósito y principio de conservación
+
+Esta carpeta organiza la recuperación histórica de ideas, investigaciones, decisiones, propuestas, pruebas, entregas, errores y referencias de Ecos del Cosmos. No sustituye documentos especializados, fuentes originales, ZIP, scripts, ramas ni conversaciones. Su función es conectarlos y mantener su procedencia.
+
+La reconstrucción se basa en la fuente entregada, los documentos y ramas que se han podido contrastar y el estado vivo consultado de GitHub/Trello. Cuando el contenido original no está disponible, se registra como recuperable o sin verificar; nunca se rellena con suposiciones.
+
+## Fuente primaria: limitación actual de publicación
+
+La fuente original fue leída íntegramente y su copia exacta está conservada como adjunto original de esta conversación. **Todavía no se ha replicado su contenido bruto a un archivo de este repositorio.** No se sustituirá por una extracción normalizada que pueda introducir anotaciones de lectura o alterar caracteres. El SHA, tamaño, estructura y prueba de lectura quedan registrados en [REGISTRO_LECTURA_E_INTEGRIDAD.md](REGISTRO_LECTURA_E_INTEGRIDAD.md). La incorporación del original a GitHub queda pendiente de una transferencia sin pérdida.
+
+Esta limitación no impide revisar los índices y documentos de reconstrucción de esta rama, pero significa que esta rama no debe presentarse como si ya contuviera el archivo bruto íntegro.
+
+## Navegación
+
+- [Registro de lectura e integridad](REGISTRO_LECTURA_E_INTEGRIDAD.md) — extensión, hash, duplicados, cobertura y límite de transferencia.
+- [Mapa de las seis consolidaciones](MAPA_SEIS_CONSOLIDACIONES.md) — contenido, procedencia y temas recuperados de cada parte.
+- [Cronología y evolución de Ecos del Cosmos](CRONOLOGIA_Y_DECISIONES.md) — etapas, entradas, cambios y decisiones que aparecen en la fuente.
+- [Conflictos y matriz de estados](CONFLICTOS_Y_ESTADOS.md) — diferencias entre versiones, vigencia y aceptación.
+- [C.I.S.P.P.H. separado](CISPPH_SEPARADO.md) — contexto académico independiente, sin transferencia automática al juego.
+- [Recuperación y grafo documental](RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — archivos, ramas, PR, ZIP, investigación y tareas por recuperar.
+- [Índice de enlaces originales](FUENTES_URL_ORIGINALES.md) — URLs halladas en la fuente; no se inventan direcciones faltantes.
+
+## Separación de proyectos
+
+C.I.S.P.P.H. es un proyecto académico independiente. Sus documentos, personas, requisitos, acuerdos y entregas no forman parte del canon, runtime, hoja de ruta ni backlog de Ecos del Cosmos. Se conserva su contexto en su propio expediente, y solo se señalan metodologías o herramientas que podrían estudiarse como referencia, sin trasladar decisiones.
+
+El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `archivo/EON` del repositorio principal se tratan como archivo histórico de Ecos del Cosmos; la palabra GENESIS o una numeración coincidente no basta para deducir que dos elementos pertenecen al mismo proyecto.
+
+## Estados usados en toda la reconstrucción
+
+`vigente`, `histórica`, `propuesta`, `pendiente`, `recuperable`, `en_conflicto`, `obsoleta_pendiente_de_autorización` y `sin_verificar`. También se distingue decisión del PO, implementación, integración, CI, prueba manual, prueba física/de dispositivo y aceptación expresa.
+
+## Reglas de no pérdida
+
+1. No borrar ni sobrescribir fuentes históricas.
+2. No convertir propuestas en decisiones ni pruebas automatizadas en pruebas físicas.
+3. Conservar los distintos números de Entrada, ORIGIN, EON, subentrega, PR y versión con su fecha.
+4. No fusionar las PR #1, #63 o #68 por el hecho de que contengan documentos relevantes.
+5. No mezclar material privado/proprietario de Spore con recursos originales del juego.
+6. No fusionar documentos homónimos (por ejemplo, `PROGRESO.md` raíz y `docs/PROGRESO.md`) sin comparación semántica y procedencia.
+7. La Colmena enlaza este archivo y sus documentos derivados; no copia los contenidos completos.
