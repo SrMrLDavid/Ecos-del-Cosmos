@@ -65,3 +65,18 @@ La PR #5 `[BORRADOR] Estudios 001–002 e inventario maestro P1/P2` sigue abiert
 ## 7. Verificación
 
 Se verificó en GitHub que `main` contiene los diez CSV, los dos estudios, el índice y README bajo `docs/referencias/spore/`, y que `referencias/spore-archivo/` aparece como submódulo apuntando al commit privado fijado. No se descargó ni se verificó localmente cada uno de los 21.366 objetos LFS durante esta operación.
+
+## 8. Ampliación posterior: inventario completo de Spore Audio
+
+La revisión recursiva del árbol del submódulo fijado encontró que `Spore Audio/` contiene 29.771 archivos (29.775 entradas contando 4 directorios), no solo las carpetas raíz visibles en el primer listado. Sus familias principales son `audio~/` (29.485 archivos), `0x061AD433/` (275), `extra~/` (9) y `audio_mouthmap~/` (1), más `config.properties`.
+
+Se generaron cinco CSV de inventario:
+- `docs/referencias/spore/manifiestos/INVENTARIO_SPORE_AUDIO_parte_01.csv` a `parte_05.csv`.
+- Se registran rutas, extensión, tamaño de blob Git y SHA del blob; no se decodifican archivos de sonido.
+- Extensiones principales: 20.411 `.snr`, 8.848 `.prop_t`, 289 `.pd`, 79 `.pdr`, 65 `.instrument`, 41 `.sns`, además de otros formatos.
+
+Se creó [Estudio 003 — inventario y arquitectura de Spore Audio](../referencias/spore/estudios/2026-12-27_ESTUDIO_003_audio_inventario_y_arquitectura.md). Se leyeron muestras de configuración, metadatos de lip-sync, definición de instrumento y patch Pure Data. Esto permite estudiar separación de muestra/instrumento/evento, sincronización expresiva y patrones rítmicos, sin reutilizar audio original.
+
+El árbol `Player Creations/` tiene una entrada: `config.properties`; no se encontró contenido adicional en ese directorio dentro del snapshot fijado.
+
+**Conteo corregido del archivo central:** 49.994 Game & Graphics + 29.771 Spore Audio + 1 Player Creations = **79.766 archivos**. Los diez primeros CSV cubren solo Game & Graphics; los cinco nuevos cubren Spore Audio. El inventario total de tres familias no equivale a inspección individual de cada archivo.
