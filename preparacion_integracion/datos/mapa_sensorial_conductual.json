@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "estado": "preparacion_no_runtime",
+  "fuentes_runtime_verificadas": [
+    {
+      "id": "fotorreceptor",
+      "tipo": "sensor",
+      "modalidad": "luz",
+      "estado": "runtime_observado",
+      "evidencia": "Genoma.PARTES y partes.json lo catalogan; SimCelula.peligro() pasa su presencia a MundoMicro.peligro().",
+      "limite": "La fuente examinada demuestra modificación de peligro, no un sistema completo de visión ni fototrofia."
+    },
+    {
+      "id": "mecanorreceptor",
+      "tipo": "sensor",
+      "modalidad": "mecanica",
+      "estado": "runtime_observado",
+      "evidencia": "SimCelula.ancho_deteccion() amplía la ventana de detección del pulso; direccion_pulso() expone el vector hacia su origen.",
+      "limite": "No demuestra reconocimiento general de objetos ni audición."
+    },
+    {
+      "id": "fuente_termica",
+      "tipo": "dato_ambiental",
+      "modalidad": "termica",
+      "estado": "dato_disponible_sin_receptor_confirmado",
+      "evidencia": "SimCelula.direccion_fuente() devuelve dirección hacia MundoMicro.fuente() si existe fuente.",
+      "limite": "No se encontró un rasgo termorreceptor en partes.json ni un filtro sensorial asociado en Genoma."
+    },
+    {
+      "id": "boca",
+      "tipo": "rasgo_de_alimentacion",
+      "modalidad": "no_aplica",
+      "estado": "runtime_observado",
+      "evidencia": "SimCelula._moleculas() amplía el alcance de recogida si tiene boca; Criatura representa la abertura.",
+      "limite": "No es un sensor por sí mismo; no inferir percepción química por ingerir partículas."
+    },
+    {
+      "id": "espinas",
+      "tipo": "rasgo_defensivo",
+      "modalidad": "no_aplica",
+      "estado": "runtime_observado",
+      "evidencia": "SimCelula.paso() reduce el daño de membrana cuando hay espinas.",
+      "limite": "La defensa actual no equivale a una decisión conductual autónoma."
+    },
+    {
+      "id": "entrada_mov",
+      "tipo": "intencion_externa",
+      "modalidad": "no_aplica",
+      "estado": "runtime_observado",
+      "evidencia": "SimCelula.paso(dt, mov) recibe una dirección deseada desde fuera de la simulación.",
+      "limite": "La simulación aplica movimiento, pero este archivo no demuestra que exista una política autónoma de decisión."
+    }
+  ],
+  "principio": "Los mundos y simulaciones producen observaciones; una política puede convertirlas en intenciones; SimCelula y las físicas de cada etapa conservan la autoridad para validar y aplicar resultados."
+}
