@@ -80,3 +80,7 @@ La lista de 86 URLs del documento primario está en `FUENTES_URL_ORIGINALES.md`.
 4. Relacionar cada CC con sistemas de Ecos solo después de revisar relevancia y etapa, no por asociación temática automática.
 5. No cambiar `CONTENIDO_CIENTIFICO.md` ni fusionar PR #1/#63 por el hecho de archivar estos snapshots.
 
+
+
+## 7. Verificación externa posterior
+- [Reconstrucción 34 — Verificación externa de fuentes CC-44–CC-52](../reconstrucciones/34_VERIFICACION_EXTERNA_FUENTES_CC44_CC52.md): spot-check de metadatos, resúmenes y límites de fuentes Nature/Communications Earth & Environment/Berkeley News; no cierra las 55 afirmaciones.
