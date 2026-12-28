@@ -100,3 +100,63 @@ jobs:
           path: artifacts/visual-review/*.png
           if-no-files-found: error
           retention-days: 14
+
+
+      - name: Package and verify source test candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/package
+          python3 - <<'PY'
+          import os, pathlib, zipfile
+          root = pathlib.Path("juego")
+          sha = os.environ["GITHUB_SHA"]
+          out = pathlib.Path("artifacts/package") / f"Ecos-del-Cosmos-010A-{sha[:12]}.zip"
+          ignored = sorted({p.parent.relative_to(root).as_posix() for p in root.rglob(".gdignore")})
+          excluded_audio = sorted(p.relative_to(root).as_posix() for p in (root / "audio").glob("*.mp3"))
+          ignored_set = set(ignored)
+          with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+              for current, dirs, files in os.walk(root):
+                  current_path = pathlib.Path(current)
+                  rel_current = current_path.relative_to(root)
+                  dirs[:] = [d for d in dirs if d != ".godot" and (rel_current / d).as_posix() not in ignored_set]
+                  for name in sorted(files):
+                      p = current_path / name
+                      rel = p.relative_to(root).as_posix()
+                      if name == ".gdignore" or (rel.startswith("audio/") and p.suffix.lower() == ".mp3"):
+                          continue
+                      z.write(p, f"Ecos-del-Cosmos/{rel}")
+              z.write("docs/GUIA_PRUEBAS_010A.md", "INSTRUCCIONES_PRUEBA_010A.md")
+              manifest = [
+                  "Ecos del Cosmos — paquete fuente de pruebas ORIGIN 001 / 010A",
+                  f"Codigo SHA: {sha}",
+                  "Tipo: proyecto fuente Godot 4.7.2; no incluye ejecutable ni APK.",
+                  "Exclusiones preservadas en GitHub (no borradas):",
+                  "Carpetas con .gdignore:",
+                  *[f"  - {p}/" for p in ignored],
+                  "MP3 no referenciados por el catalogo activo y con derechos de grabacion no verificados:",
+                  *[f"  - {p}" for p in excluded_audio],
+                  "Cache .godot omitida; Godot la regenera al importar.",
+                  "Las demas escenas, scripts, datos, pruebas y recursos no ignorados se incluyen.",
+              ]
+              z.writestr("MANIFIESTO_PAQUETE_010A.txt", "\n".join(manifest) + "\n")
+          size = out.stat().st_size
+          print(f"Paquete: {out} ({size} bytes); carpetas .gdignore={len(ignored)}; MP3 excluidos={len(excluded_audio)}")
+          if size >= 200 * 1024 * 1024:
+              raise SystemExit("El ZIP supera el limite operativo de 200 MiB; no se publicara.")
+          PY
+          mkdir -p artifacts/package_verify
+          unzip -q artifacts/package/*.zip -d artifacts/package_verify
+          PKG_PROJECT="$GITHUB_WORKSPACE/artifacts/package_verify/Ecos-del-Cosmos"
+          "$GODOT" --headless --audio-driver Dummy --editor --path "$PKG_PROJECT" --import --quit
+          timeout 30s "$GODOT" --headless --audio-driver Dummy --path "$PKG_PROJECT" --quit-after 6
+          timeout 90s "$GODOT" --headless --audio-driver Dummy --path "$PKG_PROJECT" --script res://pruebas/prueba_arquitectura.gd
+          timeout 90s "$GODOT" --headless --audio-driver Dummy --path "$PKG_PROJECT" --script res://pruebas/prueba_supervivencia_ambiental.gd
+
+      - name: Upload source test candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecos-del-cosmos-010A-source-${{ github.sha }}
+          path: artifacts/package/*.zip
+          if-no-files-found: error
+          retention-days: 14
