@@ -194,3 +194,14 @@ Portar el adaptador de supervivencia a la escena 3D y conectar datos/fisiología
 ## Addendum de verificación del conteo — 28-dic-2026
 
 Run `52199669298`: todos los capturadores finalizaron correctamente; falló únicamente la aserción que esperaba 34 archivos. El inventario real es 50 PNG 1280×720 (16 capturas + 16 diagnósticos de apertura, 8 revisión, 6 carga/dioramas, 4 microcinemática). Se corrige la aserción, no se reduce la evidencia.
+
+
+## 15. Resultado de revisión renderizada completa — 28-dic-2026
+
+- Run `52200553840` SUCCESS en main SHA `be8f6650700fdf9eaab455421fe5844cdcf45681`. La descarga de Godot 4.7.2 fue validada por SHA; se añadió caché y reintento usando el endpoint oficial tras un 403 transitorio en el run anterior.
+- Batería completa de pruebas y smoke test SUCCESS. Se ejecutaron apertura, revisión de menú/opciones/protocélula/admin/pausa, carga/dioramas y primera división.
+- Se publicaron 50 PNG, todos 1280×720 (16 capturas principales de apertura, 16 diagnósticos duplicados, 8 de revisión, 6 de carga/dioramas y 4 de microcinemática).
+- Revisión visual: el impactor sí llega a contactar con el planeta en el montaje actual; aparecen fragmentos/eyección breve, pero el planeta conserva casi toda su forma. Por tanto, el fallo de casi-acierto se corrige en esta semilla, pero la destrucción planetaria espectacular y la reacreción multicuerpo del PO siguen pendientes.
+- Menú, opciones y pausa se renderizan; siguen siendo prototipos de paneles planos. La protocélula y las hijas de primera división se ven demasiado lisas/azules y la división aún necesita una lectura orgánica más clara. Los dioramas de carga varían, pero conservan el overlay de carga. No se declara completado el estilo artesanal stop-motion ni el menú dinámico de universo.
+- El diseño del vídeo se preserva en `docs/DISEÑO_COLISION_MULTICUERPO_REACRECION_ORIGIN002.md`; la referencia es visual, no una fuente de assets.
+- ZIP fuente verificado: 26.865.124 bytes, 1.918 archivos, 47.945.004 bytes sin comprimir; SHA-256 `9303d0a4a07aa7a988f5708d816a3d1b508caca134ef989a632534d5f3358ccc`. No incluye ejecutable ni APK.

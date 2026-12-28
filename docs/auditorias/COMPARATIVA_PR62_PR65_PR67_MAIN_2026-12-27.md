@@ -38,3 +38,10 @@
 3. Mantener la consola #65 como herramienta de desarrollo, invisible por defecto en builds de distribución.
 4. Mantener en main los avances #67 ya idénticos; diseñar multicuerpo como modelo agregado antes de portarlo.
 5. No declarar 010A aceptada ni abrir 010B/Entrada 011 hasta que el PO pruebe el paquete exacto y lo acepte.
+
+
+## Revisión visual del vídeo y de main — 28-dic-2026
+
+El vídeo del PO se inspeccionó como referencia visual: muestra fragmentación de cuerpos planetarios, dispersión de material y un remanente. No se copian bloques ni assets. En la captura actual de main, el impactor toca el objetivo y aparecen fragmentos, pero el planeta permanece casi intacto; es una colisión de dos cuerpos, no una destrucción multicuerpo. La secuencia objetivo y sus pruebas quedan documentadas en `docs/DISEÑO_COLISION_MULTICUERPO_REACRECION_ORIGIN002.md`.
+
+La revisión de 50 PNG confirma que menú/opciones/pausa funcionan a 1280×720, pero siguen con paneles planos; la protocélula y las hijas son demasiado lisas/azules; la división se entiende, pero requiere animación de membrana/orgánulos más orgánica. No se declara terminado el estilo stop-motion ni el menú dinámico de universo.

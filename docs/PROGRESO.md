@@ -65,3 +65,12 @@ Commit `16e8bebfd078e5da9523588951219b46fab18cac`:
 ## Corrección del inventario visual — 28-dic-2026
 
 La apertura produce 16 capturas principales y 16 diagnósticos adicionales; junto con 8 imágenes de revisión, 6 de carga/dioramas y 4 de microcinemática, la cobertura total correcta es **50 PNG 1280×720**. El run `52199669298` completó las cuatro familias y falló solo por el contador esperado de 34. Se corrigió la aserción a 50; no se eliminan ni reducen capturas.
+
+
+## CI y revisión visual completa — 28-dic-2026
+
+- Run `52200553840` SUCCESS en main SHA `be8f6650700fdf9eaab455421fe5844cdcf45681`: importación, pruebas, smoke test, cuatro familias de captura y verificación de paquete.
+- Se generaron 50 PNG 1280×720: 16 capturas de apertura + 16 diagnósticos duplicados + 8 revisión de pantallas + 6 carga/dioramas + 4 microcinemática.
+- El impactor hace contacto en la semilla capturada; hay fragmentación breve, pero el planeta queda casi intacto. La destrucción/reacreción multicuerpo del PO queda como diseño de ORIGIN 002.
+- Menú, opciones y pausa responden; el aspecto artesanal stop-motion y la navegación dinámica del universo siguen pendientes. Protocélula/división requieren una animación más orgánica.
+- Paquete fuente verificado: 26.865.124 bytes, 1.918 archivos, SHA-256 `9303d0a4a07aa7a988f5708d816a3d1b508caca134ef989a632534d5f3358ccc`. No contiene ejecutable/APK.

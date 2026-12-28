@@ -148,3 +148,15 @@ Los cinco mundos históricos de Entrada 023 están disponibles en PlanetaLab con
 ### Corrección del conteo de capturas — 28-dic-2026
 
 El run `52199669298` completó sin errores las cuatro familias de captura (apertura, revisión de menú/protocélula/admin/pausa, carga/dioramas y microcinemática). La verificación final falló solo porque el workflow esperaba 34 PNG; el script de apertura también genera 16 diagnósticos `diagnostico_cap_*.png`, por lo que el total correcto es **50**: 16 capturas de apertura + 16 diagnósticos + 8 revisión + 6 carga/dioramas + 4 microcinemática. Se corrige el control a 50, sin eliminar imágenes.
+
+
+## Colisión multicuerpo y reacreción — visión preservada para ORIGIN 002
+
+Se inspeccionó el vídeo de referencia aportado por el PO y se documentó la secuencia deseada: contacto inequívoco, destrucción, fragmentos, disco de escombros, reacreción y nuevo planeta con material de los cuerpos participantes. Se conserva también el resultado biológico variable (esterilización, supervivencia parcial o futura abiogénesis). El diagnóstico visual actual confirma contacto, pero el planeta queda casi intacto. Diseño y pruebas futuras: [DISEÑO_COLISION_MULTICUERPO_REACRECION_ORIGIN002.md](DISEÑO_COLISION_MULTICUERPO_REACRECION_ORIGIN002.md).
+
+## Evidencia de CI — 28-dic-2026
+
+- Run [52200553840](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/52200553840) terminó SUCCESS sobre `be8f6650700fdf9eaab455421fe5844cdcf45681`.
+- Batería de pruebas, importación y smoke test: SUCCESS. Capturas Compatibility: 50 PNG 1280×720, todas las cuatro familias completas. El control incluye 16 capturas de apertura y 16 diagnósticos duplicados, 8 de revisión, 6 de carga/dioramas y 4 de microcinemática.
+- ZIP fuente: 26.865.124 bytes, 1.918 archivos, SHA-256 `9303d0a4a07aa7a988f5708d816a3d1b508caca134ef989a632534d5f3358ccc`. No incluye ejecutable ni APK.
+- La aceptación de 010A sigue siendo del PO; 010B y Entrada 011 permanecen bloqueadas.
