@@ -117,7 +117,7 @@ func crear_interfaz() -> void:
 	fila.add_child(nivel)
 	var volver := TemaHud.boton("Volver", 18)
 	volver.custom_minimum_size = Vector2(125, 58)
-	volver.pressed.connect(func(): Cargador.ir_a("res://escenas/planeta_lab.tscn", false))
+	volver.pressed.connect(func(): get_tree().change_scene_to_file("res://escenas/planeta_lab.tscn"))
 	fila.add_child(volver)
 
 func cambiar_material(paso: int) -> void:
