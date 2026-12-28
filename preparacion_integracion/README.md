@@ -65,3 +65,11 @@ Los dos lotes suman ahora 16 archivos en esta rama. Los GDScript siguen pendient
 - `datos/matriz_partes_actuales.json`: inventario de las seis partes del catálogo actual y su representación comprobada.
 - `datos/pruebas_compatibilidad_anatomica.json`: casos declarativos positivos/negativos, aún no ejecutados en Godot.
 - `INFORME_LOTE_005.md`: hallazgo de la ruta de boca y decisiones de arquitectura.
+
+
+## Lote 006 — patrones opcionales de simetría
+
+- `contratos/patron_simetria_anatomica.gd`: valida modos, orden, eje y variación sin generar geometría.
+- `datos/patrones_simetria.json`: seis patrones que incluyen asimetría, radial, bilateral, rotacional, helicoidal y colonia irregular.
+- `datos/pruebas_patrones_simetria.json`: seis casos declarativos positivos/negativos.
+- `INFORME_LOTE_006.md`: reglas, límites y validación pendiente.
