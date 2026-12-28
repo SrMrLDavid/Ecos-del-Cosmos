@@ -156,3 +156,6 @@ Se añadió [Estudio 004 — correspondencia entre referencias Spore y sistemas 
 ## Estudio 005 — comparación ampliada con main
 
 [Estudio 005 — animación, anatomía, VFX, materiales y correspondencia con main](estudios/2026-12-27_ESTUDIO_005_animacion_anatomia_vfx_materiales_y_main.md). Incluye hashes de muestras, recuentos verificados por subárbol, comparación con módulos existentes de Ecos y un protocolo previo a cualquier traducción/fusión. La consulta global de la raíz privada quedó truncada; los árboles separados de Game & Graphics y Audio sí se consultaron completos. El estudio no afirma inspección individual de cada archivo.
+
+
+[Resumen por familias de Game & Graphics](manifiestos/RESUMEN_FAMILIAS_GAME_GRAPHICS_2026-12-27.csv) — 509 familias inmediatas, 49.994 archivos. [Resumen por familias de Spore Audio](manifiestos/RESUMEN_FAMILIAS_AUDIO_2026-12-27.csv) — 29.771 archivos en cinco grupos inmediatos. Son instrumentos de navegación del inventario; no equivalen a inspección individual.
