@@ -83,6 +83,7 @@ Se conserva referencia a prototipo HTML/JavaScript inicial (ecos-del-cosmos-edit
 - 13_MATRIZ_SISTEMAS_DEPENDENCIAS_Y_TRAZABILIDAD.md: relaciones entre sistemas y dependencias.
 - 14_MATRIZ_EVIDENCIAS_PRUEBAS_Y_ACEPTACION.md: pruebas históricas y puertas de aceptación.
 - 15_RECONCILIACION_DE_FUENTES_MAESTRAS_Y_LINEAS_DE_PROGRESO.md: cotejo de concepto, registros maestros y progreso.
+- 16_ESTADO_RECUPERACION_14_ANEXOS.md: cotejo de nombres individuales en main y estado de reconstrucción.
 - fuentes_cientificas/README.md: índice de snapshots del documento CC-01–CC-55, matriz, cuatro puntos de control y actualización del GOE.
 - fuentes_auditorias/README.md: índice de 27 snapshots de auditorías técnicas y propuestas desde PR #63.
 
