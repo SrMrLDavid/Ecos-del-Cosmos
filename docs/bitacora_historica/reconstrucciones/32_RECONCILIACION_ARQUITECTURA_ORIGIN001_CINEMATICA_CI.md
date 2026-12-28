@@ -86,7 +86,7 @@ La selección es determinista por semilla. El catálogo indica explícitamente q
 - gas que escapa;
 - número de fragmentos/satélites y destino simplificado del impactor.
 
-El modelo limita el remanente a un mínimo del 52% y conserva el balance de masa dentro de tolerancia. No es hidrodinámica, gravedad N-body, ecuación de estado ni predicción astrofísica. La vista usa el resultado para construir la coreografía.
+El modelo limita el remanente a un mínimo del 52% y conserva el balance de masa dentro de tolerancia. No es hidrodinámica, gravedad N-body, ecuación de estado ni predicción astrofísica. La vista usa el resultado para construir la coreografía. La matriz funcional actual añade tres límites concretos: la escena crea un solo proyectil principal aunque muestre varios cuerpos orbitales; `T_ENTRE_CHOQUES` no se consume y `cantidad_satelites` no se lee. El modelo puede calcular destinos de masa que la coreografía todavía no representa como satélites o impactos múltiples.
 
 La clase está en `scripts/vista/` aunque es un modelo puro; `docs/ARQUITECTURA.md` propone evaluar moverla a `scripts/ciencia/` en una estabilización posterior. No crear una segunda clase ni duplicar su lógica durante esa migración.
 
