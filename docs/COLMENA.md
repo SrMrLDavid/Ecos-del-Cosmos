@@ -383,6 +383,7 @@ La bitácora no solo menciona archivos que hoy pueden faltar: conserva suficient
 - [Análisis de tres fragmentos GDScript](bitacora_historica/reconstrucciones/09_ANALISIS_TRES_FRAGMENTOS_GDSCRIPT.md) — qué aportaban los prototipos iniciales y qué no habían implementado.
 - [Matriz de ideas I-001–I-032](bitacora_historica/reconstrucciones/10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md) — recupera las ideas distribuidas entre PR #1, #14, #33 y #63 sin borrar procedencias ni diferencias de estado.
 - [Matriz de reconciliación de fuentes maestras y progreso](bitacora_historica/reconstrucciones/11_MATRIZ_RECONCILIACION_FUENTES_MAESTRAS_Y_PROGRESO.md) — explica la relación entre concepto temprano, Documento Maestro 1.0, Registro v1.6, los dos PROGRESO y las distintas Colmenas.
+- [Mapa de anexos y reconstrucciones](bitacora_historica/reconstrucciones/12_MAPA_ANEXOS_Y_RECONSTRUCCIONES.md) — relaciona los 14 anexos del Registro v1.6 con los documentos derivados y los huecos especializados.
 - [Índice de fuentes científicas CC-01–CC-55](bitacora_historica/fuentes_cientificas/README.md) — preserva el documento científico original, la matriz de 55 filas y puntos de control desde PR #1 y #63.
 - [Índice de auditorías preservadas de PR #63](bitacora_historica/fuentes_auditorias/README.md) — 27 snapshots de runtime, biología, editor, cinemática, colisiones, audio, continuidad, persistencia e ideas.
 - [Manifiesto PR #63 — 128 archivos](bitacora_historica/MANIFIESTO_PR63_128_ARCHIVOS.md) — inventario íntegro de las 128 fuentes, todas preservadas como snapshots.
