@@ -25,8 +25,8 @@
 
 El contenido de los 14 anexos está preservado textualmente dentro de Registro v1.6, pero todavía conviene crear documentos derivados más específicos para:
 
-1. La narrativa temprana «El primer despertar» y su comparación con el replanteamiento de cinemática del 25-dic.
-2. La referencia de construcción HTML y la recuperación/ausencia real del prototipo navegable original.
+1. La comparación detallada del misterio temprano «El primer despertar» con el replanteamiento posterior de cinemática y origen del universo.
+2. La recuperación física del prototipo HTML ejecutable y su comparación funcional con la prueba 3D de Entrada 010.
 3. La comparación detallada de dirección artística Anexo 05 vs guía visual Anexo 07 vs dirección artesanal posterior.
 4. El diseño M-01–M-04 del Anexo 06 frente a auditoría biológica de PR #63, evitando asumir aprobación de mecánicas.
 5. El inventario de materiales/recursos de los anexos 05/06 frente a los catálogos actuales y la BibliotecaMaterialesArquitectura.
