@@ -96,6 +96,12 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 - archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt — Registro Maestro v1.6, corte 14-oct-2026.
 - PROGRESO.md y docs/PROGRESO.md — cronologías de progreso distintas; no fusionar por nombre.
 
+## Matrices de reconstrucción y reconciliación
+
+- reconstrucciones/13_MATRIZ_SISTEMAS_DEPENDENCIAS_Y_TRAZABILIDAD.md — sistemas, relaciones y límites de evidencia.
+- reconstrucciones/14_MATRIZ_EVIDENCIAS_PRUEBAS_Y_ACEPTACION.md — clases de prueba y aceptación.
+- reconstrucciones/15_RECONCILIACION_DE_FUENTES_MAESTRAS_Y_LINEAS_DE_PROGRESO.md — fuentes maestras y secuencias de progreso cotejadas.
+
 ## Estados usados en toda la reconstrucción
 
 `vigente`, `histórica`, `propuesta`, `pendiente`, `recuperable`, `en_conflicto`, `obsoleta_pendiente_de_autorización` y `sin_verificar`. También se distingue decisión del PO, implementación, integración, CI, prueba manual, prueba física/de dispositivo y aceptación expresa.
