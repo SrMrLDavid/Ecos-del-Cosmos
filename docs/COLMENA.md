@@ -292,3 +292,12 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - Se corrigió el adaptador para que el canal de audio no se despache dos veces: los canales visuales se notifican por `Eventos`, mientras que el audio se solicita únicamente por la puerta `Sonido` y solo si existe la receta. Esto evita que un suscriptor de audio y el adaptador reproduzcan el mismo efecto simultáneamente.
 - Se parsearon los JSON de eventos y perfiles; comparación automatizada en esta sesión entre `juego/datos/locomocion.json` y `preparacion_integracion/datos/perfiles_locomocion.json`: **4 perfiles, 0 discrepancias** en velocidad real y velocidad de juego.
 - La validación GDScript sigue pendiente: no se declara que los scripts compilen hasta ejecutarlos con Godot 4.7.2 y probar el adaptador.
+
+
+### Preparación activa de integración — Lote 003 (28-dic-2026)
+
+- Se añadió `EcosAdaptadorMaterialOrganico`, que configura materiales Godot existentes mediante perfiles biológicos sin duplicar `BibliotecaMaterialesArquitectura` ni `TemaArtesanal`.
+- El adaptador aplica rugosidad, translucidez, doble cara, emisión y mapa normal opcional; expone variación cromática para un futuro generador de malla/textura y advierte cuando el relieve carece de mapa normal.
+- Se añadieron casos declarativos de aceptación para membrana, tejido y mineral poroso. Son criterios de prueba, no resultados de ejecución.
+- Fuentes comparadas: biblioteca PBR arquitectónica, texturas UI artesanales y materiales de `Criatura`. No se modificó el runtime ni se copiaron recursos privados.
+- Validación GDScript pendiente con Godot 4.7.2; el JSON de perfiles y sus casos se parseó y se comprobó que los tres perfiles tienen caso correspondiente.
