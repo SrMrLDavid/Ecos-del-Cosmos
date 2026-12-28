@@ -113,13 +113,13 @@ El mismo documento excluye explícitamente la formación planetaria completa por
 4. ¿Qué papel debe conservar el Eco al inicio: señal que guía, huella que se observa, fenómeno ambiguo o combinación todavía no explicada?
 5. ¿Qué evento cósmico se muestra en la apertura y cuánto de su resultado se simula visualmente sin invadir ORIGIN 002?
 6. ¿Qué pistas tempranas se entienden de inmediato y cuáles solo adquieren sentido después?
-7. ¿Cuál es la historia antigua original que el PO quiere recuperar y comparar antes de elegir canon?
+7. ¿Existe un guion/archivo independiente más completo de la apertura del 18-dic? El concepto general ya está recuperado; falta saber si hay una versión escrita/visual con los 14 planos detallados.
 
 Estas preguntas no bloquean el archivo ni el trabajo de documentación; bloquean afirmar una síntesis narrativa definitiva.
 
 ## 10. Próximos pasos documentales y de producción
 
-1. Localizar la historia antigua del PO y preservarla byte por byte antes de comparar sus ideas con la manzana/recipiente.
+1. La estructura original del 18-dic ya se recuperó desde contexto previo; si existe un guion/archivo independiente, localizarlo y preservarlo antes de reemplazarlo o reescribirlo.
 2. Elaborar un guion de apertura con variantes separadas: despertar celular, zoom cósmico y pistas del recipiente. Mantenerlo como propuesta hasta aprobación.
 3. Definir el contrato de datos de cinemática por semilla: cuerpos, tipo de evento, resultado, destinos de restos, estado de biosfera y transición.
 4. Separar storyboard/puesta en escena de la simulación física; toda animación debe representar el resultado determinista calculado.
