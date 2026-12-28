@@ -1,3 +1,29 @@
+## 0. Clasificación de recuperación: qué significa que un archivo «se haya recuperado»
+
+No todos los nombres de archivo citados en la bitácora tienen el mismo nivel de conservación. En este expediente se usan estas categorías:
+
+| Categoría | Qué existe realmente | Qué puede afirmarse |
+|---|---|---|
+| **Fuente íntegra en main** | Archivo completo localizado en main con ruta y blob SHA | El documento está conservado en el repositorio; no implica que sea vigente |
+| **Texto íntegro dentro de un anexo** | El archivo original se incorporó completo como anexo de otro documento, pero su copia independiente no está verificada | Su contenido textual puede consultarse en el contenedor; no se debe afirmar que el original independiente está presente |
+| **Snapshot de rama/PR** | Copia textual de un documento histórico con ruta, branch y blob SHA | El contenido queda disponible en el expediente; conserva el estado de esa fuente en el corte y no se convierte en estado operativo |
+| **Fragmento o descripción parcial** | Solo quedan fragmentos de código, especificaciones, resultados, nombres de funciones o resumen | Puede documentarse qué hacía o proponía; no puede reconstruirse el código exacto ni atribuirle pruebas inexistentes |
+| **Mencionado por nombre** | Aparece filename/path/título, pero no contenido íntegro recuperado | Se conserva el nombre y se busca; no se inventa el contenido |
+| **Reconstrucción derivada** | Documento nuevo redactado desde la información disponible | Sirve para organizar y enlazar; no reemplaza el original ni hereda su autoría/hash |
+| **Referencia externa** | Repositorio, artículo, herramienta o recurso citado | Debe revisarse fuente, licencia, versión y aplicabilidad antes de reutilizar |
+| **Sin evidencia suficiente** | La bitácora no ofrece detalle para reconstruir con fidelidad | Se registra como hueco; se solicita la fuente o se deja explícitamente sin reconstruir |
+
+### Ejemplos verificados en este expediente
+
+- **Fuente íntegra en main:** `REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt`.
+- **Texto íntegro dentro de anexos:** los 14 anexos dentro del Registro Maestro v1.6; los textos completos están entre líneas 1786–3795, pero no se ha verificado que los 14 archivos independientes estén disponibles con los hashes declarados.
+- **Snapshot de rama/PR:** documento científico CC-01–CC-55, matriz científica, Colmena PR #63, auditorías y fichas de ideas preservadas en `fuentes_ideas/`, `fuentes_cientificas/`, `fuentes_auditorias/`, `fuentes_colmena/` y `fuentes_pr63_complementarias/`.
+- **Fragmento o descripción parcial:** los tres fragmentos GDScript PlanetaProcedural, CriaturaJugador y GestorFrecuenciasEcos, cuyo análisis sí se preservó, pero no el código literal.
+- **Mencionado por nombre / sin evidencia suficiente:** varios ZIP, capturas y scripts que el texto cita sin que el archivo binario se haya localizado en este expediente.
+- **Reconstrucción derivada:** los documentos 01–11 de esta carpeta.
+- **Referencia externa:** repos Spore, Thrive, bibliotecas, recursos científicos y demos; la existencia del enlace no autoriza a copiar activos/código.
+
+
 # Catálogo de documentos, archivos y reconstrucciones históricas
 
 **Propósito:** registrar materiales que la bitácora menciona, distinguir archivos efectivamente encontrados de los que solo se citan y crear documentos nuevos cuando el contenido se pueda reconstruir desde la fuente.  
