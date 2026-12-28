@@ -42,6 +42,7 @@ Se conserva referencia a prototipo HTML/JavaScript inicial (ecos-del-cosmos-edit
 - 05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD.md: historia de dirección visual, audio y accesibilidad.
 - 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md: reconstrucción detallada del segundo tramo de entradas.
 - 08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md: índice de los catorce anexos completos ya preservados dentro del Registro Maestro v1.6.
+- 09_ANALISIS_TRES_FRAGMENTOS_GDSCRIPT.md: análisis recuperado de los tres fragmentos de código iniciales.
 
 Estas reconstrucciones se basan en la bitácora y llevan esa etiqueta. No sustituyen archivos fuente perdidos ni constituyen una nueva aprobación de diseño.
 
