@@ -3,7 +3,7 @@
 **Tipo:** reconstrucción derivada con transcripción literal del bloque fuente. La sección analítica está separada de la fuente y no modifica su contenido.
 **Fuente contenedora:** `archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt`.
 **Blob SHA del contenedor:** `2e1795b8e31ede11f1a984f4ac99f7fe4ea4bc2b`.
-**Rango:** líneas 3261–3445 (rango de extracción del Registro Maestro v1.6).
+**Rango:** líneas 3256–3466 (rango de extracción del Registro Maestro v1.6).
 **Archivo independiente declarado en el Registro:** se conserva dentro de la transcripción; su existencia independiente no se presume.
 
 ## Alcance
@@ -15,6 +15,11 @@ Describe el paquete 016 A–D, módulos, persistencia, controles, limitaciones y
 > La transcripción se mantiene tal como aparece en el contenedor. Se preservan nombres, fechas, controles, cifras, estados y advertencias históricas.
 
 ```text
+ANEXO 11. INFORME DE TRASPASO — ENTRADA 016 COMPLETA
+Archivo fuente: INFORME_PARA_CHATGPT_Y_PENDIENTES_Entrada_016_completa.txt
+SHA-256 de la fuente local al consolidar: 89cb3c11de7fd4ca7dec0dc533c481078142ca41aa466e5d917100e07a20bf40
+---------------------------------------------------------------------
+
 =====================================================================
 ECOS DEL COSMOS — INFORME DE TRASPASO ACTUALIZADO
 Fecha del informe: 12/10/2026
@@ -200,6 +205,27 @@ D. Derrumbes:
 Entrada 017 — Correcciones según la prueba del creador; balance de oxígeno inicial, supervivencia, recogida, audio por planeta, refugios y derrumbes. No introducir nuevos sistemas grandes antes de cerrar errores bloqueantes.
 
 Entrada 018 — Primer prototipo de terreno con malla de superficie más suave por chunks (Surface Nets u otro método), manteniendo datos voxel como base y colisión simplificada. Requiere perfilado en la Radeon HD 4300/4500 y 2 GB RAM; no es una sustitución inmediata del sistema validado.
+
+Entrada 019 — Entidad/amenaza de Estática con presencia espacial real, audio de aproximación limitado y una primera secuencia narrativa/cinemática. Separar terror ambiental de ruido sin contexto.
+
+Entrada 020 — Optimización, menú de opciones, volumen, accesibilidad, exportación Windows y medir tamaño real/RAM/FPS; la meta <500 MB no debe declararse lograda antes de exportar.
+
+Hitos posteriores: arquitectura de construcción más natural, soportes físicamente representados, mejor estabilidad material, agua/huellas/nieve, simulación de fauna y evolución, biomas y sistemas procedurales más amplios, y conectividad/multijugador solo cuando la base local esté estable.
+
+9. ARCHIVOS NUEVOS / IMPORTANTES ENTREGADOS
+
+- `Ecos_del_Cosmos_Entrada_016.zip`: proyecto completo 016 para importar en una carpeta nueva.
+- `INSTRUCCIONES_ENTRADA_016.md`: pruebas completas y controles.
+- `REGISTRO_ENTRADA_016.md`: registro y limitaciones.
+- `docs/BLOQUE_CONCEPTO_011_016.md`: resumen para TXT maestro.
+- `data/audio_notas.json`, `data/vegetacion.json`, `data/refugios.json`, `data/suelos.json`, con actualización de recetas y tecnología.
+
+=====================================================================
+FIN DEL INFORME. PUNTO DE REANUDACIÓN: probar Entrada 016; no declarar validación hasta recibir el log/feedback de Godot del creador.
+=====================================================================
+
+
+---------------------------------------------------------------------
 ```
 
 ## Lectura y reconciliación
