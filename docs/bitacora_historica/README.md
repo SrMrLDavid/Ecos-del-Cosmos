@@ -101,6 +101,7 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 - reconstrucciones/13_MATRIZ_SISTEMAS_DEPENDENCIAS_Y_TRAZABILIDAD.md — sistemas, relaciones y límites de evidencia.
 - reconstrucciones/14_MATRIZ_EVIDENCIAS_PRUEBAS_Y_ACEPTACION.md — clases de prueba y aceptación.
 - reconstrucciones/15_RECONCILIACION_DE_FUENTES_MAESTRAS_Y_LINEAS_DE_PROGRESO.md — fuentes maestras y secuencias de progreso cotejadas.
+- reconstrucciones/16_ESTADO_RECUPERACION_14_ANEXOS.md — estado de los 14 archivos individuales y política de reconstrucción.
 
 ## Estados usados en toda la reconstrucción
 
