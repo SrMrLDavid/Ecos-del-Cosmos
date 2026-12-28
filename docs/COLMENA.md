@@ -176,3 +176,16 @@ Para evitar que las decisiones y los informes portados desde PR #62 queden aisla
 - [Diseño de colisión multicuerpo y reacreción ORIGIN 002](DISEÑO_COLISION_MULTICUERPO_REACRECION_ORIGIN002.md).
 
 La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_PRUEBAS_010A.md). La investigación de Rust/Godot y el estudio N1 se mantienen como decisiones técnicas y referencias; no implican sustituir el runtime Godot por .NET ni reescribir en Rust sin perfilado.
+
+
+## Reorganización integral y catálogo ampliado de eventos — 27-dic-2026
+
+- Nueva directriz del PO: centralizar los GDScript propios en `juego/scripts/` con subcarpetas funcionales; ordenar escenas, datos, recursos, shaders, audio, materiales, pruebas y herramientas; revisar duplicados/funciones compartidas y eliminar solo elementos demostrablemente inútiles.
+- Plan: [PLAN_REORGANIZACION_INTEGRAL_SCRIPTS_RECURSOS_Y_EVENTOS_COSMICOS_2026-12-27.md](PLAN_REORGANIZACION_INTEGRAL_SCRIPTS_RECURSOS_Y_EVENTOS_COSMICOS_2026-12-27.md). Complementa, no sustituye, el [Plan de integración total](PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md).
+- Línea base estructural consultada en main SHA `9ee909469525feaf53150fe66cbefb051f4145b1`: 13.508 archivos versionados; 626 GDScript, 1.709 C#, 395 Rust, 599 escenas TSCN, 2.042 UID. Hay GDScript propios dispersos en raíz y varias carpetas, mientras `juego/scripts/` ya contiene módulos organizados. El repositorio también incluye addons, demos, proyectos externos y bibliotecas; no deben mezclarse con el código propio ni moverse a ciegas.
+- Los nombres repetidos no prueban por sí solos conflictos de Godot: se deben investigar `class_name`, autoloads, rutas, UID, escenas, plugins, dependencias y errores de parseo con log exacto.
+- Se registra una nueva investigación del PO sobre recurrencia de Poincaré. La formulación se matiza: aplica bajo condiciones matemáticas de preservación de medida/espacio de fases finito; no demuestra reconstrucción literal de una manzana en un tiempo concreto ni creación de universos. La especulación narrativa se separa de la cosmología real.
+- Catálogo de eventos ampliado: Big Bang/origen cosmológico; formación tranquila de mundos vírgenes; eventos estelares y galácticos; catástrofes raras; impactos, sobrevuelos, disrupción y lluvia de cuerpos; cambios planetarios y consecuencias biológicas. Cada evento debe ser determinista por semilla, tener condiciones de elegibilidad y distinguir hecho científico de licencia artística.
+- Resultados planetarios: además del planeta remanente, el modelo debe contemplar cero o más lunas, anillos/discos, fragmentos ligados, cometas/asteroides, reacreción y material de escape según masa, composición y momento angular. No todo impacto produce satélites o anillos.
+- No se movió ni eliminó código en esta actualización documental. Próximo paso: reproducir el cierre de Godot con su log exacto, inventariar dependencias/consumidores y ejecutar migraciones pequeñas con pruebas de paridad. 010A sigue pendiente de aceptación; 010B/Entrada 011 bloqueadas.
+- Commit de plan: `159a65754d84e92a4a8a18e9f57f5f7c4e8c7d00`.
