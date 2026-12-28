@@ -3,7 +3,7 @@
 **Tipo:** reconstrucción derivada con transcripción literal del bloque fuente. La sección analítica está separada de la fuente y no modifica su contenido.
 **Fuente contenedora:** `archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt`.
 **Blob SHA del contenedor:** `2e1795b8e31ede11f1a984f4ac99f7fe4ea4bc2b`.
-**Rango:** líneas 3646–3795 (rango de extracción del Registro Maestro v1.6).
+**Rango:** líneas 3649–3795 (rango de extracción del Registro Maestro v1.6).
 **Archivo independiente declarado en el Registro:** se conserva dentro de la transcripción; su existencia independiente no se presume.
 
 ## Alcance
@@ -15,9 +15,6 @@ Plan de arquitectura modular, primer bucle jugable, pasada visual, audio, portad
 > La transcripción se mantiene tal como aparece en el contenedor. Se preservan nombres, fechas, controles, cifras, estados y advertencias históricas.
 
 ```text
-
-
----------------------------------------------------------------------
 ANEXO 14. ARQUITECTURA MODULAR, RUTA JUGABLE Y RELACIÓN CON C.I.S.P.P.H.
 Archivo fuente: Ecos_del_Cosmos_Arquitectura_Modular_Ruta_Jugable_y_CISPPH_14-10-2026.txt
 SHA-256 de la fuente local al consolidar: 92d118a98e2acc17b0eee7fa0260a9bc683459dbd47ed8882e7c4774b5886e88
