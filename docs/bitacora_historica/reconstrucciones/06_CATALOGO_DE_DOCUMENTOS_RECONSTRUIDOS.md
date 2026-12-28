@@ -16,6 +16,14 @@
 | Colmena actual | docs/COLMENA.md | Índice vivo; esta rama añade enlaces a reconstrucciones |
 | Libro de ideas I-001–I-019 | Rama docs/memoria-y-coordinacion, docs/IDEAS.md | Recuperable; no integrado automáticamente |
 
+## 1A. Libro de ideas recuperado desde varias ramas
+
+La cobertura I-001–I-032 se conserva mediante [10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md](10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md) y snapshots en docs/bitacora_historica/fuentes_ideas/. No hay un único IDEAS.md canónico en main al corte revisado:
+- I-001–I-020: PR #1; las filas aparecen también en PR #14 y #33.
+- I-021–I-024: PR #14.
+- I-025–I-028: PR #33.
+- I-029–I-032: fichas separadas en PR #63.
+
 ## 2. Archivos históricos nombrados cuya presencia debe comprobarse
 
 La fuente nombra estos artefactos, pero la mención no demuestra que el binario o versión indicada exista hoy:
