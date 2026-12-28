@@ -80,3 +80,16 @@ Se creó [Estudio 003 — inventario y arquitectura de Spore Audio](../referenci
 El árbol `Player Creations/` tiene una entrada: `config.properties`; no se encontró contenido adicional en ese directorio dentro del snapshot fijado.
 
 **Conteo corregido del archivo central:** 49.994 Game & Graphics + 29.771 Spore Audio + 1 Player Creations = **79.766 archivos**. Los diez primeros CSV cubren solo Game & Graphics; los cinco nuevos cubren Spore Audio. El inventario total de tres familias no equivale a inspección individual de cada archivo.
+
+
+## 9. Segunda ronda comparativa y mapa de familias — 27-dic-2026
+
+Se amplió la comparación con [Estudio 005](../referencias/spore/estudios/2026-12-27_ESTUDIO_005_animacion_anatomia_vfx_materiales_y_main.md), que registra muestras con hash de clips/canales/eventos, gait, rigblocks de criatura y célula, PFX, shader builders, metadatos de comportamiento y terreno, y los módulos actuales equivalentes de Ecos. Se añadieron muestras cruzadas de grasper, helmet, boca celular con referencia de upgrade, segundo gait, caminar y un segundo PFX. El informe distingue datos observados de hipótesis; no interpreta todos los binarios ni declara inspección individual de los 79.766 archivos.
+
+Se generaron dos manifiestos agregados de navegación en `docs/referencias/spore/manifiestos/`:
+- `RESUMEN_FAMILIAS_GAME_GRAPHICS_2026-12-27.csv`: 509 familias inmediatas, 49.994 archivos.
+- `RESUMEN_FAMILIAS_AUDIO_2026-12-27.csv`: 29.771 archivos distribuidos en cinco grupos inmediatos.
+
+También se verificó la documentación de procedencia de I, Voyager en `juego/3RD_PARTY.md` y `juego/IVOYAGER_ASSETS.md`, y los `.gdignore` que mantienen `src/`, `assets/`, `ui_widgets/` y `program/` como material externo/experimental fuera del runtime activo. Esos contenidos se conservan y requieren revisión de licencia, consumidor y utilidad antes de portarlos.
+
+**Resultado:** el archivo privado y el main tienen un mapa de navegación más detallado y una primera comparación técnica más amplia. No se modificó runtime, no se trasladaron recursos, no se borró contenido y no se fusionaron PR.
