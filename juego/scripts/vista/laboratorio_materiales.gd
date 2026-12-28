@@ -134,10 +134,9 @@ func mostrar_material() -> void:
 	if ids.is_empty() or muestra == null:
 		return
 	var id := str(ids[indice])
-	var anterior := muestra.material_override
+	# Materiales y texturas son RefCounted: al retirar la referencia,
+	# Godot los libera cuando dejan de estar en uso.
 	muestra.material_override = null
-	if anterior:
-		anterior.free()
 	var nuevo := BibliotecaMaterialesArquitectura.crear_material(id, calidad)
 	if nuevo == null:
 		panel_estado.text = "No se pudo cargar el material. Se conserva la vista sin textura."
