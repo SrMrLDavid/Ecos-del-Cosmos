@@ -33,7 +33,8 @@ Esta limitación no impide revisar los índices y documentos de reconstrucción 
 - [Cronología y evolución de Ecos del Cosmos](CRONOLOGIA_Y_DECISIONES.md) — etapas, entradas, cambios y decisiones que aparecen en la fuente.
 - [Conflictos y matriz de estados](CONFLICTOS_Y_ESTADOS.md) — diferencias entre versiones, vigencia y aceptación.
 - [C.I.S.P.P.H. separado](CISPPH_SEPARADO.md) — contexto académico independiente, sin transferencia automática al juego.
-- [Hallazgos históricos y huecos](HALLAZGOS_HISTORICOS_Y_HUECOS.md) — semillas, entradas, prototipo HTML, ciencia, pruebas, dirección artística, Spore y vacíos concretos.\n- [Recuperación y grafo documental](RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — archivos, ramas, PR, ZIP, investigación y tareas por recuperar.
+- [Hallazgos históricos y huecos](HALLAZGOS_HISTORICOS_Y_HUECOS.md) — semillas, entradas, prototipo HTML, ciencia, pruebas, dirección artística, Spore y vacíos concretos.
+- [Recuperación y grafo documental](RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — archivos, ramas, PR, ZIP, investigación y tareas por recuperar.
 - [Índice de enlaces originales](FUENTES_URL_ORIGINALES.md) — URLs halladas en la fuente; no se inventan direcciones faltantes.
 
 ## Separación de proyectos
