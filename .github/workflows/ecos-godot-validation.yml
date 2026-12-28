@@ -94,6 +94,7 @@ jobs:
           mkdir -p artifacts/visual-review
           timeout 180s xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --audio-driver Dummy --path juego --rendering-method gl_compatibility --rendering-driver opengl3 --script res://pruebas/captura_apertura_visual.gd
           test "$(find artifacts/visual-review -maxdepth 1 -type f -name 'apertura_*.png' | wc -l)" -eq 16
+          test "$(find artifacts/visual-review -maxdepth 1 -type f -name 'diagnostico_cap_*.png' | wc -l)" -eq 16
 
 
       - name: Capture menu, options, protocell, admin and pause on Compatibility
@@ -118,7 +119,7 @@ jobs:
           set -euo pipefail
           COUNT="$(find artifacts/visual-review -maxdepth 1 -type f -name '*.png' | wc -l)"
           echo "Capturas renderizadas: $COUNT"
-          test "$COUNT" -eq 34
+          test "$COUNT" -eq 50
 
       - name: Upload rendered evidence
         uses: actions/upload-artifact@v4
