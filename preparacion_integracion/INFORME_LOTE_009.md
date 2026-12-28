@@ -36,7 +36,7 @@ Ecos ya tiene un modelo ambiental celular con gradientes y moléculas, pero no u
 - `contratos/perfil_poblacion.gd`: rol ecológico, dieta, mínimos, objetivos, capacidad y recursos.
 - `contratos/estado_poblacion.gd`: instantánea agregada, distribución por etapas, presión de recursos y tendencia.
 - `contratos/perfil_lod_poblacional.gd`: distancias con unidad explícita, intervalos de actualización y límite de agentes detallados.
-- `contratos/selector_lod_poblacional.gd`: selección determinista entre detalle individual, grupo local, población agregada y estado dormante; importancia/amenaza fuerzan detalle.
+- `contratos/selector_lod_poblacional.gd`: selección determinista entre detalle individual, grupo local, población agregada y estado dormante; importancia/amenaza solicitan detalle y declaran si necesitan una reserva prioritaria cuando el presupuesto normal está lleno.
 - `datos/mapa_ecologia_actual.json`: fuentes actuales y brechas.
 - `datos/perfiles_poblacionales.json`: nichos originales de productor, consumidor, descomponedor y simbionte; todos propuestos.
 - `datos/perfiles_lod_ecologico.json`: dos perfiles provisionales no medidos.
@@ -44,8 +44,8 @@ Ecos ya tiene un modelo ambiental celular con gradientes y moléculas, pero no u
 
 ## Validación realizada y pendiente
 
-- Los cuatro JSON se parsearon correctamente: cuatro perfiles de población, dos perfiles LOD, dos casos de población y seis casos LOD; se verificaron IDs únicos, referencias y orden de umbrales/frecuencias.
+- Los cuatro JSON se parsearon correctamente: cuatro perfiles de población, dos perfiles LOD, dos casos de población y ocho casos LOD; se verificaron IDs únicos, referencias, orden de umbrales/frecuencias y presupuesto de detalle. Un caso importante/amenaza puede solicitar una reserva prioritaria explícita.
 - GDScript no se ha parseado ni ejecutado con Godot 4.7.2; no se afirma compilación.
-- Pendiente: pruebas headless de niveles LOD, conservación de tendencias y consistencia de conteos agregados.
+- Pendiente: pruebas headless de niveles LOD, reservas prioritarias, conservación de tendencias y consistencia de conteos agregados.
 - Pendiente: benchmarks de CPU/RAM con 1–2 GB de RAM y GPU Compatibility antigua; los radios y frecuencias no están calibrados.
 - No se modificó `juego/`, escenas, autoloads ni partidas guardadas.
