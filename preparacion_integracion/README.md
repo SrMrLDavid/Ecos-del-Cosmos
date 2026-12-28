@@ -41,3 +41,10 @@ Inspeccionar fuentes → documentar evidencia y licencia → mapear consumidores
 - `ARQUITECTURA_ETAPAS_Y_REUTILIZACION.md`: dirección de arquitectura completa, con preparación paralela de etapas futuras sin declarar que ya son jugables.
 
 Los dos lotes suman ahora 16 archivos en esta rama. Los GDScript siguen pendientes de parseo en Godot 4.7.2; el espejo JSON ya fue parseado y comparado en esta sesión con el catálogo runtime: los cuatro perfiles coinciden exactamente.
+
+
+## Lote 003 — adaptación de materiales biológicos
+
+- `contratos/adaptador_material_organico.gd`: configura un `BaseMaterial3D` existente con un perfil biológico; no crea otra biblioteca ni carga texturas.
+- `datos/pruebas_perfiles_materiales.json`: casos de aceptación declarativos para membrana, tejido y mineral; todavía no son pruebas ejecutadas.
+- `INFORME_LOTE_003.md`: comparación con `BibliotecaMaterialesArquitectura`, `TemaArtesanal` y materiales actuales de `Criatura`.
