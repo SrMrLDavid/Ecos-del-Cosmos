@@ -44,7 +44,7 @@ Separar tres responsabilidades sin crear simulaciones paralelas:
 
 ## Validación realizada y pendiente
 
-- Los cuatro JSON del lote se parsearon correctamente. Se verificaron cinco perfiles sensoriales con estado explícito, cuatro ejemplos de intención y cuatro casos de intención declarativos; se corrigió una discrepancia de ID en el caso del selector y se volvió a comprobar la referencia esperada.
+- Los cuatro JSON del lote se parsearon correctamente. Se verificaron cinco perfiles sensoriales con estado explícito, cuatro ejemplos de intención y cuatro casos de intención declarativos; también se comprobó que los candidatos válidos del selector existen en el catálogo y que el resultado esperado pertenece a esos candidatos.
 - Los GDScript no se han parseado ni ejecutado con Godot 4.7.2; la herramienta Godot no está disponible en este entorno.
 - Pendiente: pruebas headless de entradas válidas/inválidas, empate de prioridad, direcciones nulas, perfiles con alcance omitido y compatibilidad de datos.
 - Pendiente: medir coste de percepción y conducta por organismo y definir frecuencias de actualización/LOD para poblaciones grandes.
