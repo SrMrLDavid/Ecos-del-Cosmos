@@ -3,7 +3,7 @@
 **Tipo:** reconstrucción derivada con transcripción literal del bloque fuente. La sección analítica está separada de la fuente y no modifica su contenido.
 **Fuente contenedora:** `archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt`.
 **Blob SHA del contenedor:** `2e1795b8e31ede11f1a984f4ac99f7fe4ea4bc2b`.
-**Rango:** líneas 3581–3645 (rango de extracción del Registro Maestro v1.6).
+**Rango:** líneas 3579–3648 (rango de extracción del Registro Maestro v1.6).
 **Archivo independiente declarado en el Registro:** se conserva dentro de la transcripción; su existencia independiente no se presume.
 
 ## Alcance
@@ -15,6 +15,8 @@ Corte del 14-10-2026: estado de Entradas 006–018, prueba reportada, prioridade
 > La transcripción se mantiene tal como aparece en el contenedor. Se preservan nombres, fechas, controles, cifras, estados y advertencias históricas.
 
 ```text
+ANEXO 13. INFORME DE TRASPASO — ENTRADA 018, 14-10-2026
+Archivo fuente: INFORME_PARA_CHATGPT_Y_PENDIENTES_Entrada_018_14-10-2026.txt
 SHA-256 de la fuente local al consolidar: a51073b5830f7149388b56d6ec2dee371440d1e94bf55691ad5caa448412b46a
 ---------------------------------------------------------------------
 
@@ -80,6 +82,9 @@ Meta inmediata: una región de Oryos y un objetivo que se pueda completar. El ju
 9. NOTAS DE VERACIDAD
 
 La prueba reportada corresponde a la descripción del creador. No se ejecutó Godot desde este entorno para verificar el resultado. Los objetivos futuros —texturas nuevas, modelo suave, IA social avanzada, portado total del HTML y bucle jugable completo— no están implementados todavía.
+
+
+---------------------------------------------------------------------
 ```
 
 ## Lectura y reconciliación
