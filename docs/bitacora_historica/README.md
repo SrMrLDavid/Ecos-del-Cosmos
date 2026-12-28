@@ -1,0 +1,109 @@
+# Archivo histórico y reconstrucción documental — Ecos del Cosmos
+
+**Corte de recepción:** 28-dic-2026  
+**Fuente primaria:** documento suministrado por el PO, inicialmente recibido como Texto pegado(2).txt y vuelto a adjuntar como Texto pegado.txt; ambas cargas verifican el mismo SHA-256 y tamaño.  
+**SHA-256 de la fuente original:** `3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c`.  
+**Tamaño:** 856.213 bytes; 838.144 caracteres decodificados UTF-8; 1.793 líneas.  
+**Estado de esta rama:** expediente de reconstrucción e índices preparado para revisión. No se fusiona ni modifica `main`.
+
+## Propósito y principio de conservación
+
+Esta carpeta organiza la recuperación histórica de ideas, investigaciones, decisiones, propuestas, pruebas, entregas, errores y referencias de Ecos del Cosmos. No sustituye documentos especializados, fuentes originales, ZIP, scripts, ramas ni conversaciones. Su función es conectarlos y mantener su procedencia.
+
+La reconstrucción se basa en la fuente entregada, los documentos y ramas que se han podido contrastar y el estado vivo consultado de GitHub/Trello. Cuando el contenido original no está disponible, se registra como recuperable o sin verificar; nunca se rellena con suposiciones.
+
+## Fuente primaria: limitación actual de publicación
+
+La fuente original fue leída íntegramente y su copia exacta está conservada como adjunto original de esta conversación. **Todavía no se ha replicado su contenido bruto a un archivo de este repositorio.** No se sustituirá por una extracción normalizada que pueda introducir anotaciones de lectura o alterar caracteres. El SHA, tamaño, estructura y prueba de lectura quedan registrados en [REGISTRO_LECTURA_E_INTEGRIDAD.md](REGISTRO_LECTURA_E_INTEGRIDAD.md). La incorporación del original a GitHub queda pendiente de una transferencia sin pérdida.
+
+Esta limitación no impide revisar los índices y documentos de reconstrucción de esta rama, pero significa que esta rama no debe presentarse como si ya contuviera el archivo bruto íntegro.
+
+## Estado de incorporación
+
+- Rama: `archivo/bitacora-maestra-2026-12-28`.
+- Base: main `9a8a59ba327ffb78a06f504d5b1e10d73f70b041`.
+- PR #69: https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/69 — abierta, borrador y sin fusionar.
+- Trello BIT-001: https://trello.com/c/FGYpHf9J/68-bit-001-recuperar-y-reconciliar-la-bit%C3%A1cora-hist%C3%B3rica-integral — En progreso.
+- La fuente bruta exacta todavía no está en GitHub; ver el registro de integridad.
+
+## Navegación
+
+- [Registro de lectura e integridad](REGISTRO_LECTURA_E_INTEGRIDAD.md) — extensión, hash, duplicados, cobertura y límite de transferencia.
+- [Mapa de las seis consolidaciones](MAPA_SEIS_CONSOLIDACIONES.md) — contenido, procedencia y temas recuperados de cada parte.
+- [Cronología y evolución de Ecos del Cosmos](CRONOLOGIA_Y_DECISIONES.md) — etapas, entradas, cambios y decisiones que aparecen en la fuente.
+- [Conflictos y matriz de estados](CONFLICTOS_Y_ESTADOS.md) — diferencias entre versiones, vigencia y aceptación.
+- [C.I.S.P.P.H. separado](CISPPH_SEPARADO.md) — contexto académico independiente, sin transferencia automática al juego.
+- [Hallazgos históricos y huecos](HALLAZGOS_HISTORICOS_Y_HUECOS.md) — semillas, entradas, prototipo HTML, ciencia, pruebas, dirección artística, Spore y vacíos concretos.
+- [Recuperación y grafo documental](RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — archivos, ramas, PR, ZIP, investigación y tareas por recuperar.
+- [Índice de enlaces originales](FUENTES_URL_ORIGINALES.md) — URLs halladas en la fuente; no se inventan direcciones faltantes.
+
+
+## Reconstrucciones temáticas derivadas
+
+La carpeta reconstrucciones contiene documentos derivados de la bitácora, etiquetados como reconstrucciones y no como archivos originales recuperados:
+
+- 01_CONCEPTO_Y_SISTEMAS.md — visión y sistemas del videojuego.
+- 02_BIOLOGIA_EVOLUCION_Y_CRITERIOS_CIENTIFICOS.md — biología, evolución, decisiones y límites científicos.
+- 03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS.md — prototipos y Entradas 001–010/016.
+- 04_CIENCIAS_CC_Y_REFERENCIAS_PENDIENTES.md — estado de recuperación, clasificación y pendientes de CC-01–CC-55.
+- 05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD.md — estética, sonido, UI y accesibilidad.
+- 06_CATALOGO_DE_DOCUMENTOS_RECONSTRUIDOS.md — originales hallados, mencionados, ausentes y reglas de reconstrucción.
+- 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md — módulos, geología, HUD, misión y pruebas.
+- 08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md — 14 anexos completos que ya están preservados dentro del Registro Maestro v1.6.
+- 09_ANALISIS_TRES_FRAGMENTOS_GDSCRIPT.md — análisis preservado de PlanetaProcedural, CriaturaJugador y GestorFrecuenciasEcos.
+- 10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md — cobertura y procedencia del libro de ideas recuperado entre PR #1, #14, #33 y #63.
+
+Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
+
+## Fuentes científicas preservadas
+
+La carpeta [fuentes_cientificas](fuentes_cientificas/) contiene snapshots del documento original CC-01–CC-55 de PR #1, la matriz de trazabilidad con 55 filas de PR #63, cuatro puntos de control científicos y la actualización S46/CC-48. El índice `fuentes_cientificas/README.md` explica procedencia, alcance y limitaciones. Estos snapshots recuperan el material que estaba en las ramas históricas; no representan validación científica integral ni aprobación de mecánicas.
+
+## Auditorías y propuestas técnicas recuperadas
+
+La carpeta [fuentes_auditorias](fuentes_auditorias/) preserva 27 snapshots procedentes de PR #63, con sus rutas de origen y blob SHA en el encabezado de cada archivo. Incluye análisis de continuidad de etapas/prototipos, guardados, selector de mundos, editor biológico, morfogénesis, locomoción, animación procedural/IK, órbitas, cataclismos, destrucción, cinemática de origen, microbiología, audio y referencias audiovisuales. El índice `fuentes_auditorias/README.md` describe su cobertura.
+
+Estos informes son fotografías de auditoría/propuesta a las fechas indicadas. No se elevan automáticamente a decisiones vigentes ni sustituyen una prueba de runtime o aceptación del PO.
+
+## Libro de ideas recuperado
+
+Las ideas con ID I-001–I-032 estaban distribuidas entre varias ramas y PR con coberturas distintas. El índice [10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md](reconstrucciones/10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md) enlaza snapshots con su procedencia original:
+
+- I-001–I-020: fuentes_ideas/IDEAS_I001_I020_SNAPSHOT.md (PR #1).
+- I-021–I-024: fuentes_ideas/IDEAS_I021_I024_SNAPSHOT.md (PR #14).
+- I-025–I-028: fuentes_ideas/IDEAS_I025_I028_SNAPSHOT.md (PR #33).
+- I-029–I-032: fichas independientes conservadas desde PR #63.
+
+Los snapshots son copias históricas referenciales. No fusionan las PR, no cambian los estados de las ideas y no convierten propuestas en funcionalidades aprobadas o implementadas.
+
+## Manifiesto de PR #63
+
+El expediente incluye [MANIFIESTO_PR63_128_ARCHIVOS.md](MANIFIESTO_PR63_128_ARCHIVOS.md), con las 128 rutas modificadas por PR #63, los 38 archivos fuente replicados como snapshots y las 90 rutas aún disponibles en la rama original sin duplicar. También se conserva una copia de la Colmena extensa de esa PR en `fuentes_colmena/COLMENA_PR63_SNAPSHOT.md`.
+
+## Separación de proyectos
+
+C.I.S.P.P.H. es un proyecto académico independiente. Sus documentos, personas, requisitos, acuerdos y entregas no forman parte del canon, runtime, hoja de ruta ni backlog de Ecos del Cosmos. Se conserva su contexto en su propio expediente, y solo se señalan metodologías o herramientas que podrían estudiarse como referencia, sin trasladar decisiones.
+
+El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `archivo/EON` del repositorio principal se tratan como archivo histórico de Ecos del Cosmos; la palabra GENESIS o una numeración coincidente no basta para deducir que dos elementos pertenecen al mismo proyecto.
+
+
+## Documentos fuente del repositorio que complementan este expediente
+
+- archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo.txt — concepto histórico temprano.
+- archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt — Documento Maestro de concepto 1.0, corte 11-oct-2026.
+- archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt — Registro Maestro v1.6, corte 14-oct-2026.
+- PROGRESO.md y docs/PROGRESO.md — cronologías de progreso distintas; no fusionar por nombre.
+
+## Estados usados en toda la reconstrucción
+
+`vigente`, `histórica`, `propuesta`, `pendiente`, `recuperable`, `en_conflicto`, `obsoleta_pendiente_de_autorización` y `sin_verificar`. También se distingue decisión del PO, implementación, integración, CI, prueba manual, prueba física/de dispositivo y aceptación expresa.
+
+## Reglas de no pérdida
+
+1. No borrar ni sobrescribir fuentes históricas.
+2. No convertir propuestas en decisiones ni pruebas automatizadas en pruebas físicas.
+3. Conservar los distintos números de Entrada, ORIGIN, EON, subentrega, PR y versión con su fecha.
+4. No fusionar las PR #1, #63 o #68 por el hecho de que contengan documentos relevantes.
+5. No mezclar material privado/proprietario de Spore con recursos originales del juego.
+6. No fusionar documentos homónimos (por ejemplo, `PROGRESO.md` raíz y `docs/PROGRESO.md`) sin comparación semántica y procedencia.
+7. La Colmena enlaza este archivo y sus documentos derivados; no copia los contenidos completos.

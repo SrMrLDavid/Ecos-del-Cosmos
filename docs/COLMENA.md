@@ -349,3 +349,47 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - [Informe Lote 009](../preparacion_integracion/INFORME_LOTE_009.md) — audita el entorno celular existente y prepara perfiles de población y simulación por relevancia.
 - Evidencia: MundoMicro ya calcula flujos/gradientes; SimCelula usa 210 moléculas; Microbios crea 3–8 agentes sensoriales que no comen ni se reproducen. Esto no equivale todavía a una biosfera o red trófica.
 - Validación: cuatro JSON parseados; cuatro perfiles de población, dos perfiles LOD y diez casos declarativos con referencias, umbrales y presupuesto de detalle comprobados; las amenazas pueden solicitar reserva prioritaria. GDScript y benchmarks pendientes de Godot 4.7.2/hardware objetivo.
+
+
+## Archivo histórico integral y reconstrucción de la bitácora — 28-dic-2026
+
+El PO entregó una fuente histórica de 856.213 bytes, 838.144 caracteres UTF-8 y 1.793 líneas, leída íntegramente y registrada con SHA-256 `3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c`. Contiene el contexto académico independiente C.I.S.P.P.H., la evolución conceptual de Ecos, un documento maestro histórico y seis consolidaciones de conversaciones. Las dos copias iniciales del contexto C.I.S.P.P.H. son idénticas; se preserva esa duplicación en el original y se evita contarla como dos fuentes independientes.
+
+**Expediente de reconstrucción (esta rama, no fusionada):**
+- [Índice del archivo histórico](bitacora_historica/README.md) — propósito, fronteras de proyecto, estados y navegación.
+- [Registro de lectura e integridad](bitacora_historica/REGISTRO_LECTURA_E_INTEGRIDAD.md) — extensión, SHA, estructura y limitación de transferencia.
+- [Mapa de las seis consolidaciones](bitacora_historica/MAPA_SEIS_CONSOLIDACIONES.md) — contenido y procedencia por parte.
+- [Cronología y decisiones](bitacora_historica/CRONOLOGIA_Y_DECISIONES.md) — evolución de concepto, EON/GENESIS/ORIGIN, etapas y decisiones recuperadas.
+- [Conflictos y estados](bitacora_historica/CONFLICTOS_Y_ESTADOS.md) — diferencias entre fuentes, vigencia, PR y criterios de aceptación.
+- [C.I.S.P.P.H. separado](bitacora_historica/CISPPH_SEPARADO.md) — contexto académico independiente; no transferir su contenido al juego.
+- [Hallazgos históricos y huecos](bitacora_historica/HALLAZGOS_HISTORICOS_Y_HUECOS.md) — datos antiguos, semillas, entradas, prototipo HTML, ciencia, pruebas, arte y recuperaciones pendientes.
+- [Recuperación y grafo documental](bitacora_historica/RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — documentos, ZIP, ramas, PR, rutas y vacíos por recuperar.
+- [Índice de URLs originales](bitacora_historica/FUENTES_URL_ORIGINALES.md) — 127 apariciones / 86 direcciones únicas; una URL listada no significa validación de la fuente.
+
+
+### Reconstrucciones temáticas derivadas de la bitácora
+
+La bitácora no solo menciona archivos que hoy pueden faltar: conserva suficiente información para reconstruir documentación temática. Estos archivos nuevos se etiquetan como reconstrucciones, no como originales recuperados:
+
+- [Reconstrucción del concepto y sistemas](bitacora_historica/reconstrucciones/01_CONCEPTO_Y_SISTEMAS.md) — universo, progresión, ciclo vital, Ecos, Estática, IA, ciencia, arqueología, enfermedades, civilizaciones, accesibilidad y rendimiento.
+- [Biología, evolución y criterios científicos](bitacora_historica/reconstrucciones/02_BIOLOGIA_EVOLUCION_Y_CRITERIOS_CIENTIFICOS.md) — decisiones del PO, primera división, herencia, linajes y matriz CC.
+- [Prototipos, entradas y pruebas históricas](bitacora_historica/reconstrucciones/03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS.md) — Entradas 001–010/016, semillas, guardados, scripts y resultados reportados.
+- [Investigación científica CC-01–CC-55](bitacora_historica/reconstrucciones/04_CIENCIAS_CC_Y_REFERENCIAS_PENDIENTES.md) — estado de recuperación, clasificación y pendientes.
+- [Ciencia CC-01–CC-55 y referencias pendientes](bitacora_historica/reconstrucciones/04_CIENCIAS_CC_Y_REFERENCIAS_PENDIENTES.md) — alcance recuperado y vacíos bibliográficos.
+- [Dirección artística, audio y accesibilidad](bitacora_historica/reconstrucciones/05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD.md) — evolución 2D/2.5D/3D, estética artesanal y reglas de acceso.
+- [Catálogo de documentos reconstruidos](bitacora_historica/reconstrucciones/06_CATALOGO_DE_DOCUMENTOS_RECONSTRUIDOS.md) — archivos existentes, citados, ausentes y protocolo de reconstrucción.
+- [Entradas 011–023 y Protocolo de Umbral](bitacora_historica/reconstrucciones/07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md) — módulos, pruebas, corrección geológica, HUD, misión y estados por versión.
+- [Inventario de los 14 anexos íntegros](bitacora_historica/reconstrucciones/08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md) — líneas, nombres originales, hashes históricos y discrepancias de recuperación.
+- [Análisis de tres fragmentos GDScript](bitacora_historica/reconstrucciones/09_ANALISIS_TRES_FRAGMENTOS_GDSCRIPT.md) — qué aportaban los prototipos iniciales y qué no habían implementado.
+- [Matriz de ideas I-001–I-032](bitacora_historica/reconstrucciones/10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md) — recupera las ideas distribuidas entre PR #1, #14, #33 y #63 sin borrar procedencias ni diferencias de estado.
+- [Índice de fuentes científicas CC-01–CC-55](bitacora_historica/fuentes_cientificas/README.md) — preserva el documento científico original, la matriz de 55 filas y puntos de control desde PR #1 y #63.
+- [Índice de auditorías preservadas de PR #63](bitacora_historica/fuentes_auditorias/README.md) — 27 snapshots de runtime, biología, editor, cinemática, colisiones, audio, continuidad, persistencia e ideas.
+- [Manifiesto PR #63 — 128 archivos](bitacora_historica/MANIFIESTO_PR63_128_ARCHIVOS.md) — diferencia 38 fuentes copiadas como snapshots y 90 que siguen solo en la rama original.
+
+Los documentos fuente conservados en archivo/GENESIS, los registros de progreso y el Plan de Integración siguen siendo referencias separadas; estas reconstrucciones los enlazan y complementan, no los sustituyen.
+
+**Limitación explícita:** el original bruto conserva su hash en el registro y sigue disponible como adjunto original de la conversación, pero todavía no se ha escrito en GitHub. El lector documental puede insertar anotaciones; no se usará para fingir una copia idéntica. La transferencia del original queda pendiente hasta verificar el mismo SHA descargándolo desde GitHub. Este expediente no afirma que los ZIP/scripts/conversaciones citados pero no adjuntos hayan sido recuperados.
+
+**Frontera de proyectos:** C.I.S.P.P.H. permanece independiente. El único uso transferible posible son metodologías/herramientas examinadas como referencia, no requisitos ni código del videojuego.
+
+**Estado:** expediente en rama `archivo/bitacora-maestra-2026-12-28`, basada en main SHA `9a8a59ba327ffb78a06f504d5b1e10d73f70b041`. [PR #69](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/69) está abierta, en borrador y sin fusionar. [Trello BIT-001](https://trello.com/c/FGYpHf9J/68-bit-001-recuperar-y-reconciliar-la-bit%C3%A1cora-hist%C3%B3rica-integral) la sigue en En progreso. El original bruto todavía no está replicado a GitHub; su transferencia lossless sigue pendiente. No modifica runtime ni main.

@@ -1,0 +1,69 @@
+# Mapa de las seis consolidaciones de conversación
+
+Las seis secciones finales de la fuente son documentos de continuidad independientes. No deben fundirse en una narración sin procedencia: cada una conserva un corte y una selección de temas distintos. Sus contenidos se relacionan con el documento de concepto, la Colmena, el registro maestro 001–023, los ZIP y las PR, pero no sustituyen esas fuentes.
+
+## Parte 1 — línea 1788 — 125.755 caracteres
+
+Primera consolidación de continuidad. Reconstruye el origen del proyecto, el primer prototipo HTML/JavaScript y los primeros pasos de Godot; conecta Entradas 001–023, el desarrollo posterior, el historial de errores y las tareas de traspaso. Recupera la necesidad de diferenciar prototipos, documentos y entregas comprobadas; conserva problemas de guardado, pruebas de interfaz, recursos, código y colaboración. Mantener enlaces, nombres de archivos, rutas, semillas y PR asociados tal como aparecen en el original.
+
+## Parte 2 — línea 1789 — 103.548 caracteres
+
+Segunda bitácora independiente. Amplía la historia de prototipos, etapas y discrepancias entre documentación y código; registra actividad académica de C.I.S.P.P.H. como contexto de una línea paralela, que debe mantenerse separada. Incluye cambios de alcance, correcciones de numeración, rutas de entrega, estado de escenas y trabajo de agentes. No asumir que una entrega con un número mayor reemplaza una anterior sin decisión explícita del PO.
+
+## Parte 3 — línea 1790 — 108.537 caracteres
+
+Consolidación biológica, científica y de diseño. Recupera:
+- base científica y distinción entre conocimiento respaldado, hipótesis y simplificación jugable;
+- comportamiento microbiano, mecanosensibilidad, detección de pulsos y deriva local;
+- adaptación metabólica, sentidos, alimentación y sistemas celulares futuros;
+- inteligencia artificial de población, memoria, conducta y simulación de baja resolución;
+- taxonomía, filogenia, herencia, transferencia horizontal y convergencia;
+- ciclo de vida, muerte individual y continuidad del linaje;
+- editor anatómico, reproducción abstracta, resonancia y señales;
+- dirección audiovisual, arte artesanal y límites de licencia.
+Incluye decisiones directas del PO: protocélula estilizada y plausible; el primer editor debe aparecer después de la primera división; la muerte individual puede ser definitiva sin que desaparezca toda continuidad del linaje; las gotas atmosféricas son un hábitat excepcional y no una afirmación sobre el origen de la vida terrestre; la interfaz debe ser accesible y el cuaderno puede conservar nomenclatura técnica; la licencia final del juego no se considera decidida.
+
+## Parte 4 — línea 1791 — 57.184 caracteres
+
+Consolidación de recuperación de archivos, Spore, arquitectura y primera parte de 010A:
+- inventario P1/P2, archivos ZIP, CRC32/SHA-256 y distribución de contenido;
+- carga Git LFS del repositorio privado de referencias;
+- estudios, ramas y PR de referencia;
+- dirección artesanal de interfaces y materiales;
+- separación de cinemática principal, microcinemáticas, ayuda y pantallas de carga;
+- detección real de dispositivo, entrada de mando/táctil y errores de emulación;
+- requisito de que cinemática de apertura y gameplay compartan la misma semilla y mundo.
+Las cifras de archivos, blobs y objetos LFS corresponden a operaciones diferentes; no sumarlas ni tratarlas como sinónimos.
+
+## Parte 5 — línea 1792 — 96.051 caracteres
+
+Consolidación sobre continuidad ORIGIN 001, pruebas de 010A y diseño futuro:
+- diferencia entre CI satisfactoria, paquete importable, experiencia jugable y aceptación del PO;
+- prueba manual en la que las dos hijas de la primera división permanecían pegadas al jugador y no tenían vida autónoma;
+- especificación conceptual I-019 del editor anatómico inmersivo;
+- evolución heredable, población autónoma, competencia/cooperación y ciclo de vida;
+- colisiones planetarias, destrucción/reacreción y cinemáticas;
+- historia de la manzana encerrada, reinicio cósmico y Poincaré;
+- I-030 y otras ideas sobre memoria de biosferas, cataclismos y nuevos comienzos;
+- 55 códigos de investigación científica CC, riesgos y errores;
+- consola administrativa, pruebas locales, repositorios, Colmena y Trello.
+Los estados de CI, ZIP, SHA y PR deben contrastarse con su estado vivo. El relato histórico no actualiza por sí solo el estado de una PR.
+
+## Parte 6 — línea 1793 — 87.786 caracteres
+
+Consolidación más reciente sobre la continuidad de 010A, el reinicio cósmico, ciencia, agentes y organización:
+- revisa la recurrencia de Poincaré, termodinámica y escenarios cosmológicos; no convierte recurrencia en reconstrucción exacta de una manzana ni en explicación confirmada del Big Bang;
+- mantiene Entrada 010 como entrega oficial y 010A/010B como subentregas; Entrada 011 bloqueada hasta aceptación formal de 010A;
+- distingue evidencias de código, pruebas automatizadas, revisiones visuales/auditivas, pruebas físicas y aceptación del PO;
+- consolida reglas de coordinación entre ChatGPT, Claude y colaboradores;
+- registra reorganización, inventarios, análisis de dependencias, recursos externos y preparación de integración;
+- conecta la preparación de anatomía, animación, percepción, reproducción, población y LOD con sistemas existentes, sin duplicar motores ni introducir cambios prematuros en runtime.
+
+## Relación entre las seis partes y la Colmena
+
+- Partes 1–2: aportan procedencia y cronología de los primeros prototipos, entregas y cambios de alcance.
+- Parte 3: aporta decisiones biológicas, científicas y de diseño y sus razones.
+- Parte 4: aporta historia de referencias externas, UI artesanal, input y arquitectura de presentación.
+- Parte 5: aporta criterios de aceptación y pruebas manuales que corrigieron expectativas de 010A.
+- Parte 6: aporta coordinación, reconciliación documental, física/cosmología y el traspaso a la preparación de capacidades.
+La Colmena debe enlazar estos bloques y su estado, no borrar sus diferencias.
