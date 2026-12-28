@@ -48,3 +48,10 @@ Los dos lotes suman ahora 16 archivos en esta rama. Los GDScript siguen pendient
 - `contratos/adaptador_material_organico.gd`: configura un `BaseMaterial3D` existente con un perfil biológico; no crea otra biblioteca ni carga texturas.
 - `datos/pruebas_perfiles_materiales.json`: casos de aceptación declarativos para membrana, tejido y mineral; todavía no son pruebas ejecutadas.
 - `INFORME_LOTE_003.md`: comparación con `BibliotecaMaterialesArquitectura`, `TemaArtesanal` y materiales actuales de `Criatura`.
+
+
+## Lote 004 — evaluación de clips anatómicos
+
+- `contratos/evaluador_clip_anatomico.gd`: interpolación determinista de claves escalares/vectoriales y detección de eventos cruzados, incluido el reinicio de un ciclo.
+- `datos/ejemplos_clips.json`: dos clips sintéticos de membrana y apéndice.
+- `INFORME_LOTE_004.md`: alcance, relación con `Criatura` y `SimCelula`, límites y pruebas pendientes.
