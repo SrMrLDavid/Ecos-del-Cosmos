@@ -335,3 +335,10 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - [Informe Lote 007 — percepción y conducta](../preparacion_integracion/INFORME_LOTE_007.md) — diferencia sensores presentes, datos ambientales, rasgos de alimentación/defensa e intenciones de conducta.
 - Estado: cuatro JSON parseados; cinco perfiles sensoriales, cinco ejemplos de intención y referencias de candidatos del selector comprobados, incluido un caso declarativo de desempate. Las observaciones usan unidades de distancia explícitas y reloj de etapa en segundos. GDScript pendiente de parseo y pruebas con Godot 4.7.2. No integrar runtime hasta revisión, pruebas y decisión por lote.
 - La preparación de etapas futuras continúa en paralelo a microorganismos. 010A conserva su puerta de aceptación; 010B/Entrada 011 siguen bloqueadas.
+
+
+### Lote 008 — ciclo vital, reproducción y linaje
+
+- [Informe Lote 008](../preparacion_integracion/INFORME_LOTE_008.md) — contrasta la fisión celular actual con los requisitos históricos de herencia, reproducción, cuidado de crías y árboles familiares.
+- [Índice de preparación](../preparacion_integracion/README.md) — lotes 001–008 en PR #68, fuera del runtime.
+- Estado: cuatro JSON parseados; 8 estrategias, 4 perfiles y referencias cruzadas comprobadas. GDScript pendiente de Godot 4.7.2. La reproducción sexual, mutación heredable, incubación y gestación no están implementadas en runtime.
