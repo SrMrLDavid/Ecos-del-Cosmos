@@ -221,3 +221,16 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - La licencia MIT de `juego/LICENSE` no sustituye las licencias individuales de assets externos.
 - No se movió, fusionó ni eliminó código. La siguiente fase compara origen, versión, modificaciones locales, licencias y capacidades con los sistemas propios.
 - Documento registrado en commit `b5366a88f1539a8eedebc78e193444a5fb7782e6`.
+
+### Archivo privado de Spore centralizado en el repositorio principal — 27-dic-2026
+
+- [README del archivo central Spore](referencias/spore/README.md).
+- [Índice maestro Spore](referencias/spore/INDICE_MAESTRO.md), [Estudio 001](referencias/spore/estudios/2026-12-18_ESTUDIO_001_primera_lectura.md), [Estudio 002](referencias/spore/estudios/2026-12-18_ESTUDIO_002_muestras_visuales_UI_editor_y_piel.md) y diez CSV de inventario en `docs/referencias/spore/manifiestos/`.
+- [Informe de integración del archivo privado en main](auditorias/INTEGRACION_ARCHIVO_PRIVADO_SPORE_EN_MAIN_2026-12-27.md).
+- Se agregó `.gitmodules` y el submódulo `referencias/spore-archivo/`, que apunta al repositorio privado `SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos`, rama `carga/referencias-spore-p1-p2`, commit fijado `37da35485aece7c86ed9af4385b83730414a808d`. El submódulo requiere autenticación y conserva el archivo original sin incorporarlo al runtime.
+- Los documentos y CSV portados proceden de la rama `study/01-inventario-y-analisis-inicial`, commit `c91aa604ddc97ad4c1378fac1a20650d7c8a7e38`, asociada a la PR privada #5, que sigue abierta como borrador.
+- El inventario CSV cubre 49.994 rutas de `Spore (Game & Graphics)/`; no cubre aún `Spore Audio/` ni `Player Creations/`. Estas familias están presentes en el commit del submódulo y requieren inventarios/estudios separados.
+- Por ser público el repositorio principal, no se copiaron activos ni código propietario de Spore (modelos, texturas, audio, animaciones u otros archivos expresivos). Se centralizaron documentos y metadatos; los originales permanecen privados. La privacidad no sustituye derechos/licencias.
+- El submódulo está fuera de `juego/`; Godot no debe importarlo ni incluirlo en runtime.
+- No se verificó localmente cada uno de los 21.366 objetos LFS durante esta operación. No se alteró ni eliminó el repositorio privado.
+- Commit del informe de integración: `7085e00bb0c8bf6f863aa6aa3beedd950eceb183`.
