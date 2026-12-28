@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "nota": "Ejemplos originales para validar el contrato. No son conversiones de piezas, nombres, geometrías ni datos propietarios de Spore.",
+  "rasgos": [
+    {
+      "id": "membrana_elastica",
+      "familia": "membrana",
+      "funcion": "Mantener la integridad celular y deformarse ante el flujo del medio.",
+      "etapa_minima": 0,
+      "union": "integrada",
+      "capacidades": ["barrera_selectiva", "deformacion", "reparacion"],
+      "parametros": {
+        "elasticidad": 0.65,
+        "permeabilidad": 0.4,
+        "resistencia": 0.55
+      },
+      "representacion": {
+        "geometria": "sdf_superficie",
+        "rig": "deformacion_procedural",
+        "material": "membrana_translucida"
+      }
+    },
+    {
+      "id": "cilios_locomotores",
+      "familia": "locomocion",
+      "funcion": "Generar empuje y control direccional mediante movimiento coordinado de filamentos.",
+      "etapa_minima": 0,
+      "union": "tejido",
+      "capacidades": ["propulsion", "estabilizacion", "respuesta_flujo"],
+      "parametros": {
+        "frecuencia_base_hz": 8.0,
+        "sincronizacion": 0.72,
+        "consumo_energetico": 0.3
+      },
+      "representacion": {
+        "geometria": "filamentos_procedurales",
+        "rig": "oscilacion_faseada",
+        "material": "tejido_vivo"
+      }
+    },
+    {
+      "id": "sensor_vibracional",
+      "familia": "sensorial",
+      "funcion": "Detectar cambios de presión y vibraciones transmitidas por el entorno.",
+      "etapa_minima": 0,
+      "union": "tejido",
+      "capacidades": ["mecanorrecepcion", "orientacion_estimulo"],
+      "parametros": {
+        "sensibilidad": 0.6,
+        "rango": 3.0,
+        "adaptacion": 0.25
+      },
+      "representacion": {
+        "geometria": "papila_sensorial",
+        "rig": "respuesta_elastica",
+        "material": "tejido_vivo"
+      }
+    }
+  ]
+}
