@@ -142,9 +142,9 @@ Los errores de descompresión y de ruta no escribible parecen formar parte de lo
 
 ## 9. Discrepancia de documentación de pruebas
 
-`docs/MATRIZ_COBERTURA_PRUEBAS_MAIN.md` declara 23 pruebas SceneTree y cuatro Node. El workflow #94 ejecutó 28 pruebas SceneTree y cuatro Node (32 grupos en total). La matriz de cobertura no está sincronizada con el workflow real y debe actualizarse en una revisión documental posterior; no editar main automáticamente.
+`docs/MATRIZ_COBERTURA_PRUEBAS_MAIN.md` declara 23 pruebas SceneTree y cuatro Node. El workflow #94 ejecutó 28 pruebas SceneTree y cuatro Node (32 grupos en total). La matriz de cobertura no estaba sincronizada con el workflow real. Se preparó la corrección en esta rama documental (`docs/MATRIZ_COBERTURA_PRUEBAS_MAIN.md`), incorporando las cuatro pruebas SceneTree adicionales, los cuatro wrappers Node y el estado de `prueba_jugable`. Main sigue intacto hasta que el PO revise la PR.
 
-También `docs/ARQUITECTURA.md` dice que solo `Partida`, `Ajustes` y `Datos` tocan archivos, pero `Partidas` implementa las ranuras/archivos de guardado. Esa regla debe corregirse para incluir `Partidas` o precisar que `Partida` coordina y `Partidas` realiza la persistencia.
+También `docs/ARQUITECTURA.md` dice que solo `Partida`, `Ajustes` y `Datos` tocan archivos, pero `Partidas` implementa las ranuras/archivos de guardado. Esa regla debe corregirse para incluir `Partidas` o precisar que `Partida` coordina y `Partidas` realiza la persistencia; la corrección no se ha aplicado a main.
 
 ## 10. Brechas y ruta segura
 
