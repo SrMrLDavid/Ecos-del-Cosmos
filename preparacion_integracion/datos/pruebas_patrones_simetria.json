@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "casos": [
+    {"id":"asimetria_permitida","patron":"asimetria_organica","resultado_esperado":true},
+    {"id":"bilateral_orden_dos","patron":"bilateral_basica","resultado_esperado":true},
+    {"id":"bilateral_orden_invalido","modo":"bilateral","orden":4,"eje":[0,1,0],"resultado_esperado":false},
+    {"id":"radial_sin_repeticion","modo":"radial","orden":1,"eje":[0,1,0],"resultado_esperado":false},
+    {"id":"eje_nulo","modo":"rotacional","orden":3,"eje":[0,0,0],"resultado_esperado":false},
+    {"id":"modo_desconocido","modo":"cuadricula","orden":4,"eje":[0,1,0],"resultado_esperado":false}
+  ],
+  "nota": "Casos declarativos; requieren ejecución con Godot 4.7.2."
+}
