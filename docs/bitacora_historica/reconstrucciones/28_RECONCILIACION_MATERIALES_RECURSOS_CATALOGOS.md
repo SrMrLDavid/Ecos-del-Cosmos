@@ -113,13 +113,13 @@ El adaptador modifica un `BaseMaterial3D` existente: albedo/alpha, rugosidad, tr
 5. **Perfiles semánticos no son shaders ni simulación:** el Lote 003 configura propiedades visuales de un material; no simula membrana, metabolismo, permeabilidad, daño ni crecimiento.
 6. **La variación cromática aún no se aplica:** el adaptador la devuelve como dato para un futuro generador de vértices/textura.
 7. **Transparencia y doble cara cuestan rendimiento:** requieren pruebas de orden de renderizado, overdraw y Compatibility, especialmente en GPU antigua/móvil.
-8. **No se ha cotejado aún el catálogo geológico contra todos los ocho JSON actuales de `juego/datos/`:** el informe de recursos confirma ocho catálogos, pero este corte no ha recuperado el inventario completo de sus rutas/contratos. No declarar que el catálogo está ausente de todo main por no encontrar las rutas históricas.
+8. **No se ha cotejado aún el catálogo geológico contra todos los JSON actuales de `juego/datos/`:** `Datos.ESQUEMAS` confirma ocho catálogos con esquema; además se identificaron `microbios.json` y `sonidos.json` como JSON auxiliares consumidos pero no registrados en ese esquema. No se ha recuperado un listado exhaustivo de todos los JSON ni sus contratos completos. No declarar que el catálogo está ausente de todo main por no encontrar las rutas históricas.
 
 ## 6. Ruta segura de reconciliación
 
 1. Localizar el archivo original de 17 materiales en ramas, ZIP, repositorio de referencias de Ecos y adjuntos; si solo aparece una descripción, mantenerlo como hueco y no reconstruir filas ficticias.
 2. Recuperar también los 21 elementos, cinco perfiles planetarios, 16 suelos y seis nodos de vegetación; cotejar hashes y versiones cuando haya archivos originales reales.
-3. Inventariar los ocho catálogos actuales de `juego/datos/` y todos sus consumidores `Datos`; determinar si existe un catálogo geoquímico, uno de construcción o solo perfiles parciales.
+3. Inventariar todos los JSON actuales de `juego/datos/` (ocho con esquema y al menos dos auxiliares identificados) y sus consumidores; determinar si existe un catálogo geoquímico, uno de construcción o solo perfiles parciales.
 4. Crear una matriz de mapeo elemento→material→depósito→alias con procedencia, unidad, rango, confianza y real/ficticio. No introducir propiedades sin fuente.
 5. Separar biblioteca de recursos PBR de la capa de datos geoquímicos. La primera puede servir de apariencia de superficie/arquitectura; la segunda define qué es el recurso.
 6. Validar Lote 003 con Godot 4.7.2 Compatibility, luego probarlo sobre el material actual de `Criatura` en una escena de prueba; medir memoria, transparencia y rendimiento antes de proponer integración.
