@@ -12,8 +12,11 @@
 | Ideas I-025–I-028 | Rama chatgpt/spore-archive-analysis-20261217, docs/IDEAS.md | Filas recuperadas; PR #33 abierta/draft |
 | Ideas I-029–I-032 | Fichas docs/ideas/ en PR #63 | Snapshots recuperados; PR #63 abierta/draft |
 | Matriz I-001–I-032 | docs/bitacora_historica/reconstrucciones/10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md | Índice de cobertura y procedencia; no canon consolidado |
+| Contenido científico CC-01–CC-55 | PR #1, docs/CONTENIDO_CIENTIFICO.md; snapshot en fuentes_cientificas/ | 55 filas originales recuperadas como snapshot; contenido inicialmente preliminar |
+| Matriz científica CC-01–CC-55 | PR #63, docs/auditorias/MATRIZ_TRAZABILIDAD_CIENTIFICA_CC01_CC55_2026-12-21.md | 55 filas con estado R1/R2/R3/P, anchors, claves S01–S56 y pendientes; snapshot archivado |
+| Puntos de control científicos | PR #63, docs/auditorias/PUNTO_CONTROL_CIENTIFICO_*.md | Cuatro revisiones dirigidas + addendum S46/CC-48 preservados; no validan todo el catálogo |
 | Colmena extensa histórica | Rama `docs/documento-colmena-auditoria-20261220`, PR #63 | Abierta/draft, 128 archivos, 14.843 adiciones, no fusionable en el corte consultado |
-| Colmena actual | `docs/COLMENA.md` en main | Existe; enlaza auditorías y preparación hasta Lote 009; aún no enlaza este expediente |
+| Colmena actual | `docs/COLMENA.md` en main y en la rama de esta PR | Main conserva SHA 1876f6a; la Colmena de la rama de archivo añade navegación al expediente y a las reconstrucciones |
 | Progreso actual | `PROGRESO.md` (raíz) y `docs/PROGRESO.md` | Ambos existen; no son duplicados demostrados |
 | Plan de integración total | `docs/PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md` | Aprobado por el PO como regla de conservación y mejora; aplicación por fases en curso |
 | Protocolo de agentes | `AGENTS.md`, `CLAUDE.md`, `docs/PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md` | En main; contiene autorización de trabajo directo en main del 27-dic y salvaguardas |
@@ -33,6 +36,18 @@ Los anexos 02–14 contienen, entre otros, análisis de los tres fragmentos de c
 ## Entradas 011–023 ya descritas en fuentes del repositorio
 
 El Registro Maestro v1.6 contiene las secciones 26–51 y anexos de soporte, con historial de las Entradas 011–023. La reconstrucción temática detallada está en [07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md](reconstrucciones/07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md). El archivo fuente de main conserva esos detalles y no debe reemplazarse.
+
+## Recuperación de investigación científica CC-01–CC-55
+
+La matriz y los documentos de investigación no estaban todos perdidos: se localizaron en PR #1 y PR #63. Se conservaron como snapshots en `docs/bitacora_historica/fuentes_cientificas/` y se indexan en su README.
+
+Fuentes concretas:
+- Documento base `docs/CONTENIDO_CIENTIFICO.md` (PR #1, blob `f6ebc45c0378c48730f808e02d17b04f898f10cd`): 55 filas y propuestas M-01–M-04; el propio archivo dice que la clasificación es preliminar.
+- Matriz `MATRIZ_TRAZABILIDAD_CIENTIFICA_CC01_CC55_2026-12-21.md` (PR #63, blob `a1afd8b3f305239531f2c177042eeda2a8514176`): cobertura de 55 filas, niveles R1/R2/R3/P, informes y claves S01–S56.
+- Puntos de control CC01–03/19/30–31/36–48, CC04–18, CC20–29/33–35 y CC45–55.
+- Actualización S46/CC-48 del GOE que separa correctamente S46 de CC-46 estromatolitos.
+
+Los estados R1/R2/R3 describen la existencia de revisión documentada, no ciencia cerrada, no aprobación del PO ni implementación. El cierre pendiente es revisar cada subclaim, dato, fecha, proxy y URL y asegurar que la fuente citada realmente lo respalde. La reconstrucción científica 04 y el índice `fuentes_cientificas/README.md` describen este alcance. No se sobrescriben los documentos originales de PR #1/#63 ni se fusionan.
 
 ## ZIP y entregas que deben preservarse
 
