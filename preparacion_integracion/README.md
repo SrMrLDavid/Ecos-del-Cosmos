@@ -26,3 +26,8 @@ Los scripts son prototipos de contrato GDScript. **No se han ejecutado con Godot
 ## Flujo para cada siguiente lote
 
 Inspeccionar fuentes → documentar evidencia y licencia → mapear consumidores de Ecos → diseñar contrato → implementar prototipo original aquí → probar y medir → revisar contigo → integrar por lote pequeño con backup, UID/rutas y rollback.
+
+- `contratos/clip_anatomico.gd`: pistas/canales y eventos con tiempo normalizado, sin suponer FPS ni unidades heredadas.
+- `contratos/perfil_material_organico.gd`: perfil semántico para membrana, tejido, mineral, pigmento y secreciones, sin duplicar bibliotecas de texturas.
+- `datos/eventos_biologicos.json`: intenciones de ingesta, daño, resonancia y evolución con límites de frecuencia.
+- `datos/perfiles_materiales.json`: ejemplos de materiales orgánicos originales.
