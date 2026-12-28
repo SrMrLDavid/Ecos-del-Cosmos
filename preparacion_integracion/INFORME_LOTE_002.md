@@ -31,7 +31,7 @@
 
 ## Validación pendiente
 
-- Los JSON se deben parsear y comparar automáticamente con `locomocion.json`.
+- **Verificado en esta sesión:** los JSON de eventos y perfiles se parsearon correctamente; los cuatro perfiles del espejo coinciden exactamente con `juego/datos/locomocion.json` en identificador, velocidad real y velocidad de juego (sin discrepancias).
 - Los GDScript requieren parseo con Godot 4.7.2; todavía no se declara compilación.
 - Probar el adaptador con receptores simulados y con recetas existentes/no existentes.
 - Verificar límites de frecuencia y evitar que canales de alta frecuencia saturen Registro o audio.
