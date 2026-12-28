@@ -30,12 +30,14 @@ Estados de implementación separados: propuesta, aprobada por PO, planificada, i
 - Main tiene otra Colmena actual (41.708 caracteres), con adiciones de lotes y estado del 28-dic.
 - Resolución: ninguna se trata como sustituto automático de la otra. Se conserva la rama PR #63 como fuente de auditoría histórica recuperable, y main como índice vigente. Se debe reconciliar por secciones/autoridad antes de cualquier integración.
 
-### 3. Ideas I-001 a I-019 vs main
+### 3. Cobertura distribuida del libro de ideas I-001–I-032 vs main
 
-- `docs/IDEAS.md` existe en la rama histórica `docs/memoria-y-coordinacion` y contiene I-001–I-019, estados y procedencia.
-- Main no contiene ese documento en el corte consultado.
-- PR #1 continúa abierta/draft/no fusionada (23 archivos, 1.061 adiciones, 23 eliminaciones).
-- Resolución: el libro de ideas es recuperable, no se considera integrado en main. Comparar las 19 ideas con auditorías I-001–I-029 y las fichas I-029–I-032 presentes en la rama documental reciente, respetando cambios de ID y estado.
+- I-001–I-020 se conservan en docs/IDEAS.md de la rama docs/memoria-y-coordinacion (PR #1). Las mismas filas fueron documentadas como idénticas en las copias de PR #14 y #33.
+- I-021–I-024 aparecen en docs/IDEAS.md de chatgpt/005f-procedural-trazabilidad (PR #14).
+- I-025–I-028 aparecen en docs/IDEAS.md de chatgpt/spore-archive-analysis-20261217 (PR #33); esa rama omite I-021–I-024 porque parte de otra base, no porque esas ideas hayan sido retiradas.
+- I-029 está en una ficha independiente de PR #63; I-030–I-032 también se conservan como fichas separadas en esa rama.
+- PR #1 continúa abierta/draft/no fusionada (23 archivos, 1.061 adiciones, 23 eliminaciones); PR #14 y #33 también siguen abiertas/draft/no fusionadas. PR #63 sigue abierta/draft/no fusionada y no fusionable en el estado consultado.
+- Resolución: no existe un único IDEAS.md canónico integrado en main. Los snapshots recuperados y su matriz están en reconstrucciones/10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md y fuentes_ideas/. Mantener cada fuente original, la divergencia de cobertura y los estados declarados. Ninguna idea se convierte automáticamente en requisito, implementación o aceptación.
 
 ### 4. PR #62 y CI de Entrada 010A.6.2
 
