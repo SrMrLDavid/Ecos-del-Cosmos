@@ -53,7 +53,7 @@ Los estados R1/R2/R3 describen la existencia de revisión documentada, no cienci
 
 La Colmena histórica de la rama PR #63 se preservó como snapshot en `fuentes_colmena/COLMENA_PR63_SNAPSHOT.md`. Su blob de origen fue `a7f8e03199955bef8a1894ed5fd55d86a4f05ed3` y tenía 263.331 caracteres.
 
-Se generó `MANIFIESTO_PR63_128_ARCHIVOS.md` desde la lista completa de archivos cambiados de PR #63: 128 rutas; 38 fuentes copiadas al expediente (1 Colmena, 27 auditorías, 6 documentos científicos y 4 fichas de ideas); 90 rutas siguen en la rama original y no se han duplicado aquí. La existencia de las rutas restantes en la PR no implica que se hayan auditado íntegramente.
+Se generó `MANIFIESTO_PR63_128_ARCHIVOS.md` desde la lista completa de archivos cambiados de PR #63: 128 rutas; **128/128 están preservadas como snapshots**. Se distribuyen entre 38 fuentes priorizadas y 90 complementarias. El encabezado de cada snapshot conserva la ruta original, rama y blob SHA. La copia textual no significa que los 128 documentos hayan sido analizados semánticamente o aceptados por el PO. La existencia de las rutas restantes en la PR no implica que se hayan auditado íntegramente.
 
 ## ZIP y entregas que deben preservarse
 
