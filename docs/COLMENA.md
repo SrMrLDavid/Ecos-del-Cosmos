@@ -274,3 +274,14 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - 010A sigue pendiente de aceptación del usuario; 010B/Entrada 011 continúan bloqueadas.
 
 - El Lote 001 se amplió a **11 archivos**: incluye también `EcosClipAnatomico`, `EcosPerfilMaterialOrganico`, eventos biológicos con límites de frecuencia y perfiles de materiales orgánicos. La PR #68 sigue en borrador; su rama no está fusionada y los scripts aún no se han validado en Godot.
+
+
+### Preparación activa de integración — Lote 002 (28-dic-2026)
+
+- **PR borrador #68** continúa en `preparacion/integracion-capacidades-v1`; no está fusionada.
+- Se añadieron cinco artefactos: puente de eventos semánticos hacia `Eventos`/`Sonido`, contrato de locomoción, espejo de perfiles de locomoción, informe de evidencia y arquitectura evolutiva entre etapas.
+- El estudio del runtime confirmó que ya existen `Eventos.emitir(evento, datos, registrar)`, `Sonido.recetas("efectos")`, `Sonido.efecto(id)`, `Escala.locomocion()`, `Genoma`, `SimCelula` y `Criatura.avanzar(vel, dt)`. El lote no los sustituye ni cambia sus responsabilidades.
+- Los cuatro perfiles del espejo conservan exactamente los valores actuales: deriva 0/3, ameboide 0,5/5, cilios 60/8,5 y flagelo 30/12,5 (velocidad real µm/s / velocidad de juego unidades/s).
+- Se formaliza que las etapas futuras pueden prepararse en paralelo a microorganismos mediante contratos compartidos y simulaciones especializadas; no implica que estén terminadas ni jugables.
+- Estado: JSON por validar automáticamente contra fuente runtime; GDScript pendiente de parseo con Godot 4.7.2; no se movió ni borró ningún archivo del juego.
+- 010A sigue pendiente de prueba y aceptación expresa; 010B/Entrada 011 siguen bloqueadas.
