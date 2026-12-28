@@ -133,3 +133,11 @@ Los ZIP originales no se guardaron como contenedores dentro de este repositorio;
 3. Profundizar en VFX, materiales y UI.
 4. Consolidar una especificación visual global 010A y desarrollarla de forma independiente.
 5. Una vez aceptada 010A, abordar 010B (organismos, anatomía y editor).
+
+---
+
+## Centralización en el repositorio principal
+
+Este índice y los estudios asociados también se conservan en `docs/referencias/spore/` del repositorio principal. La copia íntegra de originales permanece en el submódulo privado `referencias/spore-archivo/`, fijado al commit `37da35485aece7c86ed9af4385b83730414a808d` de la rama `carga/referencias-spore-p1-p2`.
+
+Consulta primero [README del archivo central](README.md) para las instrucciones de acceso, límites del inventario, procedencia y reglas de derechos. El inventario de diez partes cubre 49.994 rutas de `Spore (Game & Graphics)/`; no cubre por sí solo la familia añadida `Spore Audio/` ni `Player Creations/`, que requieren estudios separados.
