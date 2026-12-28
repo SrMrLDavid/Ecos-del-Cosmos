@@ -212,3 +212,12 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - La raíz de `juego/scripts/` incluye una familia C# de herramientas de build, empaquetado y localización además de las subcarpetas GDScript. No mezclar herramientas con runtime.
 - No se movió, fusionó ni eliminó código. El log del cierre inesperado de Godot sigue pendiente; no se atribuye causa raíz.
 - Documento registrado en commit `c7fbf41e222bd52873f56b7d8b14ad964d4c8fda`.
+
+### Procedencia de módulos heredados y referencias I, Voyager — 27-dic-2026
+
+- [Auditoría de procedencia I, Voyager y módulos heredados](auditorias/AUDITORIA_PROCEDENCIA_IVoyager_Y_MODULOS_HEREDADOS_2026-12-27.md).
+- Se confirmó que `ui_widgets/` y `program/` contienen `.gdignore` que los identifica como material externo/experimental fuera del runtime; `3RD_PARTY.md` e `IVOYAGER_ASSETS.md` contienen la base de atribución/licencias. `tree/`, `ui_components/` y `static_utils/` también deben tratarse como familias heredadas de referencia hasta comprobar procedencia, consumidores y cambios locales.
+- Estas carpetas conservan capacidades valiosas potenciales (órbitas, anillos, cuerpos menores, cámara, exposición, navegación, UI, fotometría y utilidades). Se estudiarán y adaptarán selectivamente; no se moverán al runtime ni se descartarán por no estar conectadas hoy.
+- La licencia MIT de `juego/LICENSE` no sustituye las licencias individuales de assets externos.
+- No se movió, fusionó ni eliminó código. La siguiente fase compara origen, versión, modificaciones locales, licencias y capacidades con los sistemas propios.
+- Documento registrado en commit `b5366a88f1539a8eedebc78e193444a5fb7782e6`.
