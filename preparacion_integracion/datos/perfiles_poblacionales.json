@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "estado": "perfiles_de_diseno_no_runtime",
+  "perfiles": [
+    {
+      "id": "productor_quimico_propuesto",
+      "especie_id": "microorganismo_productor_quimico",
+      "rol": "productor",
+      "dieta": "quimioautotrofa",
+      "minimo_viable": 8,
+      "maximo_objetivo": 120,
+      "capacidad_habitat": 160,
+      "recursos": ["donante_electrones", "aceptor_electrones", "nutriente_limitante"],
+      "estado": "propuesto_no_runtime",
+      "nota": "La población depende de gradientes y recursos químicos compatibles; no se ha añadido a los datos actuales."
+    },
+    {
+      "id": "consumidor_primario_propuesto",
+      "especie_id": "microorganismo_grazer",
+      "rol": "consumidor_primario",
+      "dieta": "heterotrofa",
+      "minimo_viable": 4,
+      "maximo_objetivo": 60,
+      "capacidad_habitat": 90,
+      "recursos": ["biomasa_productor"],
+      "estado": "propuesto_no_runtime",
+      "nota": "Su capacidad está limitada por la biomasa disponible y el espacio del microhábitat."
+    },
+    {
+      "id": "descomponedor_propuesto",
+      "especie_id": "microorganismo_descomponedor",
+      "rol": "descomponedor",
+      "dieta": "detritivora",
+      "minimo_viable": 2,
+      "maximo_objetivo": 35,
+      "capacidad_habitat": 50,
+      "recursos": ["materia_organica_muerta", "minerales"],
+      "estado": "propuesto_no_runtime",
+      "nota": "Recicla nutrientes; no genera energía o materia de la nada."
+    },
+    {
+      "id": "simbionte_propuesto",
+      "especie_id": "microorganismo_simbionte",
+      "rol": "simbionte",
+      "dieta": "mixotrofa",
+      "minimo_viable": 2,
+      "maximo_objetivo": 24,
+      "capacidad_habitat": 32,
+      "recursos": ["hospedador_compatible", "nutriente_limitante"],
+      "estado": "propuesto_no_runtime",
+      "nota": "La relación debe definir beneficios y costes para ambos organismos."
+    }
+  ]
+}
