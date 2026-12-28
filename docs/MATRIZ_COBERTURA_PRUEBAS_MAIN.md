@@ -40,7 +40,7 @@ El workflow main antes de ampliar la cobertura ejecutaba 9 pruebas headless y 1 
 | `prueba_traspaso_cinematica.gd` | traspaso de cinemática |
 | `prueba_universo.gd` | universo determinista |
 
-La suite principal debe ejecutar las 23 pruebas SceneTree que corresponden al runtime vigente. La lista se amplía en el workflow; si alguna prueba revela una regresión o código obsoleto, se documenta y se corrige/archiva explícitamente, no se omite silenciosamente.
+Este listado de 23 pruebas SceneTree corresponde al corte documental del 27-dic. El workflow main ya ejecuta una cobertura ampliada: run #94 (28-dic) ejecutó 28 pruebas `prueba_*.gd` + cuatro wrappers Node (32 grupos). Las cuatro pruebas SceneTree que no estaban listadas aquí son `prueba_biblioteca_materiales_arquitectura.gd`, `prueba_perfil_entorno_planetario.gd`, `prueba_recursos_activos_paquete.gd` y `prueba_supervivencia_ambiental.gd`; además, el workflow sigue ejecutando `prueba_jugable.gd` como regresión histórica. La lista de ejecución verificada se documenta en la sección 6. Si una prueba revela regresión o código obsoleto, se documenta y corrige/archiva explícitamente, no se omite silenciosamente.
 
 ## 3. Pruebas basadas en Node
 
@@ -54,7 +54,7 @@ Se creó `pruebas/ejecutar_prueba_nodo.gd` para cargarlas dentro de un SceneTree
 
 ## 4. Prototipo legado y evidencias
 
-- `prueba_jugable.gd` prueba el prototipo antiguo de superficie `Terreno/Jugador`. Se conserva como prueba histórica, pero no bloquea la suite de ORIGIN 001 mientras ese prototipo siga fuera del flujo activo.
+- `prueba_jugable.gd` prueba el prototipo antiguo de superficie `Terreno/Jugador`. Se conserva como prueba histórica. El workflow #94 sí la ejecuta porque incluye todos los archivos `prueba_*.gd`; por tanto, puede bloquear CI aunque no sea requisito de aceptación de ORIGIN 001. No interpretar su resultado como prueba de que la etapa de superficie esté integrada.
 - Los 8 archivos `captura_*` son evidencia visual, no sustituyen las pruebas lógicas. El workflow captura la apertura en Compatibility.
 - `exportar_audio.gd` es una herramienta, no una prueba automatizada.
 - `vitrina_comer.gd` y `vitrina_criatura.gd` son demos de vitrina, no runners.
@@ -66,3 +66,20 @@ Se creó `pruebas/ejecutar_prueba_nodo.gd` para cargarlas dentro de un SceneTree
 - `prueba_pantalla.gd` simula DPI y tamaños; no reemplaza Moto G54.
 - La captura de Compatibility valida el render de CI por software, no la GPU Radeon antigua del PO.
 - Toda prueba debe registrar semilla, dispositivo/configuración, SHA y resultado.
+
+
+## 6. Ejecución verificada del workflow main — 28-dic-2026
+
+- Workflow: **Ecos del Cosmos — Godot 4.7.2 validation**.
+- Run #94: `52200553840`; commit `be8f6650700fdf9eaab455421fe5844cdcf45681`; resultado `completed / success`.
+- Un job `validate`, todos sus pasos completados.
+- 28 pruebas SceneTree con prefijo `prueba_` y cuatro pruebas Node lanzadas mediante `ejecutar_prueba_nodo.gd` (32 grupos):
+  - SceneTree añadidas frente a la tabla anterior: `prueba_biblioteca_materiales_arquitectura.gd`, `prueba_perfil_entorno_planetario.gd`, `prueba_recursos_activos_paquete.gd`, `prueba_supervivencia_ambiental.gd`.
+  - Se ejecuta también `prueba_jugable.gd`, que sigue siendo una prueba histórica del prototipo de superficie.
+  - Wrappers Node visibles en logs: `node-prueba_audio.gd`, `node-prueba_navegacion.gd`, `node-prueba_pantalla.gd`, `node-prueba_pausa.gd`; los scripts de prueba subyacentes siguen siendo los cuatro indicados en la sección 3.
+- No hay líneas `FALLO` en el log. `prueba_cinematica_fases`, `prueba_modelo_colision_cosmica`, apertura visual y microcinemática visual reportan `fallos=0`.
+- Se generaron 50 PNG de evidencia: 16 capturas de apertura, 16 diagnósticos, 8 pantallas/UI, 4 microcinemáticas, 2 cargas y 4 dioramas.
+- Los errores de descompresión y de escritura a una ruta deliberadamente no escribible aparecen en pruebas negativas de persistencia/importación. También hay mensajes de traducciones no importadas al inicio y recursos/RID aún en uso al salir. No produjeron fallos de aserción, pero los avisos de limpieza/importación deben seguirse.
+- El artefacto de fuente de prueba y el artefacto visual son salidas de CI, no una entrega aceptada por el PO ni una prueba en el PC/teléfono del PO.
+- La matriz no debe volver a usar «23 pruebas SceneTree» como cifra vigente. El inventario de pruebas, el workflow y las evidencias deben actualizarse juntos en cada cambio.
+
