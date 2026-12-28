@@ -147,3 +147,7 @@ Consulta primero [README del archivo central](README.md) para las instrucciones 
 El snapshot privado fijado en el submódulo contiene 29.771 archivos en `Spore Audio/` y 1 archivo en `Player Creations/`, además de los 49.994 de `Spore (Game & Graphics)/`. Se generaron cinco manifiestos CSV de audio y [Estudio 003 — inventario y arquitectura de Spore Audio](estudios/2026-12-27_ESTUDIO_003_audio_inventario_y_arquitectura.md). El total de archivos localizado en las tres familias es 79.766. Los primeros diez CSV siguen describiendo únicamente Game & Graphics.
 
 Consulta [README del archivo central](README.md) para el conteo actualizado y las reglas de conservación.
+
+## Correspondencia con la arquitectura actual de Ecos
+
+Se añadió [Estudio 004 — correspondencia entre referencias Spore y sistemas actuales de Ecos](estudios/2026-12-27_ESTUDIO_004_correspondencia_con_sistemas_ecos.md). Identifica sistemas propios ya existentes para genoma, criatura procedural, simulación celular, locomoción y audio; separa las brechas probables (conectores anatómicos tipados, canales/eventos de animación, lip-sync y locomoción contextual avanzada) de capacidades ya implementadas. La regla es ampliar y conectar los módulos existentes antes de crear reemplazos.
