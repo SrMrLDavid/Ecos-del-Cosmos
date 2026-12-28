@@ -45,3 +45,8 @@ Los documentos especializados ya creados no sustituyen estos cotejos. El texto �
 ## Regla de no duplicación
 
 No se deben copiar íntegramente los anexos en la Colmena ni reemplazar la fuente contenedora. Las reconstrucciones funcionan como índices temáticos y análisis derivados. Cuando haga falta el contexto exacto, consultar el rango original en Registro v1.6 y enlazar la línea/anexo.
+
+
+## Actualización de cobertura científica — 28-dic-2026
+
+- CC-53–CC-55 cuentan ahora con la verificación dirigida [Reconstrucción 35](35_VERIFICACION_EXTERNA_CC53_CC55_DIFERENCIACION_EDIACARA_CAMBRICO.md). Esto amplía el cotejo de fuentes; no elimina los pendientes de casos específicos, bibliografía fila por fila ni aprobación del PO.
