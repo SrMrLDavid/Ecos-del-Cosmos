@@ -384,6 +384,7 @@ La bitácora no solo menciona archivos que hoy pueden faltar: conserva suficient
 - [Matriz de ideas I-001–I-032](bitacora_historica/reconstrucciones/10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md) — recupera las ideas distribuidas entre PR #1, #14, #33 y #63 sin borrar procedencias ni diferencias de estado.
 - [Índice de fuentes científicas CC-01–CC-55](bitacora_historica/fuentes_cientificas/README.md) — preserva el documento científico original, la matriz de 55 filas y puntos de control desde PR #1 y #63.
 - [Índice de auditorías preservadas de PR #63](bitacora_historica/fuentes_auditorias/README.md) — 27 snapshots de runtime, biología, editor, cinemática, colisiones, audio, continuidad, persistencia e ideas.
+- [Manifiesto PR #63 — 128 archivos](bitacora_historica/MANIFIESTO_PR63_128_ARCHIVOS.md) — diferencia 38 fuentes copiadas como snapshots y 90 que siguen solo en la rama original.
 
 Los documentos fuente conservados en archivo/GENESIS, los registros de progreso y el Plan de Integración siguen siendo referencias separadas; estas reconstrucciones los enlazan y complementan, no los sustituyen.
 
