@@ -17,6 +17,7 @@ Esta revisión **no** demuestra que cada una de las 55 afirmaciones científicas
 
 | ID matriz | Fuente verificada | Qué respalda | Límite que debe conservarse |
 |---|---|---|---|
+| S44 / CC-46 | Nutman et al., Nature (31-ago-2016), DOI [10.1038/nature19355](https://www.nature.com/articles/nature19355); Allwood et al., Nature (08-jun-2006), DOI [10.1038/nature04764](https://www.nature.com/articles/nature04764); NASA NTRS 2003 y revisión Van Kranendonk et al. (2025) | Nutman et al. interpretan estructuras de 3,7 Ga en Isua como estromatolitos; Allwood et al. describen estructuras de 3,43 Ga en Strelley Pool como de probable origen biológico por su extensión, preservación y diversidad morfológica. | No convertir cada estructura laminada en fósil inequívoco. La publicación de 2016 reconoce controversia y la revisión de 2025 reevalúa explicaciones biogénicas, abióticas y de deformación. NASA NTRS/Lowe documentan que algunas estructuras de Strelley Pool/Warrawoona podrían tener origen abiótico; las interpretaciones dependen del contexto geológico, microtexturas, geoquímica y preservación. |
 | S45 / CC-47 | Patry et al., Nature (28-may-2025), DOI [10.1038/s41586-025-09009-8](https://www.nature.com/articles/s41586-025-09009-8) | Tres plataformas carbonatadas arqueanas de 2,87, 2,85 y 2,78 Ga muestran anomalías de Ce interpretadas como producción de O₂ antes del GOE; el estudio usa geocronología La-Ce para fechar la fraccionación. | Es evidencia geoquímica interpretada, no observación directa de cianobacterias ni prueba de una atmósfera globalmente oxigenada. El artículo señala que la interpretación del origen de la fotosíntesis oxigénica sigue debatida. |
 | S45 / CC-47 | Demoulin et al., Nature (03-ene-2024), DOI [10.1038/s41586-023-06896-7](https://www.nature.com/articles/s41586-023-06896-7) | Reporta estructuras interpretadas como membranas tilacoidales en microfósiles de 1,78–1,73 Ga y 1,01–0,90 Ga; aporta evidencia estructural directa de organismos fotosintéticos oxigénicos con tilacoides. | No fecha el origen de la fotosíntesis oxigénica en 2,8–3,0 Ga. El propio artículo habla de un registro fósil más antiguo para tilacoides de ~1,75 Ga y distingue esa evidencia de la fecha de origen del metabolismo. |
 | S46 / CC-48 | Crockford et al., Communications Earth & Environment (17-abr-2026), DOI [10.1038/s43247-026-03518-8](https://doi.org/10.1038/s43247-026-03518-8) | Revisión: la acumulación de oxígeno libre atmosférico se sitúa alrededor de 2,45 Ga; el inicio de la primera subida se estima entre ~2.501 y 2.426 Ma; los límites y proxies tienen incertidumbre. | No hay consenso claro sobre el máximo de O₂ ni una trayectoria única; el GOE se describe como intervalo informal con límites debatidos. No equivale a la primera producción local de O₂. |
@@ -59,11 +60,11 @@ Esta revisión **no** demuestra que cada una de las 55 afirmaciones científicas
 - Presentar 4,2 Ga como una estimación publicada con intervalo/modelo, no como fecha fija.
 - Mantener la distinción entre origen de la vida, LUCA, ancestro común de arqueas/bacterias y ancestro común eucariota (LECA).
 
-## 4. Fuentes que no se verificaron en esta pasada
+## 4. Fuentes que no se verificaron o solo se verificaron parcialmente en esta pasada
 
 No se realizó revisión externa específica de:
 - S43/CC-45 (diferencias moleculares entre Archaea y Bacteria);
-- S44/CC-46 (casos de estromatolitos antiguos, incluidos ejemplos de 3,7/3,5 Ga y su interpretación biogénica);
+- verificación adicional de todos los casos regionales/estructurales de S44/CC-46; la primera pasada confirma que las fuentes principales existen, pero no cierra cada depósito ni sus interpretaciones.
 - S50/CC-51 (texto de National Academies/NCBI sobre múltiples orígenes);
 - S53/CC-53 (diferenciación celular y modelos concretos);
 - S54/CC-54 (afinidades de la biota de Ediacara y tafonomía);
@@ -86,6 +87,10 @@ Por tanto, esta verificación **no cierra CC-01–CC-55**. El estado del punto d
 ## 6. Procedencia y fuentes web verificadas
 
 La selección de estudios se cotejó directamente en las páginas de las revistas y fuentes institucionales:
+- [Nutman et al. 2016 — 3.7 Ga Isua stromatolites](https://www.nature.com/articles/nature19355)
+- [Allwood et al. 2006 — Strelley Pool stromatolite reef](https://www.nature.com/articles/nature04764)
+- [Lowe 1994 — Abiological origin of described stromatolites older than 3.2 Ga](https://pubmed.ncbi.nlm.nih.gov/11540142/)
+- [Van Kranendonk et al. 2025 — Review of 3.7 Ga Isua stromatolites](https://www.sciencedirect.com/science/article/pii/S0012825224003623)
 - [Patry et al. 2025 — La-Ce geochronology](https://www.nature.com/articles/s41586-025-09009-8)
 - [Demoulin et al. 2024 — fossil thylakoids](https://www.nature.com/articles/s41586-023-06896-7)
 - [Crockford et al. 2026 — GOE review](https://doi.org/10.1038/s43247-026-03518-8)
