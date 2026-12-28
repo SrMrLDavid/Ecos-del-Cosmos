@@ -60,5 +60,29 @@ func _init() -> void:
 				uv_invalidos += 1
 		ok(uv_invalidos == 0, "las coordenadas UV son finitas y permanecen dentro del mapa")
 		nodo_texturado.free()
+	# Escenarios históricos GENESIS: conserva datos originales y transforma solo una copia visual.
+	var errores_datos := Datos.validar_todo()
+	ok(errores_datos.is_empty(), "todos los catálogos, incluidos escenarios GENESIS, pasan esquema y reglas")
+	var ids_genesis := PerfilesPlanetariosGenesis.listar_ids()
+	ok(ids_genesis.size() == 5, "se conservan los cinco escenarios GENESIS")
+	var vistos_semilla := {}
+	for id_var in ids_genesis:
+		var id := str(id_var)
+		var original := PerfilesPlanetariosGenesis.obtener(id)
+		var visual := PerfilesPlanetariosGenesis.para_vista(id)
+		ok(not original.is_empty() and not visual.is_empty(), "%s: datos originales y vista gráfica disponibles" % id)
+		ok(not vistos_semilla.has(int(original.get("semilla", 0))), "%s: semilla reproducible y única" % id)
+		vistos_semilla[int(original.get("semilla", 0))] = true
+		ok(float(visual.get("temperatura_visual", 99.0)) == float(original.get("temperatura", 0.0)), "%s: temperatura normalizada preservada sin convertir a Kelvin" % id)
+		ok(float(visual.get("humedad_visual", 99.0)) == float(original.get("humedad", 0.0)), "%s: humedad normalizada preservada" % id)
+		var generacion := PlanetaProc.generar(visual, int(original["semilla"]), 16)
+		var vertices_genesis: PackedVector3Array = generacion["arrays"][Mesh.ARRAY_VERTEX]
+		var invalido := false
+		for vertice in vertices_genesis:
+			if is_nan(vertice.x) or is_nan(vertice.y) or is_nan(vertice.z):
+				invalido = true
+				break
+		ok(not invalido and vertices_genesis.size() == 6 * 17 * 17, "%s: planeta procedural válido con semilla histórica" % id)
+		ok(generacion["info"].has("cobertura_agua"), "%s: cobertura de agua calculada" % id)
 	print("Fallos: ", fallos)
 	quit()

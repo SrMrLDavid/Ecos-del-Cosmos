@@ -130,9 +130,10 @@ static func generar(p: Dictionary, sem: int, res: int) -> Dictionary:
 	var crater := _ruido(sem + 31, FastNoiseLite.TYPE_CELLULAR, 1); crater.cellular_return_type = FastNoiseLite.RETURN_DISTANCE
 	var banda := _ruido(sem + 41, FastNoiseLite.TYPE_SIMPLEX_SMOOTH, 4)
 	var gas := fam.begins_with("gigante")
-	var hay_agua := fam == "oceanico" or (fam == "rocoso" and atm == "nitrogeno_oxigeno" and temp > 240.0 and temp < 330.0)
+	var hay_agua := fam == "oceanico" or bool(p.get("agua_visual", false)) or (fam == "rocoso" and atm == "nitrogeno_oxigeno" and temp > 240.0 and temp < 330.0)
 	var mar := -9.0
 	if fam == "oceanico": mar = rr.randf_range(0.12, 0.3)
+	elif bool(p.get("agua_visual", false)): mar = rr.randf_range(-0.02, 0.10)
 	elif hay_agua: mar = rr.randf_range(-0.05, 0.12)
 	var radio_t: float = float(p.get("radio_tierras", 1.0))
 	var amp := 0.03 if radio_t < 0.5 else 0.014      # los mundos grandes son casi esféricos: su gravedad aplana el relieve
@@ -142,7 +143,10 @@ static func generar(p: Dictionary, sem: int, res: int) -> Dictionary:
 	# Un mapa equirectangular ya contiene el relieve visual; se deja solo una
 	# ondulación física muy suave para no desalinear costas y montañas del mapa.
 	if usa_textura: amp = 0.003
-	var tcentro := clampf((temp - 285.0) / 45.0, -2.0, 1.2)
+	var tcentro := clampf(float(p.get("temperatura_visual", (temp - 285.0) / 45.0)), -2.0, 1.2)
+	var factor_relieve_visual := clampf(float(p.get("factor_relieve_visual", 1.0)), 0.75, 1.5)
+	amp *= factor_relieve_visual
+	var humedad_base_visual := clampf(float(p.get("humedad_visual", 0.0)), -1.0, 1.0)
 	var n := res + 1
 	var verts := PackedVector3Array(); var norms := PackedVector3Array(); var cols := PackedColorArray(); var idx := PackedInt32Array()
 	var uvs := PackedVector2Array()
@@ -206,7 +210,8 @@ static func generar(p: Dictionary, sem: int, res: int) -> Dictionary:
 					col = Color(0.05, 0.05, 0.06).lerp(Color(0.18, 0.15, 0.14), clampf(h * 0.5 + 0.4, 0.0, 1.0))
 					col = col.lerp(Color(0.9, 0.35, 0.08), smoothstep(0.9, 0.97, g2) * 0.7)
 				elif mar > -5.0:
-					col = _bioma(h, mar, lat, tcentro, humedad.get_noise_3dv(d * 2.0), cresta.get_noise_3dv(d * 6.0))
+					var humedad_local := clampf(humedad_base_visual * 0.55 + humedad.get_noise_3dv(d * 2.0) * 0.75, -1.0, 1.0)
+					col = _bioma(h, mar, lat, tcentro, humedad_local, cresta.get_noise_3dv(d * 6.0))
 					if h < mar: agua_total += 1
 				else:
 					var tono := clampf(h * 0.35 + 0.5, 0.0, 1.0)

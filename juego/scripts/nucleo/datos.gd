@@ -19,6 +19,7 @@ const ESQUEMAS := {
 	"calidad": {"raiz": "perfiles", "campos": {"nombre": "str", "nivel": "num", "particulas": "num", "paso_modelado": "num",
 		"paso_modelado_int": "num", "hz_animacion": "num", "msaa": "num", "escala_3d_min": "num", "glow": "bool"}},
 	"perfiles_hdri": {"raiz": "perfiles", "campos": {"file": "str", "sun": "v3", "elevation": "num", "sunColour": "v3", "sunIrradiance": "num", "skyColour": "v3"}},
+	"perfiles_planetarios_genesis": {"raiz": "planetas", "campos": {"nombre": "str", "semilla": "num", "gravedad": "num", "humedad": "num", "temperatura": "num", "nivel_oceano": "num", "relieve": "num", "recursos": "list", "gases": "list", "abundancia_elemental_relativa": "dict"}},
 }
 
 static var _cache: Dictionary = {}
@@ -82,6 +83,64 @@ static func validar_todo() -> Array:
 				var tipo: String = ESQUEMAS[nombre]["campos"][campo]
 				if not c[id].has(campo): problemas.append("%s/%s: falta '%s'" % [nombre, id, campo]); continue
 				if not _tipo_ok(c[id][campo], tipo): problemas.append("%s/%s: '%s' debería ser %s" % [nombre, id, campo, tipo])
+		if nombre == "perfiles_planetarios_genesis":
+			problemas.append_array(_validar_perfiles_planetarios_genesis(c))
+	return problemas
+
+static func _validar_perfiles_planetarios_genesis(perfiles: Dictionary) -> Array:
+	var problemas: Array = []
+	if perfiles.size() != 5:
+		problemas.append("perfiles_planetarios_genesis: se esperaban 5 escenarios históricos")
+	var semillas: Dictionary = {}
+	for id in perfiles:
+		var p: Dictionary = perfiles[id]
+		var semilla := int(p.get("semilla", 0))
+		if semilla <= 0 or semillas.has(semilla):
+			problemas.append("perfiles_planetarios_genesis/%s: semilla vacía o duplicada" % id)
+		semillas[semilla] = true
+		if absf(float(p.get("humedad", 9.0))) > 1.0 or absf(float(p.get("temperatura", 9.0))) > 1.0:
+			problemas.append("perfiles_planetarios_genesis/%s: humedad/temperatura salen del rango normalizado [-1,1]" % id)
+		var recursos: Variant = p.get("recursos", [])
+		if not recursos is Array or recursos.size() != 4:
+			problemas.append("perfiles_planetarios_genesis/%s: se esperaban 4 recursos" % id)
+		else:
+			for recurso_var in recursos:
+				if not recurso_var is Dictionary:
+					problemas.append("perfiles_planetarios_genesis/%s: recurso no es objeto" % id)
+					continue
+				var recurso: Dictionary = recurso_var
+				for campo in ["id", "nombre_local", "abundancia", "profundidad", "color"]:
+					if not recurso.has(campo):
+						problemas.append("perfiles_planetarios_genesis/%s: recurso sin %s" % [id, campo])
+				if recurso.has("abundancia") and (float(recurso["abundancia"]) < 0.0 or float(recurso["abundancia"]) > 1.0):
+					problemas.append("perfiles_planetarios_genesis/%s: abundancia de recurso fuera de [0,1]" % id)
+		var gases: Variant = p.get("gases", [])
+		var suma_gases := 0.0
+		if not gases is Array or gases.is_empty():
+			problemas.append("perfiles_planetarios_genesis/%s: falta composición gaseosa" % id)
+		else:
+			for gas_var in gases:
+				if not gas_var is Dictionary:
+					problemas.append("perfiles_planetarios_genesis/%s: gas no es objeto" % id)
+					continue
+				var gas: Dictionary = gas_var
+				if not gas.has("id") or not gas.has("formula") or not gas.has("proporcion_relativa"):
+					problemas.append("perfiles_planetarios_genesis/%s: gas incompleto" % id)
+				else:
+					var proporcion := float(gas["proporcion_relativa"])
+					if proporcion < 0.0 or proporcion > 100.0:
+						problemas.append("perfiles_planetarios_genesis/%s: proporción gaseosa fuera de [0,100]" % id)
+					suma_gases += proporcion
+		if absf(suma_gases - 100.0) > 0.01:
+			problemas.append("perfiles_planetarios_genesis/%s: proporciones de gases no suman 100%%" % id)
+		var elementos: Variant = p.get("abundancia_elemental_relativa", {})
+		if not elementos is Dictionary or elementos.is_empty():
+			problemas.append("perfiles_planetarios_genesis/%s: abundancia elemental vacía" % id)
+		else:
+			for elemento in elementos:
+				var abundancia := float(elementos[elemento])
+				if abundancia < 0.0 or abundancia > 1.0:
+					problemas.append("perfiles_planetarios_genesis/%s: %s fuera de [0,1]" % [id, elemento])
 	return problemas
 
 static func _tipo_ok(v: Variant, tipo: String) -> bool:
@@ -92,4 +151,5 @@ static func _tipo_ok(v: Variant, tipo: String) -> bool:
 		"v3": return typeof(v) == TYPE_ARRAY and v.size() == 3
 		"list": return typeof(v) == TYPE_ARRAY
 		"bool": return typeof(v) == TYPE_BOOL
+		"dict": return typeof(v) == TYPE_DICTIONARY
 	return false
