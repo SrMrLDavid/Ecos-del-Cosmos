@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "nota": "Perfiles semánticos originales. Las texturas finales se resolverán mediante bibliotecas y materiales propios de Ecos.",
+  "perfiles": {
+    "membrana_translucida": {
+      "tipo": "membrana",
+      "rugosidad": 0.28,
+      "translucidez": 0.72,
+      "variacion_color": 0.12,
+      "relieve": 0.08,
+      "emision": 0.04,
+      "usar_doble_cara": true
+    },
+    "tejido_vivo": {
+      "tipo": "tejido",
+      "rugosidad": 0.62,
+      "translucidez": 0.18,
+      "variacion_color": 0.16,
+      "relieve": 0.22,
+      "emision": 0.02,
+      "usar_doble_cara": false
+    },
+    "mineral_poroso": {
+      "tipo": "mineral",
+      "rugosidad": 0.88,
+      "translucidez": 0.0,
+      "variacion_color": 0.1,
+      "relieve": 0.38,
+      "emision": 0.0,
+      "usar_doble_cara": false
+    }
+  }
+}
