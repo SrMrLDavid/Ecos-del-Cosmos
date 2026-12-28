@@ -73,3 +73,5 @@ Audio tiene 20.411 archivos `.snr`, 8.848 `.prop_t`, 289 `.pd`, 79 `.pdr`, 65 `.
 - Audio de Spore: estructura, metadatos y relación entre voz/boca/eventos; sin reutilizar grabaciones protegidas.
 - Player Creations: estructura, formatos y metadatos, con revisión de privacidad/derechos antes de incorporar ejemplos.
 - Comparación de cada capacidad con el código actual de Ecos para decidir conservar, adaptar, fusionar o crear una implementación independiente.
+
+- [Estudio 004 — correspondencia entre referencias Spore y sistemas actuales de Ecos](estudios/2026-12-27_ESTUDIO_004_correspondencia_con_sistemas_ecos.md): mapa de capacidades ya presentes, brechas probables y prioridades de integración sin duplicar módulos.
