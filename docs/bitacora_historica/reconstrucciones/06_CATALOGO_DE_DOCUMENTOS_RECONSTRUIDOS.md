@@ -95,6 +95,7 @@ Se conserva referencia a prototipo HTML/JavaScript inicial (ecos-del-cosmos-edit
 - [25_RECONSTRUCCION_TRASPASO_ENTRADA_018.md](25_RECONSTRUCCION_TRASPASO_ENTRADA_018.md): transcripción literal del Anexo 13 (líneas 3579–3648), resultados reportados, prioridades visuales y bucle jugable.
 - [26_RECONSTRUCCION_ARQUITECTURA_MODULAR_RUTA_JUGABLE_Y_SEPARACION_CISPPH.md](26_RECONSTRUCCION_ARQUITECTURA_MODULAR_RUTA_JUGABLE_Y_SEPARACION_CISPPH.md): transcripción literal del Anexo 14 (líneas 3649–3795), arquitectura, ruta jugable y frontera C.I.S.P.P.H.
 - [27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md](27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md): cotejo documental de las cuatro mecánicas biológicas con el Anexo 06, el diseño de protocélula, CC-01–CC-55 y la auditoría histórica PR #63; el runtime actual sigue pendiente de reauditoría.
+- [28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md](28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md): separa catálogo geoquímico histórico, biblioteca PBR de arquitectura, materialidad artesanal de UI y perfiles biológicos preparados en PR #68; quedan pendientes los datos originales de 17 materiales y el inventario completo de los ocho JSON runtime.
 - fuentes_cientificas/README.md: índice de snapshots del documento CC-01–CC-55, matriz, cuatro puntos de control y actualización del GOE.
 - fuentes_auditorias/README.md: índice de 27 snapshots de auditorías técnicas y propuestas desde PR #63.
 
