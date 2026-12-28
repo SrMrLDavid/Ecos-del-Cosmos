@@ -31,6 +31,11 @@ static func validar(registro: Dictionary) -> PackedStringArray:
 			if id.is_empty() or id == organismo or id in vistos:
 				errores.append("Los progenitores deben tener IDs únicos, no vacíos y distintos del descendiente.")
 			vistos.append(id)
+		if registro.generacion is int:
+			if int(registro.generacion) == 0 and not progenitores.is_empty():
+				errores.append("Un organismo fundador de generación 0 no debe declarar progenitores.")
+			elif int(registro.generacion) > 0 and progenitores.is_empty():
+				errores.append("Un descendiente debe declarar al menos un progenitor.")
 	var heredados: Variant = registro.rasgos_heredados
 	if not heredados is Array:
 		errores.append("'rasgos_heredados' debe ser una lista.")
