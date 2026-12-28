@@ -86,9 +86,10 @@ func _crear_ui() -> void:
 	etiqueta = TemaHud.etiqueta("", 16); etiqueta.custom_minimum_size = Vector2(340, 0); etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; p.add_child(etiqueta)
 	estado = TemaHud.etiqueta("Generando…", 20, TemaHud.ACENTO); estado.set_anchors_preset(Control.PRESET_CENTER_BOTTOM); estado.offset_top = -150; raiz.add_child(estado)
 	var fila := HBoxContainer.new(); fila.add_theme_constant_override("separation", 14); fila.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	fila.offset_left = -520; fila.offset_right = -24; fila.offset_top = -90; fila.offset_bottom = -24; raiz.add_child(fila)
-	var b1 := TemaHud.boton("Otro planeta", 20); b1.custom_minimum_size = Vector2(240, 60); b1.pressed.connect(_siguiente); fila.add_child(b1)
-	var b2 := TemaHud.boton("Volver", 20); b2.custom_minimum_size = Vector2(200, 60); b2.pressed.connect(func(): Cargador.ir_a("res://escenas/menu.tscn", false)); fila.add_child(b2)
+	fila.offset_left = -660; fila.offset_right = -24; fila.offset_top = -90; fila.offset_bottom = -24; raiz.add_child(fila)
+	var b1 := TemaHud.boton("Otro planeta", 20); b1.custom_minimum_size = Vector2(220, 60); b1.pressed.connect(_siguiente); fila.add_child(b1)
+	var b2 := TemaHud.boton("Materiales", 20); b2.custom_minimum_size = Vector2(200, 60); b2.pressed.connect(func(): Cargador.ir_a("res://escenas/laboratorio_materiales.tscn", false)); fila.add_child(b2)
+	var b3 := TemaHud.boton("Volver", 20); b3.custom_minimum_size = Vector2(170, 60); b3.pressed.connect(func(): Cargador.ir_a("res://escenas/menu.tscn", false)); fila.add_child(b3)
 
 func _siguiente() -> void:
 	indice = (indice + 1) % lista.size()
