@@ -243,3 +243,10 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - Spore Audio contiene 20.411 `.snr`, 8.848 `.prop_t`, 289 `.pd`, 79 `.pdr`, 65 `.instrument`, 41 `.sns` y otras extensiones. Se inspeccionaron muestras de metadatos de lip-sync, instrumentos y Pure Data; no se reprodujeron ni decodificaron audios.
 - `Player Creations/` contiene únicamente `config.properties` en el árbol consultado; queda pendiente revisar si la fuente original tiene otros datos no incluidos en este snapshot.
 - Conteo y alcance actualizados en `docs/referencias/spore/README.md`, `INDICE_MAESTRO.md` y el informe de integración.
+
+### Correspondencia Spore → sistemas propios de Ecos — 27-dic-2026
+
+- [Estudio 004 — correspondencia entre referencias Spore y sistemas actuales de Ecos](referencias/spore/estudios/2026-12-27_ESTUDIO_004_correspondencia_con_sistemas_ecos.md).
+- Se comprobó que ya existen `Genoma`, `Criatura`, `SimCelula`, `datos/locomocion.json`, `Sintesis` y `Sonido`; por tanto no se deben recrear ni fusionar sin motivo. Las brechas probables se centran en conectores anatómicos tipados, simetría opcional, canales/eventos de animación, locomoción contextual avanzada y sincronización expresiva propia.
+- `Sintesis` y `Sonido` siguen separados; la referencia Spore Audio se utiliza solo para estudiar arquitectura de instrumentos, eventos y metadatos, no para reutilizar grabaciones.
+- Se marcó `juego/character/character_audio.gd` como candidato con procedencia pendiente y `juego/src/` como familia externa que no debe mezclarse con scripts propios sin revisar su origen.
