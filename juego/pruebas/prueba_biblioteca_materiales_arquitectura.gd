@@ -25,5 +25,15 @@ func _init() -> void:
 		ok(alto_orm != null and alto_orm.albedo_texture != null and alto_orm.normal_texture != null and alto_orm.orm_texture != null,
 			"%s: calidad alta combina albedo, normal y ORM" % id)
 	ok(BibliotecaMaterialesArquitectura.crear_material("no_existe", 2) == null, "un id desconocido no devuelve un material falso")
+	# Verifica la escena real que abre el botón del laboratorio, no solo la fábrica.
+	var escena_lab := load("res://escenas/laboratorio_materiales.tscn") as PackedScene
+	ok(escena_lab != null, "la escena del laboratorio PBR se puede cargar")
+	if escena_lab:
+		var instancia_lab := escena_lab.instantiate()
+		root.add_child(instancia_lab)
+		var panel_lab := instancia_lab.get_node_or_null("PanelMaterialPBR") as MeshInstance3D
+		ok(panel_lab != null, "el laboratorio crea su muestra tridimensional")
+		ok(panel_lab != null and panel_lab.material_override is BaseMaterial3D, "la muestra recibe el material PBR de calidad seleccionada")
+		instancia_lab.queue_free()
 	print("Fallos: ", fallos)
 	quit(1 if fallos > 0 else 0)
