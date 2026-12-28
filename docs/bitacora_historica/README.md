@@ -50,6 +50,7 @@ La carpeta reconstrucciones contiene documentos derivados de la bitácora, etiqu
 - 06_CATALOGO_DE_DOCUMENTOS_RECONSTRUIDOS.md — originales hallados, mencionados, ausentes y reglas de reconstrucción.
 - 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md — módulos, geología, HUD, misión y pruebas.
 - 08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md — 14 anexos completos que ya están preservados dentro del Registro Maestro v1.6.
+- 09_ANALISIS_TRES_FRAGMENTOS_GDSCRIPT.md — análisis preservado de PlanetaProcedural, CriaturaJugador y GestorFrecuenciasEcos.
 
 Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
 
