@@ -379,6 +379,8 @@ La bitácora no solo menciona archivos que hoy pueden faltar: conserva suficient
 - [Catálogo de documentos reconstruidos](bitacora_historica/reconstrucciones/06_CATALOGO_DE_DOCUMENTOS_RECONSTRUIDOS.md) — archivos existentes, citados, ausentes y protocolo de reconstrucción.
 - [Entradas 011–023 y Protocolo de Umbral](bitacora_historica/reconstrucciones/07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md) — módulos, pruebas, corrección geológica, HUD, misión y estados por versión.
 - [Inventario de los 14 anexos íntegros](bitacora_historica/reconstrucciones/08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md) — líneas, nombres originales, hashes históricos y discrepancias de recuperación.
+- [Entradas 011–023 y Protocolo de Umbral](bitacora_historica/reconstrucciones/07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md) — módulos, pruebas, corrección geológica, HUD, misión y estados por versión.
+- [Inventario de los 14 anexos íntegros](bitacora_historica/reconstrucciones/08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md) — líneas, nombres originales, hashes históricos y discrepancias de recuperación.
 
 Los documentos fuente conservados en archivo/GENESIS, los registros de progreso y el Plan de Integración siguen siendo referencias separadas; estas reconstrucciones los enlazan y complementan, no los sustituyen.
 
