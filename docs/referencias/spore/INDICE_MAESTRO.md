@@ -141,3 +141,9 @@ Los ZIP originales no se guardaron como contenedores dentro de este repositorio;
 Este índice y los estudios asociados también se conservan en `docs/referencias/spore/` del repositorio principal. La copia íntegra de originales permanece en el submódulo privado `referencias/spore-archivo/`, fijado al commit `37da35485aece7c86ed9af4385b83730414a808d` de la rama `carga/referencias-spore-p1-p2`.
 
 Consulta primero [README del archivo central](README.md) para las instrucciones de acceso, límites del inventario, procedencia y reglas de derechos. El inventario de diez partes cubre 49.994 rutas de `Spore (Game & Graphics)/`; no cubre por sí solo la familia añadida `Spore Audio/` ni `Player Creations/`, que requieren estudios separados.
+
+## Ampliación de inventario: Spore Audio y Player Creations
+
+El snapshot privado fijado en el submódulo contiene 29.771 archivos en `Spore Audio/` y 1 archivo en `Player Creations/`, además de los 49.994 de `Spore (Game & Graphics)/`. Se generaron cinco manifiestos CSV de audio y [Estudio 003 — inventario y arquitectura de Spore Audio](estudios/2026-12-27_ESTUDIO_003_audio_inventario_y_arquitectura.md). El total de archivos localizado en las tres familias es 79.766. Los primeros diez CSV siguen describiendo únicamente Game & Graphics.
+
+Consulta [README del archivo central](README.md) para el conteo actualizado y las reglas de conservación.
