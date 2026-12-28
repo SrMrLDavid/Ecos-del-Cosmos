@@ -23,15 +23,16 @@
 
 ## Huecos de reconstrucción especializada detectados
 
-El contenido de los 14 anexos está preservado textualmente dentro de Registro v1.6, pero todavía conviene crear documentos derivados más específicos para:
+Las reconstrucciones 17–26 ya preservan y analizan los anexos 05–14. Por tanto, los siguientes huecos ya no son «anexos sin documento», sino reconciliaciones técnicas/documentales adicionales:
 
-1. La comparación detallada del misterio temprano «El primer despertar» con el replanteamiento posterior de cinemática y origen del universo.
-2. La recuperación física del prototipo HTML ejecutable y su comparación funcional con la prueba 3D de Entrada 010.
-3. La comparación detallada de dirección artística Anexo 05 vs guía visual Anexo 07 vs dirección artesanal posterior.
-4. El diseño M-01–M-04 del Anexo 06 frente a auditoría biológica de PR #63, evitando asumir aprobación de mecánicas.
-5. El inventario de materiales/recursos de los anexos 05/06 frente a los catálogos actuales y la BibliotecaMaterialesArquitectura.
+1. Contrastar el diseño M-01–M-04 del Anexo 06 con la auditoría biológica de PR #63, sin asumir aprobación de mecánicas.
+2. Comparar los materiales/recursos de los anexos 05/06 con los catálogos actuales y la BibliotecaMaterialesArquitectura, identificando duplicados, ausencias y contradicciones.
+3. Comparar el misterio temprano «El primer despertar» con el replanteamiento posterior de cinemática y origen del universo, escena por escena, manteniendo separado el canon confirmado de las preguntas abiertas.
+4. Localizar y recuperar el prototipo HTML ejecutable y cotejarlo con la referencia descriptiva del Anexo 09 y la prueba 3D de Entrada 010.
+5. Cotejar la arquitectura propuesta en el Anexo 14 con la arquitectura real de main, las entradas posteriores y los sistemas que ya existen, sin ordenar una reescritura.
+6. Transferir el adjunto bruto de bitácora a GitHub solo si puede verificarse el mismo SHA-256; la copia lossless sigue pendiente.
 
-Los huecos anteriores significan «falta un documento especializado derivado», no que el texto del anexo esté perdido. La fuente completa sigue consultable en el Registro Maestro v1.6.
+Los documentos especializados ya creados no sustituyen estos cotejos. El texto íntegro de los anexos 05–14 sigue preservado en las reconstrucciones 17–26 y en el Registro Maestro v1.6.
 
 ## Regla de no duplicación
 
