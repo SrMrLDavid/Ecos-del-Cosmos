@@ -1,0 +1,38 @@
+# Mapa de relación entre anexos del Registro Maestro v1.6 y reconstrucciones
+
+**Fuente contenedora:** `archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt`, main, blob SHA `2e1795b8e31ede11f1a984f4ac99f7fe4ea4bc2b`.  
+**Cobertura:** 14 anexos íntegros entre líneas 1786–3795.  
+**Propósito:** demostrar qué reconstrucción deriva de cada anexo, qué contenido está ya organizado en documentos nuevos y qué fuente debe consultarse para evitar lagunas.
+
+| Anexo | Contenido completo conservado en Registro v1.6 | Reconstrucciones/índices relacionados | Tratamiento adicional |
+|---|---|---|---|
+| 01 | Concepto original completo; líneas 1786–2696 | 01_CONCEPTO_Y_SISTEMAS; 02_BIOLOGIA_EVOLUCION_Y_CRITERIOS_CIENTIFICOS; 05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD; 11_MATRIZ_RECONCILIACION_FUENTES_MAESTRAS_Y_PROGRESO | Releer el anexo completo al comparar el concepto temprano. No tratarlo como duplicado del archivo adjunto actual por discrepancia de hash. |
+| 02 | Análisis de tres fragmentos iniciales de GDScript; líneas 2697–2723 | 09_ANALISIS_TRES_FRAGMENTOS_GDSCRIPT; 06_CATALOGO_DE_DOCUMENTOS_RECONSTRUIDOS | El análisis está preservado; código literal de esos tres fragmentos no está recuperado como archivo independiente. |
+| 03 | Bloque de concepto y bitácora Entradas 011–016; líneas 2724–2803 | 01_CONCEPTO_Y_SISTEMAS; 02_BIOLOGIA_EVOLUCION_Y_CRITERIOS_CIENTIFICOS; 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL | Comparar cada módulo y comportamiento con los logs/código si se recuperan. |
+| 04 | Concepto de Entradas 016–017 y nuevas ideas; líneas 2804–2838 | 03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS; 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL; 01_CONCEPTO_Y_SISTEMAS | Mantener separados ajustes de excavación probados y propuestas de evolución posterior. |
+| 05 | Dirección artística y reglas de materiales; líneas 2839–2874 | 05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD; 01_CONCEPTO_Y_SISTEMAS | Comparar con guía visual del Anexo 07 y la dirección artesanal posterior del PO. |
+| 06 | Diseño de ciencia, elementos y recursos; líneas 2875–2932 | 04_CIENCIAS_CC_Y_REFERENCIAS_PENDIENTES; fuentes_cientificas/README; 02_BIOLOGIA_EVOLUCION_Y_CRITERIOS_CIENTIFICOS | La matriz científica PR1/PR63 amplía, pero no sustituye el anexo; cotejar M-01–M-04 aparte. |
+| 07 | Guía de dirección visual; líneas 2933–2977 | 05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD | El texto íntegro está dentro del anexo; no afirmar que su archivo independiente exista. |
+| 08 | Propuesta narrativa temprana «El primer despertar»; líneas 2978–3030 | 01_CONCEPTO_Y_SISTEMAS; 05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD; fuentes_auditorias/REPLANTEAMIENTO_CINEMATICA_ORIGEN_UNIVERSO_ACRECION_IMPACTOS_Y_HABITABILIDAD_2026-12-25_SNAPSHOT.md | La propuesta temprana y el rediseño posterior son cortes diferentes. Falta una reconstrucción narrativa dedicada que los compare escena por escena. |
+| 09 | Referencia de construcción HTML; líneas 3031–3052 | 03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS; 06_CATALOGO_DE_DOCUMENTOS_RECONSTRUIDOS | El contenido de referencia está conservado en el anexo; el prototipo HTML ejecutable original no se da por recuperado. |
+| 10 | Informe de traspaso Entradas 010–016 parcial; líneas 3053–3255 | 03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS; 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL | Comparar con Anexos 11–14 y el Registro v1.6; preservar estados de transferencia. |
+| 11 | Informe de traspaso Entrada 016 completa; líneas 3256–3466 | 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL | Usar como fuente de detalle de módulos, controles, perfiles y resultados históricos de Entrada 016. |
+| 12 | Informe de traspaso Entrada 017; líneas 3467–3578 | 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL; 03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS | Distinguir revisión estática y prueba real de Godot. |
+| 13 | Informe de traspaso Entrada 018, 14-oct-2026; líneas 3579–3648 | 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL; 03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS | Conservar los cuatro resultados concretos reportados y la incertidumbre del audio. |
+| 14 | Arquitectura modular, ruta jugable y relación con C.I.S.P.P.H.; líneas 3649–3795 | 01_CONCEPTO_Y_SISTEMAS; 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL; CISPPH_SEPARADO; 11_MATRIZ_RECONCILIACION_FUENTES_MAESTRAS_Y_PROGRESO | Mantener la frontera de proyectos; revisar cada arquitectura y sistema por consumidor real y fase. |
+
+## Huecos de reconstrucción especializada detectados
+
+El contenido de los 14 anexos está preservado textualmente dentro de Registro v1.6, pero todavía conviene crear documentos derivados más específicos para:
+
+1. La narrativa temprana «El primer despertar» y su comparación con el replanteamiento de cinemática del 25-dic.
+2. La referencia de construcción HTML y la recuperación/ausencia real del prototipo navegable original.
+3. La comparación detallada de dirección artística Anexo 05 vs guía visual Anexo 07 vs dirección artesanal posterior.
+4. El diseño M-01–M-04 del Anexo 06 frente a auditoría biológica de PR #63, evitando asumir aprobación de mecánicas.
+5. El inventario de materiales/recursos de los anexos 05/06 frente a los catálogos actuales y la BibliotecaMaterialesArquitectura.
+
+Los huecos anteriores significan «falta un documento especializado derivado», no que el texto del anexo esté perdido. La fuente completa sigue consultable en el Registro Maestro v1.6.
+
+## Regla de no duplicación
+
+No se deben copiar íntegramente los anexos en la Colmena ni reemplazar la fuente contenedora. Las reconstrucciones funcionan como índices temáticos y análisis derivados. Cuando haga falta el contexto exacto, consultar el rango original en Registro v1.6 y enlazar la línea/anexo.
