@@ -27,6 +27,7 @@
 | — | Inventario y recuperación de prototipos HTML (no es un anexo nuevo) | [31_INVENTARIO_Y_RECUPERACION_PROTOTIPOS_HTML.md](31_INVENTARIO_Y_RECUPERACION_PROTOTIPOS_HTML.md); bitácora §§19/20/23, AUD-056/058, Biblioteca y Trello | Inventario textual completado; el HTML/ZIP ejecutable no aparece en las fuentes accesibles. C.I.S.P.P.H. se excluye. |
 | — | Reconciliación de arquitectura, ORIGIN y cinemática CI (no es un anexo nuevo) | [32_RECONCILIACION_ARQUITECTURA_ORIGIN001_CINEMATICA_CI.md](32_RECONCILIACION_ARQUITECTURA_ORIGIN001_CINEMATICA_CI.md); main, ORIGIN 001/002, CI #94 y capturas | Cotejo estático y evidencia CI completados; aceptación visual, menú-universo y universo compartido siguen pendientes. |
 | — | Recuperación de la historia original del 18-dic (no es un anexo nuevo) | [33_RECONCILIACION_HISTORIA_ORIGINAL_18DIC_Y_MANZANA.md](33_RECONCILIACION_HISTORIA_ORIGINAL_18DIC_Y_MANZANA.md); contexto previo, storyboard preliminar y propuestas 25-dic | Dirección general recuperada; guion completo y desglose de los 14 planos siguen pendientes. |
+| — | Verificación externa de fuentes científicas CC-44–CC-52 (no es un anexo nuevo) | [34_VERIFICACION_EXTERNA_FUENTES_CC44_CC52.md](34_VERIFICACION_EXTERNA_FUENTES_CC44_CC52.md); Nature, Communications Earth & Environment y Berkeley News | Fuentes clave y límites verificados; faltan CC-01–CC-43, CC-53–CC-55 y casos específicos. No se aprueba el documento científico. |
 
 ## Huecos de reconstrucción especializada detectados
 
