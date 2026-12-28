@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "estado": "auditoria_runtime",
+  "hallazgos": [
+    {
+      "sistema": "MundoMicro",
+      "estado": "implementado",
+      "evidencia": "Calcula flujo, luz, calor, riqueza química, peligro, límites y factor de nado según perfil de hábitat.",
+      "limite": "Es un campo ambiental de la etapa celular, no una red trófica ni una simulación de ecosistema."
+    },
+    {
+      "sistema": "SimCelula",
+      "estado": "implementado",
+      "evidencia": "Mantiene 210 moléculas en el parche; las moléculas se desplazan, pueden recogerse y se reponen; la riqueza del hábitat controla la fracción activa.",
+      "limite": "No modela competencia entre especies, depredación, descomposición ni crecimiento poblacional."
+    },
+    {
+      "sistema": "Microbios",
+      "estado": "grupo_visual_sensorial",
+      "evidencia": "Genera entre 3 y 8 individuos deterministas por semilla y los hace reaccionar al frente del pulso con paso fijo y detección barrida.",
+      "limite": "No comen, no se reproducen, no atacan ni persiguen; no son una población ecológica persistente."
+    },
+    {
+      "sistema": "habitats.json",
+      "estado": "perfiles_ambientales",
+      "evidencia": "Cinco perfiles con fuentes, límites, peligro, riqueza, corrientes, remolinos, marea y frío; distancias del mapa en mm y flujos en mm/s.",
+      "limite": "No declara especies ni relaciones entre ellas."
+    },
+    {
+      "sistema": "perfiles_planetarios_genesis.json",
+      "estado": "perfiles_planetarios",
+      "evidencia": "Cinco planetas con atmósfera, recursos, gravedad y parámetros ambientales del prototipo.",
+      "limite": "Los valores de humedad y temperatura son escalas normalizadas de generación, no mediciones físicas; no constituyen una simulación de biosfera."
+    }
+  ],
+  "conclusion": "El proyecto tiene un entorno físico celular y agentes sensoriales, pero no se debe contabilizar todavía como ecosistema con poblaciones reproductivas y redes tróficas."
+}
