@@ -258,3 +258,6 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - Corte de árboles: 49.994 Game & Graphics + 29.771 Spore Audio + 1 Player Creations = 79.766 archivos privados localizados; el árbol global recursivo se truncó, pero los dos subárboles principales se consultaron por separado sin truncamiento. En Ecos, `juego/` tiene 13.357 archivos en el corte `201033bd9b0462734b2d17efd393971db7e03540`.
 - Próxima fase: atribución/licencias y grafo de dependencias del contenido de `juego/`, seguido de lotes de animación, anatomía/rig/LOD, VFX, materiales/shaders, terreno, UI y datos de comportamiento. No traducir ni fusionar masivamente hasta comprobar consumidores, pruebas y rendimiento.
 - 010A continúa pendiente de prueba y aceptación expresa del PO; 010B/Entrada 011 permanecen bloqueadas.
+
+
+- Manifiestos de navegación añadidos: [resumen de 509 familias Game & Graphics](referencias/spore/manifiestos/RESUMEN_FAMILIAS_GAME_GRAPHICS_2026-12-27.csv) y [resumen por familias Spore Audio](referencias/spore/manifiestos/RESUMEN_FAMILIAS_AUDIO_2026-12-27.csv). Desglosan rutas, extensiones y tamaños de blobs Git para priorizar lotes sin tratar los binarios como ya interpretados.
