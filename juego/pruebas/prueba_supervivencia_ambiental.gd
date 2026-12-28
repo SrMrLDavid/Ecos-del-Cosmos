@@ -116,8 +116,8 @@ func _ejecutar() -> void:
 	sin_presion.oxigeno = 20.0
 	sin_presion.energia = 20.0
 	sin_presion.paso(2.0, false, false, refugio_abierto)
-	ok(is_equal_approx(sin_presion.oxigeno, 20.0) and sin_presion.energia > 20.0,
-		"un refugio no sellado regenera energía sin crear oxígeno")
+	ok(sin_presion.oxigeno < 20.0 and sin_presion.energia > 20.0,
+		"un refugio no sellado regenera energía, pero no crea oxígeno y la reserva sigue consumiéndose")
 
 	var dormir_sin_refugio := sim.dormir({}, -1.0)
 	ok(not dormir_sin_refugio.get("ok", true), "no se puede dormir sin refugio")
