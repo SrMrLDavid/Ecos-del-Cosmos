@@ -114,7 +114,7 @@ La lista de `Datos.ESQUEMAS` en `juego/scripts/nucleo/datos.gd` (blob SHA `1edcb
 
 ## 7. Cobertura de pruebas y límites de evidencia
 
-La matriz `docs/MATRIZ_COBERTURA_PRUEBAS_MAIN.md` (blob SHA `c7f58ff7328f05094265bac49e34bdb3d88e7b79`) enumera 23 pruebas SceneTree del runtime vigente y cuatro pruebas basadas en Node. Entre las pruebas relevantes:
+La matriz `docs/MATRIZ_COBERTURA_PRUEBAS_MAIN.md` (blob SHA `c7f58ff7328f05094265bac49e34bdb3d88e7b79`) enumera 23 pruebas SceneTree y cuatro Node. Sin embargo, el workflow de main ejecutó 28 pruebas SceneTree y cuatro Node (32 grupos). La matriz de cobertura está desactualizada frente al workflow. Entre las pruebas relevantes:
 - `prueba_celula.gd`;
 - `prueba_microbios.gd`;
 - `prueba_fisica.gd`;
@@ -122,9 +122,9 @@ La matriz `docs/MATRIZ_COBERTURA_PRUEBAS_MAIN.md` (blob SHA `c7f58ff7328f0509426
 - `prueba_criatura.gd`;
 - `prueba_arquitectura.gd`.
 
-La matriz también advierte que headless no valida percepción visual, escucha humana, tacto ni rendimiento en dispositivos. En esta reauditoría se inspeccionó el código de pruebas, pero **no se volvió a ejecutar Godot**. Por tanto, no se declara que las pruebas pasen en el SHA actual.
+La matriz también advierte que headless no valida percepción visual, escucha humana, tacto ni rendimiento en dispositivos. Se verificó el run #94 (`52200553840`) del workflow «Ecos del Cosmos — Godot 4.7.2 validation», ejecutado sobre `be8f6650700fdf9eaab455421fe5844cdcf45681`: `completed/success`, un job `validate` y 32 grupos de prueba, sin líneas `FALLO`. `prueba_cinematica_fases` y `prueba_modelo_colision_cosmica` reportaron `fallos=0`; la captura de apertura y la microcinemática visual también reportaron `fallos=0`. La comparación con HEAD `a09e6102446679c040c282407b2ab6171a47163c` no muestra cambios bajo `juego/` después de ese run. Esta evidencia de CI corresponde al mismo árbol de código de juego, pero no se ejecutó Godot manualmente en esta sesión ni se probó el teléfono del PO.
 
-Comparación de código: el SHA de CI documentado `be8f6650700fdf9eaab455421fe5844cdcf45681` y el HEAD consultado `a09e6102446679c040c282407b2ab6171a47163c` tienen 68 commits de diferencia, pero el diff no incluye archivos bajo `juego/`; los cambios entre esos cortes son documentación, referencias y configuración de repositorio. Esto permite usar la inspección de main como corte de código, pero no sustituye reejecutar pruebas ni validar el teléfono.
+Comparación de código: el SHA de CI `be8f6650700fdf9eaab455421fe5844cdcf45681` y el HEAD consultado `a09e6102446679c040c282407b2ab6171a47163c` tienen 68 commits de diferencia, pero el diff no incluye archivos bajo `juego/`; los cambios entre esos cortes son documentación, referencias y configuración de repositorio. Los logs también contienen errores de descompresión/ruta no escribible en pruebas negativas y mensajes de recursos/RID aún en uso al salir; no produjeron fallos de aserción, pero las advertencias de limpieza deben seguirse.
 
 ## 8. Correcciones a la matriz histórica 27
 
@@ -142,6 +142,6 @@ Comparación de código: el SHA de CI documentado `be8f6650700fdf9eaab455421fe58
 4. Diseñar organismos-hija autónomos y persistentes; no alterar la división actual sin una prueba de linaje, guardado y selección.
 5. Recuperar el catálogo GENESIS de 17 materiales y 21 elementos; comparar con los nueve IDs actuales y no inventar equivalencias.
 6. Añadir pruebas dedicadas para energía, endosimbiosis, locomoción por mecanismo, herencia, autonomía, linaje y persistencia.
-7. Ejecutar la suite con Godot 4.7.2 y después probar el ZIP exacto en PC y Moto G54 cuando la puerta de aceptación lo permita.
+7. Mantener sincronizada `MATRIZ_COBERTURA_PRUEBAS_MAIN.md` con los 28 tests SceneTree + 4 Node ejecutados por CI; ejecutar una nueva suite tras cambios y después probar el ZIP exacto en PC y Moto G54 cuando la puerta de aceptación lo permita.
 
 **Dictamen final:** reauditoría estática del HEAD actual completada. Los cuatro sistemas continúan parciales o ausentes en los términos definidos; el trabajo posterior debe preservar las mejoras existentes y extenderlas por contratos, no reemplazarlas ni reducirlas.
