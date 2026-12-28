@@ -369,4 +369,4 @@ El PO entregó una fuente histórica de 856.213 bytes, 838.144 caracteres UTF-8 
 
 **Frontera de proyectos:** C.I.S.P.P.H. permanece independiente. El único uso transferible posible son metodologías/herramientas examinadas como referencia, no requisitos ni código del videojuego.
 
-**Estado:** preparado en rama `archivo/bitacora-maestra-2026-12-28`, basado en main SHA `9a8a59ba327ffb78a06f504d5b1e10d73f70b041`. [PR #69](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/69) está abierta en borrador; no modifica runtime, no fusiona PR previas y no altera main.
+**Estado:** expediente en rama `archivo/bitacora-maestra-2026-12-28`, basada en main SHA `9a8a59ba327ffb78a06f504d5b1e10d73f70b041`. [PR #69](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/69) está abierta, en borrador y sin fusionar. [Trello BIT-001](https://trello.com/c/FGYpHf9J/68-bit-001-recuperar-y-reconciliar-la-bit%C3%A1cora-hist%C3%B3rica-integral) la sigue en En progreso. El original bruto todavía no está replicado a GitHub; su transferencia lossless sigue pendiente. No modifica runtime ni main.
