@@ -55,6 +55,45 @@ La guía de clase exigía casos de uso completos y aprobados antes de diseñar d
 4. Mantener el repositorio `SrMrLDavid/CISPPH` independiente.
 5. La fuente adjunta contiene además C.I.S.P.P.H. dentro de algunas consolidaciones de Ecos; cada aparición se conserva y se marca como referencia cruzada, no como mezcla del canon.
 
+
+## Métodos que podrían estudiarse como referencia para Ecos del Cosmos
+
+Los siguientes puntos se identifican por su valor metodológico. **No son decisiones adoptadas para el videojuego** y requieren evaluación y aprobación propias del PO de Ecos:
+
+| Método observado en C.I.S.P.P.H. | Posible utilidad como referencia para Ecos | Frontera que debe respetarse |
+|---|---|---|
+| Separar evidencia externa de evidencia del escenario del cliente | Distinguir bibliografía científica, pruebas de motor, observaciones del mundo simulado y resultados de juego | No trasladar los actores ni el dominio de parqueaderos al juego |
+| Trazar problema → necesidad → requisito → historia → caso de uso/modelo → prueba | Evitar que una funcionalidad quede sin justificación ni criterio de validación | La secuencia y artefactos de C.I.S.P.P.H. no se convierten automáticamente en requisitos de Ecos |
+| Registrar fecha, cambio, motivo y documento afectado | Mantener la evolución histórica sin perder decisiones sustituidas | Adoptar el mecanismo en Ecos requiere mantener sus propios identificadores y autoridades |
+| Distinguir borrador, actividad terminada, revisión y aprobación | Reforzar las puertas de aceptación y evitar confundir CI con aceptación del PO | La regla académica de que el profesor valida las tarjetas no se transfiere; en Ecos la autoridad de aceptación es el PO del juego |
+| Agrupar trabajo en tarjetas por bloque y usar checklists para subtareas | Mantener Trello manejable sin crear una tarjeta por cada concepto o microactividad | La estructura de tablero de C.I.S.P.P.H. no se copia ni se sincroniza automáticamente con el tablero de Ecos |
+| Definir responsabilidades principales y colaboración entre roles | Aclarar quién prepara, revisa y valida una tarea | Los nombres, personas y roles académicos de C.I.S.P.P.H. no son roles del desarrollo del videojuego |
+| Investigar y modelar antes de seleccionar una tecnología | Evitar elegir motor, biblioteca o arquitectura antes de entender necesidades y dependencias | LPR/ANPR, OCR, Softr, Bubble, FlutterFlow, Access y el sistema de parqueaderos no son tecnologías requeridas por Ecos |
+| Diferenciar propuesta, evidencia, implementación y validación | Aplicar estados documentales coherentes a ideas, código, pruebas y aceptación | No afirmar que un artefacto de C.I.S.P.P.H. fue aprobado si la fuente solo documenta su preparación |
+
+### Documentos académicos mencionados en la fuente
+
+La bitácora menciona los siguientes materiales de C.I.S.P.P.H. No se debe inferir que sus archivos originales estén adjuntos o recuperados íntegramente por el hecho de aparecer aquí:
+
+- Narrativa del Proyecto; Cronograma de Actividades/Gantt; Acta de Inicio.
+- Investigación Normativa y Legal.docx.
+- Ingeniería de requisitos y actores.docx.
+- Caso del Cliente.docx.
+- Definición de Roles.docx.
+- 01_Guia_Luis_Product_Owner.txt, 02_Guia_Edison_Scrum_Master.txt y 03_Guia_Javier_Developer.txt.
+- Guia_UML_CISPPH_Lucidchart_y_Explicacion.txt.
+- Material docente sobre Ruta Metodológica, BPMN, UML, diagrama de actividades e infografía.
+
+La fuente también identifica Trello como tablero académico «Diseño de Software» y OneDrive como repositorio documental de ese proyecto. No se proporcionaron direcciones de OneDrive ni evidencias para auditar desde este expediente todos sus archivos o el historial completo de sus tarjetas.
+
+## Alcance de esta reconstrucción y conservación sin omisiones
+
+Este archivo es un **índice temático separado**, no una transcripción línea por línea del material de C.I.S.P.P.H. La fuente primaria contiene dos bloques iniciales idénticos de 28.350 caracteres cada uno, además de una ampliación cronológica posterior con corte de actualización del 14/10/2026. La duplicación es un dato del original: se debe conservar en el archivo bruto, aunque no se cuente dos veces como información independiente.
+
+La fuente completa también incluye referencias a C.I.S.P.P.H. dentro de las consolidaciones finales de Ecos. Esas apariciones deben seguir marcadas como contexto cruzado, no fusionarse con el canon del videojuego.
+
+**Pendiente de conservación íntegra:** la fuente original completa (856.213 bytes, SHA-256 3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c) todavía no está replicada en GitHub. Hasta que se archive y verifique desde GitHub, este índice no satisface por sí solo el requisito de conservar sin pérdida todo el texto original. Los documentos de OneDrive y el repositorio separado SrMrLDavid/CISPPH tampoco han sido auditados íntegramente en esta tarea.
+
 ## Estado
 
 El contenido se conserva como contexto histórico suministrado por el PO. Los entregables originales de OneDrive, formularios, entrevistas, tablero y archivos académicos no se consideran recuperados íntegramente por el mero hecho de que la bitácora los mencione. Sus ubicaciones y estados deben verificarse en el repositorio independiente o en el almacenamiento académico correspondiente.
