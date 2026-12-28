@@ -148,3 +148,16 @@ Se incorpora una copia activa del mapa terrestre de referencia en `juego/recurso
 - `prueba_planeta.gd` valida disponibilidad del recurso, creación del material, cobertura UV y límites de coordenadas. La ejecución CI de este nuevo SHA todavía debe confirmar el resultado.
 
 Esta es una primera integración real, no el cierre de la biblioteca visual. No se ha activado toda la carpeta `public/` ni se han importado las demos de terceros. Las HDRI y texturas PBR CC0 mantienen sus destinos de superficie/estructuras definidos arriba.
+
+
+## 12. Integración de perfiles HDRI solares en superficie — 27-dic-2026
+
+Se incorporan a la ruta activa los siete HDRI Qwantani de Poly Haven CC0 y el catálogo de metadatos de `public/hdri/` a `juego/recursos_planetarios/hdri/`. Se conservan los archivos originales bajo `public/`; las copias usan los mismos blobs Git, no conversiones ni modificaciones.
+
+- Nuevo `PerfilEntornoPlanetario.gd`: lee el catálogo, elige mañana/mediodía/tarde/atardecer/noche a partir de la elevación local y de si el sol asciende o desciende; aplica el panorama, el color de luz y la irradiancia del perfil. Mantiene referenciado un único panorama activo por instancia y usa caché ignorada al cargarlo para no retener deliberadamente todos los horarios.
+- La radiancia se limita a 64 para equipos modestos y se procesa incrementalmente. El HDRI se carga bajo demanda, nunca desde el menú espacial ni para todos los planetas al iniciar.
+- `mundo_jugable.gd` utiliza el sistema solo en mundos de atmósfera nitrógeno-oxígeno y temperatura entre 250 y 330 K. Otros planetas conservan el cielo procedural que ya existía. La dirección del sol y la rotación diaria siguen procediendo del modelo orbital del mundo; el catálogo aporta perfil de cielo, tono de luz e irradiancia.
+- Nuevo test automatizado valida los siete ficheros/metadata, selección de fases y cambio real de panorama/iluminación.
+- Estado de integración: conectado al prototipo 3D de superficie existente; el prototipo todavía no está conectado al flujo oficial de progresión de 010A. La función queda preservada y mejorada para la fase de superficie, sin alterar etapas anteriores.
+
+La documentación de Godot 4.7 confirma que `PanoramaSkyMaterial` admite panoramas HDR Radiance; `Sky` permite limitar tamaño de radiancia y elegir procesado incremental; y el Environment de Godot 4.7 usa el Sky tanto para fondo como para la iluminación ambiental/reflejada. Verificaremos esta combinación en CI Compatibility y en hardware real antes de elevar su estado.

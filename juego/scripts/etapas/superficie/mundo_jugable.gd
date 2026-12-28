@@ -17,6 +17,7 @@ var jugador: Jugador
 var camara: Camera3D
 var luz: DirectionalLight3D
 var env: Environment
+var perfil_entorno: PerfilEntornoPlanetario
 var estrellas: MeshInstance3D
 var disco_sol: MeshInstance3D
 var lunas: Array = []
@@ -46,6 +47,7 @@ var bus_baliza_idx := -1
 func _ready() -> void:
 	captura = "--captura" in OS.get_cmdline_user_args()
 	Partida.asegurar()
+	perfil_entorno = PerfilEntornoPlanetario.new()
 	var pm := Partida.mundo()
 	universo = pm["universo"]; mundo = pm["mundo"]; planeta = pm["planeta"]; formacion = pm["formacion"]
 	terreno = Terreno.new(Partida.semilla + 3, RADIO, 11.0, planeta["familia"] == "oceanico")
@@ -235,6 +237,21 @@ func _ciclo_dia() -> void:
 	var s := _dir_sol()
 	var elev := jugador.arriba().dot(s)        # >0 de día en la posición del jugador
 	luz.look_at_from_position(Vector3.ZERO, -s, Vector3.UP) if absf(s.dot(Vector3.UP)) < 0.99 else null
+	var atmosfera := str(planeta.get("atmosfera", "ninguna"))
+	var temperatura_k := float(planeta.get("temperatura_k", 0.0))
+	var atmosfera_compatible := atmosfera == "nitrogeno_oxigeno" and temperatura_k >= 250.0 and temperatura_k <= 330.0
+	if atmosfera_compatible and perfil_entorno != null:
+		var fase_solar := t / DIA_SEG * TAU + 1.1
+		var velocidad_solar := Vector3(-sin(fase_solar), 0.0, cos(fase_solar))
+		var sol_subiendo := jugador.arriba().dot(velocidad_solar) > 0.0
+		var clave := PerfilEntornoPlanetario.seleccionar_clave(elev, sol_subiendo)
+		if perfil_entorno.aplicar(env, luz, clave, elev):
+			env.fog_light_color = perfil_entorno.color_cielo_actual()
+			estrellas.global_position = camara.global_position
+			(estrellas.material_override as StandardMaterial3D).albedo_color.a = 1.0 - smoothstep(-0.12, 0.25, elev)
+			disco_sol.global_position = camara.global_position + s * 8000.0
+			return
+	# Fallback original: mundos sin atmósfera templada o si falla la carga HDRI.
 	var dia := smoothstep(-0.12, 0.25, elev)
 	var crepusculo := clampf(1.0 - absf(elev) * 5.0, 0.0, 1.0)
 	var azul := Color(0.34, 0.55, 0.85) if planeta["atmosfera"] == "nitrogeno_oxigeno" else Color(0.6, 0.45, 0.35)

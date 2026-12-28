@@ -56,3 +56,17 @@ Esta sección corrige el sentido de “referencia aislada”: no significa que l
 | Spore/Thrive/I, Voyager | Capacidades, anatomía, animación/IK, IA/ecología, validación, LOD y herramientas | Sistemas del juego de acuerdo con roadmap | Reimplementar sin copiar assets/código protegido ni dependencias completas | Referencia de adaptación |
 
 **Regla de estado:** ningún recurso se considera integrado por estar en Git o por desaparecer el `.gdignore`. Debe tener consumidor, uso comprobable, procedencia/licencia, fallback de calidad, pruebas y métricas. Tampoco se considera descartado por no usarse aún.
+
+
+## Integraciones posteriores que preservan funciones históricas — 27-dic-2026
+
+| Capacidad | Origen | Estado actual | Próximo criterio |
+|---|---|---|---|
+| Planeta con textura equirectangular opcional | Blue Marble NASA + PlanetaProc | Implementado en laboratorio de referencia; CI 52191907315 success | Revisar costuras/colores en capturas y memoria en PC/móvil. |
+| Cielos e iluminación HDRI por horario | Siete Qwantani Poly Haven CC0 + índice solar | Conectado al prototipo 3D de superficie; CI de este commit pendiente | Revisar iluminación y carga bajo demanda; solo atmósferas templadas compatibles. |
+| Día/noche, dirección solar y rotación | MundoJugable 3D y modelo orbital | Conservado; HDRI aporta color/irradiancia sin sustituir órbita | Pruebas por latitud y horas del día. |
+| Mecánicas de supervivencia/energía, oxígeno, temperatura | GENESIS Entrada 023 2D | Contrato y capacidades en inventario; portado completo pendiente | Integrar en sistema ambiental 3D con límites de metabolismo por biología. |
+| Ecos móviles, balizas, escaneo, recolección y cuaderno | GENESIS 2D + mundo 3D actual | Parte presente como balizas/recogida; observación/escaneo/cuaderno por integrar | Unificar en descubrimiento/bestiario y señales orgánicas. |
+| Refugios, minería, derrumbes, construcción, industria/recetas | GENESIS Entrada 023 | Portado a fase superficie/civilización pendiente | Geometría continua, persistencia, física ligera y estética artesanal. |
+
+La ausencia de una función en la escena de arranque no la descalifica; aquí se separan el estado técnico real y la fase a la que pertenece.
