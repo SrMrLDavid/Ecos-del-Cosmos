@@ -1,0 +1,67 @@
+# Integración documental y enlace del archivo privado Spore en Ecos del Cosmos
+
+**Fecha:** 27-dic-2026  
+**Repositorio destino:** `SrMrLDavid/Ecos-del-Cosmos`, rama `main`.  
+**Repositorio fuente:** `SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos` (privado).  
+**Fuente de archivos documentales:** rama `study/01-inventario-y-analisis-inicial`, commit `c91aa604ddc97ad4c1378fac1a20650d7c8a7e38`.  
+**Snapshot privado enlazado:** rama `carga/referencias-spore-p1-p2`, commit `37da35485aece7c86ed9af4385b83730414a808d`.
+
+## 1. Resultado
+
+Se centralizaron en el repositorio principal los documentos y metadatos de inventario disponibles en la PR privada #5, y se añadió un submódulo que apunta al archivo privado completo. De esta forma el repositorio principal ofrece el índice, estudios y manifiestos; el submódulo mantiene los originales y sus objetos Git LFS sin exponerlos como archivos públicos del juego.
+
+## 2. Archivos documentales portados
+
+Destino: `docs/referencias/spore/`
+
+- `README.md`: explica la arquitectura del archivo central, cómo obtener el submódulo y los límites de derechos/inventario.
+- `INDICE_MAESTRO.md`: índice y mapa de categorías; actualizado para apuntar al archivo central.
+- `estudios/2026-12-18_ESTUDIO_001_primera_lectura.md`.
+- `estudios/2026-12-18_ESTUDIO_002_muestras_visuales_UI_editor_y_piel.md`.
+- `manifiestos/README_INVENTARIO_REMOTO.md`.
+- `manifiestos/INVENTARIO_REMOTO_parte_01.csv` a `INVENTARIO_REMOTO_parte_10.csv`.
+
+Los CSV se transfirieron como texto de inventario (rutas, extensiones, tamaños de blobs Git, hashes de blobs y clasificación por regla LFS); no son copias de los binarios de Spore. Su alcance declarado son 49.994 rutas de `Spore (Game & Graphics)/` en el snapshot histórico del índice.
+
+## 3. Enlace del archivo original privado
+
+Se añadió `.gitmodules` y un gitlink:
+
+- Ruta: `referencias/spore-archivo/`.
+- URL: `https://github.com/SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos.git`.
+- Rama de seguimiento: `carga/referencias-spore-p1-p2`.
+- Commit fijado: `37da35485aece7c86ed9af4385b83730414a808d`.
+
+El commit fijado contiene las familias `Spore (Game & Graphics)/`, `Spore Audio/` y `Player Creations/`. La inspección de raíz confirma que `Spore Audio/` incluye `audio~`, `audio_mouthmap~`, `extra~` y un directorio hexadecimal; `Player Creations/` muestra `config.properties` en la raíz consultada. Estas dos familias no forman parte de los diez CSV de inventario actuales y quedan pendientes de inventario/estudio específico.
+
+Para recuperar el contenido privado en un clon local se requiere permiso de lectura al repositorio privado y ejecutar:
+
+```bash
+git submodule update --init --recursive
+```
+
+O clonar el principal con `--recurse-submodules`.
+
+## 4. Límites de derechos y arquitectura
+
+El repositorio principal es público. Por ello no se copiaron al principal modelos, texturas, audio, animaciones, código propietario ni otros activos expresivos de Spore. La privacidad del archivo original no constituye permiso de redistribución pública. El archivo completo permanece privado y consultable por el propietario mediante submódulo autenticado.
+
+La carpeta `referencias/` está fuera de `juego/`; no se configura como recurso del proyecto Godot ni se importa en el runtime. Las capacidades se estudiarán y se reconstruirán con implementaciones y arte originales de Ecos del Cosmos. La revisión de derechos se realizará por recurso antes de cualquier posible uso.
+
+## 5. PR privada #5
+
+La PR #5 `[BORRADOR] Estudios 001–002 e inventario maestro P1/P2` sigue abierta en el repositorio privado. Se portó su contenido documental a `main` del juego, pero no se fusionó ni cerró la PR original, para conservar la trazabilidad y permitir continuar allí el trabajo de estudio.
+
+## 6. Qué falta para considerar integrado el conocimiento
+
+- Revisar los diez CSV como inventario de navegación y agrupar rutas por función.
+- Añadir inventario separado de `Spore Audio/` y `Player Creations/`.
+- Recuperar y revisar los manifiestos fuente P1/P2 con hashes SHA-256 y tamaños reales, distinguiéndolos del inventario de blobs Git/LFS.
+- Ampliar estudios por animación, anatomía/conectores, rig/LOD, materiales, VFX, audio, UI y metadatos.
+- Para cada patrón, documentar: archivo/ruta fuente, evidencia inspeccionada, limitaciones, capacidad equivalente en Ecos, brecha, propuesta independiente, licencia/derechos, pruebas y decisión (conservar, adaptar, fusionar o descartar con evidencia).
+- Comparar con los scripts y recursos propios antes de crear nuevos módulos, para evitar duplicar capacidades ya existentes.
+- No tratar la copia documental ni el submódulo como aceptación de 010A o permiso para iniciar 010B.
+
+## 7. Verificación
+
+Se verificó en GitHub que `main` contiene los diez CSV, los dos estudios, el índice y README bajo `docs/referencias/spore/`, y que `referencias/spore-archivo/` aparece como submódulo apuntando al commit privado fijado. No se descargó ni se verificó localmente cada uno de los 21.366 objetos LFS durante esta operación.
