@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "estado": "valores_provisionales_sin_benchmark",
+  "perfiles": [
+    {
+      "id": "lod_conservador_dispositivos_bajos",
+      "unidad_distancia": "unidad_de_mundo",
+      "distancia_detalle": 20.0,
+      "distancia_grupo": 80.0,
+      "distancia_agregada": 280.0,
+      "intervalo_grupo_s": 0.2,
+      "intervalo_agregado_s": 1.5,
+      "intervalo_dormante_s": 8.0,
+      "max_individuos_detallados": 12,
+      "estado": "provisional_no_benchmark",
+      "nota": "Punto de partida conservador; radios, frecuencias y cantidad máxima deben medirse en Godot y en dispositivos objetivo."
+    },
+    {
+      "id": "lod_equilibrado_provisional",
+      "unidad_distancia": "unidad_de_mundo",
+      "distancia_detalle": 32.0,
+      "distancia_grupo": 120.0,
+      "distancia_agregada": 420.0,
+      "intervalo_grupo_s": 0.12,
+      "intervalo_agregado_s": 1.0,
+      "intervalo_dormante_s": 6.0,
+      "max_individuos_detallados": 24,
+      "estado": "provisional_no_benchmark",
+      "nota": "Perfil comparativo para pruebas, no promesa de rendimiento."
+    }
+  ]
+}
