@@ -189,3 +189,14 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - Resultados planetarios: además del planeta remanente, el modelo debe contemplar cero o más lunas, anillos/discos, fragmentos ligados, cometas/asteroides, reacreción y material de escape según masa, composición y momento angular. No todo impacto produce satélites o anillos.
 - No se movió ni eliminó código en esta actualización documental. Próximo paso: reproducir el cierre de Godot con su log exacto, inventariar dependencias/consumidores y ejecutar migraciones pequeñas con pruebas de paridad. 010A sigue pendiente de aceptación; 010B/Entrada 011 bloqueadas.
 - Commit de plan: `159a65754d84e92a4a8a18e9f57f5f7c4e8c7d00`.
+
+
+### Auditoría inicial de scripts y apertura de Godot — 27-dic-2026
+
+- [Auditoría de estructura de scripts y rutas Godot](auditorias/AUDITORIA_ESTRUCTURA_SCRIPTS_Y_RUTAS_GODOT_2026-12-27.md): árbol, distribución de scripts, scripts de raíz, demo Godot 3 y plugin voxel.
+- Recuento en el árbol auditado: 626 GDScript en todo el repositorio; 596 bajo `juego/`. Bajo `juego/`: 252 scripts de addons, 56 en `scripts/`, 54 en `ui_widgets/`, 44 en `pruebas/`, 34 en `program/`, 15 en `tree/`, 12 en `ui_components/`, 11 en la raíz y otros en distintas familias. El censo incluye código externo y herramientas; no equivale a 626 scripts propios activos.
+- Confirmado: `Main.tscn`, `Quadrant.tscn` y `ColPol.tscn` forman una demo antigua de recorte 2D en formato Godot 3 (`format=2`, `export/onready/instance()`, Geometry API antigua). No es la escena inicial del proyecto Godot 4.7; conservar su capacidad como referencia hasta evaluar portado.
+- `juego/plugin.cfg` declara Voxel Destruction 1.3.0-alpha1; su script registra tipos y autoload, pero una ruta interna a la escena de progreso no coincide con la ubicación existente. El proyecto activo no muestra `[editor_plugins]` en la configuración consultada; activación real no confirmada.
+- Los basenames repetidos no demuestran conflictos por sí solos. Investigar `class_name`, autoloads, UID, rutas, plugins, API Godot 3/4 y el primer error real del log.
+- No se movió ni eliminó código en esta pasada. Siguiente puerta: log exacto del cierre inesperado + importación limpia en copia aislada + grafo de dependencias antes de la primera migración.
+- Auditoría registrada en commit `41ca0b49c43b68afdeeb0aee4d226ca555c2789f`; plan de reorganización integral en `159a65754d84e92a4a8a18e9f57f5f7c4e8c7d00`; tarjeta Trello ARQ-001: https://trello.com/c/FkVuRIty/67-arq-001-reorganizaci%C3%B3n-integral-de-scripts-recursos-y-eventos-c%C3%B3smicos.
