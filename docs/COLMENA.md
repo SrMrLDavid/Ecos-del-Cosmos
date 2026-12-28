@@ -285,3 +285,10 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - Se formaliza que las etapas futuras pueden prepararse en paralelo a microorganismos mediante contratos compartidos y simulaciones especializadas; no implica que estén terminadas ni jugables.
 - Estado: JSON por validar automáticamente contra fuente runtime; GDScript pendiente de parseo con Godot 4.7.2; no se movió ni borró ningún archivo del juego.
 - 010A sigue pendiente de prueba y aceptación expresa; 010B/Entrada 011 siguen bloqueadas.
+
+
+### Verificación adicional del Lote 002 — 28-dic-2026
+
+- Se corrigió el adaptador para que el canal de audio no se despache dos veces: los canales visuales se notifican por `Eventos`, mientras que el audio se solicita únicamente por la puerta `Sonido` y solo si existe la receta. Esto evita que un suscriptor de audio y el adaptador reproduzcan el mismo efecto simultáneamente.
+- Se parsearon los JSON de eventos y perfiles; comparación automatizada en esta sesión entre `juego/datos/locomocion.json` y `preparacion_integracion/datos/perfiles_locomocion.json`: **4 perfiles, 0 discrepancias** en velocidad real y velocidad de juego.
+- La validación GDScript sigue pendiente: no se declara que los scripts compilen hasta ejecutarlos con Godot 4.7.2 y probar el adaptador.
