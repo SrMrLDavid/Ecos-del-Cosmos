@@ -111,6 +111,7 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 - reconstrucciones/22–26 — transcripciones literales y análisis de los anexos 10–14; cortes históricos de Entradas 010–018 y arquitectura modular/ruta jugable.
 - reconstrucciones/27 — cotejo M-01–M-04 con diseño de protocélula, ciencia CC-01–CC-55 y auditoría histórica; requiere reauditoría del HEAD actual antes de implementación.
 - reconstrucciones/28 — separación y cotejo de materiales geoquímicos históricos, biblioteca PBR de arquitectura, materialidad artesanal y perfiles biológicos de PR #68; recuperación de datos originales pendiente.
+- reconstrucciones/29 — reconciliación del primer despertar, manzana/recipiente, origen cósmico, colisiones y alcance ORIGIN 001/002; no elige canon narrativo.
 
 ## Estados usados en toda la reconstrucción
 
