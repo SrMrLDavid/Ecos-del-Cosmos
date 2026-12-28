@@ -86,7 +86,9 @@ Se conserva referencia a prototipo HTML/JavaScript inicial (ecos-del-cosmos-edit
 - 16_ESTADO_RECUPERACION_14_ANEXOS.md: cotejo de nombres individuales en main y estado de reconstrucción.
 - [17_RECONSTRUCCION_DIRECCION_ARTISTICA_Y_REGLAS_MATERIALES.md](17_RECONSTRUCCION_DIRECCION_ARTISTICA_Y_REGLAS_MATERIALES.md): transcripción íntegra del Anexo 05 y reconciliación editorial.
 - [18_RECONSTRUCCION_CIENCIA_ELEMENTOS_Y_RECURSOS_PLANETARIOS.md](18_RECONSTRUCCION_CIENCIA_ELEMENTOS_Y_RECURSOS_PLANETARIOS.md): transcripción íntegra del Anexo 06, modelo elemento/material/depósito/alias y pendientes de datos deterministas.
-- [19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md](19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md): transcripción íntegra del Anexo 07, gramática visual, presupuesto gráfico y reconciliación con dirección artesanal posterior. Los originales independientes siguen sin verificarse.
+- [19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md](19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md): transcripción íntegra del Anexo 07, gramática visual, presupuesto gráfico y reconciliación con dirección artesanal posterior.
+- [20_RECONSTRUCCION_PROPUESTA_NARRATIVA_PRIMER_DESPERTAR.md](20_RECONSTRUCCION_PROPUESTA_NARRATIVA_PRIMER_DESPERTAR.md): transcripción íntegra del Anexo 08, apertura temprana y preguntas de misterio; se conserva como borrador no canónico.
+- [21_RECONSTRUCCION_REFERENCIA_CONSTRUCCION_HTML.md](21_RECONSTRUCCION_REFERENCIA_CONSTRUCCION_HTML.md): transcripción íntegra del Anexo 09, mecánicas descritas de construcción HTML y frontera con la prueba 3D; el HTML ejecutable sigue sin verificarse.
 - fuentes_cientificas/README.md: índice de snapshots del documento CC-01–CC-55, matriz, cuatro puntos de control y actualización del GOE.
 - fuentes_auditorias/README.md: índice de 27 snapshots de auditorías técnicas y propuestas desde PR #63.
 
