@@ -75,7 +75,7 @@
       "estimulo_id": "peligro"
     },
     {
-      "id": "explorar",
+      "id": "buscar_recurso",
       "accion": "explorar",
       "prioridad": 30,
       "confianza": 0.9
@@ -95,7 +95,7 @@
   ],
   "selector": {
     "entrada": [
-      "explorar",
+      "buscar_recurso",
       "evitar_peligro"
     ],
     "esperado": "evitar_peligro",
