@@ -31,3 +31,13 @@ Inspeccionar fuentes → documentar evidencia y licencia → mapear consumidores
 - `contratos/perfil_material_organico.gd`: perfil semántico para membrana, tejido, mineral, pigmento y secreciones, sin duplicar bibliotecas de texturas.
 - `datos/eventos_biologicos.json`: intenciones de ingesta, daño, resonancia y evolución con límites de frecuencia.
 - `datos/perfiles_materiales.json`: ejemplos de materiales orgánicos originales.
+
+
+## Lote 002 — puente de eventos y locomoción
+
+- `contratos/adaptador_eventos_presentacion.gd`: puente propuesto hacia el bus `Eventos` y la puerta `Sonido`; no crea un segundo bus ni un segundo gestor de audio.
+- `contratos/perfil_locomocion.gd` y `datos/perfiles_locomocion.json`: normalizan los cuatro mecanismos del catálogo actual sin cambiar los valores físicos o de jugabilidad.
+- `INFORME_LOTE_002.md`: evidencia de fuentes runtime, decisiones y pruebas pendientes.
+- `ARQUITECTURA_ETAPAS_Y_REUTILIZACION.md`: dirección de arquitectura completa, con preparación paralela de etapas futuras sin declarar que ya son jugables.
+
+Los dos lotes suman ahora 16 archivos en esta rama. Los GDScript siguen pendientes de parseo en Godot 4.7.2; el espejo JSON debe verificarse automáticamente contra el catálogo runtime antes de integrarlo.
