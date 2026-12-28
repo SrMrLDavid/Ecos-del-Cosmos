@@ -85,3 +85,17 @@ Los dos lotes suman ahora 16 archivos en esta rama. Los GDScript siguen pendient
 - `INFORME_LOTE_007.md`: fuentes examinadas, límites y validación pendiente.
 
 Los umbrales y sensibilidades son ejemplos sin calibración. Química, termorrecepción y resonancia siguen como propuestas; no se declaran funciones runtime.
+
+
+## Lote 008 — ciclo vital, reproducción y linaje
+
+- `contratos/estrategia_reproductiva.gd`: mecanismos, número de participantes, modo de nacimiento y modelo de variación; distingue fisión actual de estrategias futuras.
+- `contratos/perfil_ciclo_vital.gd`: secuencia ordenada de etapas y cuidados por especie/linaje.
+- `contratos/registro_linaje.gd`: procedencia, progenitores, generación, rasgos heredados y variaciones; no calcula genética.
+- `datos/estrategias_reproductivas.json`: ocho estrategias, con estado runtime/propuesto explícito.
+- `datos/perfiles_ciclo_vital.json`: flujo de protocélula actual y perfiles ovíparo, vivíparo y hermafrodita propuestos.
+- `datos/mapa_reproduccion_actual.json`: auditoría de división, genoma, microbios, guardados y etapas.
+- `datos/pruebas_ciclo_reproductivo.json`: casos declarativos de estrategia, perfil y linaje.
+- `INFORME_LOTE_008.md`: requisitos históricos recuperados, evidencia runtime, decisiones y límites.
+
+Los cuatro JSON se parsearon y se comprobaron referencias cruzadas. La reproducción sexual, herencia variable, incubación y gestación siguen como preparación; no se activaron en el juego.
