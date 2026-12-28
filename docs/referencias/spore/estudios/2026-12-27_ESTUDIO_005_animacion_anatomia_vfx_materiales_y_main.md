@@ -146,3 +146,27 @@ No mover, borrar, traducir masivamente ni sustituir archivos antes de construir 
 7. Actualizar la Colmena y Trello con cada lote real y mantener la aceptación 010A separada de la investigación.
 
 **Estado:** primera ronda comparativa ampliada completada; auditoría exhaustiva de contenido y procedencia todavía en curso. No se modificó código, recursos de runtime ni escenas en este estudio.
+
+
+## 9. Segunda selección de muestras: validación cruzada de anatomía, gait y partículas
+
+Esta selección se consultó después de redactar la primera matriz para comprobar que las conclusiones no dependieran de una única pieza o clip.
+
+### Partes adicionales
+
+- `creature_rigblock~/SA_grob_grasper.prop.prop_t` — blob `710733cf09fd48e9ec43448415636178ab6d9c9a`: hereda de `CreatureGrasperTemplate`, declara capacidades de agarre/salud/postura/social/ataque, complejidad 16, siete huesos runtime, escala 0,5–2, referencias izquierda/derecha y mapas de piel. Confirma que las piezas no comparten necesariamente la misma complejidad ni número de huesos.
+- `creature_rigblock~/SA_grob_helmet.prop.prop_t` — blob `742b1fcc93b33722eec3a7bb48a1161709efb764`: hereda de una plantilla de accesorio tribal, declara hull, LOD0, bbox, offset/rotación y mapas. Se debe mantener separado del catálogo de anatomía de criatura hasta estudiar su consumidor; el nombre de carpeta no autoriza a mezclar categorías de etapa.
+- `cell_rigblock~/cl_mouth_filter_01.prop.prop_t` — blob `4b00dd1448af6c89a37e8f2b19ba810f8d20a665`: hereda de `CellFilterMouthTemplate`, declara hull, LOD0, huesos, escala y tipo de boca; además incluye `modelBlockUpgradesTo` hacia una pieza de `creature_rigblock~`. Es evidencia de un vínculo de progresión entre una pieza celular y una pieza de etapa posterior en este ejemplo, no prueba de que todas las piezas evolucionen así.
+
+### Gait y clips adicionales
+
+- `animations~/gait2.gait.gait_t` — blob `171308c267cb1b7502aa199b66a6dbf5f22e544e`: versión 11, diez claves de longitud de paso entre velocidades 0 y 12, y parámetros no constantes de balanceo, fases, inclinación, ángulos y trayectoria. La curva velocidad/longitud de paso del ejemplo no es lineal.
+- `animations~/BP1_cycle_walk.animation.anim_t` — blob `eeeb0702c7201997fdb834e0421b119cef57d32d`: declara `length 209`, doce eventos de pisada y claves corporales repetidas durante el ciclo. Se mantiene la cautela: no se asigna unidad de tiempo a `length`.
+
+### VFX adicional
+
+- `gameEffects_3~/base.effdir.unpacked/0x03F90E16.pfx` — blob `de2af274478aea8f5a30b7aa8cd45ec231935703`: define variación de alfa/tamaño/rotación, velocidad y dirección de emisión, gravedad mundial, drag, vida, preroll, tasa y textura. Complementa el primer ejemplo: los efectos pueden ser muy pequeños y parametrizados, pero este archivo aislado no explica el scheduler ni el presupuesto global.
+
+### Ajuste de interpretación
+
+La evidencia refuerza que conviene modelar por separado **familia de pieza, plantilla heredada, capacidades, geometría/hull, rig, escala, material, conexiones y transición entre etapas**. No demuestra que Ecos necesite replicar el mismo número de campos: su contrato debe reflejar la biología propia, la escala celular y los requisitos de ejecución. Tampoco se debe diseñar un sistema de gait articulado como requisito para organismos ameboides o gelatinosos.
