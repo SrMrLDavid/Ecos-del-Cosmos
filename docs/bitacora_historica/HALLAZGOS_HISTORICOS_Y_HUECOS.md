@@ -66,7 +66,9 @@ Puntos concretos:
 - la biología extraterrestre y los Ecos pueden usar reglas ficticias, pero deben etiquetarse como ficción interna y no afirmarse como biología terrestre comprobada;
 - Poincaré: recurrencia en condiciones matemáticas determinadas no equivale a reconstrucción exacta en tiempo finito ni demuestra un mecanismo cosmológico de reinicio universal.
 
-Recuperación pendiente: cruzar cada CC-xx con su bibliografía exacta, afirmación, nivel de evidencia, sistema/etapa y estado de revisión actual. No inferir que la referencia externa fue leída solo porque aparece en una tabla.
+**Recuperación documental nueva:** se localizaron y archivaron snapshots del documento original CC-01–CC-55 de PR #1, la matriz de trazabilidad CC-01–CC-55 de PR #63, cuatro puntos de control científicos y la actualización S46/CC-48. Véase `fuentes_cientificas/README.md`. Por tanto, las 55 filas y el mapa de trazabilidad están preservados como texto, aunque las referencias individuales todavía requieran verificación.
+
+**Pendiente científico real:** cruzar cada subclaim, cifra, fecha, proxy y ejemplo con la fuente exacta y comprobar que esta lo respalde. No inferir que una referencia externa fue leída solo porque aparece en una tabla. R1/R2/R3 indican revisión documentada y no ciencia cerrada ni aprobación del PO.
 
 ## 5. Pruebas y criterios de aceptación recuperados
 
@@ -123,7 +125,7 @@ La preparación PR #68 lotes 001–009 ya introduce contratos de anatomía, pres
 3. Recuperación del libro I-001–I-019 y reconciliación I-020–I-032.
 4. Recuperación del prototipo HTML y los tres fragmentos GDScript.
 5. Reconciliación de ZIP 009/010/023, con árbol, archivos, hash, escenas y datos.
-6. Relación CC-01–CC-55 con bibliografía y sistemas.
+6. Verificación detallada de subclaims, cifras, proxies y fuentes de CC-01–CC-55; vincular las filas con sistemas solo después de revisar la relevancia y etapa.
 7. Verificación de branches, PR, comentarios, reviews, checks y artefactos citados en el documento original.
 8. Pruebas manuales/visuales/auditivas de experiencias clave y su vínculo con acceptance gate.
 9. Separación y recuperación independiente de archivos OneDrive de C.I.S.P.P.H.
