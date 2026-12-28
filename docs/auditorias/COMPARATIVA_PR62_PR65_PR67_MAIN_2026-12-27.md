@@ -6,7 +6,7 @@
 
 - Rama/HEAD inspeccionada: `fb8315626f5396ea8c324c5870e4b14f566e598f`; PR permanece abierta.
 - Sus documentos de coordinación, guía PO, protocolo de aceptación y dos informes de observaciones se incorporan a `docs/` como memoria histórica con addenda actuales.
-- Sus arneses `captura_apertura_visual.gd`, `captura_microcinematica_visual.gd`, `captura_revision_visual.gd` y `captura_carga_visual.gd` están presentes en main. Antes solo se ejecutaba la captura de apertura; el workflow ampliado ejecutará las cuatro familias y exigirá 34 PNG 1280×720.
+- Sus arneses `captura_apertura_visual.gd`, `captura_microcinematica_visual.gd`, `captura_revision_visual.gd` y `captura_carga_visual.gd` están presentes en main. Antes solo se ejecutaba la captura de apertura; el workflow ampliado ejecutará las cuatro familias y exigirá 50 PNG 1280×720.
 - La rama #62 genera varios impactores secuenciales con `formacion["masas"]` y `t_llegada`, pero los diccionarios visuales de proyectil no incluyen una masa individual para el modelo físico y no se encontró un cálculo agregado por colisión. No se copia como física validada; se conserva como referencia de puesta en escena.
 - Su workflow de paquete se reemplaza por el flujo integrado de main: archivos no ignorados, documentación, manifiesto, checksum, extracción e importación de verificación. Las carpetas excluidas permanecen en el repositorio.
 

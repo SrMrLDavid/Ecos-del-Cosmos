@@ -187,5 +187,10 @@ Portar el adaptador de supervivencia a la escena 3D y conectar datos/fisiología
 - Main crea el sistema joven con varios cuerpos/orbitas, pero solo añade el impactor principal a `proyectiles` y pasa una masa al modelo. El animador acepta una lista, pero la escena actual solo la llena con un cuerpo. El impacto actual es objetivo + impactor (dos cuerpos), no multicuerpo agregado.
 - El modelo calcula masa total relativa y fracciones de material, pero la escena no usa todas las masas de la formación para el resultado, y el número de satélites del modelo no gobierna lunas formadas desde restos. Las lunas actuales vienen del generador de sistema joven.
 - La CI visual existente muestra contacto y eyección breve; el planeta conserva casi toda su forma. La destrucción y reacreción multicuerpo del PO sigue pendiente, planificada para ORIGIN 002 sin copiar estética ni assets del vídeo.
-- El workflow ampliado ejecutará cuatro familias de capturas y exige 34 PNG; también corre `prueba_jugable.gd`. El paquete incluye documentación y checksum, excluye capturas temporales y las áreas .gdignore.
+- El workflow ampliado ejecutará cuatro familias de capturas y exige 50 PNG; también corre `prueba_jugable.gd`. El paquete incluye documentación y checksum, excluye capturas temporales y las áreas .gdignore.
 - No se fusionan PRs ni se avanza a 010B/011 sin aceptación del PO.
+
+
+## Addendum de verificación del conteo — 28-dic-2026
+
+Run `52199669298`: todos los capturadores finalizaron correctamente; falló únicamente la aserción que esperaba 34 archivos. El inventario real es 50 PNG 1280×720 (16 capturas + 16 diagnósticos de apertura, 8 revisión, 6 carga/dioramas, 4 microcinemática). Se corrige la aserción, no se reduce la evidencia.

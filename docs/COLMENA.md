@@ -140,6 +140,11 @@ Los cinco mundos históricos de Entrada 023 están disponibles en PlanetaLab con
 - PR #65 ya estaba selectivamente integrada: consola admin, prueba y escena celular coinciden byte a byte con su rama. La consola se protegerá para que solo cree UI en build debug o con `ECOS_ADMIN_TOOLS=1`; no aparecerá por defecto en distribución.
 - PR #67: `formas_planeta.gd` y `catalogo_eventos_cosmicos.gd` coinciden con main; la prueba de fases en main es más completa.
 - PR #62: el loop de varios impactores permanece en su rama, no en main. Es visual y no modela todavía una transferencia de masa agregada por todos los impactores. No se descarta; se reserva como referencia para ORIGIN 002.
-- Workflow ampliado en preparación: además de apertura, captura menú/opciones/protocélula/admin/pausa, carga/dioramas y microcinemática; objetivo 34 PNG 1280×720. Paquete fuente incluirá docs, README, manifiesto y SHA-256; se volverá a importar/ejecutar después de extraer.
+- Workflow ampliado en preparación: además de apertura, captura menú/opciones/protocélula/admin/pausa, carga/dioramas y microcinemática; objetivo 50 PNG 1280×720. Paquete fuente incluirá docs, README, manifiesto y SHA-256; se volverá a importar/ejecutar después de extraer.
 - Comparativa: [COMPARATIVA_PR62_PR65_PR67_MAIN_2026-12-27.md](auditorias/COMPARATIVA_PR62_PR65_PR67_MAIN_2026-12-27.md).
 - La puerta 010A sigue pendiente de inspección completa y aceptación del PO. 010B y Entrada 011 permanecen bloqueadas.
+
+
+### Corrección del conteo de capturas — 28-dic-2026
+
+El run `52199669298` completó sin errores las cuatro familias de captura (apertura, revisión de menú/protocélula/admin/pausa, carga/dioramas y microcinemática). La verificación final falló solo porque el workflow esperaba 34 PNG; el script de apertura también genera 16 diagnósticos `diagnostico_cap_*.png`, por lo que el total correcto es **50**: 16 capturas de apertura + 16 diagnósticos + 8 revisión + 6 carga/dioramas + 4 microcinemática. Se corrige el control a 50, sin eliminar imágenes.
