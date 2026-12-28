@@ -43,9 +43,9 @@
 
 ## 5. Estado de recuperación y siguientes pasos
 
-<badge>Completado en esta rama</badge> Se ha enlazado la auditoría histórica M-01–M-04 con el Anexo 06, el diseño de protocélula y el archivo científico CC-01–CC-55; se han explicitado las correcciones y los requisitos previos a implementación.
+**Completado en esta rama:** Se ha enlazado la auditoría histórica M-01–M-04 con el Anexo 06, el diseño de protocélula y el archivo científico CC-01–CC-55; se han explicitado las correcciones y los requisitos previos a implementación.
 
-<badge color="warning">Pendiente</badge> Antes de convertir esta matriz en especificación vigente:
+**Pendiente:** Antes de convertir esta matriz en especificación vigente:
 1. Reauditar M-01–M-04 contra el HEAD actual de main (no contra el SHA histórico del 21-dic), incluyendo archivos, datos, escenas, consumidores y pruebas.
 2. Revisar CC-01–CC-55 y sus subafirmaciones según los pendientes del índice científico; R1/R2/R3 describen revisión documentada, no cierre total ni aprobación del PO.
 3. Cotejar el catálogo de materiales real del runtime y la BibliotecaMaterialesArquitectura con los catálogos históricos GENESIS/EON y el modelo del Anexo 06. No crear otro catálogo paralelo ni poblar propiedades sin fuente.
