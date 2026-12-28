@@ -348,4 +348,4 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 
 - [Informe Lote 009](../preparacion_integracion/INFORME_LOTE_009.md) — audita el entorno celular existente y prepara perfiles de población y simulación por relevancia.
 - Evidencia: MundoMicro ya calcula flujos/gradientes; SimCelula usa 210 moléculas; Microbios crea 3–8 agentes sensoriales que no comen ni se reproducen. Esto no equivale todavía a una biosfera o red trófica.
-- Validación: cuatro JSON parseados; cuatro perfiles de población, dos perfiles LOD y ocho casos declarativos con referencias y umbrales comprobados. GDScript y benchmarks pendientes de Godot 4.7.2/hardware objetivo.
+- Validación: cuatro JSON parseados; cuatro perfiles de población, dos perfiles LOD y diez casos declarativos con referencias, umbrales y presupuesto de detalle comprobados; las amenazas pueden solicitar reserva prioritaria. GDScript y benchmarks pendientes de Godot 4.7.2/hardware objetivo.
