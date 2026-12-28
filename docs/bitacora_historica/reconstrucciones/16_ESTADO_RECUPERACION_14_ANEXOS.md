@@ -1,0 +1,50 @@
+# Estado de recuperación de los 14 anexos del Registro Maestro v1.6
+
+**Fuente de cotejo:** Registro Maestro v1.6 en main, blob SHA 2e1795b8e31ede11f1a984f4ac99f7fe4ea4bc2b.  
+**Árbol consultado:** árbol Git recursivo completo de main, 14.417 entradas, respuesta no truncada.  
+**Resultado:** ninguno de los 14 nombres de archivo individual declarados en el inventario aparece como archivo independiente en el árbol actual de main. Esto no significa que el contenido esté perdido: los 14 anexos están preservados dentro del Registro Maestro, líneas 1786–3795.
+
+## 1. Estado por anexo
+
+| Anexo | Archivo individual declarado | Estado en main | Contenido conservado | Acción segura |
+|---|---|---|---|---|
+| 01 | Texto pegado.txt | No localizado como archivo independiente | Sí, Anexo 01 del Registro; hash histórico distinto del adjunto 28-12 | Preservar ambas identidades; no reemplazar |
+| 02 | Ecos_del_Cosmos_Analisis_Codigos_Iniciales.md | No localizado | Sí, Anexo 02 | Crear reconstrucción derivada si el contenido aporta utilidad; etiqueta explícita |
+| 03 | Ecos_del_Cosmos_Bloque_Concepto_011_016.md | No localizado | Sí, Anexo 03 | Reconstrucción derivada con rango y fuente |
+| 04 | Ecos_del_Cosmos_Bloque_Concepto_016_017.md | No localizado | Sí, Anexo 04 | Reconstrucción derivada; conservar diferencias |
+| 05 | Ecos_del_Cosmos_Direccion_Artistica_y_Reglas_Materiales.md | No localizado | Sí, Anexo 05 | Conectar con dirección artística vigente antes de derivar |
+| 06 | Ecos_del_Cosmos_Diseno_Ciencia_Recursos.md | No localizado | Sí, Anexo 06 | Relacionar con CC-01–CC-55 y catálogos actuales |
+| 07 | Ecos_del_Cosmos_Guia_Direccion_Visual.md | No localizado | Sí, Anexo 07 | Comparar con dirección stop-motion/materialidad posterior |
+| 08 | Ecos_del_Cosmos_Propuesta_Historia_Cinematica.md | No localizado | Sí, Anexo 08 | Mantener como propuesta narrativa histórica; no declarar aprobada |
+| 09 | Ecos_del_Cosmos_Referencia_Construccion_HTML.md | No localizado | Sí, Anexo 09 | Reconstruir la referencia; el HTML ejecutable no queda probado por el informe |
+| 10 | INFORME_PARA_CHATGPT_Y_PENDIENTES.txt | No localizado | Sí, Anexo 10 | Extraer pendientes históricos y cotejar contra progreso/PR |
+| 11 | INFORME_PARA_CHATGPT_Y_PENDIENTES_Entrada_016_completa.txt | No localizado | Sí, Anexo 11 | Preservar alcance y separar prueba confirmada de propuesta |
+| 12 | INFORME_PARA_CHATGPT_Y_PENDIENTES_Entrada_017.txt | No localizado | Sí, Anexo 12 | Mantener revisión estática separada de prueba en Godot |
+| 13 | INFORME_PARA_CHATGPT_Y_PENDIENTES_Entrada_018_14-10-2026.txt | No localizado | Sí, Anexo 13 | Mantener resultado manual reportado y limitaciones |
+| 14 | Ecos_del_Cosmos_Arquitectura_Modular_Ruta_Jugable_y_CISPPH_14-10-2026.txt | No localizado | Sí, Anexo 14 | Separar la arquitectura de Ecos del contexto académico de C.I.S.P.P.H. |
+
+## 2. Qué demuestra esta comprobación
+
+- La búsqueda fue por nombre exacto de archivo en el árbol recursivo de main; no se encontraron rutas para los 14 nombres.
+- El Registro Maestro contenedor sí existe y conserva el texto de cada anexo en sus rangos de línea.
+- Los hashes en el inventario histórico son declaraciones del registro; no se recalcularon contra los archivos individuales porque esos archivos no fueron localizados en main.
+- Esta comprobación no prueba ausencia en cada rama, PR, ZIP, repositorio externo, OneDrive o equipo local. Esos espacios requieren búsquedas independientes.
+- La ausencia como archivo independiente no autoriza a recrearlo bajo el mismo nombre fingiendo que es el original.
+
+## 3. Política de reconstrucción derivada
+
+Para cada anexo que se convierta en documento independiente:
+1. Nombre nuevo: prefijo RECONSTRUCCION_HISTORICA_ o etiqueta equivalente.
+2. Encabezado obligatorio: «Reconstruido desde Anexo NN del Registro Maestro v1.6».
+3. Referencia al blob SHA del contenedor y rango exacto de líneas.
+4. Conservar contenido íntegro del rango cuando sea viable; si se reorganiza, añadir mapa de correspondencia.
+5. Separar texto fuente, notas editoriales, comparaciones posteriores y estado actual.
+6. No reutilizar el SHA histórico declarado como si se hubiera verificado.
+7. Añadir enlaces a los sistemas, ideas, decisiones, pruebas y fuentes que complementa.
+8. Marcar el original independiente como no localizado en main, no como destruido ni perdido en todos los repositorios.
+
+## 4. Próxima secuencia recomendada
+
+Priorizar la reconstrucción derivada de los anexos 02, 05, 06, 07, 08 y 09, porque aportan respectivamente análisis técnico, dirección material, ciencia/recursos, gramática visual, narrativa y referencia de construcción. Después procesar los informes de traspaso 10–13. El Anexo 14 debe mantenerse con frontera explícita entre Ecos y C.I.S.P.P.H.
+
+**Estado:** cotejo de nombres completado solo para main; búsqueda en ramas/PR/ZIP y generación de documentos derivados siguen pendientes.
