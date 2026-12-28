@@ -32,8 +32,8 @@ static func validar(definicion: Dictionary) -> PackedStringArray:
 		errores.append("El número de participantes debe ser un intervalo entero válido entre 1 y 2.")
 	elif str(definicion.mecanismo) in ["fision_binaria", "gemacion", "fragmentacion", "esporas", "partenogenesis"] and (int(minimo) != 1 or int(maximo) != 1):
 		errores.append("Este mecanismo asexual debe declarar un solo organismo progenitor.")
-	elif str(definicion.mecanismo) == "sexual" and int(minimo) < 2:
-		errores.append("La estrategia sexual requiere al menos dos participantes.")
+	elif str(definicion.mecanismo) in ["sexual", "hermafrodita_cruzada"] and int(minimo) < 2:
+		errores.append("La reproducción sexual o hermafrodita cruzada requiere al menos dos participantes.")
 	if str(definicion.mecanismo) == "fision_binaria" and str(definicion.modo_nacimiento) != "division_directa":
 		errores.append("La fisión binaria debe usar 'division_directa'.")
 	return errores
