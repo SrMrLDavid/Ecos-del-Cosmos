@@ -18,6 +18,10 @@ static func publicar(evento: EcosEventoPresentacion) -> int:
 	# Un canal por consumidor: los sistemas visuales pueden suscribirse sin acoplarse
 	# directamente a SimCelula, Genoma o Criatura.
 	for canal in evento.canales:
+		# El audio se despacha abajo por Sonido; no se publica también un canal que
+		# pudiera reproducirlo otra vez y causar duplicación.
+		if canal == "audio":
+			continue
 		recibidos += Eventos.emitir("presentacion_" + canal, datos, false)
 
 	# El sonido sigue pasando por la única puerta de audio ya existente.
