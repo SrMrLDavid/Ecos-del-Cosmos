@@ -161,3 +161,8 @@ Se incorporan a la ruta activa los siete HDRI Qwantani de Poly Haven CC0 y el ca
 - Estado de integración: conectado al prototipo 3D de superficie existente; el prototipo todavía no está conectado al flujo oficial de progresión de 010A. La primera CI detectó que el controlador leía el JSON fuera de `Datos`; se corrigió usando el catálogo central y su esquema. La nueva CI de este commit debe confirmar el arreglo. La función queda preservada y mejorada para la fase de superficie, sin alterar etapas anteriores.
 
 La documentación de Godot 4.7 confirma que `PanoramaSkyMaterial` admite panoramas HDR Radiance; `Sky` permite limitar tamaño de radiancia y elegir procesado incremental; y el Environment de Godot 4.7 usa el Sky tanto para fondo como para la iluminación ambiental/reflejada. Verificaremos esta combinación en CI Compatibility y en hardware real antes de elevar su estado.
+
+
+## 13. Mapa detallado de recuperación funcional GENESIS 023
+
+El inventario de capacidades que debe portarse a la arquitectura actual está desglosado por fuente, métodos, datos, destino y pruebas en [MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md](MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md). No debe confundirse prototipo 2D/voxel antiguo con descarte de su función.

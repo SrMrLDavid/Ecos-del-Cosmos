@@ -102,3 +102,8 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 
 ## Corrección del criterio de cuarentena e integración total — 27-dic-2026
 La auditoría anterior detectó carpetas sin consumidores en las diez escenas actuales y las puso bajo `.gdignore` para limitar la importación. El PO aclaró que eso no debe convertirse en exclusión funcional: las familias de recursos útiles deben mejorarse e incorporarse en la etapa que les corresponde. `.gdignore` es solo una cuarentena temporal. La documentación nueva define el mapa de destino y los criterios de integración; no se borró contenido ni se cerró ninguna PR.
+
+
+## Fuente funcional recuperable — GENESIS Entrada 023
+
+El mapa detallado de funcionalidades que deben migrarse desde el prototipo histórico hacia los sistemas modernos está en [MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md](MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md). Incluye supervivencia, ocho especies/ecología, canto y cría, 42 nodos de recolección, refugios, construcción, geología/derrumbes, industria, cuaderno y audio procedural. Guardar la fuente antigua no cierra el portado.

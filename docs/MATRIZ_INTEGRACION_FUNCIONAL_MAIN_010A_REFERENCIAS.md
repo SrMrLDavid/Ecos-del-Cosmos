@@ -70,3 +70,8 @@ Esta sección corrige el sentido de “referencia aislada”: no significa que l
 | Refugios, minería, derrumbes, construcción, industria/recetas | GENESIS Entrada 023 | Portado a fase superficie/civilización pendiente | Geometría continua, persistencia, física ligera y estética artesanal. |
 
 La ausencia de una función en la escena de arranque no la descalifica; aquí se separan el estado técnico real y la fase a la que pertenece.
+
+
+## Portado GENESIS Entrada 023
+
+Consultar [MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md](MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md) para el mapa por función: datos de planetas/ecos/materiales; supervivencia; fauna, canto, domesticación y cría; recolección de 42 nodos; refugios y construcción; derrumbes/flujo; industria/tecnología; cuaderno y audio procedural. El estado real y los criterios de aceptación se mantienen por separado.
