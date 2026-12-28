@@ -80,3 +80,6 @@ Audio tiene 20.411 archivos `.snr`, 8.848 `.prop_t`, 289 `.pd`, 79 `.pdr`, 65 `.
 ## Estudio comparativo ampliado — 27-dic-2026
 
 - [Estudio 005 — animación, anatomía, VFX, materiales y correspondencia con main](estudios/2026-12-27_ESTUDIO_005_animacion_anatomia_vfx_materiales_y_main.md): inspección directa de muestras legibles y árboles completos por subfamilia; compara canales/eventos/gait, rigblocks/conectores, efectos, shaders/materiales y sistemas existentes de Ecos. Distingue evidencia, brechas probables y trabajo pendiente. No modifica el runtime ni implica que los 79.766 archivos hayan sido inspeccionados individualmente.
+
+
+Inventario de navegación por familias: [Game & Graphics — resumen de 509 familias](manifiestos/RESUMEN_FAMILIAS_GAME_GRAPHICS_2026-12-27.csv) y [Spore Audio — resumen de familias](manifiestos/RESUMEN_FAMILIAS_AUDIO_2026-12-27.csv). Son agregados de rutas/extensiones/tamaño de blob Git, no análisis del contenido binario.
