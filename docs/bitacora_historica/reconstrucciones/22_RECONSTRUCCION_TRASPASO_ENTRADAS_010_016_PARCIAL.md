@@ -3,7 +3,7 @@
 **Tipo:** reconstrucción derivada con transcripción literal del bloque fuente. La sección analítica está separada de la fuente y no modifica su contenido.
 **Fuente contenedora:** `archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt`.
 **Blob SHA del contenedor:** `2e1795b8e31ede11f1a984f4ac99f7fe4ea4bc2b`.
-**Rango:** líneas 3053–3260 (rango de extracción del Registro Maestro v1.6).
+**Rango:** líneas 3053–3255 (rango de extracción del Registro Maestro v1.6).
 **Archivo independiente declarado en el Registro:** se conserva dentro de la transcripción; su existencia independiente no se presume.
 
 ## Alcance
@@ -218,11 +218,6 @@ W 0:00:00:872   GDScript::reload: The parameter "datos" is never used in the fun
 
 
 ---------------------------------------------------------------------
-ANEXO 11. INFORME DE TRASPASO — ENTRADA 016 COMPLETA
-Archivo fuente: INFORME_PARA_CHATGPT_Y_PENDIENTES_Entrada_016_completa.txt
-SHA-256 de la fuente local al consolidar: 89cb3c11de7fd4ca7dec0dc533c481078142ca41aa466e5d917100e07a20bf40
----------------------------------------------------------------------
-
 ```
 
 ## Lectura y reconciliación
