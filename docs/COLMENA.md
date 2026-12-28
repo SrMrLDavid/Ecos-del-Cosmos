@@ -160,3 +160,19 @@ Se inspeccionó el vídeo de referencia aportado por el PO y se documentó la se
 - Batería de pruebas, importación y smoke test: SUCCESS. Capturas Compatibility: 50 PNG 1280×720, todas las cuatro familias completas. El control incluye 16 capturas de apertura y 16 diagnósticos duplicados, 8 de revisión, 6 de carga/dioramas y 4 de microcinemática.
 - ZIP fuente: 26.865.124 bytes, 1.918 archivos, SHA-256 `9303d0a4a07aa7a988f5708d816a3d1b508caca134ef989a632534d5f3358ccc`. No incluye ejecutable ni APK.
 - La aceptación de 010A sigue siendo del PO; 010B y Entrada 011 permanecen bloqueadas.
+
+
+## Archivo de coordinación, aceptación y revisión visual 010A — 28-dic-2026
+
+Para evitar que las decisiones y los informes portados desde PR #62 queden aislados, se conectan aquí:
+
+- [Coordinación ChatGPT 010A/010B](COORDINACION_CHATGPT_010A_010B.md) — reglas históricas y addendum de autorización de main.
+- [Guía extendida de prueba del PO](GUIA_PRUEBA_PO_010A.md) — checklist amplio conservado.
+- [Proceso de aceptación y paquete 010A](PROCESO_ACEPTACION_Y_PAQUETE_010A.md) — puertas internas/externas y requisitos del paquete.
+- [Informe de revisión renderizada 010A.6.2](reportes/2026-12-20_ORIGIN001-010A.6.2-revision-renderizada-y-diagnostico.md).
+- [Observaciones del PO sobre evolución, colisión y planificación](reportes/2026-12-20_observaciones_PO_evolucion_colision_orbitas_y_planificacion.md).
+- [Revisión visual de 50 capturas — 28-dic-2026](reportes/2026-12-28_REVISION_VISUAL_010A_50_CAPTURAS.md).
+- [Comparativa PR #62/#65/#67 y main](auditorias/COMPARATIVA_PR62_PR65_PR67_MAIN_2026-12-27.md).
+- [Diseño de colisión multicuerpo y reacreción ORIGIN 002](DISEÑO_COLISION_MULTICUERPO_REACRECION_ORIGIN002.md).
+
+La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_PRUEBAS_010A.md). La investigación de Rust/Godot y el estudio N1 se mantienen como decisiones técnicas y referencias; no implican sustituir el runtime Godot por .NET ni reescribir en Rust sin perfilado.

@@ -15,7 +15,7 @@
 3. En el gestor de proyectos elige **Importar** y selecciona `Ecos-del-Cosmos/project.godot`.
 4. Espera a que termine la importación inicial. No cambies el renderizador: el proyecto está configurado para **Compatibility**.
 5. Selecciona el proyecto y pulsa **Ejecutar proyecto**.
-6. Deja avanzar el aviso inicial o tócala/haz clic para continuar. Después sigue el flujo del menú y entra a la cinemática/prueba disponible.
+6. Deja avanzar el aviso inicial o toca la pantalla o haz clic para continuar. Después sigue el flujo del menú y entra a la cinemática/prueba disponible.
 
 ## Comprobaciones solicitadas
 
