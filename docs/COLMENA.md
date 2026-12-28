@@ -18,10 +18,11 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 ## Archivo histórico y reconstrucciones
 - [Expediente de bitácora histórica](bitacora_historica/README.md) — fuente primaria, procedencia, snapshots de PR #1/#63 y reconstrucciones 01–27; esta rama de archivo sigue separada de main hasta revisión del PO.
 - [Reconciliación M-01–M-04](bitacora_historica/reconstrucciones/27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md) — ciencia, biología y continuidad de linaje; auditoría de runtime actual pendiente.
-- [Reconciliación de materiales y catálogos](bitacora_historica/reconstrucciones/28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md) — separa geoquímica, PBR de arquitectura, materialidad artesanal y perfiles biológicos; recuperar catálogo histórico y auditar los ocho JSON runtime sigue pendiente.
+- [Reconciliación de materiales y catálogos](bitacora_historica/reconstrucciones/28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md) — separa geoquímica, PBR de arquitectura, materialidad artesanal y perfiles biológicos; recuperar catálogo histórico y auditar todos los JSON runtime (ocho con esquema y al menos dos auxiliares identificados) sigue pendiente.
 - [Reconciliación narrativa y origen cósmico](bitacora_historica/reconstrucciones/29_RECONCILIACION_NARRATIVA_PRIMER_DESPERTAR_MANZANA_ORIGEN_COSMICO.md) — compara primer despertar, manzana/recipiente, acreción y colisiones; mantiene hipótesis no canónicas y el límite ORIGIN 001/002.
 - [Reauditoría M-01–M-04 en main](bitacora_historica/reconstrucciones/30_REAUDITORIA_M01_M04_MAIN_2026-12-28.md) — estado estático actual de metabolismo, endosimbiosis, locomoción, evolución/linaje, catálogos y pruebas; no equivale a ejecución Godot.
 - [Inventario de prototipos HTML](bitacora_historica/reconstrucciones/31_INVENTARIO_Y_RECUPERACION_PROTOTIPOS_HTML.md) — conserva estructura y funciones descritas, separa los paquetes históricos y registra que el HTML/ZIP original no está disponible en las fuentes accesibles.
+- [Reconciliación de arquitectura y cinemática](bitacora_historica/reconstrucciones/32_RECONCILIACION_ARQUITECTURA_ORIGIN001_CINEMATICA_CI.md) — arquitectura actual, ORIGIN 001/002, pruebas CI #94 y evaluación visual de impacto; prueba geométrica correcta no equivale a explosión artística aprobada.
 
 ## Proyecto y versiones
 - Proyecto activo: `juego/project.godot`, escena inicial `res://escenas/aviso.tscn`, Godot 4.7.2 Compatibility.
