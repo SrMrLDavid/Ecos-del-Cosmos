@@ -342,3 +342,10 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - [Informe Lote 008](../preparacion_integracion/INFORME_LOTE_008.md) — contrasta la fisión celular actual con los requisitos históricos de herencia, reproducción, cuidado de crías y árboles familiares.
 - [Índice de preparación](../preparacion_integracion/README.md) — lotes 001–008 en PR #68, fuera del runtime.
 - Estado: cuatro JSON parseados; 8 estrategias, 4 perfiles y referencias cruzadas comprobadas. GDScript pendiente de Godot 4.7.2. La reproducción sexual, mutación heredable, incubación y gestación no están implementadas en runtime.
+
+
+### Lote 009 — poblaciones, nichos ecológicos y LOD
+
+- [Informe Lote 009](../preparacion_integracion/INFORME_LOTE_009.md) — audita el entorno celular existente y prepara perfiles de población y simulación por relevancia.
+- Evidencia: MundoMicro ya calcula flujos/gradientes; SimCelula usa 210 moléculas; Microbios crea 3–8 agentes sensoriales que no comen ni se reproducen. Esto no equivale todavía a una biosfera o red trófica.
+- Validación: cuatro JSON parseados; cuatro perfiles de población, dos perfiles LOD y ocho casos declarativos con referencias y umbrales comprobados. GDScript y benchmarks pendientes de Godot 4.7.2/hardware objetivo.
