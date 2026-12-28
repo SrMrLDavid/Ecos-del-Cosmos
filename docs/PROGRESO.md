@@ -60,3 +60,8 @@ Commit `16e8bebfd078e5da9523588951219b46fab18cac`:
 - PR #67: formas planetarias y catálogo de eventos ya coinciden con main; pruebas de fases ampliadas en main.
 - Se amplía CI con capturas de menú/opciones/protocélula/admin/pausa, carga/dioramas y primera división, además de apertura. La prueba jugable de terreno/jugador pasa a ejecutarse.
 - Se documenta que PR #62 tenía varios impactores visuales, pero no un cálculo agregado de masa por cada uno; main usa un impactor principal con modelo más completo. El diseño multicuerpo permanece para ORIGIN 002.
+
+
+## Corrección del inventario visual — 28-dic-2026
+
+La apertura produce 16 capturas principales y 16 diagnósticos adicionales; junto con 8 imágenes de revisión, 6 de carga/dioramas y 4 de microcinemática, la cobertura total correcta es **50 PNG 1280×720**. El run `52199669298` completó las cuatro familias y falló solo por el contador esperado de 34. Se corrigió la aserción a 50; no se eliminan ni reducen capturas.

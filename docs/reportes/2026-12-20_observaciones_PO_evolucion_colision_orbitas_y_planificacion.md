@@ -87,3 +87,8 @@ Añadir como requisitos de aceptación explícitos:
 Estado de la comparación actual: PR #62 conserva una secuencia visual con varios impactores, pero no pasa masas individuales a un cálculo agregado por cuerpo. PR #67 y main seleccionan el impactor principal de mayor masa; el modelo recibe `[masa_impactador]`. Esta decisión deja un impacto de dos cuerpos (objetivo + principal) para la apertura 010A y mantiene el portado multicuerpo con transferencia de masa, composición, eyección, reacreción y posibles lunas/cometas como trabajo futuro de ORIGIN 002. No se pierde la idea: queda registrada para una implementación físicamente coherente.
 
 El sistema de evolución/división sigue con hijas sin autonomía persistente y no existe todavía un editor de organismos jugable; estas brechas pertenecen al alcance bloqueado de 010B, no se declaran resueltas por la consola de pruebas ni por el núcleo de supervivencia.
+
+
+## Corrección del inventario visual — 28-dic-2026
+
+La apertura produce 16 capturas principales y 16 diagnósticos adicionales; junto con 8 imágenes de revisión, 6 de carga/dioramas y 4 de microcinemática, la cobertura total correcta es **50 PNG 1280×720**. El run `52199669298` completó las cuatro familias y falló solo por el contador esperado de 34. Se corrigió la aserción a 50; no se eliminan ni reducen capturas.
