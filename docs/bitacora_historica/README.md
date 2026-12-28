@@ -115,6 +115,7 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 - reconstrucciones/30 — reauditoría estática M-01–M-04 sobre main, con ocho catálogos JSON, recursos planetarios y cobertura de pruebas; no sustituye ejecución Godot.
 - reconstrucciones/31 — inventario de prototipos HTML y búsqueda de artefactos ejecutables; distingue artefacto privado, ZIP editable, Entrada 010 Godot y C.I.S.P.P.H.; los binarios HTML no están localizados.
 - reconstrucciones/32 — cotejo de arquitectura actual y ORIGIN 001/002, cinemática de colisiones, pruebas CI #94 y evaluación visual del impacto.
+- reconstrucciones/33 — recuperación del concepto narrativo aceptado el 18-dic y relación con el misterio posterior de la manzana; storyboard de 14 planos aún sin detalle individual.
 
 ## Estados usados en toda la reconstrucción
 
