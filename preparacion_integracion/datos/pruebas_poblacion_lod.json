@@ -5,23 +5,98 @@
     {
       "id": "poblacion_dentro_capacidad",
       "perfil_id": "productor_quimico_propuesto",
-      "estado": {"id":"estado_1","perfil_id":"productor_quimico_propuesto","cantidad":80,"capacidad_habitat":160,"conteo_etapas":{"juvenil":30,"adulto":50},"conteo_etapas_completo":true,"presion_recursos":0.4,"tendencia":0.1},
+      "estado": {
+        "id": "estado_1",
+        "perfil_id": "productor_quimico_propuesto",
+        "cantidad": 80,
+        "capacidad_habitat": 160,
+        "conteo_etapas": {
+          "juvenil": 30,
+          "adulto": 50
+        },
+        "conteo_etapas_completo": true,
+        "presion_recursos": 0.4,
+        "tendencia": 0.1
+      },
       "esperado_valido": true
     },
     {
       "id": "poblacion_supera_capacidad",
       "perfil_id": "consumidor_primario_propuesto",
-      "estado": {"id":"estado_2","perfil_id":"consumidor_primario_propuesto","cantidad":100,"capacidad_habitat":90,"conteo_etapas":{},"presion_recursos":0.9,"tendencia":0.4},
+      "estado": {
+        "id": "estado_2",
+        "perfil_id": "consumidor_primario_propuesto",
+        "cantidad": 100,
+        "capacidad_habitat": 90,
+        "conteo_etapas": {},
+        "presion_recursos": 0.9,
+        "tendencia": 0.4
+      },
       "esperado_valido": false
     }
   ],
   "lod": [
-    {"perfil_id":"lod_conservador_dispositivos_bajos","distancia":10.0,"importante":false,"amenaza_activa":false,"esperado":"individual_detallado"},
-    {"perfil_id":"lod_conservador_dispositivos_bajos","distancia":50.0,"importante":false,"amenaza_activa":false,"esperado":"grupo_local"},
-    {"perfil_id":"lod_conservador_dispositivos_bajos","distancia":160.0,"importante":false,"amenaza_activa":false,"esperado":"poblacion_agregada"},
-    {"perfil_id":"lod_conservador_dispositivos_bajos","distancia":500.0,"importante":false,"amenaza_activa":false,"esperado":"dormante"},
-    {"perfil_id":"lod_conservador_dispositivos_bajos","distancia":500.0,"importante":true,"amenaza_activa":false,"esperado":"individual_detallado"},
-    {"perfil_id":"lod_equilibrado_provisional","distancia":500.0,"importante":false,"amenaza_activa":true,"esperado":"individual_detallado"}
+    {
+      "perfil_id": "lod_conservador_dispositivos_bajos",
+      "distancia": 10,
+      "importante": false,
+      "amenaza_activa": false,
+      "esperado": "individual_detallado"
+    },
+    {
+      "perfil_id": "lod_conservador_dispositivos_bajos",
+      "distancia": 50,
+      "importante": false,
+      "amenaza_activa": false,
+      "esperado": "grupo_local"
+    },
+    {
+      "perfil_id": "lod_conservador_dispositivos_bajos",
+      "distancia": 160,
+      "importante": false,
+      "amenaza_activa": false,
+      "esperado": "poblacion_agregada"
+    },
+    {
+      "perfil_id": "lod_conservador_dispositivos_bajos",
+      "distancia": 500,
+      "importante": false,
+      "amenaza_activa": false,
+      "esperado": "dormante"
+    },
+    {
+      "perfil_id": "lod_conservador_dispositivos_bajos",
+      "distancia": 500,
+      "importante": true,
+      "amenaza_activa": false,
+      "esperado": "individual_detallado"
+    },
+    {
+      "perfil_id": "lod_equilibrado_provisional",
+      "distancia": 500,
+      "importante": false,
+      "amenaza_activa": true,
+      "esperado": "individual_detallado"
+    },
+    {
+      "perfil_id": "lod_conservador_dispositivos_bajos",
+      "distancia": 10,
+      "importante": false,
+      "amenaza_activa": false,
+      "detallados_activos": 12,
+      "esperado": "grupo_local",
+      "motivo": "presupuesto de detalle lleno"
+    },
+    {
+      "perfil_id": "lod_conservador_dispositivos_bajos",
+      "distancia": 500,
+      "importante": false,
+      "amenaza_activa": true,
+      "detallados_activos": 12,
+      "esperado": "individual_detallado",
+      "presupuesto_excedido": true,
+      "motivo": "reserva prioritaria para amenaza"
+    }
   ],
   "nota": "Los perfiles de LOD usan unidad_de_mundo y valores no calibrados. Los casos documentan la política esperada, no resultados de ejecución GDScript."
 }
