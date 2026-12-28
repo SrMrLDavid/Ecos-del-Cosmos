@@ -108,7 +108,7 @@ Los cuatro JSON se parsearon y se comprobaron referencias cruzadas. La reproducc
 - `contratos/perfil_lod_poblacional.gd` y `contratos/selector_lod_poblacional.gd`: detalle individual, grupo local, población agregada y estado dormante; importancia/amenaza fuerzan detalle.
 - `datos/mapa_ecologia_actual.json`: diferencia entorno físico, moléculas, agentes sensoriales y ecosistema real.
 - `datos/perfiles_poblacionales.json`: productor, consumidor, descomponedor y simbionte como propuestas no runtime.
-- `datos/perfiles_lod_ecologico.json` y `datos/pruebas_poblacion_lod.json`: dos perfiles provisionales y ocho casos declarativos de capacidad/LOD.
+- `datos/perfiles_lod_ecologico.json` y `datos/pruebas_poblacion_lod.json`: dos perfiles provisionales y diez casos declarativos de capacidad/LOD; el selector incluye límite de agentes detallados y reserva prioritaria para amenazas.
 - `INFORME_LOTE_009.md`: requisitos históricos, evidencia y límites.
 
 Los cuatro JSON se parsearon y las referencias/umbrales se comprobaron. Los valores LOD no están medidos ni garantizan rendimiento.
