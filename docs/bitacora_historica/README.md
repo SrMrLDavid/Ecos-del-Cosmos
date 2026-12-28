@@ -78,7 +78,7 @@ Los snapshots son copias históricas referenciales. No fusionan las PR, no cambi
 
 ## Manifiesto de PR #63
 
-El expediente incluye [MANIFIESTO_PR63_128_ARCHIVOS.md](MANIFIESTO_PR63_128_ARCHIVOS.md), con las 128 rutas modificadas por PR #63, los 38 archivos fuente replicados como snapshots y las 90 rutas aún disponibles en la rama original sin duplicar. También se conserva una copia de la Colmena extensa de esa PR en `fuentes_colmena/COLMENA_PR63_SNAPSHOT.md`.
+El expediente incluye [MANIFIESTO_PR63_128_ARCHIVOS.md](MANIFIESTO_PR63_128_ARCHIVOS.md), con las 128 rutas de PR #63: **todas cuentan ya con snapshots** y blob SHA de origen. La carpeta [fuentes_pr63_complementarias](fuentes_pr63_complementarias/README.md) indexa las 90 copias complementarias; los otros 38 snapshots están en los índices de Colmena, ideas, ciencia y auditorías priorizadas. También se conserva una copia de la Colmena extensa en `fuentes_colmena/COLMENA_PR63_SNAPSHOT.md`.
 
 ## Separación de proyectos
 
