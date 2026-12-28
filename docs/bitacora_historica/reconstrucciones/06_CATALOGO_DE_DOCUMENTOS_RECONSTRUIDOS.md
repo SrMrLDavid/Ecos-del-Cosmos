@@ -97,6 +97,7 @@ Se conserva referencia a prototipo HTML/JavaScript inicial (ecos-del-cosmos-edit
 - [27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md](27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md): cotejo documental de las cuatro mecánicas biológicas con el Anexo 06, el diseño de protocélula, CC-01–CC-55 y la auditoría histórica PR #63; el runtime actual sigue pendiente de reauditoría.
 - [28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md](28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md): separa catálogo geoquímico histórico, biblioteca PBR de arquitectura, materialidad artesanal de UI y perfiles biológicos preparados en PR #68; quedan pendientes los datos originales de 17 materiales y el inventario completo de los ocho JSON runtime.
 - [29_RECONCILIACION_NARRATIVA_PRIMER_DESPERTAR_MANZANA_ORIGEN_COSMICO.md](29_RECONCILIACION_NARRATIVA_PRIMER_DESPERTAR_MANZANA_ORIGEN_COSMICO.md): compara Anexo 08, misterio del recipiente, replanteamiento cósmico y diseño de colisiones; conserva las hipótesis como no canónicas y respeta el límite ORIGIN 001/002.
+- [30_REAUDITORIA_M01_M04_MAIN_2026-12-28.md](30_REAUDITORIA_M01_M04_MAIN_2026-12-28.md): reauditoría estática de M-01–M-04 contra el HEAD actual, ocho catálogos JSON y pruebas; confirma metabolismo/endosimbiosis ausentes y brechas de locomoción/linaje.
 - fuentes_cientificas/README.md: índice de snapshots del documento CC-01–CC-55, matriz, cuatro puntos de control y actualización del GOE.
 - fuentes_auditorias/README.md: índice de 27 snapshots de auditorías técnicas y propuestas desde PR #63.
 
