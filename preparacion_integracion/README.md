@@ -55,3 +55,13 @@ Los dos lotes suman ahora 16 archivos en esta rama. Los GDScript siguen pendient
 - `contratos/evaluador_clip_anatomico.gd`: interpolación determinista de claves escalares/vectoriales y detección de eventos cruzados, incluido el reinicio de un ciclo.
 - `datos/ejemplos_clips.json`: dos clips sintéticos de membrana y apéndice.
 - `INFORME_LOTE_004.md`: alcance, relación con `Criatura` y `SimCelula`, límites y pruebas pendientes.
+
+
+## Lote 005 — conectores y compatibilidad anatómica
+
+- `contratos/conector_anatomico.gd`: conectores funcionales, compatibles por pareja de tipos permitida e interfaz compartida.
+- `contratos/resolvedor_compatibilidad_anatomica.gd`: evaluación de etapa, capacidades y conector requerido, con motivos explicables y sin mutar genoma.
+- `datos/conectores_anatomicos.json`: interfaces de membrana, filamentos, sensores, ingesta, tejido, articulación y adhesión.
+- `datos/matriz_partes_actuales.json`: inventario de las seis partes del catálogo actual y su representación comprobada.
+- `datos/pruebas_compatibilidad_anatomica.json`: casos declarativos positivos/negativos, aún no ejecutados en Godot.
+- `INFORME_LOTE_005.md`: hallazgo de la ruta de boca y decisiones de arquitectura.
