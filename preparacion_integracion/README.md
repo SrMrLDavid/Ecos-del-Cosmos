@@ -40,4 +40,4 @@ Inspeccionar fuentes → documentar evidencia y licencia → mapear consumidores
 - `INFORME_LOTE_002.md`: evidencia de fuentes runtime, decisiones y pruebas pendientes.
 - `ARQUITECTURA_ETAPAS_Y_REUTILIZACION.md`: dirección de arquitectura completa, con preparación paralela de etapas futuras sin declarar que ya son jugables.
 
-Los dos lotes suman ahora 16 archivos en esta rama. Los GDScript siguen pendientes de parseo en Godot 4.7.2; el espejo JSON debe verificarse automáticamente contra el catálogo runtime antes de integrarlo.
+Los dos lotes suman ahora 16 archivos en esta rama. Los GDScript siguen pendientes de parseo en Godot 4.7.2; el espejo JSON ya fue parseado y comparado en esta sesión con el catálogo runtime: los cuatro perfiles coinciden exactamente.
