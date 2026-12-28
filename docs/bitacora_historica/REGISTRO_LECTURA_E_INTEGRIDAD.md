@@ -61,3 +61,16 @@ La recuperación de la fuente solo podrá marcarse como archivada en GitHub cuan
 - 1.793 líneas;
 - el mismo número de terminadores CRLF;
 - verificación de descarga posterior desde el commit en GitHub.
+
+
+## Verificación adicional de bytes y decisión de custodia — 28-dic-2026
+
+La fuente original volvió a materializarse desde la Biblioteca del usuario como archivo binario sin conversión: `Texto pegado(2).txt`. Se verificó en el contenedor:
+- Tamaño exacto: 856.213 bytes.
+- SHA-256: `3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c`.
+- Codificación detectada: UTF-8; 1.792 separadores CRLF, cero LF aislados, cero CR aislados y cero bytes NUL.
+- 1.793 líneas; los bytes iniciales/finales corresponden a la fuente descrita en el registro.
+
+**Decisión de custodia:** no subir el archivo bruto mixto al repositorio Ecos del Cosmos. Las líneas 1–201 pertenecen a C.I.S.P.P.H.; la fuente también contiene consolidaciones que mencionan ambos proyectos. Subirlo íntegro al repo del videojuego rompería la separación documental exigida por el PO; subirlo íntegro al repo académico mezclaría la información del videojuego. La fuente exacta se mantiene en la Biblioteca del usuario y en la copia descargable entregada, mientras el repositorio Ecos conserva transcripciones, snapshots, extractos derivados y procedencia. Si el PO desea archivar el bruto en GitHub, primero debe aprobar un repositorio privado neutral o un procedimiento de separación que preserve los bytes originales fuera de los dos proyectos.
+
+No se creó una copia reconstruida ni se alteró el archivo fuente. La verificación SHA-256 confirma la identidad de los bytes materializados en esta sesión.
