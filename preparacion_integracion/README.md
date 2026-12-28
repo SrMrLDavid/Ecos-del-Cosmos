@@ -99,3 +99,16 @@ Los umbrales y sensibilidades son ejemplos sin calibración. Química, termorrec
 - `INFORME_LOTE_008.md`: requisitos históricos recuperados, evidencia runtime, decisiones y límites.
 
 Los cuatro JSON se parsearon y se comprobaron referencias cruzadas. La reproducción sexual, herencia variable, incubación y gestación siguen como preparación; no se activaron en el juego.
+
+
+## Lote 009 — poblaciones, nichos ecológicos y LOD
+
+- `contratos/perfil_poblacion.gd`: roles ecológicos, dieta, recursos, mínimo viable y capacidad del hábitat.
+- `contratos/estado_poblacion.gd`: cantidades agregadas, distribución por etapas, presión de recursos y tendencia.
+- `contratos/perfil_lod_poblacional.gd` y `contratos/selector_lod_poblacional.gd`: detalle individual, grupo local, población agregada y estado dormante; importancia/amenaza fuerzan detalle.
+- `datos/mapa_ecologia_actual.json`: diferencia entorno físico, moléculas, agentes sensoriales y ecosistema real.
+- `datos/perfiles_poblacionales.json`: productor, consumidor, descomponedor y simbionte como propuestas no runtime.
+- `datos/perfiles_lod_ecologico.json` y `datos/pruebas_poblacion_lod.json`: dos perfiles provisionales y ocho casos declarativos de capacidad/LOD.
+- `INFORME_LOTE_009.md`: requisitos históricos, evidencia y límites.
+
+Los cuatro JSON se parsearon y las referencias/umbrales se comprobaron. Los valores LOD no están medidos ni garantizan rendimiento.
