@@ -349,3 +349,24 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - [Informe Lote 009](../preparacion_integracion/INFORME_LOTE_009.md) — audita el entorno celular existente y prepara perfiles de población y simulación por relevancia.
 - Evidencia: MundoMicro ya calcula flujos/gradientes; SimCelula usa 210 moléculas; Microbios crea 3–8 agentes sensoriales que no comen ni se reproducen. Esto no equivale todavía a una biosfera o red trófica.
 - Validación: cuatro JSON parseados; cuatro perfiles de población, dos perfiles LOD y diez casos declarativos con referencias, umbrales y presupuesto de detalle comprobados; las amenazas pueden solicitar reserva prioritaria. GDScript y benchmarks pendientes de Godot 4.7.2/hardware objetivo.
+
+
+## Archivo histórico integral y reconstrucción de la bitácora — 28-dic-2026
+
+El PO entregó una fuente histórica de 856.213 bytes, 838.144 caracteres UTF-8 y 1.793 líneas, leída íntegramente y registrada con SHA-256 `3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c`. Contiene el contexto académico independiente C.I.S.P.P.H., la evolución conceptual de Ecos, un documento maestro histórico y seis consolidaciones de conversaciones. Las dos copias iniciales del contexto C.I.S.P.P.H. son idénticas; se preserva esa duplicación en el original y se evita contarla como dos fuentes independientes.
+
+**Expediente de reconstrucción (esta rama, no fusionada):**
+- [Índice del archivo histórico](bitacora_historica/README.md) — propósito, fronteras de proyecto, estados y navegación.
+- [Registro de lectura e integridad](bitacora_historica/REGISTRO_LECTURA_E_INTEGRIDAD.md) — extensión, SHA, estructura y limitación de transferencia.
+- [Mapa de las seis consolidaciones](bitacora_historica/MAPA_SEIS_CONSOLIDACIONES.md) — contenido y procedencia por parte.
+- [Cronología y decisiones](bitacora_historica/CRONOLOGIA_Y_DECISIONES.md) — evolución de concepto, EON/GENESIS/ORIGIN, etapas y decisiones recuperadas.
+- [Conflictos y estados](bitacora_historica/CONFLICTOS_Y_ESTADOS.md) — diferencias entre fuentes, vigencia, PR y criterios de aceptación.
+- [C.I.S.P.P.H. separado](bitacora_historica/CISPPH_SEPARADO.md) — contexto académico independiente; no transferir su contenido al juego.
+- [Recuperación y grafo documental](bitacora_historica/RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — documentos, ZIP, ramas, PR, rutas y vacíos por recuperar.
+- [Índice de URLs originales](bitacora_historica/FUENTES_URL_ORIGINALES.md) — 127 apariciones / 86 direcciones únicas; una URL listada no significa validación de la fuente.
+
+**Limitación explícita:** el original bruto conserva su hash en el registro y sigue disponible como adjunto original de la conversación, pero todavía no se ha escrito en GitHub. El lector documental puede insertar anotaciones; no se usará para fingir una copia idéntica. La transferencia del original queda pendiente hasta verificar el mismo SHA descargándolo desde GitHub. Este expediente no afirma que los ZIP/scripts/conversaciones citados pero no adjuntos hayan sido recuperados.
+
+**Frontera de proyectos:** C.I.S.P.P.H. permanece independiente. El único uso transferible posible son metodologías/herramientas examinadas como referencia, no requisitos ni código del videojuego.
+
+**Estado:** preparado en rama `archivo/bitacora-maestra-2026-12-28`, basado en main SHA `9a8a59ba327ffb78a06f504d5b1e10d73f70b041`. PR de archivo prevista como borrador; no modifica runtime, no fusiona PR previas y no altera main.
