@@ -54,6 +54,17 @@ La carpeta reconstrucciones contiene documentos derivados de la bitácora, etiqu
 
 Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
 
+## Libro de ideas recuperado
+
+Las ideas con ID I-001–I-032 estaban distribuidas entre varias ramas y PR con coberturas distintas. El índice [10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md](reconstrucciones/10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md) enlaza snapshots con su procedencia original:
+
+- I-001–I-020: fuentes_ideas/IDEAS_I001_I020_SNAPSHOT.md (PR #1).
+- I-021–I-024: fuentes_ideas/IDEAS_I021_I024_SNAPSHOT.md (PR #14).
+- I-025–I-028: fuentes_ideas/IDEAS_I025_I028_SNAPSHOT.md (PR #33).
+- I-029–I-032: fichas independientes conservadas desde PR #63.
+
+Los snapshots son copias históricas referenciales. No fusionan las PR, no cambian los estados de las ideas y no convierten propuestas en funcionalidades aprobadas o implementadas.
+
 ## Separación de proyectos
 
 C.I.S.P.P.H. es un proyecto académico independiente. Sus documentos, personas, requisitos, acuerdos y entregas no forman parte del canon, runtime, hoja de ruta ni backlog de Ecos del Cosmos. Se conserva su contexto en su propio expediente, y solo se señalan metodologías o herramientas que podrían estudiarse como referencia, sin trasladar decisiones.
