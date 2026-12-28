@@ -113,6 +113,7 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 - reconstrucciones/28 — separación y cotejo de materiales geoquímicos históricos, biblioteca PBR de arquitectura, materialidad artesanal y perfiles biológicos de PR #68; recuperación de datos originales pendiente.
 - reconstrucciones/29 — reconciliación del primer despertar, manzana/recipiente, origen cósmico, colisiones y alcance ORIGIN 001/002; no elige canon narrativo.
 - reconstrucciones/30 — reauditoría estática M-01–M-04 sobre main, con ocho catálogos JSON, recursos planetarios y cobertura de pruebas; no sustituye ejecución Godot.
+- reconstrucciones/31 — inventario de prototipos HTML y búsqueda de artefactos ejecutables; distingue artefacto privado, ZIP editable, Entrada 010 Godot y C.I.S.P.P.H.; los binarios HTML no están localizados.
 
 ## Estados usados en toda la reconstrucción
 
