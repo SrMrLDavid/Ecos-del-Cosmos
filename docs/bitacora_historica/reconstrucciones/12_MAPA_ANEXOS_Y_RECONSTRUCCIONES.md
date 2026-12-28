@@ -24,6 +24,7 @@
 | — | Reconciliación de materiales y catálogos (no es un anexo nuevo) | [28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md](28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md); Anexos 05/06, inventario GENESIS, main y PR #68 Lote 003 | Separadas las familias geoquímica/PBR/UI/biológica; faltan los datos fuente completos de 17 materiales y el inventario de los ocho JSON runtime. |
 | — | Reconciliación narrativa: primer despertar, recipiente y origen cósmico (no es un anexo nuevo) | [29_RECONCILIACION_NARRATIVA_PRIMER_DESPERTAR_MANZANA_ORIGEN_COSMICO.md](29_RECONCILIACION_NARRATIVA_PRIMER_DESPERTAR_MANZANA_ORIGEN_COSMICO.md); Anexo 08, snapshots PR #63 del 25-dic y diseño PO 27-dic | Fuentes cotejadas; no se elige canon. La historia antigua del PO y las decisiones narrativas finales siguen pendientes. |
 | — | Reauditoría actual M-01–M-04 (no es un anexo nuevo) | [30_REAUDITORIA_M01_M04_MAIN_2026-12-28.md](30_REAUDITORIA_M01_M04_MAIN_2026-12-28.md); main HEAD `a09e610…`, catálogos JSON y pruebas | Revisión estática completada; no se ejecutó Godot en esta sesión. Pendientes contratos/decisiones PO y pruebas específicas. |
+| — | Inventario y recuperación de prototipos HTML (no es un anexo nuevo) | [31_INVENTARIO_Y_RECUPERACION_PROTOTIPOS_HTML.md](31_INVENTARIO_Y_RECUPERACION_PROTOTIPOS_HTML.md); bitácora §§19/20/23, AUD-056/058, Biblioteca y Trello | Inventario textual completado; el HTML/ZIP ejecutable no aparece en las fuentes accesibles. C.I.S.P.P.H. se excluye. |
 
 ## Huecos de reconstrucción especializada detectados
 
