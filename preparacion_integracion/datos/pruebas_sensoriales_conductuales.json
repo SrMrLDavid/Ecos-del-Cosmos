@@ -13,8 +13,9 @@
         0
       ],
       "confianza": 0.9,
-      "tiempo": 1.5,
-      "fuente": "SimCelula._pulso"
+      "fuente": "SimCelula._pulso",
+      "unidad_distancia": "µm",
+      "tiempo_s": 1.5
     },
     {
       "id": "intensidad_fuera_rango",
@@ -27,8 +28,9 @@
         0
       ],
       "confianza": 0.9,
-      "tiempo": 1.5,
-      "fuente": "prueba"
+      "fuente": "prueba",
+      "unidad_distancia": "µm",
+      "tiempo_s": 1.5
     },
     {
       "id": "sensor_no_reconocido",
@@ -41,8 +43,9 @@
         0
       ],
       "confianza": 0.7,
-      "tiempo": 2,
-      "fuente": "prueba"
+      "fuente": "prueba",
+      "unidad_distancia": "µm",
+      "tiempo_s": 2
     }
   ],
   "perfiles": [
