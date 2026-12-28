@@ -152,3 +152,8 @@ El PO autorizó directamente a ChatGPT y Claude a escribir en main el 27-dic-202
 - Planet LOD quedó aislado como referencia en `juego/referencias_externas/planet_lod/`: quadtree, pooling, split-budget, culling y origin-shifting son aprendizajes potenciales para ORIGIN 002, no implementación activa.
 - Se añadieron siete `.gdignore` para assets externos. El proyecto queda con 44 carpetas ignoradas, 254,7 MiB excluidos y 44,8 MiB elegibles; el clon no cambia.
 - La cinemática ahora detiene y vacía su AudioStreamPlayer al salir; el test de fases tiene opción `audio_desactivado` para no abrir playback real en un test de geometría. Falta revisar CI nueva y confirmar ausencia de retenciones.
+
+
+## Addendum — paquete fuente y criterio de aceptación, 28-dic-2026
+
+La afirmación histórica de este plan de que no se adjuntaba ZIP correspondía al corte inicial del documento. Desde el run `52200553840` existe un ZIP fuente generado por CI, con documentación, README, manifiesto, checksum lateral y verificación tras extracción. No se adjunta ejecutable Windows ni APK; el paquete es un proyecto Godot 4.7.2 para importar. El paquete del SHA `be8f665` no incluye la documentación multicuerpo añadida en el commit `66af633`; el siguiente run de CI regenerará el ZIP para el HEAD actualizado.

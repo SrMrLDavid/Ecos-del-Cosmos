@@ -227,3 +227,8 @@ Alcance: mejora de legibilidad y coherencia visual de la fase de sistema joven; 
 ## Addendum de estado — 28-dic-2026
 
 La automatización actual genera un ZIP fuente de runtime, incorpora documentación, genera SHA-256 como archivo lateral y vuelve a importar/ejecutar el proyecto extraído. Excluye temporalmente carpetas `.gdignore`, caché, capturas y cinco MP3 sin referencia activa/licencia de grabación acreditada; todo lo excluido permanece en GitHub. No hay build ejecutable ni APK en esta entrega. La aceptación interna requiere CI, capturas renderizadas inspeccionadas y paquete extraído probado; la puerta externa requiere prueba y aceptación explícita del PO.
+
+
+## Registro de ejecución — 28-dic-2026
+
+Run `52200553840` completó con SUCCESS: importación, batería de pruebas, smoke test, cuatro familias de capturas y paquete fuente extraído/verificado. El control visual exige 50 PNG 1280×720. El paquete no contiene ejecutable Windows ni APK. La aceptación final sigue pendiente de la prueba manual del PO y de su confirmación expresa.
