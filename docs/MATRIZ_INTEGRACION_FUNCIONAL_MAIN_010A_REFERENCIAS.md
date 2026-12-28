@@ -75,3 +75,13 @@ La ausencia de una función en la escena de arranque no la descalifica; aquí se
 ## Portado GENESIS Entrada 023
 
 Consultar [MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md](MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md) para el mapa por función: datos de planetas/ecos/materiales; supervivencia; fauna, canto, domesticación y cría; recolección de 42 nodos; refugios y construcción; derrumbes/flujo; industria/tecnología; cuaderno y audio procedural. El estado real y los criterios de aceptación se mantienen por separado.
+
+## Escenarios GENESIS en PlanetLab — 28-dic-2026
+
+| Sistema | Implementación | Estado |
+|---|---|---|
+| Oryos, Iriion, Velos, Zarion y Oryeth | Catálogo central, semillas originales, gases, recursos y abundancias conservadas; copia visual adaptada a PlanetaProc | Integrado en laboratorio; CI 52193771075 success |
+| Validación | Esquema y reglas anidadas de recursos, gases y abundancias | Integrado y probado |
+| Juego principal | No se modifica Partida.nueva ni el selector de inicio | Sigue siendo universo procedural aleatorio |
+| Integración de datos | Parámetros históricos retenidos sin asignar Kelvin/unidad física no declarada | Integrado; balance/ciencia por revisar |
+

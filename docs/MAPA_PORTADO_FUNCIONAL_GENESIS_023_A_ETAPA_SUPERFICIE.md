@@ -182,3 +182,10 @@ Cada fase debe tener: datos validados, prueba lógica, integración en una escen
 | Audio procedural | Fuente preservada; modernización orgánica y escucha pendiente. |
 
 **Cierre:** ninguna capacidad anterior queda descartada por estar en código histórico. El objetivo es portar su contrato funcional a la arquitectura propia y mejorar sus resultados. ORIGIN 002 y las etapas posteriores se mantienen bajo sus hitos, y 010B/Entrada 011 siguen bloqueadas hasta aceptación expresa de 010A.
+
+## Integración de cinco escenarios GENESIS — 28-dic-2026
+
+Los cinco perfiles históricos se encuentran ahora en el catálogo central y disponibles desde PlanetaLab. Se conserva exactamente su información fuente y se genera una copia de presentación con parámetros visuales marcados. La validación de datos y la generación determinista de los cinco mundos pasó CI `52193771075` (success). No forman parte aún del sistema de inicio de partida ni del entorno jugable de superficie.
+
+Pendiente: revisar en pantalla cada planeta, asegurar que sus zonas de agua/bioma representan el perfil de forma convincente y decidir con el PO cuándo pasan de presets de laboratorio a escenarios seleccionables en el juego principal.
+

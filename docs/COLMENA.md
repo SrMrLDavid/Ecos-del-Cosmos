@@ -107,3 +107,8 @@ La auditoría anterior detectó carpetas sin consumidores en las diez escenas ac
 ## Fuente funcional recuperable — GENESIS Entrada 023
 
 El mapa detallado de funcionalidades que deben migrarse desde el prototipo histórico hacia los sistemas modernos está en [MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md](MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md). Incluye supervivencia, ocho especies/ecología, canto y cría, 42 nodos de recolección, refugios, construcción, geología/derrumbes, industria, cuaderno y audio procedural. Guardar la fuente antigua no cierra el portado.
+
+## Escenarios GENESIS integrados en el laboratorio — 28-dic-2026
+
+Los cinco mundos históricos de Entrada 023 están disponibles en PlanetaLab con semilla y datos conservados; la vista gráfica usa parámetros separados y no confunde escala normalizada con unidades físicas. Su validación y generación pasó CI 52193771075. El mapa funcional de GENESIS mantiene pendientes los sistemas de supervivencia, ecología, recolección, refugios, construcción, geología, tecnología y audio: el inventario no se contabiliza como portado.
+

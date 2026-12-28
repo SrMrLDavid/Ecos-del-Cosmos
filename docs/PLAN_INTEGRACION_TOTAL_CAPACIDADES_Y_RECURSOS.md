@@ -171,3 +171,15 @@ El inventario de capacidades que debe portarse a la arquitectura actual está de
 ## Verificación de perfiles HDRI
 
 CI 52192783604: success. La validación de arquitectura detectó y evitó lecturas JSON directas desde el controlador; el reintento tras centralizar el catálogo en Datos completó todos los pasos y la captura visual.
+
+## Integración de cinco escenarios GENESIS — 28-dic-2026
+
+Commit `16e8bebfd078e5da9523588951219b46fab18cac`:
+- Catálogo `juego/datos/perfiles_planetarios_genesis.json` conserva los cinco registros y sus campos originales: semillas, gravedad histórica sin unidad declarada, humedad/temperatura normalizadas, océano/relieve de escala de prototipo, gases, cuatro recursos y abundancia elemental.
+- `Datos` valida el esquema, semillas únicas, rangos normalizados, cuatro recursos, campos y abundancia, composición de gases (100 %) y abundancias elementales.
+- `PerfilesPlanetariosGenesis` construye una copia de presentación; no altera ni convierte humedad a una medición física ni temperatura a Kelvin.
+- `PlanetaProc` interpreta campos explícitos de visualización para humedad, temperatura relativa, relieve y agua; la malla sigue siendo procedural.
+- `PlanetaLab` añade Oryos, Iriion, Velos, Zarion y Oryeth, conserva Terra y los planetas aleatorios, y enseña composición atmosférica, recursos y parámetros históricos. Las abundancias elementales se muestran en el tooltip.
+- `Partida.nueva()` conserva el comportamiento de inicio aleatorio. Los escenarios son actualmente presets seleccionables del laboratorio, no una sustitución automática del universo ni del flujo de partida.
+- CI `52193771075` terminó en success sobre este commit; importación, pruebas de lógica, arranque y captura de Compatibility. La captura automática de CI es de la apertura del juego; la revisión visual específica del PlanetLab sigue pendiente en PC y móvil.
+
