@@ -131,3 +131,8 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 5. No mezclar material privado/proprietario de Spore con recursos originales del juego.
 6. No fusionar documentos homónimos (por ejemplo, `PROGRESO.md` raíz y `docs/PROGRESO.md`) sin comparación semántica y procedencia.
 7. La Colmena enlaza este archivo y sus documentos derivados; no copia los contenidos completos.
+
+
+## Actualización 28-dic-2026 — verificación CC-53–CC-55
+
+- [Reconstrucción 35](reconstrucciones/35_VERIFICACION_EXTERNA_CC53_CC55_DIFERENCIACION_EDIACARA_CAMBRICO.md): contrasta revisiones especializadas para diferenciación celular (CC-53), ecología de la transición Ediacárico/Cámbrico (CC-54) y radiación cámbrica (CC-55). Mantiene límites, cronologías y pendientes; no cierra CC-01–CC-55 ni aprueba mecánicas.
