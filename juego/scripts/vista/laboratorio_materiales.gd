@@ -65,7 +65,7 @@ func crear_escena() -> void:
 	var camara := Camera3D.new()
 	camara.position = Vector3(0.5, 1.05, 6.3)
 	camara.fov = 42.0
-	camara.look_at(Vector3(0.0, 0.0, 0.0))
+	camara.look_at_from_position(Vector3(0.5, 1.05, 6.3), Vector3.ZERO, Vector3.UP)
 	add_child(camara)
 	camara.current = true
 
