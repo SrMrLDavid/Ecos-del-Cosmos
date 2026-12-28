@@ -153,3 +153,27 @@ El modelo puro de reparto de masa está en main y la cinemática lo usa para el 
 ## Addendum: comprobación de multiplicidad de impactos
 
 La escena principal no implementa aún varios impactos en cadena: `_crear_colision()` crea un único proyectil; `_activar_colision()` solo configura `proyectiles[0]`; `T_ENTRE_CHOQUES` está declarado pero no se usa; y el llamador del modelo envía `[masa_impactador]`. La función de reparto y su prueba admiten varias masas, pero eso todavía no está conectado al montaje visual. La PR #67 también tiene un solo proyectil real en el constructor. Por ello se clasifica la colisión actual como **impacto individual con eyección/reacreción estilizadas**, no como formación planetaria multicuerpo.
+
+
+## 13. Primer portado del núcleo de supervivencia GENESIS — 28-dic-2026
+
+### Cambios comprobados
+- Commit `abbc9f36919f7efe6c62f49d2c112a4a73835211`: añade `juego/scripts/simulacion/sim_supervivencia.gd` (341 líneas) y `juego/pruebas/prueba_supervivencia_ambiental.gd`.
+- Commit `472165e0d24274664839fb8a59b593c2126ffc21`: corrige el test de refugio abierto. El primer run `52196889501` falló porque el test esperaba que el oxígeno no cambiara en una atmósfera sin presión; el comportamiento correcto es que el refugio no sellado no reponga oxígeno. La aserción se corrigió, sin cambiar el modelo.
+- CI exacta `52197059831` SUCCESS sobre `472165e0d24274664839fb8a59b593c2126ffc21`: importación, suite de pruebas, smoke test, captura Compatibility y subida de 16 capturas 1280×720. Artefacto `18009044808`.
+
+### Capacidades que ya cubre el núcleo
+Presiones parciales y mezcla de gases, presión total, umbrales fisiológicos, hipoxia/hiperoxia/toxicidad, estrés térmico gradual, gasto y recuperación de O₂/energía, salud, ciclo día/noche, descanso, refugio pasado como datos, colapso y serialización/restauración versionada. El modelo no usa nodos, entrada ni E/S.
+
+### Brechas que siguen abiertas
+- No existe consumidor en `mundo_jugable.gd`, `jugador.gd` ni `Partida`; la escena actual no activa supervivencia jugable.
+- El perfil GENESIS no proporciona presión total validada ni temperatura física Kelvin. El modelo marca presión no disponible y no inventa habitabilidad.
+- La evaluación geométrica de refugios de `ciclo_supervivencia.gd::calcular_refugio()` no está portada al árbol activo; el núcleo recibe un diccionario de refugio y no calcula paredes/techo/aislamiento.
+- `crear_interfaz`, `crear_fila`, `actualizar_ui`, `procesar_tecla`, `actualizar_luces`, `colapso`/reaparición y `texto_depuracion` deben reasignarse a HUD, Entrada, ciclo solar, flujo de reaparición y diagnóstico. `serializar/restaurar` del núcleo no están conectados a `Partida`/guardados.
+- Deben agregarse perfiles fisiológicos por especie/etapa, validación de duplicados/rangos de gases y pruebas de refugio con protección tóxica, no solo sellado de O₂. Los valores de test actuales son sintéticos y no se presentan como umbrales científicos universales.
+
+### Evidencia visual de apertura
+Las capturas de `52197059831` confirman contacto visible y fragmentación breve del impactor entre 24,45 y 25,0 s. A 28,0 s el cuerpo central permanece casi intacto y quedan algunos fragmentos. Esto no satisface aún la referencia del PO de destrucción/reacreción de varios cuerpos; sigue siendo impacto individual estilizado. No cambiar el alcance ORIGIN 001 para fingir que el sistema multicuerpo de ORIGIN 002 ya está implementado.
+
+### Siguiente integración
+Portar el adaptador de supervivencia a la escena 3D y conectar datos/fisiología/refugio/persistencia/HUD con pruebas separadas. Mantener la simulación pura y los sistemas de presentación separados. No iniciar 010B/011 sin aceptación formal de 010A.

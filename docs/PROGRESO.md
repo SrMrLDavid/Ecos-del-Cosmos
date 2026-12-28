@@ -42,3 +42,12 @@ Commit `16e8bebfd078e5da9523588951219b46fab18cac`:
 - `BibliotecaMaterialesArquitectura`: cinco conjuntos CC0 de Poly Haven, quince mapas, tres niveles de calidad; laboratorio de preview y prueba de escena. CI `52195496972` SUCCESS sobre SHA `b558ac74b618de89463299f56844a9f7408cacec`; artefacto `18009073834`.
 - Se consolidan Blue Marble NASA, siete HDRI Qwantani y quince mapas PBR a sus destinos activos; se conservan los blobs/créditos y se retiran las segundas rutas. Ahorro estimado ~11,85 MiB en árbol de trabajo/paquetes, sin reducción equivalente del almacén Git.
 - Pendiente: revisión estética en PC/Moto G54 y conexión de biblioteca PBR a construcción/refugios tras portar esas mecánicas.
+
+
+## Núcleo de supervivencia ambiental GENESIS — 28-dic-2026
+
+- Código: `juego/scripts/simulacion/sim_supervivencia.gd` y `juego/pruebas/prueba_supervivencia_ambiental.gd` (commit `abbc9f36919f7efe6c62f49d2c112a4a73835211`).
+- Corrección de expectativa del test para refugio no sellado en commit `472165e0d24274664839fb8a59b593c2126ffc21`.
+- CI `52197059831` SUCCESS: importación, todas las pruebas, arranque y captura de apertura Compatibility. Artefacto visual `18009044808` (16 capturas).
+- Portado parcial: núcleo de fisiología/atmósfera/temperatura/energía/reloj/descanso/persistencia probado. Todavía no conectado a la escena de superficie, jugador o Partida. Refugios geométricos, UI, input, luces y reaparición quedan pendientes en sus módulos propios.
+- La captura mantiene un impacto individual con fragmentación breve; no demuestra colisión multicuerpo ni destrucción/reacreción completa.

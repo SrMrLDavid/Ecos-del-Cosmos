@@ -172,7 +172,7 @@ Cada fase debe tener: datos validados, prueba lógica, integración en una escen
 | Prototipo de superficie 3D | Movimiento radial, terreno, ciclo solar, lunas, balizas, audio y entrada táctil existentes. |
 | Blue Marble opcional | Incorporado a PlanetaProc/laboratorio; CI 52191907315 success. |
 | Perfiles HDRI | Conectados al prototipo 3D; la primera CI reveló acceso JSON fuera de Datos; corregido centralizando el catálogo y añadiendo esquema. CI correctiva 52192783604 completada en success, incluidas captura visual y subida de evidencia. |
-| Supervivencia completa | Pendiente de portado modular. |
+| Supervivencia ambiental | Núcleo matemático modular `SimSupervivencia` añadido y probado en CI 52197059831; todavía sin consumidor en `mundo_jugable`, `jugador` o `Partida`. Evaluación geométrica de refugios, HUD, controles, persistencia conectada y reaparición siguen pendientes. |
 | Ocho especies/ecología/canto/cría | Fuente preservada; portado integrado pendiente. |
 | Recolección (42 nodos) | Fuente preservada; migración del voxel a esfera pendiente. |
 | Refugios/construcción | Fuente preservada; integración modular y anclaje a esfera pendiente. |
@@ -189,3 +189,17 @@ Los cinco perfiles históricos se encuentran ahora en el catálogo central y dis
 
 Pendiente: revisar en pantalla cada planeta, asegurar que sus zonas de agua/bioma representan el perfil de forma convincente y decidir con el PO cuándo pasan de presets de laboratorio a escenarios seleccionables en el juego principal.
 
+
+
+## Primer núcleo modular de supervivencia — 28-dic-2026
+
+Commit de código: `abbc9f36919f7efe6c62f49d2c112a4a73835211` (`sim_supervivencia.gd` + prueba) y corrección de fixture de test en `472165e0d24274664839fb8a59b593c2126ffc21`.
+
+- `SimSupervivencia` es un modelo `RefCounted` puro: no crea nodos, no lee entrada ni archivos. Calcula presiones parciales, compatibilidad atmosférica por fisiología, hipoxia/hiperoxia/toxicidad, estrés térmico, reservas de O₂/energía/salud, día/noche, descanso, refugio recibido como datos y serialización versionada.
+- Prueba dedicada: `prueba_supervivencia_ambiental.gd`, ejecutada automáticamente por el workflow. Cubre atmósfera compatible/tóxica/hipóxica, presión ausente, composición incompleta, estrés térmico, gasto energético, refugio sellado/no sellado, descanso, colapso y round-trip de estado.
+- CI exacta `52197059831`: SUCCESS sobre `472165e0d24274664839fb8a59b593c2126ffc21`; importación, suite funcional, smoke test, captura Compatibility y subida de artefacto `18009044808`.
+- El primer intento `52196889501` falló por una aserción incorrecta del test: el fixture esperaba que un refugio no sellado mantuviera oxígeno en un entorno sin presión. El modelo consumía O₂ correctamente; el test se corrigió para exigir consumo. No se ocultó el fallo histórico.
+- No es aún supervivencia jugable: no hay referencia desde `mundo_jugable.gd`, `jugador.gd` ni `Partida`. Los perfiles GENESIS no declaran presión total validada ni temperatura Kelvin, y el test confirma que no se inventan esos datos.
+- La geometría/validación de refugios, UI/barras, input/eventos, conexión con guardados, daño/respawn y diagnóstico deben portarse a sus módulos actuales. La lógica antigua `calcular_refugio()` no desaparece: queda pendiente como responsabilidad del módulo de refugios/adapter de escena.
+
+La captura de apertura del mismo SHA muestra el contacto frontal y fragmentación breve (24,45–25,0 s), pero a 28 s el cuerpo principal permanece casi intacto y aún se ven restos. Es una evidencia del impacto individual actual, no de destrucción planetaria multicuerpo ni de reacreción completa. Revisión de imágenes del artefacto: 16 capturas de 1280×720.

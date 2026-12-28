@@ -122,3 +122,13 @@ Los cinco mundos históricos de Entrada 023 están disponibles en PlanetaLab con
 - Detalle de portado y estados: [plan de integración total](PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md) y [matriz funcional](MATRIZ_INTEGRACION_FUNCIONAL_MAIN_010A_REFERENCIAS.md).
 - Las segundas copias físicas se reubican en las carpetas activas: mismos contenidos y créditos, commits antiguos en historial. Ahorro estimado en árbol de trabajo/paquetes ~11,85 MiB; el object database Git no se reduce en la misma proporción.
 - PBR aún no está conectado a construcción/refugios, cuyo portado desde GENESIS queda pendiente. No se declara terminada la superficie ni 010A.
+
+
+## Primer núcleo de supervivencia ambiental — 28-dic-2026
+
+- Se incorporó `SimSupervivencia` como núcleo matemático modular procedente del contrato funcional de GENESIS, sin trasladar la UI/entrada acoplada del prototipo antiguo.
+- CI `52197059831` SUCCESS sobre SHA `472165e0d24274664839fb8a59b593c2126ffc21`; suite funcional, arranque, captura Compatibility y artefacto `18009044808`.
+- Estado real: núcleo probado, aún no conectado al mundo/jugador/guardados. No declarar supervivencia jugable completa.
+- Pendiente conservar fuera del núcleo puro: evaluación geométrica de refugios, HUD, entrada, luces, evento de colapso/reaparición, persistencia desde Partida y diagnóstico. No se descartan métodos históricos; se reasignan a sus módulos.
+- No asignar presión total o Kelvin a los perfiles GENESIS cuando la fuente no lo proporciona. La prueba usa fixtures sintéticos etiquetados como parámetros de test.
+- Informe y matriz de funciones: [auditoría 010A.6.x](auditorias/AUDITORIA_RECONCILIACION_010A6X_MAIN_N1_Y_RECURSOS_2026-12-27.md) y [mapa GENESIS](MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md).

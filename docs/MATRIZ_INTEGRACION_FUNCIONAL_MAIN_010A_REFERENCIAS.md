@@ -96,3 +96,13 @@ Consultar [MAPA_PORTADO_FUNCIONAL_GENESIS_023_A_ETAPA_SUPERFICIE.md](MAPA_PORTAD
 | Cinco conjuntos PBR Poly Haven CC0 | `juego/recursos_materiales/arquitectura/` | 15 mapas, biblioteca tres niveles y laboratorio | CI 52195496972 success; construcción/refugios por integrar |
 
 Las segundas rutas antiguas bajo `juego/public/hdri`, `juego/public/textures` y `juego/public/space/earth.webp` se reubicaron el 28-dic-2026. El contenido y la atribución permanecen en las rutas activas, con commits previos en historial Git.
+
+
+## Núcleo de supervivencia GENESIS — 28-dic-2026
+
+| Capacidad | Implementación actual | Estado real y siguiente acción |
+|---|---|---|
+| Atmósfera/fisiología/temperatura/energía | `SimSupervivencia` puro en `juego/scripts/simulacion/sim_supervivencia.gd` | Núcleo añadido; CI 52197059831 SUCCESS. No tiene consumidor en mundo/jugador/Partida; faltan perfiles fisiológicos validados y conexión jugable. |
+| Refugio y protección | El núcleo recibe un diccionario con protección/sellado | Geometría, evaluación de paredes/techo, aislamiento y conexión con refugios siguen pendientes; conservar el contrato histórico. |
+| HUD/controles/luces/colapso | No incluidos en el núcleo puro | Reasignar a HUD, Entrada, ciclo solar y flujo de reaparición; no eliminar funciones del prototipo GENESIS. |
+| Persistencia | `serializar/restaurar` versión 1 en el modelo | Prueba round-trip pasa; falta conexión con `Partida` y guardados reales. |
