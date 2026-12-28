@@ -374,6 +374,7 @@ La bitácora no solo menciona archivos que hoy pueden faltar: conserva suficient
 - [Reconstrucción del concepto y sistemas](bitacora_historica/reconstrucciones/01_CONCEPTO_Y_SISTEMAS.md) — universo, progresión, ciclo vital, Ecos, Estática, IA, ciencia, arqueología, enfermedades, civilizaciones, accesibilidad y rendimiento.
 - [Biología, evolución y criterios científicos](bitacora_historica/reconstrucciones/02_BIOLOGIA_EVOLUCION_Y_CRITERIOS_CIENTIFICOS.md) — decisiones del PO, primera división, herencia, linajes y matriz CC.
 - [Prototipos, entradas y pruebas históricas](bitacora_historica/reconstrucciones/03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS.md) — Entradas 001–010/016, semillas, guardados, scripts y resultados reportados.
+- [Investigación científica CC-01–CC-55](bitacora_historica/reconstrucciones/04_CIENCIAS_CC_Y_REFERENCIAS_PENDIENTES.md) — estado de recuperación, clasificación y pendientes.
 - [Ciencia CC-01–CC-55 y referencias pendientes](bitacora_historica/reconstrucciones/04_CIENCIAS_CC_Y_REFERENCIAS_PENDIENTES.md) — alcance recuperado y vacíos bibliográficos.
 - [Dirección artística, audio y accesibilidad](bitacora_historica/reconstrucciones/05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD.md) — evolución 2D/2.5D/3D, estética artesanal y reglas de acceso.
 - [Catálogo de documentos reconstruidos](bitacora_historica/reconstrucciones/06_CATALOGO_DE_DOCUMENTOS_RECONSTRUIDOS.md) — archivos existentes, citados, ausentes y protocolo de reconstrucción.
@@ -381,8 +382,7 @@ La bitácora no solo menciona archivos que hoy pueden faltar: conserva suficient
 - [Inventario de los 14 anexos íntegros](bitacora_historica/reconstrucciones/08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md) — líneas, nombres originales, hashes históricos y discrepancias de recuperación.
 - [Análisis de tres fragmentos GDScript](bitacora_historica/reconstrucciones/09_ANALISIS_TRES_FRAGMENTOS_GDSCRIPT.md) — qué aportaban los prototipos iniciales y qué no habían implementado.
 - [Matriz de ideas I-001–I-032](bitacora_historica/reconstrucciones/10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md) — recupera las ideas distribuidas entre PR #1, #14, #33 y #63 sin borrar procedencias ni diferencias de estado.
-- [Entradas 011–023 y Protocolo de Umbral](bitacora_historica/reconstrucciones/07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md) — módulos, pruebas, corrección geológica, HUD, misión y estados por versión.
-- [Inventario de los 14 anexos íntegros](bitacora_historica/reconstrucciones/08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md) — líneas, nombres originales, hashes históricos y discrepancias de recuperación.
+- [Índice de fuentes científicas CC-01–CC-55](bitacora_historica/fuentes_cientificas/README.md) — preserva el documento científico original, la matriz de 55 filas y puntos de control desde PR #1 y #63.
 
 Los documentos fuente conservados en archivo/GENESIS, los registros de progreso y el Plan de Integración siguen siendo referencias separadas; estas reconstrucciones los enlazan y complementan, no los sustituyen.
 
