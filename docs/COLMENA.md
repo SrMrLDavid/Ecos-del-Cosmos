@@ -388,6 +388,9 @@ La bitácora no solo menciona archivos que hoy pueden faltar: conserva suficient
 - [Índice de auditorías preservadas de PR #63](bitacora_historica/fuentes_auditorias/README.md) — 27 snapshots de runtime, biología, editor, cinemática, colisiones, audio, continuidad, persistencia e ideas.
 - [Manifiesto PR #63 — 128 archivos](bitacora_historica/MANIFIESTO_PR63_128_ARCHIVOS.md) — inventario íntegro de las 128 fuentes, todas preservadas como snapshots.
 - [Snapshots complementarios de PR #63](bitacora_historica/fuentes_pr63_complementarias/README.md) — índice de 90 copias complementarias con ruta y blob SHA de origen.
+- [Matriz de sistemas y dependencias](bitacora_historica/reconstrucciones/13_MATRIZ_SISTEMAS_DEPENDENCIAS_Y_TRAZABILIDAD.md) — relaciones entre sistemas, dependencias y evidencias históricas.
+- [Matriz de evidencias y aceptación](bitacora_historica/reconstrucciones/14_MATRIZ_EVIDENCIAS_PRUEBAS_Y_ACEPTACION.md) — distingue CI, ejecución, pruebas visuales/auditivas, dispositivos y aceptación PO.
+- [Reconciliación de fuentes maestras y progreso](bitacora_historica/reconstrucciones/15_RECONCILIACION_DE_FUENTES_MAESTRAS_Y_LINEAS_DE_PROGRESO.md) — compara concepto temprano, Documento Maestro 1.0, Registro 1.6 y ambos PROGRESO.
 
 Los documentos fuente conservados en archivo/GENESIS, los registros de progreso y el Plan de Integración siguen siendo referencias separadas; estas reconstrucciones los enlazan y complementan, no los sustituyen.
 
