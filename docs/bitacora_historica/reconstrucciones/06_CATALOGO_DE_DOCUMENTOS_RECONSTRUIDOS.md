@@ -100,6 +100,7 @@ Se conserva referencia a prototipo HTML/JavaScript inicial (ecos-del-cosmos-edit
 - [30_REAUDITORIA_M01_M04_MAIN_2026-12-28.md](30_REAUDITORIA_M01_M04_MAIN_2026-12-28.md): reauditoría estática de M-01–M-04 contra el HEAD actual, ocho catálogos JSON y pruebas; confirma metabolismo/endosimbiosis ausentes y brechas de locomoción/linaje.
 - [31_INVENTARIO_Y_RECUPERACION_PROTOTIPOS_HTML.md](31_INVENTARIO_Y_RECUPERACION_PROTOTIPOS_HTML.md): separa el artefacto HTML5, ZIP editable, HTML/JS, Entrada 010 Godot y referencia Anexo 09; funciones descritas preservadas, binarios originales no localizados en Biblioteca/repos/PR accesibles.
 - [32_RECONCILIACION_ARQUITECTURA_ORIGIN001_CINEMATICA_CI.md](32_RECONCILIACION_ARQUITECTURA_ORIGIN001_CINEMATICA_CI.md): coteja Anexo 14, arquitectura actual, flujo ORIGIN 001/002 y CI #94; confirma contacto/fractura por semilla, separa prueba geométrica de aceptación visual y registra brechas de arquitectura.
+- [33_RECONCILIACION_HISTORIA_ORIGINAL_18DIC_Y_MANZANA.md](33_RECONCILIACION_HISTORIA_ORIGINAL_18DIC_Y_MANZANA.md): recupera la dirección aceptada «Del universo a una pequeña vida» (Big Bang→protocélula jugable) y la relaciona con el primer despertar y el misterio posterior de la manzana; los 14 planos no están detallados.
 - fuentes_cientificas/README.md: índice de snapshots del documento CC-01–CC-55, matriz, cuatro puntos de control y actualización del GOE.
 - fuentes_auditorias/README.md: índice de 27 snapshots de auditorías técnicas y propuestas desde PR #63.
 
