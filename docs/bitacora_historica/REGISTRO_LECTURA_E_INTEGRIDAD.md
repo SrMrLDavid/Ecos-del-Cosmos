@@ -74,3 +74,12 @@ La fuente original volvió a materializarse desde la Biblioteca del usuario como
 **Decisión de custodia:** no subir el archivo bruto mixto al repositorio Ecos del Cosmos. Las líneas 1–201 pertenecen a C.I.S.P.P.H.; la fuente también contiene consolidaciones que mencionan ambos proyectos. Subirlo íntegro al repo del videojuego rompería la separación documental exigida por el PO; subirlo íntegro al repo académico mezclaría la información del videojuego. La fuente exacta se mantiene en la Biblioteca del usuario y en la copia descargable entregada, mientras el repositorio Ecos conserva transcripciones, snapshots, extractos derivados y procedencia. Si el PO desea archivar el bruto en GitHub, primero debe aprobar un repositorio privado neutral o un procedimiento de separación que preserve los bytes originales fuera de los dos proyectos.
 
 No se creó una copia reconstruida ni se alteró el archivo fuente. La verificación SHA-256 confirma la identidad de los bytes materializados en esta sesión.
+
+
+## Revalidación independiente de la fuente montada en la conversación — 28-dic-2026
+
+En esta sesión se comprobó directamente el archivo binario montado por la conversación. El nombre de montaje visible en el entorno de trabajo fue distinto del nombre de carga consignado arriba, pero el contenido binario coincide exactamente con el checksum registrado: **856.213 bytes**, SHA-256 **`3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c`**. La verificación se hizo sobre los bytes del archivo, no sobre texto devuelto por el lector documental.
+
+Se consultaron además las tarjetas Trello AUD-056, AUD-058 y BIT-001: las tres no tienen adjuntos de Trello. Por tanto, no se debe afirmar que los ZIP 009/010 o el HTML editable estén adjuntos a esas tarjetas. La búsqueda de tarjetas sí recupera referencias y descripciones históricas, pero no sustituye los binarios.
+
+La transferencia a GitHub sigue pendiente y no se intentó crear un sustituto textual. Dado que la fuente combina C.I.S.P.P.H. y Ecos del Cosmos, no se incorporará íntegra al repositorio del videojuego ni al académico sin una decisión explícita de custodia del PO. El expediente de Ecos conserva únicamente los derivados y la procedencia, manteniendo la frontera entre proyectos.
