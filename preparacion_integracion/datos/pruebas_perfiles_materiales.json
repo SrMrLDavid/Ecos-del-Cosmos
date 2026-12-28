@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "casos": [
+    {
+      "perfil": "membrana_translucida",
+      "espera": {
+        "transparencia_activa": true,
+        "doble_cara": true,
+        "emision_activa": true,
+        "requiere_mapa_normal": true
+      }
+    },
+    {
+      "perfil": "tejido_vivo",
+      "espera": {
+        "transparencia_activa": true,
+        "doble_cara": false,
+        "emision_activa": true,
+        "requiere_mapa_normal": true
+      }
+    },
+    {
+      "perfil": "mineral_poroso",
+      "espera": {
+        "transparencia_activa": false,
+        "doble_cara": false,
+        "emision_activa": false,
+        "requiere_mapa_normal": true
+      }
+    }
+  ],
+  "nota": "Casos de aceptación declarativos para futuras pruebas Godot; no representan pruebas ejecutadas."
+}
