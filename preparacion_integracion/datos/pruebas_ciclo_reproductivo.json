@@ -2,34 +2,121 @@
   "version": 1,
   "estado": "casos_declarativos_no_ejecutados",
   "estrategias": [
-    {"id":"fision_protocelular","esperado_valido":true},
-    {"id":"sexual_ovipara","esperado_valido":true},
-    {"id":"sexual_vivipara","esperado_valido":true},
-    {"id":"hermafrodita_cruzada","esperado_valido":true},
-    {"id":"sexual_un_solo_participante","esperado_valido":false,"motivo":"La estrategia sexual requiere al menos dos participantes."},
-    {"id":"fision_con_dos_progenitores","esperado_valido":false,"motivo":"La fisión binaria describe un solo organismo progenitor."}
+    {
+      "id": "fision_protocelular",
+      "esperado_valido": true
+    },
+    {
+      "id": "sexual_ovipara",
+      "esperado_valido": true
+    },
+    {
+      "id": "sexual_vivipara",
+      "esperado_valido": true
+    },
+    {
+      "id": "hermafrodita_cruzada",
+      "esperado_valido": true
+    },
+    {
+      "id": "sexual_un_solo_participante",
+      "definicion": {
+        "id": "sexual_un_solo_participante",
+        "mecanismo": "sexual",
+        "participantes_min": 1,
+        "participantes_max": 1,
+        "modo_nacimiento": "huevo",
+        "variacion_genetica": "recombinacion",
+        "estado": "propuesto_no_runtime"
+      },
+      "esperado_valido": false,
+      "motivo": "La estrategia sexual requiere al menos dos participantes."
+    },
+    {
+      "id": "fision_con_dos_progenitores",
+      "definicion": {
+        "id": "fision_con_dos_progenitores",
+        "mecanismo": "fision_binaria",
+        "participantes_min": 2,
+        "participantes_max": 2,
+        "modo_nacimiento": "division_directa",
+        "variacion_genetica": "clonacion_determinista",
+        "estado": "propuesto_no_runtime"
+      },
+      "esperado_valido": false,
+      "motivo": "La fisión binaria describe un solo organismo progenitor."
+    }
   ],
   "perfiles": [
-    {"id":"ciclo_protocelula_actual","estrategia_id":"fision_protocelular","esperado_valido":true},
-    {"id":"ciclo_oviparo_propuesto","estrategia_id":"sexual_ovipara","esperado_valido":true},
-    {"id":"ciclo_viviparo_propuesto","estrategia_id":"sexual_vivipara","esperado_valido":true},
-    {"id":"ciclo_sin_estrategia","estrategia_id":"no_existe","esperado_valido":false}
+    {
+      "id": "ciclo_protocelula_actual",
+      "estrategia_id": "fision_protocelular",
+      "esperado_valido": true
+    },
+    {
+      "id": "ciclo_oviparo_propuesto",
+      "estrategia_id": "sexual_ovipara",
+      "esperado_valido": true
+    },
+    {
+      "id": "ciclo_viviparo_propuesto",
+      "estrategia_id": "sexual_vivipara",
+      "esperado_valido": true
+    },
+    {
+      "id": "ciclo_sin_estrategia",
+      "estrategia_id": "no_existe",
+      "esperado_valido": false
+    }
   ],
   "linaje": [
     {
-      "id":"descendiente_a",
-      "registro":{"version":1,"organismo_id":"organismo_a","progenitores":["progenitor_1"],"generacion":1,"estrategia_id":"fision_protocelular","rasgos_heredados":["flagelo"],"variaciones":[]},
-      "esperado_valido":true
+      "id": "descendiente_a",
+      "registro": {
+        "version": 1,
+        "organismo_id": "organismo_a",
+        "progenitores": [
+          "progenitor_1"
+        ],
+        "generacion": 1,
+        "estrategia_id": "fision_protocelular",
+        "rasgos_heredados": [
+          "flagelo"
+        ],
+        "variaciones": []
+      },
+      "esperado_valido": true
     },
     {
-      "id":"autoparentesco",
-      "registro":{"version":1,"organismo_id":"organismo_a","progenitores":["organismo_a"],"generacion":1,"estrategia_id":"sexual_ovipara","rasgos_heredados":[],"variaciones":[]},
-      "esperado_valido":false
+      "id": "autoparentesco",
+      "registro": {
+        "version": 1,
+        "organismo_id": "organismo_a",
+        "progenitores": [
+          "organismo_a"
+        ],
+        "generacion": 1,
+        "estrategia_id": "sexual_ovipara",
+        "rasgos_heredados": [],
+        "variaciones": []
+      },
+      "esperado_valido": false
     },
     {
-      "id":"progenitor_duplicado",
-      "registro":{"version":1,"organismo_id":"organismo_b","progenitores":["progenitor_1","progenitor_1"],"generacion":2,"estrategia_id":"sexual_ovipara","rasgos_heredados":[],"variaciones":[]},
-      "esperado_valido":false
+      "id": "progenitor_duplicado",
+      "registro": {
+        "version": 1,
+        "organismo_id": "organismo_b",
+        "progenitores": [
+          "progenitor_1",
+          "progenitor_1"
+        ],
+        "generacion": 2,
+        "estrategia_id": "sexual_ovipara",
+        "rasgos_heredados": [],
+        "variaciones": []
+      },
+      "esperado_valido": false
     }
   ],
   "nota": "Las pruebas son declarativas; no se ejecutaron validadores GDScript. La validación de perfiles también debe comprobar la existencia de estrategia_id en el catálogo."
