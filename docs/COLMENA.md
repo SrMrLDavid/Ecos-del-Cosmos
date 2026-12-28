@@ -309,3 +309,12 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - Se añadieron dos ejemplos sintéticos (contracción de membrana y apéndice), sin copiar ni convertir animaciones de Spore.
 - El evaluador no crea rigs, huesos ni AnimationPlayer y no impone anatomía articulada a microorganismos. Se apoya en el contrato de clip del Lote 001.
 - JSON parseado; validación estructural preliminar de los dos clips: canales, claves ordenadas en 0..1 y eventos dentro de rango, todos correctos. GDScript pendiente de Godot 4.7.2.
+
+
+### Preparación activa de integración — Lote 005 (28-dic-2026)
+
+- Se añadieron contratos de conectores anatómicos y resolución de compatibilidad por etapa, capacidades y etiquetas de interfaz.
+- Se documentaron siete tipos de conectores, desde membrana/filamento/sensor/ingesta hasta tejido/articulación y adhesión de colonia. Los últimos son contratos de futuro y no se aplican al microorganismo actual.
+- Se amplió el catálogo de ejemplos con dos rasgos multicelulares de etapa mínima 2 (anclaje de tejido y articulación flexible), condicionados a capacidades de tejido/soporte.
+- Se creó matriz de las seis partes actuales: cinco tienen ramas geométricas explícitas en Genoma.preparar; la boca está catalogada y representada por Criatura, pero no tiene rama explícita en Genoma.preparar. Se registra como ruta a investigar, no como error confirmado.
+- JSON parseados; se comprobó que los cinco casos declarativos de compatibilidad referencian rasgos y conectores existentes. GDScript y comportamiento aún pendientes de Godot 4.7.2.
