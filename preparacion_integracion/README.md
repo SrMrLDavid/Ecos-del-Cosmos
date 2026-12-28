@@ -77,7 +77,7 @@ Los dos lotes suman ahora 16 archivos en esta rama. Los GDScript siguen pendient
 
 ## Lote 007 — percepción sensorial e intenciones conductuales
 
-- `contratos/estimulo_sensorial.gd`: observaciones normalizadas con modalidad, intensidad, distancia, dirección, confianza, tiempo y fuente.
+- `contratos/estimulo_sensorial.gd`: observaciones normalizadas con modalidad, intensidad, distancia y unidad explícita, dirección, confianza, reloj de etapa en segundos y fuente.
 - `contratos/perfil_sensorial.gd`: umbral, sensibilidad, alcance opcional, coste y capacidades requeridas.
 - `contratos/intencion_conductual.gd` y `contratos/selector_intencion_conductual.gd`: intenciones explicables y arbitraje determinista por prioridad/confianza; no mueven organismos ni sustituyen la IA/controlador de cada etapa.
 - `datos/mapa_sensorial_conductual.json`: evidencia runtime para fotorreceptor, mecanorreceptor, fuente térmica, boca, espinas y entrada de movimiento; separa sensor, dato ambiental y rasgo no sensorial.
