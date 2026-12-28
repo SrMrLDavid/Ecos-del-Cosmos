@@ -18,6 +18,14 @@ La fuente original fue leída íntegramente y su copia exacta está conservada c
 
 Esta limitación no impide revisar los índices y documentos de reconstrucción de esta rama, pero significa que esta rama no debe presentarse como si ya contuviera el archivo bruto íntegro.
 
+## Estado de incorporación
+
+- Rama: `archivo/bitacora-maestra-2026-12-28`.
+- Base: main `9a8a59ba327ffb78a06f504d5b1e10d73f70b041`.
+- PR #69: https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/69 — abierta, borrador y sin fusionar.
+- Trello BIT-001: https://trello.com/c/FGYpHf9J/68-bit-001-recuperar-y-reconciliar-la-bit%C3%A1cora-hist%C3%B3rica-integral — En progreso.
+- La fuente bruta exacta todavía no está en GitHub; ver el registro de integridad.
+
 ## Navegación
 
 - [Registro de lectura e integridad](REGISTRO_LECTURA_E_INTEGRIDAD.md) — extensión, hash, duplicados, cobertura y límite de transferencia.
