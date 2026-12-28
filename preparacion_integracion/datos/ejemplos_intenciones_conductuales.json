@@ -32,6 +32,13 @@
       "prioridad": 10,
       "confianza": 0.8,
       "motivo": "Reducir actividad cuando no hay necesidades urgentes."
+    },
+    {
+      "id": "exploracion_alternativa",
+      "accion": "explorar",
+      "prioridad": 35,
+      "confianza": 0.6,
+      "motivo": "Candidata equivalente para comprobar desempate estable."
     }
   ]
 }
