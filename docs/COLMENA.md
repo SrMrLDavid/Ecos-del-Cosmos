@@ -326,3 +326,12 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 - La asimetría es válida; bilateral exige orden 2; radial/rotacional/helicoidal requieren orden mínimo 2; el eje debe ser finito y no nulo.
 - Se añadieron seis patrones y seis casos declarativos. La simetría no se asigna automáticamente por etapa ni obliga a replicar toda la anatomía.
 - JSON parseados y referencias de patrones verificadas. GDScript pendiente de parseo/ejecución Godot 4.7.2.
+
+
+## Preparación de capacidades originales — PR #68
+
+- [PR #68 — preparación de integración](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/68) — rama `preparacion/integracion-capacidades-v1`, borrador abierto y no fusionado. Los prototipos están fuera de `juego/` y no forman parte del runtime.
+- [README de preparación](../preparacion_integracion/README.md) — índice de los lotes 001–007 y sus contratos/datos.
+- [Informe Lote 007 — percepción y conducta](../preparacion_integracion/INFORME_LOTE_007.md) — diferencia sensores presentes, datos ambientales, rasgos de alimentación/defensa e intenciones de conducta.
+- Estado: JSON por validar en esta tanda; GDScript pendiente de parseo y pruebas con Godot 4.7.2. No integrar runtime hasta revisión, pruebas y decisión por lote.
+- La preparación de etapas futuras continúa en paralelo a microorganismos. 010A conserva su puerta de aceptación; 010B/Entrada 011 siguen bloqueadas.
