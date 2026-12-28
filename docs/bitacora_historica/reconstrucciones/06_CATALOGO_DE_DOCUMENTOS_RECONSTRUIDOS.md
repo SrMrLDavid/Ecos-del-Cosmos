@@ -84,7 +84,9 @@ Se conserva referencia a prototipo HTML/JavaScript inicial (ecos-del-cosmos-edit
 - 14_MATRIZ_EVIDENCIAS_PRUEBAS_Y_ACEPTACION.md: pruebas históricas y puertas de aceptación.
 - 15_RECONCILIACION_DE_FUENTES_MAESTRAS_Y_LINEAS_DE_PROGRESO.md: cotejo de concepto, registros maestros y progreso.
 - 16_ESTADO_RECUPERACION_14_ANEXOS.md: cotejo de nombres individuales en main y estado de reconstrucción.
-- [17_RECONSTRUCCION_DIRECCION_ARTISTICA_Y_REGLAS_MATERIALES.md](17_RECONSTRUCCION_DIRECCION_ARTISTICA_Y_REGLAS_MATERIALES.md): transcripción íntegra del Anexo 05 (líneas 2839–2874 del Registro Maestro v1.6), procedencia, relación con los anexos 06–07 y reconciliación editorial con la dirección posterior; el original independiente sigue sin verificarse.
+- [17_RECONSTRUCCION_DIRECCION_ARTISTICA_Y_REGLAS_MATERIALES.md](17_RECONSTRUCCION_DIRECCION_ARTISTICA_Y_REGLAS_MATERIALES.md): transcripción íntegra del Anexo 05 y reconciliación editorial.
+- [18_RECONSTRUCCION_CIENCIA_ELEMENTOS_Y_RECURSOS_PLANETARIOS.md](18_RECONSTRUCCION_CIENCIA_ELEMENTOS_Y_RECURSOS_PLANETARIOS.md): transcripción íntegra del Anexo 06, modelo elemento/material/depósito/alias y pendientes de datos deterministas.
+- [19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md](19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md): transcripción íntegra del Anexo 07, gramática visual, presupuesto gráfico y reconciliación con dirección artesanal posterior. Los originales independientes siguen sin verificarse.
 - fuentes_cientificas/README.md: índice de snapshots del documento CC-01–CC-55, matriz, cuatro puntos de control y actualización del GOE.
 - fuentes_auditorias/README.md: índice de 27 snapshots de auditorías técnicas y propuestas desde PR #63.
 
