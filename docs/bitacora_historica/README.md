@@ -45,14 +45,19 @@ La carpeta reconstrucciones contiene documentos derivados de la bitácora, etiqu
 - 01_CONCEPTO_Y_SISTEMAS.md — visión y sistemas del videojuego.
 - 02_BIOLOGIA_EVOLUCION_Y_CRITERIOS_CIENTIFICOS.md — biología, evolución, decisiones y límites científicos.
 - 03_CRONOLOGIA_PROTOTIPOS_Y_ENTRADAS.md — prototipos y Entradas 001–010/016.
-- 04_CIENCIAS_CC_Y_REFERENCIAS_PENDIENTES.md — CC-01–CC-55 y vacíos bibliográficos.
+- 04_CIENCIAS_CC_Y_REFERENCIAS_PENDIENTES.md — estado de recuperación, clasificación y pendientes de CC-01–CC-55.
 - 05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD.md — estética, sonido, UI y accesibilidad.
 - 06_CATALOGO_DE_DOCUMENTOS_RECONSTRUIDOS.md — originales hallados, mencionados, ausentes y reglas de reconstrucción.
 - 07_ENTRADAS_011_023_Y_MISION_PROTOCOLO_UMBRAL.md — módulos, geología, HUD, misión y pruebas.
 - 08_INVENTARIO_14_ANEXOS_DEL_REGISTRO_MAESTRO.md — 14 anexos completos que ya están preservados dentro del Registro Maestro v1.6.
 - 09_ANALISIS_TRES_FRAGMENTOS_GDSCRIPT.md — análisis preservado de PlanetaProcedural, CriaturaJugador y GestorFrecuenciasEcos.
+- 10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md — cobertura y procedencia del libro de ideas recuperado entre PR #1, #14, #33 y #63.
 
 Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
+
+## Fuentes científicas preservadas
+
+La carpeta [fuentes_cientificas](fuentes_cientificas/) contiene snapshots del documento original CC-01–CC-55 de PR #1, la matriz de trazabilidad con 55 filas de PR #63, cuatro puntos de control científicos y la actualización S46/CC-48. El índice `fuentes_cientificas/README.md` explica procedencia, alcance y limitaciones. Estos snapshots recuperan el material que estaba en las ramas históricas; no representan validación científica integral ni aprobación de mecánicas.
 
 ## Libro de ideas recuperado
 
