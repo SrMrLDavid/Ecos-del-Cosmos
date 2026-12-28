@@ -7,8 +7,11 @@
 | Fuente primaria aportada el 28-dic | Adjunto original; SHA-256 registrado en el registro de lectura | Leída completa; copia bruta exacta aún no replicada a GitHub |
 | Registro maestro 001–023, versión 1.6 | `archivo/GENESIS/documentos/REGISTRO_MAESTRO_ECOS_DEL_COSMOS_Entradas_001-023_Actualizado_14-10-2026.txt` | Existe en main; debe compararse semánticamente con versiones 1.0 y seis consolidaciones |
 | Concepto completo histórico | `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt` y `Ecos_del_Cosmos_concepto_completo.txt` | Variantes históricas; verificar hashes, anexos y cambios entre versiones |
-| Ideas I-001–I-019 | Rama `docs/memoria-y-coordinacion`, `docs/IDEAS.md` | Recuperable; rama no fusionada, PR #1 abierto/draft |
-| Ideas I-029–I-032 | `docs/ideas/` en la documentación reciente/PR #63 | Recuperables en ramas/documentos; revisar estado exacto de cada ficha |
+| Ideas I-001–I-020 | Rama docs/memoria-y-coordinacion, docs/IDEAS.md | Snapshot preservado; PR #1 abierta/draft |
+| Ideas I-021–I-024 | Rama chatgpt/005f-procedural-trazabilidad, docs/IDEAS.md | Filas recuperadas; PR #14 abierta/draft |
+| Ideas I-025–I-028 | Rama chatgpt/spore-archive-analysis-20261217, docs/IDEAS.md | Filas recuperadas; PR #33 abierta/draft |
+| Ideas I-029–I-032 | Fichas docs/ideas/ en PR #63 | Snapshots recuperados; PR #63 abierta/draft |
+| Matriz I-001–I-032 | docs/bitacora_historica/reconstrucciones/10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md | Índice de cobertura y procedencia; no canon consolidado |
 | Colmena extensa histórica | Rama `docs/documento-colmena-auditoria-20261220`, PR #63 | Abierta/draft, 128 archivos, 14.843 adiciones, no fusionable en el corte consultado |
 | Colmena actual | `docs/COLMENA.md` en main | Existe; enlaza auditorías y preparación hasta Lote 009; aún no enlaza este expediente |
 | Progreso actual | `PROGRESO.md` (raíz) y `docs/PROGRESO.md` | Ambos existen; no son duplicados demostrados |
