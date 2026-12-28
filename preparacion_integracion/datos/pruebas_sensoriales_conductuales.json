@@ -102,7 +102,17 @@
       "evitar_peligro"
     ],
     "esperado": "evitar_peligro",
-    "regla": "Mayor prioridad; en empate, mayor confianza; si ambos empatan, conservar la primera intención válida."
+    "regla": "Mayor prioridad; en empate, mayor confianza; si ambos empatan, conservar la primera intención válida.",
+    "empate": {
+      "entrada": [
+        "buscar_recurso",
+        "exploracion_alternativa"
+      ],
+      "prioridad_compartida": 35,
+      "confianza_compartida": 0.6,
+      "esperado": "buscar_recurso",
+      "regla": "Si prioridad y confianza empatan, se conserva la primera intención válida de la lista."
+    }
   },
   "nota": "Los vectores se representan como arreglos JSON; el adaptador de carga debe convertirlos a Vector3 antes de llamar a los validadores GDScript."
 }
