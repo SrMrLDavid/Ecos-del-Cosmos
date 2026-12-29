@@ -164,3 +164,8 @@ La nueva carga `Texto pegado.txt` fue cotejada byte por byte con el adjunto prev
 ## Actualización 29-dic-2026 — cobertura científica CC-01–CC-55
 
 - [Reconstrucción 41](reconstrucciones/41_AUDITORIA_COBERTURA_CIENTIFICA_CC01_CC55.md): audita los snapshots, matriz de 55 filas, cuatro puntos de control, claves S01–S56 y 86 URLs únicas. Los estados R1/R2/R3/P se cuentan con solapamientos; la trazabilidad de cada subclaim y la aprobación de mecánicas siguen pendientes.
+
+
+## Actualización 29-dic-2026 — vigencia de ideas I-001–I-032
+
+- [Reconstrucción 42](reconstrucciones/42_RECONCILIACION_VIGENCIA_IDEAS_I001_I032_2026-12-29.md): compara las 32 ideas preservadas en snapshots con las instrucciones posteriores del PO. No fusiona los libros de PR #1/#14/#33/#63 ni crea un IDEAS.md canónico; distingue I-029, I-030/031 e I-032 por su estado actual.
