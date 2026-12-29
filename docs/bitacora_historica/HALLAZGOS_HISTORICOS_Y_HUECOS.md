@@ -149,3 +149,20 @@ La preparación PR #68 lotes 001–009 ya introduce contratos de anatomía, pres
 8. Pruebas manuales/visuales/auditivas de experiencias clave y su vínculo con acceptance gate.
 9. Separación y recuperación independiente de archivos OneDrive de C.I.S.P.P.H.
 10. Reconciliación de los estados operativos de Trello con AGENTS/CLAUDE/protocolo y PO.
+
+
+## Cotejo semántico de las partes 1 y 2 (29-dic-2026)
+
+La Reconstrucción 46 añade un mapa temático de contenido que no debe quedar reducido a una lista genérica de prototipos:
+
+- **Cosmos:** catálogo de escalas y fenómenos, con separación explícita entre universo potencial y alcance de ORIGIN 001.
+- **Biología y prebiótica:** escenarios alternativos, protocélulas, membranas, LUCA, etapas celulares y distinción entre evidencia, hipótesis, extrapolación y ficción.
+- **Ecología y comunicación:** conducta contextual, memoria acotada, simulación eficiente, Ecos y señales sonoras/visuales.
+- **Procedural:** semilla jerárquica y dependencia causal de las condiciones planetarias; detalle local y simulación lejana de menor resolución.
+- **Mundo físico:** profundidad 3D, excavación, geología, suelos y soportes condicionados por estabilidad.
+- **Historia técnica:** prototipo HTML como referencia, Entradas 009–023, diferencia entre propuestas y contenido real de paquetes, y discrepancias de paridad 2D/3D.
+- **Aceptación:** CI, revisión estática, navegador automatizado y capturas no equivalen a prueba en hardware real ni a validación auditiva humana.
+
+Huecos nuevos/precisados: matriz del catálogo cósmico; definición química y jugable de los cinco hábitats; contrato de Estática; recuperación/cotejo del código HTML original; cotejo binario por ZIP/commit de 009–023; paridad actual de sistemas; versión exacta de Entrada 016; cronología verificable 024–038; fichas de licencias y adaptaciones de referencias; pruebas reales de rendimiento y audio. La matriz histórica de paridad 2D/3D se reconoce expresamente como preliminar, no exhaustiva.
+
+La parte 2 distingue una propuesta para Entrada 016 del ZIP parcial que solo incorporó audio por planeta y Estática reducida. No atribuir a ese paquete materiales naturales, refugios por niveles ni derrumbes sin verificar otro artefacto. Las descripciones del HTML y de Entradas anteriores tampoco prueban presencia en el runtime actual.
