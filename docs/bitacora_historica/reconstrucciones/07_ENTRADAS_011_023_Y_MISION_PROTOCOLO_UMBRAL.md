@@ -286,3 +286,131 @@ No todos los mundos deben representarse con cubos. Se plantean perfiles voxel/c�
 4. Ampliar autonomía y lenguaje sonoro cuando movimiento, recursos, herramientas, construcción y suelo sean suficientemente estables.
 
 Este orden es histórico y no sustituye la hoja de ruta ORIGIN vigente ni la puerta de aceptación 010A.
+
+
+## 11. Transcripción literal de los Anexos 03 y 04
+
+### Anexo 03 — Bloque de concepto y bitácora, Entradas 011–016
+
+```text
+ANEXO 03. BLOQUE DE CONCEPTO Y BITÁCORA — ENTRADAS 011–016
+Archivo fuente: Ecos_del_Cosmos_Bloque_Concepto_011_016.md
+SHA-256 de la fuente local al consolidar: 0f6a74ecca915994922fbb1adb0361532f84ca3486eb0ef05bcce963ad842a57
+---------------------------------------------------------------------
+
+# Bloque de concepto y bitácora — Entradas 011–016
+
+Este texto complementa el documento maestro. Distingue entre los componentes informados como probados por el creador, las implementaciones recientes que faltan probar y las ideas que siguen siendo propuestas.
+
+## Entrada 011 — Vista fantasma de construcción
+
+Se añadieron una vista previa de construcción y una evaluación de colocación compartida entre la previsualización y la acción real. El fantasma se muestra verde o rojo y comunica por qué una ubicación es válida o se rechaza. La evaluación considera apoyos, solapamientos, distancia al jugador y materiales disponibles.
+
+**Estado:** incluido en el lote 011–015. El creador informó posteriormente que el conjunto básico de la Entrada 015 funciona, pero debe volver a probarse en combinación con los nuevos refugios.
+
+## Entrada 012 — Audio procedural
+
+El sintetizador usa `AudioStreamGenerator`, escalas de notas y capas generadas por código en lugar de depender de archivos grandes. El jugador puede emitir notas; los Ecos vinculados aportan capas musicales y la Estática puede deformar la música.
+
+En Entrada 016 se amplían los perfiles sonoros para que los cinco planetas tengan raíces, ritmos, escalas, timbres y ambientes diferenciados. N permite apagar, reducir o normalizar el audio de la Estática; M silencia todo.
+
+**Estado:** la creación procedural existía antes; el nuevo carácter sonoro por planeta y los cambios en el nivel de Estática necesitan prueba auditiva.
+
+## Entrada 013 — Ecos en el mundo 3D
+
+Los Ecos poseen especies y patrones de notas definidos por datos. El jugador activa canto, escucha el patrón emitido por un Eco e intenta reproducirlo para vincularlo. Se incluyen grupos limitados, crianza y variación genética experimental.
+
+**Estado:** según el reporte del creador, la vinculación y la respuesta musical funcionan en la prueba básica de Entrada 015. Crianza, persistencia y casos límite requieren una verificación más amplia.
+
+## Entrada 014 — Industria e investigación
+
+Se añadieron puntos de investigación (RP), recetas, tecnologías con requisitos y efectos, fabricación y un cuaderno. Los datos de recetas y tecnologías están en JSON para separar reglas de presentación.
+
+Entrada 016 amplía el inventario con materiales naturales y botín geológico; descubrir por primera vez un material puede aportar RP. Se incorpora un hacha de piedra que permite obtener troncos y no requiere tecnología avanzada.
+
+**Estado:** la progresión básica fue probada por el creador; el flujo completo de obtención, fabricación y refugios necesita pruebas nuevas.
+
+## Entrada 015 — Día, noche y supervivencia
+
+Se añadió un ciclo de iluminación/horario y variables simplificadas de oxígeno, energía y salud. Los controles incluyen dormir por la noche en un refugio y desactivar la supervivencia en pruebas.
+
+Entrada 016 hace que los refugios influyan de forma gradual en descanso, regeneración y protección térmica; solamente el hábitat de nivel 4 sella oxígeno. Se añade una gracia inicial temporal al entrar a una atmósfera no respirable para que el jugador tenga oportunidad de reaccionar durante la prueba.
+
+**Estado:** el creador reportó que las funciones básicas del lote 011–015 funcionaban. El balance de oxígeno inicial, especialmente en atmósferas hostiles, sigue necesitando ajuste.
+
+## Entrada 016 — Materiales naturales, refugios y geología inestable
+
+### A. Identidad sonora planetaria
+
+Perfiles JSON definen ambiente, onda, acorde, raíz, escala y tempo para Oryos, Iriion, Velos, Zarion y Oryeth. El audio de Estática tiene tres modos y está reducido por defecto.
+
+### B. Recolección y botín
+
+Nodos generados por semilla proporcionan ramas, troncos, fibras, hojas, piedras y arcilla. Algunos rebrotan tras un intervalo. Los bloques del terreno pueden dar tierra, piedra, arena, nieve, arcilla o grava según el tipo. Los nodos y sus tiempos de recolección se serializan por planeta.
+
+### C. Refugios progresivos
+
+- Nivel 1: cobertizo de ramas y fibra; descanso y protección modestos.
+- Nivel 2: cabaña de troncos; requiere hacha de piedra.
+- Nivel 3: casa de piedra/adobe; requiere investigar Mampostería.
+- Nivel 4: hábitat sellado con metales/vidrio y tecnología; puede reponer oxígeno en atmósfera hostil.
+
+Las recetas y propiedades se definen en `data/refugios.json`; las estructuras visuales actuales son prefabs geométricos simples con colisiones básicas.
+
+### D. Suelos sueltos y derrumbes
+
+Se definieron propiedades relativas de cohesión, flujo, aceptación de soportes, peso y límite de luz del techo. Los túneles en material cohesivo pueden dar avisos de crujido y derrumbar bloques si la luz sin soporte supera el límite. Grava, arena, ceniza, nieve y lodo pueden fluir y no aceptan soportes convencionales. La grava superficial aparece en parches de regiones arenosas. Hay perfiles de suelos ficticios definidos para futura ampliación, aún no generados en el mapa actual.
+
+El sistema de derrumbe está limitado por paso para mantener el coste acotado. No es física geotécnica real; los soportes aún son visuales y afectan la lógica, pero no tienen colisión propia.
+
+**Estado global de Entrada 016:** implementación en código y revisión estática; pendiente de ejecución en Godot 4.7.2 y validación del creador. El ZIP debe probarse con F6 en `res://scenes/prueba_mineria_3d.tscn`; F5 conserva la escena principal 2D.
+
+## Dirección artística y técnica que no debe perderse
+
+La identidad debe ser propia, nostálgica y extraña, pero también creíble en los materiales, formas y consecuencias. El objetivo es combinar pixel art y lenguaje visual retro con volúmenes 2.5D/3D, surrealismo, espacios liminales, Dreamcore/Weirdcore, tonos cute/uncanny y detalles ambientales reactivos. El terreno actual sigue siendo vóxel como representación interna provisional. Una malla más suave por chunks está propuesta para una entrada futura, no está implementada.
+
+El equipo objetivo es modesto; por eso el trabajo debe mantenerse modular, con archivos de datos para reglas, límites a las entidades procesadas por cuadro, guardados por entrada y mediciones de FPS/RAM reales. Los objetivos de 2 GB de RAM y menos de 500 MB de instalación son metas de diseño, no garantías sin pruebas.
+
+
+---------------------------------------------------------------------
+```
+
+### Anexo 04 — Bloque de concepto, Entradas 016–017 y nuevas ideas
+
+```text
+ANEXO 04. BLOQUE DE CONCEPTO — ENTRADAS 016–017 Y NUEVAS IDEAS
+Archivo fuente: Ecos_del_Cosmos_Bloque_Concepto_016_017.md
+SHA-256 de la fuente local al consolidar: b98802bf6fadf00b7fae1eb274bbdacf5f616db0ec52f989581b6bbddc5758de
+---------------------------------------------------------------------
+
+# BLOQUE DE CONCEPTO — Entradas 016–017 y nuevas ideas
+
+## Estado confirmado de Entrada 016
+El creador probó la versión Entrada 016 en Godot 4.7.2. El registro mostró carga de los módulos de audio procedural, industria, cuaderno, supervivencia, Ecos, vista fantasma, recolección, refugios y derrumbes. Se exploraron cinco planetas con parámetros acústicos distintos, se detectaron vetas y se vincularon Ecos. Esto valida el funcionamiento básico observado, no todos los escenarios ni el rendimiento universal.
+
+## Corrección central de Entrada 017
+En Entrada 016, los bloques no sueltos con un valor `flujo` bajo podían descender y rellenar el agujero recién excavado. Entrada 017 restringe el flujo granular a materiales que tienen `suelto: true` en `data/suelos.json`, limita el movimiento a cinco bloques por paso y dieciocho por excavación, reduce logs redundantes de estabilidad y muestra una respuesta especial al examinar una celda vacía. Pendiente de prueba real.
+
+## Inteligencia social y aliados
+Las criaturas hostiles podrán llegar a tolerar o aceptar al jugador cuando su especie y experiencia lo permitan. Las relaciones usarán confianza, miedo, curiosidad, estrés, hambre, territorialidad, memoria limitada de sucesos, señales biológicas y respuestas al contexto. No se promete conciencia real; se diseñará una conducta autónoma coherente, observable y limitada por el presupuesto de CPU/RAM.
+
+La autonomía debe crecer por niveles: fauna reactiva; grupos sociales; agentes que recolectan/transportan/fabrican; comunidades que planifican; civilizaciones avanzadas. Los NPC capaces de excavar o construir deben seleccionar herramientas apropiadas y respetar la estabilidad y las propiedades del suelo. Las entidades lejanas usarán simulaciones resumidas.
+
+## Lenguaje sonoro original
+El sonido será lenguaje ecológico y social, no solo una selección de emotes. Timbre, ritmo, intervalos, duración, intensidad, distancia y contexto transmitirán señales de alarma, curiosidad, dolor, amenaza, hambre, pertenencia o cooperación. Cada individuo podrá tener una firma acústica; cada especie, reglas propias. El jugador observará, registrará, imitará o responderá a patrones y tendrá que interpretar la respuesta. Sonidos mal elegidos pueden asustar o atraer peligro. Postura, movimiento y bioluminiscencia complementarán el audio. Se mantendrán controles de volumen y señales visuales accesibles.
+
+## Geometría planetaria variable
+No todos los mundos deben tener cubos. Algunos pueden ser voxel/cúbicos; otros, facetados low-poly, de superficies suaves u orgánicas, cristalinas o 2.5D. La lógica del terreno (celdas, materiales, vetas, excavación, guardado) debe separarse del renderizado; cada perfil de planeta podrá elegir la representación. El terreno suave mediante chunks y Surface Nets/Marching Cubes es un prototipo futuro, sujeto a medición en el equipo objetivo.
+
+## Identidad visual
+Nostalgia retro, pixel art, cute, neón, bioluminiscencia, liminal, Dreamcore/Weirdcore, onirismo, realismo mágico, surrealismo y horror ambiental. El estilo puede cambiar por planeta sin perder la marca visual original. Las sensaciones buscadas no justifican copiar melodías, criaturas, iconos, interfaces o secuencias de obras ajenas.
+
+## Orden de trabajo
+1. Probar Entrada 017: excavación cohesiva permanece abierta; terreno marcado suelto se desplaza de forma limitada; los logs y guardados son coherentes.
+2. Entrada 018: prototipo independiente de terreno suave/facetado por chunks y evaluación de rendimiento.
+3. Entrada 019: primer organismo hostil con comportamiento legible y un sistema pequeño de confianza/amenaza. Más adelante se integra el lenguaje sonoro.
+4. Expandir la autonomía de NPC solo cuando los recursos, movimiento, herramientas, construcción y evaluación de suelo sean suficientemente estables.
+
+
+---------------------------------------------------------------------
+```
