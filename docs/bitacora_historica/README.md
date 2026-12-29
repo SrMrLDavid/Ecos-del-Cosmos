@@ -159,3 +159,8 @@ La nueva carga `Texto pegado.txt` fue cotejada byte por byte con el adjunto prev
 ## Actualización 29-dic-2026 — inventario de ZIP históricos
 
 - [Reconstrucción 40](reconstrucciones/40_INVENTARIO_ZIP_HISTORICOS_Y_ALCANCE_DE_VERIFICACION.md): localiza en el árbol de main los ZIP 009, 010, 023 y el prototipo temprano de octubre. Registra rutas, tamaños y Git blob SHA; no afirma que los paquetes se hayan abierto, importado o ejecutado.
+
+
+## Actualización 29-dic-2026 — cobertura científica CC-01–CC-55
+
+- [Reconstrucción 41](reconstrucciones/41_AUDITORIA_COBERTURA_CIENTIFICA_CC01_CC55.md): audita los snapshots, matriz de 55 filas, cuatro puntos de control, claves S01–S56 y 86 URLs únicas. Los estados R1/R2/R3/P se cuentan con solapamientos; la trazabilidad de cada subclaim y la aprobación de mecánicas siguen pendientes.
