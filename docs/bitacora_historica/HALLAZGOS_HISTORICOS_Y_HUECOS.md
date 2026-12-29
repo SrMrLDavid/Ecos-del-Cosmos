@@ -135,6 +135,8 @@ La preparación PR #68 lotes 001–009 ya introduce contratos de anatomía, pres
 
 - **Cotejo textual de anexos 05–14:** los cuerpos de los diez anexos coinciden exactamente, tras normalizar espacios/saltos, con las transcripciones de Reconstrucciones 17–26. Esto no verifica identidad byte a byte ni los hashes históricos de archivos independientes. Reconstrucción 16 registra la metodología y el límite.
 
+- **Conservación textual de los 14 anexos:** Anexo 01 permanece en el Registro v1.6 y se cotejó con el concepto temprano; Anexo 02 se transcribió en Reconstrucción 09; Anexos 03–04 en Reconstrucción 07; y los cuerpos 05–14 coinciden exactamente con Reconstrucciones 17–26 tras normalización. Los archivos independientes y sus SHA históricos siguen sin verificación.
+
 ## 9. Huecos prioritarios
 
 1. Custodia del documento bruto: resuelta para esta fuente. El original mixto se conserva en la fuente del usuario; no se sube íntegro al repositorio Ecos ni al repositorio C.I.S.P.P.H. sin una decisión de custodia neutral expresa. El hash y la revalidación están en `REGISTRO_LECTURA_E_INTEGRIDAD.md`.
