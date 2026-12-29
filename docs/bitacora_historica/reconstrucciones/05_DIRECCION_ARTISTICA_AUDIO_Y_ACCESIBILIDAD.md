@@ -73,3 +73,12 @@ La cuarta consolidación conserva un requisito de experiencia concreto: no basta
 
 La consolidación describe una preparación histórica asociada a PR #41 y pruebas automáticas preparadas. No equivale a una certificación actual de detección física en todos los dispositivos. Deben verificarse los eventos emulados, mando real, táctil real y cambios de dispositivo en hardware.
 
+
+
+## 10. Archivo histórico de sonidos y uso de referencias
+
+La tercera consolidación advierte que los nueve sonidos examinados en aquel archivo eran referencias de terceros, no recursos propios. No se autoriza su redistribución, incorporación literal ni recreación casi idéntica. Deben inspirar únicamente características generales; los sonidos de Ecos deben tener composición, grabación o diseño original y procedencia documentada.
+
+Se mencionan como herramientas candidatas Surge XT, LMMS y Audacity, además de síntesis y grabaciones propias. La disponibilidad de una herramienta no demuestra que sea gratuita en todas sus modalidades ni que cada recurso exportado tenga una licencia compatible; hay que comprobarlo por versión y activo.
+
+La fuente también registra que una firma sonora por especie era deseada, pero su calidad debía depender de variedad, escucha humana y contexto ecológico. Una prueba numérica o salida Dummy no demuestra que el resultado suene bien ni que haya sido escuchado por el PO.
