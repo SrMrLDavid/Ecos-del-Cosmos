@@ -159,3 +159,21 @@ También `docs/ARQUITECTURA.md` dice que solo `Partida`, `Ajustes` y `Datos` toc
 9. Sincronizar matriz de pruebas y arquitectura documental con la ejecución real del workflow.
 
 **No se recomienda refactorizar ni cambiar código ahora.** La prioridad es cerrar documentación, recuperar archivos faltantes y acordar criterios visuales; la implementación posterior debe conservar la colisión ya verificada y mejorar su lectura artística.
+
+
+## 11. Coherencia de semilla entre historia cósmica, cinemática y partida
+
+La cuarta consolidación formula un requisito de continuidad procedural que complementa las pruebas de cinemática actuales:
+
+- La introducción universal puede mostrar una secuencia común del origen del universo y su expansión inicial.
+- Desde la formación de galaxias en adelante, cada partida utiliza una semilla propia para producir su historia cósmica y mundo inicial.
+- La semilla determina la galaxia/ubicación, sistema estelar, estrellas, planetas, lunas y órbitas; también la historia geológica, océanos/continentes, atmósfera, volcanismo, impactos, temperatura, química, región inicial y microhábitat.
+- La cinemática y el gameplay deben consultar los mismos datos generados. No se debe mostrar un planeta en la película y generar otro al tomar el control.
+- Los sucesos narrados —impactos, formación de océanos o actividad volcánica— deben pertenecer a la historia del planeta de esa partida, no ser decorado independiente.
+- La semilla se guarda con la partida y debe reconstruir el mismo universo al cargar. Una partida nueva genera otra semilla/universo.
+- La transición del último plano al primer instante jugable debe conservar célula, posición, orientación y cámara. Se propuso un match cut con destello/disolución breve, evitando mantener dos mundos 3D completos en paralelo por coste.
+
+La fuente presenta como ejemplos un mundo oceánico con islas volcánicas y aguas templadas, y un mundo frío con océano bajo hielo y región geotérmica. Son escenarios ilustrativos, no mundos canónicos.
+
+**Estado:** requisito/dirección histórica. En aquel corte se informó que la partida conservaba semilla y el genoma inicial era reproducible, pero la continuidad espacial/visual exacta entre cinemática y gameplay seguía pendiente. No asumir que el requisito completo está implementado sin probar varias semillas, carga/guardado y correspondencia de sucesos.
+
