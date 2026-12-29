@@ -433,3 +433,6 @@ Los documentos fuente conservados en archivo/GENESIS, los registros de progreso 
 ## Actualización documental — JSON runtime y continuidad GENESIS (28-dic-2026)
 
 - [Reconstrucción 37 — inventario JSON runtime y continuidad GENESIS](bitacora_historica/reconstrucciones/37_INVENTARIO_JSON_RUNTIME_Y_CONTINUIDAD_GENESIS.md): inventario de los diez JSON de `juego/datos/`, cobertura de ocho entradas de `Datos.ESQUEMAS`, uso específico de `microbios.json` y `sonidos.json`, y comparación de los cinco perfiles planetarios históricos con su versión runtime. Los perfiles coinciden semánticamente; no se ha demostrado que los catálogos de 17 materiales y 21 elementos estén cargados por el runtime.
+
+
+**Ampliación de auditoría runtime:** la reconstrucción 37 ya identifica un consumidor directo para cada uno de los diez JSON de `juego/datos/`. Los ocho catálogos declarados en `Datos.ESQUEMAS` pasan por el validador genérico; `microbios.json` y `sonidos.json` también se cargan directamente, pero quedan fuera de `Datos.validar_todo()`. El pendiente es cobertura de validación/contratos, no ausencia de consumidores. No se ha ejecutado Godot en este cotejo.
