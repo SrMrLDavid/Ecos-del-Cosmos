@@ -54,7 +54,7 @@ Enlaces directos a secciones:
 
 El Anexo 01 declara el nombre Texto pegado.txt y el SHA-256 histórico 8fc779661576662246032ab467040619d7c86ac778acdfae6e4ad50eca584b22. El archivo que el PO adjuntó nuevamente el 28-dic-2026 tiene SHA-256 3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c.
 
-**No son el mismo contenido según esos hashes.** El nombre de archivo no basta para identificarlos como una única fuente. El texto integrado en Anexo 01 permanece preservado dentro de las líneas indicadas; la versión local independiente con el hash histórico debe considerarse recuperable/no verificada hasta localizarla o comparar sus bytes.
+**No son el mismo archivo byte por byte según esos hashes.** La diferencia puede incluir contenido, codificación o finales de línea; no se ha realizado aún una comparación textual completa del rango del Anexo 01 contra el adjunto. El texto integrado en Anexo 01 permanece preservado dentro de las líneas indicadas; la versión local independiente con el hash histórico no debe identificarse automáticamente con el adjunto actual.
 
 ## 4. Qué se conserva y qué no
 
