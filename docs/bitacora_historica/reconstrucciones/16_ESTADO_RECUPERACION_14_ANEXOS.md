@@ -48,3 +48,8 @@ Para cada anexo que se convierta en documento independiente:
 Priorizar la reconstrucción derivada de los anexos 02, 05, 06, 07, 08 y 09, porque aportan respectivamente análisis técnico, dirección material, ciencia/recursos, gramática visual, narrativa y referencia de construcción. Después procesar los informes de traspaso 10–13. El Anexo 14 debe mantenerse con frontera explícita entre Ecos y C.I.S.P.P.H.
 
 **Estado:** cotejo de nombres completado solo para main; búsqueda en ramas/PR/ZIP y generación de documentos derivados siguen pendientes.
+
+
+## Addendum 29-dic-2026 — ZIP localizados en main
+
+El árbol recursivo completo de main sí contiene cuatro ZIP históricos (Entrada 009, Entrada 010, Entrada 023 y prototipo temprano octubre). Sus rutas, tamaños y Git blob SHA están en la Reconstrucción 40. Esto corrige el alcance del inventario anterior: los ZIP no están ausentes de main. Aún no se han descargado ni inspeccionado sus manifests internos, CRC, hashes SHA-256 ni importación Godot. La búsqueda de los 14 nombres de anexos como archivos individuales es una comprobación distinta: los textos siguen preservados dentro del Registro Maestro v1.6. No confundir existencia del ZIP con disponibilidad de cada anexo individual.
