@@ -112,3 +112,20 @@ No se responden estas preguntas por inferencia: requieren cotejar los documentos
 La transcripción procede de las líneas 2978–3030 del Registro Maestro v1.6, blob SHA `2e1795b8e31ede11f1a984f4ac99f7fe4ea4bc2b`. El nombre y hash del archivo independiente se copian del propio anexo y no prueban que el original separado esté disponible. Las secciones 2–5 son organización y análisis editorial, no parte de la transcripción original.
 
 **Estado de recuperación:** texto íntegro preservado en el contenedor y reproducido aquí; archivo independiente original no verificado. **Estado narrativo:** borrador histórico, no canon definitivo.
+
+
+## 5. Variante narrativa posterior E008 — seis escenas y transición «Escucha»
+
+La tercera consolidación conserva una línea posterior y distinta del Anexo 08: un guion E008 v1 de seis escenas de 45–60 segundos, casi sin texto y saltable, con un mismo pulso/señal en las escenas 2 y 5 para crear asociación. La transferencia de control se proponía mediante una sola palabra: «Escucha».
+
+Más tarde se describió una variante E008 v3 de punto medio, alrededor de 45 segundos:
+1. silencio y una pequeña fuente de luz;
+2. una señal atraviesa el espacio;
+3. la cámara sigue el planeta generado para esa partida;
+4. descenso al hábitat real;
+5. un organismo diminuto reacciona a la señal;
+6. entrega del control con «Escucha».
+
+El PO pidió que la narrativa transmitiera fantasía científica, descubrimiento, emoción, misterio e identidad artesanal, conectando la historia del universo y del mundo con el misterio de los Ecos y el comienzo de una historia evolutiva dependiente de la semilla. No quería una explicación escolar del origen del universo. El guion definitivo requería revisión y aprobación del PO; la PR #30 contenía auditoría, E008 v1 y propuestas técnicas en borrador.
+
+**Relación entre fuentes:** E008 v1/v3 es una propuesta de la línea ORIGIN y no reemplaza el Anexo 08 del Registro Maestro, ni se debe confundir con su numeración. La narrativa sigue abierta a cambios; no se presenta aquí como canon ni como cinemática implementada.
