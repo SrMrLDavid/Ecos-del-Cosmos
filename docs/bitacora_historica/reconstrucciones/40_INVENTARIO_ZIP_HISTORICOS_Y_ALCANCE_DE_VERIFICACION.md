@@ -50,3 +50,29 @@ Los tamaños son bytes reportados por el árbol GitHub y los SHA son Git blob SH
 ## 5. Dictamen
 
 Se corrigió la impresión de que los ZIP 009, 010 y 023 no estaban localizados: los tres están presentes en main, junto con un ZIP de prototipo temprano. El siguiente pendiente real es inspeccionar su contenido binario y compararlo con los proyectos/manifiestos y las afirmaciones históricas. Esta reconstrucción solo acredita existencia y metadatos Git; no certifica integridad ZIP, importación, funcionamiento ni aceptación.
+
+
+## 6. Lectura de manifiestos ZIP (29-dic-2026)
+
+Se recuperó el contenido base64 de los cuatro blobs mediante GitHub y se analizó su directorio central ZIP sin extraer ni alterar los originales. En los cuatro casos se encontró EOCD y se pudieron recorrer todos los registros del directorio central; esto confirma estructura legible del índice, pero no equivale a descomprimir cada entrada ni a verificar sus CRC-32.
+
+| ZIP | Entradas ZIP | Hallazgos del manifiesto | Interpretación limitada |
+|---|---:|---|---|
+| 009 | 51 | Proyecto Godot con escenas principal, planeta, superficie, experimento de mundo/minería 3D; scripts y registros 005–009; JSON de perfiles planetarios, elementos y materiales; documentación de arte, ciencia y narrativa | El paquete sí contiene la base 2D y laboratorios 3D descritos. No demuestra que todas las funciones de Entrada 009 estuvieran terminadas o probadas en ese ZIP. |
+| 010 | 143 | Proyecto Godot con escenas y scripts de nave, planeta, superficie y experimentos 3D; registros/instrucciones 010; datos de materiales, elementos y perfiles; documentación de referencia HTML; además incluye una cantidad importante de cachés de editor/shader dentro de .godot | El ZIP contiene artefactos de proyecto y cachés generados. El manifiesto no muestra una carpeta de módulos de Entrada 016 ni demuestra la prueba exhaustiva del paquete. Es una entrega histórica distinta del ORIGIN 010A actual. |
+| 023 | 55 | Proyecto Godot con escena principal, nave, planeta, superficie, minería 3D, 9 módulos de juego, misión terminal_expediciones y escena demostrativa cispph_control_parqueaderos; 10 JSON incluyendo misión y catálogos | Los 55 nombres de archivo del ZIP coinciden exactamente con los 55 blobs bajo archivo/GENESIS/proyecto_entrada_023 en main. Esta igualdad es de rutas/nombres; no se compararon bytes de cada archivo. |
+| Prototipo temprano octubre | 139 | Manifiesto de proyecto Godot con project.godot y escenas/scripts base de espacio, nave, planeta y superficie | El manifiesto no contiene entradas .html/.htm/.js; no es evidencia del prototipo HTML ejecutable. No invertir más trabajo en recuperarlo como HTML por la decisión actual del PO. |
+
+**Observaciones transversales:**
+- Ninguno de los cuatro manifiestos contiene archivos con extensión .html, .htm o .js.
+- Entrada 023 y su carpeta de proyecto en main tienen igualdad exacta de nombres/rutas (55/55). Para demostrar identidad de contenido todavía haría falta comparar bytes o hashes individuales.
+- Entrada 010 contiene cachés .godot; no se deben confundir con fuentes editables ni tomar como garantía de importación reproducible.
+- La documentación HTML que aparece en Entrada 010 es una referencia escrita; no es un HTML ejecutable.
+- No se ejecutó Godot ni se hizo prueba manual de ninguno de estos ZIP.
+
+## 7. Próxima validación de paquetes
+
+1. Si se dispone de una herramienta de extracción binaria, comprobar CRC-32 de todas las entradas y calcular SHA-256 de los cuatro ZIP completos.
+2. Comparar los archivos de Entrada 023 contra la carpeta del proyecto, no solo los nombres, para comprobar si los 55 pares tienen bytes idénticos.
+3. Leer los registros e instrucciones internos de Entrada 009/010 y compararlos con las afirmaciones exactas de los anexos 10–14.
+4. No importar estos ZIP antiguos a la línea ORIGIN ni reemplazar el runtime actual. Su función inmediata es recuperar procedencia, diferencias y capacidades reutilizables.
