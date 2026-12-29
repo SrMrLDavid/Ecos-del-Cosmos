@@ -58,3 +58,4 @@ No se deben copiar íntegramente los anexos en la Colmena ni reemplazar la fuent
 
 
 - [Reconstrucción 37](37_INVENTARIO_JSON_RUNTIME_Y_CONTINUIDAD_GENESIS.md): inventario de diez JSON en `juego/datos/`, ocho esquemas declarados en `Datos.ESQUEMAS`, uso de microbios/sonidos y continuidad semántica de los cinco perfiles planetarios GENESIS. Queda pendiente rastrear consumidores completos y la conexión del catálogo geoquímico al runtime.
+\n**Integridad adicional de catálogos:** reconstrucción 36 verifica que los 13 símbolos elementales usados explícitamente por los 17 materiales están presentes entre los 21 elementos; cero referencias de símbolo huérfanas. Es integridad referencial, no validación científica de fórmulas o propiedades.\n
