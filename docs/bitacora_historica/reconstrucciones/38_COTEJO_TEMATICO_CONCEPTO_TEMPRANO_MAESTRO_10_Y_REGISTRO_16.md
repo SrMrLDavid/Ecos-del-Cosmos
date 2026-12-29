@@ -179,3 +179,15 @@ Esta tabla no reemplaza la revisión completa de contexto. Resume el cotejo de c
 | 29 | Síntesis emocional: calma/tensión, belleza/horror, crianza/supervivencia, ciencia/misterio y música como energía/comunicación/ecología/memoria | La síntesis de identidad de la sección 13 conserva la mayor parte de estas relaciones; se retiran comparaciones nominales y parte del cierre retórico | Preservado en lo esencial; revisar matices de tono |
 
 **Resultado provisional:** no se ha encontrado todavía una mecánica principal claramente perdida en estas 29 unidades. La mayoría son reformulaciones, contenido distribuido entre secciones o referencias comerciales retiradas según la guía de 1.0. Quedan dos comprobaciones finas: el significado exacto de «mapa compartido con otros animales» y el ciclo concreto de producción de recursos asociado al cuidado de criaturas. No declarar cierre semántico hasta revisar el contexto completo de ambos documentos y confirmar esos dos puntos.
+
+
+## 10. Relación del Anexo 01 con el Concepto temprano preservado en main
+
+Se comparó el cuerpo del Anexo 01 (Registro Maestro 1.6, líneas 1786–2696, excluyendo su cabecera y separador) con el archivo de concepto temprano de main, Ecos_del_Cosmos_concepto_completo.txt.
+
+- El cuerpo del Anexo 01 tiene 62.310 caracteres descargados; el archivo de concepto temprano tiene 62.636.
+- Todos los 8.716 tokens del Anexo 01 aparecen en el concepto temprano y en el mismo orden (subsecuencia común: 100 % de los tokens del anexo).
+- De 243 unidades de oración comparables, 242 coinciden exactamente tras normalizar tildes, mayúsculas y puntuación. La restante es la frase de cierre: el concepto temprano conserva el mismo núcleo y añade una continuación sobre alternativas 2D/2.5D/3D y referencias literarias/jugables.
+- El texto del Anexo 01 es, por tanto, un corte más corto contenido en el concepto temprano disponible. Esto no demuestra identidad byte a byte ni recupera el archivo independiente llamado Texto pegado.txt; el SHA histórico declarado para ese archivo sigue siendo un metadato no verificado contra sus bytes originales.
+
+**Consecuencia documental:** no hace falta crear una segunda copia del Anexo 01 como si fuera un concepto distinto. Mantener el Anexo 01 dentro del Registro Maestro y enlazarlo con el concepto temprano de main; cualquier diferencia adicional debe tratarse como una variante textual histórica, no como un documento nuevo por defecto.
