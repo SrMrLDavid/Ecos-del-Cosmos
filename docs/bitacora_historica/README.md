@@ -150,3 +150,7 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 ## Revalidación de fuente — 29-dic-2026
 
 La nueva carga `Texto pegado.txt` fue cotejada byte por byte con el adjunto previamente registrado. Coinciden tamaño, estructura de líneas y SHA-256. No agrega contenido ni una nueva parte histórica. Se mantiene la custodia separada del original mixto C.I.S.P.P.H./Ecos; consulta el [registro de lectura e integridad](REGISTRO_LECTURA_E_INTEGRIDAD.md).
+
+## Actualización 29-dic-2026 — matriz de decisiones y vigencia
+
+- [Reconstrucción 39](reconstrucciones/39_MATRIZ_DECISIONES_HISTORICAS_Y_VIGENCIA_PO.md): compara las reglas del Registro 1.6 con instrucciones posteriores del PO, clasificando conservación, separación C.I.S.P.P.H., 2D/3D, modularidad, evidencia, rendimiento, estética, audio, líneas de entradas y prioridades ORIGIN/010A/010B. No certifica el runtime ni cierra BIT-001.
