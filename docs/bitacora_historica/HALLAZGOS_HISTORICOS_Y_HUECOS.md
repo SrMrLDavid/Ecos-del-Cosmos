@@ -47,12 +47,11 @@ La fuente enlaza progresión de estabilidad, terreno, soporte, construcción, ó
 
 ## 3. Prototipo HTML/JavaScript y fragmentos GDScript
 
-El documento maestro de octubre contiene una sección independiente:
-- prototipo editable HTML/JavaScript;
-- tres fragmentos GDScript recibidos;
-- comparación de sus funciones y limitaciones;
-- pruebas de consola y hojas de ruta.
-La fuente deja claro que los fragmentos y el prototipo son artefactos de referencia, no un proyecto Godot completo ni necesariamente parte del runtime vigente. Pendiente localizar el HTML y los tres fragmentos exactos, extraerlos y documentar si sus algoritmos ya tienen equivalentes en `juego/`.
+El Documento Maestro 1.0 conserva en su sección 19 (líneas 420–545) la descripción funcional del prototipo HTML y el análisis textual de `PlanetaProcedural`, `CriaturaJugador` y `GestorFrecuenciasEcos`; véase la actualización de `reconstrucciones/31_INVENTARIO_Y_RECUPERACION_PROTOTIPOS_HTML.md`.
+
+Lo pendiente no es recuperar esa descripción, sino localizar los binarios/fuentes originales del ZIP/HTML editable y los tres scripts independientes, si aún existen en respaldos, ramas o equipo local. El código no debe reconstruirse desde la descripción como si fuera original.
+
+La fuente deja claro que el prototipo y los fragmentos son referencias históricas, no un proyecto Godot completo ni necesariamente parte del runtime vigente. También falta comparar sus algoritmos con equivalentes actuales en `juego/` cuando se recuperen los archivos originales.
 
 ## 4. Evidencia científica y etiquetas
 
