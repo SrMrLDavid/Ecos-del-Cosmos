@@ -74,3 +74,8 @@ Los estados anteriores son los estados que declaran sus fuentes históricas; se 
 5. Solo publicar un IDEAS.md canónico después de comparar fuentes, obtener revisión del PO y acordar cómo representar propuestas divergentes.
 
 **No fusiona PR #1, #14, #33 ni #63.** Los snapshots guardan sus diferencias de procedencia; la decisión de consolidación permanece pendiente.
+
+
+## Addendum de vigencia — 29-dic-2026
+
+La Reconstrucción 42 coteja I-001–I-032 con instrucciones posteriores del PO. Principales matices: I-008 sonido como pilar ahora requiere identidad orgánica/no repetitiva; I-013 conserva lo social/acústico pero la dirección visual retro/dreamcore fue superada por la artesanal; I-029 tiene dirección de menú dinámico reafirmada, pero diseño técnico pendiente; I-030/031 siguen como teoría/propuesta histórica, sin canon ni implementación; I-032 sigue aprobado en concepto con PR #65 abierta/borrador y validación manual pendiente. No se crea libro canónico ni se fusionan snapshots.
