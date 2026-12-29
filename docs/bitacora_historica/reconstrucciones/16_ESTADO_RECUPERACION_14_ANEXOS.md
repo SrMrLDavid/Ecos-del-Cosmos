@@ -53,3 +53,15 @@ Priorizar la reconstrucción derivada de los anexos 02, 05, 06, 07, 08 y 09, por
 ## Addendum 29-dic-2026 — ZIP localizados en main
 
 El árbol recursivo completo de main sí contiene cuatro ZIP históricos (Entrada 009, Entrada 010, Entrada 023 y prototipo temprano octubre). Sus rutas, tamaños y Git blob SHA están en la Reconstrucción 40. Esto corrige el alcance del inventario anterior: los ZIP no están ausentes de main. Aún no se han descargado ni inspeccionado sus manifests internos, CRC, hashes SHA-256 ni importación Godot. La búsqueda de los 14 nombres de anexos como archivos individuales es una comprobación distinta: los textos siguen preservados dentro del Registro Maestro v1.6. No confundir existencia del ZIP con disponibilidad de cada anexo individual.
+
+
+## Addendum 29-dic-2026 — cobertura de anexos 02–04
+
+Se cotejaron directamente los rangos del Registro Maestro v1.6:
+
+- **Anexo 02 (líneas 2697–2723):** su análisis de PlanetaProcedural, CriaturaJugador y GestorFrecuenciasEcos coincide con la reconstrucción 09; esta conserva aportes, límites y la advertencia de que los fragmentos no son código listo para combinar.
+- **Anexo 03 (líneas 2724–2803):** su bloque de Entradas 011–016 queda ampliado en la Reconstrucción 07 con detalles de fantasma de construcción, audio procedural, Ecos 3D, industria/RP, supervivencia, refugios, recolección, geología y alcance de prueba.
+- **Anexo 04 (líneas 2804–2838):** su estado probado de Entrada 016, corrección preparada de Entrada 017, inteligencia social, lenguaje sonoro, geometría planetaria variable y orden histórico de trabajo quedan añadidos como addendum a la Reconstrucción 07.
+
+**Interpretación:** los contenidos de esos anexos ya tienen reconstrucciones derivadas más completas, pero esto no localiza los archivos individuales originales ni verifica sus SHA-256 históricos. La transcripción original permanece en el Registro Maestro v1.6. No se deben recrear bajo los nombres originales ni declarar que el código de Entradas 011–017 está integrado al runtime actual.
+
