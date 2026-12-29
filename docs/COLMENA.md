@@ -422,3 +422,9 @@ Los documentos fuente conservados en archivo/GENESIS, los registros de progreso 
 **Frontera de proyectos:** C.I.S.P.P.H. permanece independiente. El único uso transferible posible son metodologías/herramientas examinadas como referencia, no requisitos ni código del videojuego.
 
 **Estado:** expediente en rama `archivo/bitacora-maestra-2026-12-28`, basada en main SHA `9a8a59ba327ffb78a06f504d5b1e10d73f70b041`. [PR #69](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/69) está abierta, en borrador y sin fusionar. [Trello BIT-001](https://trello.com/c/FGYpHf9J/68-bit-001-recuperar-y-reconciliar-la-bit%C3%A1cora-hist%C3%B3rica-integral) la sigue en En progreso. El original bruto todavía no está replicado a GitHub; su transferencia lossless sigue pendiente. No modifica runtime ni main.
+
+
+## Actualización documental — recuperación de catálogos GENESIS (28-dic-2026)
+
+- Expediente de bitácora histórica y trazabilidad: [PR #69](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/69), rama `archivo/bitacora-maestra-2026-12-28`.
+- [Reconstrucción 36 — recuperación de catálogos GENESIS](bitacora_historica/reconstrucciones/36_RECUPERACION_CATALOGOS_GENESIS_17_MATERIALES_21_ELEMENTOS.md): localizados en `archivo/GENESIS/proyecto_entrada_023/data/` los archivos originales `catalogo_materiales.json` (17 entradas) y `elementos_base.json` (21 elementos), además de perfiles planetarios, suelos, vegetación, recetas, tecnología, ecos, audio y refugios. La biblioteca PBR `juego/scripts/materiales/biblioteca_materiales_arquitectura.gd` y los perfiles biológicos de PR #68 se mantienen como familias distintas. Recuperación de archivos confirmada; evaluación científica, cotejo con runtime y pruebas siguen pendientes. No se modifica main ni se activa PR #68.
