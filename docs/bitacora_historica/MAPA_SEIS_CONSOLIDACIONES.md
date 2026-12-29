@@ -83,3 +83,6 @@ Se cotejaron las seis consolidaciones con el expediente de reconstrucciones y co
 | 6 — línea 1793 | continuidad 010A, auditoría de repositorios, Colmena, coordinación y preparación de capacidades/lotes 001–009 | Reconstrucciones 32, 37, 39–43; PR #68 | Parseo/ejecución Godot, auditoría de dependencias, benchmark y autorización de integración. |
 
 **Conclusión:** las seis partes tienen destinos documentales identificados, pero la incorporación no se declara completa mientras queden pendientes de cotejo semántico, de evidencia o de transferencia. La fuente bruta original tampoco se ha replicado como archivo dentro del repositorio; se conserva su hash y su registro de integridad por separado.
+
+
+**Límite específico de la parte 4:** la propia consolidación declara que el adjunto de aquella conversación terminaba a mitad de una respuesta sobre historia geológica planetaria. Reconstrucción 44 conserva lo legible y deja explícitamente sin completar la parte ausente.
