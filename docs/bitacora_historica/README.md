@@ -136,3 +136,8 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 ## Actualización 28-dic-2026 — verificación CC-53–CC-55
 
 - [Reconstrucción 35](reconstrucciones/35_VERIFICACION_EXTERNA_CC53_CC55_DIFERENCIACION_EDIACARA_CAMBRICO.md): contrasta revisiones especializadas para diferenciación celular (CC-53), ecología de la transición Ediacárico/Cámbrico (CC-54) y radiación cámbrica (CC-55). Mantiene límites, cronologías y pendientes; no cierra CC-01–CC-55 ni aprueba mecánicas.
+
+
+## Actualización 28-dic-2026 — recuperación de catálogos GENESIS
+
+- [Reconstrucción 36](reconstrucciones/36_RECUPERACION_CATALOGOS_GENESIS_17_MATERIALES_21_ELEMENTOS.md): localiza y verifica los JSON originales de 17 materiales y 21 elementos en `archivo/GENESIS/proyecto_entrada_023/data/`, junto con otros catálogos históricos. La recuperación del archivo queda cerrada; su evaluación científica, portado y pruebas permanecen pendientes.
