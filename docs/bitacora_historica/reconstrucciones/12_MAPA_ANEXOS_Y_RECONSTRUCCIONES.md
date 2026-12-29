@@ -55,3 +55,6 @@ No se deben copiar íntegramente los anexos en la Colmena ni reemplazar la fuent
 ## Actualización de recuperación de datos GENESIS — 28-dic-2026
 
 - [Reconstrucción 36](36_RECUPERACION_CATALOGOS_GENESIS_17_MATERIALES_21_ELEMENTOS.md) localiza los archivos originales `catalogo_materiales.json` (17 entradas) y `elementos_base.json` (21 elementos), además de perfiles planetarios, suelos, vegetación, recetas, tecnología, ecos, audio y refugios. Se corrige el hueco de localización indicado en la reconstrucción 28: los archivos sí existen bajo `archivo/GENESIS/proyecto_entrada_023/data/`. El pendiente pasa a ser cotejo científico, evaluación de portado y pruebas, no recuperación del archivo.
+
+
+- [Reconstrucción 37](37_INVENTARIO_JSON_RUNTIME_Y_CONTINUIDAD_GENESIS.md): inventario de diez JSON en `juego/datos/`, ocho esquemas declarados en `Datos.ESQUEMAS`, uso de microbios/sonidos y continuidad semántica de los cinco perfiles planetarios GENESIS. Queda pendiente rastrear consumidores completos y la conexión del catálogo geoquímico al runtime.
