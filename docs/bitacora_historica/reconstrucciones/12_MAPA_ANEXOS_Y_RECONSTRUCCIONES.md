@@ -50,3 +50,8 @@ No se deben copiar íntegramente los anexos en la Colmena ni reemplazar la fuent
 ## Actualización de cobertura científica — 28-dic-2026
 
 - CC-53–CC-55 cuentan ahora con la verificación dirigida [Reconstrucción 35](35_VERIFICACION_EXTERNA_CC53_CC55_DIFERENCIACION_EDIACARA_CAMBRICO.md). Esto amplía el cotejo de fuentes; no elimina los pendientes de casos específicos, bibliografía fila por fila ni aprobación del PO.
+
+
+## Actualización de recuperación de datos GENESIS — 28-dic-2026
+
+- [Reconstrucción 36](36_RECUPERACION_CATALOGOS_GENESIS_17_MATERIALES_21_ELEMENTOS.md) localiza los archivos originales `catalogo_materiales.json` (17 entradas) y `elementos_base.json` (21 elementos), además de perfiles planetarios, suelos, vegetación, recetas, tecnología, ecos, audio y refugios. Se corrige el hueco de localización indicado en la reconstrucción 28: los archivos sí existen bajo `archivo/GENESIS/proyecto_entrada_023/data/`. El pendiente pasa a ser cotejo científico, evaluación de portado y pruebas, no recuperación del archivo.
