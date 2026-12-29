@@ -120,7 +120,7 @@ La preparación PR #68 lotes 001–009 ya introduce contratos de anatomía, pres
 
 ## 9. Huecos prioritarios
 
-1. Transferencia lossless del documento bruto a GitHub y comprobación de hash en descarga.
+1. Custodia del documento bruto: resuelta para esta fuente. El original mixto se conserva en la fuente del usuario; no se sube íntegro al repositorio Ecos ni al repositorio C.I.S.P.P.H. sin una decisión de custodia neutral expresa. El hash y la revalidación están en `REGISTRO_LECTURA_E_INTEGRIDAD.md`.
 2. Comparación de los documentos maestros 1.0, 1.6 y el concepto 29, preservando anexos.
 3. Recuperación del libro I-001–I-019 y reconciliación I-020–I-032.
 4. Recuperación del prototipo HTML y los tres fragmentos GDScript.
