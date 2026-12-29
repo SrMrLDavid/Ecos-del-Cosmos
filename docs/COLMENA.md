@@ -16,17 +16,14 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - [Inventario externo de juego/](INVENTARIO_COMPONENTES_EXTERNOS_EN_JUEGO.md).
 
 ## Archivo histórico y reconstrucciones
-- [Expediente de bitácora histórica](bitacora_historica/README.md) — fuente primaria, procedencia, snapshots de PR #1/#63 y reconstrucciones 01–27; esta rama de archivo sigue separada de main hasta revisión del PO.
-- [Registro de lectura e integridad](bitacora_historica/REGISTRO_LECTURA_E_INTEGRIDAD.md) — lectura íntegra y revalidación de la fuente adjunta (29-dic); conserva el hash y la decisión de no mezclar el original bruto C.I.S.P.P.H./Ecos en un solo repositorio.
-- [Cotejo de fuentes maestras](bitacora_historica/reconstrucciones/38_COTEJO_TEMATICO_CONCEPTO_TEMPRANO_MAESTRO_10_Y_REGISTRO_16.md)
-- [Matriz de decisiones históricas y vigencia](bitacora_historica/reconstrucciones/39_MATRIZ_DECISIONES_HISTORICAS_Y_VIGENCIA_PO.md)
-- [Inventario de ZIP históricos](bitacora_historica/reconstrucciones/40_INVENTARIO_ZIP_HISTORICOS_Y_ALCANCE_DE_VERIFICACION.md)
-- [Auditoría de cobertura científica CC-01–CC-55](bitacora_historica/reconstrucciones/41_AUDITORIA_COBERTURA_CIENTIFICA_CC01_CC55.md)
-- [Matriz de decisiones históricas y vigencia](bitacora_historica/reconstrucciones/39_MATRIZ_DECISIONES_HISTORICAS_Y_VIGENCIA_PO.md) — coteja reglas del Registro 1.6 con instrucciones posteriores del PO; distingue decisiones vigentes, históricas, propuestas y pendientes.
-- [Inventario de ZIP históricos](bitacora_historica/reconstrucciones/40_INVENTARIO_ZIP_HISTORICOS_Y_ALCANCE_DE_VERIFICACION.md) — confirma presencia y metadatos Git de los ZIP 009, 010, 023 y prototipo temprano; manifiestos y ejecución aún pendientes.
-- [Auditoría de cobertura científica CC-01–CC-55](bitacora_historica/reconstrucciones/41_AUDITORIA_COBERTURA_CIENTIFICA_CC01_CC55.md) — verifica que las 55 filas, matriz, puntos de control y 86 URLs estén preservadas; cuantifica estados y mantiene abiertos los subclaims pendientes.
-- [Reconciliación de vigencia de ideas I-001–I-032](bitacora_historica/reconstrucciones/42_RECONCILIACION_VIGENCIA_IDEAS_I001_I032_2026-12-29.md) — conserva procedencia de PR #1/#14/#33/#63 y actualiza estados posteriores; I-029 reforzada, I-030/031 como teoría y I-032 vinculada a PR #65 pendiente de prueba.
-- [Cotejo de fuentes maestras](bitacora_historica/reconstrucciones/38_COTEJO_TEMATICO_CONCEPTO_TEMPRANO_MAESTRO_10_Y_REGISTRO_16.md) — compara el concepto temprano, el Documento Maestro 1.0 y el Registro Maestro 1.6, con jerarquía de consulta y conflictos preservados.
+- [Expediente de bitácora histórica](bitacora_historica/README.md) — fuente primaria, procedencia, snapshots de PR #1/#63 y reconstrucciones derivadas.
+- [Registro de lectura e integridad](bitacora_historica/REGISTRO_LECTURA_E_INTEGRIDAD.md) — hash, estructura y custodia del original mixto C.I.S.P.P.H./Ecos.
+- [Cotejo de fuentes maestras](bitacora_historica/reconstrucciones/38_COTEJO_TEMATICO_CONCEPTO_TEMPRANO_MAESTRO_10_Y_REGISTRO_16.md) — comparación del concepto temprano, Documento Maestro 1.0 y Registro 1.6; incluye cotejos literales y revisión preliminar de diferencias.
+- [Matriz de decisiones históricas y vigencia](bitacora_historica/reconstrucciones/39_MATRIZ_DECISIONES_HISTORICAS_Y_VIGENCIA_PO.md) — distingue decisiones vigentes, históricas, propuestas y pendientes frente a instrucciones posteriores del PO.
+- [Inventario de ZIP históricos](bitacora_historica/reconstrucciones/40_INVENTARIO_ZIP_HISTORICOS_Y_ALCANCE_DE_VERIFICACION.md) — localización y manifiestos de ZIP 009, 010, 023 y prototipo temprano; CRC/SHA y pruebas pendientes.
+- [Auditoría de cobertura científica CC-01–CC-55](bitacora_historica/reconstrucciones/41_AUDITORIA_COBERTURA_CIENTIFICA_CC01_CC55.md) — cobertura documental de 55 filas y 86 URLs; subclaims y fuentes primarias pendientes.
+- [Reconciliación de vigencia de ideas I-001–I-032](bitacora_historica/reconstrucciones/42_RECONCILIACION_VIGENCIA_IDEAS_I001_I032_2026-12-29.md) — procedencia de PR #1/#14/#33/#63 y estados posteriores de las 32 ideas.
+
 - [Reconciliación M-01–M-04](bitacora_historica/reconstrucciones/27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md) — ciencia, biología y continuidad de linaje; auditoría de runtime actual pendiente.
 - [Reconciliación de materiales y catálogos](bitacora_historica/reconstrucciones/28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md) — separa geoquímica, PBR de arquitectura, materialidad artesanal y perfiles biológicos; recuperar catálogo histórico y auditar todos los JSON runtime (ocho con esquema y al menos dos auxiliares identificados) sigue pendiente.
 - [Reconciliación narrativa y origen cósmico](bitacora_historica/reconstrucciones/29_RECONCILIACION_NARRATIVA_PRIMER_DESPERTAR_MANZANA_ORIGEN_COSMICO.md) — compara primer despertar, manzana/recipiente, acreción y colisiones; mantiene hipótesis no canónicas y el límite ORIGIN 001/002.
