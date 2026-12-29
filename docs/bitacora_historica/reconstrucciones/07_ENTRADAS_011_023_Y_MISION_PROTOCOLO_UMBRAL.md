@@ -225,3 +225,64 @@ Relacionar esta reconstrucción con:
 - PROGRESO.md y docs/PROGRESO.md — cortes posteriores; mantener los registros independientes mientras se compara su procedencia.
 
 Pendiente: localizar ZIPs/manifiestos de entradas 011–023, cotejar hashes, revisar scripts/escenas, obtener pruebas visuales/auditivas si existen y contrastar la confirmación manual de Entrada 023 con artefactos originales. No crear commits, SHA, archivos fuente ni pruebas inexistentes.
+
+
+## 9. Addendum de cobertura — detalles recuperados de los Anexos 03 y 04
+
+El cotejo de los rangos originales 2724–2838 del Registro Maestro v1.6 detectó detalles que no estaban suficientemente explícitos en el resumen anterior. Se añaden aquí sin convertirlos en capacidades actuales ni reemplazar los rangos fuente.
+
+### Entrada 011 — vista fantasma y evaluación de colocación
+
+La previsualización y la acción de construcción debían compartir una misma evaluación. El fantasma verde/rojo no solo muestra si una pieza puede colocarse, sino también por qué se acepta o rechaza. La evaluación histórica consideraba apoyos, solapamientos, distancia al jugador y materiales disponibles. El reporte posterior del creador indicaba que el conjunto básico funcionaba, pero debía volver a probarse junto con los refugios nuevos.
+
+### Entradas 012–013 — audio procedural y Ecos 3D
+
+- El sintetizador histórico usa AudioStreamGenerator, escalas y capas generadas por código; el jugador puede emitir notas, los Ecos vinculados aportan capas y la Estática puede deformar la música.
+- Entrada 016 amplía los perfiles para que cinco planetas tengan raíces, ritmos, escalas, timbres y ambientes diferenciados. N alterna la Estática apagada/reducida/normal; M silencia todo.
+- Los Ecos 3D usan especies y patrones de notas definidos en datos. El jugador escucha el patrón de un Eco y trata de reproducirlo para vincularlo.
+- Se mencionan grupos limitados, crianza y variación genética experimental. La vinculación básica fue reportada como funcional en la prueba de Entrada 015; crianza, persistencia y casos límite requieren verificación más amplia.
+
+La existencia de AudioStreamGenerator no certifica calidad auditiva, mezcla por planeta ni reproducción en hardware real.
+
+### Entradas 014–016 — industria, supervivencia y refugios
+
+- **Industria/investigación:** puntos RP, recetas, tecnologías con requisitos/efectos, fabricación y cuaderno; recetas y tecnologías en JSON. Entrada 016 añade materiales naturales y botín geológico; el primer descubrimiento de un material puede aportar RP y se menciona un hacha de piedra para obtener troncos.
+- **Día/noche/supervivencia:** variables simplificadas de oxígeno, energía y salud; dormir de noche en refugio y desactivar supervivencia para pruebas. Los refugios influyen gradualmente en descanso, regeneración y protección térmica; solo el nivel 4 sella oxígeno. Se añadió una gracia temporal al entrar en una atmósfera no respirable para permitir reacción durante la prueba.
+- **Recolección:** nodos por semilla para ramas, troncos, fibras, hojas, piedras y arcilla; algunos rebrotan. Bloques excavados pueden dar tierra, piedra, arena, nieve, arcilla o grava según el perfil. Nodos y tiempos de recolección se serializan por planeta.
+- **Refugios:** nivel 1 cobertizo de ramas/fibra; nivel 2 cabaña de troncos con hacha; nivel 3 piedra/adobe con investigación de mampostería; nivel 4 hábitat sellado con metales/vidrio/tecnología.
+- **Suelos y derrumbes:** perfiles con cohesión, flujo, aceptación de soportes, peso y límite de luz. Materiales cohesivos pueden avisar y derrumbarse cuando la luz sin soporte excede el límite; grava, arena, ceniza, nieve y lodo pueden fluir y no aceptar soportes convencionales. El cálculo es una regla de bloques acotada, no geotecnia real; los soportes eran visuales y lógicos, sin colisión propia.
+
+### Entrada 016 — alcance de prueba reportado
+
+El Anexo 04 dice que el creador probó Entrada 016 en Godot 4.7.2 y vio cargar los módulos de audio, industria, cuaderno, supervivencia, Ecos, fantasma, recolección, refugios y derrumbes. Se exploraron cinco planetas con perfiles acústicos distintos, se detectaron vetas y se vincularon Ecos.
+
+Esto valida únicamente el funcionamiento básico observado en aquella versión, no todos los escenarios, rendimiento universal, balance final ni la integración con el runtime actual. Debe mantenerse separado de las entregas posteriores.
+
+### Entrada 017 — corrección del flujo granular
+
+El problema descrito era que bloques cohesivos con un valor de flujo bajo podían desplazarse y rellenar el hueco recién excavado. La corrección preparada limitó el movimiento granular a perfiles con `suelto: true`, con máximo de cinco bloques por paso y dieciocho por evento de excavación; redujo logs redundantes y distinguió una cavidad vacía de material desconocido.
+
+El Anexo 04 declara pendiente la prueba real de esa versión. La existencia de una corrección preparada no demuestra que se haya ejecutado o aceptado.
+
+## 10. Ideas futuras que deben permanecer diferenciadas de la implementación
+
+### Inteligencia social y aliados
+
+Las criaturas hostiles podrían tolerar o aceptar al jugador cuando la especie y su experiencia lo permitan. Variables propuestas: confianza, miedo, curiosidad, estrés, hambre, territorialidad, memoria limitada, señales y respuesta contextual. La progresión de autonomía se describía desde fauna reactiva y grupos sociales hasta agentes recolectores/fabricantes, comunidades y civilizaciones. No se afirma conciencia real. Excavación/construcción por NPC debe respetar herramientas, estabilidad y propiedades del suelo; las entidades lejanas pueden usar simulación resumida.
+
+### Lenguaje sonoro original
+
+Timbre, ritmo, intervalos, duración, intensidad, distancia y contexto podrían comunicar alarma, curiosidad, dolor, amenaza, hambre, pertenencia o cooperación. Cada individuo podría tener firma acústica y cada especie reglas propias; postura, movimiento y bioluminiscencia complementarían el sonido. La idea requiere diversidad, escucha humana y accesibilidad visual, no solo un generador que emita notas.
+
+### Geometría planetaria variable
+
+No todos los mundos deben representarse con cubos. Se plantean perfiles voxel/cúbicos, facetados low-poly, suaves/orgánicos, cristalinos o 2.5D. La lógica de terreno (celdas, materiales, vetas, excavación y guardado) debe separarse de la representación. Surface Nets/Marching Cubes aparecen como investigación/prototipo futuro, no como tecnología adoptada ni implementada en aquel corte.
+
+### Orden de trabajo histórico propuesto
+
+1. Probar Entrada 017 y sus reglas de suelo suelto/cohesivo.
+2. Investigar Entrada 018 como prueba independiente de terreno suave/facetado por chunks y rendimiento.
+3. Preparar Entrada 019 con un organismo hostil de comportamiento legible y sistema pequeño de confianza/amenaza.
+4. Ampliar autonomía y lenguaje sonoro cuando movimiento, recursos, herramientas, construcción y suelo sean suficientemente estables.
+
+Este orden es histórico y no sustituye la hoja de ruta ORIGIN vigente ni la puerta de aceptación 010A.
