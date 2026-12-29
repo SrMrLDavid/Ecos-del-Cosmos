@@ -98,3 +98,13 @@ Se cotejaron las seis consolidaciones con el expediente de reconstrucciones y co
 - **Anexos 05–14:** los diez cuerpos coinciden exactamente, tras normalizar espacios/saltos, con las transcripciones de Reconstrucciones 17–26.
 - **Límite común:** esta conservación textual no demuestra que los 14 archivos individuales originales estén recuperados ni verifica los SHA-256 locales históricos declarados. El contenedor Registro Maestro v1.6 sigue siendo la fuente primaria.
 
+
+
+## Actualización de cotejo semántico de las partes 1 y 2 (29-dic-2026)
+
+- [Reconstrucción 46](reconstrucciones/46_COTEJO_SEMANTICO_PARTES_1_Y_2_ALCANCE_PROTOTIPOS_Y_PARIDAD.md) organiza el contenido de ambas consolidaciones en destinos temáticos: alcance cósmico, origen de vida, ecología y Ecos, Estática/audio, generación procedural, profundidad/excavación, narrativa, prototipo HTML, portabilidad, Entradas 009–023, integración 2D/3D, numeración y criterios de evidencia.
+- Se separa la descripción histórica de prototipos de la prueba de que una función exista hoy en main. En particular, el ZIP parcial de Entrada 016 no se trata como si incorporara todos los sistemas que se habían propuesto para esa entrada.
+- La matriz de paridad 2D/3D de la parte 2 era preliminar y no exhaustiva; se conserva como lista de auditoría histórica, no como descripción del estado actual.
+- La parte 1 confirma que el alcance cósmico general no debe convertirse automáticamente en alcance de ORIGIN 001. También conserva la evolución desde prototipos 2D hacia la meta 3D, sin borrar los prototipos previos.
+- **Pendiente:** matrices concretas para catálogo cósmico y cinco hábitats; cotejo de ZIP/commits 009–023; paridad actual 2D/3D; localización de originales HTML; cronología de 024–038; verificación de referencias y pruebas físicas/auditivas.
+- Esta actualización no declara completa la integración de la bitácora ni modifica main.
