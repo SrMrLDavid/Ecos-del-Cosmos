@@ -169,3 +169,7 @@ La nueva carga `Texto pegado.txt` fue cotejada byte por byte con el adjunto prev
 ## Actualización 29-dic-2026 — vigencia de ideas I-001–I-032
 
 - [Reconstrucción 42](reconstrucciones/42_RECONCILIACION_VIGENCIA_IDEAS_I001_I032_2026-12-29.md): compara las 32 ideas preservadas en snapshots con las instrucciones posteriores del PO. No fusiona los libros de PR #1/#14/#33/#63 ni crea un IDEAS.md canónico; distingue I-029, I-030/031 e I-032 por su estado actual.
+
+## Actualización 29-dic-2026 — trazabilidad 005F y capacidades preparadas
+
+- [Reconstrucción 43](reconstrucciones/43_RECONCILIACION_005F_Y_PREPARACION_CAPACIDADES_001_009.md): enlaza la línea 005A–005F con los nueve lotes de PR #68, verifica su estado vivo y separa contratos/JSON declarativos de implementación y prueba en runtime.
