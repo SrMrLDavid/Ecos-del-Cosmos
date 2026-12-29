@@ -131,6 +131,8 @@ La preparación PR #68 lotes 001–009 ya introduce contratos de anatomía, pres
 
 - **Referencias Spore P1/P2:** Reconstrucción 45 preserva los conteos históricos de ZIP, archivos extraídos, directorios y objetos Git LFS sin confundirlos; confirma que la biblioteca privada se mantiene separada y que la auditoría semántica/licencias por familias todavía está pendiente.
 
+- **Anexos 02–04:** el cotejo directo de sus rangos del Registro v1.6 se incorporó a Reconstrucciones 09 y 07; se amplió el detalle de Entradas 011–017, audio, Ecos, industria, refugios, geología, IA social y geometría variable. Los archivos individuales y sus hashes históricos siguen sin verificarse como copias independientes.
+
 ## 9. Huecos prioritarios
 
 1. Custodia del documento bruto: resuelta para esta fuente. El original mixto se conserva en la fuente del usuario; no se sube íntegro al repositorio Ecos ni al repositorio C.I.S.P.P.H. sin una decisión de custodia neutral expresa. El hash y la revalidación están en `REGISTRO_LECTURA_E_INTEGRIDAD.md`.
