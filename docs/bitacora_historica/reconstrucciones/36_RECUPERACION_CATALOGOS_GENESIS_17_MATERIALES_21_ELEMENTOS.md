@@ -130,3 +130,10 @@ La rama `preparacion/integracion-capacidades-v1` contiene un conjunto distinto: 
 7. **Separación de familias obligatoria:** geoquímica ≠ PBR de arquitectura ≠ materialidad artesanal de UI ≠ perfiles visuales biológicos.
 
 **Resultado de este bloque:** el hueco de recuperación de los catálogos 17/21 queda cerrado con evidencia de archivos originales. La reconciliación de ciencia, arquitectura de datos, portado al runtime y pruebas todavía no queda cerrada.
+
+
+## Actualización — referencias de elementos en los 17 materiales
+
+Se cotejaron los símbolos de la propiedad `elementos` de cada material contra los símbolos de `elementos_base.json`. Los 13 símbolos utilizados (Al, Ar, C, Ca, Cu, Fe, H, K, N, Na, O, S, Si) están presentes en la lista de 21 elementos. Resultado: **cero símbolos referenciados sin definición**. Las dos entradas ficticias mantienen `elementos: []`.
+
+Este chequeo confirma integridad referencial entre la propiedad explícita `elementos` y la lista histórica; no sustituye una revisión de fórmulas, estequiometría, minerales, gases ni clasificación científica.
