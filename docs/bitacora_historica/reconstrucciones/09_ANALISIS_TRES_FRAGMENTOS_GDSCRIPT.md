@@ -88,3 +88,38 @@ La correspondencia es conceptual. No afirma que los fragmentos originales se hay
 2. Si el archivo fuente no aparece, conservar el análisis aquí como reconstrucción documental.
 3. No escribir nuevos scripts con los mismos nombres PlanetaProcedural, CriaturaJugador o GestorFrecuenciasEcos fingiendo que son los originales.
 4. Si se implementa una versión moderna de esas ideas, darle nombres y commits propios y documentar la relación con este antecedente.
+
+
+## 7. Transcripción literal del Anexo 02
+
+El siguiente bloque reproduce el rango 2697–2723 del Registro Maestro v1.6 sin sustituirlo por el análisis de las secciones anteriores:
+
+```text
+ANEXO 02. ANÁLISIS DE LOS CÓDIGOS INICIALES
+Archivo fuente: Ecos_del_Cosmos_Analisis_Codigos_Iniciales.md
+SHA-256 de la fuente local al consolidar: ab494012f7a4d3f42bceb9c5e2f5ebd5a30a5daf44795fc1effeba816bcc36f5
+---------------------------------------------------------------------
+
+# Qué sirven y qué no sirven los tres fragmentos de código compartidos
+
+Estos fragmentos funcionan como recordatorios de diseño y primeros ejercicios; no están listos para pegar juntos en el proyecto sin integración.
+
+## `PlanetaProcedural`
+
+**Aporta:** semilla reproducible, selección de bioma y la intención de generar en segmentos. **Todavía no genera el terreno:** `valor_latente` se calcula pero no se usa para crear celdas, nodos, mallas ni chunks. Los dos bucles solo consultan el ruido. Para la versión final conviene separar el generador de bioma, los datos de terreno y el cargador de chunks, y usar un `RandomNumberGenerator` propio para no alterar el estado aleatorio global.
+
+## `CriaturaJugador`
+
+**Aporta:** movimiento direccional y un prototipo simple de desgaste de energía al entrar en una zona de Estática. **Todavía no implementa supervivencia completa:** al llegar a cero imprime un mensaje y recarga la energía; no existe todavía muerte permanente, reaparición ni transición real. La velocidad, el agotamiento y el comportamiento de la Estática deberán conectarse al sistema de estados real del jugador.
+
+## `GestorFrecuenciasEcos`
+
+**Aporta:** un registro de tipos de emisión y una señal para que otras entidades respondan. **Todavía no reproduce sonido ni busca criaturas cercanas:** `sintetizar_onda_sonora()` solo imprime una línea y `buscar_ecos_cercanos()` emite una señal fija. Más adelante habrá que conectar un generador de audio y consultar Ecos dentro de un área. Las frecuencias indicadas pueden servir como decisión artística, pero no deben presentarse como frecuencias científicas que obligatoriamente atraigan seres vivos.
+
+## Nota común
+
+Las marcas de texto `[cite: 3]` del pegado parecen residuos de una plantilla; no son una implementación ni una cita funcional de Godot. Los tres sistemas conviene incorporarlos uno a uno, con archivos y nodos definidos, cuando la base de terreno, guardado y datos esté estable.
+
+
+---------------------------------------------------------------------
+```
