@@ -144,6 +144,7 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 
 
 - [Reconstrucción 37](reconstrucciones/37_INVENTARIO_JSON_RUNTIME_Y_CONTINUIDAD_GENESIS.md): inventario de JSON runtime y validación estática de continuidad de perfiles GENESIS; separa datos existentes, esquemas centrales, vías de carga y conexión aún no demostrada del catálogo geoquímico.
+- [Reconstrucción 38](reconstrucciones/38_COTEJO_TEMATICO_CONCEPTO_TEMPRANO_MAESTRO_10_Y_REGISTRO_16.md) — compara las tres fuentes maestras y define la jerarquía de consulta y los conflictos históricos.
 
 
 ## Revalidación de fuente — 29-dic-2026
