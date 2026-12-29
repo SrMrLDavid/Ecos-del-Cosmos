@@ -82,3 +82,61 @@ La fuente declara una primera pasada de 55 temas, CC-01 a CC-55, y 56 claves bib
 4. Separar prototipo existente, idea de juego, propuesta científica y mecanismo implementado.
 5. Probar primera división, independencia de hijas, parentesco, herencia y conducta en entorno real.
 6. Conservar versiones anteriores cuando el PO haya reemplazado una decisión.
+
+
+## 11. Decisiones R-01 y R-02 del PO: capacidades celulares y atmósfera prebiótica
+
+La tercera consolidación identifica dos decisiones explícitas del Product Owner, que deben mantenerse como dirección histórica aprobada y no confundirse con código ya implementado:
+
+### R-01 — locomoción, ingestión y estrategias nutricionales
+
+- Distinguir flagelos bacterianos y archaella arqueanas de los cilios eucariotas. No asignar cilios eucariotas a una protocélula o procariota primitiva como si fueran la misma estructura.
+- Reservar seudópodos y fagocitosis funcionales para células eucariotas o linajes con organización compatible, en una etapa evolutiva apropiada.
+- Permitir estrategias nutricionales diversas desde las fases microscópicas, según la ecología y la biología disponibles: depredación microbiana, consumo de productores/biomasa, herbivoría cuando existan productores adecuados, omnivoría, mixotrofía, aprovechamiento de materia orgánica, descomposición, parasitismo y simbiosis.
+- Las combinaciones extraordinarias pueden existir como ficción biológica del juego, pero no son automáticamente superiores: deben pagar costes de energía, nutrientes, materiales, mantenimiento, desarrollo y reproducción, y pueden resultar ineficientes.
+- Evitar categorías anacrónicas —por ejemplo, asumir plantas terrestres en una etapa celular temprana— y diferenciar la depredación microscópica de la depredación de animales grandes.
+
+### R-02 — atmósfera primordial y diversidad planetaria
+
+- Una atmósfera primordial anóxica es un escenario inicial de referencia para mundos prebióticos inspirados en la Tierra, no una regla universal para todos los planetas.
+- N₂ y CO₂ pueden ser componentes importantes de ese escenario, con otros gases y proporciones dependientes del planeta. No imponer una atmósfera moderna rica en oxígeno a un mundo prebiótico.
+- Cada mundo debe poder tener atmósferas y química propias, incluso incompatibles con la vida terrestre. La evolución atmosférica y ecológica debe poder cambiar con el tiempo.
+- Diferenciar temperatura de equilibrio y temperatura superficial. El punto de ebullición del agua depende de la presión local; no usar 100 °C como umbral universal.
+- La selección de hábitats debe considerar presión, temperatura, química, agua, fuentes de energía y estabilidad. Los respiraderos hidrotermales y otros escenarios de origen de la vida siguen siendo hipótesis debatidas, no una explicación definitiva.
+
+**Nota de trazabilidad técnica:** la consolidación señala que una revisión histórica de Universo.buscar_mundo_inicial() encontraba una exigencia de atmósfera nitrogeno_oxigeno, en tensión con R-02. Esto es un hallazgo de aquel corte de código; antes de corregirlo o declarar que sigue vigente debe comprobarse la función y sus consumidores en el commit actual.
+
+## 12. Evolución no reducible a una tienda de ADN
+
+La adquisición de un rasgo debe depender de información heredable compatible, variación, energía de síntesis y mantenimiento, materias primas (por ejemplo, carbono, nitrógeno, fósforo y azufre), tiempo y generaciones, ambiente y éxito reproductivo. Antes del ADN moderno puede modelarse información heredable primitiva sin atribuir ADN contemporáneo a toda protocélula.
+
+Comer otro organismo puede aportar energía, nutrientes o materiales; no transfiere automáticamente sus órganos. La simbiosis, la mutación, la herencia y la transferencia horizontal de genes son mecanismos diferentes y deben representarse con condiciones y límites. Una división celular sin variación heredable ni diferencias de éxito reproductivo no demuestra evolución darwiniana.
+
+## 13. Respuestas del PO a seis preguntas de diseño
+
+La tercera consolidación conserva las siguientes respuestas directas:
+
+1. **Naturaleza de la protocélula:** estilizada y biológicamente plausible; no pretende reconstruir exactamente la primera vida terrestre. Como base jugable contempla compartimento/membrana, intercambio molecular, energía, percepción ambiental, crecimiento, división y variación heredable simplificada.
+2. **Editor:** combinación de simulación simplificada e intervención creativa. La variación puede surgir durante la reproducción; el jugador orienta la evolución entre rasgos disponibles, con requisitos, costes, ventajas y desventajas. El primer editor funcional se abre después de una primera división exitosa, no por llenar una barra de ADN. La evolución no debe depender de intervención manual en cada generación.
+3. **Muerte y continuidad:** la muerte del individuo puede ser definitiva; el jugador puede continuar mediante descendencia viable. Sin descendientes, solo se estudiaría recuperación si existe justificación biológica o una concesión de juego etiquetada. Sin descendencia ni unidad viable, el linaje puede extinguirse, conservando cuaderno e historial. Las penalizaciones concretas de ADN no estaban definidas.
+4. **Gotas atmosféricas:** conservarlas como hábitat poco frecuente y diferenciado. Su existencia física es observable; su papel como reactor prebiótico es hipótesis, y un ecosistema completo allí puede ser extrapolación o ficción. No presentarlas como origen demostrado de la vida terrestre.
+5. **Terminología:** usar etiquetas comprensibles durante el juego y reservar términos como osmotrofia, quimiolitotrofia, fototrofia y fagocitosis para fichas/cuaderno. Percibir luz no equivale a obtener energía de ella.
+6. **Licencia:** la licencia final del juego no estaba decidida. Estudiar proyectos como Thrive no autoriza a incorporar su código GPL ni activos de terceros. Revisar por separado las licencias de código, modelos, texturas, música, sonidos y documentación antes de reutilizar.
+
+Estas respuestas son decisiones de dirección del PO registradas en esa conversación; no constituyen autorización automática para implementar, ni sustituyen una confirmación posterior si el diseño cambió.
+
+## 14. Catástrofes y presiones ambientales por escala
+
+El peligro debe ser legible y depender de las condiciones del mundo. En una etapa microscópica, el calentamiento de un hábitat puede manifestarse como cambios de temperatura, presión, salinidad, corrientes, nutrientes, sedimentos y química; el organismo puede detectar señales, huir, refugiarse o resistir, pero algunos eventos pueden causar extinción o favorecer supervivientes resistentes/durmantes.
+
+La misma clase de perturbación debe expresarse según la escala jugable: consecuencias locales para células; fenómenos directos del hábitat para organismos macroscópicos; impactos, volcanismo y cambios climáticos a escala planetaria; y eventos estelares, galácticos o cosmológicos en etapas posteriores. No representar un tsunami como espectáculo visible desde la cámara de una célula: representar sus consecuencias microscópicas. La consolidación enumera, entre otros, meteoritos/asteroides, lluvias de estrellas, ciclones, maremotos, tsunamis, oleajes, cambios del nivel del mar, erupciones, deslizamientos, colapsos, tormentas eléctricas, inundaciones, sequías y olas de calor.
+
+La referencia temporal Ediacárico–Cámbrico debe conservar el matiz de que ya existía vida macroscópica antes de la diversificación cámbrica; las fechas aproximadas dependen de la escala geológica utilizada. Los eventos universales no deben mezclarse con catástrofes planetarias o estelares como si fueran una misma clase física.
+
+## 15. Comportamiento, ecología y sistemas sociales
+
+Los organismos no jugadores deben dejar de ser decorado o perseguidores simples. Su comportamiento debe ajustarse a la etapa: respuestas fisicoquímicas y competencia sencilla en protocélulas; quimiotaxis, colonias y señales químicas en procariotas; motilidad y especialización celular en eucariotas; coordinación tisular y sentidos en multicelulares; memoria, aprendizaje y conducta social cuando existan sistemas nerviosos; y cultura/herramientas en especies sapientes.
+
+Utility AI, máquinas de estados y árboles de comportamiento aparecen como técnicas candidatas, no como una decisión de motor cerrada. El objetivo funcional es que necesidades, percepción, memoria acotada, objetivos, alimentación, huida, competencia, cooperación, reproducción y aprendizaje produzcan conductas coherentes sin exigir simulación detallada permanente de cada individuo.
+
+La taxonomía, filogenia, parentesco individual, transferencia horizontal y convergencia deben permanecer como conceptos distintos. El árbol familiar registra relaciones de descendencia; el filogenético representa historia evolutiva. Virus, parásitos y patógenos requieren compatibilidad de huésped, transmisión, incubación, síntomas y respuesta biológica; no convertir analogías ficticias en afirmaciones médicas reales.
