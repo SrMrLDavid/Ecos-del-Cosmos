@@ -141,3 +141,6 @@ El repositorio `SrMrLDavid/CISPPH` permanece separado. `archivo/GENESIS` y `arch
 ## Actualización 28-dic-2026 — recuperación de catálogos GENESIS
 
 - [Reconstrucción 36](reconstrucciones/36_RECUPERACION_CATALOGOS_GENESIS_17_MATERIALES_21_ELEMENTOS.md): localiza y verifica los JSON originales de 17 materiales y 21 elementos en `archivo/GENESIS/proyecto_entrada_023/data/`, junto con otros catálogos históricos. La recuperación del archivo queda cerrada; su evaluación científica, portado y pruebas permanecen pendientes.
+
+
+- [Reconstrucción 37](reconstrucciones/37_INVENTARIO_JSON_RUNTIME_Y_CONTINUIDAD_GENESIS.md): inventario de JSON runtime y validación estática de continuidad de perfiles GENESIS; separa datos existentes, esquemas centrales, vías de carga y conexión aún no demostrada del catálogo geoquímico.
