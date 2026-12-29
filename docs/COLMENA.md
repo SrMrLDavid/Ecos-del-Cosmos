@@ -17,6 +17,7 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 
 ## Archivo histórico y reconstrucciones
 - [Expediente de bitácora histórica](bitacora_historica/README.md) — fuente primaria, procedencia, snapshots de PR #1/#63 y reconstrucciones 01–27; esta rama de archivo sigue separada de main hasta revisión del PO.
+- [Registro de lectura e integridad](bitacora_historica/REGISTRO_LECTURA_E_INTEGRIDAD.md) — lectura íntegra y revalidación de la fuente adjunta (29-dic); conserva el hash y la decisión de no mezclar el original bruto C.I.S.P.P.H./Ecos en un solo repositorio.
 - [Reconciliación M-01–M-04](bitacora_historica/reconstrucciones/27_RECONCILIACION_M01_M04_CIENCIA_Y_CONTINUIDAD.md) — ciencia, biología y continuidad de linaje; auditoría de runtime actual pendiente.
 - [Reconciliación de materiales y catálogos](bitacora_historica/reconstrucciones/28_RECONCILIACION_MATERIALES_RECURSOS_CATALOGOS.md) — separa geoquímica, PBR de arquitectura, materialidad artesanal y perfiles biológicos; recuperar catálogo histórico y auditar todos los JSON runtime (ocho con esquema y al menos dos auxiliares identificados) sigue pendiente.
 - [Reconciliación narrativa y origen cósmico](bitacora_historica/reconstrucciones/29_RECONCILIACION_NARRATIVA_PRIMER_DESPERTAR_MANZANA_ORIGEN_COSMICO.md) — compara primer despertar, manzana/recipiente, acreción y colisiones; mantiene hipótesis no canónicas y el límite ORIGIN 001/002.
