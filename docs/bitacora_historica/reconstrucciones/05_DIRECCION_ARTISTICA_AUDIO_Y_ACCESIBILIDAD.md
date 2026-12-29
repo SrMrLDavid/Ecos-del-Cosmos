@@ -58,3 +58,18 @@ Los santuarios de frecuencia se plantean como zonas virtuales tranquilas, con il
 ## 8. Referencias e identidad original
 
 Las obras y juegos nombrados en la fuente se tratan como referencias de sensaciones, mecánicas o categorías; no autorizan copiar personajes, diseños protegidos, música, código o assets. Cada referencia requiere una nota de qué se estudió, qué se transformó y qué alternativa original se diseñó. La licencia final de Ecos del Cosmos permanece sin decisión definitiva en la bitácora.
+
+
+## 9. Detección del dispositivo activo y ayudas adaptativas
+
+La cuarta consolidación conserva un requisito de experiencia concreto: no basta con ofrecer acciones comunes para teclado/ratón, mando y pantalla táctil; la interfaz debe detectar qué dispositivo está utilizando realmente la persona y adaptar los iconos, controles y ayudas durante la sesión.
+
+- Distinguir teclado/ratón, mando y táctil según eventos reales de entrada, no por la mera conexión de un mando.
+- Evitar que eventos emulados de ratón/tacto produzcan falsos cambios de dispositivo.
+- No mostrar touchpad o controles táctiles en PC cuando no se está usando una pantalla táctil.
+- Permitir cambios de dispositivo sin reiniciar y conservar el progreso de tutoriales para no repetir ayudas ya completadas.
+- Ofrecer niveles de ayuda discretos: indicación breve, resaltado contextual, pestaña de controles del dispositivo activo y registro de explicaciones/descubrimientos.
+- Aplicar el lenguaje artesanal también a botones, ayudas, controles, pantallas de carga y transiciones.
+
+La consolidación describe una preparación histórica asociada a PR #41 y pruebas automáticas preparadas. No equivale a una certificación actual de detección física en todos los dispositivos. Deben verificarse los eventos emulados, mando real, táctil real y cambios de dispositivo en hardware.
+
