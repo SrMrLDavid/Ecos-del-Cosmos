@@ -89,3 +89,25 @@ Se cotejaron las 20 referencias de recursos de los cinco perfiles planetarios hi
 - Los perfiles usan dos IDs clasificados expresamente como ficticios: `resonita` y `criomita`; los demás IDs referenciados se marcan reales en el catálogo.
 
 Esto confirma integridad referencial entre esos dos JSON históricos; no valida por sí solo abundancias, distribución planetaria, propiedades físicas ni plausibilidad geoquímica.
+
+
+## Actualización — rastreo de consumidores directos (28-dic-2026)
+
+Se localizaron puntos de lectura directos para los diez archivos de `juego/datos/`:
+
+| JSON | Consumidor(es) localizado(s) | Lectura |
+|---|---|---|
+| `calidad.json` | `Calidad` (`Datos.obtener`, `Datos.seccion`); `Entrada` lee sección `toque` | Directa |
+| `controles.json` | `Entrada` mediante `Datos.catalogo("controles")` | Directa |
+| `escalas.json` | `Escala` mediante `Datos.catalogo("escalas")` | Directa |
+| `habitats.json` | `MundoMicro` mediante `Datos.obtener("habitats", ...)` | Directa |
+| `locomocion.json` | `Escala` mediante `Datos.catalogo("locomocion")` | Directa |
+| `microbios.json` | `SimCelula` crea `Microbios.new(Datos.catalogo("microbios"), semilla)` | Directa; el archivo no está en `Datos.ESQUEMAS` |
+| `partes.json` | `Genoma` mediante `Datos.catalogo("partes")` | Directa |
+| `perfiles_hdri.json` | `PerfilEntornoPlanetario` mediante `Datos.catalogo("perfiles_hdri")` | Directa |
+| `perfiles_planetarios_genesis.json` | `PerfilesPlanetariosGenesis` mediante `Datos.catalogo`/`Datos.obtener` | Directa |
+| `sonidos.json` | `Sonido` carga `efectos`, `ambientes` y `musica` con `Datos.seccion` | Directa; el archivo no está en `Datos.ESQUEMAS` |
+
+Los archivos fuente inspeccionados incluyen `entrada.gd`, `calidad.gd`, `escala.gd`, `mundo_micro.gd`, `sim_celula.gd`, `genoma.gd`, `perfil_entorno_planetario.gd`, `perfiles_planetarios_genesis.gd` y `sonido.gd`. Sus blob SHA y fragmentos de uso se conservan en la revisión de esta tarea; la tabla registra el enlace de lectura directa, no certifica todas las rutas de uso indirecto.
+
+**Corrección de alcance:** ya se ha localizado un consumidor directo para cada uno de los diez JSON. La diferencia de cobertura queda reducida a validación: ocho están en `Datos.ESQUEMAS`; `microbios` y `sonidos` sí se cargan, pero quedan fuera del recorrido genérico de `Datos.validar_todo()`. El siguiente paso razonable es diseñar/añadir validadores explícitos, después de revisar sus contratos y pruebas; no se modifica código en este expediente.
