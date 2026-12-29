@@ -65,3 +65,10 @@ Se cotejaron directamente los rangos del Registro Maestro v1.6:
 
 **Interpretación:** los contenidos de esos anexos ya tienen reconstrucciones derivadas más completas, pero esto no localiza los archivos individuales originales ni verifica sus SHA-256 históricos. La transcripción original permanece en el Registro Maestro v1.6. No se deben recrear bajo los nombres originales ni declarar que el código de Entradas 011–017 está integrado al runtime actual.
 
+
+
+## Addendum 29-dic-2026 — búsqueda de nombres en PR principales
+
+Se listaron los archivos cambiados de las PR #1, #14, #33, #63 y #69 del repositorio principal y se compararon contra los 13 nombres de archivos individuales declarados para los anexos 02–14. No hubo coincidencias exactas por nombre en esas listas.
+
+**Alcance de la comprobación:** es una búsqueda de nombres exactos dentro de los archivos cambiados de esas cinco PR. No demuestra ausencia en todas las ramas, otros PR, repositorios, ZIP, adjuntos, OneDrive o respaldos locales. Tampoco compara contenido por similitud ni verifica los SHA-256 históricos. La búsqueda debe continuar en ramas y paquetes que aún no se hayan inspeccionado.
