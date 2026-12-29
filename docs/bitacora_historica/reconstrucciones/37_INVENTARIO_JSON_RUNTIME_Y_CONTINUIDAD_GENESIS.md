@@ -78,3 +78,14 @@ Por tanto:
 7. Ejecutar Godot 4.7.2 Compatibility y pruebas específicas en un hito autorizado. Este documento es revisión estática; no certifica runtime ni hardware.
 
 **Resultado:** inventario de los diez JSON runtime confirmado; ocho están en el esquema central y dos tienen vías de uso específicas/no genéricas; equivalencia de los cinco perfiles planetarios históricos con su versión runtime confirmada. El catálogo geoquímico histórico de 17 materiales y la lista de 21 elementos están recuperados, pero su conexión al runtime no está demostrada.
+
+
+## Actualización — integridad de referencias de recursos planetarios (28-dic-2026)
+
+Se cotejaron las 20 referencias de recursos de los cinco perfiles planetarios históricos contra las 17 claves del catálogo de materiales. Resultado:
+- 5 planetas × 4 recursos = 20 referencias.
+- 9 IDs de recurso únicos: `azufre`, `calcopirita`, `criomita`, `cuarzo`, `hematita`, `magnetita`, `obsidiana`, `resonita` y `yeso`.
+- **0 referencias huérfanas:** los 9 IDs existen en el catálogo de 17 materiales.
+- Los perfiles usan dos IDs clasificados expresamente como ficticios: `resonita` y `criomita`; los demás IDs referenciados se marcan reales en el catálogo.
+
+Esto confirma integridad referencial entre esos dos JSON históricos; no valida por sí solo abundancias, distribución planetaria, propiedades físicas ni plausibilidad geoquímica.
