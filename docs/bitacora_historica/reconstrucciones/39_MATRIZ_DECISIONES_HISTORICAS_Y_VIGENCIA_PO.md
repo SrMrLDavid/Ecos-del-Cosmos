@@ -75,3 +75,19 @@
 El Registro Maestro 1.6 sigue siendo una fuente histórica valiosa, pero no puede gobernar por sí solo la arquitectura ni las prioridades del juego en diciembre. Sus reglas de conservación, modularidad, trazabilidad, originalidad y rendimiento siguen alineadas con instrucciones posteriores. Sus decisiones de base 2D, pixel art, portado HTML y bucle temprano deben leerse dentro de su etapa y alcance. Las decisiones posteriores de dirección artesanal, visión de evolución/cosmos, problemas de colisión y puertas ORIGIN/010A/010B deben quedar vinculadas como evolución explícita del proyecto, no como si hubieran estado presentes en octubre.
 
 **Resultado:** primera matriz de vigencia elaborada con trazabilidad explícita. No equivale todavía a auditoría del runtime, reconciliación completa de los 14 anexos ni cierre de BIT-001.
+
+
+## 7. Política histórica de colaboración, backups y turnos
+
+La tercera consolidación conserva una política de trabajo por etapas que cambió con autorizaciones posteriores:
+
+- Durante el periodo E006–E009 existían rutas reservadas para Claude y rutas de propuesta/investigación para ChatGPT. La política histórica aparece asociada a PR #15; no debe aplicarse hoy como una prohibición permanente de rutas, porque el PO amplió después la autorización general para que ambos agentes pudieran modificar código, escenas, datos, recursos, pruebas y documentación.
+- La autorización general posterior **no** daba a ChatGPT un turno de programación automático. El PO aclaró que ChatGPT solo implementa cuando el PO indica expresamente que ha llegado su turno y define el alcance; entre turnos puede investigar, revisar y documentar.
+- Antes de una intervención de código se exigía objetivo, alcance y archivos concretos; comprobar que Claude no trabajara concurrentemente en los mismos archivos; registrar rama/commit; crear backup independiente y comprobar su identidad; trabajar en rama propia con commits/PR; y conservar el backup hasta autorización expresa del PO para retirarlo.
+- La revisión cruzada debía ser complementaria: Claude revisa arquitectura, compatibilidad, regresiones y ejecución Godot; ChatGPT revisa ciencia, diseño, experiencia y requisitos. Los dos deben inspeccionar las fuentes de GitHub para evitar divergencias.
+- Los registros de aquel corte citan backups `backup/2026-12-14-e005-before-expanded-access`, `backup/2026-12-14-docs-before-expanded-access` y `backup/2026-12-14-docs-before-reference-study`. La rama local `claude/origin001-e006` no estaba publicada/accesible en aquella revisión; no se debe afirmar que el trabajo local E006 estaba respaldado.
+- `archivo/**` y `eon-respaldo` se describieron como zonas protegidas que no debían modificarse ni eliminarse sin autorización expresa.
+- Toda idea, investigación, consulta útil, fuente, decisión, cambio, prueba, error, corrección y versión debe registrar procedencia, autor, fecha, estado, motivo, archivos, rama, commit, PR, entorno de prueba, resultado y pendientes.
+
+**Vigencia:** las restricciones de carpetas de E006–E009 son históricas; la regla actual de turno explícito para ChatGPT, protección de archivos/respaldos y trazabilidad sí debe conservarse. Esta sección no sustituye las instrucciones de coordinación vigentes del PO ni concede autorización para programar.
+
