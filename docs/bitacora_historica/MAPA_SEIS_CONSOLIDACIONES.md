@@ -88,3 +88,13 @@ Se cotejaron las seis consolidaciones con el expediente de reconstrucciones y co
 **Límite específico de la parte 4:** la propia consolidación declara que el adjunto de aquella conversación terminaba a mitad de una respuesta sobre historia geológica planetaria. Reconstrucción 44 conserva lo legible y deja explícitamente sin completar la parte ausente.
 
 - [Reconstrucción 45](reconstrucciones/45_REFERENCIAS_SPORE_P1_P2_PROCEDENCIA_Y_LIMITES.md): preserva inventario histórico P1/P2, carga LFS, separación de repositorios, límites de derechos y pendientes de auditoría semántica del archivo privado.
+
+
+## Estado de conservación textual de los 14 anexos (29-dic-2026)
+
+- **Anexo 01:** íntegro dentro del Registro Maestro v1.6; su cuerpo está contenido en el concepto temprano disponible según el cotejo de Reconstrucción 38.
+- **Anexo 02:** transcripción literal del rango original añadida a Reconstrucción 09.
+- **Anexos 03–04:** transcripciones literales añadidas a Reconstrucción 07, además de sus análisis y ampliaciones.
+- **Anexos 05–14:** los diez cuerpos coinciden exactamente, tras normalizar espacios/saltos, con las transcripciones de Reconstrucciones 17–26.
+- **Límite común:** esta conservación textual no demuestra que los 14 archivos individuales originales estén recuperados ni verifica los SHA-256 locales históricos declarados. El contenedor Registro Maestro v1.6 sigue siendo la fuente primaria.
+
