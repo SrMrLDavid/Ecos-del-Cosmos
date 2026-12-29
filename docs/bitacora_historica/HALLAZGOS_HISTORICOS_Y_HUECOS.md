@@ -123,7 +123,7 @@ La preparación PR #68 lotes 001–009 ya introduce contratos de anatomía, pres
 2. Comparación de los documentos maestros 1.0, 1.6 y el concepto temprano: Reconstrucción 38 contiene cotejo temático/estructural y jerarquía de consulta; el diff palabra por palabra y la extracción exhaustiva de cambios de sentido siguen pendientes.
 3. Recuperación del libro I-001–I-019 y reconciliación I-020–I-032.
 4. El análisis textual del prototipo HTML y los tres fragmentos GDScript ya está preservado en Documento Maestro 1.0 §19 y Reconstrucción 31; los binarios/códigos originales se consideran obsoletos y no son prioridad de recuperación por instrucción del PO.
-5. Reconciliación de ZIP 009/010/023, con árbol, archivos, hash, escenas y datos.
+5. ZIP 009/010/023 localizados en main; Reconstrucción 40 registra ruta, tamaño y Git blob SHA. Pendiente descargar bytes, verificar CRC/SHA-256, inventariar manifiestos internos y comparar Entrada 023 ZIP con archivo/GENESIS/proyecto_entrada_023.
 6. Verificación detallada de subclaims, cifras, proxies y fuentes de CC-01–CC-55; vincular las filas con sistemas solo después de revisar la relevancia y etapa.
 7. Verificación de branches, PR, comentarios, reviews, checks y artefactos citados en el documento original.
 8. Pruebas manuales/visuales/auditivas de experiencias clave y su vínculo con acceptance gate.
