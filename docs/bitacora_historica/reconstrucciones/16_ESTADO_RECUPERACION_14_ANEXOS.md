@@ -72,3 +72,10 @@ Se cotejaron directamente los rangos del Registro Maestro v1.6:
 Se listaron los archivos cambiados de las PR #1, #14, #33, #63 y #69 del repositorio principal y se compararon contra los 13 nombres de archivos individuales declarados para los anexos 02–14. No hubo coincidencias exactas por nombre en esas listas.
 
 **Alcance de la comprobación:** es una búsqueda de nombres exactos dentro de los archivos cambiados de esas cinco PR. No demuestra ausencia en todas las ramas, otros PR, repositorios, ZIP, adjuntos, OneDrive o respaldos locales. Tampoco compara contenido por similitud ni verifica los SHA-256 históricos. La búsqueda debe continuar en ramas y paquetes que aún no se hayan inspeccionado.
+
+
+## Addendum 29-dic-2026 — cotejo textual de anexos 05–14
+
+Se comparó el cuerpo de los anexos 05–14 en sus rangos originales del Registro Maestro v1.6 con el bloque de transcripción de las reconstrucciones 17–26. Tras normalizar saltos de línea y espacios, **los diez cuerpos coinciden exactamente**. En la Reconstrucción 17 hay una frase editorial antes de la transcripción, pero el cuerpo del Anexo 05 coincide; en 18–26 los bloques transcritos también coinciden.
+
+Este cotejo demuestra igualdad textual normalizada del cuerpo, no identidad byte a byte del archivo independiente ni verificación de los SHA-256 históricos declarados para esos archivos. La procedencia sigue siendo el contenedor Registro Maestro v1.6. Los archivos independientes originales no se dan por recuperados.
