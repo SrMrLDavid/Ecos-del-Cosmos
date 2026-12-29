@@ -173,3 +173,5 @@ La nueva carga `Texto pegado.txt` fue cotejada byte por byte con el adjunto prev
 ## Actualización 29-dic-2026 — trazabilidad 005F y capacidades preparadas
 
 - [Reconstrucción 43](reconstrucciones/43_RECONCILIACION_005F_Y_PREPARACION_CAPACIDADES_001_009.md): enlaza la línea 005A–005F con los nueve lotes de PR #68, verifica su estado vivo y separa contratos/JSON declarativos de implementación y prueba en runtime.
+
+- [Reconstrucción 44](reconstrucciones/44_HUECOS_PARTE_4_HABITATS_ESCALA_Y_HISTORIA_GEOLOGICA.md): conserva preguntas abiertas sobre hábitats acuáticos/terrestres, geografía microscópica, escala y el corte incompleto de la cuarta consolidación.
