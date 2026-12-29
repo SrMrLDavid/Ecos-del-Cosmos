@@ -100,3 +100,8 @@ La conexión temática no demuestra que el sistema exista en runtime ni que toda
 7. Obtener aprobación expresa del PO antes de tratar cualquier propuesta científica como canon del juego.
 
 **Estado:** contenido base CC-01–CC-55 y matriz con fuentes/revisión preservados en snapshots dentro de esta rama de archivo. La verificación exhaustiva de cada subclaim y la aceptación de las mecánicas siguen pendientes.
+
+
+## Addendum de cobertura — 29-dic-2026
+
+La matriz snapshot contiene 55 filas. Conteo de marcas: R1 en 45, R2 en 32, R3 en 3 y P en 1 (CC-53); las marcas se solapan y no son categorías excluyentes. El índice FUENTES_URL_ORIGINALES.md contiene 86 URLs únicas, que no equivalen a 86 páginas abiertas o verificadas. Ver Reconstrucción 41 para alcance y pendientes por prioridad.
