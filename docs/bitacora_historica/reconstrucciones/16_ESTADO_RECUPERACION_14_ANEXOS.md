@@ -79,3 +79,13 @@ Se listaron los archivos cambiados de las PR #1, #14, #33, #63 y #69 del reposit
 Se comparó el cuerpo de los anexos 05–14 en sus rangos originales del Registro Maestro v1.6 con el bloque de transcripción de las reconstrucciones 17–26. Tras normalizar saltos de línea y espacios, **los diez cuerpos coinciden exactamente**. En la Reconstrucción 17 hay una frase editorial antes de la transcripción, pero el cuerpo del Anexo 05 coincide; en 18–26 los bloques transcritos también coinciden.
 
 Este cotejo demuestra igualdad textual normalizada del cuerpo, no identidad byte a byte del archivo independiente ni verificación de los SHA-256 históricos declarados para esos archivos. La procedencia sigue siendo el contenedor Registro Maestro v1.6. Los archivos independientes originales no se dan por recuperados.
+
+
+## Addendum 29-dic-2026 — transcripciones literales de anexos 02–04
+
+Además del análisis y la ampliación temática, se copiaron los rangos originales completos del Registro Maestro v1.6 a sus reconstrucciones derivadas:
+- Anexo 02, líneas 2697–2723 → Reconstrucción 09, sección 7.
+- Anexo 03, líneas 2724–2803 → Reconstrucción 07, sección 11.
+- Anexo 04, líneas 2804–2838 → Reconstrucción 07, sección 11.
+
+Los bloques se tomaron directamente del contenedor en main. Son transcripciones del texto contenido en el Registro, no recuperación de los archivos independientes con sus SHA históricos. Los análisis y addenda editoriales permanecen fuera de los bloques literales.
