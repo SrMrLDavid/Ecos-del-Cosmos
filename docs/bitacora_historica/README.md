@@ -154,3 +154,8 @@ La nueva carga `Texto pegado.txt` fue cotejada byte por byte con el adjunto prev
 ## Actualización 29-dic-2026 — matriz de decisiones y vigencia
 
 - [Reconstrucción 39](reconstrucciones/39_MATRIZ_DECISIONES_HISTORICAS_Y_VIGENCIA_PO.md): compara las reglas del Registro 1.6 con instrucciones posteriores del PO, clasificando conservación, separación C.I.S.P.P.H., 2D/3D, modularidad, evidencia, rendimiento, estética, audio, líneas de entradas y prioridades ORIGIN/010A/010B. No certifica el runtime ni cierra BIT-001.
+
+
+## Actualización 29-dic-2026 — inventario de ZIP históricos
+
+- [Reconstrucción 40](reconstrucciones/40_INVENTARIO_ZIP_HISTORICOS_Y_ALCANCE_DE_VERIFICACION.md): localiza en el árbol de main los ZIP 009, 010, 023 y el prototipo temprano de octubre. Registra rutas, tamaños y Git blob SHA; no afirma que los paquetes se hayan abierto, importado o ejecutado.
