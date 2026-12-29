@@ -117,6 +117,8 @@ Los hallazgos históricos deben conectarse al runtime existente antes de abrir s
 - `CatalogoEventosCosmicos`, `ModeloColisionCosmica`, `CinematicaInicio`, formas/generación planetaria.
 La preparación PR #68 lotes 001–009 ya introduce contratos de anatomía, presentación, locomoción, materiales, clips, conectores, simetría, percepción, conducta, reproducción, linaje, poblaciones y LOD fuera del runtime. Esas propuestas no pueden darse por compiladas ni integradas hasta validación Godot 4.7.2.
 
+- **Cotejo literal 1.0 vs 1.6 (29-dic):** Reconstrucción 38 registra que las secciones 1–24 coinciden exactamente; la 25 conserva el mismo texto con un separador añadido, y el Registro 1.6 incorpora después las secciones 26–56. Esto es igualdad de secciones del Documento Maestro, no comparación completa del Concepto temprano ni extracción semántica exhaustiva. Las 31 secciones añadidas deben seguir interpretándose como historia, no como canon o implementación vigente automática.
+
 ## 9. Huecos prioritarios
 
 1. Custodia del documento bruto: resuelta para esta fuente. El original mixto se conserva en la fuente del usuario; no se sube íntegro al repositorio Ecos ni al repositorio C.I.S.P.P.H. sin una decisión de custodia neutral expresa. El hash y la revalidación están en `REGISTRO_LECTURA_E_INTEGRIDAD.md`.
