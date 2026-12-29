@@ -133,6 +133,8 @@ La preparación PR #68 lotes 001–009 ya introduce contratos de anatomía, pres
 
 - **Anexos 02–04:** el cotejo directo de sus rangos del Registro v1.6 se incorporó a Reconstrucciones 09 y 07; se amplió el detalle de Entradas 011–017, audio, Ecos, industria, refugios, geología, IA social y geometría variable. Los archivos individuales y sus hashes históricos siguen sin verificarse como copias independientes.
 
+- **Cotejo textual de anexos 05–14:** los cuerpos de los diez anexos coinciden exactamente, tras normalizar espacios/saltos, con las transcripciones de Reconstrucciones 17–26. Esto no verifica identidad byte a byte ni los hashes históricos de archivos independientes. Reconstrucción 16 registra la metodología y el límite.
+
 ## 9. Huecos prioritarios
 
 1. Custodia del documento bruto: resuelta para esta fuente. El original mixto se conserva en la fuente del usuario; no se sube íntegro al repositorio Ecos ni al repositorio C.I.S.P.P.H. sin una decisión de custodia neutral expresa. El hash y la revalidación están en `REGISTRO_LECTURA_E_INTEGRIDAD.md`.
