@@ -114,3 +114,16 @@ El Registro 1.6 no reemplaza la función del concepto temprano ni la guía de le
 El concepto temprano, el Documento Maestro 1.0 y el Registro Maestro 1.6 son fuentes complementarias de generaciones distintas. No son duplicados exactos ni deben colapsarse en una sola narración. El primero preserva la visión inicial; el segundo formaliza temas y estados de prototipo; el tercero extiende la historia y sus anexos. La Colmena debe hacer visible esta jerarquía y dirigir a la fuente correcta según la pregunta, mientras las reconstrucciones conservan el análisis y los documentos originales mantienen su identidad histórica.
 
 Este cotejo es temático y estructural. No afirma haber completado una comparación palabra por palabra de los tres documentos ni una auditoría de cada archivo binario, commit o prueba que mencionan.
+
+
+## 7. Cotejo literal de las secciones 1–25 del Documento Maestro 1.0 frente al Registro 1.6
+
+**Comprobación reproducible realizada el 29-dic-2026:** se compararon los textos de las secciones numeradas 1–25, delimitando cada sección por sus encabezados principales en ambos archivos.
+
+- Secciones **1–24**: el texto completo de cada sección coincide exactamente entre el archivo Ecos_del_Cosmos_concepto_completo29.txt (Documento Maestro 1.0) y el Registro Maestro 1.6.
+- Sección **25 — Registro de cierre de la jornada**: el contenido textual coincide; el Registro 1.6 añade después un separador de sección para continuar el documento.
+- El Registro 1.6 conserva así la base conceptual y cronológica del Documento 1.0 sin reescribir sus secciones 1–24. La ampliación sustantiva del registro aparece después del cierre 25.
+- El Registro 1.6 añade las secciones **26–56** (31 bloques numerados), que extienden la cronología, decisiones, pruebas y anexos. Entre ellas se encuentran: Entradas 011–023; prueba reportada de Entrada 016/018/019/023; inteligencia social, lenguaje acústico y geometría; arquitectura modular y organización de escenas/scripts; integración gradual del prototipo HTML; dirección visual/legibilidad; relación separada con C.I.S.P.P.H.; referencias/licencias; guía para Claude; lista de comparación con versiones anteriores; y el bloque de 14 anexos íntegros.
+- La sección 56 tiene 116.160 caracteres según el conteo del contenido descargado de GitHub; su índice específico y los rangos de anexos están documentados en la reconstrucción 08.
+
+**Límites:** esta comprobación no compara todavía el Concepto temprano de 62.636 caracteres contra las secciones 1–24 ni hace una extracción semántica exhaustiva de cada adición. Tampoco determina que las 31 secciones añadidas estén vigentes hoy: siguen siendo registros históricos sujetos a las instrucciones posteriores del PO, la evidencia de archivos/pruebas y las reconciliaciones 39–42. La igualdad textual entre 1.0 y 1.6 tampoco significa que los metadatos, la guía de lectura, los índices o el estado operativo completo sean idénticos.
