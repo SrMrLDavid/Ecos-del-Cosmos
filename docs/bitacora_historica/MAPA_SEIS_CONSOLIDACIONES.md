@@ -86,3 +86,5 @@ Se cotejaron las seis consolidaciones con el expediente de reconstrucciones y co
 
 
 **Límite específico de la parte 4:** la propia consolidación declara que el adjunto de aquella conversación terminaba a mitad de una respuesta sobre historia geológica planetaria. Reconstrucción 44 conserva lo legible y deja explícitamente sin completar la parte ausente.
+
+- [Reconstrucción 45](reconstrucciones/45_REFERENCIAS_SPORE_P1_P2_PROCEDENCIA_Y_LIMITES.md): preserva inventario histórico P1/P2, carga LFS, separación de repositorios, límites de derechos y pendientes de auditoría semántica del archivo privado.
