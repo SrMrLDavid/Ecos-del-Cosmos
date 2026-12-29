@@ -428,3 +428,8 @@ Los documentos fuente conservados en archivo/GENESIS, los registros de progreso 
 
 - Expediente de bitácora histórica y trazabilidad: [PR #69](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/69), rama `archivo/bitacora-maestra-2026-12-28`.
 - [Reconstrucción 36 — recuperación de catálogos GENESIS](bitacora_historica/reconstrucciones/36_RECUPERACION_CATALOGOS_GENESIS_17_MATERIALES_21_ELEMENTOS.md): localizados en `archivo/GENESIS/proyecto_entrada_023/data/` los archivos originales `catalogo_materiales.json` (17 entradas) y `elementos_base.json` (21 elementos), además de perfiles planetarios, suelos, vegetación, recetas, tecnología, ecos, audio y refugios. La biblioteca PBR `juego/scripts/materiales/biblioteca_materiales_arquitectura.gd` y los perfiles biológicos de PR #68 se mantienen como familias distintas. Recuperación de archivos confirmada; evaluación científica, cotejo con runtime y pruebas siguen pendientes. No se modifica main ni se activa PR #68.
+
+
+## Actualización documental — JSON runtime y continuidad GENESIS (28-dic-2026)
+
+- [Reconstrucción 37 — inventario JSON runtime y continuidad GENESIS](bitacora_historica/reconstrucciones/37_INVENTARIO_JSON_RUNTIME_Y_CONTINUIDAD_GENESIS.md): inventario de los diez JSON de `juego/datos/`, cobertura de ocho entradas de `Datos.ESQUEMAS`, uso específico de `microbios.json` y `sonidos.json`, y comparación de los cinco perfiles planetarios históricos con su versión runtime. Los perfiles coinciden semánticamente; no se ha demostrado que los catálogos de 17 materiales y 21 elementos estén cargados por el runtime.
