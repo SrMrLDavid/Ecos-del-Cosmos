@@ -135,3 +135,14 @@ El adaptador modifica un `BaseMaterial3D` existente: albedo/alpha, rugosidad, tr
 - Main: `BibliotecaMaterialesArquitectura`, `TemaArtesanal`, `Criatura`; PR #68: Lote 003.
 
 **No se modificaron materiales, escenas, datos ni runtime. C.I.S.P.P.H. no forma parte de este cotejo.**
+
+
+## Actualización de recuperación — 28-dic-2026 (reconstrucción 36)
+
+La búsqueda recursiva del árbol de `main` corrigió las rutas tentativas utilizadas en la primera auditoría. Los catálogos originales sí están presentes en `archivo/GENESIS/proyecto_entrada_023/data/`:
+
+- `catalogo_materiales.json`: 17 entradas, blob SHA `aabd6091f3f94770c370bffbe4c273a78f2d904e`.
+- `elementos_base.json`: 21 elementos, blob SHA `39b966b3a88d409a1a131edfd242622b0f54ccc4`.
+- También se localizaron perfiles planetarios (5), suelos (16 tipos/13 bloques), vegetación (6 nodos), recetas (9), tecnología (11), ecos (8), audio/notas (6 escalas/5 perfiles) y refugios (4). Las rutas exactas y hashes están en [Reconstrucción 36](36_RECUPERACION_CATALOGOS_GENESIS_17_MATERIALES_21_ELEMENTOS.md).
+
+**Corrección de estado:** ya no es correcto decir que los datos originales de 17 materiales y 21 elementos no se han recuperado. Están recuperados como archivos originales; lo que sigue pendiente es su evaluación científica, cotejo con `juego/datos/`, decisión de portado y pruebas. No se modificó ningún JSON ni runtime.
