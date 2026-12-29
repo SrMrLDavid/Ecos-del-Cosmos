@@ -136,3 +136,6 @@ Cuando una referencia histórica no exista en GitHub ni esté disponible como ad
 ## Actualización — recuperación de catálogos GENESIS
 
 - [36_RECUPERACION_CATALOGOS_GENESIS_17_MATERIALES_21_ELEMENTOS.md](36_RECUPERACION_CATALOGOS_GENESIS_17_MATERIALES_21_ELEMENTOS.md): localiza en `archivo/GENESIS/proyecto_entrada_023/data/` los JSON originales de 17 materiales y 21 elementos, junto con otros ocho catálogos/datasets de GENESIS; incluye rutas, blob SHA y límites de portado. Son archivos originales recuperados, no reconstrucciones de contenido.
+
+
+- [37_INVENTARIO_JSON_RUNTIME_Y_CONTINUIDAD_GENESIS.md](37_INVENTARIO_JSON_RUNTIME_Y_CONTINUIDAD_GENESIS.md): inventario estático de los diez JSON de `juego/datos/`, ocho esquemas centrales, vías de carga de microbios/sonidos y cotejo de igualdad semántica de los cinco perfiles planetarios GENESIS históricos/runtime. No declara ejecución ni conexión de la geoquímica al runtime.
