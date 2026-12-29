@@ -131,3 +131,8 @@ Cuando una referencia histórica no exista en GitHub ni esté disponible como ad
 ## Actualización — reconstrucción 35
 
 - [35_VERIFICACION_EXTERNA_CC53_CC55_DIFERENCIACION_EDIACARA_CAMBRICO.md](35_VERIFICACION_EXTERNA_CC53_CC55_DIFERENCIACION_EDIACARA_CAMBRICO.md): verificación externa dirigida de las fuentes S53–S55 para CC-53–CC-55. No cierra el documento científico ni aprueba mecánicas.
+
+
+## Actualización — recuperación de catálogos GENESIS
+
+- [36_RECUPERACION_CATALOGOS_GENESIS_17_MATERIALES_21_ELEMENTOS.md](36_RECUPERACION_CATALOGOS_GENESIS_17_MATERIALES_21_ELEMENTOS.md): localiza en `archivo/GENESIS/proyecto_entrada_023/data/` los JSON originales de 17 materiales y 21 elementos, junto con otros ocho catálogos/datasets de GENESIS; incluye rutas, blob SHA y límites de portado. Son archivos originales recuperados, no reconstrucciones de contenido.
