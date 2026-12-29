@@ -116,3 +116,16 @@ La URL histórica del artefacto Claude se conserva arriba, pero no pudo abrirse 
 - La bitácora también conserva la URL del artefacto Claude y la afirmación histórica de `index.html` de ~134 KB; no se verificó el binario en este corte.
 
 **Conclusión:** la función documental del prototipo está recuperada con buen nivel de detalle, pero el artefacto ejecutable no. La prioridad siguiente es localizar el ZIP/HTML original y, mientras tanto, construir la matriz de paridad con Godot sin inventar contenido ni mezclarlo con C.I.S.P.P.H.
+
+
+## Addendum — cotejo del texto analítico en el Documento Maestro 1.0 (29-dic-2026)
+
+Se localizó y leyó la sección 19 del Documento Maestro 1.0 en `archivo/GENESIS/documentos/Ecos_del_Cosmos_concepto_completo29.txt`, líneas 420–545 (blob `47b011a1125433421a1c202402821e50bcff4705`). Esta sección contiene una descripción funcional bastante detallada del prototipo HTML editable y un análisis de los tres fragmentos GDScript por nombre y responsabilidad:
+
+- `PlanetaProcedural`: semilla, biomas y segmentos 10×10; el valor de ruido calculado no se usa para generar celdas/sprites.
+- `CriaturaJugador`: movimiento con `Input.get_vector`, energía y drenaje en Estática; al llegar a cero imprime y reinicia energía, sin muerte/reaparición real.
+- `GestorFrecuenciasEcos`: diccionario de frecuencias y señal `eco_atraido`; la síntesis y búsqueda de Ecos eran solo mensajes/eventos fijos, sin audio real ni búsqueda espacial.
+
+**Corrección de estado:** la descripción y el análisis textual de los tres fragmentos ya están recuperados en el Documento Maestro 1.0 y se reflejan en esta reconstrucción. Lo que sigue sin localizarse son los archivos fuente originales independientes de esos tres scripts y el código ejecutable del ZIP/HTML editable. No se debe describir como «perdido todo el contenido» ni reconstruir el código desde la descripción como si fuera el original.
+
+La búsqueda adicional del 29-dic en el índice de archivos GitHub de la rama principal no devolvió coincidencias para `index.html`, `PlanetaProcedural`, `CriaturaJugador`, `GestorFrecuenciasEcos` ni `ecos-del-cosmos-editable.zip`. Este resultado de búsqueda no demuestra ausencia en todas las ramas, ZIP, respaldos o equipos externos; solo registra que el índice consultado no devolvió coincidencias.
