@@ -35,3 +35,40 @@
 Para cualquier propuesta nueva, localizar sistema primario, dependencias, ideas relacionadas, evidencia, código actual y criterio de aceptación. La presencia en un registro antiguo no demuestra que siga activa.
 
 **No autoriza** integrar código externo, mover carpetas, retirar capacidades ni cambiar arquitectura.
+
+
+## 4. Semillas jerárquicas y trazabilidad de la línea 005A–005F
+
+La tercera consolidación describe el sistema procedural 005F y su relación con el trabajo previo:
+
+- Semilla raíz con subsemillas independientes para sistemas, estrellas, planetas, hábitats, especies y ecosistemas.
+- Coherencia entre estrella, órbita, gravedad, atmósfera, geología y agua; y entre organismo, recursos, metabolismo, tolerancias y ambiente.
+- Simulación detallada cerca del jugador y agregada a distancia, con presupuestos provisionales que deben medirse en Moto G54 y PC modesto.
+- Mantener el diseño histórico de galaxia base fija y semilla que selecciona/genera elementos posteriores; no cambiarlo por inferencia documental.
+- Versionar el generador para evitar que cambios futuros del algoritmo rompan la reproducibilidad histórica de semillas.
+- Elegir técnicas de instanciación/LOD según perfil; MultiMesh no se asume automáticamente mejor porque puede limitar el culling individual.
+
+El sistema de trazabilidad 005A–005F debía registrar idea, autoría, fecha, estado, motivo, recomendación, consulta exacta recuperable, fuente, limitaciones, código, responsable, rama, commit, archivos, pruebas, entorno, resultados, fallos, build y aprobación. Las consultas 005A–005E no estaban todas disponibles literalmente; no se deben reconstruir por imaginación. Desde 005F se pidió conservar las consultas exactas cuando existan.
+
+| PR histórica | Línea | Tema documentado |
+|---|---|---|
+| #8 | 005A | Auditoría visual y protocolo |
+| #10 | 005B | Ciencia de protocélulas y evolución |
+| #11 | 005C | Atlas de cinco hábitats |
+| #12 | 005D | Biota y ecosistemas |
+| #13 | 005E | Menús, HUD, dirección visual y experiencia |
+| #14 | 005F | Semillas, rendimiento y trazabilidad |
+| #9 | Plan | Plan de trabajo relacionado |
+
+Los registros históricos describen esas PR como borradores independientes. Este antecedente no reemplaza la consulta de su estado vivo ni permite importar sus contenidos sin reconciliar.
+
+## 5. Relación con la preparación de capacidades 001–009
+
+La preparación posterior de PR #68 retoma varios problemas identificados en 005A–005F, pero no es una continuación automática ni una integración al runtime. La relación de alto nivel es:
+
+- 005B/005D → anatomía, metabolismo, percepción, reproducción y poblaciones.
+- 005C/005F → hábitats, coherencia planetaria, semillas y presupuesto de simulación.
+- 005E → presentación semántica, animación, audio, VFX, UI y accesibilidad.
+- Auditorías de arquitectura → contratos compartidos con simulaciones especializadas por etapa.
+
+La preparación debe mantener una autoridad por responsabilidad y conservar los módulos existentes. Un contrato compartido no implica que una protocélula y un organismo multicelular utilicen la misma física, anatomía o locomoción. Los detalles de PR #68, su validación y sus límites se registran en Reconstrucción 43.
