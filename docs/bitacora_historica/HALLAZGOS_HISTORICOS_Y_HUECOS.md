@@ -127,6 +127,8 @@ La preparación PR #68 lotes 001–009 ya introduce contratos de anatomía, pres
 
 - **Cobertura de seis consolidaciones:** el mapa de las seis partes se amplió con destinos documentales y huecos concretos. La parte 3 queda complementada por decisiones R-01/R-02 y respuestas del PO en Reconstrucción 02; la relación 005F–PR #68 y lotes 001–009 queda en Reconstrucción 43. Las partes 1–2 y 4–6 siguen requiriendo cotejos puntuales de evidencia, licencias, paquetes y estado vivo.
 
+- **Cuarta consolidación incompleta:** Reconstrucción 44 conserva la pregunta abierta sobre escenarios acuáticos/terrestres, microhábitats, desplazamiento y escala microscópica, y registra que el adjunto histórico original de esa conversación se corta a mitad de una respuesta geológica. No se inventa la continuación ni se cierran esas preguntas por inferencia.
+
 ## 9. Huecos prioritarios
 
 1. Custodia del documento bruto: resuelta para esta fuente. El original mixto se conserva en la fuente del usuario; no se sube íntegro al repositorio Ecos ni al repositorio C.I.S.P.P.H. sin una decisión de custodia neutral expresa. El hash y la revalidación están en `REGISTRO_LECTURA_E_INTEGRIDAD.md`.
