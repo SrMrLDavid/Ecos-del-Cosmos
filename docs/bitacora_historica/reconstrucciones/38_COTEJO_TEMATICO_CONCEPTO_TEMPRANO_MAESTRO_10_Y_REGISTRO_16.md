@@ -127,3 +127,16 @@ Este cotejo es temático y estructural. No afirma haber completado una comparaci
 - La sección 56 tiene 116.160 caracteres según el conteo del contenido descargado de GitHub; su índice específico y los rangos de anexos están documentados en la reconstrucción 08.
 
 **Límites:** esta comprobación no compara todavía el Concepto temprano de 62.636 caracteres contra las secciones 1–24 ni hace una extracción semántica exhaustiva de cada adición. Tampoco determina que las 31 secciones añadidas estén vigentes hoy: siguen siendo registros históricos sujetos a las instrucciones posteriores del PO, la evidencia de archivos/pruebas y las reconciliaciones 39–42. La igualdad textual entre 1.0 y 1.6 tampoco significa que los metadatos, la guía de lectura, los índices o el estado operativo completo sean idénticos.
+
+
+## 8. Cotejo textual preliminar del Concepto temprano frente al Documento Maestro 1.0
+
+Se hizo una comparación computacional adicional entre el concepto temprano (62.636 caracteres; 904 líneas) y el Documento Maestro 1.0 (108.699 caracteres; 683 líneas), ambos conservados en main.
+
+- Al segmentar el texto por oraciones, el concepto temprano produjo 243 unidades comparables; 214 aparecen exactamente en el Documento Maestro 1.0 después de normalizar mayúsculas, tildes y puntuación.
+- Las 29 unidades no idénticas no equivalen automáticamente a contenido perdido. La revisión de sus coincidencias más cercanas muestra tres patrones: frases reescritas o integradas en secciones temáticas; referencias nominales a juegos/obras que la guía de 1.0 dice haber retirado deliberadamente, conservando mecánicas y sensaciones; y formulaciones compactadas o repartidas entre varias secciones.
+- Como métrica auxiliar, una subsecuencia común más larga conserva 8.389 de 8.779 tokens del concepto temprano en el mismo orden (95,56 %). Los bloques consecutivos de cinco palabras conservados alcanzan 8.155 de 8.756 (93,14 %).
+
+**Interpretación limitada:** estos porcentajes miden coincidencia textual tras normalización, no equivalencia semántica ni cobertura de ideas. No demuestran que cada matiz, ejemplo, restricción o intención del concepto temprano esté conservado. Tampoco permiten llamar «pérdida» a cada oración reformulada. Las 29 unidades no idénticas quedan como lista de revisión semántica: comprobar si su función está preservada, transformada, deliberadamente retirada o realmente ausente.
+
+**Siguiente paso:** revisar esas 29 unidades una por una y registrar su destino en una matriz de trazabilidad, sin duplicar contenido que ya esté en 1.0/1.6 y sin eliminar la formulación original del concepto temprano.
