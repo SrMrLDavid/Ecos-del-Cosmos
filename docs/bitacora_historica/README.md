@@ -177,3 +177,8 @@ La nueva carga `Texto pegado.txt` fue cotejada byte por byte con el adjunto prev
 - [Reconstrucción 44](reconstrucciones/44_HUECOS_PARTE_4_HABITATS_ESCALA_Y_HISTORIA_GEOLOGICA.md): conserva preguntas abiertas sobre hábitats acuáticos/terrestres, geografía microscópica, escala y el corte incompleto de la cuarta consolidación.
 
 - [Reconstrucción 45](reconstrucciones/45_REFERENCIAS_SPORE_P1_P2_PROCEDENCIA_Y_LIMITES.md): conserva cifras y procedencia histórica de P1/P2, carga Git LFS y límites de auditoría/licencia.
+
+
+## Conservación textual de los 14 anexos — 29-dic-2026
+
+Los contenidos de los 14 anexos están preservados en el Registro Maestro v1.6 y en sus destinos derivados: Anexo 02 en Reconstrucción 09; Anexos 03–04 en Reconstrucción 07; Anexos 05–14 en Reconstrucciones 17–26; Anexo 01 se coteja con el concepto temprano en Reconstrucción 38. La igualdad textual de 05–14 se comprobó tras normalizar espacios/saltos. Esto no recupera automáticamente los archivos individuales ni verifica los hashes históricos declarados.
