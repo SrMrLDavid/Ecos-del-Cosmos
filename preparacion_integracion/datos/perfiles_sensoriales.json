@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "estado": "perfiles_semanticos_no_calibrados",
+  "perfiles": [
+    {
+      "id": "sensor_luz_celular",
+      "modalidad": "luz",
+      "umbral": 0.2,
+      "sensibilidad": 1.0,
+      "capacidades_requeridas": ["fotorreceptor"],
+      "estado": "capacidad_existente_parametros_pendientes",
+      "nota": "No asigna visión, navegación fototáctica ni metabolismo fotosintético que las fuentes inspeccionadas no demuestran."
+    },
+    {
+      "id": "sensor_mecanico_pulso",
+      "modalidad": "mecanica",
+      "umbral": 0.2,
+      "sensibilidad": 1.0,
+      "capacidades_requeridas": ["mecanorreceptor"],
+      "estado": "capacidad_existente_parametros_pendientes",
+      "nota": "La detección de pulso ya existe; estos parámetros no sustituyen ancho_deteccion() ni direccion_pulso()."
+    },
+    {
+      "id": "sensor_quimico_propuesto",
+      "modalidad": "quimica",
+      "umbral": 0.25,
+      "sensibilidad": 1.0,
+      "capacidades_requeridas": ["quimiorreceptor"],
+      "estado": "propuesto_no_runtime",
+      "nota": "Futuro gradiente químico con fuente, concentración, difusión y ruido; no se declara implementado."
+    },
+    {
+      "id": "sensor_termico_propuesto",
+      "modalidad": "termica",
+      "umbral": 0.25,
+      "sensibilidad": 1.0,
+      "capacidades_requeridas": ["termorreceptor"],
+      "estado": "propuesto_no_runtime",
+      "nota": "Puede consumir fuentes térmicas del mundo cuando exista un rasgo explícito y una medición calibrada."
+    },
+    {
+      "id": "sensor_resonancia_propuesto",
+      "modalidad": "resonancia",
+      "umbral": 0.2,
+      "sensibilidad": 1.0,
+      "capacidades_requeridas": ["organo_resonador"],
+      "estado": "propuesto_no_runtime",
+      "nota": "Señales orgánicas espaciales y contextuales; no debe reducirse a pitidos repetitivos ni copiar audio de referencia."
+    }
+  ]
+}

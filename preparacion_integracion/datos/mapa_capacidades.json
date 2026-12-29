@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "estado": "preparacion_no_runtime",
+  "reglas": [
+    "No crear un segundo Genoma: ampliar el contrato de rasgos y migrar datos con compatibilidad.",
+    "Criatura conserva la representación gelatinosa y la deformación procedural; las articulaciones son una opción biológica, no una obligación.",
+    "SimCelula y Microbios conservan la simulación; la presentación consume eventos sin decidir resultados biológicos.",
+    "Eventos sigue siendo el bus general; EventoPresentacion describe el payload semántico y no lo reemplaza.",
+    "Sintesis y Sonido siguen separados; los eventos semánticos describen intención sonora, nunca reutilizan muestras de Spore.",
+    "TemaArtesanal y BibliotecaMaterialesArquitectura siguen siendo proveedores de materiales; perfiles nuevos describen selección y presupuesto, no duplican sus catálogos.",
+    "La capa de VFX debe respetar límites por calidad y distancia y no exigir postprocesado en el perfil bajo."
+  ],
+  "correspondencias": [
+    {
+      "capacidad": "anatomia_modular",
+      "referencia_estudiada": "rigblocks, plantillas heredadas, conectores y mapas de piel",
+      "sistemas_existentes": ["Genoma", "Criatura", "partes.json"],
+      "preparacion": ["EcosRasgoAnatomico", "ejemplos_rasgos.json"],
+      "accion_futura": "Ampliar los datos de rasgo y definir un adaptador de compatibilidad sin romper partidas."
+    },
+    {
+      "capacidad": "animacion_y_eventos",
+      "referencia_estudiada": "canales anatómicos, gait, eventos temporizados de clips",
+      "sistemas_existentes": ["Criatura", "Eventos", "Microcinematica"],
+      "preparacion": ["EcosEventoPresentacion"],
+      "accion_futura": "Definir clips/canales solo para organismos que los necesiten; mantener deformación procedural en formas gelatinosas."
+    },
+    {
+      "capacidad": "vfx",
+      "referencia_estudiada": "capas de partículas, variación, vida, emisión, LOD",
+      "sistemas_existentes": ["Eventos", "Microcinematica", "shaders actuales"],
+      "preparacion": ["EcosPerfilPresentacion"],
+      "accion_futura": "Crear catálogo de efectos propios con presupuesto, distancia y límites de concurrencia."
+    },
+    {
+      "capacidad": "materiales",
+      "referencia_estudiada": "constructores de shader, fragmentos, máscaras y mapas",
+      "sistemas_existentes": ["TemaArtesanal", "BibliotecaMaterialesArquitectura"],
+      "preparacion": [],
+      "accion_futura": "Crear perfiles semánticos y shaders Godot originales después de atribuir cada recurso actual."
+    },
+    {
+      "capacidad": "audio",
+      "referencia_estudiada": "metadatos de instrumento, envolventes, ritmo y sincronización labial",
+      "sistemas_existentes": ["Sintesis", "Sonido", "character_audio.gd (procedencia pendiente)"],
+      "preparacion": ["EcosEventoPresentacion"],
+      "accion_futura": "Traducir intención a síntesis/sonido original; lip-sync se implementa desde fonemas/energía propios cuando exista voz propia."
+    }
+  ]
+}

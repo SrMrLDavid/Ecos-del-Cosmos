@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "estado": "auditoria_de_runtime",
+  "hallazgos": [
+    {
+      "sistema": "SimCelula.dividir",
+      "estado": "implementado",
+      "evidencia": "Solo permite dividir cuando fase == lista; incrementa divisiones, cambia fase a dividida, crea dos posiciones hijas y reinicia las tres cargas químicas.",
+      "limite": "No construye genomas hijos, no combina progenitores y no aplica mutaciones."
+    },
+    {
+      "sistema": "EscenaCelula._hijas",
+      "estado": "implementado",
+      "evidencia": "Crea dos instancias Criatura y llama a aplicar(genoma) en ambas, usando el mismo diccionario de genoma que la célula progenitora.",
+      "limite": "La representación visible confirma dos hijas, pero ambas reciben el mismo genoma; no hay variación hereditaria en esta ruta."
+    },
+    {
+      "sistema": "Genoma",
+      "estado": "implementado_parcial",
+      "evidencia": "inicial, tiene, con_parte y preparar describen el genoma y las partes; con_parte añade un rasgo si no existe.",
+      "limite": "No se encontró recombinación, dominancia/recesividad, mutación heredable ni registro de parentesco en el archivo examinado."
+    },
+    {
+      "sistema": "Microbios",
+      "estado": "no_reproductivo_intencional",
+      "evidencia": "El encabezado de microbios.gd dice expresamente que no comen, no se reproducen, no atacan ni persiguen y que su estado no se guarda.",
+      "limite": "No son población reproductiva; no debe contabilizarse su número como sistema de ecología con reproducción."
+    },
+    {
+      "sistema": "Partida",
+      "estado": "persistencia_actual",
+      "evidencia": "La versión 2 guarda semilla, etapa, completadas, pulsos, mejoras, ADN, posición macro y segundos jugados.",
+      "limite": "No hay IDs de organismos, progenitores, generaciones, huevos, gestaciones ni árboles familiares en el formato actual."
+    },
+    {
+      "sistema": "Etapas",
+      "estado": "ruta_de_progresion",
+      "evidencia": "La tabla define protocélula jugable; procariota, eucariota, colonia, animal pequeño y criatura están planeadas.",
+      "limite": "La progresión futura no debe asumirse implementada por existir en la tabla."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "fuente_runtime": "juego/datos/locomocion.json",
+  "nota": "Espejo semántico de preparación. Los valores se conservan exactamente; no sustituye el catálogo actual ni añade velocidades inventadas.",
+  "unidades": {
+    "velocidad_real": "µm/s",
+    "velocidad_juego": "unidad_de_juego/s"
+  },
+  "perfiles": [
+    {
+      "id": "deriva",
+      "velocidad_real_um_s": 0.0,
+      "velocidad_juego": 3.0,
+      "modelo": "arrastre_del_medio",
+      "origen": "catálogo actual"
+    },
+    {
+      "id": "ameboide",
+      "velocidad_real_um_s": 0.5,
+      "velocidad_juego": 5.0,
+      "modelo": "deformacion_del_cuerpo",
+      "origen": "catálogo actual"
+    },
+    {
+      "id": "cilios",
+      "velocidad_real_um_s": 60.0,
+      "velocidad_juego": 8.5,
+      "modelo": "batido_coordinado",
+      "origen": "catálogo actual"
+    },
+    {
+      "id": "flagelo",
+      "velocidad_real_um_s": 30.0,
+      "velocidad_juego": 12.5,
+      "modelo": "propulsion_flexible",
+      "origen": "catálogo actual"
+    }
+  ],
+  "reglas": [
+    "La velocidad física y la velocidad de jugabilidad no deben confundirse ni sobrescribirse entre sí.",
+    "La disponibilidad de un mecanismo depende del genoma y de la etapa; este archivo no concede partes automáticamente.",
+    "Los futuros estadios podrán aportar mecanismos nuevos sin cambiar el significado de los perfiles ya existentes.",
+    "La simulación conserva la autoridad sobre fuerzas, corrientes, aceleración y coste energético."
+  ]
+}

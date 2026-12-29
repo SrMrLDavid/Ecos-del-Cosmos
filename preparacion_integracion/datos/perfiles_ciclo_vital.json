@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "estado": "perfiles_de_diseno_no_runtime",
+  "perfiles": [
+    {
+      "id": "ciclo_protocelula_actual",
+      "estrategia_id": "fision_protocelular",
+      "modo_nacimiento": "division_directa",
+      "etapas": [
+        {
+          "id": "acumulacion_quimica",
+          "orden": 0,
+          "cuidados": [
+            "reunir tres grupos de moléculas del entorno",
+            "mantener la membrana viable"
+          ]
+        },
+        {
+          "id": "division",
+          "orden": 1,
+          "cuidados": [
+            "completar la química requerida",
+            "separar dos células hijas"
+          ]
+        },
+        {
+          "id": "respuesta_al_eco",
+          "orden": 2,
+          "cuidados": [
+            "detectar tres pulsos del Eco"
+          ]
+        }
+      ],
+      "estado": "runtime_observado",
+      "limite": "Es el flujo jugable actual de la protocélula; no representa un ciclo completo de madurez, reproducción sexual ni herencia variable."
+    },
+    {
+      "id": "ciclo_oviparo_propuesto",
+      "estrategia_id": "sexual_ovipara",
+      "modo_nacimiento": "huevo",
+      "etapas": [
+        {
+          "id": "huevo",
+          "orden": 0,
+          "cuidados": [
+            "temperatura adecuada",
+            "humedad adecuada",
+            "protección del nido"
+          ]
+        },
+        {
+          "id": "juvenil",
+          "orden": 1,
+          "cuidados": [
+            "alimento compatible",
+            "refugio",
+            "protección frente a depredadores"
+          ]
+        },
+        {
+          "id": "adulto",
+          "orden": 2,
+          "cuidados": [
+            "alimentación",
+            "descanso",
+            "hábitat compatible"
+          ]
+        },
+        {
+          "id": "reproductor",
+          "orden": 3,
+          "cuidados": [
+            "compatibilidad de especie",
+            "señales de cortejo propias de la especie"
+          ]
+        }
+      ],
+      "estado": "propuesto_no_runtime"
+    },
+    {
+      "id": "ciclo_viviparo_propuesto",
+      "estrategia_id": "sexual_vivipara",
+      "modo_nacimiento": "gestacion",
+      "etapas": [
+        {
+          "id": "gestacion",
+          "orden": 0,
+          "cuidados": [
+            "nutrición del progenitor",
+            "ambiente térmico adecuado",
+            "seguridad"
+          ]
+        },
+        {
+          "id": "juvenil",
+          "orden": 1,
+          "cuidados": [
+            "alimento compatible",
+            "protección y aprendizaje"
+          ]
+        },
+        {
+          "id": "adulto",
+          "orden": 2,
+          "cuidados": [
+            "alimentación",
+            "descanso",
+            "hábitat compatible"
+          ]
+        }
+      ],
+      "estado": "propuesto_no_runtime"
+    },
+    {
+      "id": "ciclo_hermafrodita_propuesto",
+      "estrategia_id": "hermafrodita_cruzada",
+      "modo_nacimiento": "huevo",
+      "etapas": [
+        {
+          "id": "juvenil",
+          "orden": 0,
+          "cuidados": [
+            "crecimiento",
+            "alimentación",
+            "refugio"
+          ]
+        },
+        {
+          "id": "adulto_compatible",
+          "orden": 1,
+          "cuidados": [
+            "señales compatibles",
+            "encuentro seguro",
+            "recursos reproductivos"
+          ]
+        },
+        {
+          "id": "incubacion",
+          "orden": 2,
+          "cuidados": [
+            "temperatura",
+            "humedad",
+            "protección"
+          ]
+        }
+      ],
+      "estado": "propuesto_no_runtime",
+      "limite": "Representa fecundación cruzada entre organismos hermafroditas; otras especies podrían permitir estrategias diferentes."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "nota": "Ejemplos originales para validar el contrato. No son conversiones de piezas, nombres, geometrías ni datos propietarios de Spore.",
+  "rasgos": [
+    {
+      "id": "membrana_elastica",
+      "familia": "membrana",
+      "funcion": "Mantener la integridad celular y deformarse ante el flujo del medio.",
+      "etapa_minima": 0,
+      "union": "integrada",
+      "capacidades": [
+        "barrera_selectiva",
+        "deformacion",
+        "reparacion"
+      ],
+      "parametros": {
+        "elasticidad": 0.65,
+        "permeabilidad": 0.4,
+        "resistencia": 0.55
+      },
+      "representacion": {
+        "geometria": "sdf_superficie",
+        "rig": "deformacion_procedural",
+        "material": "membrana_translucida"
+      }
+    },
+    {
+      "id": "cilios_locomotores",
+      "familia": "locomocion",
+      "funcion": "Generar empuje y control direccional mediante movimiento coordinado de filamentos.",
+      "etapa_minima": 0,
+      "union": "tejido",
+      "capacidades": [
+        "propulsion",
+        "estabilizacion",
+        "respuesta_flujo"
+      ],
+      "parametros": {
+        "frecuencia_base_hz": 8,
+        "sincronizacion": 0.72,
+        "consumo_energetico": 0.3
+      },
+      "representacion": {
+        "geometria": "filamentos_procedurales",
+        "rig": "oscilacion_faseada",
+        "material": "tejido_vivo"
+      }
+    },
+    {
+      "id": "sensor_vibracional",
+      "familia": "sensorial",
+      "funcion": "Detectar cambios de presión y vibraciones transmitidas por el entorno.",
+      "etapa_minima": 0,
+      "union": "tejido",
+      "capacidades": [
+        "mecanorrecepcion",
+        "orientacion_estimulo"
+      ],
+      "parametros": {
+        "sensibilidad": 0.6,
+        "rango": 3,
+        "adaptacion": 0.25
+      },
+      "representacion": {
+        "geometria": "papila_sensorial",
+        "rig": "respuesta_elastica",
+        "material": "tejido_vivo"
+      }
+    },
+    {
+      "id": "anclaje_tecido",
+      "familia": "soporte",
+      "funcion": "Unir regiones de tejido y distribuir cargas mecánicas en un organismo multicelular.",
+      "etapa_minima": 2,
+      "union": "tejido",
+      "capacidades": [
+        "cohesion",
+        "distribucion_carga"
+      ],
+      "requisitos": [
+        "tejido_multicelular"
+      ],
+      "conector_requerido": {
+        "id": "union_tecido_requerida",
+        "tipo": "anclaje_tecido",
+        "interfaces": [
+          "tejido",
+          "soporte",
+          "anatomia"
+        ],
+        "carga_maxima": "media",
+        "multiplicidad": 1
+      },
+      "parametros": {
+        "rigidez": 0.45,
+        "resistencia": 0.7
+      },
+      "representacion": {
+        "geometria": "red_de_tejido",
+        "rig": "ninguno",
+        "material": "tejido_vivo"
+      }
+    },
+    {
+      "id": "articulacion_flexible",
+      "familia": "soporte",
+      "funcion": "Permitir movimiento relativo entre segmentos anatómicos sin perder continuidad estructural.",
+      "etapa_minima": 2,
+      "union": "articulacion",
+      "capacidades": [
+        "movimiento_segmentado",
+        "flexion"
+      ],
+      "requisitos": [
+        "tejido_multicelular",
+        "soporte_anatomico"
+      ],
+      "conector_requerido": {
+        "id": "articulacion_requerida",
+        "tipo": "articulacion",
+        "interfaces": [
+          "articulacion",
+          "movimiento",
+          "soporte"
+        ],
+        "carga_maxima": "alta",
+        "multiplicidad": 1
+      },
+      "parametros": {
+        "rango_flexion": 0.5,
+        "amortiguacion": 0.6
+      },
+      "representacion": {
+        "geometria": "union_flexible",
+        "rig": "articulacion_procedural",
+        "material": "tejido_vivo"
+      }
+    }
+  ]
+}

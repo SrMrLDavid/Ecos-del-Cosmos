@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "estado": "preparacion_no_runtime",
+  "principio": "Los conectores describen interfaces biológicas y no equivalen necesariamente a huesos o articulaciones.",
+  "reglas": {
+    "pares_permitidos": ["integrado|integrado", "anclaje_membrana|anclaje_membrana", "anclaje_tecido|anclaje_tecido", "articulacion|articulacion", "adhesion|adhesion", "colonia|colonia", "sensorial|sensorial", "abertura|abertura", "anclaje_membrana|integrado", "anclaje_tecido|integrado"]
+  },
+  "conectores": [
+    {"id":"membrana_integrada","tipo":"integrado","interfaces":["membrana","superficie_celular"],"carga_maxima":"baja","multiplicidad":1,"etapas":[0],"uso":"Rasgos que forman parte de la propia membrana."},
+    {"id":"anclaje_filamento","tipo":"anclaje_membrana","interfaces":["membrana","filamento","locomocion"],"carga_maxima":"baja","multiplicidad":64,"etapas":[0,1],"uso":"Anclaje conceptual para cilios, flagelos y filamentos; no genera geometría por sí mismo."},
+    {"id":"parche_sensorial","tipo":"sensorial","interfaces":["membrana","sensor","estimulo"],"carga_maxima":"ninguna","multiplicidad":32,"etapas":[0,1,2],"uso":"Interfaz de recepción sensorial."},
+    {"id":"abertura_ingesta","tipo":"abertura","interfaces":["membrana","ingesta","interior"],"carga_maxima":"ninguna","multiplicidad":1,"etapas":[0,1],"uso":"Abertura funcional; no presupone una boca vertebrada."},
+    {"id":"union_tecido","tipo":"anclaje_tecido","interfaces":["tejido","soporte","anatomia"],"carga_maxima":"media","multiplicidad":128,"etapas":[2,3],"uso":"Contrato futuro para anclaje entre tejidos."},
+    {"id":"articulacion_flexible","tipo":"articulacion","interfaces":["articulacion","movimiento","soporte"],"carga_maxima":"alta","multiplicidad":128,"etapas":[2,3],"uso":"Contrato futuro para movimiento entre segmentos anatómicos."},
+    {"id":"adhesion_colonia","tipo":"adhesion","interfaces":["adhesion","colonia","superficie"],"carga_maxima":"media","multiplicidad":256,"etapas":[0,1,2],"uso":"Adhesión entre células, superficies o módulos de tejido."}
+  ]
+}

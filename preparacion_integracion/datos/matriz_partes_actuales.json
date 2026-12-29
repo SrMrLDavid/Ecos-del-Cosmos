@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "fuente": ["juego/datos/partes.json", "juego/scripts/etapas/celula/genoma.gd", "juego/scripts/etapas/celula/criatura.gd"],
+  "nota": "Inventario de correspondencias basado solo en evidencia leída. geometria_genoma indica si Genoma.preparar contiene un caso explícito; no evalúa otros generadores.",
+  "partes": [
+    {"id":"flagelo","catalogo":true,"geometria_genoma":true,"representacion_criatura":"apendice y movimiento","interfaz_propuesta":"anclaje_filamento","estado":"existente_con_representacion"},
+    {"id":"cilios","catalogo":true,"geometria_genoma":true,"representacion_criatura":"apendice y movimiento","interfaz_propuesta":"anclaje_filamento","estado":"existente_con_representacion"},
+    {"id":"espinas","catalogo":true,"geometria_genoma":true,"representacion_criatura":"proyecciones distribuidas","interfaz_propuesta":"membrana_integrada","estado":"existente_con_representacion"},
+    {"id":"fotorreceptor","catalogo":true,"geometria_genoma":true,"representacion_criatura":"órgano sensorial visual","interfaz_propuesta":"parche_sensorial","estado":"existente_con_representacion"},
+    {"id":"mecanorreceptor","catalogo":true,"geometria_genoma":true,"representacion_criatura":"filamentos sensoriales","interfaz_propuesta":"parche_sensorial","estado":"existente_con_representacion"},
+    {"id":"boca","catalogo":true,"geometria_genoma":false,"representacion_criatura":"anillo de ingesta y deformación de membrana","interfaz_propuesta":"abertura_ingesta","estado":"catalogada_revisar_ruta_geometria"}
+  ],
+  "hallazgos": [
+    "La definición de boca aparece en partes.json y Criatura._crear_partes/_punto, pero no tiene una rama explícita en Genoma.preparar; revisar si su representación SDF es intencionalmente distinta o si falta una ruta de geometría.",
+    "Genoma.dieta distingue ingestión de absorción y aclara que el fotorreceptor no implica fototrofia.",
+    "Los conectores de tejidos y articulaciones son futuros; no se deben aplicar a la célula actual como si tuviera esqueleto."
+  ]
+}

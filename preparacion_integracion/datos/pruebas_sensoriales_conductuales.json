@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "estado": "casos_declarativos_no_ejecutados",
+  "estimulos": [
+    {
+      "id": "pulso_valido",
+      "modalidad": "mecanica",
+      "intensidad": 0.8,
+      "distancia": 12,
+      "direccion": [
+        1,
+        0,
+        0
+      ],
+      "confianza": 0.9,
+      "fuente": "SimCelula._pulso",
+      "unidad_distancia": "µm",
+      "tiempo_s": 1.5
+    },
+    {
+      "id": "intensidad_fuera_rango",
+      "modalidad": "luz",
+      "intensidad": 1.2,
+      "distancia": 3,
+      "direccion": [
+        0,
+        1,
+        0
+      ],
+      "confianza": 0.9,
+      "fuente": "prueba",
+      "unidad_distancia": "µm",
+      "tiempo_s": 1.5
+    },
+    {
+      "id": "sensor_no_reconocido",
+      "modalidad": "telepatia",
+      "intensidad": 0.4,
+      "distancia": 3,
+      "direccion": [
+        0,
+        0,
+        0
+      ],
+      "confianza": 0.7,
+      "fuente": "prueba",
+      "unidad_distancia": "µm",
+      "tiempo_s": 2
+    }
+  ],
+  "perfiles": [
+    {
+      "id": "mecanico",
+      "modalidad": "mecanica",
+      "umbral": 0.2,
+      "sensibilidad": 1,
+      "coste": 0.1
+    },
+    {
+      "id": "umbral_invalido",
+      "modalidad": "luz",
+      "umbral": 1.5,
+      "sensibilidad": 1
+    },
+    {
+      "id": "sensibilidad_cero",
+      "modalidad": "termica",
+      "umbral": 0.2,
+      "sensibilidad": 0
+    }
+  ],
+  "intenciones": [
+    {
+      "id": "evitar_peligro",
+      "accion": "alejarse",
+      "prioridad": 90,
+      "confianza": 0.8,
+      "estimulo_id": "peligro"
+    },
+    {
+      "id": "buscar_recurso",
+      "accion": "explorar",
+      "prioridad": 30,
+      "confianza": 0.9
+    },
+    {
+      "id": "prioridad_invalida",
+      "accion": "mover",
+      "prioridad": 120,
+      "confianza": 0.5
+    },
+    {
+      "id": "accion_invalida",
+      "accion": "teletransportarse",
+      "prioridad": 10,
+      "confianza": 0.5
+    }
+  ],
+  "selector": {
+    "entrada": [
+      "buscar_recurso",
+      "evitar_peligro"
+    ],
+    "esperado": "evitar_peligro",
+    "regla": "Mayor prioridad; en empate, mayor confianza; si ambos empatan, conservar la primera intención válida.",
+    "empate": {
+      "entrada": [
+        "buscar_recurso",
+        "exploracion_alternativa"
+      ],
+      "prioridad_compartida": 35,
+      "confianza_compartida": 0.6,
+      "esperado": "buscar_recurso",
+      "regla": "Si prioridad y confianza empatan, se conserva la primera intención válida de la lista."
+    }
+  },
+  "nota": "Los vectores se representan como arreglos JSON; el adaptador de carga debe convertirlos a Vector3 antes de llamar a los validadores GDScript."
+}

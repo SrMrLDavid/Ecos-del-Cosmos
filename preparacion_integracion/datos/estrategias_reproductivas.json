@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "estado": "catalogo_de_diseno_no_runtime",
+  "estrategias": [
+    {
+      "id": "fision_protocelular",
+      "mecanismo": "fision_binaria",
+      "participantes_min": 1,
+      "participantes_max": 1,
+      "modo_nacimiento": "division_directa",
+      "variacion_genetica": "clonacion_determinista",
+      "estado": "runtime_observado",
+      "nota": "La escena actual crea dos representaciones con el mismo genoma; no implementa mutación ni recombinación."
+    },
+    {
+      "id": "gemacion",
+      "mecanismo": "gemacion",
+      "participantes_min": 1,
+      "participantes_max": 1,
+      "modo_nacimiento": "yema",
+      "variacion_genetica": "mutacion_opcional",
+      "estado": "propuesto_no_runtime",
+      "nota": "La yema crece desde el progenitor y se separa cuando alcanza condiciones biológicas suficientes."
+    },
+    {
+      "id": "fragmentacion",
+      "mecanismo": "fragmentacion",
+      "participantes_min": 1,
+      "participantes_max": 1,
+      "modo_nacimiento": "fragmento",
+      "variacion_genetica": "mutacion_opcional",
+      "estado": "propuesto_no_runtime",
+      "nota": "Solo organismos capaces de regenerar tejido pueden convertir un fragmento en descendiente viable."
+    },
+    {
+      "id": "esporas",
+      "mecanismo": "esporas",
+      "participantes_min": 1,
+      "participantes_max": 1,
+      "modo_nacimiento": "espora",
+      "variacion_genetica": "mutacion_opcional",
+      "estado": "propuesto_no_runtime",
+      "nota": "La dispersión, latencia y germinación dependen de especie y ambiente."
+    },
+    {
+      "id": "partenogenesis",
+      "mecanismo": "partenogenesis",
+      "participantes_min": 1,
+      "participantes_max": 1,
+      "modo_nacimiento": "huevo",
+      "variacion_genetica": "mutacion_opcional",
+      "estado": "propuesto_no_runtime",
+      "nota": "Desarrollo sin fecundación; el patrón genético concreto dependerá de la especie y no se presupone clonación exacta."
+    },
+    {
+      "id": "hermafrodita_cruzada",
+      "mecanismo": "hermafrodita_cruzada",
+      "participantes_min": 2,
+      "participantes_max": 2,
+      "modo_nacimiento": "huevo",
+      "variacion_genetica": "recombinacion",
+      "estado": "propuesto_no_runtime",
+      "nota": "Ambos organismos poseen funciones reproductivas compatibles; no implica autofecundación ni define anatomía explícita."
+    },
+    {
+      "id": "sexual_ovipara",
+      "mecanismo": "sexual",
+      "participantes_min": 2,
+      "participantes_max": 2,
+      "modo_nacimiento": "huevo",
+      "variacion_genetica": "recombinacion",
+      "estado": "propuesto_no_runtime",
+      "nota": "La puesta e incubación requieren condiciones ambientales y cuidados específicos."
+    },
+    {
+      "id": "sexual_vivipara",
+      "mecanismo": "sexual",
+      "participantes_min": 2,
+      "participantes_max": 2,
+      "modo_nacimiento": "gestacion",
+      "variacion_genetica": "recombinacion",
+      "estado": "propuesto_no_runtime",
+      "nota": "La gestación y el nacimiento se abstraen según fisiología; no se representa contenido sexual explícito."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "nota": "Eventos originales de ejemplo. Son intenciones semánticas, no audio, animaciones ni efectos copiados.",
+  "eventos": [
+    {
+      "id": "celula_ingiere",
+      "origen": "SimCelula",
+      "canales": ["animacion", "audio", "vfx"],
+      "prioridad": "normal",
+      "presentacion": {
+        "animacion": "envolver_particula",
+        "audio": "membrana_ingesta_suave",
+        "vfx": "particulas_locales_bajas"
+      },
+      "limite_por_segundo": 3
+    },
+    {
+      "id": "membrana_recibe_dano",
+      "origen": "SimCelula",
+      "canales": ["animacion", "audio", "vfx"],
+      "prioridad": "importante",
+      "presentacion": {
+        "animacion": "deformacion_impacto",
+        "audio": "tension_membrana",
+        "vfx": "microburbujas"
+      },
+      "limite_por_segundo": 2
+    },
+    {
+      "id": "microbio_emite_resonancia",
+      "origen": "Microbios",
+      "canales": ["audio", "vfx"],
+      "prioridad": "ambiente",
+      "presentacion": {
+        "audio": "resonancia_organica",
+        "vfx": "onda_sutil_interactiva"
+      },
+      "limite_por_segundo": 1
+    },
+    {
+      "id": "rasgo_evoluciona",
+      "origen": "Genoma",
+      "canales": ["animacion", "audio", "vfx", "interfaz"],
+      "prioridad": "importante",
+      "presentacion": {
+        "animacion": "crecimiento_procedural",
+        "audio": "cambio_biologico",
+        "vfx": "particulas_crecimiento"
+      },
+      "limite_por_segundo": 1
+    }
+  ]
+}
