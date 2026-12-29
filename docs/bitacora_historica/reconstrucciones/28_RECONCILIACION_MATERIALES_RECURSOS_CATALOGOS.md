@@ -146,3 +146,10 @@ La búsqueda recursiva del árbol de `main` corrigió las rutas tentativas utili
 - También se localizaron perfiles planetarios (5), suelos (16 tipos/13 bloques), vegetación (6 nodos), recetas (9), tecnología (11), ecos (8), audio/notas (6 escalas/5 perfiles) y refugios (4). Las rutas exactas y hashes están en [Reconstrucción 36](36_RECUPERACION_CATALOGOS_GENESIS_17_MATERIALES_21_ELEMENTOS.md).
 
 **Corrección de estado:** ya no es correcto decir que los datos originales de 17 materiales y 21 elementos no se han recuperado. Están recuperados como archivos originales; lo que sigue pendiente es su evaluación científica, cotejo con `juego/datos/`, decisión de portado y pruebas. No se modificó ningún JSON ni runtime.
+
+
+## Actualización complementaria — conexión al runtime (reconstrucción 37)
+
+La reconstrucción 37 amplía el cotejo con el inventario de los diez JSON presentes en `juego/datos/`. Confirma que `perfiles_planetarios_genesis.json` conserva semánticamente los cinco perfiles del archivo histórico, con una conversión de arreglo a diccionario por ID y una capa visual separada. `Datos.ESQUEMAS` declara ocho catálogos; `microbios.json` y `sonidos.json` tienen vías de uso específicas que no deben confundirse con cobertura del validador genérico.
+
+Los JSON geoquímicos originales de 17 materiales y 21 elementos están recuperados en `archivo/GENESIS/proyecto_entrada_023/data/`, pero no figuran en los diez JSON de `juego/datos/`. No se ha demostrado su carga por otro sistema. El siguiente trabajo es rastrear consumidores y referencias, comparar IDs y decidir el portado; no copiar catálogos al runtime por duplicado.
