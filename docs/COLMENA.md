@@ -383,7 +383,7 @@ El PO entregó una fuente histórica de 856.213 bytes, 838.144 caracteres UTF-8 
 - [Mapa de las seis consolidaciones](bitacora_historica/MAPA_SEIS_CONSOLIDACIONES.md) — contenido y procedencia por parte.
 - [Cronología y decisiones](bitacora_historica/CRONOLOGIA_Y_DECISIONES.md) — evolución de concepto, EON/GENESIS/ORIGIN, etapas y decisiones recuperadas.
 - [Conflictos y estados](bitacora_historica/CONFLICTOS_Y_ESTADOS.md) — diferencias entre fuentes, vigencia, PR y criterios de aceptación.
-- [C.I.S.P.P.H. separado](bitacora_historica/CISPPH_SEPARADO.md) — contexto académico independiente; no transferir su contenido al juego.
+- [Frontera C.I.S.P.P.H.](bitacora_historica/CISPPH_SEPARADO.md) — nota mínima de separación; no reproduce datos ni documentación académica.
 - [Hallazgos históricos y huecos](bitacora_historica/HALLAZGOS_HISTORICOS_Y_HUECOS.md) — datos antiguos, semillas, entradas, prototipo HTML, ciencia, pruebas, arte y recuperaciones pendientes.
 - [Recuperación y grafo documental](bitacora_historica/RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — documentos, ZIP, ramas, PR, rutas y vacíos por recuperar.
 - [Índice de URLs originales](bitacora_historica/FUENTES_URL_ORIGINALES.md) — 127 apariciones / 86 direcciones únicas; una URL listada no significa validación de la fuente.
