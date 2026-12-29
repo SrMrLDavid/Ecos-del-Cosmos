@@ -121,6 +121,8 @@ La preparación PR #68 lotes 001–009 ya introduce contratos de anatomía, pres
 
 - **Cotejo del concepto temprano vs 1.0:** Reconstrucción 38 añade una medición preliminar: 214/243 unidades de oración coinciden exactamente tras normalización; 29 requieren revisión porque pueden estar reformuladas, agrupadas o retirar referencias nominales. La cobertura de tokens (95,56 % en subsecuencia común) es solo una métrica textual, no demuestra equivalencia semántica ni ausencia de pérdidas. La revisión manual de esas 29 unidades sigue pendiente.
 
+- **Clasificación preliminar de 29 unidades no idénticas:** Reconstrucción 38 separa reformulaciones, contenido distribuido y referencias nominales retiradas. No hay todavía una mecánica principal demostrablemente perdida; quedan dos puntos de revisión fina: «mapa compartido con otros animales» y el ciclo concreto de producción de recursos ligado al cuidado de criaturas.
+
 ## 9. Huecos prioritarios
 
 1. Custodia del documento bruto: resuelta para esta fuente. El original mixto se conserva en la fuente del usuario; no se sube íntegro al repositorio Ecos ni al repositorio C.I.S.P.P.H. sin una decisión de custodia neutral expresa. El hash y la revalidación están en `REGISTRO_LECTURA_E_INTEGRIDAD.md`.
