@@ -83,3 +83,10 @@ En esta sesión se comprobó directamente el archivo binario montado por la conv
 Se consultaron además las tarjetas Trello AUD-056, AUD-058 y BIT-001: las tres no tienen adjuntos de Trello. Por tanto, no se debe afirmar que los ZIP 009/010 o el HTML editable estén adjuntos a esas tarjetas. La búsqueda de tarjetas sí recupera referencias y descripciones históricas, pero no sustituye los binarios.
 
 La transferencia a GitHub sigue pendiente y no se intentó crear un sustituto textual. Dado que la fuente combina C.I.S.P.P.H. y Ecos del Cosmos, no se incorporará íntegra al repositorio del videojuego ni al académico sin una decisión explícita de custodia del PO. El expediente de Ecos conserva únicamente los derivados y la procedencia, manteniendo la frontera entre proyectos.
+
+
+## Revalidación de la carga recibida el 29-dic-2026
+
+Se volvió a leer íntegramente el archivo adjunto `Texto pegado.txt` en esta conversación y se verificaron sus bytes directamente. Coincide exactamente con la fuente ya registrada: 856.213 bytes, 838.144 caracteres UTF-8, 1.793 líneas, 1.792 terminadores CRLF y SHA-256 `3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c`. No constituye una séptima consolidación ni una fuente distinta: contiene las mismas seis consolidaciones y los bloques históricos ya inventariados.
+
+La lectura confirma que el archivo mezcla un bloque académico C.I.S.P.P.H. con material de Ecos del Cosmos. Se mantiene la decisión de custodia: conservar el original bruto en la fuente del usuario y no subirlo íntegro al repositorio del videojuego ni al repositorio académico. El expediente de Ecos contiene únicamente reconstrucciones, extractos pertinentes y trazabilidad. No se crea una copia textual que pretenda sustituir el original.
