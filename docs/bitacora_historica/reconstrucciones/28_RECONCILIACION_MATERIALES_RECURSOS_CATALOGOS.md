@@ -153,3 +153,8 @@ La búsqueda recursiva del árbol de `main` corrigió las rutas tentativas utili
 La reconstrucción 37 amplía el cotejo con el inventario de los diez JSON presentes en `juego/datos/`. Confirma que `perfiles_planetarios_genesis.json` conserva semánticamente los cinco perfiles del archivo histórico, con una conversión de arreglo a diccionario por ID y una capa visual separada. `Datos.ESQUEMAS` declara ocho catálogos; `microbios.json` y `sonidos.json` tienen vías de uso específicas que no deben confundirse con cobertura del validador genérico.
 
 Los JSON geoquímicos originales de 17 materiales y 21 elementos están recuperados en `archivo/GENESIS/proyecto_entrada_023/data/`, pero no figuran en los diez JSON de `juego/datos/`. No se ha demostrado su carga por otro sistema. El siguiente trabajo es rastrear consumidores y referencias, comparar IDs y decidir el portado; no copiar catálogos al runtime por duplicado.
+
+
+## Actualización — referencias cruzadas de planetas y materiales
+
+El cotejo automático de los cinco perfiles planetarios históricos contra el catálogo de 17 materiales confirma 20 referencias (cuatro por planeta), nueve IDs únicos y cero IDs huérfanos. Los IDs `resonita` y `criomita` están marcados como ficticios en el catálogo; no se deben tratar como sustancias reales. El resultado verifica integridad de referencias, no la plausibilidad científica de los parámetros.
