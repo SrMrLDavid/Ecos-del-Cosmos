@@ -120,9 +120,9 @@ La preparación PR #68 lotes 001–009 ya introduce contratos de anatomía, pres
 ## 9. Huecos prioritarios
 
 1. Custodia del documento bruto: resuelta para esta fuente. El original mixto se conserva en la fuente del usuario; no se sube íntegro al repositorio Ecos ni al repositorio C.I.S.P.P.H. sin una decisión de custodia neutral expresa. El hash y la revalidación están en `REGISTRO_LECTURA_E_INTEGRIDAD.md`.
-2. Comparación de los documentos maestros 1.0, 1.6 y el concepto 29, preservando anexos.
+2. Comparación de los documentos maestros 1.0, 1.6 y el concepto temprano: Reconstrucción 38 contiene cotejo temático/estructural y jerarquía de consulta; el diff palabra por palabra y la extracción exhaustiva de cambios de sentido siguen pendientes.
 3. Recuperación del libro I-001–I-019 y reconciliación I-020–I-032.
-4. Recuperación del prototipo HTML y los tres fragmentos GDScript.
+4. El análisis textual del prototipo HTML y los tres fragmentos GDScript ya está preservado en Documento Maestro 1.0 §19 y Reconstrucción 31; los binarios/códigos originales se consideran obsoletos y no son prioridad de recuperación por instrucción del PO.
 5. Reconciliación de ZIP 009/010/023, con árbol, archivos, hash, escenas y datos.
 6. Verificación detallada de subclaims, cifras, proxies y fuentes de CC-01–CC-55; vincular las filas con sistemas solo después de revisar la relevancia y etapa.
 7. Verificación de branches, PR, comentarios, reviews, checks y artefactos citados en el documento original.
