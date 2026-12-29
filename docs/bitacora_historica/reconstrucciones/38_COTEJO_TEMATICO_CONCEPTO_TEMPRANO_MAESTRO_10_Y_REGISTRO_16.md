@@ -140,3 +140,42 @@ Se hizo una comparación computacional adicional entre el concepto temprano (62.
 **Interpretación limitada:** estos porcentajes miden coincidencia textual tras normalización, no equivalencia semántica ni cobertura de ideas. No demuestran que cada matiz, ejemplo, restricción o intención del concepto temprano esté conservado. Tampoco permiten llamar «pérdida» a cada oración reformulada. Las 29 unidades no idénticas quedan como lista de revisión semántica: comprobar si su función está preservada, transformada, deliberadamente retirada o realmente ausente.
 
 **Siguiente paso:** revisar esas 29 unidades una por una y registrar su destino en una matriz de trazabilidad, sin duplicar contenido que ya esté en 1.0/1.6 y sin eliminar la formulación original del concepto temprano.
+
+
+## 9. Primera clasificación de las 29 unidades no idénticas
+
+Esta tabla no reemplaza la revisión completa de contexto. Resume el cotejo de cada unidad no idéntica con su coincidencia más cercana en el Documento Maestro 1.0.
+
+| Grupo | Contenido del concepto temprano | Hallazgo en 1.0 | Estado provisional |
+|---|---|---|---|
+| 1 | Presentación general que enumera muchas franquicias como inspiración | Se conserva el objetivo de combinar construcción, vida cotidiana, cuidado, evolución, supervivencia, exploración, enfermedades, océanos y misterio; la guía declara que se retiraron nombres comerciales | Referencias nominales retiradas; mecánicas generales preservadas |
+| 2 | Ciclo vital que comienza según especie/configuración/linaje; huevo e incubación | Aparece con formulación prácticamente idéntica en la sección 2 | Preservado |
+| 3 | Crecimiento desde nacimiento hasta madurez/familia/manada, ampliado a vida microscópica y espacial | Reorganizado con formulación más directa en sección 2 | Reformulado; contenido central preservado |
+| 4 | Organismos y Ecos de luz, vibración, sonido y energía | Aparece prácticamente idéntico en sección 3 | Preservado |
+| 5 | Presión de amenaza mediante incursiones, monstruos nocturnos o biomas corruptos, con identidad sonora/biológica | Se conserva la presión de supervivencia, incursiones, criaturas nocturnas, biomas corruptos y carácter sonoro/biológico; se reducen las referencias comparativas | Reformulado; mecánica preservada |
+| 6 | Variables de supervivencia: hambre, sed, energía, temperatura, descanso, lesiones, toxicidad, presión, radiación, oxígeno y atmósfera | Aparece prácticamente idéntico en sección 4 | Preservado |
+| 7 | Evolución por selección, mutación y herencia; modificación del organismo por partes | Se conserva selección/mutación/herencia y evolución modular por partes; se elimina la comparación nominal con Spore | Reformulado; mecánica preservada |
+| 8 | Construcción modular de bases y lista de piezas/estaciones | Aparece prácticamente idéntico en sección 5 | Preservado |
+| 9 | Experimentación científica como mecánica para resolver problemas | Aparece prácticamente idéntico en sección 6 | Preservado |
+| 10 | Paleontología/arqueología y hallazgos enterrados | Aparece prácticamente idéntico en sección 7 | Preservado |
+| 11 | Desastres naturales y cósmicos que alteran mapas/poblaciones/asentamientos/rutas | Se mantiene en sección 8 con reorganización menor | Reformulado; contenido central preservado |
+| 12 | Colonización, asentamientos, comercio, comunidades, estaciones y alianzas | Se conserva en sección 9 | Reformulado; contenido central preservado |
+| 13 | Dimensiones como zonas especiales con reglas/diseños originales | Se conserva la función de dimensiones especiales y el principio de diseño original; se omite la frase comparativa sobre no copiar | Reformulado; contenido central preservado |
+| 14 | Multijugador masivo y universo social compartido condicionado por infraestructura | Aparece prácticamente idéntico en sección 10 | Preservado |
+| 15 | Accesibilidad como principio central desde el inicio | Aparece prácticamente idéntico en sección 11 | Preservado |
+| 16 | Estabilidad técnica: no confundir anomalías con errores de programación | Aparece en sección 12 | Preservado |
+| 17 | Referencias como orientación, no como copia | La guía de 1.0 lo formaliza como regla general y retira nombres comerciales | Preservado como principio |
+| 18 | Simuladores de navegador: mapa compartido con otros animales | Hay funciones sociales y de compartir descubrimientos, pero no se identificó todavía una equivalencia explícita de «mapa compartido con otros animales» | Parcial; revisar si era una mecánica independiente |
+| 19 | Simuladores de dinosaurios/animales: crecer en ecosistema y que morir tenga consecuencias | Supervivencia, depredación, heridas, muerte y consecuencias ecológicas aparecen en varias secciones | Preservado de forma distribuida; no como una sola frase |
+| 20 | Evolución desde formas simples | Forma parte de la visión central de la sección 1 y de evolución/biología | Preservado |
+| 21 | Construcción, recolección, fabricación y defensa | Aparece como conjunto de sistemas en secciones 1, 5 y 12 | Preservado |
+| 22 | Cultivo y vida cotidiana | Agricultura, crianza, fabricación y vida cotidiana están organizadas en la sección 5 | Preservado |
+| 23 | Cuidado de criaturas y producción de recursos | Cuidado/crianza y producción aparecen en sección 5 y sistemas relacionados | Preservado de forma distribuida; comprobar el ciclo concreto de producción |
+| 24 | Interacción con especies y progresión de supervivencia | Interacción, domesticación, evolución y supervivencia aparecen en secciones 1, 4 y 5 | Preservado de forma distribuida |
+| 25 | Viajar y descubrir sistemas | Exploración espacial, sistemas y descubrimientos aparecen en secciones 1, 9 y 12 | Preservado |
+| 26 | Enfermedades y propagación | Medicina, epidemiología y propagación aparecen en secciones 6 y 7 | Preservado |
+| 27 | Descubrir mundos extraños, ruinas, jefes y misterios | Se conserva en el alcance y en las secciones de arqueología, exploración y dimensiones | Preservado |
+| 28 | Empezar con prototipos pequeños y probar movimiento, supervivencia, célula, criatura y sonido | Aparece prácticamente idéntico en sección 14 | Preservado |
+| 29 | Síntesis emocional: calma/tensión, belleza/horror, crianza/supervivencia, ciencia/misterio y música como energía/comunicación/ecología/memoria | La síntesis de identidad de la sección 13 conserva la mayor parte de estas relaciones; se retiran comparaciones nominales y parte del cierre retórico | Preservado en lo esencial; revisar matices de tono |
+
+**Resultado provisional:** no se ha encontrado todavía una mecánica principal claramente perdida en estas 29 unidades. La mayoría son reformulaciones, contenido distribuido entre secciones o referencias comerciales retiradas según la guía de 1.0. Quedan dos comprobaciones finas: el significado exacto de «mapa compartido con otros animales» y el ciclo concreto de producción de recursos asociado al cuidado de criaturas. No declarar cierre semántico hasta revisar el contexto completo de ambos documentos y confirmar esos dos puntos.
