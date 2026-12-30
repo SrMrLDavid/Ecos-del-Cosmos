@@ -237,3 +237,8 @@ La sexta parte también contiene procedencia de iVoyager, un índice 3rd Party y
 - PlanetLOD y otros módulos LOD externos: referencia separada; validar API, licencia, versión, compatibilidad y rendimiento antes de integración.
 
 Estos recursos no deben desaparecer en una limpieza ni pasar a runtime por aparecer en el inventario. Su estado se clasifica por procedencia/licencia/consumidor y evidencia.
+
+
+## Siguiente nivel de navegación — Reconstrucción 53
+
+La [Reconstrucción 53 — índice granular de cobertura](53_INDICE_GRANULAR_COBERTURA_TEMAS_FUENTE_Y_DESTINOS.md) desglosa por familias las seis consolidaciones: hardware, tablero, entradas, biología, PR31, audio, E008, Spore, microhábitats, aceptación 010A, cinemática, Admin, I-029–I-031, N1/Thrive, iVoyager, PR68 y protocolo operativo. Sirve para localizar cada tema y su destino, sin duplicar el contenido especializado.
