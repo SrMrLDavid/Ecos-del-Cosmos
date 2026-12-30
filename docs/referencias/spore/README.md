@@ -24,6 +24,8 @@ git clone --recurse-submodules https://github.com/SrMrLDavid/Ecos-del-Cosmos.git
 
 ## Contenido documental centralizado aquí
 
+- [Auditoría del repositorio privado Spore — 29-dic-2026](../../auditorias/AUDITORIA_REPOSITORIO_SPORE_PRIVADO_2026-12-29.md) — cotejo exacto de los manifiestos Game & Graphics (49.994 rutas) y Audio (29.771), estado de PR #4/#5, submódulo, LFS y límites de verificación.
+
 - [Índice maestro](INDICE_MAESTRO.md)
 - [Estudio 001 — animación, anatomía, editor, células y VFX](estudios/2026-12-18_ESTUDIO_001_primera_lectura.md)
 - [Estudio 002 — UI, editor de criaturas y mapas de piel](estudios/2026-12-18_ESTUDIO_002_muestras_visuales_UI_editor_y_piel.md)
