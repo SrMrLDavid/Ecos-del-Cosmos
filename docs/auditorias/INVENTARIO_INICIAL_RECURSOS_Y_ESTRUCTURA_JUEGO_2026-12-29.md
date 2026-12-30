@@ -1,0 +1,127 @@
+# Inventario inicial de recursos y estructura de juego — 2026-12-29
+
+> Estado: inventario estructural inicial; no es una auditoría completa de contenido, licencia, integridad binaria ni funcionalidad.
+> Rama: `auditoria/inventario-integracion-recursos-2026-12-29`
+> Base examinada: `main` en `a09e6102446679c040c282407b2ab6171a47163c`.
+> Alcance: árbol Git completo bajo `juego/`; se preservan los archivos originales y no se cambia runtime.
+
+## 1. Objetivo
+
+Establecer una línea base verificable para ordenar e integrar scripts, escenas, imágenes, modelos, texturas, audio, datos, prototipos y componentes externos. El inventario debe permitir relacionar cada recurso con su procedencia, licencia, dependencias, estado y posible uso en Ecos del Cosmos.
+
+Este documento no autoriza eliminar, mover, sobrescribir ni incorporar recursos protegidos. Los elementos antiguos no se consideran inútiles por su antigüedad; primero se estudian.
+
+## 2. Método y alcance
+
+Se consultó el árbol recursivo completo de GitHub para el SHA indicado. El árbol devolvió 14.417 entradas en el repositorio, sin truncamiento; 14.204 entradas pertenecen a `juego/`. Los conteos de extensiones corresponden a blobs del árbol, no a recursos necesariamente utilizables en runtime.
+
+No se ha descargado ni abierto cada archivo. Por ello, los conteos siguientes son inventario de rutas/extensiones y no certifican que un archivo binario sea válido, completo, no duplicado o legalmente redistribuible.
+
+## 3. Línea base de scripts y escenas
+
+| Grupo | Cantidad | Interpretación inicial |
+|---|---:|---|
+| GDScript bajo `juego/` | 596 | Total de scripts detectados por extensión. |
+| Bajo directorios con `.gdignore` | 403 | Excluidos de importación normal de Godot; no son basura ni deben borrarse. |
+| `juego/scripts/` | 56 | Núcleo canónico candidato a revisión funcional. |
+| `juego/pruebas/` | 44 | Scripts de pruebas; separar de runtime. |
+| Fuera de los tres grupos anteriores | 93 | Requieren clasificación individual de procedencia, consumidor y función. |
+| Escenas `.tscn` | 592 | Conteo de blobs; falta identificar escenas activas, prototipos, demos y addons. |
+
+Los 93 scripts no se deben etiquetar en bloque como código propio ni como código externo. El inventario anterior detectó familias que requieren investigación separada:
+
+- `tree/`, `tree_components/`, `ui/`, `ui_components/`, `ui_widgets/`, `static_utils/`, `singletons/`, `program_components/`, `init/`: familias amplias de arquitectura, visualización, UI, utilidades e inicialización; hay indicios de procedencia I Voyager en parte de ellas, pero no se ha demostrado para cada archivo.
+- `Nodes/`, `Utilities/`, `voxel_*.gd`, `vox_importer.gd`: familia relacionada con Voxel Destruction; requiere comprobar licencia, dependencias y uso real.
+- `character/`, `waypoints/`, `double_clip/`, `binding.gd`, `settings.gd`, `collision_layers.gd`, `editor_settings_description.gd`, `Main.gd`, `Quadrant.gd`, `ColPol.gd`: procedencia y consumidores pendientes de verificar.
+
+La clasificación de estos grupos es una hipótesis de trabajo, no una atribución definitiva.
+
+## 4. Inventario por extensión
+
+Conteos de blobs bajo `juego/` obtenidos del árbol Git:
+
+| Extensión | Cantidad | Extensión | Cantidad |
+|---|---:|---|---:|
+| `.uid` | 2.033 | `.cs` | 1.709 |
+| `.hpp` | 1.657 | `.import` | 1.376 |
+| `.png` | 945 | `.h` | 916 |
+| `.gd` | 596 | `.tscn` | 592 |
+| `.cpp` | 425 | `.rs` | 395 |
+| `.svg` | 221 | `.tres` | 159 |
+| `.webp` | 132 | `.c` | 113 |
+| `.gdshader` | 94 | `.ogg` | 75 |
+| `.jpg` | 69 | `.json` | 66 |
+| `.mesh` | 64 | `.ttf` | 52 |
+| `.po` | 52 | `.gdshaderinc` | 46 |
+| `.glb` | 39 | `.wav` | 35 |
+| `.py` | 34 | `.mat` | 34 |
+| `.obj` | 26 | `.csv` | 19 |
+| `.gif` | 11 | `.mp3` | 5 |
+| `.jpeg` | 3 | `.fbx` | 1 |
+| `.gltf` | 1 | otras extensiones | restantes |
+
+El árbol contiene 1.552 rutas con extensiones de imagen, modelo o audio dentro de la selección inicial (PNG/JPG/JPEG/WEBP/SVG/GLB/GLTF/OBJ/FBX/BLEND/WAV/OGG/MP3/FLAC). Esta cifra incluye iconos, documentación, recursos de addons, ejemplos y posibles punteros LFS; no equivale a 1.552 recursos artísticos propios listos para el juego.
+
+## 5. Riesgo importante: punteros Git LFS
+
+En el inventario aparecen archivos con tamaños de blob cercanos a 130 bytes, especialmente bajo `assets/concept_art/` y `assets/models/`. Esos tamaños son compatibles con punteros Git LFS, no con el tamaño del recurso binario final. Por tanto:
+
+- No evaluar resolución, calidad, geometría, duración o integridad usando el tamaño del puntero.
+- Confirmar `.gitattributes`, OID y tamaño declarado de cada objeto LFS.
+- Verificar disponibilidad del objeto antes de afirmar que un recurso puede abrirse o integrarse.
+- No modificar ni migrar LFS durante esta fase de inventario.
+
+La presencia de punteros es una señal para una auditoría específica, no prueba por sí sola de que los objetos estén ausentes.
+
+## 6. Familias de contenido que requieren inventario propio
+
+1. **Arte y referencias:** `assets/concept_art/`, `images/`, `readmeImages/`, `_media/` y demás imágenes. Separar arte de concepto, capturas de documentación, iconos de addons, texturas y referencias externas.
+2. **Modelos y geometría:** `assets/models/`, `meshers/`, `terrain/`, `resources/`, formatos GLB/GLTF/OBJ/FBX/MESH/VOX y sus materiales. Registrar si son modelos propios, demos, pruebas o terceros.
+3. **Materiales y shaders:** `materials/`, `recursos_materiales/`, `shaders/`, archivos TRES/MAT/GDSHADER/GLSL/WESL. Revisar compatibilidad con Godot 4.7.2 y renderer Compatibility antes de adoptar.
+4. **Audio:** `audio/`, `sounds/` y blobs OGG/WAV/MP3. Distinguir audio de juego, demos, addons, material de referencia y recursos sin licencia confirmada.
+5. **Escenas y prototipos:** `escenas/`, `Scenes/`, `demo/`, `samples/`, `test/`, `tests/`, `pruebas/`. Identificar escenas alcanzables desde el flujo inicial y escenas aisladas.
+6. **Código multitecnología:** GDScript, C#, C/C++, Rust, Python, JS/TS, CMake/SCons y proyectos auxiliares. No asumir que todos pertenecen al runtime Godot.
+7. **Datos y localización:** JSON/CSV/TSV/PO y tablas. Vincular cada conjunto de datos con su consumidor y validador.
+
+## 7. Clasificación que se aplicará a cada recurso
+
+Cada entrada del inventario detallado tendrá, cuando se pueda demostrar:
+
+- Ruta y SHA del blob en el commit de referencia.
+- Tipo y formato real.
+- Familia y propósito.
+- Procedencia: propio, tercero identificado, derivado, desconocido.
+- Licencia/permiso y restricciones de redistribución.
+- Dependencias, referencias y consumidor(es).
+- Estado: activo, prototipo, demo, test, documentación, referencia, duplicado probable, obsoleto o sin clasificar.
+- Compatibilidad técnica y limitaciones de rendimiento.
+- Decisión: integrar, adaptar, reescribir, conservar como referencia, aislar o retirar tras aprobación.
+- Prueba y evidencia de validación.
+
+No se marcará un elemento como duplicado, obsoleto, inutilizable o seguro para redistribución sin evidencia suficiente.
+
+## 8. Siguientes lotes de trabajo
+
+| Lote | Alcance | Criterio de cierre |
+|---|---|---|
+| INV-01 | Los 93 GDScript fuera de scripts/pruebas/`.gdignore` | Cabecera, clase, dependencias, licencia/procedencia y consumidor revisados por archivo o incertidumbre explícita. |
+| INV-02 | 56 scripts canónicos y escenas conectadas | Mapa de llamadas, escenas consumidoras, autoloads, estado de integración y riesgos. |
+| INV-03 | Imágenes y concept art | Identidad del recurso, dimensiones reales cuando el binario esté disponible, duplicados, procedencia y destino. |
+| INV-04 | Modelos, mallas y materiales | Formato, importación, dependencias, licencia y compatibilidad. |
+| INV-05 | Audio y fuentes | Formato, duración, uso, derechos y compatibilidad. |
+| INV-06 | Demos, addons y proyectos externos | Procedencia, licencia, aislamiento, dependencias y decisión de conservación. |
+| INV-07 | Cruce con bitácora y Spore | Relación fuente → investigación → decisión → implementación original → prueba. |
+
+## 9. Salvaguardas
+
+- No se movieron, borraron ni modificaron recursos de `main/juego`.
+- No se modificó el repositorio privado de Spore ni su submódulo.
+- No se modificó C.I.S.P.P.H.
+- No se modificó el runtime ni los guardados.
+- La PR documental #69 permanece independiente y sin fusionar.
+- Este inventario no autoriza integrar contenido de Spore protegido ni distribuirlo.
+- Las integraciones futuras se harán en ramas aisladas, con pruebas y revisión antes de cualquier merge.
+
+## 10. Estado
+
+Este primer corte confirma que el repositorio contiene varias familias tecnológicas y de contenido coexistiendo bajo `juego/`. La tarea siguiente no es mover carpetas masivamente: es completar la procedencia y el mapa funcional por lotes, empezando por los 93 scripts no ubicados en los directorios canónicos de scripts/pruebas ni dentro de directorios ignorados por Godot.
