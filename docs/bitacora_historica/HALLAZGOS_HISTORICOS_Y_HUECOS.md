@@ -180,3 +180,20 @@ La Reconstrucción 47 aporta una pasada específica de cronología y dependencia
 - **Corte vivo 29-dic:** las PR consultadas (incluida #69) seguían abiertas, draft y no fusionadas. PR #69 tenía 195 archivos, 411 commits, +24.298/−11, y comparación main/branch divergente 411 ahead / 1 behind. Esos números son un snapshot, no una medida del avance funcional.
 
 Persisten huecos: paquete 038 v2, diffs completos y atribución por commit, comentarios/reviews, CI/logs y artefactos de PR antiguas, CRC/SHA/comparación binaria de ZIP, y conciliación con partes 3–6. No convertir este primer mapa de dependencias en una auditoría completa de todas las ramas o PR.
+
+
+## Reconciliación de la tercera consolidación (29-dic-2026)
+
+La Reconstrucción 48 compara la tercera parte con los documentos especializados ya existentes y evita convertir las ideas en funcionalidades afirmadas. Sus conclusiones principales:
+
+- R-01/R-02 y evolución no reducible a una tienda de ADN están preservadas en Reconstrucción 02. Se mantiene que flagelos bacterianos, archaella arqueanas, cilios eucariotas, seudópodos y fagocitosis no son intercambiables; atmósfera primordial anóxica es referencia, no condición universal.
+- Muerte del individuo, continuidad por descendiente viable, posible extinción de linaje y conservación del cuaderno están registradas; porcentajes de pérdida de ADN siguen sin aprobarse. Dormancia no resucita individuos muertos.
+- IA ecológica por etapa está documentada como dirección; PR #31 es un microbio sensorial limitado, no un ecosistema autónomo. Las poblaciones complejas se reservan para etapas posteriores.
+- Ecos/resonancias se entienden como sistema de comunicación y exploración; la firma sonora por especie requiere sonido original, variedad y escucha real.
+- Taxonomía, ancestros, convergencia, pérdidas y transferencia horizontal tienen destino en Reconstrucción 02; falta un modelo concreto de datos que mantenga relaciones de linaje y redes de HGT.
+- Reproducción diferenciada, virus/parasitismo y simbiosis están documentados como líneas futuras; comer no equivale a infección, parasitismo, simbiosis ni transferencia genética.
+- Catástrofes multiescala e ideas I-021/I-022 están preservadas; I-030/I-031 siguen como teoría/propuesta en Reconstrucción 42. Falta matriz de propagación y consecuencias locales.
+- El giro hacia experiencia curiosa está descrito, pero faltan microbucles de juego verificables. La dirección artesanal global ya aparece en Reconstrucción 05.
+- PR #35/#36 son las primeras formulaciones 010A/010B en ramas abiertas/borrador/no fusionadas. 010C–010G solo son un plan provisional en la fuente. Posteriores 010A.x no deben asumirse como la misma rama ni como una secuencia aceptada sin diff.
+
+Se verificaron metadatos de PR #15–#17, #21–#24, #26, #28 y #35–#37. La verificación no cubre todos sus diffs, comentarios, workflows, artefactos ni pruebas. Continúan abiertos el cotejo de partes 4–6 y la verificación primaria de fuentes de esta parte.
