@@ -151,3 +151,14 @@ Estos recursos son candidatos concretos de integración por fase: perfiles de en
 - `sounds/` y audio extra: revisar fuente, licencia y escucha; preservar la intención de audio orgánico y evitar pitidos repetitivos.
   
 **No se debe eliminar ningún recurso por esta auditoría.** Tampoco basta con quitar `.gdignore`: la integración requiere consumidor de juego, calidad adaptable, fallback, pruebas y métricas. Consultar el [plan de integración total](../PLAN_INTEGRACION_TOTAL_CAPACIDADES_Y_RECURSOS.md).
+
+
+## Addendum — recálculo de tamaños de cuarentena en main — 29-dic-2026
+
+Recuento recursivo del árbol main SHA a09e6102446679c040c282407b2ab6171a47163c, con 13.357 archivos (blobs) bajo juego/ y 44 marcadores .gdignore:
+
+- Bajo los 44 directorios ignorados: **11.593 archivos**, 254.661.547 bytes (254,66 MB decimales / 242,86 MiB).
+- Fuera de esos directorios: **1.764 archivos**, 59.432.333 bytes (59,43 MB decimales / 56,68 MiB).
+- Total sumado desde tamaños de blobs: 314.093.880 bytes (314,09 MB / 299,54 MiB).
+
+Frente al corte del 27-dic descrito arriba (11.620/1.722), este árbol contiene 15 blobs más en total; el conteo bajo carpetas ignoradas baja 27 y el elegible sube 42. No se ha hecho en esta pasada un diff path-by-path de los 69 movimientos netos de clasificación para atribuir cada cambio. Las cifras de bytes son sumas de tamaños de blobs, no tamaño del clon comprimido, descarga Git, caché .godot, tiempo de importación ni consumo de RAM/FPS. El resultado refuerza la regla ya escrita en este informe: no borrar ni activar directorios por volumen; revisar familias, licencias, consumidores y destino de fase.
