@@ -387,3 +387,10 @@ Por tanto, la descripción exacta es:
 - PR privada #5: documentación adicional de estudios/inventario, abierta/draft/no fusionada en el corte; la copia pública centralizada no significa que esa PR privada se fusionara.
 
 El corte inicial de Reconstrucción 49 sigue siendo correcto para main del repositorio privado, pero incompleto si se interpreta como el total del snapshot de referencia. Esta aclaración sustituye cualquier ambigüedad sobre dónde están Audio y Player Creations.
+
+
+## Addendum de continuidad de ideas — I-019 e I-021–I-024 (29-dic-2026)
+
+La parte 6 conserva una observación histórica según la cual en aquel momento no se habían localizado I-021–I-024. La reconciliación posterior de vigencia en Reconstrucción 42 ya encontró su procedencia: PR #14, como snapshot independiente que no aparece en PR #33. Por tanto, esas fichas no son un hueco actual de cobertura; la frase de la parte 6 se mantiene como fotografía de aquella fecha, y Reconstrucción 42 es la referencia posterior para su estado.
+
+I-019 también tiene un límite de diseño adicional: el concepto del editor inmersivo fue aprobado por el PO el 13-dic-2026, pero su ubicación en la estructura (alternativas A/B/C) quedó pendiente de decisión/diseño antes de E011. La aprobación conceptual no define por sí sola arquitectura, interfaz, fecha de fase ni implementación.
