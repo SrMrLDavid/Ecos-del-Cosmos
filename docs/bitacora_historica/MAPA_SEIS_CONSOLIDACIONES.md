@@ -108,3 +108,13 @@ Se cotejaron las seis consolidaciones con el expediente de reconstrucciones y co
 - La parte 1 confirma que el alcance cósmico general no debe convertirse automáticamente en alcance de ORIGIN 001. También conserva la evolución desde prototipos 2D hacia la meta 3D, sin borrar los prototipos previos.
 - **Pendiente:** matrices concretas para catálogo cósmico y cinco hábitats; cotejo de ZIP/commits 009–023; paridad actual 2D/3D; localización de originales HTML; cronología de 024–038; verificación de referencias y pruebas físicas/auditivas.
 - Esta actualización no declara completa la integración de la bitácora ni modifica main.
+
+
+## Actualización de cronología y linajes de PR — partes 1 y 2 (29-dic-2026)
+
+- [Reconstrucción 47](reconstrucciones/47_CRONOLOGIA_ENTRADAS_GENERACIONES_Y_LINAJES_PR_PARTES_1_2.md) separa GENESIS, EON y ORIGIN; distingue Entrada oficial, subentrega 005A/010A, compilación interna (DB/Build) y PR de GitHub.
+- Corrige la lectura de los archivos de progreso con el historial vivo: `PROGRESO.md` raíz recoge ORIGIN 001–011 desde 07-dic; `docs/PROGRESO.md` conserva EON Entrada 012 en dos apuntes históricos y addenda posteriores. La frase anterior que atribuía EON 001–011 al archivo raíz se conserva como diagnóstico previo, pero queda reemplazada por esta verificación de contenido/historial.
+- Preserva la objeción del PO a convertir automáticamente 024–038 en quince hitos; 038 v2 queda como paquete/informe histórico no recuperado ni auditado de forma independiente. La PR #38 se identifica como investigación y no como Entrada 038.
+- La revisión de metadatos confirma ramas 005A–005F independientes sobre una base común; #56/#57 paralelas; #60→#61→#62 en cadena; #29→#30; #32→#33/#34; #53→#54. Las PR consultadas estaban abiertas, draft y no fusionadas en el corte 29-dic-2026.
+- El estado dinámico de PR #69 en ese corte: abierta/draft/no fusionada, 195 archivos, 411 commits, +24.298/−11 y comparación divergente con main (411 ahead / 1 behind). El cuerpo de la PR contiene conteos históricos anteriores y no debe confundirse con el estado vivo.
+- Esta reconstrucción cubre la cronología y las relaciones iniciales de las partes 1–2; no valida todos los diffs, artefactos ni pruebas y no cierra la integración total.
