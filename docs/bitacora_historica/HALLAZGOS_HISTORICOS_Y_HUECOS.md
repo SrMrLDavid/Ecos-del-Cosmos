@@ -166,3 +166,17 @@ La Reconstrucción 46 añade un mapa temático de contenido que no debe quedar r
 Huecos nuevos/precisados: matriz del catálogo cósmico; definición química y jugable de los cinco hábitats; contrato de Estática; recuperación/cotejo del código HTML original; cotejo binario por ZIP/commit de 009–023; paridad actual de sistemas; versión exacta de Entrada 016; cronología verificable 024–038; fichas de licencias y adaptaciones de referencias; pruebas reales de rendimiento y audio. La matriz histórica de paridad 2D/3D se reconoce expresamente como preliminar, no exhaustiva.
 
 La parte 2 distingue una propuesta para Entrada 016 del ZIP parcial que solo incorporó audio por planeta y Estática reducida. No atribuir a ese paquete materiales naturales, refugios por niveles ni derrumbes sin verificar otro artefacto. Las descripciones del HTML y de Entradas anteriores tampoco prueban presencia en el runtime actual.
+
+
+## Cronología, versiones y linajes de PR — cotejo adicional (29-dic-2026)
+
+La Reconstrucción 47 aporta una pasada específica de cronología y dependencias para las dos primeras consolidaciones:
+
+- **Generaciones:** GENESIS (1.ª), EON (2.ª, cerrada) y ORIGIN (3.ª, actual) son generaciones diferentes. El material GENESIS/EON se conserva como historia y referencia; no se porta automáticamente al runtime ORIGIN.
+- **Progreso:** el historial de `PROGRESO.md` raíz comienza con el reinicio ORIGIN Entrada 001 del 07-dic y recoge Entradas 001–011; `docs/PROGRESO.md` conserva EON Entrada 012 (pausa y reconstrucción de cimientos) y addenda posteriores. Una atribución previa de la línea EON 001–011 al archivo raíz no coincide con el contenido/historial Git consultados.
+- **Numeración:** el PO rechazó convertir automáticamente 024–038 en quince hitos; el índice de Registro 1.5 contenía contradicción de fechas/índice en relación con 038 v2. El informe 038 v2 y sus números (78 scripts, 127 comprobaciones, ocho pruebas) quedan atribuidos a la fuente histórica, no certificados. Falta recuperar su paquete exacto y comprobarlo.
+- **No confundir números:** PR #38 es un documento de investigación; no representa la Entrada histórica 038 v2. Entrada 100 tampoco cambia de fase de desarrollo por su número.
+- **Linajes de PR:** PR #10–#14 comparten base documental y no heredan cambios entre sí; #29→#30; #32→#33 y #34; #53→#54; #56 y #57 son ramas paralelas; #60→#61→#62 es una cadena de bases. #63, #68 y #69 son líneas separadas sobre main.
+- **Corte vivo 29-dic:** las PR consultadas (incluida #69) seguían abiertas, draft y no fusionadas. PR #69 tenía 195 archivos, 411 commits, +24.298/−11, y comparación main/branch divergente 411 ahead / 1 behind. Esos números son un snapshot, no una medida del avance funcional.
+
+Persisten huecos: paquete 038 v2, diffs completos y atribución por commit, comentarios/reviews, CI/logs y artefactos de PR antiguas, CRC/SHA/comparación binaria de ZIP, y conciliación con partes 3–6. No convertir este primer mapa de dependencias en una auditoría completa de todas las ramas o PR.
