@@ -240,3 +240,12 @@ Se comprobó que `gui/`, `solar_system/`, `props/`, `shaders/`, `textures/`, `ad
 El shader `planet_ground.gdshader` incluye fragmentos de Zylann para Transvoxel, LOD fade y virtual texturing; los materiales rocoso/vegetal requieren mapas de textura que también están aislados. `props/` conserva mallas OBJ de roca, piedra y césped, y tiene su escena demostrativa. `gui/background_blur.gdshader` usa lectura de textura de pantalla, pero el HUD actual no depende de él.
 
 Conclusión: preservar el módulo como experimento recuperable; no reactivar carpetas enteras ni copiar shaders/materiales como si fueran autónomos. El informe describe rutas, SHA y un plan de recuperación selectiva: [INV-03E — módulos heredados y dependencias aisladas](INV-03E_MODULOS_HEREDADOS_SHADERS_MATERIALES_Y_DEPENDENCIAS_AISLADAS_2026-12-30.md).
+
+
+## INV-03F — Archivos de audio sin consumidor confirmado (30-dic-2026)
+
+Se rastrearon `juego/audio/burbuja.ogg` y `pulso_eco.ogg`: ambos existen como blobs Git normales con sidecars Ogg Vorbis, pero no están en `datos/sonidos.json` ni se localizaron como cargas explícitas en la puerta activa, cinemática, Protocélula, módulo de superficie ni herramientas de audio revisadas. El antiguo módulo GENESIS 023 genera notas mediante `AudioStreamGenerator` y JSON; tampoco explica estos archivos.
+
+Sus nombres son candidatos semánticos para los ambientes de burbujas y el pulso del Eco, pero no hay relación confirmada. Se conservan sin mover ni borrar. Queda pendiente decodificar metadatos, escuchar comparativamente con las recetas actuales, verificar procedencia/licencia y buscar la historia de incorporación.
+
+Informe completo: [INV-03F — archivos sin consumidor confirmado: burbuja y pulso del Eco](INV-03F_AUDIO_ARCHIVOS_SIN_CONSUMIDOR_CONFIRMADO_BURBUJA_PULSO_ECO_2026-12-30.md).
