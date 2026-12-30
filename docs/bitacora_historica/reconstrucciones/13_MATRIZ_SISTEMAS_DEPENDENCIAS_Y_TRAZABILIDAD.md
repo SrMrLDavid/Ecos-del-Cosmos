@@ -72,3 +72,12 @@ La preparación posterior de PR #68 retoma varios problemas identificados en 005
 - Auditorías de arquitectura → contratos compartidos con simulaciones especializadas por etapa.
 
 La preparación debe mantener una autoridad por responsabilidad y conservar los módulos existentes. Un contrato compartido no implica que una protocélula y un organismo multicelular utilicen la misma física, anatomía o locomoción. Los detalles de PR #68, su validación y sus límites se registran en Reconstrucción 43.
+
+
+## Addendum Parte 6 — niveles de integración, núcleo de supervivencia y PR #68
+
+La Reconstrucción 51 establece tres niveles distintos: archivo de referencia, preparación de integración (código/datos originales fuera de runtime) e integración al juego (consumidores, tests, rendimiento y aceptación). PR #68 pertenece al segundo nivel.
+
+La misma parte registra el núcleo matemático de supervivencia ambiental GENESIS añadido a main en la rama histórica mediante abbc9f3 (sim_supervivencia.gd y prueba_supervivencia_ambiental.gd). Incluye presiones parciales de gases, hipoxia/hiperoxia/toxicidad, estrés térmico, oxígeno/energía/salud/agotamiento, día/noche, descanso y persistencia tras colapso. La validación de workflow 52197059831 (código 472165e0d24274664839fb8a59b593c2126ffc21) reportó SUCCESS y 16 capturas, pero el informe indicaba que todavía no había consumidor conectado a mundo_jugable.gd, jugador.gd o Partida. Por tanto era núcleo probado, no sistema de supervivencia experimentable desde el juego.
+
+No perder las funciones complementarias del modelo anterior: geometría/protección de refugios, paredes/techos, HUD/barras, iluminación/ciclo solar, entrada/eventos, colapso/reaparición y persistencia de partida. Separar el núcleo no autoriza a borrar esos comportamientos; hay que conectarlos o preservarlos en módulos responsables.
