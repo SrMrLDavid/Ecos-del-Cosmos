@@ -394,3 +394,18 @@ El corte inicial de Reconstrucción 49 sigue siendo correcto para main del repos
 La parte 6 conserva una observación histórica según la cual en aquel momento no se habían localizado I-021–I-024. La reconciliación posterior de vigencia en Reconstrucción 42 ya encontró su procedencia: PR #14, como snapshot independiente que no aparece en PR #33. Por tanto, esas fichas no son un hueco actual de cobertura; la frase de la parte 6 se mantiene como fotografía de aquella fecha, y Reconstrucción 42 es la referencia posterior para su estado.
 
 I-019 también tiene un límite de diseño adicional: el concepto del editor inmersivo fue aprobado por el PO el 13-dic-2026, pero su ubicación en la estructura (alternativas A/B/C) quedó pendiente de decisión/diseño antes de E011. La aprobación conceptual no define por sí sola arquitectura, interfaz, fecha de fase ni implementación.
+
+
+## Navegación a fuentes especializadas
+
+- [Estudio N1/Thrive](../../ESTUDIO_N1_THRIVE_BIBLIOTECAS_Y_PATRONES.md)
+- [Inventario de componentes externos](../../INVENTARIO_COMPONENTES_EXTERNOS_EN_JUEGO.md)
+- [Decisión técnica de GDScript/Rust/Godot](../../DECISION_TECNICA_LENGUAJES_Y_RUST_GODOT_2026-12-26.md)
+- [Plan de reorganización de main](../../PLAN_MAIN_REORGANIZACION_RUST_LOCALIZACION_Y_CINEMATICA_2026-12-26.md)
+- [Auditoría 010A.6.x, N1 y recursos](../../auditorias/AUDITORIA_RECONCILIACION_010A6X_MAIN_N1_Y_RECURSOS_2026-12-27.md)
+- [Archivo central de referencias Spore](../../referencias/spore/README.md)
+- [Índice maestro de referencias Spore](../../referencias/spore/INDICE_MAESTRO.md)
+- [Colmena](../../COLMENA.md)
+- [Preparación de capacidades 001–009, PR #68](https://github.com/SrMrLDavid/Ecos-del-Cosmos/tree/preparacion/integracion-capacidades-v1/preparacion_integracion)
+- [Reconstrucción de 005F y capacidades](43_RECONCILIACION_005F_Y_PREPARACION_CAPACIDADES_001_009.md)
+- [Matriz transversal de las seis consolidaciones](52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md)
