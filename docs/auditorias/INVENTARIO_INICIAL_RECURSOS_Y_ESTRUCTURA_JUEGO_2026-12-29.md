@@ -267,3 +267,10 @@ La evidencia importante es que `juego/src/` contiene archivos exactos de OpenSpo
 Se detectó una brecha documental: `juego/gpl.txt` contiene el texto genérico GPLv3 de Thrive, pero el aviso de proyecto `Thrive/LICENSE.txt` con titular, GPL-3.0-or-later y excepción no está presente bajo ese nombre; el `juego/LICENSE.txt` local es Apache 2.0 de I, Voyager, no una licencia global. No se hicieron cambios de licencias ni se trasladó código.
 
 Informe completo: [INV-04B — mapa de procedencia, licencias y subproyectos mezclados](INV-04B_MAPA_PROCEDENCIA_LICENCIAS_Y_SUBPROYECTOS_MEZCLADOS_2026-12-30.md).
+
+
+## INV-04C — Referencias C# heredadas y submódulos ausentes (30-dic-2026)
+
+La lectura de `ECOS.csproj` y `ThriveScriptsShared.csproj` confirma rutas heredadas sin destino literal: piden `RevolutionaryGamesCommon/` aunque la copia local se llama `EquipoSinNombre/`, y referencias a `third_party/Arch`, `Arch.Extended` y `GodotPckTool` que no aparecen en el listado de `juego/third_party/`. El `.gitmodules` local declara únicamente `godot-cpp`, mientras Thrive upstream declara más submódulos.
+
+Esto no afecta el flujo GDScript activo, pero significa que `ECOS.csproj` no debe tratarse como proyecto C# listo para compilar. No se descargaron dependencias ni se cambió ninguna ruta. Informe: [INV-04C — referencias C# heredadas y submódulos ausentes](INV-04C_REFERENCIAS_DE_PROYECTO_CSHARP_Y_SUBMODULOS_FALTANTES_2026-12-30.md).
