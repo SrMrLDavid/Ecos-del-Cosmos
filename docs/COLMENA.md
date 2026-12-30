@@ -25,6 +25,7 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - [Cotejo semántico de las partes 1 y 2](bitacora_historica/reconstrucciones/46_COTEJO_SEMANTICO_PARTES_1_Y_2_ALCANCE_PROTOTIPOS_Y_PARIDAD.md) — extrae fundamentos cósmicos, biológicos, ecológicos, generación procedural, excavación, prototipos HTML/Godot, paridad 2D/3D, evidencia y huecos concretos.
 - [Cronología y linajes de PR de las partes 1 y 2](bitacora_historica/reconstrucciones/47_CRONOLOGIA_ENTRADAS_GENERACIONES_Y_LINAJES_PR_PARTES_1_2.md) — separa GENESIS/EON/ORIGIN, Entradas/subentregas/DB/PR, resuelve la lectura de los dos PROGRESO y registra dependencias de PR y pendientes de 038 v2.
 - [Reconciliación de la tercera consolidación](bitacora_historica/reconstrucciones/48_RECONCILIACION_PARTE3_ECOLOGIA_FILOGENIA_REPRODUCCION_EXPERIENCIA.md) — conecta R-01/R-02, evolución, ecología, Ecos, filogenia, reproducción, virus/parasitismo, catástrofes, dirección artesanal y primeras subentregas 010A/010B; marca vacíos y estados no implementados.
+- [Reconciliación de la cuarta consolidación](bitacora_historica/reconstrucciones/49_RECONCILIACION_PARTE4_ARCHIVO_SPORE_MICROHABITATS_ESCALA_CONTROLES.md) — verifica el repositorio privado Spore y PR #4, diferencia PR #37 pública, conserva preguntas de microhábitats/escala, controles de dispositivo y la distinción 004.1/010A.x.
 - [Referencias Spore P1/P2: procedencia y límites](bitacora_historica/reconstrucciones/45_REFERENCIAS_SPORE_P1_P2_PROCEDENCIA_Y_LIMITES.md) — inventario histórico, transferencia LFS, separación de repositorios y límites de derechos.
 - [Preguntas abiertas de la cuarta consolidación](bitacora_historica/reconstrucciones/44_HUECOS_PARTE_4_HABITATS_ESCALA_Y_HISTORIA_GEOLOGICA.md) — hábitats acuáticos/terrestres, geografía microscópica, escala y fragmento histórico truncado.
 - [Trazabilidad 005F y preparación de capacidades 001–009](bitacora_historica/reconstrucciones/43_RECONCILIACION_005F_Y_PREPARACION_CAPACIDADES_001_009.md) — conecta semillas, rendimiento, trazabilidad y los nueve lotes aislados de PR #68.
@@ -461,3 +462,8 @@ La Reconstrucción 47 aclara que el número de Entrada, subentrega, DB/Build y P
 ## Actualización de Colmena — tercera consolidación (29-dic-2026)
 
 La Reconstrucción 48 enlaza la tercera parte con los destinos temáticos existentes. Las decisiones biológicas y de experiencia se conservan con su estado; no se elevan automáticamente a runtime. Los contratos de linaje, IA ecológica por etapa, reproducción, comunicación y catástrofes multiescala quedan como pendientes concretos. PR #35/#36 siguen draft/no fusionadas; 010C–010G eran propuestas provisionales. BIT-001 continúa abierto.
+
+
+## Actualización de Colmena — cuarta consolidación (29-dic-2026)
+
+La Reconstrucción 49 revalida el archivo privado: 49.994 archivos y 568 directorios bajo `Spore (Game & Graphics)/` en main; PR privada #4 fusionada. Los manifiestos CSV y la estructura de estudios prevista no se ven en el árbol actual; CRC/SHA por archivo y objetos LFS siguen pendientes. La PR #37 del juego es otra PR, abierta/draft. Las preguntas de microhábitats/escala y la prueba real de entrada dinámica siguen abiertas. El fragmento geológico del archivo fuente está truncado y no se completa por inferencia. BIT-001 continúa abierto.
