@@ -157,3 +157,14 @@ El PO autorizó directamente a ChatGPT y Claude a escribir en main el 27-dic-202
 ## Addendum — paquete fuente y criterio de aceptación, 28-dic-2026
 
 La afirmación histórica de este plan de que no se adjuntaba ZIP correspondía al corte inicial del documento. Desde el run `52200553840` existe un ZIP fuente generado por CI, con documentación, README, manifiesto, checksum lateral y verificación tras extracción. No se adjunta ejecutable Windows ni APK; el paquete es un proyecto Godot 4.7.2 para importar. El paquete del SHA `be8f665` no incluye la documentación multicuerpo añadida en el commit `66af633`; el siguiente run de CI regenerará el ZIP para el HEAD actualizado.
+
+
+## Addendum — recálculo del estado de .gdignore — 29-dic-2026
+
+Recuento recursivo del árbol main SHA a09e6102446679c040c282407b2ab6171a47163c, con 13.357 archivos (blobs) bajo juego/ y 44 marcadores .gdignore:
+
+- Bajo los 44 directorios ignorados: **11.593 archivos**, 254.661.547 bytes (254,66 MB decimales / 242,86 MiB).
+- Fuera de esos directorios: **1.764 archivos**, 59.432.333 bytes (59,43 MB decimales / 56,68 MiB).
+- Total sumado desde tamaños de blobs: 314.093.880 bytes (314,09 MB / 299,54 MiB).
+
+Frente al corte del 27-dic descrito arriba (11.620/1.722), este árbol contiene 15 blobs más en total; el conteo bajo carpetas ignoradas baja 27 y el elegible sube 42. No se ha hecho en esta pasada un diff path-by-path de los 69 movimientos netos de clasificación para atribuir cada cambio. Las cifras de bytes son sumas de tamaños de blobs, no tamaño del clon comprimido, descarga Git, caché .godot, tiempo de importación ni consumo de RAM/FPS. La política continúa: cada .gdignore es cuarentena temporal y no descarte. El nuevo inventario debe guiar una revisión de procedencia/licencia y destino, nunca una eliminación masiva.
