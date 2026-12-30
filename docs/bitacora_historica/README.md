@@ -67,7 +67,7 @@ La carpeta reconstrucciones contiene documentos derivados de la bitácora, etiqu
 - [50 — Aceptación 010A, cinemática, Admin y Colmena](reconstrucciones/50_RECONCILIACION_PARTE5_ACEPTACION_010A_CINEMATICA_ADMIN_COLMENA.md) — puertas de aceptación, pruebas del PO, descendientes, impactos y herramientas internas.
 - [51 — Reinicio cósmico, main, N1/Thrive y capacidades 001–009](reconstrucciones/51_RECONCILIACION_PARTE6_REINICIO_COSMICO_MAIN_N1_SPORE_Y_CAPACIDADES_001_009.md) — arquitectura, recursos externos, Spore y preparación de lotes PR #68.
 - [52 — Matriz transversal de las seis consolidaciones](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) — documentos de autoridad, contradicciones, evidencia, anexos y condiciones de cierre BIT-001.
-- [53 — Índice granular de cobertura](reconstrucciones/53_INDICE_GRANULAR_COBERTURA_TEMAS_FUENTE_Y_DESTINOS.md) — tabla de localización por tema, fuente original y destino especializado.
+- [53 — Índice granular de cobertura](reconstrucciones/53_INDICE_GRANULAR_COBERTURA_TEMAS_FUENTE_Y_DESTINOS.md) — tabla de localización de las 25 secciones del Documento Maestro 1.0 y de las seis consolidaciones, con fuente original, destino especializado y brechas.
 
 Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
 
