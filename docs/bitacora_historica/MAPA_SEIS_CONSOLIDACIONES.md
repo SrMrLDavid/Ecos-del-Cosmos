@@ -162,3 +162,16 @@ La [Reconstrucción 50](reconstrucciones/50_RECONCILIACION_PARTE5_ACEPTACION_010
 - **Colmena:** se conservan A-001–A-009 como plan de auditoría pendiente, con estados, procedencia, relaciones y aceptación explícita; los números históricos de secciones/informes son snapshots.
 
 PR #61/#62/#63/#65/#67 estaban abiertas/draft/no fusionadas en el corte del 29-dic. Esta reconciliación no certifica sus diffs completos ni runtime. Queda la sexta consolidación y el cierre de la auditoría global.
+
+
+## Actualización de la sexta consolidación — Reconstrucción 51 (29-dic-2026)
+
+La [Reconstrucción 51](reconstrucciones/51_RECONCILIACION_PARTE6_REINICIO_COSMICO_MAIN_N1_SPORE_Y_CAPACIDADES_001_009.md) organiza el sexto bloque:
+- I-030 ampliada a historia procedural por escala; I-031 como propuesta de historia cósmica; planetas nuevos sin biosfera previa y mundos resembrados tras extinción total se distinguen.
+- Poincaré, termodinámica, entropía, mono infinito y escenarios cosmológicos especulativos se separan; manzana como misterio narrativo, no garantía física.
+- La cadena #61→#62→#65→#67 y la PR #63 independiente se preservan como historial; #66 quedó sustituida, no debe fusionarse ni borrarse.
+- Impacto frontal, hit-and-run, asteroide, disrupción, acreción, sobrevuelo y ausencia de gran impacto se registran como eventos distintos. La corrección de cámara/contacto tiene evidencia parcial por semillas, no garantía universal ni aceptación.
+- N1/Thrive es infraestructura externa estudiada por muestras; GDScript sigue como base; Rust solo alternativa medida y localizada.
+- Spore queda distribuido correctamente: originales privados/submódulo, índices/manifiestos/estudios 001–005 centralizados en docs/referencias/spore del repo público.
+- PR #68: 58 rutas, 24 contratos GDScript, 24 JSON y diez documentos; abierta/draft/no fusionada y fuera del runtime. El conteo anterior 12+12 se conserva como corte histórico.
+- Colmena y A-001–A-009 siguen sin cierre global demostrable. La sexta parte queda reconciliada, no la auditoría completa.
