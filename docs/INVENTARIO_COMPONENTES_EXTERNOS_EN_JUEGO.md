@@ -97,3 +97,33 @@ Recuento recursivo del árbol main SHA a09e6102446679c040c282407b2ab6171a47163c,
 - Total sumado desde tamaños de blobs: 314.093.880 bytes (314,09 MB / 299,54 MiB).
 
 Frente al corte del 27-dic descrito arriba (11.620/1.722), este árbol contiene 15 blobs más en total; el conteo bajo carpetas ignoradas baja 27 y el elegible sube 42. No se ha hecho en esta pasada un diff path-by-path de los 69 movimientos netos de clasificación para atribuir cada cambio. Las cifras de bytes son sumas de tamaños de blobs, no tamaño del clon comprimido, descarga Git, caché .godot, tiempo de importación ni consumo de RAM/FPS.
+
+
+## Addendum — pilas coexistentes, scripts elegibles y alcance del paquete — 29-dic-2026
+
+
+El árbol recursivo main SHA `a09e6102446679c040c282407b2ab6171a47163c` muestra que `juego/` incluye más que el proyecto Godot principal descrito por `juego/README.md`:
+
+| Familia detectada | Evidencia de raíz | Alcance |
+|---|---|---|
+| Godot Ecos del Cosmos | `project.godot`, `scripts/`, `escenas/`, `datos/`, `pruebas/`, `localizacion/` | Proyecto principal: Godot 4.7.2 Compatibility, GDScript. |
+| Thrive / .NET | `ECOS.sln`, `ECOS.csproj`, `global.json`, `nuget.config` | Solución con proyectos Thrive, ThirdParty, ScriptsBase, SharedBase, tests y otros. No es el flujo de entrada GDScript configurado por project.godot. |
+| OpenSpore / Bevy | `Cargo.toml`, `Cargo.lock` | `openspore` 0.75.0, Bevy 0.20, GPL-3.0-or-later y requisito de assets originales de Spore. |
+| Three/Vite/WebGPU | `package.json`, `pnpm-lock.yaml`, `vite.config.ts`, HTML | Proyecto `three-voxel-destruction`, con páginas y tests web propios. |
+| C/C++/GDExtension | `CMakeLists.txt`, `CMakePresets.json`, `SConstruct`, `SCsub`, `register_types.cpp/h`, submódulo `godot-cpp` | `CMakeLists.txt` declara `project(box3d)`. `godot-cpp` está fijado por .gitmodules a la rama 4.3 y su carpeta está bajo .gdignore; requiere revisar compatibilidad si se retoma con Godot 4.7.2. |
+| Prototipos y herramientas | `SPH-3D.py`, demos HTML, otros scripts/build tools | Mantener como referencia/prototipo hasta clasificar autoría, licencia y destino. |
+
+### Clasificación de GDScript elegibles
+
+Los 596 GDScript de juego/ se distribuyen actualmente así:
+- 403 están bajo directorios con .gdignore.
+- 56 están en la carpeta canónica juego/scripts/.
+- 44 están en juego/pruebas/.
+- 93 están fuera de scripts/ y pruebas/ y no están bajo .gdignore.
+
+Los 93 se reparten principalmente entre tree/ (15), ui_components/ (12), raíz (11), static_utils/ (10), ui/ (10), Utilities/ (6), singletons/ (6), program_components/ (5), init/ (4), tree_components/ (4), Nodes/ (3), character/ (3), waypoints/ (2), double_clip/ (1) y util/ (1). La lista de rutas y el análisis inicial constan en [Auditoría estructural main/juego](auditorias/AUDITORIA_ESTRUCTURAL_MAIN_JUEGO_2026-12-29.md). No todos estos scripts están demostrados como externos ni como huérfanos; hace falta clasificar archivo→procedencia/licencia→UID/class_name→consumidor→fase antes de moverlos.
+
+### Regla de empaquetado
+
+El workflow fuente 010A recorre todo juego/ y omite carpetas con .gdignore, .godot, capturas y exclusiones específicas. Por ello, los archivos multi-stack de la raíz que no estén bajo .gdignore (por ejemplo ECOS.sln, ECOS.csproj, Cargo.*, CMake*, Main.gd/tSCN, package.json, pnpm-lock, vite.config, HTML, plugin.cfg y archivos de registro C++) son candidatos a entrar en el ZIP. El artefacto real no se inspeccionó binariamente; debe comprobarse y conviene reemplazar el recorrido general por una allowlist del proyecto fuente activo. No borrar ni mover referencias para resolver el paquete.
+
