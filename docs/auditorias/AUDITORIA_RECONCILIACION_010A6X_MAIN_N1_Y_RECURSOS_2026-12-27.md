@@ -205,3 +205,10 @@ Run `52199669298`: todos los capturadores finalizaron correctamente; falló úni
 - Menú, opciones y pausa se renderizan; siguen siendo prototipos de paneles planos. La protocélula y las hijas de primera división se ven demasiado lisas/azules y la división aún necesita una lectura orgánica más clara. Los dioramas de carga varían, pero conservan el overlay de carga. No se declara completado el estilo artesanal stop-motion ni el menú dinámico de universo.
 - El diseño del vídeo se preserva en `docs/DISEÑO_COLISION_MULTICUERPO_REACRECION_ORIGIN002.md`; la referencia es visual, no una fuente de assets.
 - ZIP fuente verificado: 26.865.124 bytes, 1.918 archivos, 47.945.004 bytes sin comprimir; SHA-256 `9303d0a4a07aa7a988f5708d816a3d1b508caca134ef989a632534d5f3358ccc`. No incluye ejecutable ni APK.
+
+
+## Addendum de continuidad documental — Reconstrucciones 51/52
+
+La sexta consolidación recupera además el núcleo ambiental de supervivencia GENESIS añadido a main en el commit histórico abbc9f3 y el workflow 52197059831, código 472165e0d24274664839fb8a59b593c2126ffc21, artefacto visual 18009044808. Aunque importación/pruebas/capturas se reportaron SUCCESS, el informe dice que el núcleo no estaba conectado todavía a mundo_jugable.gd, jugador.gd o Partida. Clasificarlo como núcleo matemático probado, no como supervivencia jugable integrada. Al reorganizarlo deben conservarse refugios geométricos, protección por paredes/techos, HUD, ciclo solar, entradas, colapso/reaparición y guardados.
+
+La Reconstrucción 52 integra esta diferencia en la matriz general de evidencias: código/test/CI no equivalen a consumidor activo ni experiencia aceptada. También mantiene los conteos de main/PR como snapshots fechados y no como estado dinámico actual.
