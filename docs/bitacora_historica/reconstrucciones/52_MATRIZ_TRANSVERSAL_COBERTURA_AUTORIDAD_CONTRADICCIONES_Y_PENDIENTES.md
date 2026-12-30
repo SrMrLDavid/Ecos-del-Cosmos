@@ -151,7 +151,7 @@ Preservar no significa prometer que todas estén implementadas en ORIGIN 001; si
 - Revisión de semillas y cinemáticas de impacto/sobrevuelo/acrección más allá de los seeds del informe.
 - Parseo/ejecución Godot 4.7.2 de los contratos GDScript de PR #68; pruebas y benchmark de LOD.
 - Verificación de persistencia de identificadores, linaje, reproducción y migración.
-- Resolución de las fichas históricas I-021–I-024 si siguen ausentes de los archivos aplicables.
+- Mantener la diferencia temporal: la sexta parte decía que I-021–I-024 no se habían localizado en aquel momento; Reconstrucción 42 recupera después su procedencia en PR #14. El pendiente es comprobar el contenido íntegro/actualización si cambia su autoridad, no buscar fichas inexistentes ni crear duplicados.
 - Recuperación de la historia original de la manzana del PO, si existe en un adjunto/chat no accesible.
 - Inspección de referencias por claim y derechos de uso.
 - Estado actual de ramas/backups/Trello/PR, actualizado en cada corte; snapshots históricos no deben reutilizarse como inventario vivo.
@@ -188,3 +188,10 @@ Las seis partes tienen una primera reconstrucción específica:
 - Parte 6: 51.
 
 La matriz global queda preparada como mapa de autoridad y conflictos, pero **no se declara BIT-001 cerrado**. Hace falta un pase final de cobertura bidireccional, validación de enlaces, verificación de artefactos/hashes disponibles, reconsulta de estado vivo de PR/Trello y confirmación de que no se dejó un contenido relevante fuera de su documento de destino.
+
+
+## Addendum de resolución cronológica — I-021–I-024 e I-019
+
+La lista de pendientes original decía comprobar si I-021–I-024 seguían ausentes. Esa formulación se actualiza: Reconstrucción 42 ya recupera su procedencia en PR #14 y las distingue de I-025–I-028 de PR #33. La ausencia reportada en la sexta consolidación es un snapshot anterior, no un hueco documental actual.
+
+I-019 se mantiene conceptualmente aprobado por el PO (13-dic-2026), pero la decisión sobre su ubicación estructural A/B/C y el diseño técnico seguía pendiente antes de E011. No confundir aprobación de concepto con aprobación de arquitectura o implementación.
