@@ -209,3 +209,27 @@ La consulta inicial de esta reconstrucción se limitó al árbol del repositorio
 - El inventario público declara 49.994 rutas Game & Graphics y 29.771 rutas Spore Audio, más una entrada Player Creations. Las columnas Git/LFS no validan individualmente el SHA del contenido binario LFS.
 
 Por tanto, la frase de la conclusión inicial que podía leerse como ausencia total de manifiestos se corrige: **no se encontraron CSV en el árbol privado; sí existen CSV e informes en el repositorio público del juego**. El hueco pendiente es verificar los objetos LFS/CRC/SHA y ampliar el análisis de muestras, no volver a crear los índices ya centralizados.
+
+
+## Aclaración precisa de ramas y árbol fijado por el submódulo — 29-dic-2026
+
+La consulta anterior de esta reconstrucción miró la rama main del repositorio privado, donde la carpeta Game & Graphics contiene 49.994 archivos (y 568 directorios). Eso no es el snapshot completo que el repositorio principal del juego fija como submódulo.
+
+El submódulo apunta al commit 37da35485aece7c86ed9af4385b83730414a808d de la rama carga/referencias-spore-p1-p2. Se consultó ese SHA y luego los tres subárboles por separado para evitar el límite de truncamiento del árbol recursivo raíz:
+
+| Carpeta dentro del snapshot fijado | Archivos | Directorios |
+|---|---:|---:|
+| Spore (Game & Graphics) | 49.994 | 568 |
+| Spore Audio | 29.771 | 4 |
+| Player Creations | 1 | 0 |
+| **Total de archivos** | **79.766** | **572** |
+
+La suma corresponde a blobs/rutas del árbol fijado; no certifica descarga de cada objeto LFS ni hashes CRC/SHA de los bytes finales. El tree recursivo raíz se truncó por tamaño; las consultas separadas de cada subtree sí devolvieron resultados completos y sin truncamiento.
+
+Por tanto, la descripción exacta es:
+- Repo privado main/PR #4 fusionada: 49.994 archivos Game & Graphics.
+- Rama privada carga/referencias-spore-p1-p2, commit fijado por el submódulo: 49.994 Game & Graphics +29.771 Spore Audio +1 Player Creations.
+- Repo público Ecos: manifiestos CSV y estudios 001–005, centralizados bajo docs/referencias/spore/.
+- PR privada #5: documentación adicional de estudios/inventario, abierta/draft/no fusionada en el corte; la copia pública centralizada no significa que esa PR privada se fusionara.
+
+El corte inicial de Reconstrucción 49 sigue siendo correcto para main del repositorio privado, pero incompleto si se interpreta como el total del snapshot de referencia. Esta aclaración sustituye cualquier ambigüedad sobre dónde están Audio y Player Creations.
