@@ -140,3 +140,8 @@ Se documentó una segunda muestra de 25 scripts con cabecera explícita de I, Vo
 ## Tercera ampliación de INV-01
 
 Se revisaron 31 archivos de las familias `tree/`, `tree_components/`, `ui/` y `ui_components/`, documentando sus clases, responsabilidades, dependencias y límites de reutilización. Los 31 archivos examinados muestran cabecera de I, Voyager y Apache-2.0; la atribución queda limitada a los archivos enumerados. Véase [INV-01 — tercera lectura: árbol, órbitas y UI](INV-01_TERCERA_LECTURA_ARBOL_ORBITAS_UI_IVoyager_2026-12-30.md). La revisión es estática: no certifica compatibilidad ni rendimiento.
+
+
+## Primeras lecturas de recursos (INV-03/04/05)
+
+Se incorporó un primer inventario de arte, modelos, materiales y audio: [INV-03/04/05 — primer inventario](INV-03_04_05_PRIMER_INVENTARIO_ARTE_MODELOS_MATERIALES_AUDIO_2026-12-30.md). Hallazgos principales: `assets/` y varias bibliotecas están aisladas por `.gdignore`; los modelos/concept art examinados son punteros LFS y falta verificar disponibilidad binaria; cinco conjuntos PBR de arquitectura tienen créditos CC0 documentados; parte del audio MP3 requiere revisión de derechos. No se importó ni alteró ningún recurso.
