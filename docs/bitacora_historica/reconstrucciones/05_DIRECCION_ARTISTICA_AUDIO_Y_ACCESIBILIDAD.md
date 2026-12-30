@@ -87,3 +87,26 @@ La fuente también registra que una firma sonora por especie era deseada, pero s
 ## Reconciliación con la tercera consolidación — Reconstrucción 48
 
 La Reconstrucción 48 preserva la especificación histórica de identidad artesanal global, la inspiración stop-motion, la comunicación por firmas sonoras y la restricción de no redistribuir ni recrear casi idénticos los nueve sonidos de referencia citados en esa conversación. Este archivo continúa siendo el destino de dirección visual/audio; la evaluación auditiva humana y las pruebas de dispositivo siguen pendientes según la evidencia disponible.
+
+
+## Addendum — audio E007/Build #8 y herramientas candidatas (15–17 dic-2026)
+
+### Audio: problemas observados y alcance de las mediciones
+
+La bitácora registra que el PO encontró los sonidos en general aceptables, pero muchos eran demasiado similares entre sí; algunos estaban altos o se activaban sin enemigos. La música de vínculos le agradó, pero la dirección exige variedad funcional/ambiental, timbres reconocibles y sonido propio por hábitat/especie/acción, no solo pequeños cambios de tono/velocidad.
+
+El corte de mediciones reportó efectos/ambientes en torno a −18…−25 dBFS antes de normalizar y aproximadamente −25…−31 dBFS después; mezclas globales rondaban −30 LUFS. La cinemática utilizaba reproductores propios a 0 dB fuera del mezclador v2; PR #20 ajustó música/sting a niveles de catálogo que la bitácora describe aproximadamente como −11 y −14 dB. El paquete `ecos_audio_nivel_real` preparó efectos sueltos y mezclas por hábitat, cinemática y menú, pero una semilla de ruido diferente impedía igualdad exacta de secuencia.
+
+`MEDICIONES.txt` distinguió dBFS pico, RMS dBFS, LUFS integrada y dBTP. Un error histórico de comparar dBFS con LUFS se corrigió. Las muestras atenuadas de `audio_muestras` no representaban volumen de juego, y `prueba_audio` medía criterios técnicos, no percepción. El PO aún debía escuchar muestras reales; Moto G54 no estaba probado en aquel corte. El archivo `Sonidos.zip` con nueve audios se mantuvo como referencia, no se subió ni incorporó y no puede reproducirse casi idénticamente como recurso del juego.
+
+### Herramientas y disponibilidad histórica (snapshot 15-dic-2026)
+
+La fuente comparó Summer Engine, LM Studio, Rosebud AI, GDevelop, Kimi Build, Shiny Gen y Godot Forge. Estas notas son una fotografía de disponibilidad/precio/versiones consultadas en esa fecha, no garantías actuales:
+- Summer Engine: se consideró la opción más interesante para editar escenas/scripts Godot por prompts; versión de escritorio propietaria, exportación manual y conexión MCP descritas como gratuitas en ese corte; créditos de bienvenida y funciones avanzadas de pago. La compatibilidad consultada era Godot 4.6.1, con 4.7.1 prevista, sin confirmar 4.7.2.
+- LM Studio: modelos locales/offline; requisitos Windows sugeridos de 16 GB RAM, 4 GB VRAM dedicada y AVX2. La Radeon HD 4300/4500 del PC del PO lo hacía poco recomendable sin comprobar CPU y memoria gráfica; abrirlo a la vez que Godot podía ser excesivo.
+- Rosebud AI: prototipado 2D/3D desde prompts; el plan gratuito consultado daba créditos limitados, mientras descargar/exportar código y editarlo dependía de Pro o superior.
+- GDevelop: motor MIT/open source con eventos visuales; opción de prototipos aislados, no exportación automática a Godot.
+- Kimi Build y Shiny Gen: opciones experimentales de prototipado/remezcla, sujetas a cambios y créditos.
+- Godot Forge: explorado como conexión entre agentes de IA y editor.
+
+La evaluación R-22 se documentó en PR #28 con respaldo `backup/2026-12-15-before-R22-tooling`, SHA `cce7b07e60b0ab397f04d849dda87ff69e55a15a`; fue documental y no implicó instalaciones, cuentas ni pruebas. La lista de herramientas gratuitas propuesta incluía Godot, Krita, GIMP, Inkscape y herramientas de audio/3D en sus respectivas funciones; cada versión/licencia/uso requiere revalidarse antes de depender de ellas.
