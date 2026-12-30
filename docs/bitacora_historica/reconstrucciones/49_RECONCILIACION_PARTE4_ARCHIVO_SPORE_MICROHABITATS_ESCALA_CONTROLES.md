@@ -235,7 +235,7 @@ Por tanto, la descripción exacta es:
 El corte inicial de Reconstrucción 49 sigue siendo correcto para main del repositorio privado, pero incompleto si se interpreta como el total del snapshot de referencia. Esta aclaración sustituye cualquier ambigüedad sobre dónde están Audio y Player Creations.
 
 
-## Addendum — cotejo íntegro de manifiestos y estado actual LFS — 30-dic-2026
+## Addendum — cotejo íntegro de manifiestos y estado actual LFS — 29-dic-2026
 
 La [auditoría del repositorio privado Spore](../../auditorias/AUDITORIA_REPOSITORIO_SPORE_PRIVADO_2026-12-29.md) completó un cotejo más profundo que la verificación de existencia de carpetas:
 
