@@ -57,6 +57,22 @@ Los conteos incluyen proyectos externos, pruebas, recursos, código y documentac
 
 Estas carpetas necesitan tratamiento por procedencia, licencia, dependencia y destino; el volumen por sí solo no justifica eliminarlas.
 
+### Distribución de GDScript por ubicación y cuarentena
+
+El árbol tiene 596 archivos GDScript. Aplicando las 44 carpetas .gdignore a sus subárboles:
+
+| Ubicación / estado | GDScript | Lectura |
+|---|---:|---|
+| Bajo carpetas con .gdignore | 403 | Material en cuarentena; no se borra ni activa por este conteo. |
+| juego/scripts/ | 56 | Carpeta canónica del código propio del proyecto; requiere auditoría módulo a módulo. |
+| juego/pruebas/ | 44 | Suite, capturadores, envoltorio, exportador y demos; ver matriz de pruebas actualizada. |
+| Fuera de scripts/ y pruebas/, y fuera de cuarentena | 93 | Código elegible que todavía requiere clasificación por procedencia, consumidor, clase global, UID y fase destino. |
+
+Los 93 archivos se concentran principalmente en tree/ (15), ui_components/ (12), raíz (11), static_utils/ (10), ui/ (10), Utilities/ (6), singletons/ (6), program_components/ (5), init/ (4), tree_components/ (4), Nodes/ (3), character/ (3), waypoints/ (2), double_clip/ (1) y util/ (1). Esta distribución no identifica automáticamente al propietario de cada archivo. El documento 3RD_PARTY.md confirma procedencia I, Voyager para parte del contenido, y los archivos Main/Nodes/Utilities incluyen material de prototipos Voxel; los demás deben cotejarse individualmente.
+
+**Hallazgo de ARQ-001:** antes de mover scripts a juego/scripts/, primero se necesita un mapa archivo→procedencia/licencia→class_name/UID→consumidor→destino de fase. Mover los 93 de forma masiva podría romper proyectos de referencia o integrar accidentalmente material ajeno. El objetivo no es que todo el código de terceros termine en scripts/, sino que todo código propio útil tenga una ubicación y contrato claros, mientras las referencias continúan aisladas.
+
+
 ## 3. Alcance de los 44 .gdignore
 
 Aplicando cada marcador a su subárbol, el conteo actual es:
@@ -171,8 +187,8 @@ Por la regla del empaquetador, archivos de raíz que no estén dentro de una car
 | J-02 | Referencias directas a scripts de las 11 escenas de `juego/escenas/` resuelven. | 11/11 verificadas | Revisar cargas dinámicas, recursos y escenas de carpetas auxiliares. |
 | J-03 | Solo Protocélula está declarada jugable en Etapas. | Confirmado en Etapas.LISTA | Reconciliar mundo de superficie/Entrada 003 con hoja de ruta actual. |
 | J-04 | Diez JSON; microbios y sonidos tienen consumidores, pero no esquema genérico. | Confirmado estáticamente | Definir y probar validadores de catálogo separados. |
-| J-05 | 44 `.gdignore`; 11.593 blobs excluidos y 1.764 elegibles. | Conteo estructural | Comparar diferencias con el corte anterior y auditar carpetas por licencia/destino. |
-| J-06 | Raíces externas contienen archivos no ignorados. | Confirmado por rutas | Definir alcance del ZIP fuente mediante allowlist y validar artefacto. |
+| J-05 | 44 `.gdignore`; 11.593 blobs excluidos y 1.764 elegibles; 403 GDScript en cuarentena. | Conteo estructural | Reconciliar el delta con el corte anterior y auditar carpetas por licencia/destino. |
+| J-06 | 93 GDScript elegibles están fuera de scripts/ y pruebas/; incluye familias de terceros/prototipos y archivos aún sin clasificación. | Conteo de ruta; procedencia parcial | Asignar propietario, licencia, class_name/UID, consumidor y destino antes de mover. |
 | J-07 | CI main run 52376352157 pasó en el SHA auditado. | Confirmado | No sustituye pruebas físicas, auditivas ni aceptación. |
 | J-08 | ZIP puede incluir archivos raíz externos por su caminata amplia. | Riesgo inferido del script | Inspeccionar artefacto real y corregir el empaquetador en una tarea autorizada. |
 
