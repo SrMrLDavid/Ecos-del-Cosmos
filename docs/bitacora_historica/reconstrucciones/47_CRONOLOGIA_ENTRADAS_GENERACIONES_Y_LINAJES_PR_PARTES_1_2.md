@@ -207,3 +207,17 @@ Los conteos representan el diff que GitHub reportó para cada PR al momento de c
 Esta pasada deja una primera cronología verificable de generaciones, entradas, subentregas y linajes de PR para las partes 1 y 2. Corrige una lectura previa de los archivos PROGRESO y muestra por qué las PR no pueden tratarse como una lista lineal.
 
 **No cierra la integración documental de la bitácora.** Faltan el cotejo completo de las partes 3–6, la búsqueda y verificación del paquete 038 v2, diffs históricos y evidencias de ejecución, ZIPs y fuentes, y la conciliación final con los documentos maestros. Esta reconstrucción es un mapa de relaciones y pendientes, no una certificación del juego ni una aceptación del PO.
+
+
+## Navegación a registros de autoridad
+
+- [Registro de versiones](../../REGISTRO_DE_VERSIONES.md)
+- [Hoja de ruta](../../HOJA_DE_RUTA.md)
+- [ORIGIN 001](../../ORIGIN_001.md)
+- [Progreso raíz](../../PROGRESO.md)
+- [Progreso histórico en docs](../../PROGRESO.md)
+- [Matriz de decisiones históricas](39_MATRIZ_DECISIONES_HISTORICAS_Y_VIGENCIA_PO.md)
+- [Vigencia de ideas I-001–I-032](42_RECONCILIACION_VIGENCIA_IDEAS_I001_I032_2026-12-29.md)
+- [Matriz transversal de las seis consolidaciones](52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md)
+
+**Nota:** ambos archivos PROGRESO tienen rutas y funciones distintas; el enlace de la línea histórica debe consultarse como docs/PROGRESO.md, no como el progreso raíz. Esta lista de enlaces mantiene visible esa diferencia.
