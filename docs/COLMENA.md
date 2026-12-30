@@ -448,7 +448,9 @@ Los documentos fuente conservados en archivo/GENESIS, los registros de progreso 
 
 
 **Ampliación de auditoría runtime:** la reconstrucción 37 ya identifica un consumidor directo para cada uno de los diez JSON de `juego/datos/`. Los ocho catálogos declarados en `Datos.ESQUEMAS` pasan por el validador genérico; `microbios.json` y `sonidos.json` también se cargan directamente, pero quedan fuera de `Datos.validar_todo()`. El pendiente es cobertura de validación/contratos, no ausencia de consumidores. No se ha ejecutado Godot en este cotejo.
-\n**Integridad adicional de catálogos:** reconstrucción 36 verifica que los 13 símbolos elementales usados explícitamente por los 17 materiales están presentes entre los 21 elementos; cero referencias de símbolo huérfanas. Es integridad referencial, no validación científica de fórmulas o propiedades.\n
+
+**Integridad adicional de catálogos:** reconstrucción 36 verifica que los 13 símbolos elementales usados explícitamente por los 17 materiales están presentes entre los 21 elementos; cero referencias de símbolo huérfanas. Es integridad referencial, no validación científica de fórmulas o propiedades.
+
 
 ## Actualización de Colmena — cronología de generaciones y PR (29-dic-2026)
 
