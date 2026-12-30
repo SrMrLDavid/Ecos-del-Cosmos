@@ -492,3 +492,8 @@ La Reconstrucción 52 conecta las seis reconstrucciones con sus fuentes de autor
 Primera pasada de las seis consolidaciones: reconstrucciones 46–51; matriz transversal 52. La cobertura temática y los conflictos principales ya están enlazados. BIT-001 continúa abierto porque queda un QA documental final (links bidireccionales, cobertura por subtema, procedencia de claims, conflictos no resueltos, ZIP/artefactos y hashes disponibles, diffs/reviews/checks históricos, Trello y pruebas físicas/auditivas). No usar el número de archivos de PR como medida de cierre.
 
 PR #69, corte actual: abierta/draft/no fusionada; HEAD f3e98c1c69699abbf2409cd2b9fc33df09760a18; 206 archivos, 460 commits, +26.212/−11; divergente frente a main, 460 ahead/1 behind. HEAD main consultado a09e6102446679c040c282407b2ab6171a47163c. Esta tarea no ha escrito en main ni modificado runtime/guardados.
+
+
+## Addendum Colmena — anexos y QA de navegación (29-dic-2026)
+
+Reconstrucción 52 incorpora el resultado del cotejo de los 14 anexos: texto preservado, archivos independientes originales no recuperados en su totalidad y hashes individuales no verificados. Anexo01 se encuentra dentro de Registro Maestro v1.6; anexos02–14 se cotejaron con destinos textuales. También se revisaron 15 documentos centrales y no quedaron enlaces Markdown locales rotos en ese conjunto; el QA global del repositorio y de URLs externas aún no está hecho.
