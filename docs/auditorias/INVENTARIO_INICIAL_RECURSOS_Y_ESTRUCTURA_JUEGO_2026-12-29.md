@@ -256,3 +256,14 @@ Informe completo: [INV-03F — archivos sin consumidor confirmado: burbuja y pul
 Se inspeccionaron 30 archivos clave (configuración, escenas, autoloads, scripts del arranque, HUD, Protocélula y laboratorio) y se contrastaron las referencias literales `res://` con el árbol Git de la rama. No se detectó una referencia literal a un archivo fuente ausente. Los tres `.translation` de Español, English y Chino simplificado son salidas generadas por el importador CSV, con fuente presente `localizacion/ecos_del_cosmos.csv` y encabezado `keys,es,en,zh_CN`; no son archivos perdidos. La carpeta `res://datos/` se resuelve dinámicamente y contiene los diez JSON del catálogo.
 
 Esto no sustituye una importación limpia, el análisis de UID, la ejecución ni una exportación en Godot 4.7.2. Informe: [INV-04A — verificación estática de rutas de recursos del flujo inicial](INV-04A_VERIFICACION_ESTATICA_RUTAS_RECURSOS_FLUJO_INICIAL_2026-12-30.md).
+
+
+## INV-04B — Mapa de procedencia, licencias y subproyectos mezclados (30-dic-2026)
+
+Se demostró mediante hashes exactos que varios componentes dentro de `juego/` vienen de distintos proyectos: OpenSpore (Rust/Bevy, GPL-3.0-or-later), Thrive (C#/Godot, GPL-3.0-or-later con excepción especial), I, Voyager (Core Apache 2.0 y activos con licencias individuales), RevolutionaryGamesCommon (MIT), matterda (MIT) y Terabase Voxel Destruction (MIT). La raíz también contiene avisos locales separados, incluidos assets CC BY-SA 3.0 y licencias propias de complementos/terceros.
+
+La evidencia importante es que `juego/src/` contiene archivos exactos de OpenSpore y Thrive en distintos lenguajes; no es una sola biblioteca. `ECOS.csproj` coincide exactamente con `Thrive.csproj` original y conserva referencias a `RevolutionaryGamesCommon/`, pero la carpeta local se llama `EquipoSinNombre/`. Sus rutas no coinciden. Además, el proyecto C# apunta a Godot.NET 4.8.0/.NET 11, mientras el juego activo usa Godot 4.7.2 GDScript. No se intentó compilar.
+
+Se detectó una brecha documental: `juego/gpl.txt` contiene el texto genérico GPLv3 de Thrive, pero el aviso de proyecto `Thrive/LICENSE.txt` con titular, GPL-3.0-or-later y excepción no está presente bajo ese nombre; el `juego/LICENSE.txt` local es Apache 2.0 de I, Voyager, no una licencia global. No se hicieron cambios de licencias ni se trasladó código.
+
+Informe completo: [INV-04B — mapa de procedencia, licencias y subproyectos mezclados](INV-04B_MAPA_PROCEDENCIA_LICENCIAS_Y_SUBPROYECTOS_MEZCLADOS_2026-12-30.md).
