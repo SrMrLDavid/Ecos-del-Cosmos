@@ -200,3 +200,11 @@ Los contenidos de los 14 anexos están preservados en el Registro Maestro v1.6 y
 - Se revalidaron metadatos vivos de PR #15–#17, #21–#24, #26, #28 y #35–#37. En el corte consultado todas seguían abiertas, draft y sin merge; sus propuestas no se consideran runtime integrado.
 - Las subentregas 010C–010G se conservan como plan provisional de aquella conversación, no como entregas ni permisos de implementación actuales.
 - Falta el cotejo semántico de las partes 4–6 y verificación primaria de referencias externas; BIT-001 continúa en progreso.
+
+
+## Actualización 29-dic-2026 — cuarta consolidación y verificación del archivo Spore
+
+- [Reconstrucción 49](reconstrucciones/49_RECONCILIACION_PARTE4_ARCHIVO_SPORE_MICROHABITATS_ESCALA_CONTROLES.md): revalida el repositorio privado de referencias (49.994 archivos y 568 directorios en main bajo `Spore (Game & Graphics)/`, PR privada #4 fusionada), diferencia la PR #37 del repositorio público del juego, e identifica que manifiestos CSV y carpetas de estudio descritas como previstas no aparecen en el árbol actual.
+- También conserva las preguntas abiertas sobre origen acuático/terrestre, microhábitats, escala microscópica y desplazamiento; el defecto histórico de controles táctiles en PC; y la aclaración de nomenclatura Entrada 004.1 frente a 010v2/010A.x.
+- El archivo de respuestas de la cuarta conversación quedó truncado en «Un planeta que se forma por acumulación de material y colisione»; no se inventa continuación.
+- CRC32/SHA-256 por archivo, estado de los objetos LFS, manifiestos históricos y análisis semántico de todos los recursos Spore siguen pendientes.
