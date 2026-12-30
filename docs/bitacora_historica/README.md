@@ -225,3 +225,9 @@ Los contenidos de los 14 anexos están preservados en el Registro Maestro v1.6 y
 - Se revalidó el alcance de PR #68: 58 archivos, 24 contratos GDScript y 24 JSON según el inventario vivo; el antiguo recuento 12+12 se conserva como snapshot anterior.
 - Se corrigió la interpretación de la cuarta parte: los manifiestos CSV y estudios están en el repositorio público, docs/referencias/spore/; el repo privado conserva los originales/submódulo. Reconstrucciones 45/49 y README Spore tienen addenda.
 - Las seis consolidaciones ya tienen una primera reconstrucción temática (46–51), pero falta la matriz transversal final, la resolución de contradicciones, la validación de referencias y la auditoría de evidencias/artefactos. BIT-001 sigue abierto.
+
+
+## Matriz transversal de autoridad y conflictos — Reconstrucción 52
+
+- [Reconstrucción 52](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) cruza las seis fuentes 1–6 con sus destinos 46–51, identifica fuentes de autoridad por tema, corrige contradicciones ya conciliadas y deja una lista verificable de pendientes para BIT-001.
+- La existencia de seis reconstrucciones no se usa como prueba de integración completa: siguen pendientes diffs/artefactos/hashes, comprobación de referencias, pruebas físicas/auditivas, contratos PR #68 y aceptación del PO.
