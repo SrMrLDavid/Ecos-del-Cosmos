@@ -207,6 +207,7 @@ Por la regla del empaquetador, archivos de raíz que no estén dentro de una car
 | J-06 | 93 GDScript elegibles están fuera de scripts/ y pruebas/; incluye familias de terceros/prototipos y archivos aún sin clasificación. | Conteo de ruta; procedencia parcial | Asignar propietario, licencia, class_name/UID, consumidor y destino antes de mover. |
 | J-07 | CI main run 52376352157 pasó en el SHA auditado. | Confirmado | No sustituye pruebas físicas, auditivas ni aceptación. |
 | J-08 | ZIP puede incluir archivos raíz externos por su caminata amplia. | Riesgo inferido del script | Inspeccionar artefacto real y corregir el empaquetador en una tarea autorizada. |
+| J-09 | Coexisten Thrive/.NET, OpenSpore/Bevy, Three/Vite, builds C/C++ y prototipos dentro de juego/. | Confirmado por manifiestos/soluciones raíz; pertenencia de cada archivo aún por clasificar | Mantenerlos separados del runtime principal y crear mapa de propiedad/licencia/dependencias; no borrar ni integrar en bloque. |
 
 ### Fuera del alcance de esta primera pasada
 
