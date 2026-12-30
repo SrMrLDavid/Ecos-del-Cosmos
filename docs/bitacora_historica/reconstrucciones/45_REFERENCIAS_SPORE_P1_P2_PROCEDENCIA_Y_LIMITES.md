@@ -68,3 +68,18 @@ La comparación debe seguir el flujo: estudiar una capacidad → identificar el 
 4. Mantener una matriz por familia: utilidad, formato, licencia, procedencia, dependencia, estado de lectura y alternativa original para Ecos.
 5. No copiar binarios ni cambiar el repositorio privado sin autorización específica.
 
+
+
+## Addendum de verificación viva del repositorio privado — 29-dic-2026
+
+Se consultó el estado actual de `SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos` mediante sus metadatos, ramas y árbol Git recursivo:
+
+- Repositorio privado, rama principal `main`; tamaño informado por GitHub: 1.811.449 KB.
+- `main` contiene 50.565 entradas en el árbol total; bajo `Spore (Game & Graphics)/` hay 50.562 rutas: 49.994 blobs y 568 directorios.
+- La PR privada #4 está cerrada/fusionada a `main` desde 18-dic-2026, con 49.994 archivos cambiados.
+- La raíz del repositorio tiene `.gitattributes`, `README.md` y `Spore (Game & Graphics)/`. No se observaron las carpetas separadas `originales/`, `manifiestos/`, `estudios/`, `reconstrucciones_independientes/` y `docs/` descritas en el README como estructura prevista; tampoco se localizaron CSV de manifiestos en el árbol actual.
+- La PR #37 del repositorio público Ecos del Cosmos es independiente: abierta/draft/sin merge, 2 archivos/2 commits/+154 en el corte; no es el archivo privado ni transporta los 49.994 recursos.
+
+**Alcance:** esta consulta verifica presencia de rutas/blob en el árbol Git y el estado de la PR. No descarga ni decodifica los 49.994 objetos, no revalida CRC32/SHA-256 individual, no certifica todos los objetos LFS ni analiza semánticamente todos los recursos. Las cifras históricas LFS de 22.820 preparados y 21.366 transferidos no se recalcularon.
+
+**Próximo trabajo:** recuperar/regenerar manifiestos a partir de fuentes disponibles, verificar muestras y objetos LFS, y crear un índice de estudios que no altere ni redistribuya activos de terceros.
