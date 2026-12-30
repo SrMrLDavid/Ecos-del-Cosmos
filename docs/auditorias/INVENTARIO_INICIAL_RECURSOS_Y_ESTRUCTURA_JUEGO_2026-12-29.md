@@ -220,3 +220,14 @@ El catálogo de sonido mantiene pendiente la aprobación por oído humano. No se
 Procedencia/licencia: `assets/README.txt` señala CC BY-SA 3.0 como licencia general con excepciones individualizadas. El `.lfsconfig` de `juego/` coincide exactamente con el de `Revolutionary-Games/Thrive`. Se encontró una discrepancia importante: el `.gitattributes` de Ecos no contiene los filtros LFS que sí aparecen en el archivo oficial de Thrive. No se modificó la configuración. Algunos binarios están confirmados como punteros LFS, pero no se descargaron ni visualizaron en esta sesión; la lectura remota LFS se documenta como pública, aunque la verificación de OIDs sigue pendiente.
 
 Informe completo: [INV-03C — muestreo de concept art, modelos, LFS y procedencia Thrive](INV-03C_MUESTREO_CONCEPT_ART_MODELOS_LFS_Y_PROCEDENCIA_THRIVE_2026-12-30.md).
+
+
+## INV-03D — Shaders activos, Compatibility, MultiMesh y coste CPU (30-dic-2026)
+
+Se localizaron tres shaders inline en el flujo activo: uno `canvas_item` en el logotipo del menú y dos `spatial` para ondas en cinemática y Protocélula. No se encontraron dependencias de shaders externos para esos efectos.
+
+La etapa celular crea 210 moléculas en tres MultiMesh de 70 instancias y 3–8 microbios en un cuarto MultiMesh; actualiza sus transformaciones/colores por fotograma. Se detectó una discrepancia interna: el menú evita MultiMesh por una preocupación de compatibilidad móvil, pero Protocélula sí lo usa. No se considera fallo demostrado: Godot 4.7 documenta MultiMesh como instanciación GPU y describe su precisión de color en Compatibility, pero el controlador móvil/antiguo real debe probarse.
+
+Los perfiles Baja/Media/Alta reducen el factor de partículas a 0,35/0,70/1,00 y la deformación de la malla de criatura a 30/60/60 Hz. Los emisores activos emplean `CPUParticles3D`, cuya simulación ocurre en CPU. Después de la primera división hay hasta tres instancias de criatura con deformación de malla por código. La calidad automática apunta a 30 FPS, con ventanas de 3 s e histéresis; se apoya en nombre de GPU, condición móvil y número de núcleos, no en memoria RAM/VRAM.
+
+El informe completo incluye tablas de cantidades, cálculos por perfil, hashes y pruebas recomendadas. No se ejecutó Godot ni se midió rendimiento: [INV-03D — shaders, Compatibility y coste CPU](INV-03D_SHADERS_COMPATIBILITY_COSTE_CPU_Y_PERFILES_CALIDAD_2026-12-30.md).
