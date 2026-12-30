@@ -220,3 +220,39 @@ Por la regla del empaquetador, archivos de raíz que no estén dentro de una car
 - Aceptación manual de 010A.
 
 **Resultado:** la estructura activa y sus rutas principales se identificaron, se confirmaron puntos de integración y se detectaron riesgos de empaquetado y de registro de etapas. La auditoría integral de `main/juego` permanece **EN CURSO**. No se modificó main, runtime, guardados ni recursos externos.
+
+
+
+## 10. Procedencia de los GDScript elegibles — muestreo dirigido
+
+Se inspeccionaron cabeceras y referencias de archivos representativos de las familias fuera de scripts/ y pruebas/. No se asumió propiedad por el nombre de directorio.
+
+### Evidencia de I, Voyager
+
+Los siguientes archivos contienen una cabecera explícita “This file is part of I, Voyager”, copyright 2019–2026 Charlie Whitfield, marca registrada I, Voyager y licencia Apache-2.0:
+
+- `tree/body.gd`, `tree/universe_template.gd`, `tree/world_environment.gd`, `tree/camera.gd`.
+- `ui_components/framing.gd`, `ui_components/view.gd`, `ui_components/grid_column_group.gd`.
+- `static_utils/math.gd`, `static_utils/photometry.gd`, `static_utils/tree.gd`.
+- `ui/world_controller.gd`, `ui/options_popup.gd`.
+- `singletons/astronomy.gd`, `singletons/core_initializer.gd`.
+- `init/asset_preloader.gd`, `init/language_manager.gd`, `init/resource_initializer.gd`, `init/table_initializer.gd`.
+- `program_components/body_2d_capturer.gd`, `body_2d_icon_saver.gd`, `cache_handler.gd`, `fragment_id_compositor_effect.gd`, `state_auxiliary.gd`.
+
+Estas muestras demuestran la procedencia de esos archivos concretos y hacen muy probable que las carpetas/familias citadas formen parte del código de I, Voyager. La revisión completa de todas las cabeceras y posibles modificaciones locales sigue pendiente. No moverlos a juego/scripts/ ni eliminar sus cabeceras/atribuciones; evaluar la reutilización bajo su licencia, con separación de adaptadores y dependencias.
+
+### Evidencia de Voxel Destruction
+
+- `Nodes/voxel_damager.gd`, `Nodes/voxel_marker.gd`, `Nodes/voxel_object.gd` declaran las clases `VoxelDamager`, `VoxelMarker`, `VoxelObject`.
+- `voxel_destruction.gd` es un `EditorPlugin` llamado `VoxelDestructionGodot`; registra el importador, los custom types y `voxel_server.gd`.
+- `vox_importer.gd` declara `VoxImporter`; `voxel_server.gd` declara el singleton del plugin; `voxel_debug_info.gd` referencia el collision scanner.
+- `Utilities/gdextention_setup.gd`, `progress_window.gd`, `selectable_gizmo.gd` y `vo_utils.gd` referencian explícitamente `VoxelDestructionGodot`, `VoxelObject` o rutas `addons/VoxelDestruction`.
+
+Este bloque es infraestructura de un plugin/prototipo separado. Su código y carpetas relativas no deben mezclarse con la lógica propia de Ecos. Debe conservarse y mantenerse aislado hasta decisión explícita de portado o sustitución original.
+
+### Grupos aún sin procedencia concluyente
+
+`character/`, `waypoints/`, `double_clip/`, `util/`, `binding.gd`, `settings.gd`, `collision_layers.gd`, `editor_settings_description.gd` y algunos scripts de raíz todavía requieren un rastreo de origen/autor/licencia y de consumidores. Por ejemplo, `character_controller.gd` depende de `solar_system/stellar_body.gd`, `ship/ship.gd`, `waypoints/waypoint.gd` y un addon de Zylann; eso demuestra que pertenece a una familia experimental de espacio/jugador, no demuestra que la clase sea runtime activo de Ecos. `Main.gd`, `Quadrant.gd` y `ColPol.gd` son el prototipo de terreno 2D/Godot 3 descrito en la carpeta raíz. No clasificarlos todos como propios o externos sin revisar sus ancestros, commits y documentación.
+
+**Decisión de ARQ-001:** la centralización de GDScript propio no se ejecutará todavía. Primero se cierra el inventario de procedencia y consumo de estos 93 scripts elegibles; los elementos confirmados como terceros/plug-ins permanecen aislados y los de origen dudoso se conservan intactos.
+
