@@ -59,7 +59,13 @@ La carpeta reconstrucciones contiene documentos derivados de la bitácora, etiqu
 - 19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md — Anexo 07, transcripción íntegra y evolución de la guía visual.
 - 20_RECONSTRUCCION_PROPUESTA_NARRATIVA_PRIMER_DESPERTAR.md — Anexo 08, borrador narrativo y preguntas del misterio.
 - 21_RECONSTRUCCION_REFERENCIA_CONSTRUCCION_HTML.md — Anexo 09, referencia de construcción y estado de recuperación del prototipo.
-- 47_CRONOLOGIA_ENTRADAS_GENERACIONES_Y_LINAJES_PR_PARTES_1_2.md — cronología de GENESIS/EON/ORIGIN, distinción de entradas/subentregas/DB/PR y grafo inicial de dependencias entre PR históricas.
+- [46 — Cotejo semántico de las partes 1 y 2](reconstrucciones/46_COTEJO_SEMANTICO_PARTES_1_Y_2_ALCANCE_PROTOTIPOS_Y_PARIDAD.md) — universo, biología, ecología, prototipos, sistemas, audio, 2D/3D, entradas y pruebas.
+- [47 — Cronología y linajes de PR](reconstrucciones/47_CRONOLOGIA_ENTRADAS_GENERACIONES_Y_LINAJES_PR_PARTES_1_2.md) — GENESIS/EON/ORIGIN, entradas/subentregas/DB/PR y ramas paralelas o dependientes.
+- [48 — Ecología, filogenia, reproducción y experiencia](reconstrucciones/48_RECONCILIACION_PARTE3_ECOLOGIA_FILOGENIA_REPRODUCCION_EXPERIENCIA.md) — decisiones R-01/R-02, muerte/linaje, IA por etapa, Ecos, reproducción y catástrofes.
+- [49 — Archivo Spore, microhábitats, escala y controles](reconstrucciones/49_RECONCILIACION_PARTE4_ARCHIVO_SPORE_MICROHABITATS_ESCALA_CONTROLES.md) — ramas privadas/públicas, submódulo, preguntas científicas y entrada por dispositivo.
+- [50 — Aceptación 010A, cinemática, Admin y Colmena](reconstrucciones/50_RECONCILIACION_PARTE5_ACEPTACION_010A_CINEMATICA_ADMIN_COLMENA.md) — puertas de aceptación, pruebas del PO, descendientes, impactos y herramientas internas.
+- [51 — Reinicio cósmico, main, N1/Thrive y capacidades 001–009](reconstrucciones/51_RECONCILIACION_PARTE6_REINICIO_COSMICO_MAIN_N1_SPORE_Y_CAPACIDADES_001_009.md) — arquitectura, recursos externos, Spore y preparación de lotes PR #68.
+- [52 — Matriz transversal de las seis consolidaciones](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) — documentos de autoridad, contradicciones, evidencia, anexos y condiciones de cierre BIT-001.
 
 Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
 
