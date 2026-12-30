@@ -235,6 +235,19 @@ Por tanto, la descripción exacta es:
 El corte inicial de Reconstrucción 49 sigue siendo correcto para main del repositorio privado, pero incompleto si se interpreta como el total del snapshot de referencia. Esta aclaración sustituye cualquier ambigüedad sobre dónde están Audio y Player Creations.
 
 
+## Addendum — cotejo íntegro de manifiestos y estado actual LFS — 30-dic-2026
+
+La [auditoría del repositorio privado Spore](../../auditorias/AUDITORIA_REPOSITORIO_SPORE_PRIVADO_2026-12-29.md) completó un cotejo más profundo que la verificación de existencia de carpetas:
+
+- En el commit fijado por el submódulo `37da35485aece7c86ed9af4385b83730414a808d`, los diez CSV de Game & Graphics contienen 49.994 filas únicas y coinciden exactamente con el subárbol: cero rutas ausentes, duplicados, errores de parseo, diferencias de Git blob SHA o tamaños.
+- Los cinco CSV de Audio centralizados en `docs/referencias/spore/manifiestos/` contienen 29.771 filas únicas y coinciden exactamente con el subárbol Audio: cero rutas ausentes, duplicados, errores de parseo, diferencias de SHA o tamaños.
+- Esto resuelve la ausencia de manifiestos en la raíz de `main` privado sin contradecir la observación histórica: los manifiestos de navegación están centralizados en el repositorio público de Ecos, mientras que `main` privado sigue conteniendo solo Game & Graphics.
+- La rama fijada por el submódulo sí contiene tres familias: 49.994 Game & Graphics, 29.771 Audio y 1 Player Creations. No es el mismo alcance que `main` privado.
+- 22.820 rutas Game & Graphics coinciden con extensiones cubiertas por LFS, correspondientes a 21.366 punteros Git únicos por contenido compartido. La carga histórica reportó 21.366 objetos, pero GitHub solo validó una muestra de 10.000; no se afirma que todos se hayan validado individualmente.
+- Los 20.411 SNR de Audio son blobs Git normales, no punteros LFS; `.gitattributes` no declara `*.snr`. Esto queda como decisión de almacenamiento, no como migración automática.
+
+No se copiaron binarios ni activos al runtime. PR privada #5 permanece abierta/en borrador/no fusionada; la centralización documental pública no cambia ese estado.
+
 ## Navegación a documentos especializados
 
 - [Procedencia y límites del archivo Spore](45_REFERENCIAS_SPORE_P1_P2_PROCEDENCIA_Y_LIMITES.md)
