@@ -285,3 +285,14 @@ Las pruebas existentes cubren comportamiento del autómata microbiano y propieda
 Recomendación documentada, no implementada: añadir validadores específicos para microbios/sonido, fortalecer `v3`, probar rutas y enums, crear prueba de datos y lanzarla desde CI. No se tocaron los JSON ni el runtime.
 
 Informe: [INV-04D — validación de esquemas para microbios y sonido](INV-04D_VALIDACION_ESQUEMAS_CATALOGOS_MICROBIOS_Y_SONIDOS_2026-12-30.md).
+
+
+## INV-04E — HDRI Qwantani y gestor de entorno del módulo de superficie (30-dic-2026)
+
+Se confirmó que los siete panoramas Qwantani 1K Radiance HDR existen completos como blobs Git normales (8,026,962 bytes en total), con crédito CC0 a Poly Haven. `PerfilEntornoPlanetario` carga el catálogo `perfiles_hdri`, mantiene un único panorama activo con `CACHE_MODE_IGNORE`, usa radiancia 64 e incremental y ofrece fallback procedural. `mundo_jugable.gd` instancia el gestor y selecciona perfil según altura y dirección del Sol cuando la atmósfera es nitrógeno/oxígeno y el planeta está entre 250–330 K.
+
+La clase y su prueba dedicada existen; la prueba comprueba las siete rutas, metadatos, selección por ciclo solar y aplicación del cielo, pero no se ejecutó en esta sesión. El módulo de superficie sigue fuera del registro actual de etapas jugables, por lo que el HDRI es capacidad implementada del módulo, no una dependencia del arranque a Protocélula.
+
+Se encontró duplicación: `datos/perfiles_hdri.json` y `recursos_planetarios/hdri/index.json` contienen las mismas siete entradas. El generador `scripts/hdri-sun.ts` conserva destino histórico `public/hdri/index.json`; se debe definir cuál fuente es canónica antes de regenerar. Los siete HDRI y Blue Marble no tienen sidecars `.import` versionados; falta comprobar importación limpia en Godot.
+
+Informe: [INV-04E — HDRI Qwantani, carga bajo demanda y módulo de superficie](INV-04E_HDRI_QWANTANI_CARGA_BAJO_DEMANDA_Y_ESTADO_DEL_MODULO_SUPERFICIE_2026-12-30.md).
