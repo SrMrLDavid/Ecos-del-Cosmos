@@ -226,3 +226,14 @@ Se ejecutó comprobación local de destinos Markdown contra el árbol de la rama
 Resultado: **cero destinos Markdown rotos en los 15 documentos revisados**. Se corrigió el enlace de Colmena a los lotes PR #68 para que apunte a la rama preparacion/integracion-capacidades-v1, y el enlace del progreso raíz para que no confundiera PROGRESO.md con docs/PROGRESO.md.
 
 Este control no cubre todavía cada archivo del repositorio, cada link embebido en todos los snapshots de auditoría ni URLs externas. El control bidireccional global de todos los documentos históricos sigue pendiente.
+
+
+## 15. Recursos heredados y protocolos operativos — precisión adicional
+
+La sexta parte también contiene procedencia de iVoyager, un índice 3rd Party y el protocolo operativo de IA. Estos elementos quedan asignados así:
+- `juego/IVOYAGER_ASSETS.md` + `docs/auditorias/AUDITORIA_PROCEDENCIA_IVoyager_Y_MODULOS_HEREDADOS_2026-12-27.md`: mapas planetarios iVoyager/USGS; conservar inventario y atribución, pero no asumir permiso de redistribución sin licencia específica por archivo.
+- `juego/3RD_PARTY.md`: índice de plugins/addons/recursos de terceros; licencia de código no implica licencia de assets.
+- `docs/PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md`: autoridad del protocolo operativo actual; snapshot de PR #63 solo antecedente fechado.
+- PlanetLOD y otros módulos LOD externos: referencia separada; validar API, licencia, versión, compatibilidad y rendimiento antes de integración.
+
+Estos recursos no deben desaparecer en una limpieza ni pasar a runtime por aparecer en el inventario. Su estado se clasifica por procedencia/licencia/consumidor y evidencia.
