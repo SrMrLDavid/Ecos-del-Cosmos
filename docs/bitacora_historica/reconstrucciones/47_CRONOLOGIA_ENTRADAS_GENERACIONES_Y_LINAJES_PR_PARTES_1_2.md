@@ -214,7 +214,7 @@ Esta pasada deja una primera cronología verificable de generaciones, entradas, 
 - [Registro de versiones](../../REGISTRO_DE_VERSIONES.md)
 - [Hoja de ruta](../../HOJA_DE_RUTA.md)
 - [ORIGIN 001](../../ORIGIN_001.md)
-- [Progreso raíz](../../PROGRESO.md)
+- [Progreso raíz](../../../PROGRESO.md)
 - [Progreso histórico en docs](../../PROGRESO.md)
 - [Matriz de decisiones históricas](39_MATRIZ_DECISIONES_HISTORICAS_Y_VIGENCIA_PO.md)
 - [Vigencia de ideas I-001–I-032](42_RECONCILIACION_VIGENCIA_IDEAS_I001_I032_2026-12-29.md)
