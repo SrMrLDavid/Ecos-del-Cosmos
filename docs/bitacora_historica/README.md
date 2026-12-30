@@ -36,6 +36,7 @@ Esta limitación no impide revisar los índices y documentos de reconstrucción 
 - [Hallazgos históricos y huecos](HALLAZGOS_HISTORICOS_Y_HUECOS.md) — semillas, entradas, prototipo HTML, ciencia, pruebas, dirección artística, Spore y vacíos concretos.
 - [Recuperación y grafo documental](RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — archivos, ramas, PR, ZIP, investigación y tareas por recuperar.
 - [Grafo micelial documental](GRAFO_MICELIAL_DOCUMENTAL.md) — modelo de red de fuentes, temas, decisiones, repositorios, pruebas y tareas; incluye leyenda y reglas de navegación.
+- [Matriz de fronteras de repositorios](../auditorias/MATRIZ_FRONTERAS_REPOSITORIOS_ECOS_SPORE_CISPPH_2026-12-29.md) — diferencia la custodia y las relaciones Git de Ecos, Spore privado y C.I.S.P.P.H., sin mezclar sus contenidos.
 - [Índice de enlaces originales](FUENTES_URL_ORIGINALES.md) — URLs halladas en la fuente; no se inventan direcciones faltantes.
 
 
