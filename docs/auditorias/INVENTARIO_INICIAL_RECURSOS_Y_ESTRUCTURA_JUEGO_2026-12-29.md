@@ -296,3 +296,14 @@ La clase y su prueba dedicada existen; la prueba comprueba las siete rutas, meta
 Se encontró duplicación: `datos/perfiles_hdri.json` y `recursos_planetarios/hdri/index.json` contienen las mismas siete entradas. El generador `scripts/hdri-sun.ts` conserva destino histórico `public/hdri/index.json`; se debe definir cuál fuente es canónica antes de regenerar. Los siete HDRI y Blue Marble no tienen sidecars `.import` versionados; falta comprobar importación limpia en Godot.
 
 Informe: [INV-04E — HDRI Qwantani, carga bajo demanda y módulo de superficie](INV-04E_HDRI_QWANTANI_CARGA_BAJO_DEMANDA_Y_ESTADO_DEL_MODULO_SUPERFICIE_2026-12-30.md).
+
+
+## INV-04F — Cobertura efectiva del workflow Godot 4.7.2 (30-dic-2026)
+
+El workflow `.github/workflows/ecos-godot-validation.yml` se activa para PR/push con cambios en `juego/**`, `docs/**`, README o workflow. Importa el proyecto, ejecuta 32 scripts de prueba raíz (28 directos y 4 mediante adaptador de nodos), hace smoke test, captura pantallas con Compatibility/software GL y construye e importa de nuevo un ZIP de proyecto fuente para pruebas seleccionadas.
+
+Esto incluye `prueba_perfil_entorno_planetario.gd`, `prueba_microbios.gd` y `prueba_biblioteca_materiales_arquitectura.gd`; `prueba_audio.gd` se ejecuta por adaptador con Audio Dummy. El hueco de INV-04D sigue siendo real: no existe una prueba dedicada de esquema JSON ni un validador de los diez catálogos.
+
+Para el SHA `fde6bbc77cf5a0c4630e0c2e47d8f5f78846a48e`, el Run `52790320156` completó con éxito importación, pruebas, smoke test y capturas; al momento de la consulta, la verificación del paquete fuente seguía en progreso. Por eso no se declara aprobado el run completo hasta que termine.
+
+Informe: [INV-04F — cobertura real de CI, pruebas, importación y paquete fuente](INV-04F_COBERTURA_REAL_CI_PRUEBAS_IMPORTACION_Y_PAQUETE_FUENTE_2026-12-30.md).
