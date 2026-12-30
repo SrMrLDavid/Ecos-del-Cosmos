@@ -211,3 +211,20 @@ La Reconstrucción 49 añade una comprobación viva del repositorio privado:
 - El defecto de controles táctiles en PC se registra como observación histórica; las pruebas de entrada dinámica deben repetirse con teclado/ratón, mando y táctil físico.
 - La etiqueta ORIGIN Entrada 004.1 no equivale a Entrada 010v2, 010A.x o número de PR. Ver Reconstrucciones 47 y 49.
 - El fragmento «Un planeta que se forma por acumulación de material y colisione» está truncado; no se le atribuye una continuación.
+
+
+## Quinta consolidación — aceptación 010A, cinemática, Admin y Colmena (29-dic-2026)
+
+La Reconstrucción 50 recoge los elementos de la quinta parte y los vincula con los documentos especializados:
+
+- El alcance 010A es una experiencia completa y recorrible, no solo UI. La puerta interna requiere una candidata exacta/manifestada, importación Godot 4.7.2, pruebas funcionales y visuales, y ZIP; la puerta externa requiere que el PO pruebe y acepte. CI verde/importación/captura no sustituyen aceptación.
+- La fuente reportó candidatas de 273 y 274 archivos con distintos SHA. Se preservan como candidatos históricos separados; no se afirma que sus ZIP estén actualmente disponibles ni se reutilizan hashes como prueba de otra iteración.
+- La prueba manual del PO observó hijas celulares pegadas y sin propósito/autonomía. La auditoría de código descrita no encontró metabolismo, objetivos, percepción y ciclo de vida independientes. Esto no queda resuelto por la vitrina ni por una prueba de división con hijas preparadas manualmente.
+- La apertura debe distinguir contacto real de sobrevuelo; los impactos y los sistemas orbitales necesitan resultados causales, órbitas legibles y persistencia. La revisión de 50 capturas muestra contacto en una semilla, no garantía para todas ni acreción planetaria completa.
+- I-030/I-031 se mantienen como propuestas/teorías según Reconstrucción 42; comenzar en un mundo estéril con biosfera antigua es una pregunta sin respuesta aprobada. La manzana y Poincaré se mantienen como metáfora narrativa separada de física demostrada.
+- Admin/PR #65 sigue abierta/draft/sin merge; es diagnóstico interno y no autenticación segura. Requiere control táctil, protección de partidas, señal visible y exclusión de builds de distribución.
+- I-029 observatorio, galería y lanzador de creadores siguen diferenciados. Una vitrina de criaturas no es editor ni biblioteca universal.
+- Los enlaces a proyectos de código abierto/IA/destrucción/gravedad son referencias candidatas; licencias/dependencias deben verificarse por versión antes de usar. La prueba ForgeGUI quedó abandonada y no se considera salida incorporada.
+- Colmena: A-001–A-009 no se declaran terminados por cantidad de documentos/enlaces. Cada asunto debe tener fuente, estado, autoridad, evidencia y conexión con tarea/PR/prueba/aceptación.
+
+Al corte vivo 29-dic-2026, PR #61/#62/#63/#65/#67 seguían abiertas/draft/no fusionadas. La sexta consolidación y auditoría final siguen pendientes.
