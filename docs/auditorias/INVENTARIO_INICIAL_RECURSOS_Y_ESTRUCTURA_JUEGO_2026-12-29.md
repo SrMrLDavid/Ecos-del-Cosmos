@@ -175,3 +175,8 @@ La comparación SHA precisa que 579/588 blobs del Core son idénticos; seis ruta
 ## Límites de física y rendimiento de I, Voyager (INV-IVY-03)
 
 Se revisaron los documentos oficiales de modelo físico, visual, fotométrico y perfilado gráfico. Conclusión: el Core no implementa colisiones astronómicas; separa estado orbital de representación visual y deja al proyecto construir su propio modelo de colisión. El perfilado upstream advierte costes fuertes de atmósferas y compilación síncrona de shaders en Compatibility. Véase [INV-IVY-03 — límites físicos, renderer y rendimiento](INV-IVY-03_LIMITES_FISICOS_RENDERER_Y_RENDIMIENTO_2026-12-30.md). Para Ecos, no usar el planetario completo como base visual; priorizar prototipos ligeros y un subsistema propio para impactos.
+
+
+## Complementos Tables, Units y Save (INV-IVY-04)
+
+Se compararon sus APIs principales con `Datos`, `Escala`, `Partida` y `Partidas` de Ecos. Resultado: Units puede aportar parser de unidades compuestas y formato científico; Tables podría servir para catálogos astronómicos TSV grandes, pero no sustituye los JSON actuales; Save puede persistir árboles procedurales, pero no debe reemplazar las ranuras JSON verificadas de partida. Véase [INV-IVY-04 — complementos frente a sistemas de Ecos](INV-IVY-04_COMPLEMENTOS_TABLES_UNITS_SAVE_VS_ECOS_2026-12-30.md). No se instaló ni activó ningún plugin.
