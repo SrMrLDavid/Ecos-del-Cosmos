@@ -127,3 +127,18 @@ Los 93 se reparten principalmente entre tree/ (15), ui_components/ (12), raíz (
 
 El workflow fuente 010A recorre todo juego/ y omite carpetas con .gdignore, .godot, capturas y exclusiones específicas. Por ello, los archivos multi-stack de la raíz que no estén bajo .gdignore (por ejemplo ECOS.sln, ECOS.csproj, Cargo.*, CMake*, Main.gd/Main.tscn, package.json, pnpm-lock, vite.config, HTML, plugin.cfg y archivos de registro C++) son candidatos a entrar en el ZIP. El artefacto real no se inspeccionó binariamente; debe comprobarse y conviene reemplazar el recorrido general por una allowlist del proyecto fuente activo. No borrar ni mover referencias para resolver el paquete.
 
+
+
+
+## Addendum — muestreo de procedencia de GDScript fuera de rutas canónicas — 29-dic-2026
+
+El muestreo de 29-dic identificó dos familias externas con evidencia concreta:
+
+**I, Voyager:** muestras en `tree/`, `ui_components/`, `static_utils/`, `ui/`, `singletons/`, `init/` y `program_components/` incluyen cabeceras con la marca I, Voyager, copyright de Charlie Whitfield y Apache-2.0; las clases usan nombres `IV...`. Ejemplos incluyen `IVBody`, `IVCamera`, `IVWorldEnvironment`, `IVFraming`, `IVView`, `IVWorldController`, `IVOptionsPopup`, `IVAstronomy`, `IVCoreInitializer`, `IVAssetPreloader`, `IVLanguageManager`, `IVResourceInitializer`, `IVTableInitializer`, `IVBody2DCapturer`, `IVCacheHandler`, `IVStateAuxiliary`. Esto demuestra procedencia de los archivos muestreados; el chequeo completo de todas las cabeceras y diffs locales sigue pendiente. No integrarlos como código propio sin revisión de licencia/adaptador.
+
+**Voxel Destruction:** `Nodes/voxel_damager.gd`, `voxel_marker.gd`, `voxel_object.gd`, `voxel_destruction.gd`, `vox_importer.gd`, `voxel_debug_info.gd`, `voxel_server.gd` y scripts de `Utilities/` referencian clases y rutas `VoxelDestructionGodot`/`VoxelObject`/`addons/VoxelDestruction`. Mantenerlos como plugin/prototipo separado.
+
+**Pendiente de procedencia individual:** `character/`, `waypoints/`, `double_clip/`, `util/`, `binding.gd`, `settings.gd`, `collision_layers.gd`, `editor_settings_description.gd` y otros scripts de raíz. No asumir que son propios ni externos por el nombre de la carpeta. Revisar propietario, licencia, clase/UID, consumidor, dependencias y commits antes de moverlos.
+
+La [auditoría estructural main/juego](auditorias/AUDITORIA_ESTRUCTURAL_MAIN_JUEGO_2026-12-29.md) registra los archivos de muestra y la decisión de ARQ-001: no migrar hasta cerrar el inventario de procedencia y consumidores.
+
