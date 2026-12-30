@@ -140,8 +140,8 @@ Por ello el run completo todavía no tenía conclusión al redactar esta pasada.
 | `juego/pruebas/prueba_perfil_entorno_planetario.gd` | `91714873c11d` |
 | `juego/pruebas/prueba_microbios.gd` | `44457aecf5fa` |
 | `juego/pruebas/prueba_audio.gd` | `f6a3b0494277` |
-| `juego/pruebas/prueba_biblioteca_materiales_arquitectura.gd` | `30f2c8` (SHA consultable en el árbol de la rama) |
-| `juego/pruebas/ejecutar_prueba_nodo.gd` | `sha conservado en el árbol de la rama` |
+| `juego/pruebas/prueba_biblioteca_materiales_arquitectura.gd` | `e0e5295e708d` |
+| `juego/pruebas/ejecutar_prueba_nodo.gd` | `e4f56eb6be98` |
 
 ## 9. Estado
 
