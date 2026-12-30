@@ -59,6 +59,7 @@ La carpeta reconstrucciones contiene documentos derivados de la bitácora, etiqu
 - 19_RECONSTRUCCION_GUIA_DIRECCION_VISUAL.md — Anexo 07, transcripción íntegra y evolución de la guía visual.
 - 20_RECONSTRUCCION_PROPUESTA_NARRATIVA_PRIMER_DESPERTAR.md — Anexo 08, borrador narrativo y preguntas del misterio.
 - 21_RECONSTRUCCION_REFERENCIA_CONSTRUCCION_HTML.md — Anexo 09, referencia de construcción y estado de recuperación del prototipo.
+- 47_CRONOLOGIA_ENTRADAS_GENERACIONES_Y_LINAJES_PR_PARTES_1_2.md — cronología de GENESIS/EON/ORIGIN, distinción de entradas/subentregas/DB/PR y grafo inicial de dependencias entre PR históricas.
 
 Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
 
@@ -182,3 +183,11 @@ La nueva carga `Texto pegado.txt` fue cotejada byte por byte con el adjunto prev
 ## Conservación textual de los 14 anexos — 29-dic-2026
 
 Los contenidos de los 14 anexos están preservados en el Registro Maestro v1.6 y en sus destinos derivados: Anexo 02 en Reconstrucción 09; Anexos 03–04 en Reconstrucción 07; Anexos 05–14 en Reconstrucciones 17–26; Anexo 01 se coteja con el concepto temprano en Reconstrucción 38. La igualdad textual de 05–14 se comprobó tras normalizar espacios/saltos. Esto no recupera automáticamente los archivos individuales ni verifica los hashes históricos declarados.
+
+
+## Actualización 29-dic-2026 — cronología y linajes de PR de las partes 1–2
+
+- [Reconstrucción 47](reconstrucciones/47_CRONOLOGIA_ENTRADAS_GENERACIONES_Y_LINAJES_PR_PARTES_1_2.md): separa generaciones, Entradas oficiales, subentregas 005A/010A, builds/DB y PR; revalida la función de los dos archivos PROGRESO mediante contenido e historial Git; documenta el salto 024–038/038 v2 sin inventar quince hitos; y contrasta bases/heads de las PR consultadas con su estado vivo del 29-dic.
+- Hallazgo corregido: `PROGRESO.md` raíz refleja la línea ORIGIN 001–011 reiniciada el 07-dic; `docs/PROGRESO.md` conserva los dos registros de EON Entrada 012 y añade informes posteriores. No se fusionan.
+- Los metadatos actuales no demuestran contenido completo, aceptación ni ejecución de cada PR. Las ramas #56/#57 son paralelas; #60→#61→#62 sí forman una cadena por sus bases.
+- Quedan pendientes el paquete 038 v2, el cotejo completo de diffs/comentarios/CI/artefactos y la auditoría de las partes 3–6.
