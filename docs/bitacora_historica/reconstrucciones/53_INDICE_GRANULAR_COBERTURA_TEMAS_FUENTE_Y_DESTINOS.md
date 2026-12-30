@@ -5,6 +5,8 @@
 **Hash:** 3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c (856.213 bytes).
 **Propósito:** complementar la Reconstrucción 52 con un mapa navegable de familias de contenido. No es una transcripción literal ni una afirmación de que cada frase se implementara.
 
+**Navegación de la red:** [Grafo micelial documental](../GRAFO_MICELIAL_DOCUMENTAL.md) muestra cómo se conectan fuentes, temas, decisiones y evidencias; [Reconstrucción 52](52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) aporta la matriz de autoridad y conflictos; [Colmena](../../COLMENA.md) reúne los accesos principales.
+
 ## 1. Cómo leer este índice
 
 Cada tema queda en uno de estos estados:
