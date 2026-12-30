@@ -217,3 +217,11 @@ Los contenidos de los 14 anexos están preservados en el Registro Maestro v1.6 y
 - Al corte vivo, PR #61/#62/#63/#65/#67 siguen abiertas/draft/sin merge; 010B continúa bloqueada hasta aceptación expresa de 010A.
 - La prueba de ForgeGUI se conserva solo como intento abandonado; no generó una integración que se deba recuperar.
 - La quinta parte queda reconciliada documentalmente, pero faltan la sexta parte y los cierres de auditoría A-001–A-009.
+
+
+## Actualización 29-dic-2026 — sexta consolidación y cierre de las seis pasadas iniciales
+
+- [Reconstrucción 51](reconstrucciones/51_RECONCILIACION_PARTE6_REINICIO_COSMICO_MAIN_N1_SPORE_Y_CAPACIDADES_001_009.md): reinicio/historia cósmica I-030/I-031, Poincaré/entropía, 010A.6.x y cadena de PR, cinemática, N1/Thrive, arquitectura GDScript/Rust, aislamiento .gdignore, archivo Spore/manifiestos/estudios y nueve lotes declarativos de PR #68.
+- Se revalidó el alcance de PR #68: 58 archivos, 24 contratos GDScript y 24 JSON según el inventario vivo; el antiguo recuento 12+12 se conserva como snapshot anterior.
+- Se corrigió la interpretación de la cuarta parte: los manifiestos CSV y estudios están en el repositorio público, docs/referencias/spore/; el repo privado conserva los originales/submódulo. Reconstrucciones 45/49 y README Spore tienen addenda.
+- Las seis consolidaciones ya tienen una primera reconstrucción temática (46–51), pero falta la matriz transversal final, la resolución de contradicciones, la validación de referencias y la auditoría de evidencias/artefactos. BIT-001 sigue abierto.
