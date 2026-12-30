@@ -85,3 +85,8 @@ Las convenciones posteriores del PO prevalecen para el trabajo actual, pero no s
 - [Reconstrucción 40 — inventario de ZIP históricos](40_INVENTARIO_ZIP_HISTORICOS_Y_ALCANCE_DE_VERIFICACION.md): paquetes históricos y límites de verificación.
 - [Reconstrucción 39 — decisiones históricas y vigencia del PO](39_MATRIZ_DECISIONES_HISTORICAS_Y_VIGENCIA_PO.md): relación entre nomenclaturas y decisiones posteriores.
 
+
+
+## Reconciliación complementaria — Reconstrucción 49
+
+La Reconstrucción 49 amplía el mapa de huecos de la cuarta consolidación con los requisitos históricos de selección reproducible por semilla, consistencia star→system→planet→geology→habitat→microhabitat→organism, inicio aleatorio dentro de un hábitat viable, gradientes y transiciones térmicas, movimiento y límites microscópicos, y continuidad de guardado. Las preguntas sobre vida acuática/terrestre siguen abiertas; no se toma una hipótesis de la conversación como respuesta científica. También documenta el fragmento truncado exacto sobre la formación geológica de un planeta, sin intentar completarlo.
