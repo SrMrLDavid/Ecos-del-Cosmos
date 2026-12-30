@@ -185,3 +185,8 @@ La [Reconstrucción 52](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORID
 ## Corte transversal posterior — 29-dic-2026
 
 La matriz de autoridad y contradicciones [Reconstrucción 52](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) ya existe. Con ello quedan organizadas las seis reconstrucciones (46–51) y sus principales reconciliaciones. No se declara BIT-001 finalizado: faltan el pase de enlaces bidireccionales, verificación de artefactos/hashes, fuentes externas por claim, revisión de diffs/CI históricos y validación manual/física/auditiva. PR #69 en el corte vivo: abierta/draft/no fusionada, HEAD f3e98c1c69699abbf2409cd2b9fc33df09760a18, 206 archivos, 460 commits, +26.212/−11; comparación divergente con main 460 ahead/1 behind. No se fusionó.
+
+
+## Anexos y control de enlaces
+
+La Reconstrucción 52 contiene el cotejo de los 14 anexos y separa preservación textual, recuperación de archivos independientes e integridad binaria. El contenido textual de los anexos 02–14 está preservado/cotejado; el Anexo01 está contenido en el Registro Maestro v1.6. No se afirma que se recuperaran los 14 adjuntos originales o sus hashes. La misma reconstrucción registra el QA acotado de 15 documentos con cero enlaces locales rotos; quedan pendientes los enlaces del resto del repositorio y las URLs externas.
