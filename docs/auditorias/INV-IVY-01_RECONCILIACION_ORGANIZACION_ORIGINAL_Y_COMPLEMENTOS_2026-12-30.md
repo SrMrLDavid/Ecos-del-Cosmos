@@ -119,3 +119,8 @@ La meta es reutilizar componentes útiles y completar dependencias, no transform
 - No se cambió runtime ni assets de Ecos.
 - No se modificaron los repositorios originales de I, Voyager.
 - No se fusionó ninguna PR.
+
+
+## Precisión posterior: rutas no equivalen a instalación
+
+La comparación posterior de SHA precisa el resultado inicial: de las 585 rutas coincidentes del Core, 579 tienen blobs idénticos y 6 difieren (configuración/README del proyecto y `plugin.cfg`, que en Ecos es el descriptor de Voxel Destruction). El código del Core está mayoritariamente conservado, pero no instalado en `addons/ivoyager_core/`; la carpeta `addons/` está aislada por `.gdignore` y `project.godot` no habilita el plugin. Véase [INV-IVY-02 — estado real de instalación](INV-IVY-02_ESTADO_REAL_INSTALACION_NUCLEO_IVOYAGER_2026-12-30.md). Esta precisión no invalida la coincidencia de rutas, pero evita confundir copia de fuentes con integración funcional.
