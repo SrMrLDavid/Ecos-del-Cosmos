@@ -135,3 +135,8 @@ La primera lectura de 16 scripts fuera de las rutas canónicas está documentada
 ## Segunda ampliación de INV-01
 
 Se documentó una segunda muestra de 25 scripts con cabecera explícita de I, Voyager, atribución a Charlie Whitfield y licencia Apache-2.0: [INV-01 — segunda lectura de familias I, Voyager](INV-01_SEGUNDA_LECTURA_FAMILIAS_I_VOYAGER_2026-12-29.md). La atribución se limita a los archivos examinados; no se generaliza a carpetas completas.
+
+
+## Tercera ampliación de INV-01
+
+Se revisaron 31 archivos de las familias `tree/`, `tree_components/`, `ui/` y `ui_components/`, documentando sus clases, responsabilidades, dependencias y límites de reutilización. Los 31 archivos examinados muestran cabecera de I, Voyager y Apache-2.0; la atribución queda limitada a los archivos enumerados. Véase [INV-01 — tercera lectura: árbol, órbitas y UI](INV-01_TERCERA_LECTURA_ARBOL_ORBITAS_UI_IVoyager_2026-12-30.md). La revisión es estática: no certifica compatibilidad ni rendimiento.
