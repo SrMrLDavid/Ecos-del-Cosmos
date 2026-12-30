@@ -104,14 +104,14 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 
 - [Estudio de referencias Spore por sistemas](ESTUDIO_REFERENCIAS_SPORE_POR_SISTEMAS.md) — 49.996 recursos clasificados por familias y mapa de adaptación original a biología, animación, ecología, planetas y espacio.
 
-- [Matriz de cobertura de pruebas de main](MATRIZ_COBERTURA_PRUEBAS_MAIN.md) — 39 archivos de pruebas/evidencia clasificados, suite activa ampliada y límites de CI/headless.
+- [Matriz de cobertura de pruebas de main](MATRIZ_COBERTURA_PRUEBAS_MAIN.md) — corte 29-dic en main SHA `a09e610`: 44 GDScript en `juego/pruebas/` (32 pruebas, ocho capturadores, envoltorio, exportador y dos vitrinas), con alcance y límites de CI.
 
 
 ### Primer modelo de colisión y pruebas ampliadas — 27-dic-2026
 - `ModeloColisionCosmica` ya calcula un reparto determinista de masa y se conecta al impacto actual. La prueba de modelo pasó en workflow `52172138494` (SHA `e25055f...`).
 - Se revisó el artefacto visual `18000503013`: semilla 741, aproximación 23.0, contacto 24.45, fractura 24.5, eyección 25.0 y remanente 26.0. Sigue siendo un único impactor y no un sistema multicuerpo.
 - Los presupuestos de fragmentos ahora se escalan por calidad; falta validar el lote visual en el siguiente workflow.
-- [Matriz de cobertura](MATRIZ_COBERTURA_PRUEBAS_MAIN.md): 39 archivos de pruebas/evidencia; CI ampliada para 23 pruebas SceneTree activas y 4 pruebas Node mediante runner. Workflow `52172938956` pendiente en cola al último corte.
+- [Matriz de cobertura](MATRIZ_COBERTURA_PRUEBAS_MAIN.md): corte actual main SHA `a09e610` y workflow [52376352157](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/52376352157) SUCCESS; 28 pruebas ejecutadas directamente como SceneTree + cuatro pruebas Node mediante runner, 50 PNG de evidencia y paquete fuente verificado. Audio con Dummy; revisión física/auditiva y aceptación del PO siguen pendientes.
 - Próxima implementación: secuencia de dos o más cuerpos, conservación y destinos de fragmentos visibles, y luego resultado del planeta en ORIGIN 002.
 
 - [Matriz de integración funcional main + 010A + referencias](MATRIZ_INTEGRACION_FUNCIONAL_MAIN_010A_REFERENCIAS.md) — inventario de los sistemas del main, qué aporta 010A, qué puede inspirar Spore/Thrive y qué sigue pendiente.
