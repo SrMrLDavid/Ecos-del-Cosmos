@@ -132,3 +132,10 @@ PR #68 puede seguir siendo revisada como preparación documental/técnica aislad
 - [Reconstrucción 42 — vigencia de ideas I-001–I-032](42_RECONCILIACION_VIGENCIA_IDEAS_I001_I032_2026-12-29.md).
 - [Mapa de las seis consolidaciones](../MAPA_SEIS_CONSOLIDACIONES.md).
 
+
+
+## Addendum de cotejo del inventario vivo de PR #68 — 29-dic-2026
+
+La descripción inicial de PR #68 y este documento registraban un corte de 12 contratos GDScript y 12 JSON. El inventario completo de archivos de la PR consultado el 29-dic-2026 muestra 58 rutas, con 24 archivos bajo contratos/*.gd, 24 bajo datos/*.json y diez archivos de informes/README. El estado vivo es 58 archivos, 93 commits, +2.998/0, abierta/draft/sin merge, base main y HEAD 299510cddff312f179217c0b30a6632bfc704f32.
+
+Se conserva el conteo 12+12 como snapshot anterior del historial y se utiliza 24+24 como el inventario actual. No se infiere que todos estén parseados o ejecutándose: la ubicación sigue fuera de juego/ y requieren validación Godot 4.7.2, integración selectiva, tests y benchmark.
