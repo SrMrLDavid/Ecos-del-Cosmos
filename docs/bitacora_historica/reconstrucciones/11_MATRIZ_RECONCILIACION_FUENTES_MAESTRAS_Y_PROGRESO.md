@@ -92,7 +92,7 @@ No borrar la fuente que pierde autoridad; marcarla como histórica/sustituida y 
 | Prioridad | Acción | Resultado esperado |
 |---|---|---|
 | 1 | Comparar concepto temprano vs Documento Maestro 1.0 vs Registro v1.6 | Mapa de ideas únicas, añadidas, omitidas y sustituidas |
-| 2 | Comparar Entradas 001–023 con `PROGRESO.md` y `docs/PROGRESO.md` | Cronología transversal con IDs/linajes originales |
+| 2 | Primera pasada de cronología Entradas/generaciones/PR y cotejo de las dos ramas PROGRESO | Realizada en [Reconstrucción 47](47_CRONOLOGIA_ENTRADAS_GENERACIONES_Y_LINAJES_PR_PARTES_1_2.md); queda pendiente el cotejo por commits y el paquete 038 v2 |
 | 3 | Contrastar seis consolidaciones con las fuentes anteriores y snapshots PR1/14/33/63 | Huecos y complementos específicos, con procedencia |
 | 4 | Cruzar ideas I-001–I-032 con decisiones PO, Colmena, código y auditorías | Estado de cada idea y dependencia real |
 | 5 | Relacionar auditorías históricas con consumidores del runtime actual | Qué sigue vigente, ya existe, se sustituyó, está en conflicto o no se ha implementado |
@@ -103,6 +103,12 @@ No borrar la fuente que pierde autoridad; marcarla como histórica/sustituida y 
 
 - Índices y reconstrucciones de esta matriz están en la rama `archivo/bitacora-maestra-2026-12-28`.
 - El contenido original de las fuentes de main no se modifica.
-- La comparación semántica completa sigue pendiente.
+- La cronología inicial de las partes 1–2 y la función de los dos archivos PROGRESO ya fueron revalidadas en Reconstrucción 47.
+- Sigue pendiente el cotejo semántico completo de las seis consolidaciones con los documentos maestros, el detalle de cada diff/commit, artefactos y paquete 038 v2.
 - El PO conserva autoridad para resolver estados de diseño y aceptar resultados.
 - Esta matriz no implica que la tarea documental esté terminada.
+
+
+## Actualización 29-dic-2026 — Reconstrucción 47
+
+La primera pasada del linaje cronológico ya está documentada. Se verificó que `PROGRESO.md` raíz recoge ORIGIN 001–011 desde el reinicio del 07-dic; `docs/PROGRESO.md` conserva EON Entrada 012 (dos anotaciones de H1/H2) y addenda de fin de diciembre. El historial Git de ambos paths respalda esta separación. También se mapearon relaciones de bases entre PR clave: #29→#30, #32→#33/#34, #53→#54, #56/#57 paralelas y #60→#61→#62. Las PR consultadas siguen draft/no fusionadas en el corte vivo. La revisión no inspecciona todos sus commits, comentarios ni artefactos; el paquete Entrada 038 v2 continúa sin verificar.
