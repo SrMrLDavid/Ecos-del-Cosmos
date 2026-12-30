@@ -142,6 +142,10 @@ Los pasos completados incluyeron importación de recursos y traducciones, prueba
 - CI valida ese SHA y ese entorno; no prueba todos los dispositivos/plataformas ni constituye aceptación del PO.
 - La aceptación física/auditiva de 010A sigue pendiente.
 
+### Cruce con la matriz de pruebas y la matriz funcional
+
+La [Matriz de cobertura de pruebas de main](../MATRIZ_COBERTURA_PRUEBAS_MAIN.md) se actualizó al corte `a09e610`: en `juego/pruebas/` hay 32 pruebas `prueba_*.gd` (28 ejecutadas directamente como `SceneTree` y cuatro `Node` mediante el envoltorio), ocho capturadores, un exportador, dos demos de vitrina y un envoltorio; 44 GDScript en total. La [Matriz de integración funcional](../MATRIZ_INTEGRACION_FUNCIONAL_MAIN_010A_REFERENCIAS.md) aclara que `prueba_jugable.gd` está en CI como regresión del prototipo, aunque la etapa de superficie sigue fuera de `Etapas.LISTA`.
+
 ## 8. Riesgo de alcance en el ZIP fuente 010A
 
 El workflow construye el ZIP caminando por todo `juego/`, omitiendo directorios con `.gdignore`, `.godot`, `capturas`, archivos `.gdignore` y MP3 excluidos. No usa una lista positiva de rutas del proyecto activo.
