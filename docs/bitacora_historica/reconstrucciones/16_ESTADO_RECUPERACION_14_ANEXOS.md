@@ -89,3 +89,17 @@ Además del análisis y la ampliación temática, se copiaron los rangos origina
 - Anexo 04, líneas 2804–2838 → Reconstrucción 07, sección 11.
 
 Los bloques se tomaron directamente del contenedor en main. Son transcripciones del texto contenido en el Registro, no recuperación de los archivos independientes con sus SHA históricos. Los análisis y addenda editoriales permanecen fuera de los bloques literales.
+
+## Addendum 30-dic-2026 — verificación cruzada de nombres y destinos
+
+Se volvió a comprobar el árbol Git recursivo de `main` en el commit `a09e6102446679c040c282407b2ab6171a47163c`: 14.417 entradas, respuesta no truncada. Ninguno de los 14 nombres de archivo individual aparece como basename exacto. También se compararon esos 14 nombres contra los archivos cambiados de PR #1 (23 rutas), #14 (3), #33 (7), #63 (128) y #69 (208); no se encontraron coincidencias exactas.
+
+Esta búsqueda es deliberadamente estricta por basename y cubre el árbol de `main` y las listas de archivos cambiados de esas cinco PR. No equivale a un rastreo semántico de todos los blobs/commits de todas las ramas ni a una búsqueda en ZIP, LFS, OneDrive, biblioteca o equipos locales. Por tanto, el estado correcto es **no localizados en main ni en los diffs de esas cinco PR**, no «destruidos» ni «ausentes de todos los repositorios».
+
+**Cobertura documental actual:**
+- Anexo 01: contenido textual cotejado con el concepto temprano; SHA histórico declarado distinto al de la fuente adjunta, sin identidad binaria demostrada.
+- Anexos 02–04: transcripciones completas en Reconstrucciones 09 y 07, respectivamente.
+- Anexos 05–14: transcripciones cotejadas con sus rangos y conservadas en Reconstrucciones 17–26; el cotejo normalizado de los diez cuerpos dio coincidencia exacta.
+- Para ninguno de los 14 se ha recalculado el SHA-256 histórico contra un archivo independiente original disponible. Los SHA de la tabla son declaraciones del registro fuente, no checksums verificados en esta pasada.
+
+No recrear los archivos bajo sus nombres originales ni afirmar recuperación binaria. La reconstrucción derivada debe permanecer claramente identificada y enlazada al rango fuente.
