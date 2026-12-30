@@ -60,7 +60,7 @@ Se creó `pruebas/ejecutar_prueba_nodo.gd` para cargarlas dentro de un SceneTree
 
 ## 4. Prototipo legado y evidencias
 
-- `prueba_jugable.gd` prueba el prototipo antiguo de superficie `Terreno/Jugador`. Se conserva como prueba histórica. El workflow #94 sí la ejecuta porque incluye todos los archivos `prueba_*.gd`; por tanto, puede bloquear CI aunque no sea requisito de aceptación de ORIGIN 001. No interpretar su resultado como prueba de que la etapa de superficie esté integrada.
+- `prueba_jugable.gd` prueba el prototipo de superficie `Terreno/Jugador`. El workflow de main, incluido el run #52376352157, la ejecuta porque incluye todos los archivos `prueba_*.gd`; puede bloquear CI aunque no sea requisito de aceptación de ORIGIN 001. No interpretar su resultado como prueba de que la etapa de superficie esté integrada.
 - Los 8 archivos `captura_*` son evidencia visual, no sustituyen las pruebas lógicas. El workflow captura la apertura en Compatibility.
 - `exportar_audio.gd` es una herramienta, no una prueba automatizada.
 - `vitrina_comer.gd` y `vitrina_criatura.gd` son demos de vitrina, no runners.
@@ -80,12 +80,11 @@ Se creó `pruebas/ejecutar_prueba_nodo.gd` para cargarlas dentro de un SceneTree
 - Run #52376352157; commit `a09e6102446679c040c282407b2ab6171a47163c`; resultado `completed / success`.
 - Un job `validate`; todos los pasos del job completados con éxito.
 - 28 pruebas `SceneTree` ejecutadas directamente y cuatro pruebas `Node` lanzadas mediante `ejecutar_prueba_nodo.gd` (32 pruebas en total):
-  - SceneTree añadidas frente a la tabla anterior: `prueba_biblioteca_materiales_arquitectura.gd`, `prueba_perfil_entorno_planetario.gd`, `prueba_recursos_activos_paquete.gd`, `prueba_supervivencia_ambiental.gd`.
-  - Se ejecuta también `prueba_jugable.gd`, que sigue siendo una prueba histórica del prototipo de superficie.
+  - Pruebas añadidas respecto de la lista inicial de 23: `prueba_biblioteca_materiales_arquitectura.gd`, `prueba_perfil_entorno_planetario.gd`, `prueba_recursos_activos_paquete.gd`, `prueba_supervivencia_ambiental.gd` y `prueba_jugable.gd` (regresión del prototipo de superficie).
   - Wrappers Node visibles en logs: `node-prueba_audio.gd`, `node-prueba_navegacion.gd`, `node-prueba_pantalla.gd`, `node-prueba_pausa.gd`; los scripts de prueba subyacentes siguen siendo los cuatro indicados en la sección 3.
 - No hay pasos fallidos en el job. Las pruebas y capturas requeridas completaron; este resultado corresponde al SHA exacto indicado, no a validación manual del PO.
 - Se generaron 50 PNG de evidencia: 16 capturas de apertura, 16 diagnósticos, 8 pantallas/UI, 4 microcinemáticas, 2 cargas y 4 dioramas.
-- Los errores de descompresión y de escritura a una ruta deliberadamente no escribible aparecen en pruebas negativas de persistencia/importación. También hay mensajes de traducciones no importadas al inicio y recursos/RID aún en uso al salir. No produjeron fallos de aserción, pero los avisos de limpieza/importación deben seguirse.
+- En los logs históricos del run #94 se observaron errores esperados de descompresión/escritura en rutas negativas de persistencia, mensajes de traducciones aún no importadas y avisos de recursos/RID al salir. No se ha repetido la lectura detallada de esos fragmentos del log en el run #52376352157; mantenerlos como observaciones históricas que requieren confirmar si siguen presentes, no atribuirlos al último run sin evidencia.
 - El artefacto fuente y las capturas son salidas de CI, no una entrega aceptada por el PO ni una prueba en el PC/teléfono del PO. La prueba `prueba_audio.gd` usa Dummy y sigue pendiente la escucha humana.
 - La revisión visual automática se ejecutó en renderer Compatibility por software; no mide el rendimiento de la Radeon antigua del PO ni del Moto G54.
 - La matriz no debe volver a usar «23 pruebas SceneTree» ni «39 archivos GDScript» como cifras vigentes. En el corte `a09e610` son 28 pruebas directas, cuatro Node, ocho capturadores, un envoltorio, un exportador y dos vitrinas (44 GDScript bajo `juego/pruebas/`). El inventario, workflow y evidencias deben actualizarse juntos.
