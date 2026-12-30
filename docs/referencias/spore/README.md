@@ -96,3 +96,17 @@ Inventario central disponible:
 - Estudios 001–005, índice maestro, README y resúmenes de familia.
 
 Los CSV identifican rutas y blobs Git; para LFS el blob es un puntero y no acredita SHA/integridad del contenido binario. Los estudios revisan muestras y familias; no afirman lectura semántica individual de los 79.766 elementos. Véanse Reconstrucciones 45, 49 y 51 del historial.
+
+
+## Aclaración de rama y árbol del submódulo — 29-dic-2026
+
+No confundir el estado de main del repositorio privado con el snapshot fijado por el submódulo. En la rama main del archivo privado se había verificado Game & Graphics (49.994 archivos). El submódulo del juego fija el commit 37da35485aece7c86ed9af4385b83730414a808d de la rama carga/referencias-spore-p1-p2, cuyo árbol contiene tres subárboles consultados por separado y sin truncamiento:
+
+| Subárbol del commit fijado | Archivos | Directorios |
+|---|---:|---:|
+| Spore (Game & Graphics) | 49.994 | 568 |
+| Spore Audio | 29.771 | 4 |
+| Player Creations | 1 | 0 |
+| **Total** | **79.766** | **572** |
+
+El árbol recursivo de raíz excede el límite y puede truncarse; para los conteos se consultaron los tres subárboles por SHA individualmente. Los CSV centralizados aquí permiten navegar por rutas y blobs Git; no representan hashes del contenido LFS ni revisión semántica individual. La PR privada #5 de estudios/inventario estaba abierta/draft/no fusionada en el corte, aun cuando la documentación derivada ya se hubiera portado a este repositorio público.
