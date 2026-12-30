@@ -185,3 +185,8 @@ Se compararon sus APIs principales con `Datos`, `Escala`, `Partida` y `Partidas`
 ## Planetarium y Project Template: patrones de UI/navegación (INV-IVY-05)
 
 Se revisaron escenas y scripts de Planetarium/Project Template: paneles de control/navegación/selección, presets de vistas, ViewCacher, BootScreen, PopupGroup y preinitializer. Son referencias útiles para organizar navegación por escalas y mostrar progreso, pero sus escenas dependen de widgets y autoloads del Core que no están instalados en Ecos. Véase [INV-IVY-05 — patrones de UI y navegación](INV-IVY-05_PLANETARIUM_Y_TEMPLATE_PATRONES_UI_NAVEGACION_2026-12-30.md). Decisión: adaptar patrones, no copiar escenas ni sustituir el flujo actual de Ecos.
+
+
+## Sexta ampliación INV-IVY: manifiestos y disponibilidad de activos
+
+Se leyeron completos los manifiestos de I, Voyager y se comprobó que describen dos distribuciones distintas; su presencia en el repositorio no acredita que `ivoyager_assets` esté instalado. Se verificaron punteros LFS reales en concept art, modelos y fuentes, pero no se presume que todos los blobs pequeños sean punteros ni que todos los objetos estén disponibles. Véase [INV-IVY-06 — manifiestos, licencias y disponibilidad LFS](INV-IVY-06_MANIFIESTOS_LICENCIAS_Y_DISPONIBILIDAD_LFS_2026-12-30.md). La siguiente prioridad pasa al inventario propio de Ecos: concept art, modelos, audio, materiales y shaders.
