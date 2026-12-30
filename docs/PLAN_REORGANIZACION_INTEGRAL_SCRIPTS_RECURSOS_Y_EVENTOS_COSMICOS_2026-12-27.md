@@ -302,3 +302,40 @@ No realizar aún movimientos masivos. Primero:
 5. migrar un primer módulo pequeño, reversible y verificable.
 
 **Nota de alcance:** este plan amplía y concreta el plan de integración total existente; no lo reemplaza ni rebaja sus requisitos. La Colmena debe enlazar ambos documentos.
+
+
+## Addendum 29-dic-2026 — primera auditoría estructural contra main actual
+
+La línea base original del plan (main SHA 9ee9094, 27-dic) se conserva como fotografía histórica. Se hizo una primera reconciliación contra main SHA `a09e6102446679c040c282407b2ab6171a47163c`. Informe: [Auditoría estructural main/juego](auditorias/AUDITORIA_ESTRUCTURAL_MAIN_JUEGO_2026-12-29.md).
+
+### Recuento actual y separación de código
+
+- Árbol completo: 14.417 entradas de repositorio; 14.205 bajo juego/; 13.357 blobs bajo juego/.
+- 596 GDScript; 592 TSCN; 66 JSON; 44 marcadores .gdignore.
+- De los 596 GDScript: 403 bajo .gdignore; 56 bajo la carpeta canónica juego/scripts/; 44 bajo juego/pruebas/; 93 fuera de scripts/ y pruebas/ y no bajo .gdignore.
+- Los 93 elegibles no se declaran automáticamente propios ni externos. Hay que mapear cada ruta a procedencia, licencia, class_name/UID, consumidores, dependencias y fase de destino. Los grupos más grandes son tree/ (15), ui_components/ (12), raíz (11), static_utils/ (10), ui/ (10), Utilities/ (6), singletons/ (6), program_components/ (5), init/ (4), tree_components/ (4), Nodes/ (3), character/ (3), waypoints/ (2), double_clip/ (1) y util/ (1).
+- Main project es Godot 4.7.2 Compatibility, escena aviso.tscn. Las 11 escenas bajo escenas/ tienen sus referencias directas de script resueltas. La tabla Etapas.LISTA sigue teniendo solo Protocélula como jugable; la escena juego.tscn de superficie existe, pero no aparece como etapa en ese registro.
+- Diez JSON en datos/: ocho en Datos.ESQUEMAS; microbios.json y sonidos.json tienen consumidores pero no pasan por el validador genérico. Se recomienda estudiar validadores específicos con pruebas.
+
+### Recuento de .gdignore y conservación
+
+44 marcadores .gdignore: 11.593 blobs bajo carpetas ignoradas (254,66 MB/242,86 MiB) y 1.764 elegibles fuera (59,43 MB/56,68 MiB), sumados desde tamaños de blobs del árbol. Los .gdignore siguen siendo cuarentena temporal, no descarte. El conteo por bytes no es RAM/FPS ni tamaño de clon; el diff path-by-path entre el corte anterior y este sigue pendiente.
+
+### Proyectos coexistentes y paquete fuente
+
+La raíz de juego/ mezcla el proyecto principal con Thrive/.NET (ECOS.sln/ECOS.csproj), OpenSpore/Bevy (Cargo.toml), Three/Vite/WebGPU (package.json/vite.config), C/C++ (CMakeLists, SConstruct, godot-cpp), Voxel Destruction y prototipos. No se deben activar ni mover en bloque. .gitmodules fija godot-cpp a 4.3 y su carpeta está bajo .gdignore; revisar versión si se retoma esa GDExtension para Godot 4.7.2.
+
+El workflow de ZIP fuente recorre juego/ y omite .gdignore, .godot, capturas y exclusiones concretas; por ello, varios archivos de raíz de las otras pilas son candidatos a entrar al paquete 010A. La inclusión binaria real no se ha comprobado descargando el ZIP. La siguiente puerta de empaquetado debe definir allowlist del proyecto Godot, excluir manifiestos/prototipos ajenos del ZIP y volver a importar/probar el artefacto; no eliminar las fuentes del repositorio.
+
+### Evidencia y estado de la migración
+
+Run [52376352157](https://github.com/SrMrLDavid/Ecos-del-Cosmos/actions/runs/52376352157) pasó en main SHA `a09e610`: importación, 28 pruebas ejecutadas directamente, cuatro pruebas Node mediante runner, capturas y paquete fuente. El audio usa Dummy; no sustituye escucha humana, rendimiento físico ni aceptación del PO.
+
+**No se movió ni eliminó ningún archivo de código, recurso, escena o guardado.** Este addendum cierra el primer censo estructural, no el Bloque 1 de inventario completo. La migración sigue bloqueada hasta clasificar los 93 scripts elegibles fuera de las carpetas canónicas, revisar todos los recursos/licencias/dependencias y validar el alcance de empaquetado.
+
+Siguientes pasos inmediatos:
+1. Grafo de dependencias por cada familia de los 93 GDScript elegibles.
+2. Manifiesto de procedencia y licencia por carpeta/recurso externo y proyecto coexistente.
+3. Validación binaria del ZIP fuente de 010A y propuesta de allowlist.
+4. Conciliar la escena de superficie/Entrada 003 con Etapas, sin integrarla ni borrarla por inferencia.
+5. Solo después, diseñar una migración por lotes, con rutas/UID/adaptadores y paridad de pruebas.
