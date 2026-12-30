@@ -24,6 +24,7 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - [Auditoría de cobertura científica CC-01–CC-55](bitacora_historica/reconstrucciones/41_AUDITORIA_COBERTURA_CIENTIFICA_CC01_CC55.md) — cobertura documental de 55 filas y 86 URLs; subclaims y fuentes primarias pendientes.
 - [Cotejo semántico de las partes 1 y 2](bitacora_historica/reconstrucciones/46_COTEJO_SEMANTICO_PARTES_1_Y_2_ALCANCE_PROTOTIPOS_Y_PARIDAD.md) — extrae fundamentos cósmicos, biológicos, ecológicos, generación procedural, excavación, prototipos HTML/Godot, paridad 2D/3D, evidencia y huecos concretos.
 - [Cronología y linajes de PR de las partes 1 y 2](bitacora_historica/reconstrucciones/47_CRONOLOGIA_ENTRADAS_GENERACIONES_Y_LINAJES_PR_PARTES_1_2.md) — separa GENESIS/EON/ORIGIN, Entradas/subentregas/DB/PR, resuelve la lectura de los dos PROGRESO y registra dependencias de PR y pendientes de 038 v2.
+- [Reconciliación de la tercera consolidación](bitacora_historica/reconstrucciones/48_RECONCILIACION_PARTE3_ECOLOGIA_FILOGENIA_REPRODUCCION_EXPERIENCIA.md) — conecta R-01/R-02, evolución, ecología, Ecos, filogenia, reproducción, virus/parasitismo, catástrofes, dirección artesanal y primeras subentregas 010A/010B; marca vacíos y estados no implementados.
 - [Referencias Spore P1/P2: procedencia y límites](bitacora_historica/reconstrucciones/45_REFERENCIAS_SPORE_P1_P2_PROCEDENCIA_Y_LIMITES.md) — inventario histórico, transferencia LFS, separación de repositorios y límites de derechos.
 - [Preguntas abiertas de la cuarta consolidación](bitacora_historica/reconstrucciones/44_HUECOS_PARTE_4_HABITATS_ESCALA_Y_HISTORIA_GEOLOGICA.md) — hábitats acuáticos/terrestres, geografía microscópica, escala y fragmento histórico truncado.
 - [Trazabilidad 005F y preparación de capacidades 001–009](bitacora_historica/reconstrucciones/43_RECONCILIACION_005F_Y_PREPARACION_CAPACIDADES_001_009.md) — conecta semillas, rendimiento, trazabilidad y los nueve lotes aislados de PR #68.
@@ -455,3 +456,8 @@ Los documentos fuente conservados en archivo/GENESIS, los registros de progreso 
 ## Actualización de Colmena — cronología de generaciones y PR (29-dic-2026)
 
 La Reconstrucción 47 aclara que el número de Entrada, subentrega, DB/Build y PR pertenece a escalas distintas. `PROGRESO.md` raíz y `docs/PROGRESO.md` conservan líneas diferentes; las ramas paralelas #56/#57 no se suman, y #60→#61→#62 es una cadena de bases. La numeración 024–038, Entrada 038 v2 y Entrada 100 queda bajo los límites indicados en el documento. La cronología de partes 1–2 tiene una primera pasada; aún faltan diffs completos, el paquete 038 v2 y las partes 3–6. PR #69 sigue draft/no fusionada; main intacta.
+
+
+## Actualización de Colmena — tercera consolidación (29-dic-2026)
+
+La Reconstrucción 48 enlaza la tercera parte con los destinos temáticos existentes. Las decisiones biológicas y de experiencia se conservan con su estado; no se elevan automáticamente a runtime. Los contratos de linaje, IA ecológica por etapa, reproducción, comunicación y catástrofes multiescala quedan como pendientes concretos. PR #35/#36 siguen draft/no fusionadas; 010C–010G eran propuestas provisionales. BIT-001 continúa abierto.
