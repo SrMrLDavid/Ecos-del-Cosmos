@@ -190,3 +190,8 @@ Se revisaron escenas y scripts de Planetarium/Project Template: paneles de contr
 ## Sexta ampliación INV-IVY: manifiestos y disponibilidad de activos
 
 Se leyeron completos los manifiestos de I, Voyager y se comprobó que describen dos distribuciones distintas; su presencia en el repositorio no acredita que `ivoyager_assets` esté instalado. Se verificaron punteros LFS reales en concept art, modelos y fuentes, pero no se presume que todos los blobs pequeños sean punteros ni que todos los objetos estén disponibles. Véase [INV-IVY-06 — manifiestos, licencias y disponibilidad LFS](INV-IVY-06_MANIFIESTOS_LICENCIAS_Y_DISPONIBILIDAD_LFS_2026-12-30.md). La siguiente prioridad pasa al inventario propio de Ecos: concept art, modelos, audio, materiales y shaders.
+
+
+## INV-03A — segunda pasada de audio y recursos aislados
+
+Se contrastó el subsistema de audio activo con su catálogo JSON y las pruebas: hay 11 efectos (10 sintetizados, 1 archivo), 6 ambientes procedurales y 2 pistas musicales; el test automatizado usa audio Dummy y no certifica escucha humana. Se corrigió la interpretación del `.gdignore` de `sounds/`: sí hay referencias desde demos/prototipos de personaje y nave, pero no se ha demostrado que integren el flujo jugable principal. `Bach.mp3` y `sound.mp3` son duplicados exactos por SHA; los cinco MP3 permanecen sin autorización de distribución acreditada. Se verificaron además punteros LFS en el conjunto de sonidos externos de Thrive, concept art y modelos. Véase [INV-03A — segunda pasada: rutas reales de audio, aislamiento de demos y recursos LFS](INV-03A_SEGUNDA_PASADA_AUDIO_RUTAS_DEMO_Y_LFS_2026-12-30.md).
