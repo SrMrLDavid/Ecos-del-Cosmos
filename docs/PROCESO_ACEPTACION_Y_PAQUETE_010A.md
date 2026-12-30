@@ -232,3 +232,10 @@ La automatización actual genera un ZIP fuente de runtime, incorpora documentaci
 ## Registro de ejecución — 28-dic-2026
 
 Run `52200553840` completó con SUCCESS: importación, batería de pruebas, smoke test, cuatro familias de capturas y paquete fuente extraído/verificado. El control visual exige 50 PNG 1280×720. El paquete no contiene ejecutable Windows ni APK. La aceptación final sigue pendiente de la prueba manual del PO y de su confirmación expresa.
+
+
+## Reconciliación de la bitácora — quinta consolidación (Reconstrucción 50)
+
+La quinta consolidación conserva varias candidatas históricas con tamaños/hashes distintos (273/274 archivos). No reutilizar sus identificadores para una entrega nueva sin disponer de los bytes y comparar el manifiesto. También documenta que una prueba de división visual con hijas preposicionadas no demuestra ciclo biológico ni autonomía, y que la prueba manual del PO detectó hijas agrupadas sin propósito independiente. La revisión de 50 capturas del 28-dic confirma renderizado en CI a 1280×720 pero no rendimiento del PC antiguo/Moto G54, calidad auditiva percibida o aceptación.
+
+La aceptación sigue siendo de dos puertas. Un paquete nuevo debe quedar vinculado a un solo SHA y sus pruebas/capturas deben corresponder al mismo árbol. 010B y el relevo a Entrada 011 no se inician antes de aceptación expresa.
