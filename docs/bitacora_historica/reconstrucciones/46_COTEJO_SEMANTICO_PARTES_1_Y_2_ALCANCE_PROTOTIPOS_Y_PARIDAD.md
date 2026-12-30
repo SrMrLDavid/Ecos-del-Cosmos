@@ -179,3 +179,13 @@ La arquitectura actual debe ser la referencia para decidir dónde portar cada ca
 Las partes 1 y 2 aportan mucho más que una cronología de prototipos: contienen fundamentos de escala cósmica, biología, ecología, generación procedural, profundidad, excavación, progresión narrativa, audio, portabilidad, integración 2D/3D y reglas de aceptación. Sus principales ideas ya tienen destinos parciales en la documentación especializada, pero esta pasada no demuestra que cada afirmación individual haya sido transferida ni que cada capacidad exista en el runtime actual.
 
 **No se declara terminada la integración documental de la bitácora.** Esta reconstrucción cierra una pasada semántica de las partes 1 y 2 y deja enumerados los cotejos de evidencia pendientes.
+
+## Navegación a documentos especializados
+
+- [Biología y criterios científicos](02_BIOLOGIA_EVOLUCION_Y_CRITERIOS_CIENTIFICOS.md)
+- [Dirección artística, audio y accesibilidad](05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD.md)
+- [Matriz de ideas I-001–I-032](10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md)
+- [Sistemas, dependencias y trazabilidad](13_MATRIZ_SISTEMAS_DEPENDENCIAS_Y_TRAZABILIDAD.md)
+- [Evidencias, pruebas y aceptación](14_MATRIZ_EVIDENCIAS_PRUEBAS_Y_ACEPTACION.md)
+- [Cronología y linajes de PR](47_CRONOLOGIA_ENTRADAS_GENERACIONES_Y_LINAJES_PR_PARTES_1_2.md)
+- [Matriz transversal de las seis consolidaciones](52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md)
