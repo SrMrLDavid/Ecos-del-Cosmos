@@ -35,6 +35,7 @@ Esta limitación no impide revisar los índices y documentos de reconstrucción 
 - [C.I.S.P.P.H. separado](CISPPH_SEPARADO.md) — contexto académico independiente, sin transferencia automática al juego.
 - [Hallazgos históricos y huecos](HALLAZGOS_HISTORICOS_Y_HUECOS.md) — semillas, entradas, prototipo HTML, ciencia, pruebas, dirección artística, Spore y vacíos concretos.
 - [Recuperación y grafo documental](RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — archivos, ramas, PR, ZIP, investigación y tareas por recuperar.
+- [Grafo micelial documental](GRAFO_MICELIAL_DOCUMENTAL.md) — modelo de red de fuentes, temas, decisiones, repositorios, pruebas y tareas; incluye leyenda y reglas de navegación.
 - [Índice de enlaces originales](FUENTES_URL_ORIGINALES.md) — URLs halladas en la fuente; no se inventan direcciones faltantes.
 
 
@@ -66,6 +67,7 @@ La carpeta reconstrucciones contiene documentos derivados de la bitácora, etiqu
 - [50 — Aceptación 010A, cinemática, Admin y Colmena](reconstrucciones/50_RECONCILIACION_PARTE5_ACEPTACION_010A_CINEMATICA_ADMIN_COLMENA.md) — puertas de aceptación, pruebas del PO, descendientes, impactos y herramientas internas.
 - [51 — Reinicio cósmico, main, N1/Thrive y capacidades 001–009](reconstrucciones/51_RECONCILIACION_PARTE6_REINICIO_COSMICO_MAIN_N1_SPORE_Y_CAPACIDADES_001_009.md) — arquitectura, recursos externos, Spore y preparación de lotes PR #68.
 - [52 — Matriz transversal de las seis consolidaciones](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) — documentos de autoridad, contradicciones, evidencia, anexos y condiciones de cierre BIT-001.
+- [53 — Índice granular de cobertura](reconstrucciones/53_INDICE_GRANULAR_COBERTURA_TEMAS_FUENTE_Y_DESTINOS.md) — tabla de localización por tema, fuente original y destino especializado.
 
 Estas piezas complementan los documentos históricos ya presentes en archivo/GENESIS y no los sustituyen.
 
