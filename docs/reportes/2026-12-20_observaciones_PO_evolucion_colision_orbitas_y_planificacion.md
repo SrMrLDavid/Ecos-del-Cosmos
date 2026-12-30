@@ -92,3 +92,8 @@ El sistema de evolución/división sigue con hijas sin autonomía persistente y 
 ## Corrección del inventario visual — 28-dic-2026
 
 La apertura produce 16 capturas principales y 16 diagnósticos adicionales; junto con 8 imágenes de revisión, 6 de carga/dioramas y 4 de microcinemática, la cobertura total correcta es **50 PNG 1280×720**. El run `52199669298` completó las cuatro familias y falló solo por el contador esperado de 34. Se corrigió la aserción a 50; no se eliminan ni reducen capturas.
+
+
+## Reconciliación de la quinta consolidación — Reconstrucción 50
+
+La Reconstrucción 50 conserva el alcance de «El nacimiento de un linaje», la diferencia entre hijas visibles y autonomía persistente, la anatomía/editor como trabajo 010B, y las reglas de aceptación 010A. Se enlaza además el misterio de la manzana y la memoria de biosferas como capas narrativas/ideas (I-030/I-031), no como canon técnico. Los impactos deben distinguir contacto, sobrevuelo y casi-acierto; la revisión de 50 capturas muestra contacto en una semilla, no garantiza todos los seeds ni acreción planetaria completa.
