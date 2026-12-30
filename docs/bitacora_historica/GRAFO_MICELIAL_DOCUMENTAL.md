@@ -242,7 +242,8 @@ En la consulta del 29-dic-2026:
 - El README histórico y el Mapa de las seis consolidaciones también tenían la matriz 52, pero no una entrada directa a la 53.
 - La fuente adjunta está registrada con SHA-256 `3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c`; el archivo bruto exacto todavía no está replicado dentro del repositorio.
 - La sección inicial C.I.S.P.P.H. queda documentada únicamente para mantener la frontera de proyectos; no se incorpora como requisito, sistema ni contenido del videojuego.
-- PR #69 está abierta, en borrador y sin fusionar. En este corte su rama está divergente respecto de main: 492 commits por delante y 1 por detrás del ancestro común; HEAD `ba267d3d6a76d445b04b865e84387b8bc4171763`. Estos son metadatos de un corte, no una propiedad permanente de la rama.
+- [PR #69](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/69) permanecía abierta, en borrador, sin fusionar y divergente respecto de `main` en la consulta del 29-dic-2026. El HEAD, número de commits, archivos cambiados y diferencia con `main` son datos volátiles; la PR enlazada es la fuente viva para esos metadatos.
+- Después de detectar la omisión de navegación, se añadieron enlaces explícitos al índice 53 y a este grafo desde Colmena, el README histórico, el mapa de seis consolidaciones y el inventario de recuperación.
 - BIT-001 continúa en progreso. Esta representación mejora la navegación y hace explícitas las relaciones, pero no cierra las verificaciones de archivos, hashes, fuentes científicas, licencias, PR/artefactos ni aceptación manual.
 
 ## 9. Reglas para mantener vivo el grafo
