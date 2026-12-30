@@ -249,3 +249,10 @@ Se rastrearon `juego/audio/burbuja.ogg` y `pulso_eco.ogg`: ambos existen como bl
 Sus nombres son candidatos semánticos para los ambientes de burbujas y el pulso del Eco, pero no hay relación confirmada. Se conservan sin mover ni borrar. Queda pendiente decodificar metadatos, escuchar comparativamente con las recetas actuales, verificar procedencia/licencia y buscar la historia de incorporación.
 
 Informe completo: [INV-03F — archivos sin consumidor confirmado: burbuja y pulso del Eco](INV-03F_AUDIO_ARCHIVOS_SIN_CONSUMIDOR_CONFIRMADO_BURBUJA_PULSO_ECO_2026-12-30.md).
+
+
+## INV-04A — Verificación estática de rutas del flujo inicial (30-dic-2026)
+
+Se inspeccionaron 30 archivos clave (configuración, escenas, autoloads, scripts del arranque, HUD, Protocélula y laboratorio) y se contrastaron las referencias literales `res://` con el árbol Git de la rama. No se detectó una referencia literal a un archivo fuente ausente. Los tres `.translation` de Español, English y Chino simplificado son salidas generadas por el importador CSV, con fuente presente `localizacion/ecos_del_cosmos.csv` y encabezado `keys,es,en,zh_CN`; no son archivos perdidos. La carpeta `res://datos/` se resuelve dinámicamente y contiene los diez JSON del catálogo.
+
+Esto no sustituye una importación limpia, el análisis de UID, la ejecución ni una exportación en Godot 4.7.2. Informe: [INV-04A — verificación estática de rutas de recursos del flujo inicial](INV-04A_VERIFICACION_ESTATICA_RUTAS_RECURSOS_FLUJO_INICIAL_2026-12-30.md).
