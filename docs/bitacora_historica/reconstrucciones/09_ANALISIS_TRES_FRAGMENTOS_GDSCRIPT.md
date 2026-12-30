@@ -123,3 +123,10 @@ Las marcas de texto `[cite: 3]` del pegado parecen residuos de una plantilla; no
 
 ---------------------------------------------------------------------
 ```
+
+
+## Addendum de revisión de PR #31 — microbios sensoriales E010p
+
+La revisión de ChatGPT del 17-dic-2026 señaló que la versión inicial de `Microbios.paso()` describía deriva con corriente, pero no recibía `flujo_actual`; la trayectoria dependía de `delta`; el test de banda podía saltarse el frente en frames grandes; el vector de escape podía ser incorrecto en límites periódicos; y `velocidad_pulso` no se utilizaba. La PR #31 recibió la respuesta de Claude el mismo día: DERIVA quedó descrita como agitación local aleatoria [X] en el marco móvil del parche; paso fijo 1/30 s y máximo ocho subpasos; test 60/20 fps con 0,000 µm en diez segundos; detección de frente barrido; prueba en límites periódicos; eliminación de parámetro sin uso; radio 0,7→1,0. La legibilidad en movimiento/móvil quedó pendiente.
+
+La PR #31 reportó siete suites sin fallos en PC sin pantalla, render por software y audio Dummy, pero no prueba en PC real/Moto G54 ni inspección manual del PO. El diseño de huida consciente de una onda es extrapolación [X], no evidencia de conducta microbiana real. No confundir este microbio mínimo con población, alimentación, reproducción o IA ecológica autónoma.
