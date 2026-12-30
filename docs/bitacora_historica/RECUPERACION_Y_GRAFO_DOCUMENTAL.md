@@ -1,5 +1,9 @@
 # Recuperación pendiente y grafo documental
 
+## Modelo de red y navegación
+
+El inventario de este documento se interpreta mediante el [Grafo micelial documental](GRAFO_MICELIAL_DOCUMENTAL.md): un modelo de múltiples raíces y conexiones cruzadas entre fuentes, snapshots, temas, decisiones, repositorios, runtime, evidencia y tareas. Para localizar una materia concreta, usar también la [Reconstrucción 53 — índice granular](reconstrucciones/53_INDICE_GRANULAR_COBERTURA_TEMAS_FUENTE_Y_DESTINOS.md); para evaluar autoridad, contradicciones y pendientes, consultar la [Reconstrucción 52 — matriz transversal](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md).
+
 ## Fuentes ya localizadas
 
 | Fuente | Ubicación / identificador | Estado en la revisión |
