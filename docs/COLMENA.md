@@ -15,6 +15,9 @@ La Colmena ordena y enlaza la enredadera de documentación; no duplica el conten
 - [Decisión provisional GDScript/Rust/localización](DECISION_TECNICA_LENGUAJES_Y_RUST_GODOT_2026-12-26.md).
 - [Inventario externo de juego/](INVENTARIO_COMPONENTES_EXTERNOS_EN_JUEGO.md).
 
+## Auditorías de main y runtime
+- [Auditoría estructural inicial de main/juego — 29-dic-2026](auditorias/AUDITORIA_ESTRUCTURAL_MAIN_JUEGO_2026-12-29.md) — inventario del árbol, flujo de escenas, etapas, JSON, `.gdignore`, CI y alcance del paquete 010A. Primera pasada estática; no sustituye auditoría semántica completa, pruebas físicas ni revisión de licencias por recurso.
+
 ## Archivo histórico y reconstrucciones
 - [Expediente de bitácora histórica](bitacora_historica/README.md) — fuente primaria, procedencia, snapshots de PR #1/#63 y reconstrucciones derivadas.
 - [Registro de lectura e integridad](bitacora_historica/REGISTRO_LECTURA_E_INTEGRIDAD.md) — hash, estructura y custodia del original mixto C.I.S.P.P.H./Ecos.
