@@ -146,3 +146,19 @@ La [Reconstrucción 49](reconstrucciones/49_RECONCILIACION_PARTE4_ARCHIVO_SPORE_
 - El fragmento final del adjunto está truncado; se conserva sin reconstrucción inferida.
 
 No se verificó CRC/SHA de los 49.994 archivos, descarga integral de objetos LFS ni inspección individual de activos.
+
+
+## Actualización de la quinta consolidación — Reconstrucción 50 (29-dic-2026)
+
+La [Reconstrucción 50](reconstrucciones/50_RECONCILIACION_PARTE5_ACEPTACION_010A_CINEMATICA_ADMIN_COLMENA.md) organiza la quinta parte y conecta:
+
+- **010A/010B:** Entrada oficial 010 = Mundo celular; 011 = Célula y etapa; 010A/010B son subentregas internas. 010A debe pasar puerta interna y prueba/aceptación expresa del PO; 010B y relevo 011 quedan bloqueados.
+- **Candidatas:** paquetes de 273 y 274 archivos con hashes distintos; no se deben combinar ni asumir disponibles sin verificar sus bytes y manifiestos.
+- **Experiencia microscópica:** recorrido de química/recursos, división y Ecos; la prueba física del PO encontró dos hijas sin autonomía. La diversidad visual semilla/MultiMesh no demuestra IA ni linaje autónomo.
+- **Cinemática:** contactos claros, diferencia impacto/sobrevuelo, fragmentación, eyección, reacreción y carriles orbitales legibles; formación planetaria multicuerpo completa conectada a ORIGIN 002.
+- **Historia/misterios:** I-030/I-031 permanecen en propuesta; mundo con biosfera extinguida como inicio es pregunta abierta; la manzana/Poincaré es inspiración narrativa, no fenómeno científicamente garantizado.
+- **Admin:** herramienta de depuración de PR #65, con límites de seguridad, guardados protegidos y acceso táctil; no usar clave local como autenticación y no activar en builds de distribución.
+- **I-029/observatorio:** menú dinámico, galería y creadores universales son ideas/destinos diferenciados; la vitrina actual no es editor ni galería persistente.
+- **Colmena:** se conservan A-001–A-009 como plan de auditoría pendiente, con estados, procedencia, relaciones y aceptación explícita; los números históricos de secciones/informes son snapshots.
+
+PR #61/#62/#63/#65/#67 estaban abiertas/draft/no fusionadas en el corte del 29-dic. Esta reconciliación no certifica sus diffs completos ni runtime. Queda la sexta consolidación y el cierre de la auditoría global.
