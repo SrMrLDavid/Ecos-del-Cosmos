@@ -499,3 +499,17 @@ Primera pasada de las seis consolidaciones: reconstrucciones 46–51; matriz tra
 ## Addendum Colmena — anexos y QA de navegación (29-dic-2026)
 
 Reconstrucciones 08/16/12 y 52 distinguen la custodia de los 14 anexos: todos los textos están preservados dentro del Registro Maestro v1.6; Anexos 02–04 tienen transcripciones en Recon07/09; Anexos 05–14 tienen transcripciones cotejadas en Recon17–26; el Anexo 01 está contenido textualmente en el concepto temprano, aunque el SHA histórico difiere del adjunto 2026-12-28. No se ha localizado ninguno de los 14 archivos individuales por nombre exacto en el árbol `main` consultado el 30-dic-2026 ni en los archivos cambiados de PR #1/#14/#33/#63/#69. Esto no prueba ausencia en todos los respaldos/ZIP/equipos, y no verifica los SHA individuales. La QA de enlaces cubre por ahora el índice 53 y las reconstrucciones 46–51; el QA global de Colmena, expediente completo y URLs externas sigue pendiente.
+
+
+## Addendum Colmena — cobertura de fuentes y QA local (29-dic-2026)
+
+La Reconstrucción 53 ahora cruza las 25 secciones del Documento Maestro 1.0 con documentos destino y brechas; las 25 filas están presentes. La ampliación conceptual anterior (líneas 203–1105) se enlaza a Reconstrucciones 01 y 38, y las seis consolidaciones independientes siguen representadas por Reconstrucciones 46–51. La relación fuente→destino demuestra trazabilidad documental, no equivalencia semántica ni implementación.
+
+QA local repetible contra el árbol recursivo de la rama documental (HEAD `92b740d09e397e886bcc273e9eb0621705b2bfdf`, corte de esta pasada):
+- 13 documentos de entrada/expediente/matriz: 508 apariciones de enlaces Markdown locales, 117 destinos únicos, cero destinos ausentes.
+- Reconstrucciones 46–51: 55 apariciones, 34 destinos únicos, cero destinos ausentes.
+- Reconstrucción 53: 74 destinos locales únicos, cero destinos ausentes; 25/25 secciones del Maestro 1.0 tienen fila.
+- Estos pases no inspeccionaron la validez de URLs externas, anchors de cada encabezado remoto ni todos los demás documentos del repositorio; el QA global sigue pendiente.
+
+El cotejo del concepto temprano frente a 1.0 conserva una ambigüedad semántica sobre «mapa compartido con otros animales». La producción de recursos derivada del cuidado de Ecos sí está preservada como diseño general en 1.0 §5; faltan métodos, rendimientos, costes y balance por especie. Véase Reconstrucción 38.
+
