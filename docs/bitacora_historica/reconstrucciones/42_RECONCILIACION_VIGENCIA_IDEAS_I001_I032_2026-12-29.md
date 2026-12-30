@@ -79,3 +79,10 @@ No declarar que el menú actual ya realiza el viaje multiescala completo.
 I-001–I-032 están recuperadas y su procedencia documentada. Parte sigue siendo principio vigente; otras son visiones futuras, propuestas en evaluación o teorías históricas. I-030/I-031 no autorizan a reescribir el canon; I-029 tiene dirección deseada reforzada pero requiere diseño; I-032 tiene integración propuesta en PR #65 aún no aceptada. La Colmena debe conservar esta distinción para que el libro de ideas no se convierta en una lista falsa de funcionalidades.
 
 **Estado:** primera reconciliación de vigencia completada. No se ha creado un IDEAS.md canónico ni se han fusionado PR #1/#14/#33/#63/#65.
+
+
+## Addendum Parte 6 — confirmación histórica del alcance aprobado de I-019
+
+La sexta consolidación vuelve a recuperar el catálogo histórico docs/IDEAS.md de la rama docs/memoria-y-coordinacion y precisa que I-019 (editor inmersivo de criatura) fue aprobado conceptualmente por el PO. No debe rebajarse a idea opcional. El alcance de concepto incluye esculpir el cuerpo como arcilla, colocar partes en su superficie, ADN como presupuesto, probar movimiento/alimentación/supervivencia bajo condiciones físicas, controles táctiles y precisión por eje, cámara libre, comparar generaciones con fantasma de la anterior, consultar linaje y obtener mutaciones coherentes con entorno. Esta confirmación no significa implementación, ni autoriza comenzar 010B antes de aceptación de 010A.
+
+La misma fuente registra que, en aquel corte, no se localizaron todavía fichas I-021–I-024, mientras las referencias I-025–I-028 aparecían en PR posteriores. Mantener ese hueco con su fecha de corte; no inventar fichas ni renumerar la secuencia.
