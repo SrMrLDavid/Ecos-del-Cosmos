@@ -87,7 +87,7 @@ Se inspeccionaron ocho marcadores representativos: los de src, assets, addons, E
 - Motor objetivo Godot 4.7 / GL Compatibility.
 - Escena inicial `res://escenas/aviso.tscn`.
 - Autoloads: `Cargador`, `DetectorEntrada`, `ConsolaAdmin`.
-- Fallback de idioma español; traducciones español, inglés y chino simplificado.
+- Fallback de idioma español; traducciones español, inglés y chino simplificado. La carpeta versionada solo contiene la fuente `localizacion/ecos_del_cosmos.csv`; los recursos `.translation` configurados se generan mediante la importación de Godot y no aparecen como archivos binarios sueltos en el árbol Git. El run 52376352157 completó el paso de importación y `prueba_localizacion.gd` verificó es/en/zh_CN sin fallos; por tanto, esas rutas no se clasifican como archivos perdidos.
 - Viewport de diseño 1280×720 y renderer Compatibility.
 
 Las 11 escenas bajo `juego/escenas/` se inspeccionaron para sus referencias de script principales. **11/11 rutas de script existen** en el mismo árbol main: aviso, carga, inicio, juego, laboratorio de rendimiento, laboratorio de materiales, menú, origen, planeta-lab y vitrinas. Esto es una verificación de las referencias directas de script de esas escenas, no de todos los recursos anidados que pueden cargarse durante ejecución.
