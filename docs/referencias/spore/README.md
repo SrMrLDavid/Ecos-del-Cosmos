@@ -83,3 +83,16 @@ Audio tiene 20.411 archivos `.snr`, 8.848 `.prop_t`, 289 `.pd`, 79 `.pdr`, 65 `.
 
 
 Inventario de navegación por familias: [Game & Graphics — resumen de 509 familias](manifiestos/RESUMEN_FAMILIAS_GAME_GRAPHICS_2026-12-27.csv) y [Spore Audio — resumen de familias](manifiestos/RESUMEN_FAMILIAS_AUDIO_2026-12-27.csv). Son agregados de rutas/extensiones/tamaño de blob Git, no análisis del contenido binario.
+
+
+## Reconciliación con la cuarta y sexta consolidación histórica — 29-dic-2026
+
+El archivo de binarios se conserva en el repositorio privado enlazado por submódulo; los manifiestos e informes están centralizados en este repositorio público. No se debe buscar la carpeta de manifiestos necesariamente en la raíz privada.
+
+Inventario central disponible:
+- Diez CSV de Game & Graphics: 49.994 rutas.
+- Cinco CSV de Spore Audio: 29.771 rutas.
+- Un archivo de configuración de Player Creations.
+- Estudios 001–005, índice maestro, README y resúmenes de familia.
+
+Los CSV identifican rutas y blobs Git; para LFS el blob es un puntero y no acredita SHA/integridad del contenido binario. Los estudios revisan muestras y familias; no afirman lectura semántica individual de los 79.766 elementos. Véanse Reconstrucciones 45, 49 y 51 del historial.
