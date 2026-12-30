@@ -170,3 +170,8 @@ Se completó la lectura de los tres scripts restantes de visualización astronó
 ## Estado de instalación del Core I, Voyager (INV-IVY-02)
 
 La comparación SHA precisa que 579/588 blobs del Core son idénticos; seis rutas de raíz difieren, incluida `plugin.cfg`, que en Ecos corresponde a Voxel Destruction. Aunque los fuentes estén presentes, no existe `addons/ivoyager_core/`, `addons/` está aislado por `.gdignore` y `project.godot` no habilita el plugin. El Core no está funcionalmente instalado. Véase [INV-IVY-02 — estado real de instalación](INV-IVY-02_ESTADO_REAL_INSTALACION_NUCLEO_IVOYAGER_2026-12-30.md).
+
+
+## Límites de física y rendimiento de I, Voyager (INV-IVY-03)
+
+Se revisaron los documentos oficiales de modelo físico, visual, fotométrico y perfilado gráfico. Conclusión: el Core no implementa colisiones astronómicas; separa estado orbital de representación visual y deja al proyecto construir su propio modelo de colisión. El perfilado upstream advierte costes fuertes de atmósferas y compilación síncrona de shaders en Compatibility. Véase [INV-IVY-03 — límites físicos, renderer y rendimiento](INV-IVY-03_LIMITES_FISICOS_RENDERER_Y_RENDIMIENTO_2026-12-30.md). Para Ecos, no usar el planetario completo como base visual; priorizar prototipos ligeros y un subsistema propio para impactos.
