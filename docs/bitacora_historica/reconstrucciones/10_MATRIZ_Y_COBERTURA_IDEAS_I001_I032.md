@@ -79,3 +79,8 @@ Los estados anteriores son los estados que declaran sus fuentes históricas; se 
 ## Addendum de vigencia — 29-dic-2026
 
 La Reconstrucción 42 coteja I-001–I-032 con instrucciones posteriores del PO. Principales matices: I-008 sonido como pilar ahora requiere identidad orgánica/no repetitiva; I-013 conserva lo social/acústico pero la dirección visual retro/dreamcore fue superada por la artesanal; I-029 tiene dirección de menú dinámico reafirmada, pero diseño técnico pendiente; I-030/031 siguen como teoría/propuesta histórica, sin canon ni implementación; I-032 sigue aprobado en concepto con PR #65 abierta/borrador y validación manual pendiente. No se crea libro canónico ni se fusionan snapshots.
+
+
+## Reconciliación con la tercera consolidación — Reconstrucción 48
+
+La Reconstrucción 48 integra las decisiones y propuestas de la parte 3 con el estado de I-001–I-032. En particular, catástrofes por escala e ideas sobre fenómenos cósmicos siguen vinculadas a sus IDs y no se vuelven canon por repetición; el diseño de curiosidad, filogenia, comunicación y reproducción se conserva con su procedencia. No fusionar snapshots de PR ni cambiar estados de idea por mención en otra consolidación.
