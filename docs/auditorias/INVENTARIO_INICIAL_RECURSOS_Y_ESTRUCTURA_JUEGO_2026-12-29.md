@@ -195,3 +195,8 @@ Se leyeron completos los manifiestos de I, Voyager y se comprobó que describen 
 ## INV-03A — segunda pasada de audio y recursos aislados
 
 Se contrastó el subsistema de audio activo con su catálogo JSON y las pruebas: hay 11 efectos (10 sintetizados, 1 archivo), 6 ambientes procedurales y 2 pistas musicales; el test automatizado usa audio Dummy y no certifica escucha humana. Se corrigió la interpretación del `.gdignore` de `sounds/`: sí hay referencias desde demos/prototipos de personaje y nave, pero no se ha demostrado que integren el flujo jugable principal. `Bach.mp3` y `sound.mp3` son duplicados exactos por SHA; los cinco MP3 permanecen sin autorización de distribución acreditada. Se verificaron además punteros LFS en el conjunto de sonidos externos de Thrive, concept art y modelos. Véase [INV-03A — segunda pasada: rutas reales de audio, aislamiento de demos y recursos LFS](INV-03A_SEGUNDA_PASADA_AUDIO_RUTAS_DEMO_Y_LFS_2026-12-30.md).
+
+
+## INV-03B — biblioteca PBR y dependencias heredadas
+
+Se identificó una biblioteca PBR de arquitectura realmente conectada al código de Ecos: cinco familias Poly Haven CC0, 15 mapas WebP 1K y tres niveles de calidad cargados bajo demanda, con laboratorio y prueba automatizada definidos. Se distinguió de los materiales del prototipo planetario, cuyas texturas y addons están aislados por `.gdignore` y no deben activarse sin reconstruir dependencias. Véase [INV-03B — biblioteca PBR activa y dependencias de materiales heredados](INV-03B_BIBLIOTECA_PBR_Y_DEPENDENCIAS_MATERIALES_HEREDADOS_2026-12-30.md).
