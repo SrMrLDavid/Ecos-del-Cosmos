@@ -409,3 +409,24 @@ I-019 también tiene un límite de diseño adicional: el concepto del editor inm
 - [Preparación de capacidades 001–009, PR #68](https://github.com/SrMrLDavid/Ecos-del-Cosmos/tree/preparacion/integracion-capacidades-v1/preparacion_integracion)
 - [Reconstrucción de 005F y capacidades](43_RECONCILIACION_005F_Y_PREPARACION_CAPACIDADES_001_009.md)
 - [Matriz transversal de las seis consolidaciones](52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md)
+
+
+## Addendum de procedencia de recursos heredados — iVoyager, 3rd Party y protocolo operativo
+
+### iVoyager assets
+
+El documento histórico `juego/IVOYAGER_ASSETS.md` registra la procedencia de recursos asociados a iVoyager de USGS y aclara que el repositorio original de la aplicación ya no estaba disponible para consulta en el corte que produjo ese manifiesto. Lista archivos como `earthbump1k.jpg`, `earthcloudmaptrans.jpg`, `earthcloudmap.jpg`, `earthmap1k.jpg`, `earthspec1k.jpg`, `jupitermap.jpg`, `mars_1k_color.jpg`, `moonmap1k.jpg`, `neptunemap.jpg`, `saturnmap.jpg`, `uranusmap.jpg`, `venusmap.jpg`, `sunmap.jpg`, mapas de Plutón/Titán, texturas de nubes/tormentas y mapas de bump/especular. El propio inventario advierte que los archivos no tienen una licencia incluida en el repositorio de Ecos y que no basta una mención de origen para asegurar derechos de redistribución.
+
+La regla es conservar la atribución y el inventario, pero no asumir que cada JPEG/PNG puede redistribuirse o usarse en un paquete público sin localizar las condiciones exactas del recurso. La auditoría de procedencia vinculada está en `docs/auditorias/AUDITORIA_PROCEDENCIA_IVoyager_Y_MODULOS_HEREDADOS_2026-12-27.md`. Hasta confirmar licencia por elemento, tratar esos mapas como referencias heredadas y no generar paquetes públicos que los incluyan.
+
+### Inventario 3rd Party
+
+`juego/3RD_PARTY.md` se mantiene como índice de atribución del proyecto para addons, plugins y recursos externos. La sexta consolidación exige separar licencia de código, licencia de assets, versión exacta, dependencia y ubicación. Un LICENSE MIT en la raíz de una biblioteca no concede derechos sobre imágenes/modelos externos con otra licencia o sin licencia. Antes de mover o empaquetar cualquier recurso deben quedar asociados el origen, versión/commit, licencia, atribución, consumidor y decisión de inclusión.
+
+### Protocolo operativo de IA y trazabilidad
+
+El archivo `docs/PROTOCOLO_OPERATIVO_IA_Y_TRAZABILIDAD.md` es el destino de autoridad para el protocolo operativo vigente; el snapshot dentro de PR #63 es un antecedente documental con su propio corte y no debe reemplazar silenciosamente la versión actual. Esta sexta consolidación se conserva como fuente histórica. La regla que rige esta tarea es la solicitud expresa del PO: integrar documentación organizada en la rama de bitácora, no modificar main ni runtime y no fusionar PR #69. Las instrucciones de otros cortes (incluida la autorización histórica de trabajo directo sobre main a finales de diciembre) deben interpretarse en su fecha y contexto exactos, no como permiso permanente para esta tarea.
+
+### Ruta de análisis externo: Planet LOD
+
+La fuente cita una adaptación candidata de PlanetLOD y un sistema experimental adicional de generación/LOD. Se trata como referencia externa aislada, no como sistema del juego hasta comparar API, versión Godot, licencia y comportamiento frente al generador propio. La auditoría de componentes externos y el plan de reorganización de main mantienen los criterios de procedencia, fallback y medición. No activar ni copiar el código por el mero hecho de que esté en el árbol.
