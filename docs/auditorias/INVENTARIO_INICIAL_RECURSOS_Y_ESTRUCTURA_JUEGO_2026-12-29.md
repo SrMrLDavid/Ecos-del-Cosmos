@@ -130,3 +130,8 @@ Este primer corte confirma que el repositorio contiene varias familias tecnológ
 ## Ampliación de INV-01
 
 La primera lectura de 16 scripts fuera de las rutas canónicas está documentada en [INV-01 — primera lectura de scripts](INV-01_PRIMERA_LECTURA_16_SCRIPTS_FUERA_RUTAS_CANONICAS_2026-12-29.md). Es una muestra inicial, no el cierre de la clasificación de los 93 archivos.
+
+
+## Segunda ampliación de INV-01
+
+Se documentó una segunda muestra de 25 scripts con cabecera explícita de I, Voyager, atribución a Charlie Whitfield y licencia Apache-2.0: [INV-01 — segunda lectura de familias I, Voyager](INV-01_SEGUNDA_LECTURA_FAMILIAS_I_VOYAGER_2026-12-29.md). La atribución se limita a los archivos examinados; no se generaliza a carpetas completas.
