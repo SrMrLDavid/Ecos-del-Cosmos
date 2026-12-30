@@ -180,3 +180,8 @@ La [Reconstrucción 51](reconstrucciones/51_RECONCILIACION_PARTE6_REINICIO_COSMI
 ## Matriz transversal de las seis partes — Reconstrucción 52
 
 La [Reconstrucción 52](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) conecta las seis reconstrucciones temáticas con documentos de autoridad y registra las ambigüedades ya reconciliadas: generaciones/Entradas, dos PROGRESO, 038 v2, 004.1/010A.x, 005A–F, ramas paralelas, Spore privado/público, conteos de PR #68, N1 fuera de runtime, hijas sin autonomía, impactos y estado de I-030/I-031. Incluye una tabla de tipos de evidencia, decisiones del PO, propuestas abiertas y artefactos aún sin verificar. BIT-001 sigue en progreso; el mapa no equivale a una auditoría final.
+
+
+## Corte transversal posterior — 29-dic-2026
+
+La matriz de autoridad y contradicciones [Reconstrucción 52](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) ya existe. Con ello quedan organizadas las seis reconstrucciones (46–51) y sus principales reconciliaciones. No se declara BIT-001 finalizado: faltan el pase de enlaces bidireccionales, verificación de artefactos/hashes, fuentes externas por claim, revisión de diffs/CI históricos y validación manual/física/auditiva. PR #69 en el corte vivo: abierta/draft/no fusionada, HEAD f3e98c1c69699abbf2409cd2b9fc33df09760a18, 206 archivos, 460 commits, +26.212/−11; comparación divergente con main 460 ahead/1 behind. No se fusionó.
