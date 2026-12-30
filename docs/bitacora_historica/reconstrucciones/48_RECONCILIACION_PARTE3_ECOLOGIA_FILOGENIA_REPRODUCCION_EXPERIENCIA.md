@@ -266,3 +266,16 @@ Las PR #15–#17, #21–#28 parten de la misma rama documental `docs/memoria-y-c
 La tercera consolidación aporta decisiones importantes, especialmente R-01/R-02, muerte y descendencia, evolución más allá de una tienda de ADN, inteligencia ecológica por etapa, Ecos como comunicación, coherencia filogenética, reproducción como experiencia y una visión multiescala de catástrofes. Sus destinos documentales ya existen en varios archivos, pero estaban dispersos entre biología, concepto, dirección artística, ideas, arquitectura y PR.
 
 Esta reconstrucción los conecta y distingue su estado. **No declara que esos sistemas estén implementados**, ni que las PR estén integradas, ni que la ciencia de todas las referencias haya sido revalidada. La integración completa de las seis consolidaciones sigue abierta.
+
+
+## Navegación a documentos especializados
+
+- [Biología y criterios científicos](02_BIOLOGIA_EVOLUCION_Y_CRITERIOS_CIENTIFICOS.md)
+- [Dirección artística, audio y accesibilidad](05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD.md)
+- [Matriz de ideas](10_MATRIZ_Y_COBERTURA_IDEAS_I001_I032.md)
+- [Sistemas y dependencias](13_MATRIZ_SISTEMAS_DEPENDENCIAS_Y_TRAZABILIDAD.md)
+- [Evidencia y aceptación](14_MATRIZ_EVIDENCIAS_PRUEBAS_Y_ACEPTACION.md)
+- [Vigencia de ideas](42_RECONCILIACION_VIGENCIA_IDEAS_I001_I032_2026-12-29.md)
+- [Cotejo de 005F y preparación 001–009](43_RECONCILIACION_005F_Y_PREPARACION_CAPACIDADES_001_009.md)
+- [Cronología de PR](47_CRONOLOGIA_ENTRADAS_GENERACIONES_Y_LINAJES_PR_PARTES_1_2.md)
+- [Matriz transversal](52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md)
