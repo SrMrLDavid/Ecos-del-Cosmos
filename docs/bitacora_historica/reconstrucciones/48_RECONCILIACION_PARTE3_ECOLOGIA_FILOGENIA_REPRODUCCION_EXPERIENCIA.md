@@ -279,3 +279,48 @@ Esta reconstrucción los conecta y distingue su estado. **No declara que esos si
 - [Cotejo de 005F y preparación 001–009](43_RECONCILIACION_005F_Y_PREPARACION_CAPACIDADES_001_009.md)
 - [Cronología de PR](47_CRONOLOGIA_ENTRADAS_GENERACIONES_Y_LINAJES_PR_PARTES_1_2.md)
 - [Matriz transversal](52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md)
+
+
+## Addendum de precisión técnica — PR #31, E010p, E008 v2 y audio E007 (29-dic-2026)
+
+### PR #31: microbio sensorial limitado, revisión y respuesta
+
+La PR #31 se abrió como borrador para E010p, sobre la rama `claude/origin001-e007`. Su descripción limita la función a 3–8 microbios por parche, deterministas por semilla, con autómata DERIVA → SOBRESALTO → ALEJAMIENTO y respuesta al frente del pulso. No comen, no se reproducen, no atacan, no persiguen; no guardan estado ni tienen firma sonora. La mecanosensibilidad microbiana se cita como respaldada [R], pero alejarse de la fuente de una onda es una simplificación [X], no biología demostrada.
+
+La revisión documental de ChatGPT señaló:
+1. La propuesta decía que DERIVA seguía la corriente, pero el método no recibía `flujo_actual`; la posición macro de la célula sí incorporaba flujo, el parche se mueve con la célula y, en el marco local, un microbio pasivo no tiene deriva relativa por la corriente.
+2. La trayectoria dependía del `delta` de cada frame, por lo que semilla sola no garantizaba el mismo resultado con distinta tasa de cuadros.
+3. Una prueba por banda finita podía saltarse el frente del pulso en un frame grande.
+4. El vector de escape usaba resta directa y podía fallar en límites periódicos.
+5. `velocidad_pulso` se recibía pero no se usaba.
+6. Puntos verdes pequeños requerían evaluación de legibilidad en movimiento y teléfono.
+
+La respuesta de Claude quedó registrada en comentarios de PR #31:
+- Se corrigió la explicación de DERIVA: agitación local aleatoria en el agua [X], no deriva relativa por corriente; código permanece como está.
+- Deriva/rumbo pasaron a paso fijo 1/30 s, con tope de ocho subpasos. En el test reportado, diez segundos a 60 fps frente a 20 fps dieron diferencia 0,000 µm (antes, paso variable, 0,075 µm). El determinismo requiere misma semilla, posición de célula y pulso.
+- Se usó detección por intervalo barrido del frente; un frame único de ocho segundos que movió el frente 240 µm alcanzó 3/3 microbios.
+- Se añadió prueba en límites periódicos; la mutación de resta cruda se detectaba.
+- Se eliminó `velocidad_pulso`.
+- El radio visual aumentó 0,7→1,0 y se ajustaron brillo/color; la legibilidad en movimiento y móvil quedó sin verificar.
+
+El reporte de pruebas fue en PC sin pantalla, render por software y audio Dummy: `prueba_microbios`, arquitectura, célula, núcleo, persistencia, física y jugable con cero fallos en ese corte; la captura era solo comprobación. No se probó en Moto G54, PC real ni por el PO; el coste aproximado 8 µs/paso era de la máquina de pruebas. La PR seguía borrador y sin integrar al corte de referencia.
+
+La interpretación actual no debe exagerarse: la PR es un organismo sensorial rival mínimo y limitado, no la IA ecológica deseada, no un ciclo biológico y no población persistente. Véanse PR #31, [análisis de tres fragmentos GDScript](09_ANALISIS_TRES_FRAGMENTOS_GDSCRIPT.md) y [matriz de evidencia y aceptación](14_MATRIZ_EVIDENCIAS_PRUEBAS_Y_ACEPTACION.md).
+
+### PR #32: documentación previa a E010 v2
+
+El corte histórico de PR #32 registró ocho archivos, cinco documentos nuevos y tres actualizaciones, 884 adiciones y una eliminación, en la rama `chatgpt/revision-integral-pre-E010v2-20261217`, sin integración. El respaldo previo descrito fue `backup/2026-12-17-before-chatgpt-pre-E010v2-docs`, SHA `bdeea3e1931c0a4266419c3017eec166ce799d2a`. Su contenido reunía revisión científica/técnica de E010p, protocélula, herencia/linaje/hábitats/quimiotaxis, reglas R0–R6 v2, guion E008 v2, dirección sonora original, dirección artesanal y coordinación/tareas. Las reglas R0–R6 conservaban los porcentajes de pérdida como provisionales; dormancia no resucita un organismo muerto. Esta anotación es un snapshot de PR y backup, no evidencia de que la PR siga abierta ni de que sus documentos constituyan la autoridad actual.
+
+### E008 v2 y primera experiencia
+
+La propuesta de prólogo E008 v2 se desarrolló como seis escenas en aproximadamente 45–60 segundos, con el misterio del Eco y una transición hacia «Escucha». El guion y sus versiones tienen su documento propio en [Reconstrucción 20](20_RECONSTRUCCION_PROPUESTA_NARRATIVA_PRIMER_DESPERTAR.md). La narrativa se mantiene como propuesta sujeta a la voz del PO; no sustituye la cinemática funcional ni se considera aprobada por aparecer en PR #32.
+
+### Audio E007 / Build #8: métricas, muestras y escucha humana
+
+La bitácora registró que la música de vínculos resultaba agradable para el PO, pero numerosos efectos eran demasiado parecidos, con cambios leves de tono/velocidad/intensidad, algunos demasiado altos y algunos se activaban sin enemigos. El objetivo posterior no era solo “bajar volumen”: se requerían identidades funcionales y ambientales más diferenciadas, sin sonidos sintéticos repetitivos.
+
+En el corte histórico se compararon efectos/ambientes en torno a −18…−25 dBFS con música OGG, luego se normalizaron aproximadamente a −25…−31 dBFS; las mezclas globales rondaban −30 LUFS. La cinemática usaba reproductores propios a 0 dB que no pasaban por el mezclador v2; PR #20 ajustó niveles de música/sting en el catálogo, reportados aproximadamente como −11 y −14 dB. Las muestras `ecos_audio_nivel_real` incluían efectos de ingestión/evolución/pulso/interfaz, un ambiente por hábitat, música y mezclas de célula/cinemática/menú; la semilla del ruido difería de la receta de juego, por lo que el nivel coincidía, no la secuencia exacta.
+
+`MEDICIONES.txt` separó pico dBFS, RMS dBFS, LUFS integrada y pico verdadero dBTP; la bitácora corrige expresamente un error previo que comparaba dBFS y LUFS como magnitudes equivalentes. Algunas muestras antiguas de `audio_muestras` estaban atenuadas a propósito y no servían para evaluar nivel real. `prueba_audio` comprobaba valores/código, no percepción. En ese corte las muestras reales aún no habían sido escuchadas/aceptadas por el PO en el dispositivo de referencia ni se habían probado en Moto G54.
+
+El archivo `Sonidos.zip` con nueve sonidos fue referencia artística suministrada por el PO: no se subió al juego ni se incorporó como recurso, y no autoriza a redistribuirlo o recrearlo casi idénticamente. La dirección vigente es producir audio original, diferenciado por hábitat, especie, acción y acontecimiento. Véase [dirección artística, audio y accesibilidad](05_DIRECCION_ARTISTICA_AUDIO_Y_ACCESIBILIDAD.md).
