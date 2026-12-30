@@ -184,7 +184,9 @@ La [Reconstrucción 52](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORID
 
 ## Corte transversal posterior — 29-dic-2026
 
-La matriz de autoridad y contradicciones [Reconstrucción 52](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) ya existe. Con ello quedan organizadas las seis reconstrucciones (46–51) y sus principales reconciliaciones. No se declara BIT-001 finalizado: faltan el pase de enlaces bidireccionales, verificación de artefactos/hashes, fuentes externas por claim, revisión de diffs/CI históricos y validación manual/física/auditiva. PR #69 en el corte vivo: abierta/draft/no fusionada, HEAD f3e98c1c69699abbf2409cd2b9fc33df09760a18, 206 archivos, 460 commits, +26.212/−11; comparación divergente con main 460 ahead/1 behind. No se fusionó.
+La [Reconstrucción 52](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) aporta la lectura transversal de autoridad, contradicciones y evidencia. La [Reconstrucción 53](reconstrucciones/53_INDICE_GRANULAR_COBERTURA_TEMAS_FUENTE_Y_DESTINOS.md) permite localizar cada tema de las seis partes y sus destinos especializados. El [Grafo micelial documental](GRAFO_MICELIAL_DOCUMENTAL.md) representa las relaciones entre fuentes, reconstrucciones, decisiones, repositorios, runtime, pruebas y tareas.
+
+No se declara BIT-001 finalizado: siguen pendientes el pase global de enlaces, verificación binaria de los artefactos que lo requieran, fuentes externas por claim, revisión de diffs/CI históricos, licencias y validación manual/física/auditiva. Corte vivo consultado el 29-dic-2026: PR #69 abierta, en borrador y sin fusionar; HEAD `ba267d3d6a76d445b04b865e84387b8bc4171763`; 207 archivos cambiados (+26.727/−16); rama divergente, 492 commits por delante y 1 por detrás del ancestro común `9a8a59ba327ffb78a06f504d5b1e10d73f70b041`. No se fusionó.
 
 
 ## Anexos y control de enlaces
