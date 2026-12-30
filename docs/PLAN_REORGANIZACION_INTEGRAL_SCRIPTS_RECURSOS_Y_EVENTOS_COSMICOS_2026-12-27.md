@@ -339,3 +339,14 @@ Siguientes pasos inmediatos:
 3. Validación binaria del ZIP fuente de 010A y propuesta de allowlist.
 4. Conciliar la escena de superficie/Entrada 003 con Etapas, sin integrarla ni borrarla por inferencia.
 5. Solo después, diseñar una migración por lotes, con rutas/UID/adaptadores y paridad de pruebas.
+
+
+
+## Addendum — procedencia muestreada de scripts externos — 29-dic-2026
+
+El muestreo de cabeceras y referencias ya da dos clasificaciones con evidencia:
+- Parte del código fuera de las rutas canónicas pertenece a I, Voyager, con cabeceras explícitas, copyright Charlie Whitfield y Apache-2.0. Las familias muestreadas incluyen tree, ui_components, static_utils, ui, singletons, init y program_components. No moverlas ni reescribir sus atribuciones como si fueran propias.
+- El plugin Voxel Destruction tiene infraestructura en Nodes/, Utilities/ y scripts de raíz (VoxelDestructionGodot, VoxImporter, voxel_server, VoxelObject/Damager/Marker). Mantener el conjunto aislado y con sus rutas/dependencias originales.
+- character/, waypoints/, double_clip/, util/, binding.gd, settings.gd, collision_layers.gd, editor_settings_description.gd y otros scripts de raíz siguen con procedencia/consumidor por confirmar.
+
+El informe [AUDITORIA_ESTRUCTURAL_MAIN_JUEGO_2026-12-29.md](auditorias/AUDITORIA_ESTRUCTURAL_MAIN_JUEGO_2026-12-29.md) contiene muestras y rutas. Esta clasificación es parcial por archivo/familia; no autoriza migración. El inventario de procedencia, licencia, UID, class_name, consumidor y dependencia debe cerrarse antes de mover un script propio a juego/scripts/.
