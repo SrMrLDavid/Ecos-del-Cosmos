@@ -208,3 +208,12 @@ Los contenidos de los 14 anexos están preservados en el Registro Maestro v1.6 y
 - También conserva las preguntas abiertas sobre origen acuático/terrestre, microhábitats, escala microscópica y desplazamiento; el defecto histórico de controles táctiles en PC; y la aclaración de nomenclatura Entrada 004.1 frente a 010v2/010A.x.
 - El archivo de respuestas de la cuarta conversación quedó truncado en «Un planeta que se forma por acumulación de material y colisione»; no se inventa continuación.
 - CRC32/SHA-256 por archivo, estado de los objetos LFS, manifiestos históricos y análisis semántico de todos los recursos Spore siguen pendientes.
+
+
+## Actualización 29-dic-2026 — quinta consolidación y aceptación ORIGIN 001 / 010A
+
+- [Reconstrucción 50](reconstrucciones/50_RECONCILIACION_PARTE5_ACEPTACION_010A_CINEMATICA_ADMIN_COLMENA.md): reconcilia el alcance de 010A y sus dos puertas de aceptación, los paquetes/candidatas históricas con SHA separados, la observación física de las hijas celulares, editor/evolución 010B, cinemática/órbitas, memoria de biosferas, manzana/Poincaré, Admin/PR #65, I-029/galería, multiplataforma, Colmena y referencias externas.
+- Vincula las fuentes activas de aceptación y coordinación, sin declarar que las CI/capturas de diciembre sustituyan prueba física o aceptación del PO.
+- Al corte vivo, PR #61/#62/#63/#65/#67 siguen abiertas/draft/sin merge; 010B continúa bloqueada hasta aceptación expresa de 010A.
+- La prueba de ForgeGUI se conserva solo como intento abandonado; no generó una integración que se deba recuperar.
+- La quinta parte queda reconciliada documentalmente, pero faltan la sexta parte y los cierres de auditoría A-001–A-009.
