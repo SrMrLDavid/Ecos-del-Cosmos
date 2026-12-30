@@ -260,3 +260,106 @@ Reconstrucción 49 afirmó correctamente que los CSV no estaban en la raíz del 
 La sexta consolidación queda organizada por historia cósmica, física narrativa, estado de 010A, cinemática, N1/Thrive, arquitectura, preservación de capacidades, Spore, PR #68 y auditoría Colmena. La documentación centraliza y enlaza destinos especializados, pero no certifica por sí sola ciencia, runtime, hardware, licencias, PR, integración o aceptación.
 
 **La parte 6 queda reconciliada documentalmente; BIT-001 no se declara completo** hasta terminar el mapa global de cobertura, cotejar contradicciones entre las seis partes, revalidar enlaces y dejar cada pendiente con fuente, estado y evidencia.
+
+
+## Addendum de cotejo ampliado de la sexta consolidación — detalles de lotes, supervivencia, I-019 y referencias (29-dic-2026)
+
+### Tres niveles de relación con recursos y capacidades
+
+La fuente define tres niveles que no deben mezclarse:
+1. **Archivo de referencia:** conserva originales, procedencia y licencia (por ejemplo Spore privado o bibliotecas externas aisladas).
+2. **Preparación de integración:** reconstrucción/diseño de datos y código original para Ecos, almacenados en una zona de preparación; todavía no se activan en Godot.
+3. **Integración al juego:** conexión con los sistemas existentes, una vez revisadas dependencias, parseo, pruebas, rendimiento, guardados y aceptación aplicable.
+
+La preparación de integración no es un simple informe, pero tampoco es funcionalidad en runtime. La traducción de una capacidad significa reconstruir su comportamiento con la arquitectura apropiada de Ecos, no copiar código o assets protegidos.
+
+### Cronología interna de PR #68 y evidencia por lote
+
+La bitácora conserva varios cortes acumulativos que no se deben sumar:
+- Lote 001: perfiles iniciales de rasgos, clips, eventos de presentación y materiales; cuatro JSON reportados con sintaxis correcta, pero GDScript aún sin parsear/ejecutar en Godot.
+- Lote 002: 16 archivos y unas 770 líneas acumuladas; cuatro perfiles de locomoción coincidieron con juego/datos/locomocion.json; JSON de eventos/locomoción se interpretó correctamente.
+- Lotes 003–004: el corte posterior llegó a 22 archivos; tres perfiles de materiales y dos ejemplos de clips estructuralmente válidos; JSON validado, pero el entorno aún no había ejecutado GDScript con Godot 4.7.2.
+- Lotes 005–006: el corte llegó a 32 archivos; conectores anatómicos y seis patrones opcionales de simetría. Los JSON/referencias se comprobaron; los evaluadores/anatomía/simetría eran declarativos, no pruebas de runtime.
+- Lotes 007–009: añadieron estímulos/perfiles sensoriales/intenciones/selector determinista; ciclo vital/reproducción/linaje; perfiles de poblaciones/ecosistemas y LOD. Se analizaron JSON y referencias, no se validó el conjunto GDScript en Godot.
+- Corte vivo consultado el 29-dic: 58 rutas, 24 contratos GDScript, 24 JSON y diez documentos/README. El informe anterior que hablaba de 12 contratos y 12 JSON es un snapshot distinto de la misma PR.
+
+En lote 002, los cuatro perfiles de locomoción se compararon con el JSON actual y coincidieron; eso no demuestra que la locomoción integrada esté gobernada por esos contratos. El bus de presentación propuesto debe aprovechar Eventos, pasar audio por Sintesis/Sonido, materialidad por TemaArtesanal y simulación por SimCelula/Microbios, en vez de crear sistemas paralelos. La célula que ingiere un recurso es ejemplo de cómo un evento común notifica membrana, sonido y VFX sin acoplar cada subsistema.
+
+Lote 005 dejó un hallazgo preciso: la boca existe en el catálogo y Criatura._crear_partes() tiene una rama visual específica; la duda estaba en el recorrido Genoma.preparar. No describir la boca como inexistente en todo el juego ni modificar a ciegas.
+
+Lote 007 separa sensor/estímulo, perfil sensorial, intención y selector de intención. El selector prioriza de forma determinista y conserva orden ante empate; no ejecuta por sí mismo la acción. SimCelula continúa aplicando física, y la dirección del movimiento llega desde el sistema actual. No confundir estos contratos con IA autónoma terminada.
+
+Lote 008 constató que la división actual crea dos hijas visuales con el mismo genoma parental; no implementa recombinación, mutación heredable ni árbol de linaje persistente. Los microbios ambientales reaccionan a pulsos mediante un autómata y su código declara que no se reproducen. El guardado no conserva IDs individuales ni parentesco. Las estrategias declaradas (fisión, gemación, fragmentación, esporas, partenogénesis, hermafroditismo, reproducción sexual, huevos y gestación) son ejemplos para etapas/organismos compatibles, no funciones activas.
+
+Lote 009 reconoce que ya existen corrientes, temperatura, luz, nutrientes y moléculas en entornos celulares, pero no una biosfera completa con cadenas alimentarias y poblaciones reproductivas. Los LOD de individuos detallados, grupos locales, población agregada y poblaciones lejanas dormantes, así como el límite de organismos detallados y reserva prioritaria para amenazas, son presupuestos provisionales; requieren Godot y hardware modesto.
+
+### Hallazgo de integración del núcleo ambiental de supervivencia GENESIS
+
+La sexta parte registra que main recibió un núcleo ambiental de supervivencia inspirado/portado desde GENESIS mediante el commit de referencia abbc9f3, con archivos de simulación y prueba (sim_supervivencia.gd y prueba_supervivencia_ambiental.gd). Incluye presiones parciales de gases, hipoxia, hiperoxia/toxicidad, estrés térmico, consumo/recuperación de oxígeno, energía/salud/agotamiento, ciclo día/noche, descanso y persistencia/recuperación tras colapso.
+
+La CI reportó workflow 52197059831, Godot 4.7.2 Compatibility SUCCESS sobre el código 472165e0d24274664839fb8a59b593c2126ffc21, con 16 capturas 1280×720 y artefacto 18009044808. La documentación se actualizó después en commit fd58516a3b5d232cf0b9ea2b0c81d2c720c4be2b. Pero el informe indica que ese núcleo no tenía todavía consumidor conectado a mundo_jugable.gd, jugador.gd o Partida: era un núcleo matemático probado, no una experiencia de supervivencia activa en una partida.
+
+Al separarlo deben conservarse las responsabilidades que el modelo matemático no sustituye: geometría de refugios, protección por paredes/techos, UI/barras, iluminación/ciclo solar, controles/eventos, colapso/reaparición y guardados. No desechar módulos GENESIS existentes por crear un nuevo núcleo: conectar o reutilizar cada función con equivalencia demostrada.
+
+### Inventario técnico y pruebas de main reportadas en la sexta parte
+
+La fuente describe una primera fase de inventario en la que main tenía más de 14.000 entradas entre archivos/directorios, 39 archivos de pruebas/capturas/herramientas y 56 scripts GDScript en scripts/. La CI antigua corría nueve pruebas lógicas; posteriormente la cobertura declarada creció a 23 pruebas SceneTree y cuatro pruebas basadas en Node, cubriendo arquitectura, células, genoma, criaturas, física, persistencia, planetas y universo. Son snapshots de aquella fase, no un conteo vivo confirmado en esta addenda.
+
+La revisión de los 56 scripts debía cruzar cada archivo con escenas, materiales, texturas, catálogos y consumidores, no basarse solo en nombres o análisis estático. La fuente también cita un ámbito juego/ con 13.357 archivos en otro corte; no sumar las dos medidas.
+
+### I-019 y continuidad del inventario de ideas
+
+La sexta parte recupera el catálogo histórico docs/IDEAS.md en la rama docs/memoria-y-coordinacion, con I-001–I-020 y procedencia/estado. La concepción del editor inmersivo de criaturas I-019 había sido aprobada por el PO y no debe degradarse a idea opcional: esculpir cuerpo como arcilla, colocar partes sobre la superficie, utilizar ADN como presupuesto, probar efectos reales sobre movimiento/alimentación/supervivencia, controles precisos por eje y táctiles, cámara libre, comparación con fantasma de la generación anterior, árbol de linaje y mutaciones coherentes con el entorno. La aprobación conceptual no equivale a implementación.
+
+La misma fuente dice que I-021–I-024 no se habían localizado en aquel momento, mientras I-025–I-028 aparecen en PR posteriores. Reconstrucciones 42/48 y el catálogo posterior deben conservar esta discrepancia y verificar si la brecha ya se resolvió en documentos/ramas posteriores; no inventar fichas ni renumerar ideas.
+
+### Referencias citadas sin URL completa
+
+La exportación de la sexta parte contiene nombres/títulos sin enlaces completos. Se conservan como claves de búsqueda, sin fabricar URL ni asumir lectura/verificación:
+- Encyclopedia of Mathematics.
+- Colisão gigantesca entre dois planetas a 11 mil anos-luz pode ter sido observada — Noticias R7.
+- Rupture: The Shattered World — PuzzleFree.
+- Encuentran rastros del campo magnético extinto que dio forma al sistema solar — WIRED.
+- Formation of the Earth and Moon — US Mozaik Digital Education and Learning.
+- How did the moon form? A supercomputer may have just found the answer — Live Science.
+- New Clues to Earth’s Atmospheric Loss From Moon’s Origin From Planet Collision Supercomputer Simulations.
+- Liquifying a Rocky Exoplanet to Aid in the Search for Earth-Like Worlds Beyond Our Solar System.
+- Palantir Defense — US Air & Space Forces.
+- Beyond Earthly Skies: An Oblate Giant Planet.
+- Space Rocks Tell Tale of Shared Ancient Past — Universe Today.
+- Pentaqua Geographic Location in Lumen Expanded Universe — World Anvil.
+- ¿Pueden los cometas transportar vida a los planetas? — iXBT Live (título citado en ruso).
+- ¿El sol podría “apagarse” si el asteroide Bennu choca con la Tierra? — Infobae.
+- Misterioso planeta del tamaño de la Tierra podría estar escondido a plena vista en nuestro Sistema Solar — Independent Español.
+- Figure 1 from A Magnetized, Moon-forming Giant Impact.
+- Demonstrations — PROTEUS Framework.
+- Is an intact piece of protoplanet Theia locked away inside the Moon? — The Weather Network.
+- The Moon: Formation, Characteristics, Phases, Influence, and Exploration.
+- Watch Our Universe — Netflix.
+- FUI / UI / Screen graphics — Behance.
+- 2.2: Клітинна мембрана — LibreTexts / Ukrayinska; Fridtjof Brauns; EdTech Books.
+- Godot 4.7.2 stable Linux x86_64 release; Godot Engine 4.7 docs; PanoramaSkyMaterial/Environment/Compatibility/HDRI/DirectionalLight3D.
+- Rust en español: https://rust-lang.org/es/.
+
+La referencia por título no prueba que el artículo fuera abierto, que la afirmación esté validada ni que el contenido siga disponible. Las fuentes deben localizarse y verificarse por claim antes de fundamentar ciencia/lore. Mantener identificadores de PR/Trello citados: #63/#62/#65/#66 sustituida/#67/#68, PR privada #5, GOV-001, AUD-053, AUD-059, DEC-014 y ARQ-001.
+
+### Funcionalidades históricas que deben seguir recuperables
+
+La parte 6 recuerda que el alcance GENESIS 001–023 superaba 398.000 caracteres y no debía quedar reducido al prototipo ORIGIN. Deben permanecer inventariadas, aunque algunas sean para etapas futuras o prototipos:
+- construcción modular y vista fantasma;
+- audio procedural e identidad sonora planetaria;
+- Ecos 3D y comunicación por señales;
+- industria, investigación, materiales, refugios y supervivencia;
+- geología, derrumbes y terrenos no cúbicos;
+- conducta social, amenazas interpretables y aliados;
+- geometría planetaria variable;
+- dirección artesanal y animación;
+- optimización para hardware antiguo y accesibilidad.
+
+La visión completa contempla microorganismos, criaturas multicelulares, ecosistemas, sociedades, civilizaciones y exploración cósmica; preparar una arquitectura que permita esas etapas no exige que todas sean jugables inmediatamente. Las relaciones ecológicas futuras incluyen cadenas alimentarias, competencia, migración y dinámica poblacional. Evitar motores paralelos y mantener diferencias biológicas por etapa.
+
+### Registro administrativo / auditorías
+
+La parte 6 relaciona progreso con Colmena §§14.142–14.145, Trello AUD-015, AUD-053, AUD-059, DEC-014, GOV-001 y ARQ-001. PR #63 contenía una versión documental más larga que incluía secciones 14.144 y 14.145 todavía no integradas en el corte citado, mientras main recibió otros índices/enlaces. Mantener historial de secciones como snapshots; no sumar números. La auditoría citó 96 ramas/61 PR y otras pasadas 97/62; son snapshots diferentes. A-001–A-009 siguen sin cierre global.
+
+La petición de scripts en carpeta central con subcarpetas por responsabilidad aplica a código propio; addons y bibliotecas externas pueden conservar su estructura/licencia. Cualquier movimiento requiere rehacer rutas, preload, UID, pruebas y documentación.
