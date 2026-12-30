@@ -160,3 +160,8 @@ A partir del enlace oficial facilitado por el usuario se comparó el árbol de E
 ## Identificación del addon Voxel Destruction (INV-VD-01)
 
 Se encontró el repositorio upstream exacto `Terabase-Studios/Godot-Voxel-Destruction` y se comparó su árbol: 133/133 archivos tienen correspondencia dentro de `juego/` ignorando mayúsculas/minúsculas; 131 tienen SHA idéntico. El problema no es que falte el contenido, sino que la estructura de addon está dispersa, recursos aislados por `.gdignore` y el plugin no aparece habilitado en `project.godot`. Véase [INV-VD-01 — reconstrucción de procedencia y estado](INV-VD-01_RECONSTRUCCION_PROCEDENCIA_Y_ESTADO_VOXEL_DESTRUCTION_2026-12-30.md). Fuente bajo MIT; la integración propuesta requiere laboratorio separado, restaurar rutas, pruebas Godot y perfilado antes de activar.
+
+
+## Cierre de lectura estática INV-01 (93 scripts)
+
+Se completó la lectura de los tres scripts restantes de visualización astronómica: `IVBodyPSF`, `IVBodyVisual` y `IVSBGPositionsVisual`. Con ello quedan clasificados 93/93 scripts fuera de `.gdignore`, fuera de `juego/scripts/` y fuera de `juego/pruebas/`; no implica que estén activos ni que los 403 scripts aislados se hayan auditado. Véase [INV-01 — quinta lectura: visuales de cuerpos y grupos pequeños](INV-01_QUINTA_LECTURA_VISUALES_CUERPOS_Y_GRUPOS_PEQUENOS_2026-12-30.md). Hallazgo central: I, Voyager separa render de colisiones; su Core no implementa colisión de cuerpos. Los puntos de grandes grupos pueden ayudar con cinturones de asteroides, pero su picking depende de FragmentIdentifier, no disponible en Compatibility.
