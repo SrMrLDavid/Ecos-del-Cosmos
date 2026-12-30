@@ -175,3 +175,8 @@ La [Reconstrucción 51](reconstrucciones/51_RECONCILIACION_PARTE6_REINICIO_COSMI
 - Spore queda distribuido correctamente: originales privados/submódulo, índices/manifiestos/estudios 001–005 centralizados en docs/referencias/spore del repo público.
 - PR #68: 58 rutas, 24 contratos GDScript, 24 JSON y diez documentos; abierta/draft/no fusionada y fuera del runtime. El conteo anterior 12+12 se conserva como corte histórico.
 - Colmena y A-001–A-009 siguen sin cierre global demostrable. La sexta parte queda reconciliada, no la auditoría completa.
+
+
+## Matriz transversal de las seis partes — Reconstrucción 52
+
+La [Reconstrucción 52](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) conecta las seis reconstrucciones temáticas con documentos de autoridad y registra las ambigüedades ya reconciliadas: generaciones/Entradas, dos PROGRESO, 038 v2, 004.1/010A.x, 005A–F, ramas paralelas, Spore privado/público, conteos de PR #68, N1 fuera de runtime, hijas sin autonomía, impactos y estado de I-030/I-031. Incluye una tabla de tipos de evidencia, decisiones del PO, propuestas abiertas y artefactos aún sin verificar. BIT-001 sigue en progreso; el mapa no equivale a una auditoría final.
