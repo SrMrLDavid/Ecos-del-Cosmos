@@ -360,22 +360,22 @@ La guía operativa corta para el paquete fuente es [GUIA_PRUEBAS_010A.md](GUIA_P
 ## Preparación de capacidades originales — PR #68
 
 - [PR #68 — preparación de integración](https://github.com/SrMrLDavid/Ecos-del-Cosmos/pull/68) — rama `preparacion/integracion-capacidades-v1`, borrador abierto y no fusionado. Los prototipos están fuera de `juego/` y no forman parte del runtime.
-- [README de preparación](../preparacion_integracion/README.md) — índice de los lotes 001–007 y sus contratos/datos.
-- [Informe Lote 007 — percepción y conducta](../preparacion_integracion/INFORME_LOTE_007.md) — diferencia sensores presentes, datos ambientales, rasgos de alimentación/defensa e intenciones de conducta.
+- [README de preparación](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/preparacion/integracion-capacidades-v1/preparacion_integracion/README.md) — índice de los lotes 001–007 y sus contratos/datos.
+- [Informe Lote 007 — percepción y conducta](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/preparacion/integracion-capacidades-v1/preparacion_integracion/INFORME_LOTE_007.md) — diferencia sensores presentes, datos ambientales, rasgos de alimentación/defensa e intenciones de conducta.
 - Estado: cuatro JSON parseados; cinco perfiles sensoriales, cinco ejemplos de intención y referencias de candidatos del selector comprobados, incluido un caso declarativo de desempate. Las observaciones usan unidades de distancia explícitas y reloj de etapa en segundos. GDScript pendiente de parseo y pruebas con Godot 4.7.2. No integrar runtime hasta revisión, pruebas y decisión por lote.
 - La preparación de etapas futuras continúa en paralelo a microorganismos. 010A conserva su puerta de aceptación; 010B/Entrada 011 siguen bloqueadas.
 
 
 ### Lote 008 — ciclo vital, reproducción y linaje
 
-- [Informe Lote 008](../preparacion_integracion/INFORME_LOTE_008.md) — contrasta la fisión celular actual con los requisitos históricos de herencia, reproducción, cuidado de crías y árboles familiares.
-- [Índice de preparación](../preparacion_integracion/README.md) — lotes 001–008 en PR #68, fuera del runtime.
+- [Informe Lote 008](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/preparacion/integracion-capacidades-v1/preparacion_integracion/INFORME_LOTE_008.md) — contrasta la fisión celular actual con los requisitos históricos de herencia, reproducción, cuidado de crías y árboles familiares.
+- [Índice de preparación](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/preparacion/integracion-capacidades-v1/preparacion_integracion/README.md) — lotes 001–008 en PR #68, fuera del runtime.
 - Estado: cuatro JSON parseados; 8 estrategias, 4 perfiles y referencias cruzadas comprobadas. GDScript pendiente de Godot 4.7.2. La reproducción sexual, mutación heredable, incubación y gestación no están implementadas en runtime.
 
 
 ### Lote 009 — poblaciones, nichos ecológicos y LOD
 
-- [Informe Lote 009](../preparacion_integracion/INFORME_LOTE_009.md) — audita el entorno celular existente y prepara perfiles de población y simulación por relevancia.
+- [Informe Lote 009](https://github.com/SrMrLDavid/Ecos-del-Cosmos/blob/preparacion/integracion-capacidades-v1/preparacion_integracion/INFORME_LOTE_009.md) — audita el entorno celular existente y prepara perfiles de población y simulación por relevancia.
 - Evidencia: MundoMicro ya calcula flujos/gradientes; SimCelula usa 210 moléculas; Microbios crea 3–8 agentes sensoriales que no comen ni se reproducen. Esto no equivale todavía a una biosfera o red trófica.
 - Validación: cuatro JSON parseados; cuatro perfiles de población, dos perfiles LOD y diez casos declarativos con referencias, umbrales y presupuesto de detalle comprobados; las amenazas pueden solicitar reserva prioritaria. GDScript y benchmarks pendientes de Godot 4.7.2/hardware objetivo.
 
