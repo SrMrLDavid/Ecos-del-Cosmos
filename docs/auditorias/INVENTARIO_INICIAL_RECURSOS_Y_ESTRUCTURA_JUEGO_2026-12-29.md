@@ -125,3 +125,8 @@ No se marcará un elemento como duplicado, obsoleto, inutilizable o seguro para 
 ## 10. Estado
 
 Este primer corte confirma que el repositorio contiene varias familias tecnológicas y de contenido coexistiendo bajo `juego/`. La tarea siguiente no es mover carpetas masivamente: es completar la procedencia y el mapa funcional por lotes, empezando por los 93 scripts no ubicados en los directorios canónicos de scripts/pruebas ni dentro de directorios ignorados por Godot.
+
+
+## Ampliación de INV-01
+
+La primera lectura de 16 scripts fuera de las rutas canónicas está documentada en [INV-01 — primera lectura de scripts](INV-01_PRIMERA_LECTURA_16_SCRIPTS_FUERA_RUTAS_CANONICAS_2026-12-29.md). Es una muestra inicial, no el cierre de la clasificación de los 93 archivos.
