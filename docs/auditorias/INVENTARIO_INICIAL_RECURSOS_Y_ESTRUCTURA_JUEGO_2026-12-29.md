@@ -180,3 +180,8 @@ Se revisaron los documentos oficiales de modelo físico, visual, fotométrico y 
 ## Complementos Tables, Units y Save (INV-IVY-04)
 
 Se compararon sus APIs principales con `Datos`, `Escala`, `Partida` y `Partidas` de Ecos. Resultado: Units puede aportar parser de unidades compuestas y formato científico; Tables podría servir para catálogos astronómicos TSV grandes, pero no sustituye los JSON actuales; Save puede persistir árboles procedurales, pero no debe reemplazar las ranuras JSON verificadas de partida. Véase [INV-IVY-04 — complementos frente a sistemas de Ecos](INV-IVY-04_COMPLEMENTOS_TABLES_UNITS_SAVE_VS_ECOS_2026-12-30.md). No se instaló ni activó ningún plugin.
+
+
+## Planetarium y Project Template: patrones de UI/navegación (INV-IVY-05)
+
+Se revisaron escenas y scripts de Planetarium/Project Template: paneles de control/navegación/selección, presets de vistas, ViewCacher, BootScreen, PopupGroup y preinitializer. Son referencias útiles para organizar navegación por escalas y mostrar progreso, pero sus escenas dependen de widgets y autoloads del Core que no están instalados en Ecos. Véase [INV-IVY-05 — patrones de UI y navegación](INV-IVY-05_PLANETARIUM_Y_TEMPLATE_PATRONES_UI_NAVEGACION_2026-12-30.md). Decisión: adaptar patrones, no copiar escenas ni sustituir el flujo actual de Ecos.
