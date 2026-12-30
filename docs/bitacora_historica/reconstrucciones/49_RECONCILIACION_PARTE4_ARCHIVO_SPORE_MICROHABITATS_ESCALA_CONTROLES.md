@@ -233,3 +233,13 @@ Por tanto, la descripción exacta es:
 - PR privada #5: documentación adicional de estudios/inventario, abierta/draft/no fusionada en el corte; la copia pública centralizada no significa que esa PR privada se fusionara.
 
 El corte inicial de Reconstrucción 49 sigue siendo correcto para main del repositorio privado, pero incompleto si se interpreta como el total del snapshot de referencia. Esta aclaración sustituye cualquier ambigüedad sobre dónde están Audio y Player Creations.
+
+
+## Navegación a documentos especializados
+
+- [Procedencia y límites del archivo Spore](45_REFERENCIAS_SPORE_P1_P2_PROCEDENCIA_Y_LIMITES.md)
+- [Índice del archivo central Spore](../../referencias/spore/README.md)
+- [Índice maestro Spore](../../referencias/spore/INDICE_MAESTRO.md)
+- [Arquitectura de entrada multiplataforma](32_RECONCILIACION_ARQUITECTURA_ORIGIN001_CINEMATICA_CI.md)
+- [Semillas, sistemas y dependencias](13_MATRIZ_SISTEMAS_DEPENDENCIAS_Y_TRAZABILIDAD.md)
+- [Matriz transversal](52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md)
