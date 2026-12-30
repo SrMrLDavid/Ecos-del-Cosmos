@@ -150,3 +150,8 @@ Se incorporó un primer inventario de arte, modelos, materiales y audio: [INV-03
 ## Cuarta ampliación de INV-01
 
 Se revisaron 10 scripts raíz/personaje/utilidades y se documentaron sus responsabilidades, dependencias y procedencia aún incierta: [INV-01 — cuarta lectura: scripts raíz, personaje y utilidades](INV-01_CUARTA_LECTURA_SCRIPTS_RAIZ_PERSONAJE_UTILIDADES_2026-12-30.md). Entre los hallazgos están un prototipo 2D de cuadrantes con sintaxis anterior a Godot 4, un controlador de personaje acoplado a varios módulos/addons y una herramienta de editor atribuida a PiCode. No se modificó ninguno de esos scripts.
+
+
+## Reconciliación con upstream I, Voyager
+
+A partir del enlace oficial facilitado por el usuario se comparó el árbol de Ecos con los repositorios públicos de la organización `ivoyager`. Resultado principal: 585/588 rutas de `ivoyager_core` ya están presentes bajo `juego/`; los tres faltantes son plantillas de incidencias de GitHub, no runtime. Se identificaron complementos no presentes en sus rutas originales (Tables, Units, Save, Table Importer, Assistant), además de escenas y UI de Planetarium/Project Template y paquetes de assets distribuidos por separado. Véase [INV-IVY-01 — reconciliación con la organización original](INV-IVY-01_RECONCILIACION_ORGANIZACION_ORIGINAL_Y_COMPLEMENTOS_2026-12-30.md). La decisión es completar por capas, comparando con sistemas propios, no importar el conjunto entero.
