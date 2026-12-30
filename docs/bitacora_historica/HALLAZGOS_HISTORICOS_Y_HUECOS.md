@@ -242,3 +242,10 @@ La Reconstrucción 51 añade:
 - Corrige el destino Spore: los CSV/estudios existen en el repo público docs/referencias/spore; el privado mantiene originales/LFS; el submódulo conecta ambos. LFS sigue sin verificación individual completa.
 - PR #68 live: 58 archivos, 24 contratos GDScript y 24 JSON (el 12+12 anterior es otro corte); abierta/draft/sin merge y sin integración runtime.
 - A-001–A-009 siguen abiertos a cierre por evidencia. No sumar cifras de auditorías/ramas/PR/secciones históricas.
+
+
+## Matriz transversal — Reconstrucción 52 (29-dic-2026)
+
+La Reconstrucción 52 reúne los resultados de las partes 1–6 y registra quién es la autoridad documental por tema. Los principales conflictos ya reconciliados son: generaciones/Entradas/subentregas/DB/PR; discrepancia entre PROGRESO raíz y docs/PROGRESO; Entry038v2; 004.1 frente a 010; PR de ramas paralelas; ubicación de manifiestos Spore; corte antiguo 12+12 frente a inventario vivo 24+24 en PR #68; N1/Thrive en cuarentena; división visual frente a linaje/autonomía; impacto frente a sobrevuelo; e I-030/I-031 como propuesta.
+
+No se marca la auditoría global como concluida. Persisten artefactos 038 v2, hashes/CRC/objetos LFS, diffs/reviews/CI de PR antiguas, fuentes sin URL, pruebas físicas/auditivas, parseo/integración PR #68, aceptación 010A, cobertura completa de ideas y cierre A-001–A-009.
