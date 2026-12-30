@@ -61,8 +61,14 @@ Contiene Entrada 012 y registros del 27–28-12: pausa, reconstrucción de cimie
 - Comparar párrafo a párrafo concepto temprano, 1.0 y 1.6.
 - Extraer decisiones del Registro 1.6 y verificar vigencia frente a instrucciones posteriores.
 - Verificar los 14 archivos originales contra hashes declarados; no renombrar reconstrucciones como originales.
-- Auditar historial Git de ambos PROGRESO.
+- Completar el análisis commit por commit de ambos PROGRESO; Reconstrucción 47 ya verifica la función de sus líneas y commits de origen.
 - Comparar afirmaciones de progreso con runtime/CI y pruebas manuales, asociando SHA.
+- Recuperar el paquete exacto Entrada 038 v2, si está disponible, y contrastarlo con el informe histórico (Reconstrucción 47).
 - Transferir el raw de bitácora del PO con SHA-256 3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c. El hash histórico del Anexo 01 (8fc779...) requiere identificación independiente.
 
-**Estado:** primera reconciliación completada; diff semántico, historia de commits y recuperación de anexos originales pendientes.
+**Estado:** primera reconciliación completada. La función de los dos archivos PROGRESO y una primera cronología de PR/generaciones se verificaron en Reconstrucción 47. Permanecen pendientes el diff semántico completo, historia detallada por commit, paquete Entrada 038 v2, hashes de anexos originales y pruebas asociadas.
+
+
+## Addendum — verificación de cronología y PR (29-dic-2026)
+
+La Reconstrucción 47 contrasta los archivos actuales de progreso y su historial Git: raíz = ORIGIN Entradas 001–011 desde el reinicio del 07-dic; `docs/PROGRESO.md` = registros EON Entrada 012 y addenda posteriores. Corrige una atribución que aparecía en un corte anterior. También registra qué PR son paralelas, cuáles derivan de otras bases y cuáles son líneas independientes. Este mapa inicial no equivale a una inspección completa de todos los diffs ni a recuperación del paquete 038 v2.
