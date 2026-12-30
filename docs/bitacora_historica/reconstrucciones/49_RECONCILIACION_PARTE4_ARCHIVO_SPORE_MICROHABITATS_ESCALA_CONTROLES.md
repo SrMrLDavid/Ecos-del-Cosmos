@@ -197,3 +197,15 @@ La fuente disponible no contiene la continuación. Se conserva la frase y se mar
 La cuarta consolidación se ha reconciliado con dos hallazgos nuevos verificables: el repositorio privado contiene efectivamente los 49.994 archivos extraídos en su rama `main`, y la PR #4 que los incorporó está fusionada; a la vez, los manifiestos CSV y la estructura de estudios que el README describe como prevista no aparecen en el árbol actual. La PR #37 del repositorio del juego continúa separada y pendiente.
 
 El resto de la parte 4 deja preguntas abiertas valiosas sobre microhábitats, origen de vida, escala, movilidad y controles. **No se cierra la integración de la bitácora** ni se certifica el análisis individual del archivo Spore. Las partes 5 y 6, así como los pendientes de binarios/manifiestos/pruebas, requieren sus propias pasadas.
+
+
+## Addendum correctivo — ubicación de manifiestos/estudios en el repositorio público (29-dic-2026)
+
+La consulta inicial de esta reconstrucción se limitó al árbol del repositorio privado. La sexta consolidación y la consulta del árbol de main del repositorio público Ecos confirman una distinción importante:
+
+- El repositorio privado mantiene los originales extraídos y LFS; su raíz efectiva contiene .gitattributes, README y Spore (Game & Graphics). No aparecieron allí carpetas separadas de manifiestos/estudios ni CSV.
+- El repositorio público Ecos contiene la centralización documental bajo docs/referencias/spore/: índice maestro, README, estudios 001–005, diez CSV de inventario Game & Graphics, cinco CSV de Spore Audio, README de inventario y dos resúmenes de familias.
+- referencias/spore-archivo es el submódulo que apunta al repositorio privado. La documentación pública no duplica los binarios privados ni incorpora esos archivos al runtime.
+- El inventario público declara 49.994 rutas Game & Graphics y 29.771 rutas Spore Audio, más una entrada Player Creations. Las columnas Git/LFS no validan individualmente el SHA del contenido binario LFS.
+
+Por tanto, la frase de la conclusión inicial que podía leerse como ausencia total de manifiestos se corrige: **no se encontraron CSV en el árbol privado; sí existen CSV e informes en el repositorio público del juego**. El hueco pendiente es verificar los objetos LFS/CRC/SHA y ampliar el análisis de muestras, no volver a crear los índices ya centralizados.
