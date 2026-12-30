@@ -211,3 +211,12 @@ Hallazgo visual principal: las pantallas activas y la primera etapa crean por c�
 La biblioteca de cinco familias PBR (15 mapas WebP 1K de Poly Haven CC0) se accede desde el laboratorio de materiales en la ruta de depuración; se conserva para construcción y pruebas, no como textura universal del terreno. Blue Marble NASA está conectada a la referencia terrestre del laboratorio planetario y el generador la carga solo cuando recibe el campo `textura_superficie`.
 
 El catálogo de sonido mantiene pendiente la aprobación por oído humano. No se ejecutó Godot ni se certificó compatibilidad/rendimiento. El informe completo, con tabla de hashes, rutas y límites de evidencia, está en [INV-02A — grafo de dependencias de escenas, flujo jugable y recursos visuales](INV-02A_GRAFO_DEPENDENCIAS_ESCENAS_FLUJO_JUGABLE_Y_RECURSOS_VISUALES_2026-12-30.md).
+
+
+## INV-03C — Muestreo de concept art, modelos y procedencia LFS/Thrive (30-dic-2026)
+
+`juego/assets/` conserva una biblioteca externa/experimental y está expresamente excluida del importador por `.gdignore`. Se inventariaron 33 piezas de concept art, grupos de terreno microscópico, orgánulos, fondos de menú, espacio, estructuras, 74 imágenes de texturas, fuentes y vídeos. Las escenas inspeccionadas confirman dependencias en cascada entre GLB/mesh, texturas, shaders y scripts de Thrive; no son piezas independientes listas para mover al juego.
+
+Procedencia/licencia: `assets/README.txt` señala CC BY-SA 3.0 como licencia general con excepciones individualizadas. El `.lfsconfig` de `juego/` coincide exactamente con el de `Revolutionary-Games/Thrive`. Se encontró una discrepancia importante: el `.gitattributes` de Ecos no contiene los filtros LFS que sí aparecen en el archivo oficial de Thrive. No se modificó la configuración. Algunos binarios están confirmados como punteros LFS, pero no se descargaron ni visualizaron en esta sesión; la lectura remota LFS se documenta como pública, aunque la verificación de OIDs sigue pendiente.
+
+Informe completo: [INV-03C — muestreo de concept art, modelos, LFS y procedencia Thrive](INV-03C_MUESTREO_CONCEPT_ART_MODELOS_LFS_Y_PROCEDENCIA_THRIVE_2026-12-30.md).
