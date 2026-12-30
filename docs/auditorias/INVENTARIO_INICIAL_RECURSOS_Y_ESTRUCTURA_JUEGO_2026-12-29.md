@@ -200,3 +200,14 @@ Se contrastó el subsistema de audio activo con su catálogo JSON y las pruebas:
 ## INV-03B — biblioteca PBR y dependencias heredadas
 
 Se identificó una biblioteca PBR de arquitectura realmente conectada al código de Ecos: cinco familias Poly Haven CC0, 15 mapas WebP 1K y tres niveles de calidad cargados bajo demanda, con laboratorio y prueba automatizada definidos. Se distinguió de los materiales del prototipo planetario, cuyas texturas y addons están aislados por `.gdignore` y no deben activarse sin reconstruir dependencias. Véase [INV-03B — biblioteca PBR activa y dependencias de materiales heredados](INV-03B_BIBLIOTECA_PBR_Y_DEPENDENCIAS_MATERIALES_HEREDADOS_2026-12-30.md).
+
+
+## INV-02A — Grafo del arranque y dependencias visuales (30-dic-2026)
+
+Se siguió estáticamente la ruta declarada por `juego/project.godot`: aviso → carga → menú → nueva partida → cinemática → Protocélula. El registro `Etapas` mantiene seis etapas declaradas, pero solo `protocelula` tiene estado jugable y apunta a `res://escenas/origen.tscn`. La escena `juego.tscn`/superficie está presente, pero no forma parte de esa tabla ni de la ruta inicial; queda pendiente de reconciliación, no se marca como huérfana.
+
+Hallazgo visual principal: las pantallas activas y la primera etapa crean por código gran parte de sus formas, materiales y texturas. `TemaArtesanal` genera y cachea papel, papel claro, cartón y madera en texturas RGBA8 96×96; `TemaHud` genera gráficos pequeños y carga la fuente DejaVu Sans Bold. La cinemática y Protocélula generan mallas/materiales y shaders desde GDScript, sin depender de la biblioteca PBR para su ruta examinada.
+
+La biblioteca de cinco familias PBR (15 mapas WebP 1K de Poly Haven CC0) se accede desde el laboratorio de materiales en la ruta de depuración; se conserva para construcción y pruebas, no como textura universal del terreno. Blue Marble NASA está conectada a la referencia terrestre del laboratorio planetario y el generador la carga solo cuando recibe el campo `textura_superficie`.
+
+El catálogo de sonido mantiene pendiente la aprobación por oído humano. No se ejecutó Godot ni se certificó compatibilidad/rendimiento. El informe completo, con tabla de hashes, rutas y límites de evidencia, está en [INV-02A — grafo de dependencias de escenas, flujo jugable y recursos visuales](INV-02A_GRAFO_DEPENDENCIAS_ESCENAS_FLUJO_JUGABLE_Y_RECURSOS_VISUALES_2026-12-30.md).
