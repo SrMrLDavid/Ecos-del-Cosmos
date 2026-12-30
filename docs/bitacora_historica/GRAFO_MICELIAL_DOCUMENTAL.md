@@ -266,3 +266,4 @@ En la consulta del 29-dic-2026:
 - [Recuperación y grafo documental](RECUPERACION_Y_GRAFO_DOCUMENTAL.md) — inventario de fuentes, repositorios y huecos.
 - [Reconstrucción 52](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) — autoridad, conflictos y cobertura.
 - [Reconstrucción 53](reconstrucciones/53_INDICE_GRANULAR_COBERTURA_TEMAS_FUENTE_Y_DESTINOS.md) — localización de temas y destinos especializados.
+- [Matriz de fronteras entre repositorios](../auditorias/MATRIZ_FRONTERAS_REPOSITORIOS_ECOS_SPORE_CISPPH_2026-12-29.md) — custodia y relaciones permitidas entre Ecos, Spore privado y C.I.S.P.P.H.
