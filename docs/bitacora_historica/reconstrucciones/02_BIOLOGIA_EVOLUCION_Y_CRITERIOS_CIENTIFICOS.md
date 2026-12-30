@@ -140,3 +140,8 @@ Los organismos no jugadores deben dejar de ser decorado o perseguidores simples.
 Utility AI, máquinas de estados y árboles de comportamiento aparecen como técnicas candidatas, no como una decisión de motor cerrada. El objetivo funcional es que necesidades, percepción, memoria acotada, objetivos, alimentación, huida, competencia, cooperación, reproducción y aprendizaje produzcan conductas coherentes sin exigir simulación detallada permanente de cada individuo.
 
 La taxonomía, filogenia, parentesco individual, transferencia horizontal y convergencia deben permanecer como conceptos distintos. El árbol familiar registra relaciones de descendencia; el filogenético representa historia evolutiva. Virus, parásitos y patógenos requieren compatibilidad de huésped, transmisión, incubación, síntomas y respuesta biológica; no convertir analogías ficticias en afirmaciones médicas reales.
+
+
+## Reconciliación con la tercera consolidación — Reconstrucción 48
+
+La Reconstrucción 48 conserva la procedencia y los matices específicos de la parte 3: experiencia curiosa, IA por estadio, comunicación mediante Ecos, filogenia de múltiples orígenes posibles por planeta, reproducción animada y diferenciada, separación entre virus/parásitos/simbiontes/HGT, y consecuencias ecológicas de catástrofes. Úsese como índice de decisiones y huecos; este documento mantiene el desarrollo biológico y científico. No inferir implementación a partir de ambos documentos.
