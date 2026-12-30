@@ -9,19 +9,19 @@
 | Anexo | Archivo individual declarado | Estado en main | Contenido conservado | Acción segura |
 |---|---|---|---|---|
 | 01 | Texto pegado.txt | No localizado como archivo independiente | Sí, Anexo 01 del Registro; hash histórico distinto del adjunto 28-12 | Preservar ambas identidades; no reemplazar |
-| 02 | Ecos_del_Cosmos_Analisis_Codigos_Iniciales.md | No localizado | Sí, Anexo 02 | Crear reconstrucción derivada si el contenido aporta utilidad; etiqueta explícita |
-| 03 | Ecos_del_Cosmos_Bloque_Concepto_011_016.md | No localizado | Sí, Anexo 03 | Reconstrucción derivada con rango y fuente |
-| 04 | Ecos_del_Cosmos_Bloque_Concepto_016_017.md | No localizado | Sí, Anexo 04 | Reconstrucción derivada; conservar diferencias |
-| 05 | Ecos_del_Cosmos_Direccion_Artistica_y_Reglas_Materiales.md | No localizado | Sí, Anexo 05 | Conectar con dirección artística vigente antes de derivar |
-| 06 | Ecos_del_Cosmos_Diseno_Ciencia_Recursos.md | No localizado | Sí, Anexo 06 | Relacionar con CC-01–CC-55 y catálogos actuales |
-| 07 | Ecos_del_Cosmos_Guia_Direccion_Visual.md | No localizado | Sí, Anexo 07 | Comparar con dirección stop-motion/materialidad posterior |
-| 08 | Ecos_del_Cosmos_Propuesta_Historia_Cinematica.md | No localizado | Sí, Anexo 08 | Mantener como propuesta narrativa histórica; no declarar aprobada |
-| 09 | Ecos_del_Cosmos_Referencia_Construccion_HTML.md | No localizado | Sí, Anexo 09 | Reconstruir la referencia; el HTML ejecutable no queda probado por el informe |
-| 10 | INFORME_PARA_CHATGPT_Y_PENDIENTES.txt | No localizado | Sí, Anexo 10 | Extraer pendientes históricos y cotejar contra progreso/PR |
-| 11 | INFORME_PARA_CHATGPT_Y_PENDIENTES_Entrada_016_completa.txt | No localizado | Sí, Anexo 11 | Preservar alcance y separar prueba confirmada de propuesta |
-| 12 | INFORME_PARA_CHATGPT_Y_PENDIENTES_Entrada_017.txt | No localizado | Sí, Anexo 12 | Mantener revisión estática separada de prueba en Godot |
-| 13 | INFORME_PARA_CHATGPT_Y_PENDIENTES_Entrada_018_14-10-2026.txt | No localizado | Sí, Anexo 13 | Mantener resultado manual reportado y limitaciones |
-| 14 | Ecos_del_Cosmos_Arquitectura_Modular_Ruta_Jugable_y_CISPPH_14-10-2026.txt | No localizado | Sí, Anexo 14 | Separar la arquitectura de Ecos del contexto académico de C.I.S.P.P.H. |
+| 02 | Ecos_del_Cosmos_Analisis_Codigos_Iniciales.md | No localizado | Sí, Anexo 02 | Transcripción íntegra en Reconstrucción 09 §7; SHA del original independiente no verificado |
+| 03 | Ecos_del_Cosmos_Bloque_Concepto_011_016.md | No localizado | Sí, Anexo 03 | Transcripción íntegra en Reconstrucción 07 §11; SHA del original independiente no verificado |
+| 04 | Ecos_del_Cosmos_Bloque_Concepto_016_017.md | No localizado | Sí, Anexo 04 | Transcripción íntegra en Reconstrucción 07 §11; SHA del original independiente no verificado |
+| 05 | Ecos_del_Cosmos_Direccion_Artistica_y_Reglas_Materiales.md | No localizado | Sí, Anexo 05 | Transcripción cotejada en Reconstrucción 17; normalizada idéntica al cuerpo del anexo |
+| 06 | Ecos_del_Cosmos_Diseno_Ciencia_Recursos.md | No localizado | Sí, Anexo 06 | Transcripción cotejada en Reconstrucción 18; normalizada idéntica al cuerpo del anexo; conectar con CC y catálogos sin asumir validación científica |
+| 07 | Ecos_del_Cosmos_Guia_Direccion_Visual.md | No localizado | Sí, Anexo 07 | Transcripción cotejada en Reconstrucción 19; normalizada idéntica al cuerpo del anexo; comparar con dirección stop-motion posterior |
+| 08 | Ecos_del_Cosmos_Propuesta_Historia_Cinematica.md | No localizado | Sí, Anexo 08 | Transcripción cotejada en Reconstrucción 20; normalizada idéntica al cuerpo del anexo; conservar como propuesta histórica no canónica |
+| 09 | Ecos_del_Cosmos_Referencia_Construccion_HTML.md | No localizado | Sí, Anexo 09 | Transcripción cotejada en Reconstrucción 21; normalizada idéntica al cuerpo del anexo; no demuestra recuperación del HTML ejecutable |
+| 10 | INFORME_PARA_CHATGPT_Y_PENDIENTES.txt | No localizado | Sí, Anexo 10 | Transcripción cotejada en Reconstrucción 22; normalizada idéntica al cuerpo del anexo; cotejar sus pendientes contra autoridad actual |
+| 11 | INFORME_PARA_CHATGPT_Y_PENDIENTES_Entrada_016_completa.txt | No localizado | Sí, Anexo 11 | Transcripción cotejada en Reconstrucción 23; normalizada idéntica al cuerpo del anexo; prueba histórica no equivale a estado runtime actual |
+| 12 | INFORME_PARA_CHATGPT_Y_PENDIENTES_Entrada_017.txt | No localizado | Sí, Anexo 12 | Transcripción cotejada en Reconstrucción 24; normalizada idéntica al cuerpo del anexo; mantener revisión estática separada de prueba Godot |
+| 13 | INFORME_PARA_CHATGPT_Y_PENDIENTES_Entrada_018_14-10-2026.txt | No localizado | Sí, Anexo 13 | Transcripción cotejada en Reconstrucción 25; normalizada idéntica al cuerpo del anexo; resultados son reportes históricos con límites |
+| 14 | Ecos_del_Cosmos_Arquitectura_Modular_Ruta_Jugable_y_CISPPH_14-10-2026.txt | No localizado | Sí, Anexo 14 | Transcripción cotejada en Reconstrucción 26; normalizada idéntica al cuerpo del anexo; mantener frontera explícita C.I.S.P.P.H./Ecos |
 
 ## 2. Qué demuestra esta comprobación
 
