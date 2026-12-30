@@ -191,3 +191,12 @@ Los contenidos de los 14 anexos están preservados en el Registro Maestro v1.6 y
 - Hallazgo corregido: `PROGRESO.md` raíz refleja la línea ORIGIN 001–011 reiniciada el 07-dic; `docs/PROGRESO.md` conserva los dos registros de EON Entrada 012 y añade informes posteriores. No se fusionan.
 - Los metadatos actuales no demuestran contenido completo, aceptación ni ejecución de cada PR. Las ramas #56/#57 son paralelas; #60→#61→#62 sí forman una cadena por sus bases.
 - Quedan pendientes el paquete 038 v2, el cotejo completo de diffs/comentarios/CI/artefactos y la auditoría de las partes 3–6.
+
+
+## Actualización 29-dic-2026 — reconciliación de la tercera consolidación
+
+- [Reconstrucción 48](reconstrucciones/48_RECONCILIACION_PARTE3_ECOLOGIA_FILOGENIA_REPRODUCCION_EXPERIENCIA.md): conecta decisiones R-01/R-02, evolución heredable, muerte y descendencia, IA ecológica por estadio, curiosidad, Ecos/resonancias, filogenia, reproducción, virus/parasitismo, catástrofes, dirección artesanal y primeras subentregas 010A/010B con documentos y PR ya existentes.
+- La matriz evita duplicar contenido: identifica destinos cubiertos y brechas concretas (modelo de linaje, contratos de comportamiento, reproducción animada, comunicación, catástrofes multiescala y bucles de curiosidad).
+- Se revalidaron metadatos vivos de PR #15–#17, #21–#24, #26, #28 y #35–#37. En el corte consultado todas seguían abiertas, draft y sin merge; sus propuestas no se consideran runtime integrado.
+- Las subentregas 010C–010G se conservan como plan provisional de aquella conversación, no como entregas ni permisos de implementación actuales.
+- Falta el cotejo semántico de las partes 4–6 y verificación primaria de referencias externas; BIT-001 continúa en progreso.
