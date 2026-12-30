@@ -93,6 +93,7 @@ flowchart LR
 
   M16 --> ANN
   M10 --> R46
+  M10 --> R53
   M16 --> R47
   ANN --> R46
   ANN --> R48
@@ -237,7 +238,7 @@ Un documento puede estar **mapeado** y tener **texto preservado**, pero carecer 
 
 En la consulta del 29-dic-2026:
 
-- Las seis consolidaciones están representadas por las Reconstrucciones 46–51; la Reconstrucción 52 ofrece la matriz transversal y la 53 el índice granular.
+- El Documento Maestro 1.0 tiene 25 secciones y cada una quedó cruzada con destinos en Reconstrucción 53. Las seis consolidaciones independientes están representadas por las Reconstrucciones 46–51; la Reconstrucción 52 ofrece la matriz transversal y la 53 también indexa sus temas por fuente y destino.
 - La Colmena enlaza 46–52. **Se detectó que no enlazaba explícitamente la Reconstrucción 53**, aunque 52 ya la cita y el archivo existe. Esta omisión de navegación se corrige junto con este documento.
 - El README histórico y el Mapa de las seis consolidaciones también tenían la matriz 52, pero no una entrada directa a la 53.
 - La fuente adjunta está registrada con SHA-256 `3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c`; el archivo bruto exacto todavía no está replicado dentro del repositorio.
