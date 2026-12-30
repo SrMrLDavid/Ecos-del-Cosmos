@@ -314,3 +314,17 @@ PR #65 no sustituye a 010A ni autoriza 010B. PR #67 contiene trabajo de cinemát
 La quinta consolidación se ha organizado en torno a aceptación real de 010A, mundo microscópico, autonomía de hijas, evolución/editor, impactos/orbitas, catástrofes, la manzana, Admin, observatorio, accesibilidad, Colmena y procedencia de referencias. Sus aportaciones se conectan a documentos existentes en lugar de duplicarse.
 
 Al corte vivo de 29-dic-2026, PR #61/#62/#63/#65/#67 seguían abiertas y en borrador. Los registros de CI/capturas aportan evidencia acotada; no demuestran aceptación. **010A no debe declararse aceptada; 010B y el relevo a Entrada 011 siguen bloqueados hasta la decisión expresa del PO.** La integración de las seis consolidaciones continúa pendiente.
+
+
+## Navegación a fuentes especializadas
+
+- [Coordinación ChatGPT 010A/010B](../../COORDINACION_CHATGPT_010A_010B.md)
+- [Proceso de aceptación y paquete 010A](../../PROCESO_ACEPTACION_Y_PAQUETE_010A.md)
+- [Guía de prueba del PO para 010A](../../GUIA_PRUEBA_PO_010A.md)
+- [Observaciones del PO sobre evolución, colisiones y órbitas](../../reportes/2026-12-20_observaciones_PO_evolucion_colision_orbitas_y_planificacion.md)
+- [Revisión visual 010A de 50 capturas](../../reportes/2026-12-28_REVISION_VISUAL_010A_50_CAPTURAS.md)
+- [Diseño de catástrofes y colisiones](../../DISEÑO_CATASTROFES_COLISIONES_PLANETARIAS_Y_RENACIMIENTO.md)
+- [Diseño de colisión multicuerpo ORIGIN 002](../../DISEÑO_COLISION_MULTICUERPO_REACRECION_ORIGIN002.md)
+- [Vigencia de ideas I-001–I-032](42_RECONCILIACION_VIGENCIA_IDEAS_I001_I032_2026-12-29.md)
+- [Cronología de PR](47_CRONOLOGIA_ENTRADAS_GENERACIONES_Y_LINAJES_PR_PARTES_1_2.md)
+- [Matriz transversal](52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md)
