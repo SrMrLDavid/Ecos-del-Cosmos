@@ -70,6 +70,15 @@ Las carpetas activas `scripts/`, `escenas/`, `pruebas/`, `datos/` y `localizacio
 
 **Límite:** estos conteos miden estructura del árbol y alcance de los marcadores. No miden tamaño de descarga, RAM, VRAM, CPU, FPS ni coste de importación.
 
+El recálculo sumando tamaños de blobs de ese mismo árbol arroja:
+- Bajo carpetas ignoradas: 254.661.547 bytes = 254,66 MB decimales = 242,86 MiB.
+- Fuera de esas carpetas: 59.432.333 bytes = 59,43 MB decimales = 56,68 MiB.
+- Total bajo juego/: 314.093.880 bytes = 314,09 MB decimales = 299,54 MiB.
+
+La suma de tamaños de blobs no es el tamaño del clon, de la descarga Git ni de una importación Godot. Frente al corte histórico 11.620/1.722, el total actual suma 15 archivos más; 27 menos quedan dentro de carpetas ignoradas y 42 más fuera. No se ha realizado todavía un diff path-by-path de todos los archivos que explican esa variación.
+
+Se inspeccionaron ocho marcadores representativos: los de src, assets, addons, EquipoSinNombre y editor declaran explícitamente que su contenido se conserva como referencia, no pertenece al runtime activo y no debe borrarse sin revisar procedencia/licencia/dependencias. El de sounds documenta que esa biblioteca de demos no tiene referencias en scripts/escenas/datos de sonido del runtime y también debe conservarse para estudio/adaptación. Los marcadores vacíos de third_party y godot-cpp no aportan esa explicación textual, por lo que su clasificación depende del inventario de procedencia.
+
 ## 4. Configuración y escenas del proyecto activo
 
 `juego/project.godot` (blob `7c031118830867d2192503148fdb5b93d2113bc0`) establece:
