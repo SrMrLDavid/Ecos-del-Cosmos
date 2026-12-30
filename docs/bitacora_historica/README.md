@@ -231,3 +231,8 @@ Los contenidos de los 14 anexos están preservados en el Registro Maestro v1.6 y
 
 - [Reconstrucción 52](reconstrucciones/52_MATRIZ_TRANSVERSAL_COBERTURA_AUTORIDAD_CONTRADICCIONES_Y_PENDIENTES.md) cruza las seis fuentes 1–6 con sus destinos 46–51, identifica fuentes de autoridad por tema, corrige contradicciones ya conciliadas y deja una lista verificable de pendientes para BIT-001.
 - La existencia de seis reconstrucciones no se usa como prueba de integración completa: siguen pendientes diffs/artefactos/hashes, comprobación de referencias, pruebas físicas/auditivas, contratos PR #68 y aceptación del PO.
+
+
+## Corte posterior a Reconstrucción 52 — matriz y estado real (29-dic-2026)
+
+La primera ronda de seis reconstrucciones temáticas está organizada (46–51) y la matriz transversal está creada (52). Esto no cierra BIT-001: se requiere todavía auditoría de enlaces bidireccionales, cobertura claim por claim, artefactos/hashes, fuentes externas incompletas, diffs históricos y validación de pruebas. PR #69 continúa abierta/draft y no fusionada. El conteo vivo tras los últimos commits es de 206 rutas cambiadas, 460 commits, +26.212/−11; comparar contra main muestra ramas divergentes (460 ahead / 1 behind). El corte anterior del cuerpo/comentarios de PR se conserva como fotografía histórica, no como el conteo actual.
