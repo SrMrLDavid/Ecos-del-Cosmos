@@ -195,3 +195,34 @@ La matriz global queda preparada como mapa de autoridad y conflictos, pero **no 
 La lista de pendientes original decía comprobar si I-021–I-024 seguían ausentes. Esa formulación se actualiza: Reconstrucción 42 ya recupera su procedencia en PR #14 y las distingue de I-025–I-028 de PR #33. La ausencia reportada en la sexta consolidación es un snapshot anterior, no un hueco documental actual.
 
 I-019 se mantiene conceptualmente aprobado por el PO (13-dic-2026), pero la decisión sobre su ubicación estructural A/B/C y el diseño técnico seguía pendiente antes de E011. No confundir aprobación de concepto con aprobación de arquitectura o implementación.
+
+
+## 13. Anexos históricos 01–14: contenido conservado frente a recuperación binaria
+
+La bitácora y los expedientes históricos se apoyan en 14 anexos referidos durante conversaciones anteriores. Su contenido textual ha sido cotejado y preservado en los documentos de destino, pero eso no equivale a recuperar 14 archivos independientes con sus bytes, nombres originales y hashes:
+
+| Anexo | Destino / cotejo | Qué se pudo afirmar |
+|---|---|---|
+| 01 | Registro Maestro v1.6 y Reconstrucción 38 | El contenido del anexo está dentro del registro maestro; Reconstrucción 38 compara la relación con el concepto temprano. No es identidad binaria del adjunto original. |
+| 02 | Registro Maestro v1.6, líneas 2697–2723; Reconstrucción 09 | Transcripción comparada literalmente después de normalizar espacios/saltos. |
+| 03 | Registro Maestro v1.6, líneas 2724–2803; Reconstrucción 07 | Cuerpo preservado y comparado. |
+| 04 | Registro Maestro v1.6, líneas 2804–2838; Reconstrucción 07 | Cuerpo preservado y comparado. |
+| 05–14 | Reconstrucciones 17–26 | Los diez cuerpos comparan exactamente tras normalizar espacios/saltos; el anexo 05 tenía una frase editorial previa, no parte del cuerpo. |
+
+No se debe afirmar que se recuperaron los 14 archivos originales. La búsqueda de archivos independientes no obtuvo coincidencia exacta para los nombres declarados en las PR #1, #14, #33, #63 y #69, pero eso no prueba que nunca existieran o que no estén en otras ramas, commits, adjuntos, respaldos o repositorios. No se recalcularon SHA-256 individuales de cada adjunto.
+
+La fuente original de la cuarta conversación describe un adjunto de 102.400 bytes truncado al final; se conserva su frase final en Reconstrucción 44/49 y no se inventa continuación. La fuente Texto pegado.txt sí tiene su propio SHA-256 y seis líneas/consolidaciones identificadas, pero no es el reemplazo de esos 14 archivos independientes.
+
+Este punto importa para BIT-001: **contenido textual preservado**, **archivo original recuperado** e **integridad binaria verificada** son tres estados distintos.
+
+## 14. Prueba de navegación y enlaces — alcance del control (29-dic-2026)
+
+Se ejecutó comprobación local de destinos Markdown contra el árbol de la rama documental para:
+- docs/COLMENA.md;
+- README histórico, mapa de las seis consolidaciones y hallazgos;
+- Reconstrucciones 43, 45, 46, 47, 48, 49, 50, 51 y 52;
+- docs/referencias/spore/README.md e INDICE_MAESTRO.md.
+
+Resultado: **cero destinos Markdown rotos en los 15 documentos revisados**. Se corrigió el enlace de Colmena a los lotes PR #68 para que apunte a la rama preparacion/integracion-capacidades-v1, y el enlace del progreso raíz para que no confundiera PROGRESO.md con docs/PROGRESO.md.
+
+Este control no cubre todavía cada archivo del repositorio, cada link embebido en todos los snapshots de auditoría ni URLs externas. El control bidireccional global de todos los documentos históricos sigue pendiente.
