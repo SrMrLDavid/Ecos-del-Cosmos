@@ -118,3 +118,17 @@ Se cotejaron las seis consolidaciones con el expediente de reconstrucciones y co
 - La revisión de metadatos confirma ramas 005A–005F independientes sobre una base común; #56/#57 paralelas; #60→#61→#62 en cadena; #29→#30; #32→#33/#34; #53→#54. Las PR consultadas estaban abiertas, draft y no fusionadas en el corte 29-dic-2026.
 - El estado dinámico de PR #69 en ese corte: abierta/draft/no fusionada, 195 archivos, 411 commits, +24.298/−11 y comparación divergente con main (411 ahead / 1 behind). El cuerpo de la PR contiene conteos históricos anteriores y no debe confundirse con el estado vivo.
 - Esta reconstrucción cubre la cronología y las relaciones iniciales de las partes 1–2; no valida todos los diffs, artefactos ni pruebas y no cierra la integración total.
+
+
+## Actualización de la tercera consolidación (29-dic-2026) — Reconstrucción 48
+
+La [Reconstrucción 48](reconstrucciones/48_RECONCILIACION_PARTE3_ECOLOGIA_FILOGENIA_REPRODUCCION_EXPERIENCIA.md) organiza decisiones y propuestas de la parte 3 sin asumir que estén implementadas:
+
+- **Decisiones PO:** R-01/R-02; protocélula estilizada; locomoción/ingestión compatibles con la etapa; nutrición diversa; evolución con herencia, recursos y costes; muerte definitiva del individuo con continuidad posible por descendiente; porcentajes de pérdida pendientes.
+- **Experiencia:** curiosidad, fenómenos microscópicos, huellas ecológicas, competencia, descubrimiento de señales y reconstrucción de la historia evolutiva del planeta.
+- **Sistemas futuros:** IA ecológica por etapa, firmas de Ecos/resonancia, taxonomía/filogenia, reproducción dependiente de estrategia, virus/parasitismo, biopelículas y catástrofes multiescala.
+- **Dirección y coordinación:** identidad artesanal global, audio original, política de respaldos y turnos explícitos, primeras ramas 010A/010B y subentradas futuras 010C–010G (estas últimas solo propuestas provisionales).
+- Los destinos existentes incluyen Reconstrucciones 01, 02, 05, 10, 13, 14, 33 y 43. La nueva matriz marca los vacíos que requieren modelos de datos, contratos y pruebas propias; no duplica las especificaciones actuales.
+- Se consultaron metadatos vivos de PR #15–#17, #21–#24, #26, #28 y #35–#37. Todas aparecían abiertas/draft/sin merge en el corte. La metadata no prueba ejecución, calidad ni aceptación.
+
+Esta actualización no cierra la tercera consolidación desde el punto de vista científico o de implementación y no cierra BIT-001.
