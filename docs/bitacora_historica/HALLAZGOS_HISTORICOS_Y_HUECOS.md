@@ -256,3 +256,10 @@ No se marca la auditoría global como concluida. Persisten artefactos 038 v2, ha
 Las seis partes cuentan ahora con reconstrucciones 46–51 y una matriz transversal 52. El siguiente trabajo es control de calidad documental: revisar enlaces bidireccionales, que ningún dato relevante quede sin destino, comprobar conflictos no resueltos y verificar los artefactos/hashes disponibles. No equivale a cierre de BIT-001.
 
 PR #69: abierta, draft, no fusionada; HEAD f3e98c1c69699abbf2409cd2b9fc33df09760a18; 206 archivos, 460 commits, +26.212/−11; comparación main/rama divergente, 460 ahead / 1 behind, merge-base 9a8a59ba327ffb78a06f504d5b1e10d73f70b041. Main HEAD consultado: a09e6102446679c040c282407b2ab6171a47163c. La tarea documental no ha escrito en main.
+
+
+## Anexos y calidad de enlaces — addendum (29-dic-2026)
+
+- Contenido textual anexos 02–14 cotejado exactamente tras normalización y preservado en Reconstrucciones 07/09/17–26; Anexo01 dentro del Registro Maestro v1.6. No se confunde con recuperar archivos adjuntos originales ni verificar SHA individual.
+- Los intentos de búsqueda de nombres originales en algunas PR no demuestran ausencia en todas las ramas/respaldos.
+- QA Markdown acotado a 15 documentos centrales: cero enlaces locales rotos en ese conjunto. Revisión integral del repo, enlaces de snapshots y URLs externas sigue pendiente.
