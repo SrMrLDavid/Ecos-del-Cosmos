@@ -125,5 +125,5 @@ Los 93 se reparten principalmente entre tree/ (15), ui_components/ (12), raíz (
 
 ### Regla de empaquetado
 
-El workflow fuente 010A recorre todo juego/ y omite carpetas con .gdignore, .godot, capturas y exclusiones específicas. Por ello, los archivos multi-stack de la raíz que no estén bajo .gdignore (por ejemplo ECOS.sln, ECOS.csproj, Cargo.*, CMake*, Main.gd/tSCN, package.json, pnpm-lock, vite.config, HTML, plugin.cfg y archivos de registro C++) son candidatos a entrar en el ZIP. El artefacto real no se inspeccionó binariamente; debe comprobarse y conviene reemplazar el recorrido general por una allowlist del proyecto fuente activo. No borrar ni mover referencias para resolver el paquete.
+El workflow fuente 010A recorre todo juego/ y omite carpetas con .gdignore, .godot, capturas y exclusiones específicas. Por ello, los archivos multi-stack de la raíz que no estén bajo .gdignore (por ejemplo ECOS.sln, ECOS.csproj, Cargo.*, CMake*, Main.gd/Main.tscn, package.json, pnpm-lock, vite.config, HTML, plugin.cfg y archivos de registro C++) son candidatos a entrar en el ZIP. El artefacto real no se inspeccionó binariamente; debe comprobarse y conviene reemplazar el recorrido general por una allowlist del proyecto fuente activo. No borrar ni mover referencias para resolver el paquete.
 
