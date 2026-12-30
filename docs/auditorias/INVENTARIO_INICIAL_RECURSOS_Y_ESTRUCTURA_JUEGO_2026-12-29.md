@@ -145,3 +145,8 @@ Se revisaron 31 archivos de las familias `tree/`, `tree_components/`, `ui/` y `u
 ## Primeras lecturas de recursos (INV-03/04/05)
 
 Se incorporó un primer inventario de arte, modelos, materiales y audio: [INV-03/04/05 — primer inventario](INV-03_04_05_PRIMER_INVENTARIO_ARTE_MODELOS_MATERIALES_AUDIO_2026-12-30.md). Hallazgos principales: `assets/` y varias bibliotecas están aisladas por `.gdignore`; los modelos/concept art examinados son punteros LFS y falta verificar disponibilidad binaria; cinco conjuntos PBR de arquitectura tienen créditos CC0 documentados; parte del audio MP3 requiere revisión de derechos. No se importó ni alteró ningún recurso.
+
+
+## Cuarta ampliación de INV-01
+
+Se revisaron 10 scripts raíz/personaje/utilidades y se documentaron sus responsabilidades, dependencias y procedencia aún incierta: [INV-01 — cuarta lectura: scripts raíz, personaje y utilidades](INV-01_CUARTA_LECTURA_SCRIPTS_RAIZ_PERSONAJE_UTILIDADES_2026-12-30.md). Entre los hallazgos están un prototipo 2D de cuadrantes con sintaxis anterior a Godot 4, un controlador de personaje acoplado a varios módulos/addons y una herramienta de editor atribuida a PiCode. No se modificó ninguno de esos scripts.
