@@ -47,7 +47,7 @@ Para cada anexo que se convierta en documento independiente:
 
 Priorizar la reconstrucción derivada de los anexos 02, 05, 06, 07, 08 y 09, porque aportan respectivamente análisis técnico, dirección material, ciencia/recursos, gramática visual, narrativa y referencia de construcción. Después procesar los informes de traspaso 10–13. El Anexo 14 debe mantenerse con frontera explícita entre Ecos y C.I.S.P.P.H.
 
-**Estado:** cotejo de nombres completado solo para main; búsqueda en ramas/PR/ZIP y generación de documentos derivados siguen pendientes.
+**Estado del expediente derivado:** el texto de los 14 anexos está preservado en el Registro Maestro v1.6 y todos cuentan con destino documental; los anexos 02–04 tienen transcripciones en Reconstrucciones 07/09, y los anexos 05–14 tienen transcripciones cotejadas en Reconstrucciones 17–26. Ninguno de los 14 archivos individuales se localizó por nombre exacto en el árbol recursivo de `main` verificado el 30-dic-2026. Tampoco hubo coincidencias exactas por nombre en los archivos cambiados de PR #1, #14, #33, #63 o #69. Esto no prueba ausencia en todas las ramas, ZIP, repositorios externos, respaldos o equipos locales, ni verifica los SHA declarados de los originales.
 
 
 ## Addendum 29-dic-2026 — ZIP localizados en main
