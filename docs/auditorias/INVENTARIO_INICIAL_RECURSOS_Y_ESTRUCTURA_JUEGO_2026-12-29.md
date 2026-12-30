@@ -274,3 +274,14 @@ Informe completo: [INV-04B — mapa de procedencia, licencias y subproyectos mez
 La lectura de `ECOS.csproj` y `ThriveScriptsShared.csproj` confirma rutas heredadas sin destino literal: piden `RevolutionaryGamesCommon/` aunque la copia local se llama `EquipoSinNombre/`, y referencias a `third_party/Arch`, `Arch.Extended` y `GodotPckTool` que no aparecen en el listado de `juego/third_party/`. El `.gitmodules` local declara únicamente `godot-cpp`, mientras Thrive upstream declara más submódulos.
 
 Esto no afecta el flujo GDScript activo, pero significa que `ECOS.csproj` no debe tratarse como proyecto C# listo para compilar. No se descargaron dependencias ni se cambió ninguna ruta. Informe: [INV-04C — referencias C# heredadas y submódulos ausentes](INV-04C_REFERENCIAS_DE_PROYECTO_CSHARP_Y_SUBMODULOS_FALTANTES_2026-12-30.md).
+
+
+## INV-04D — Esquemas de los catálogos de microbios y sonido (30-dic-2026)
+
+`Datos.ESQUEMAS` define validación genérica para ocho de los diez catálogos; `microbios.json` y `sonidos.json` no tienen esquemas dedicados. El análisis estático confirma que los valores actuales pasan comprobaciones básicas: los 13 campos microbianos existen y son números finitos con rangos ordenados; las 19 entradas de sonido (11 efectos, 6 ambientes, 2 pistas) usan tipos de capa reconocidos y parámetros numéricos coherentes.
+
+Las pruebas existentes cubren comportamiento del autómata microbiano y propiedades numéricas de audio, pero no validan el contrato del JSON antes de que lo consuman. `Datos.validar_todo()` recorre solo los ocho esquemas; no se encontró una llamada automática confirmada en los puntos de entrada/pruebas revisados. El tipo `v3` comprueba longitud tres, no que sus elementos sean numéricos.
+
+Recomendación documentada, no implementada: añadir validadores específicos para microbios/sonido, fortalecer `v3`, probar rutas y enums, crear prueba de datos y lanzarla desde CI. No se tocaron los JSON ni el runtime.
+
+Informe: [INV-04D — validación de esquemas para microbios y sonido](INV-04D_VALIDACION_ESQUEMAS_CATALOGOS_MICROBIOS_Y_SONIDOS_2026-12-30.md).
