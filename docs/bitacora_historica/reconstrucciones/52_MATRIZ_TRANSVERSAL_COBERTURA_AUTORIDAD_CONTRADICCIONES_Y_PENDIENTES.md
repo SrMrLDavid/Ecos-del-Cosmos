@@ -5,6 +5,8 @@
 **Hash de la fuente:** SHA-256 3ce53c2e8679eae7832e79f12d838931a7e4bffb1dcd611af89f192c1a002f9c (856.213 bytes).
 **Alcance:** reconciliación transversal posterior a las Reconstrucciones 46–51. No sustituye los documentos temáticos, ni certifica todos los datos científicos, los binarios, runtime o aceptación.
 
+**Navegación de la red:** [Grafo micelial documental](../GRAFO_MICELIAL_DOCUMENTAL.md) explica las relaciones entre fuentes y destinos; [Reconstrucción 53](53_INDICE_GRANULAR_COBERTURA_TEMAS_FUENTE_Y_DESTINOS.md) localiza temas por fuente; [Colmena](../../COLMENA.md) es el índice principal.
+
 ## 1. Objetivo
 
 Las seis partes contienen mezclas de ideas, decisiones, problemas, preguntas, cambios de numeración, informes técnicos, referencias, PR, commits, pruebas y conversaciones sobre otros proyectos. Esta matriz no las copia juntas. Identifica:
