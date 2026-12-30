@@ -231,3 +231,12 @@ La etapa celular crea 210 moléculas en tres MultiMesh de 70 instancias y 3–8 
 Los perfiles Baja/Media/Alta reducen el factor de partículas a 0,35/0,70/1,00 y la deformación de la malla de criatura a 30/60/60 Hz. Los emisores activos emplean `CPUParticles3D`, cuya simulación ocurre en CPU. Después de la primera división hay hasta tres instancias de criatura con deformación de malla por código. La calidad automática apunta a 30 FPS, con ventanas de 3 s e histéresis; se apoya en nombre de GPU, condición móvil y número de núcleos, no en memoria RAM/VRAM.
 
 El informe completo incluye tablas de cantidades, cálculos por perfil, hashes y pruebas recomendadas. No se ejecutó Godot ni se midió rendimiento: [INV-03D — shaders, Compatibility y coste CPU](INV-03D_SHADERS_COMPATIBILITY_COSTE_CPU_Y_PERFILES_CALIDAD_2026-12-30.md).
+
+
+## INV-03E — Módulos heredados y dependencias de shaders/materiales aislados (30-dic-2026)
+
+Se comprobó que `gui/`, `solar_system/`, `props/`, `shaders/`, `textures/`, `addons/`, `sounds/` y `camera/` están bajo `.gdignore`. No son piezas sueltas: `solar_system.gd` y `solar_system_setup.gd` conectan HUD, cámara, props, texturas, sonidos, materiales, Voxel Generator Graph y complementos Zylann de atmósfera/voxel. La escena `test_planet_shading.tscn` reúne esa dependencia y permanece fuera del flujo activo.
+
+El shader `planet_ground.gdshader` incluye fragmentos de Zylann para Transvoxel, LOD fade y virtual texturing; los materiales rocoso/vegetal requieren mapas de textura que también están aislados. `props/` conserva mallas OBJ de roca, piedra y césped, y tiene su escena demostrativa. `gui/background_blur.gdshader` usa lectura de textura de pantalla, pero el HUD actual no depende de él.
+
+Conclusión: preservar el módulo como experimento recuperable; no reactivar carpetas enteras ni copiar shaders/materiales como si fueran autónomos. El informe describe rutas, SHA y un plan de recuperación selectiva: [INV-03E — módulos heredados y dependencias aisladas](INV-03E_MODULOS_HEREDADOS_SHADERS_MATERIALES_Y_DEPENDENCIAS_AISLADAS_2026-12-30.md).
