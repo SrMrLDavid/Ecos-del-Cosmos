@@ -7,6 +7,37 @@
 
 **Navegación de la red:** [Grafo micelial documental](../GRAFO_MICELIAL_DOCUMENTAL.md) explica las relaciones entre fuentes y destinos; [Reconstrucción 53](53_INDICE_GRANULAR_COBERTURA_TEMAS_FUENTE_Y_DESTINOS.md) localiza temas por fuente; [Colmena](../../COLMENA.md) es el índice principal.
 
+## 11. Actualización de cobertura del Documento Maestro 1.0, anexos y QA — 29-dic-2026
+
+### Cobertura estructural del Maestro 1.0
+
+La Reconstrucción 53 incorpora una tabla de las 25 secciones numeradas del Documento Maestro 1.0 (corte 11-oct-2026). Se verificó que existen 25 filas únicas, sin secciones omitidas, y cada una tiene al menos un destino documental. La ampliación conceptual previa (líneas 203–1105) se conecta a Reconstrucciones 01 y 38. Esta matriz de rutas no equivale a lectura semántica exhaustiva de cada claim ni a implementación.
+
+### Dos diferencias semánticas del concepto temprano
+
+Reconstrucción 38 fue afinada con inspección directa de las fuentes:
+- «Mapa compartido con otros animales»: el concepto temprano lo formula como sensación comunitaria; Maestro 1.0 conserva universo social compartido y encuentros entre jugadores, pero no especifica si se trata de avatares animales, fauna autónoma o ambas cosas. Permanece como ambigüedad histórica, no como requisito cerrado.
+- Cuidado de criaturas y producción de recursos: Maestro 1.0 §5 describe corrales con alimento/espacio/seguridad/enriquecimiento, obtención de notas u otros recursos según biología y relación con investigación/bienestar/asentamiento/defensa. La idea está preservada a nivel conceptual; métodos, cantidades, rendimientos, costes y balance siguen por especificar.
+
+### Custodia comprobada de los 14 anexos
+
+- Los 14 cuerpos textuales están preservados dentro del Registro Maestro v1.6.
+- Anexos 02–04: transcripciones en Reconstrucciones 09 y 07.
+- Anexos 05–14: transcripciones cotejadas con los rangos del registro en Reconstrucciones 17–26; coincidencia textual exacta tras normalizar saltos/espacios.
+- Anexo 01: su cuerpo (8.716 tokens) aparece en el mismo orden dentro del concepto temprano; no es identidad binaria. El SHA histórico declarado `8fc779...` difiere del archivo adjunto del PO (`3ce53c...`).
+- Búsqueda viva 30-dic: cero coincidencias exactas por basename para los 14 archivos individuales en el árbol recursivo de `main` (14.417 entradas, árbol completo) y en los archivos cambiados de PR #1/#14/#33/#63/#69. Esto no demuestra ausencia en todos los commits/ramas/ZIP/LFS/bibliotecas/equipos locales.
+- Ningún SHA-256 histórico de los 14 originales independientes se ha recalculado contra un binario independiente disponible. No recrear esos originales bajo su nombre/hash.
+
+### QA local con alcance explícito
+
+- 13 documentos de entrada/expediente/matriz: 508 apariciones de enlaces Markdown locales, 117 destinos únicos, cero destinos ausentes en el árbol de la rama al HEAD `92b740d09e397e886bcc273e9eb0621705b2bfdf`.
+- Reconstrucciones 46–51: 55 apariciones, 34 destinos únicos, cero destinos ausentes.
+- Reconstrucción 53: 74 destinos locales únicos, cero destinos ausentes; 25/25 filas del Maestro 1.0.
+- No incluye validación de URLs externas, anchors remotos o cada documento del repositorio. El QA global permanece abierto.
+
+Estos resultados amplían la cobertura y corrigen cortes obsoletos; no cierran BIT-001 ni certifican los archivos binarios, la ciencia, las licencias, las PR históricas o el runtime.
+
+
 ## 1. Objetivo
 
 Las seis partes contienen mezclas de ideas, decisiones, problemas, preguntas, cambios de numeración, informes técnicos, referencias, PR, commits, pruebas y conversaciones sobre otros proyectos. Esta matriz no las copia juntas. Identifica:
