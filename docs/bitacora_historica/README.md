@@ -236,3 +236,15 @@ Los contenidos de los 14 anexos están preservados en el Registro Maestro v1.6 y
 ## Corte posterior a Reconstrucción 52 — matriz y estado real (29-dic-2026)
 
 La primera ronda de seis reconstrucciones temáticas está organizada (46–51) y la matriz transversal está creada (52). Esto no cierra BIT-001: se requiere todavía auditoría de enlaces bidireccionales, cobertura claim por claim, artefactos/hashes, fuentes externas incompletas, diffs históricos y validación de pruebas. PR #69 continúa abierta/draft y no fusionada. El conteo vivo tras los últimos commits es de 206 rutas cambiadas, 460 commits, +26.212/−11; comparar contra main muestra ramas divergentes (460 ahead / 1 behind). El corte anterior del cuerpo/comentarios de PR se conserva como fotografía histórica, no como el conteo actual.
+
+
+## Addendum — anexos históricos y QA de enlaces (29-dic-2026)
+
+La Reconstrucción 52 ya diferencia explícitamente:
+- contenido textual de anexos 01–14 preservado en documentos/Registro Maestro;
+- recuperación de los 14 archivos independientes originales;
+- integridad binaria/hash de cada adjunto.
+
+Solo el primer estado está demostrado para los anexos 02–14 mediante cotejos textuales; el Anexo01 está contenido en el Registro Maestro v1.6, sin identidad binaria confirmada. La búsqueda de nombres exactos en PRs concretas no demuestra ausencia global de adjuntos o respaldos. El fragmento adjunto de la cuarta conversación continúa marcado como truncado.
+
+Se hizo un QA acotado de enlaces Markdown en 15 documentos centrales (Colmena, README/mapa, Reconstrucciones 43 y 45–52 e índices Spore): cero destinos locales rotos en ese conjunto. No equivale a revisar todos los enlaces del repositorio ni URLs externas.
