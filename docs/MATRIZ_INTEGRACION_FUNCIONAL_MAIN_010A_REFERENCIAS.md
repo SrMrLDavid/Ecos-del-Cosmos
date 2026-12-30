@@ -116,4 +116,4 @@ Las segundas rutas antiguas bajo `juego/public/hdri`, `juego/public/textures` y 
 | Visual review (PR #62) | Capturadores de apertura, revisión de menú/protocélula, carga/dioramas y microcinemática ya presentes | Workflow principal ejecutará las cuatro familias y validará 50 PNG 1280×720. |
 | Sistema planetario/impacto (PR #67) | FormasPlaneta y catálogo de eventos idénticos a rama PR #67; test de fases ampliado en main | Impacto actual objetivo + un impactor principal. La escena aún no usa todas las masas ni crea lunas desde restos. |
 | Varios impactores (PR #62) | Variante histórica en rama PR #62 | No copiar sin rediseño: secuencia visual no demuestra modelo agregado de masas. Reutilizar como referencia en ORIGIN 002. |
-| Prueba de terreno/jugador | `prueba_jugable.gd` ya existía, pero se excluía del loop CI | Se incorpora a la batería automática. |
+| Prueba de terreno/jugador | `prueba_jugable.gd` se ejecuta en main CI (incluido run #52376352157) como regresión del prototipo Terreno/Jugador | La prueba automática cubre el modelo aislado; no significa que la etapa de superficie esté registrada en `Etapas.LISTA` ni integrada en el flujo ORIGIN 001. |
