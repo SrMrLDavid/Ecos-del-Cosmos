@@ -1,16 +1,17 @@
 # Matriz de cobertura de pruebas y evidencias de main
 
-**Corte:** 27-dic-2026. **Proyecto:** `juego/project.godot`.
+**Corte vivo:** 29-dic-2026. **Proyecto:** `juego/project.godot`. **main auditado:** `a09e6102446679c040c282407b2ab6171a47163c`.
 
 ## 1. Inventario encontrado
 
-Hay 39 archivos GDScript en `juego/pruebas/`:
-- 28 pruebas con prefijo `prueba_`;
+Hay **44 archivos GDScript** en `juego/pruebas/`:
+- 32 pruebas con prefijo `prueba_`;
 - 8 capturadores visuales `captura_*`;
+- 1 envoltorio para ejecutar pruebas basadas en Node (`ejecutar_prueba_nodo.gd`);
 - 1 herramienta de exportación de audio;
-- 2 escenas/demos de vitrina (`vitrina_comer.gd`, `vitrina_criatura.gd`).
+- 2 demos de vitrina (`vitrina_comer.gd`, `vitrina_criatura.gd`).
 
-El workflow main antes de ampliar la cobertura ejecutaba 9 pruebas headless y 1 captura de apertura con 16 imágenes. Eso no cubría todas las pruebas existentes.
+El workflow actual ejecuta 28 pruebas que heredan de `SceneTree` como scripts directos y cuatro pruebas que heredan de `Node` mediante el envoltorio. Las ocho capturas visuales no sustituyen la revisión del PO.
 
 ## 2. Pruebas que se ejecutan como SceneTree
 
@@ -28,6 +29,11 @@ El workflow main antes de ampliar la cobertura ejecutaba 9 pruebas headless y 1 
 | `prueba_genoma_dieta.gd` | genoma y dieta |
 | `prueba_localizacion.gd` | es/en/zh_CN |
 | `prueba_menu_1280.gd` | menú a 1280×720 |
+| `prueba_biblioteca_materiales_arquitectura.gd` | biblioteca PBR de arquitectura |
+| `prueba_jugable.gd` | terreno y jugador de superficie (modelo/prototipo aislado) |
+| `prueba_perfil_entorno_planetario.gd` | perfiles de entorno planetario/HDRI |
+| `prueba_recursos_activos_paquete.gd` | recursos necesarios en el paquete fuente 010A |
+| `prueba_supervivencia_ambiental.gd` | núcleo desacoplado de supervivencia ambiental |
 | `prueba_microbios.gd` | población y comportamiento microbiano |
 | `prueba_microcinematica.gd` | transición microcinemática |
 | `prueba_modelo_colision_cosmica.gd` | balance de masa determinista |
@@ -40,7 +46,7 @@ El workflow main antes de ampliar la cobertura ejecutaba 9 pruebas headless y 1 
 | `prueba_traspaso_cinematica.gd` | traspaso de cinemática |
 | `prueba_universo.gd` | universo determinista |
 
-Este listado de 23 pruebas SceneTree corresponde al corte documental del 27-dic. El workflow main ya ejecuta una cobertura ampliada: run #94 (28-dic) ejecutó 28 pruebas `prueba_*.gd` + cuatro wrappers Node (32 grupos). Las cuatro pruebas SceneTree que no estaban listadas aquí son `prueba_biblioteca_materiales_arquitectura.gd`, `prueba_perfil_entorno_planetario.gd`, `prueba_recursos_activos_paquete.gd` y `prueba_supervivencia_ambiental.gd`; además, el workflow sigue ejecutando `prueba_jugable.gd` como regresión histórica. La lista de ejecución verificada se documenta en la sección 6. Si una prueba revela regresión o código obsoleto, se documenta y corrige/archiva explícitamente, no se omite silenciosamente.
+Esta tabla enumera las 28 pruebas que el workflow actual ejecuta directamente como `SceneTree`. Se añadieron al inventario anterior cinco pruebas: `prueba_biblioteca_materiales_arquitectura.gd`, `prueba_perfil_entorno_planetario.gd`, `prueba_recursos_activos_paquete.gd`, `prueba_supervivencia_ambiental.gd` y `prueba_jugable.gd`. Esta última sigue siendo una regresión del prototipo de superficie: ejecutarla en CI no significa que la etapa esté conectada al flujo de juego. Las cuatro pruebas `Node` se ejecutan aparte mediante el envoltorio. Si una prueba revela regresión o código obsoleto, se documenta y corrige/archiva explícitamente, no se omite silenciosamente.
 
 ## 3. Pruebas basadas en Node
 
@@ -68,18 +74,19 @@ Se creó `pruebas/ejecutar_prueba_nodo.gd` para cargarlas dentro de un SceneTree
 - Toda prueba debe registrar semilla, dispositivo/configuración, SHA y resultado.
 
 
-## 6. Ejecución verificada del workflow main — 28-dic-2026
+## 6. Ejecución verificada del workflow main — 29-dic-2026
 
 - Workflow: **Ecos del Cosmos — Godot 4.7.2 validation**.
-- Run #94: `52200553840`; commit `be8f6650700fdf9eaab455421fe5844cdcf45681`; resultado `completed / success`.
-- Un job `validate`, todos sus pasos completados.
-- 28 pruebas SceneTree con prefijo `prueba_` y cuatro pruebas Node lanzadas mediante `ejecutar_prueba_nodo.gd` (32 grupos):
+- Run #52376352157; commit `a09e6102446679c040c282407b2ab6171a47163c`; resultado `completed / success`.
+- Un job `validate`; todos los pasos del job completados con éxito.
+- 28 pruebas `SceneTree` ejecutadas directamente y cuatro pruebas `Node` lanzadas mediante `ejecutar_prueba_nodo.gd` (32 pruebas en total):
   - SceneTree añadidas frente a la tabla anterior: `prueba_biblioteca_materiales_arquitectura.gd`, `prueba_perfil_entorno_planetario.gd`, `prueba_recursos_activos_paquete.gd`, `prueba_supervivencia_ambiental.gd`.
   - Se ejecuta también `prueba_jugable.gd`, que sigue siendo una prueba histórica del prototipo de superficie.
   - Wrappers Node visibles en logs: `node-prueba_audio.gd`, `node-prueba_navegacion.gd`, `node-prueba_pantalla.gd`, `node-prueba_pausa.gd`; los scripts de prueba subyacentes siguen siendo los cuatro indicados en la sección 3.
-- No hay líneas `FALLO` en el log. `prueba_cinematica_fases`, `prueba_modelo_colision_cosmica`, apertura visual y microcinemática visual reportan `fallos=0`.
+- No hay pasos fallidos en el job. Las pruebas y capturas requeridas completaron; este resultado corresponde al SHA exacto indicado, no a validación manual del PO.
 - Se generaron 50 PNG de evidencia: 16 capturas de apertura, 16 diagnósticos, 8 pantallas/UI, 4 microcinemáticas, 2 cargas y 4 dioramas.
 - Los errores de descompresión y de escritura a una ruta deliberadamente no escribible aparecen en pruebas negativas de persistencia/importación. También hay mensajes de traducciones no importadas al inicio y recursos/RID aún en uso al salir. No produjeron fallos de aserción, pero los avisos de limpieza/importación deben seguirse.
-- El artefacto de fuente de prueba y el artefacto visual son salidas de CI, no una entrega aceptada por el PO ni una prueba en el PC/teléfono del PO.
-- La matriz no debe volver a usar «23 pruebas SceneTree» como cifra vigente. El inventario de pruebas, el workflow y las evidencias deben actualizarse juntos en cada cambio.
+- El artefacto fuente y las capturas son salidas de CI, no una entrega aceptada por el PO ni una prueba en el PC/teléfono del PO. La prueba `prueba_audio.gd` usa Dummy y sigue pendiente la escucha humana.
+- La revisión visual automática se ejecutó en renderer Compatibility por software; no mide el rendimiento de la Radeon antigua del PO ni del Moto G54.
+- La matriz no debe volver a usar «23 pruebas SceneTree» ni «39 archivos GDScript» como cifras vigentes. En el corte `a09e610` son 28 pruebas directas, cuatro Node, ocho capturadores, un envoltorio, un exportador y dos vitrinas (44 GDScript bajo `juego/pruebas/`). El inventario, workflow y evidencias deben actualizarse juntos.
 
