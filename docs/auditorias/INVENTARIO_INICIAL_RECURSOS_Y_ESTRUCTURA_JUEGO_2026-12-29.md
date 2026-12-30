@@ -165,3 +165,8 @@ Se encontró el repositorio upstream exacto `Terabase-Studios/Godot-Voxel-Destru
 ## Cierre de lectura estática INV-01 (93 scripts)
 
 Se completó la lectura de los tres scripts restantes de visualización astronómica: `IVBodyPSF`, `IVBodyVisual` y `IVSBGPositionsVisual`. Con ello quedan clasificados 93/93 scripts fuera de `.gdignore`, fuera de `juego/scripts/` y fuera de `juego/pruebas/`; no implica que estén activos ni que los 403 scripts aislados se hayan auditado. Véase [INV-01 — quinta lectura: visuales de cuerpos y grupos pequeños](INV-01_QUINTA_LECTURA_VISUALES_CUERPOS_Y_GRUPOS_PEQUENOS_2026-12-30.md). Hallazgo central: I, Voyager separa render de colisiones; su Core no implementa colisión de cuerpos. Los puntos de grandes grupos pueden ayudar con cinturones de asteroides, pero su picking depende de FragmentIdentifier, no disponible en Compatibility.
+
+
+## Estado de instalación del Core I, Voyager (INV-IVY-02)
+
+La comparación SHA precisa que 579/588 blobs del Core son idénticos; seis rutas de raíz difieren, incluida `plugin.cfg`, que en Ecos corresponde a Voxel Destruction. Aunque los fuentes estén presentes, no existe `addons/ivoyager_core/`, `addons/` está aislado por `.gdignore` y `project.godot` no habilita el plugin. El Core no está funcionalmente instalado. Véase [INV-IVY-02 — estado real de instalación](INV-IVY-02_ESTADO_REAL_INSTALACION_NUCLEO_IVOYAGER_2026-12-30.md).
