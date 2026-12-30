@@ -132,3 +132,17 @@ La [Reconstrucción 48](reconstrucciones/48_RECONCILIACION_PARTE3_ECOLOGIA_FILOG
 - Se consultaron metadatos vivos de PR #15–#17, #21–#24, #26, #28 y #35–#37. Todas aparecían abiertas/draft/sin merge en el corte. La metadata no prueba ejecución, calidad ni aceptación.
 
 Esta actualización no cierra la tercera consolidación desde el punto de vista científico o de implementación y no cierra BIT-001.
+
+
+## Actualización de la cuarta consolidación — Reconstrucción 49 (29-dic-2026)
+
+La [Reconstrucción 49](reconstrucciones/49_RECONCILIACION_PARTE4_ARCHIVO_SPORE_MICROHABITATS_ESCALA_CONTROLES.md) distingue la carga y el archivo de referencias Spore de su estudio y de cualquier reutilización en el juego:
+
+- Repositorio privado `ArchivosUtilesDeSporeParaEcosDelCosmos`: su `main` contiene 49.994 archivos y 568 directorios bajo `Spore (Game & Graphics)/`; PR privada #4 está fusionada. No se encontraron manifiestos CSV separados ni la estructura de carpetas de estudios que el README describe como prevista.
+- PR #37 de Ecos del Cosmos es una PR pública distinta, documental, abierta/draft/no fusionada. No contiene el archivo privado.
+- Se preservan sin elevar a hechos científicos las preguntas sobre vida acuática/terrestre, microhábitats, gradientes, escala y movimiento de microorganismos.
+- La ocultación de controles táctiles en PC y la detección de dispositivo están relacionadas con Reconstrucción 32; falta prueba física/dispositivo.
+- La numeración 004.1/010v2/010A.x se trata como capas distintas (Entrada, subentrega, iteración y PR).
+- El fragmento final del adjunto está truncado; se conserva sin reconstrucción inferida.
+
+No se verificó CRC/SHA de los 49.994 archivos, descarga integral de objetos LFS ni inspección individual de activos.
