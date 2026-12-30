@@ -150,6 +150,22 @@ Este pase confirmó ejemplos concretos de raíces que no forman parte del arranq
 
 Los archivos anteriores están en la raíz y no bajo un directorio con `.gdignore`. No se ha demostrado que se carguen desde el flujo principal; su presencia debe tratarse como material de referencia/proyecto separado. No borrarlos sin revisión y autorización.
 
+### Otras pilas de proyecto coexistentes
+
+La raíz de juego/ también tiene otros manifiestos de construcción que no corresponden a la entrada principal configurada por project.godot:
+
+- **Thrive/.NET:** ECOS.sln incluye proyectos llamados Thrive, ThirdParty, ScriptsBase, SharedBase, DevCenterCommunication, ThriveTest y otros. ECOS.csproj usa Godot.NET.Sdk 4.8.0 y target net11.0. Esto no forma parte del arranque GDScript/Compatibility 4.7.2 y requiere clasificar su procedencia/fase antes de usarlo.
+- **OpenSpore/Bevy:** Cargo.toml describe openspore 0.75.0, Bevy 0.20, licencia GPL-3.0-or-later y requisito de assets originales de Spore.
+- **Three/Vite/WebGPU:** package.json se identifica como three-voxel-destruction, con Three.js, Vite y WebGPU; vite.config.ts construye index.html, sky-lab.html y particles-lab.html.
+- **C/C++/GDExtension:** CMakeLists.txt declara project(box3d); también existen CMakePresets.json, SConstruct, SCsub, register_types.cpp/h y el submódulo godot-cpp. juego/.gitmodules fija godot-cpp a la rama 4.3, mientras el proyecto activo es Godot 4.7.2; el directorio godot-cpp está bajo .gdignore. Si se retoma una extensión nativa, debe revisarse esa versión de binding antes.
+- **Prototipos Python/HTML y otras herramientas:** SPH-3D.py, scripts web, demos y archivos de build coexisten en el mismo directorio.
+
+El archivo juego/README.md presenta la carpeta como proyecto Godot activo, lo cual es correcto para project.godot, pero no documenta por completo estas otras pilas. Hace falta un manifiesto raíz que indique qué proyecto es activo, cuáles son referencias/experimentos, su licencia, sus comandos y si el empaquetador 010A debe incluirlos. No se cambia ni borra ninguno en esta auditoría.
+
+### Scripts GDScript fuera de la estructura canónica
+
+De los 596 scripts, 403 están bajo carpetas .gdignore, 56 en juego/scripts/, 44 en juego/pruebas/ y 93 en otras ubicaciones elegibles. Estos últimos incluyen archivos en tree/, ui_components/, static_utils/, ui/, Utilities/, singletons/, program_components/, init/, tree_components/, Nodes/, character/, waypoints/ y archivos de raíz. Algunos están relacionados con proyectos externos/prototipos; no se ha demostrado todavía la procedencia y el consumidor de cada uno. Deben clasificarse antes de moverlos o declararlos huérfanos.
+
 ## 7. Workflow y pruebas automatizadas
 
 El workflow raíz `.github/workflows/ecos-godot-validation.yml` (Godot 4.7.2) se inspeccionó y su última ejecución principal consultada fue:
@@ -175,7 +191,7 @@ La [Matriz de cobertura de pruebas de main](../MATRIZ_COBERTURA_PRUEBAS_MAIN.md)
 
 El workflow construye el ZIP caminando por todo `juego/`, omitiendo directorios con `.gdignore`, `.godot`, `capturas`, archivos `.gdignore` y MP3 excluidos. No usa una lista positiva de rutas del proyecto activo.
 
-Por la regla del empaquetador, archivos de raíz que no estén dentro de una carpeta ignorada —como `Cargo.toml`, `Cargo.lock`, `Main.gd`, `Main.tscn`, `package.json`, `README.txt` y `plugin.cfg`— **son candidatos a entrar al ZIP**. El código del workflow los escribiría salvo que otra exclusión los cubra. En esta pasada no se descargó ni abrió el artefacto ZIP para confirmar su contenido binario, por lo que se registra como riesgo de empaquetado derivado del script, no como verificación directa del ZIP publicado.
+Por la regla del empaquetador, archivos de raíz que no estén dentro de una carpeta ignorada —como `Cargo.toml`, `Cargo.lock`, `ECOS.csproj`, `ECOS.sln`, `CMakeLists.txt`, `CMakePresets.json`, `SConstruct`, `SCsub`, `Main.gd`, `Main.tscn`, `package.json`, `pnpm-lock.yaml`, `vite.config.ts`, `index.html`, `README.txt`, `plugin.cfg`, `register_types.cpp` y `register_types.h`— **son candidatos a entrar al ZIP**. El código del workflow los escribiría salvo que otra exclusión los cubra. En esta pasada no se descargó ni abrió el artefacto ZIP para confirmar su contenido binario, por lo que se registra como riesgo de empaquetado derivado del script, no como verificación directa del ZIP publicado.
 
 **Recomendación:** revisar una allowlist/denylist explícita para el paquete 010A, mantener intactos los archivos de referencia en GitHub y volver a importar/probar el paquete resultante. No eliminar ni mover archivos durante esta auditoría.
 
