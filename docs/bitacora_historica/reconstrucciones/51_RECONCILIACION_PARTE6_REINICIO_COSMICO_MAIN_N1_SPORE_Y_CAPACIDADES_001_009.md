@@ -363,3 +363,27 @@ La visión completa contempla microorganismos, criaturas multicelulares, ecosist
 La parte 6 relaciona progreso con Colmena §§14.142–14.145, Trello AUD-015, AUD-053, AUD-059, DEC-014, GOV-001 y ARQ-001. PR #63 contenía una versión documental más larga que incluía secciones 14.144 y 14.145 todavía no integradas en el corte citado, mientras main recibió otros índices/enlaces. Mantener historial de secciones como snapshots; no sumar números. La auditoría citó 96 ramas/61 PR y otras pasadas 97/62; son snapshots diferentes. A-001–A-009 siguen sin cierre global.
 
 La petición de scripts en carpeta central con subcarpetas por responsabilidad aplica a código propio; addons y bibliotecas externas pueden conservar su estructura/licencia. Cualquier movimiento requiere rehacer rutas, preload, UID, pruebas y documentación.
+
+
+## Aclaración precisa de ramas y árbol fijado por el submódulo — 29-dic-2026
+
+La consulta anterior de esta reconstrucción miró la rama main del repositorio privado, donde la carpeta Game & Graphics contiene 49.994 archivos (y 568 directorios). Eso no es el snapshot completo que el repositorio principal del juego fija como submódulo.
+
+El submódulo apunta al commit 37da35485aece7c86ed9af4385b83730414a808d de la rama carga/referencias-spore-p1-p2. Se consultó ese SHA y luego los tres subárboles por separado para evitar el límite de truncamiento del árbol recursivo raíz:
+
+| Carpeta dentro del snapshot fijado | Archivos | Directorios |
+|---|---:|---:|
+| Spore (Game & Graphics) | 49.994 | 568 |
+| Spore Audio | 29.771 | 4 |
+| Player Creations | 1 | 0 |
+| **Total de archivos** | **79.766** | **572** |
+
+La suma corresponde a blobs/rutas del árbol fijado; no certifica descarga de cada objeto LFS ni hashes CRC/SHA de los bytes finales. El tree recursivo raíz se truncó por tamaño; las consultas separadas de cada subtree sí devolvieron resultados completos y sin truncamiento.
+
+Por tanto, la descripción exacta es:
+- Repo privado main/PR #4 fusionada: 49.994 archivos Game & Graphics.
+- Rama privada carga/referencias-spore-p1-p2, commit fijado por el submódulo: 49.994 Game & Graphics +29.771 Spore Audio +1 Player Creations.
+- Repo público Ecos: manifiestos CSV y estudios 001–005, centralizados bajo docs/referencias/spore/.
+- PR privada #5: documentación adicional de estudios/inventario, abierta/draft/no fusionada en el corte; la copia pública centralizada no significa que esa PR privada se fusionara.
+
+El corte inicial de Reconstrucción 49 sigue siendo correcto para main del repositorio privado, pero incompleto si se interpreta como el total del snapshot de referencia. Esta aclaración sustituye cualquier ambigüedad sobre dónde están Audio y Player Creations.
