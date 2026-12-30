@@ -155,3 +155,8 @@ Se revisaron 10 scripts raíz/personaje/utilidades y se documentaron sus respons
 ## Reconciliación con upstream I, Voyager
 
 A partir del enlace oficial facilitado por el usuario se comparó el árbol de Ecos con los repositorios públicos de la organización `ivoyager`. Resultado principal: 585/588 rutas de `ivoyager_core` ya están presentes bajo `juego/`; los tres faltantes son plantillas de incidencias de GitHub, no runtime. Se identificaron complementos no presentes en sus rutas originales (Tables, Units, Save, Table Importer, Assistant), además de escenas y UI de Planetarium/Project Template y paquetes de assets distribuidos por separado. Véase [INV-IVY-01 — reconciliación con la organización original](INV-IVY-01_RECONCILIACION_ORGANIZACION_ORIGINAL_Y_COMPLEMENTOS_2026-12-30.md). La decisión es completar por capas, comparando con sistemas propios, no importar el conjunto entero.
+
+
+## Identificación del addon Voxel Destruction (INV-VD-01)
+
+Se encontró el repositorio upstream exacto `Terabase-Studios/Godot-Voxel-Destruction` y se comparó su árbol: 133/133 archivos tienen correspondencia dentro de `juego/` ignorando mayúsculas/minúsculas; 131 tienen SHA idéntico. El problema no es que falte el contenido, sino que la estructura de addon está dispersa, recursos aislados por `.gdignore` y el plugin no aparece habilitado en `project.godot`. Véase [INV-VD-01 — reconstrucción de procedencia y estado](INV-VD-01_RECONSTRUCCION_PROCEDENCIA_Y_ESTADO_VOXEL_DESTRUCTION_2026-12-30.md). Fuente bajo MIT; la integración propuesta requiere laboratorio separado, restaurar rutas, pruebas Godot y perfilado antes de activar.
