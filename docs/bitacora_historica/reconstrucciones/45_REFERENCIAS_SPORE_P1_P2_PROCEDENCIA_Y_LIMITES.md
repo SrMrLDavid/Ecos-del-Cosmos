@@ -83,3 +83,10 @@ Se consultó el estado actual de `SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCos
 **Alcance:** esta consulta verifica presencia de rutas/blob en el árbol Git y el estado de la PR. No descarga ni decodifica los 49.994 objetos, no revalida CRC32/SHA-256 individual, no certifica todos los objetos LFS ni analiza semánticamente todos los recursos. Las cifras históricas LFS de 22.820 preparados y 21.366 transferidos no se recalcularon.
 
 **Próximo trabajo:** recuperar/regenerar manifiestos a partir de fuentes disponibles, verificar muestras y objetos LFS, y crear un índice de estudios que no altere ni redistribuya activos de terceros.
+
+
+## Addendum — centralización documental pública y estado del submódulo (29-dic-2026)
+
+La reconstrucción 49 verificó el árbol privado y no encontró allí CSV separados. La consulta posterior de la sexta consolidación muestra dónde quedaron centralizados: el repositorio público Ecos, en docs/referencias/spore/. Su árbol contiene índice y README, estudios 001–005, diez CSV de inventario Game & Graphics (49.994 rutas), cinco CSV de audio (29.771 rutas), README de inventario y dos resúmenes de familias. La ruta referencias/spore-archivo es un submódulo al repositorio privado y no copia los binarios al runtime.
+
+El estado privado sigue siendo: originales bajo Spore (Game & Graphics), PR #4 fusionada; PR #5 de estudios/inventario abierta/draft/no fusionada en el corte consultado (14 archivos, 16 commits, +50.390). Esta PR #5 es una línea adicional y no contradice que el repo público ya tenga estudios/CSV 001–005. Los inventarios son índices de rutas y blobs Git; no equivalen a CRC/SHA verificado de cada objeto LFS ni a lectura semántica individual de los 79.766 elementos referenciados.
