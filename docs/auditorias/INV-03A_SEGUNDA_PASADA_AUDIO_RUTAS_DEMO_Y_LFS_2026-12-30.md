@@ -29,7 +29,7 @@ El proyecto principal dispone de una puerta de audio central en `juego/scripts/n
 
 El sistema declara buses separados para música, ambiente, efectos e interfaz, voces múltiples, fundidos, persistencia entre escenas, atenuación y silencio en segundo plano. Es una arquitectura aprovechable y más completa que una colección de llamadas sueltas a reproductores.
 
-Los archivos `juego/audio/sting_salto.ogg`, `ambiente_origen.ogg` y `tema_cinematica.ogg` sí están conectados directamente al catálogo JSON. Otros OGG de esa carpeta (`baliza_eco`, `burbuja`, `eco_recogido` y `pulso_eco`) existen en el árbol, pero su consumidor actual no queda demostrado por el catálogo; quedan pendientes de rastreo en escenas/scripts antes de clasificarlos como huérfanos.
+Los archivos `juego/audio/sting_salto.ogg`, `ambiente_origen.ogg` y `tema_cinematica.ogg` sí están conectados directamente al catálogo JSON. Además, `mundo_jugable.gd` carga explícitamente `eco_recogido.ogg` y `baliza_eco.ogg` para las recogidas y balizas espaciales. Quedan `burbuja.ogg` y `pulso_eco.ogg` sin consumidor confirmado en esta pasada; no clasificarlos todavía como huérfanos.
 
 ## 3. Pruebas: qué certifican y qué no
 
@@ -45,7 +45,7 @@ La próxima validación auditiva debe generar un paquete corto de muestras norma
 
 ## 4. Pistas MP3: duplicación y derechos
 
-En `juego/audio/` aparecen cinco MP3. La comparación de SHA Git muestra que `Bach.mp3` y `sound.mp3` son exactamente el mismo blob (`bde0f8ffef992a98a27f566145da4472b04e9c44`), por lo que son duplicados byte a byte. También están `Mountains.mp3`, `TheGreatGigInTheSky.mp3` e `interstellarPiano.mp3`.
+En `juego/audio/` aparecen cinco MP3. La comparación de SHA Git muestra que `Bach.mp3` y `sound.mp3` son exactamente el mismo blob (`bde0f8ffef992a98a27f566145da4472b04e9c44`), por lo que son duplicados byte a byte. También están `Mountains.mp3`, `TheGreatGigInTheSky.mp3` e `interstellarPiano.mp3`. Ninguno de los cinco aparece en el catálogo de música del runtime principal.
 
 No se identificó en esta revisión una licencia/permiso verificable para las grabaciones. El nombre “Bach” no basta para asumir que la grabación sea de dominio público: composición y grabación son derechos distintos. Mantener los cinco MP3 fuera de cualquier build/publicación hasta documentar titular, grabación, licencia y alcance de uso. El duplicado puede registrarse como redundancia, pero no eliminarlo todavía.
 
