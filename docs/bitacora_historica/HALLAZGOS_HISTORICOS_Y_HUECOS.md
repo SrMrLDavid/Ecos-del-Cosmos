@@ -197,3 +197,17 @@ La Reconstrucción 48 compara la tercera parte con los documentos especializados
 - PR #35/#36 son las primeras formulaciones 010A/010B en ramas abiertas/borrador/no fusionadas. 010C–010G solo son un plan provisional en la fuente. Posteriores 010A.x no deben asumirse como la misma rama ni como una secuencia aceptada sin diff.
 
 Se verificaron metadatos de PR #15–#17, #21–#24, #26, #28 y #35–#37. La verificación no cubre todos sus diffs, comentarios, workflows, artefactos ni pruebas. Continúan abiertos el cotejo de partes 4–6 y la verificación primaria de fuentes de esta parte.
+
+
+## Cuarta consolidación — archivo Spore, microhábitats, escala y controles (29-dic-2026)
+
+La Reconstrucción 49 añade una comprobación viva del repositorio privado:
+
+- `SrMrLDavid/ArchivosUtilesDeSporeParaEcosDelCosmos` es privado y su `main` contiene 49.994 archivos versionados y 568 directorios bajo `Spore (Game & Graphics)/`; la PR #4 está fusionada y cerrada.
+- La estructura efectiva de raíz es `.gitattributes`, `README.md` y el directorio extraído. El README habla de carpetas `originales/`, `manifiestos/`, `estudios/`, `reconstrucciones_independientes/` y `docs/` como previstas, pero no están presentes como carpetas separadas. No aparecieron los CSV de manifiesto en el árbol actual.
+- La PR #37 del repositorio público del juego es independiente, abierta/draft/no fusionada y solo documental. No confundirla con la PR #4 del repositorio privado.
+- Los conteos de archivos visibles en GitHub no demuestran CRC/SHA por archivo ni descarga íntegra de LFS; siguen pendientes la verificación de objetos, los manifiestos y la inspección semántica por muestras/lotes.
+- Microhábitats, origen de vida acuático/terrestre, desplazamiento microscópico y escala siguen como cuestiones científicas/de diseño abiertas, no como respuestas confirmadas.
+- El defecto de controles táctiles en PC se registra como observación histórica; las pruebas de entrada dinámica deben repetirse con teclado/ratón, mando y táctil físico.
+- La etiqueta ORIGIN Entrada 004.1 no equivale a Entrada 010v2, 010A.x o número de PR. Ver Reconstrucciones 47 y 49.
+- El fragmento «Un planeta que se forma por acumulación de material y colisione» está truncado; no se le atribuye una continuación.
