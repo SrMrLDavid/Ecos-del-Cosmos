@@ -198,3 +198,5 @@ El README privado indica que los ZIP originales no se almacenaron como contenedo
 6. Mantener PR #5 abierta/en borrador hasta revisión; no fusionar ni modificar main privado por inferencia.
 
 **Estado:** censo estructural y dos manifiestos de rutas validados por SHA de blob/tamaño; LFS verificado solo por punteros y muestra limitada; Audio SNR no cubierto por las reglas LFS actuales; revisión de derechos y decodificación exhaustiva pendientes.
+
+La [Matriz de fronteras entre repositorios](MATRIZ_FRONTERAS_REPOSITORIOS_ECOS_SPORE_CISPPH_2026-12-29.md) conecta estos hallazgos con la separación entre Ecos, Spore privado y C.I.S.P.P.H.; no autoriza ninguna transferencia.
