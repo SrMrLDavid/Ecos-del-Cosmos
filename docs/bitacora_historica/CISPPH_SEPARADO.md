@@ -4,6 +4,8 @@
 
 ## Regla de separación
 
+La relación entre repositorios y el alcance del submódulo Spore están resumidos en la [Matriz de fronteras entre repositorios](../auditorias/MATRIZ_FRONTERAS_REPOSITORIOS_ECOS_SPORE_CISPPH_2026-12-29.md). Esa matriz documenta la separación y no transfiere contenido académico ni modifica este repositorio independiente.
+
 C.I.S.P.P.H. es un proyecto académico independiente y se mantiene en su propio repositorio: [SrMrLDavid/CISPPH](https://github.com/SrMrLDavid/CISPPH).
 
 El archivo de bitácora suministrado al proyecto Ecos del Cosmos incluye material de C.I.S.P.P.H. en su bloque inicial y referencias cruzadas en algunas consolidaciones posteriores. Ese contenido se reconoce como parte del origen mixto del archivo, pero **no se copia ni se incorpora al canon, runtime, arquitectura, ciencia, backlog ni documentación de diseño de Ecos del Cosmos**.
