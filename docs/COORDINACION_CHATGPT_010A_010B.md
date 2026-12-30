@@ -253,3 +253,8 @@ Decisiones:
 La regla histórica de esta coordinación que indicaba no modificar `main` queda supersedida por la autorización expresa posterior del PO para que ChatGPT trabaje directamente en `main`, con lectura del HEAD antes de cada lote, commits pequeños, respaldo y actualización de Colmena/Trello. La autorización no permite fusionar PR históricos, borrar ramas ni avanzar a 010B sin aceptación.
 
 Estado actual: PR #62/#65/#67 siguen abiertos y no se fusionan. Sus contenidos se comparan y portan selectivamente. El alcance temporal 010A.6.x no se convierte en una Entrada oficial nueva. La aceptación de 010A sigue siendo del PO.
+
+
+## Reconciliación con la quinta consolidación — Reconstrucción 50
+
+La Reconstrucción 50 preserva los criterios y problemas históricos de 010A y refuerza que la clasificación de ramas/PR no equivale a aceptación. Los paquetes de 273/274 archivos tienen hashes distintos y cada ZIP debe vincularse al SHA/commit exacto. La prueba física del PO observó hijas sin autonomía; una prueba visual que prepare hijas manualmente no resuelve ese defecto. La revisión de apertura/orbitas y el trabajo Admin en PR #65 son ramas diferentes, no evidencia de aceptación integral de 010A. 010B y el relevo a Entrada 011 permanecen bloqueados hasta la aceptación expresa del PO.
