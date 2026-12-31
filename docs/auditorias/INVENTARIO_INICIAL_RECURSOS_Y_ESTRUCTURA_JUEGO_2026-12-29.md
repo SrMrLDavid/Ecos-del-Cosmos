@@ -307,3 +307,13 @@ Esto incluye `prueba_perfil_entorno_planetario.gd`, `prueba_microbios.gd` y `pru
 Para el SHA `fde6bbc77cf5a0c4630e0c2e47d8f5f78846a48e`, el Run `52790320156` completó con éxito importación, pruebas, smoke test y capturas; al momento de la consulta, la verificación del paquete fuente seguía en progreso. Por eso no se declara aprobado el run completo hasta que termine.
 
 Informe: [INV-04F — cobertura real de CI, pruebas, importación y paquete fuente](INV-04F_COBERTURA_REAL_CI_PRUEBAS_IMPORTACION_Y_PAQUETE_FUENTE_2026-12-30.md).
+
+
+
+## INV-02B — Reconciliación del módulo de superficie y progresión (31-dic-2026)
+
+Se revisó `juego/escenas/juego.tscn` y su controlador `mundo_jugable.gd`. El módulo contiene exploración sobre planeta esférico, relieve procedural, gravedad radial, salto, ciclo día/noche, lunas y tres balizas de Eco con señal acústica espacial. Reutiliza sistemas propios como `Partida`, `Universo`, `Entrada` y `PerfilEntornoPlanetario`, además de clases locales `Terreno` y `Jugador`.
+
+No está conectado a `Etapas.LISTA`, al menú de inicio ni a la ruta de nueva partida. El mensaje final anuncia «Entrada 004», pero el controlador examinado no ejecuta una transición ni registra el cierre de etapa. El módulo se conserva como prototipo implementado recuperable, sin declararlo huérfano definitivo ni integrarlo todavía. Se recomienda definir su lugar narrativo y de progresión, persistencia de balizas/posición y contrato con `Partida` antes de conectarlo.
+
+Informe: [INV-02B — reconciliación del módulo de superficie y progresión](INV-02B_RECONCILIACION_MODULO_SUPERFICIE_Y_PROGRESION_2026-12-31.md).
