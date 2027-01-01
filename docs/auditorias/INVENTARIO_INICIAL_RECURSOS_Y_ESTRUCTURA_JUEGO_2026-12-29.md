@@ -324,3 +324,10 @@ Informe: [INV-02B — reconciliación del módulo de superficie y progresión](I
 El árbol contiene 66 entradas en `juego/assets/concept_art/` (33 fuentes de imagen y 33 metadatos `.import`) y 377 entradas en `juego/assets/models/`. Los modelos mezclan 39 GLB, 64 mallas `.mesh`, 124 escenas `.tscn`, 86 formas `.shape`, 14 materiales y otros formatos. Se verificaron cinco punteros LFS de concept art y se inspeccionaron escenas representativas de hielo, árbol y fosfato. Varias escenas dependen de shaders/texturas y scripts C# de otras partes del árbol; no son activos autosuficientes. No se ha demostrado que estas familias estén conectadas a las escenas jugables actuales y la procedencia/licencia por archivo sigue sin verificar.
 
 Informe: [INV-03E — inventario selectivo de concept art, modelos y dependencias LFS](INV-03E_INVENTARIO_SELECTIVO_CONCEPT_ART_MODELOS_Y_DEPENDENCIAS_LFS_2027-01-01.md).
+
+
+## INV-04B — Contraste de apertura con el misterio de la manzana (01-ene-2027)
+
+La cinemática actual sigue siendo una apertura cósmica genérica de 40,5 s y seis fases (expansión, galaxia, sistema joven, evento, mundo y origen celular). El propio script declara que historia, diálogos y motivo narrativo siguen abiertos. No implementa la manzana en recipiente cerrado, la formación del universo mientras permanece oculta ni la revelación posterior de la manzana restaurada. El flujo de salida sí está confirmado: terminar o saltar conduce a la primera etapa jugable, Protocélula. Se documentó la brecha con la dirección narrativa comunicada y la necesidad de reconciliarla con el Eco antes de tocar runtime.
+
+Informe: [INV-04B — Contraste de apertura con el misterio de la manzana](INV-04B_CONTRASTE_APERTURA_CINEMATICA_MISTERIO_MANZANA_2027-01-01.md).
