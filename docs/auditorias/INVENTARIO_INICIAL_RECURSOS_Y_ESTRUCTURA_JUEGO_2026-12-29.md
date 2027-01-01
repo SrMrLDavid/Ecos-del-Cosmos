@@ -331,3 +331,10 @@ Informe: [INV-03E — inventario selectivo de concept art, modelos y dependencia
 La cinemática actual sigue siendo una apertura cósmica genérica de 40,5 s y seis fases (expansión, galaxia, sistema joven, evento, mundo y origen celular). El propio script declara que historia, diálogos y motivo narrativo siguen abiertos. No implementa la manzana en recipiente cerrado, la formación del universo mientras permanece oculta ni la revelación posterior de la manzana restaurada. El flujo de salida sí está confirmado: terminar o saltar conduce a la primera etapa jugable, Protocélula. Se documentó la brecha con la dirección narrativa comunicada y la necesidad de reconciliarla con el Eco antes de tocar runtime.
 
 Informe: [INV-04B — Contraste de apertura con el misterio de la manzana](INV-04B_CONTRASTE_APERTURA_CINEMATICA_MISTERIO_MANZANA_2027-01-01.md).
+
+
+## INV-04C — Cobertura de pruebas de cinemática e impactos (01-ene-2027)
+
+Se revisaron las pruebas `prueba_cinematica_fases.gd`, `prueba_modelo_colision_cosmica.gd`, `prueba_traspaso_cinematica.gd` y `prueba_microcinematica.gd`. Existe cobertura determinista de fases, geometría/penetración, fractura, reparto de masa, limpieza de fragmentos y traspaso a Protocélula. El límite es que la cobertura visual de la cinemática usa un caso de impacto seleccionado y las pruebas estructurales no certifican legibilidad en render real ni variedad multi-semilla. No se ejecutaron pruebas en esta sesión; el último SHA de PR #70 no tenía checks combinados ni runs devueltos.
+
+Informe: [INV-04C — Cobertura de pruebas de cinemática, impactos y límites visuales](INV-04C_COBERTURA_PRUEBAS_CINEMATICA_IMPACTOS_Y_LIMITES_VISUALES_2027-01-01.md).
