@@ -317,3 +317,10 @@ Se revisó `juego/escenas/juego.tscn` y su controlador `mundo_jugable.gd`. El m�
 No está conectado a `Etapas.LISTA`, al menú de inicio ni a la ruta de nueva partida. El mensaje final anuncia «Entrada 004», pero el controlador examinado no ejecuta una transición ni registra el cierre de etapa. El módulo se conserva como prototipo implementado recuperable, sin declararlo huérfano definitivo ni integrarlo todavía. Se recomienda definir su lugar narrativo y de progresión, persistencia de balizas/posición y contrato con `Partida` antes de conectarlo.
 
 Informe: [INV-02B — reconciliación del módulo de superficie y progresión](INV-02B_RECONCILIACION_MODULO_SUPERFICIE_Y_PROGRESION_2026-12-31.md).
+
+
+## INV-03E — Inventario selectivo de concept art, modelos y dependencias LFS (01-ene-2027)
+
+El árbol contiene 66 entradas en `juego/assets/concept_art/` (33 fuentes de imagen y 33 metadatos `.import`) y 377 entradas en `juego/assets/models/`. Los modelos mezclan 39 GLB, 64 mallas `.mesh`, 124 escenas `.tscn`, 86 formas `.shape`, 14 materiales y otros formatos. Se verificaron cinco punteros LFS de concept art y se inspeccionaron escenas representativas de hielo, árbol y fosfato. Varias escenas dependen de shaders/texturas y scripts C# de otras partes del árbol; no son activos autosuficientes. No se ha demostrado que estas familias estén conectadas a las escenas jugables actuales y la procedencia/licencia por archivo sigue sin verificar.
+
+Informe: [INV-03E — inventario selectivo de concept art, modelos y dependencias LFS](INV-03E_INVENTARIO_SELECTIVO_CONCEPT_ART_MODELOS_Y_DEPENDENCIAS_LFS_2027-01-01.md).
