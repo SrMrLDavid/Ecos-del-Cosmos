@@ -338,3 +338,8 @@ Informe: [INV-04B — Contraste de apertura con el misterio de la manzana](INV-0
 Se revisaron las pruebas `prueba_cinematica_fases.gd`, `prueba_modelo_colision_cosmica.gd`, `prueba_traspaso_cinematica.gd` y `prueba_microcinematica.gd`. Existe cobertura determinista de fases, geometría/penetración, fractura, reparto de masa, limpieza de fragmentos y traspaso a Protocélula. El límite es que la cobertura visual de la cinemática usa un caso de impacto seleccionado y las pruebas estructurales no certifican legibilidad en render real ni variedad multi-semilla. No se ejecutaron pruebas en esta sesión; el último SHA de PR #70 no tenía checks combinados ni runs devueltos.
 
 Informe: [INV-04C — Cobertura de pruebas de cinemática, impactos y límites visuales](INV-04C_COBERTURA_PRUEBAS_CINEMATICA_IMPACTOS_Y_LIMITES_VISUALES_2027-01-01.md).
+
+
+## INV-04G — Relación entre el Eco, la respuesta biológica y la capa audiovisual (01-ene-2027)
+
+Se cruzaron la simulación de pulsos, el autómata de microbios, el render de Protocélula y las rutas de audio. La onda ya provoca detección espacial, estremecimiento de la célula y reacciones individuales de microorganismos (sobresalto/alejamiento, contracción y modulación visual). La capa audiovisual añade sonido de pulso, membrana, eco, aviso, destello y movimiento de cámara en ventanas próximas; el mismo efecto «pulso» también se usa en el aviso inicial. No se ha escuchado el audio ni ejecutado el juego. Se propone conservar la simulación determinista y desacoplar la intensidad audiovisual, añadiendo respuestas ambientales sutiles y evaluables en Compatibility. Informe: [INV-04G — Relación entre el Eco, la respuesta biológica y la capa audiovisual](INV-04G_RELACION_ECO_RESPUESTA_BIOLOGICA_Y_CAPA_AUDIOVISUAL_2027-01-01.md).
