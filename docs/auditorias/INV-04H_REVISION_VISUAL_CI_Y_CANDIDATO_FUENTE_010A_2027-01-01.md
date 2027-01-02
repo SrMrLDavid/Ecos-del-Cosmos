@@ -37,9 +37,9 @@ La captura `01-menu-principal.png` confirma que el menú y el motivo artesanal e
 
 ### 3.2 Protocélula: recorte de interfaz
 
-Las capturas `04-protocelula-teclado.png` y `07-protocelula-tactil.png` muestran el panel de instrucciones/controles de la esquina inferior izquierda parcialmente fuera del área visible. El recorte aparece en ambos modos a 1280×720. En la captura táctil, los controles de dirección también quedan muy próximos al borde inferior.
+Las capturas `04-protocelula-teclado.png` y `07-protocelula-tactil.png` muestran el panel de instrucciones/controles de la esquina inferior izquierda muy cerca del borde inferior, pero una comprobación de píxeles confirma que la tarjeta termina aproximadamente en Y=703–704 y conserva unos 16 px de margen dentro de la imagen de 720 px. Por tanto, **no se debe clasificar como recorte demostrado**. En la captura táctil, el botón inferior también queda cerca del borde (aprox. 10 px), pero permanece dentro del viewport.
 
-Esto debe tratarse como una incidencia visual reproducible de layout/viewport, no como una simple preferencia estética. Se recomienda corregir anclajes, márgenes y distribución vertical para que todos los controles queden dentro de safe area en 1280×720 y comprobar después otras relaciones de aspecto y pantallas táctiles. No se ha cambiado el HUD en este informe.
+La observación correcta es de composición apretada en la franja inferior, no de un control fuera de pantalla. Se recomienda añadir una aserción de límites/safe area para la tarjeta de ayuda, la barra de química y los botones táctiles, y comprobar otras relaciones de aspecto. La prueba visual actual solo comprueba el aviso horizontal y la visibilidad de flechas, no los rectángulos globales de estos controles. No se ha cambiado el HUD en este informe.
 
 ### 3.3 Protocélula: aspecto de la célula
 
