@@ -125,3 +125,17 @@ Artefactos del run:
 - SHA-256 ZIP fuente interior verificado contra sidecar: `53ce31bbed1c402e942af37a4e538125cd438391f450885b97be0a3d422df69c`.
 
 Capturas examinadas: `01-menu-principal.png`, `04-protocelula-teclado.png`, `07-protocelula-tactil.png`, `apertura_cap_24_5.png`, `apertura_cap_25_0.png`, `apertura_cap_26_0.png` y `apertura_cap_28_0.png`.
+
+
+## Addendum técnico — lectura del ciclo de fragmentos (01-ene-2027)
+
+La revisión posterior de `cinematica_inicio.gd` aclara por qué algunos restos se ven pegados a la superficie:
+
+1. `_crear_rotura_visual()` oculta el cuerpo intacto y crea entre 10 y 24 rocas de baja resolución. Nacen dentro del radio (0,55–0,92 R) mientras la esfera principal está oculta y salen hacia 1,18–1,82 R durante aproximadamente 0,62–0,92 s.
+2. Tras una espera de 1,25 s, el remanente reaparece y recupera su escala en 0,9 s; los fragmentos de rotura se limpian.
+3. `_crear_acrecion()` crea una marca superficial centrada en 1,08 R y pequeños fragmentos de reacreción, escape y material ligado.
+4. Los fragmentos de reacreción salen y regresan a un destino de 1,08 R durante 2,8 s, y se encogen al final; los restos ligados pasan a órbitas de 1,45–1,85 R.
+
+Por tanto, los fragmentos pequeños que aparecen sobre la esfera en los fotogramas posteriores pueden corresponder a la reacreción/marca deliberada, no necesariamente a una colisión o penetración física incorrecta. Aun así, la proximidad al radio de superficie y el contraste de materiales hacen que el efecto sea visualmente ambiguo. La evidencia estática no permite dictaminar clipping. El criterio futuro debe ser que el espectador distinga con claridad la eyección inicial, la reconstrucción del remanente, la cicatriz superficial y los restos orbitales/escapados.
+
+La mejora no debe consistir en borrar todos los restos superficiales ni en añadir un anillo/explosión genérico. Conviene separar visualmente las cuatro categorías, medir sus posiciones relativas a R y capturar la secuencia completa con mayor frecuencia. No se modificó el script.
