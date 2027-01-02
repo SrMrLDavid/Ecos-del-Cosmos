@@ -80,3 +80,13 @@ Node también emite advertencias de dependencias obsoletas (`punycode` y `url.pa
 ## 7. Próximo paso
 
 Investigar las tres familias de cierre (HDRI, capturas de carga/dioramas y microcinemática) con trazas detalladas, y revisar la secuencia de importación/localización desde un caché limpio. En paralelo, continuar el cruce de módulos recuperables con el flujo jugable sin reactivar carpetas completas ni cambiar runtime hasta disponer de una propuesta y pruebas acotadas.
+
+## 8. Contraste estático de los tres scripts de prueba implicados
+
+Se leyeron los scripts fuente que aparecen asociados temporalmente a los avisos:
+
+- `prueba_perfil_entorno_planetario.gd` instancia `Environment.new()`, `DirectionalLight3D.new()` y `PerfilEntornoPlanetario.new(catalogo)`, realiza las comprobaciones y llama a `quit()`. No se observa una liberación explícita de los nodos creados antes de salir. Es un candidato concreto para investigar el aviso ObjectDB/RID posterior a esa prueba; no se declara causa demostrada.
+- `captura_carga_visual.gd` instancia `carga`, genera las capturas y termina con `carga.free()` seguido de `quit()`, sin esperar fotogramas adicionales tras liberar la escena. Esto es un candidato para investigar los avisos de cierre del proceso de dioramas/carga.
+- `captura_microcinematica_visual.gd` ya intenta una limpieza más extensa: hace `queue_free()` de la escena, espera dos fotogramas, detiene reproductores, limpia cachés y libera el nodo de audio. Aun así, el proceso registra objetos/recursos pendientes. Por tanto, no basta con recomendar genéricamente «añadir queue_free»; hace falta una traza detallada para identificar qué referencias sobreviven.
+
+Este contraste permite priorizar el diagnóstico sin cambiar los scripts. La prueba HDRI es el candidato más directo para una primera reproducción aislada. Después deben compararse los cierres de ambos scripts de captura con `--verbose` y, si hace falta, con instrumentación temporal separada en una rama de trabajo apropiada.
